@@ -50,7 +50,13 @@
         "Restringe a validação com usuários ao encerramento de cada entrega trimestral para preservar a estabilidade arquitetural."
       ],
       "answerIndex": 0,
-      "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição."
+      "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição.",
+      "visual": {
+        "type": "image",
+        "title": "Modelo Estrela — Hartson & Hix (Aula 07)",
+        "src": "./assets/ihc/aula07-modelo-estrela.webp",
+        "caption": "A Avaliação ocupa o núcleo central conectando todas as atividades de design."
+      }
     },
     {
       "id": "ihc-m2-q04",
@@ -66,7 +72,13 @@
         "Induz a percepção equivocada de software finalizado e desvia críticas estruturais de fluxo para detalhes estéticos."
       ],
       "answerIndex": 3,
-      "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado."
+      "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado.",
+      "visual": {
+        "type": "image",
+        "title": "Espectro de Fidelidade de Protótipos (Aula 08)",
+        "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
+        "caption": "Evolução de esboços de baixa fidelidade até protótipos digitais interativos."
+      }
     },
     {
       "id": "ihc-m2-q05",
@@ -163,6 +175,110 @@
       ],
       "answerIndex": 0,
       "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho."
+    },
+    {
+      "id": "ihc-m2-q11",
+      "code": "IHC-211",
+      "type": "single",
+      "category": "Analytics & HCD",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "scenario": "O gráfico abaixo mostra os dados reais de **Web Analytics (Tags JS)** do funil de onboarding de uma fintech durante os últimos 30 dias (n = 12.400 sessões).",
+      "question": "Diante da queda abrupta entre o Passo 1 e o Passo 2 no gráfico, qual próxima ação combina corretamente dados quantitativos e pesquisa qualitativa?",
+      "visual": {
+        "type": "chart",
+        "chartType": "bar",
+        "title": "Taxa de Retenção no Funil de Cadastro (%)",
+        "subtitle": "n = 12.400 sessões válidas",
+        "unit": "%",
+        "targetLine": 70,
+        "items": [
+          {
+            "label": "Início",
+            "sub": "Landing",
+            "value": 100,
+            "color": "#0c66e4"
+          },
+          {
+            "label": "Passo 1",
+            "sub": "Dados",
+            "value": 84,
+            "color": "#0c66e4"
+          },
+          {
+            "label": "Passo 2",
+            "sub": "Doc/Foto",
+            "value": 31,
+            "color": "#ae2e24"
+          },
+          {
+            "label": "Passo 3",
+            "sub": "Senha",
+            "value": 28,
+            "color": "#d97706"
+          },
+          {
+            "label": "Concluiu",
+            "sub": "Conta OK",
+            "value": 26,
+            "color": "#1f845a"
+          }
+        ]
+      },
+      "options": [
+        "Conduzir sessões qualitativas de observação com Think Aloud focadas no Passo 2 para descobrir a causa real do bloqueio.",
+        "Alterar a paleta cromática da tela inicial e ampliar a verba de anúncios para dobrar o volume de entradas no topo do funil.",
+        "Remover a coleta de tags JavaScript e migrar exclusivamente para logs brutos de servidor para eliminar o ruído do Passo 2.",
+        "Reescrever o back-end de criação de senha no Passo 3 antes de investigar por que metade dos usuários abandona antes dele."
+      ],
+      "answerIndex": 0,
+      "explanation": "O Analytics aponta **ONDE** ocorre o sangramento (Passo 2 caiu de 84% para 31%), mas não revela **POR QUÊ**. Somente a observação direta/Think Aloud com usuários reais diagnostica se há erro de câmera, jargão confuso ou receio de privacidade."
+    },
+    {
+      "id": "ihc-m2-q12",
+      "code": "IHC-212",
+      "type": "multi",
+      "category": "LGPD & Ética",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "scenario": "Sua equipe vai lançar um módulo de telemetria comportamental e conduzir entrevistas gravadas com clientes de um aplicativo de saúde no Brasil.",
+      "question": "Marque TODAS as práticas obrigatórias ou corretas sob a ótica da LGPD (Lei 13.709/2018) e da ética em pesquisa HCD:",
+      "options": [
+        "Obter consentimento livre, informado e afirmativo por finalidade, sem caixas de aceite pré-marcadas por padrão.",
+        "Disponibilizar opção clara e acessível para recusar ou revogar o rastreamento analítico sem bloquear funções essenciais.",
+        "Apresentar TCLE explicando gravações, anonimização dos dados e direito de interromper a sessão a qualquer momento.",
+        "Ativar gravação silenciosa de tela antes do aceite do usuário para evitar que o participante altere seu comportamento natural.",
+        "Coletar o máximo possível de dados pessoais adicionais mesmo sem finalidade definida para viabilizar estudos futuros."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pela **LGPD** e ética de pesquisa HCD, são obrigatórios: **consentimento afirmativo e granular**, **direito real de recusa/revogação** e **TCLE transparente**. Gravação oculta e coleta sem finalidade definida violam frontalmente a lei."
+    },
+    {
+      "id": "ihc-m2-q13",
+      "code": "IHC-213",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Processos HCD",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre o Modelo Estrela e a escolha da fidelidade de protótipos nas fases iniciais de um projeto:",
+      "assertions": {
+        "first": "Iniciar a validação de um novo fluxo de aplicativo diretamente com um protótipo de **alta fidelidade** polido tende a gerar feedbacks mais profundos sobre a arquitetura de tarefas do que usar wireframes de baixa fidelidade.",
+        "second": "Protótipos de baixa fidelidade são descartáveis e econômicos, estimulando críticas sinceras sobre estrutura e fluxo sem induzir stakeholders a acreditar que o software já está pronto."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A **Asserção I é FALSA** (protótipos muito polidos cedo demais inibem críticas estruturais e desviam a conversa para cores e alinhamentos); a **Asserção II é VERDADEIRA**."
     }
   ],
   "flashcards": [
@@ -224,7 +340,13 @@
       "front": "Modelo Estrela (*Star Model*)",
       "back": "Modelo de processo centrado no humano com a **Avaliação no centro**, permitindo iniciar o projeto por qualquer atividade (requisitos, prototipação, análise de tarefas etc.).",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc10"
+      "id": "ihc-m2-fc10",
+      "visual": {
+        "type": "image",
+        "title": "Modelo Estrela — Hartson & Hix",
+        "src": "./assets/ihc/aula07-modelo-estrela.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Quais são os **3 Pilares de Shneiderman** para design de interface?",
@@ -278,7 +400,13 @@
       "front": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar [ ... ] com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e [ ... ].",
       "back": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar fluxo, arquitetura e conceito com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e ainda assim nunca é o produto final.  (Chave: fluxo, arquitetura e conceito, ainda assim nunca é o produto final)",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc19"
+      "id": "ihc-m2-fc19",
+      "visual": {
+        "type": "image",
+        "title": "Espectro de Fidelidade de Protótipos",
+        "src": "./assets/ihc/aula08-espectro-fidelidade.webp"
+      },
+      "visualPosition": "back"
     }
   ]
 }

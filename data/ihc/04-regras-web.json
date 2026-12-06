@@ -18,7 +18,13 @@
         "Na camada de persistência da aplicação, responsável por atrasar a sincronização entre agendamento e extrato consolidado."
       ],
       "answerIndex": 1,
-      "explanation": "Como o designer não está sentado ao lado do usuário, toda formação do Modelo Mental depende exclusivamente do que a Imagem do Sistema comunica no instante da ação."
+      "explanation": "Como o designer não está sentado ao lado do usuário, toda formação do Modelo Mental depende exclusivamente do que a Imagem do Sistema comunica no instante da ação.",
+      "visual": {
+        "type": "image",
+        "title": "Tríade de Modelos de Don Norman (Aula 13)",
+        "src": "./assets/ihc/aula13-modelos-norman.webp",
+        "caption": "Modelo de Projeto -> Imagem do Sistema -> Modelo Mental do Usuário."
+      }
     },
     {
       "id": "ihc-m4-q02",
@@ -66,7 +72,13 @@
         "Invertido ergonomicamente: pôs a ação frequente na zona de esforço do polegar e a ação destrutiva na zona de toque fácil."
       ],
       "answerIndex": 3,
-      "explanation": "No uso com uma mão (polegar), a parte inferior central/próxima é a Zona Verde para ações primárias; ações negativas/destrutivas devem ficar afastadas (zona difícil + confirmação)."
+      "explanation": "No uso com uma mão (polegar), a parte inferior central/próxima é a Zona Verde para ações primárias; ações negativas/destrutivas devem ficar afastadas (zona difícil + confirmação).",
+      "visual": {
+        "type": "image",
+        "title": "Mapa da Zona do Polegar — Thumb Zone (Aula 15)",
+        "src": "./assets/ihc/aula15-thumb-zone.webp",
+        "caption": "Região natural de alcance com uma mão vs. áreas de esforço no topo da tela."
+      }
     },
     {
       "id": "ihc-m4-q05",
@@ -163,6 +175,82 @@
       ],
       "answerIndex": 2,
       "explanation": "A HTA decompõe objetivos humanos em subtarefas e planos; combinada a testes rápidos em baixa fidelidade, evita codificar fluxos desalinhados da tarefa real."
+    },
+    {
+      "id": "ihc-m4-q11",
+      "code": "IHC-411",
+      "type": "multi",
+      "category": "Mobile UX",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": true,
+      "scenario": "Observe o comparativo vetorial entre o **Layout A** (versão antiga) e o **Layout B** (redesign mobile) de um aplicativo de tarefas usado com uma só mão no transporte público.",
+      "question": "Marque TODAS as melhorias de IHC, Mobile UX e Shneiderman efetivamente aplicadas no Layout B:",
+      "visual": {
+        "type": "svg",
+        "preset": "fitts-mobile-compare",
+        "title": "Comparativo Mobile — Layout A (Antigo) vs. Layout B (Redesign)",
+        "caption": "Analise posição na Thumb Zone, dimensão dos alvos e proteção contra ações destrutivas."
+      },
+      "options": [
+        "Posiciona a ação primária frequente na Zona Verde do polegar, encurtando a distância D de movimento motor.",
+        "Amplia a altura do botão principal para 48px, atendendo à recomendação tátil de 7–10mm (Material/HIG).",
+        "Remove o botão destrutivo do alcance acidental imediato, aplicando prevenção de erros (Shneiderman/Nielsen).",
+        "Elimina totalmente o uso da memória de longo prazo ao substituir qualquer rótulo textual por ícones abstratos.",
+        "Aumenta intencionalmente o índice de dificuldade da tarefa principal para estimular atenção plena do usuário."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "O **Layout B** aplica 3 fundamentos em conjunto: **Thumb Zone** (ação frequente na base), **Alvo Tátil >= 44–48px** (Lei de Fitts para a polpa do dedo) e **Prevenção de Erros** (retirando 'APAGAR TUDO' do caminho do polegar)."
+    },
+    {
+      "id": "ihc-m4-q12",
+      "code": "IHC-412",
+      "type": "single",
+      "category": "Web / RIA",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "scenario": "Analise o código JavaScript de uma aplicação SPA (RIA) que salva uma tarefa via AJAX com atualização otimista da interface.",
+      "question": "Qual par de correções resolve simultaneamente a quebra de acessibilidade dinâmica (Aula 16) e a falha de segurança da Optimistic UI?",
+      "visual": {
+        "type": "code",
+        "title": "task-actions.js — Atualização Assíncrona em SPA",
+        "lang": "JavaScript",
+        "code": "async function concluirTarefa(id) {\n  marcarNaTelaComoConcluida(id); // Optimistic UI\n  document.getElementById('toast').textContent = 'Tarefa concluída!';\n  const res = await fetch('/api/tasks/' + id, { method: 'POST' });\n  if (!res.ok) console.log('Falha 500 ao salvar');\n}"
+      },
+      "options": [
+        "Adicionar aria-live=\"polite\" na região do toast para leitores de tela e reverter o estado visual com alerta claro quando !res.ok.",
+        "Substituir fetch por recarregamento completo da página com location.reload() e remover qualquer aviso textual de sucesso.",
+        "Ocultar o toast via display:none após 50ms para evitar poluição visual e registrar a exceção apenas no localStorage.",
+        "Bloquear o botão Voltar do navegador durante a chamada assíncrona e desabilitar todos os atalhos de teclado da página."
+      ],
+      "answerIndex": 0,
+      "explanation": "Em RIAs acessíveis, atualizações parciais no DOM exigem **WAI-ARIA (`aria-live`)** para serem anunciadas a usuários cegos; e toda **Optimistic UI** exige **rollback visual + mensagem de erro acionável** caso o servidor rejeite a mutação (evitando falso estado positivo no Golfo da Avaliação)."
+    },
+    {
+      "id": "ihc-m4-q13",
+      "code": "IHC-413",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Tríade de Norman",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Avalie a relação entre as asserções sobre a Tríade de Norman e o uso de metáforas de interface:",
+      "assertions": {
+        "first": "O projetista consegue transferir seu **Modelo de Projeto** diretamente para a mente do usuário sempre que disponibiliza um manual PDF detalhado na aba de ajuda.",
+        "second": "Na prática cotidiana de uso, a **Imagem do Sistema** (interface visível, microcopy, ícones e feedbacks) é a única ponte efetiva que molda o **Modelo Mental** do usuário durante a interação."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A **Asserção I é FALSA** (usuários raramente leem manuais longos e o designer não está presente para explicar a tela); a **Asserção II é VERDADEIRA** (toda comunicação real ocorre via Imagem do Sistema)."
     }
   ],
   "flashcards": [
@@ -182,7 +270,13 @@
       "front": "Qual é a única ponte de contato entre o Modelo de Projeto (do designer) e o Modelo Mental do Usuário na tríade de Norman?",
       "back": "A **Imagem do Sistema** (interface, aparência, microcopy e respostas do sistema).",
       "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
-      "id": "ihc-m4-fc03"
+      "id": "ihc-m4-fc03",
+      "visual": {
+        "type": "image",
+        "title": "Tríade de Norman — Modelo de Projeto, Imagem do Sistema e Modelo Mental",
+        "src": "./assets/ihc/aula13-modelos-norman.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Qual o principal risco ao usar uma metáfora de interface de forma literal demais?",
@@ -242,7 +336,13 @@
       "front": "Na **Zona do Polegar (*Thumb Zone*)**, onde devem ficar as ações frequentes e onde devem ficar as ações destrutivas (ex.: excluir)?",
       "back": "- **Ações frequentes / navegação principal:** **Zona Verde** (parte inferior, alcance natural do polegar).\n- **Ações negativas / destrutivas:** **Zona Vermelha** (cantos superiores de difícil acesso, evitando toques acidentais).",
       "tag": "Regras de Design Mobile (Aula 15)",
-      "id": "ihc-m4-fc13"
+      "id": "ihc-m4-fc13",
+      "visual": {
+        "type": "image",
+        "title": "Mapa da Zona do Polegar (Thumb Zone)",
+        "src": "./assets/ihc/aula15-thumb-zone.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Como os princípios gráficos recomendam agrupar campos de formulário em telas pequenas sem causar poluição visual?",

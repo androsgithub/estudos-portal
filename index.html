@@ -217,8 +217,24 @@
     </div>
   </div>
 
+  <!-- Image Zoom Lightbox Modal -->
+  <div id="imgLightboxModal" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+    <div class="lightbox-content">
+      <div class="lightbox-head">
+        <span id="lightboxCaption" class="lightbox-title"></span>
+        <button id="btnCloseLightbox" class="icon-btn" aria-label="Fechar ampliação">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
   <script src="./tools/fsrs.js"></script>
   <script src="./tools/supabase-sync.js"></script>
+  <script src="./tools/visuals.js"></script>
   <script src="./tools/app.js"></script>
 </body>
 </html>

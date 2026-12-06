@@ -90,7 +90,7 @@ html, body {
 }
 
 .mobile-only {
-  display: none;
+  display: none !important;
 }
 
 /* Lucide SVG Sizing Helpers */
@@ -724,7 +724,7 @@ svg.lucide {
 
 .jira-table th {
   text-align: left;
-  padding: 11px 16px;
+  padding: 10px 12px;
   background: var(--bg-surface);
   color: var(--text-muted);
   font-size: 11px;
@@ -735,9 +735,37 @@ svg.lucide {
 }
 
 .jira-table td {
-  padding: 12px 16px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
+}
+
+.col-nowrap {
+  white-space: nowrap;
+}
+
+.progress-mini-wrap {
+  width: 84px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.progress-mini-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--brand-blue);
+  transition: width 0.25s ease;
+}
+
+.progress-mini-bar.high {
+  background: #1f845a;
+}
+
+.progress-mini-bar.mid {
+  background: #d97706;
 }
 
 .jira-table tr:last-child td {
@@ -872,6 +900,364 @@ svg.lucide {
   background: var(--loz-err-bg);
 }
 
+.option-row.missed-answer {
+  border: 1.5px dashed #1f845a;
+  background: var(--bg-surface);
+}
+
+.option-row:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.option-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: transparent;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.option-check svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+
+.option-row.selected .option-check,
+.option-row.correct-answer .option-check {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #fff;
+}
+
+.option-row.correct-answer .option-check {
+  background: #1f845a;
+  border-color: #1f845a;
+}
+
+.option-row.wrong-choice .option-check {
+  background: #ae2e24;
+  border-color: #ae2e24;
+  color: #fff;
+}
+
+.option-tag {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.option-tag-missed {
+  background: var(--loz-rev-bg);
+  color: var(--loz-rev-fg);
+}
+
+/* ==========================================================================
+   Visuals, Charts, Complex Question Blocks (Case / Assertion / Multi) & Lightbox
+   ========================================================================== */
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.visual-card {
+  margin: 12px 0 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-charts-grid .visual-card {
+  margin: 0;
+}
+
+.visual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.visual-svg-wrap {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-card);
+}
+
+.visual-svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.visual-image-card {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.visual-img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  margin: 12px auto;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.visual-img:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-md);
+}
+
+.visual-caption {
+  padding: 8px 14px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+}
+
+.visual-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.case-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand-blue);
+  border-radius: 8px;
+  padding: 12px 15px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.case-box-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin-bottom: 5px;
+}
+
+.assertion-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+}
+
+.assertion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.assertion-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  border-radius: 5px;
+  background: var(--bg-selected);
+  color: var(--brand-blue);
+  font-weight: 800;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.assertion-because {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.assertion-because::before,
+.assertion-because::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.multi-hint-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  background: var(--bg-selected);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.multi-hint-banner svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+
+/* Rich Text (Markdown & Math in Flashcards / Explanations) */
+.rich-text p {
+  margin: 0 0 8px;
+}
+.rich-text p:last-child {
+  margin-bottom: 0;
+}
+.rich-list {
+  margin: 6px 0 8px;
+  padding-left: 20px;
+}
+.rich-list li {
+  margin-bottom: 4px;
+}
+.inline-code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.rich-mark {
+  background: var(--loz-rev-bg);
+  color: var(--loz-rev-fg);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.math-block {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 12px;
+  margin: 8px 0;
+  border-radius: 7px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  text-align: center;
+  overflow-x: auto;
+}
+.math-inline {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-weight: 600;
+  font-size: 0.95em;
+  color: var(--brand-blue);
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 18, 36, 0.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 120;
+  padding: 18px;
+}
+
+.lightbox-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  max-width: min(94vw, 1100px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+}
+
+.lightbox-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+
+.lightbox-body {
+  padding: 14px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-page);
+}
+
+.lightbox-body img {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Shared Overlay Backdrop (used for mobile sidebar + overlay drawer <1360px) */
+.mobile-overlay {
+  position: fixed;
+  inset: 56px 0 0 0;
+  background: rgba(9, 30, 66, 0.46);
+  backdrop-filter: blur(1.5px);
+  z-index: 55;
+}
+
 .score-banner {
   background: var(--bg-card);
   border: 2px solid var(--brand-blue);
@@ -944,10 +1330,9 @@ svg.lucide {
   margin-top: 22px;
   padding-top: 20px;
   border-top: 1px dashed var(--border-strong);
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--text-main);
-  line-height: 1.6;
-  white-space: pre-line;
+  line-height: 1.62;
 }
 
 .fc-hint-row {
@@ -1199,6 +1584,44 @@ svg.lucide {
 }
 
 /* ==========================================================================
+   LAPTOP / MEDIUM DESKTOP BREAKPOINTS (861px – 1359px)
+   Previne compressão da coluna central quando o Drawer abre e evita overflow na tabela
+   ========================================================================== */
+@media (max-width: 1359px) and (min-width: 861px) {
+  .detail-drawer {
+    position: fixed;
+    right: 0;
+    top: 56px;
+    bottom: 0;
+    height: auto;
+    width: min(460px, 92vw);
+    z-index: 65;
+  }
+}
+
+@media (max-width: 1260px) and (min-width: 861px) {
+  .sidebar {
+    width: 236px;
+  }
+
+  .main-workspace {
+    padding: 22px 20px 72px;
+  }
+
+  .jira-table th,
+  .jira-table td {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .dashboard-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    MOBILE & TABLET PORTRAIT BREAKPOINT (< 860px)
    ========================================================================== */
 @media (max-width: 860px) {
@@ -1207,7 +1630,15 @@ svg.lucide {
   }
 
   .mobile-only {
-    display: inline-flex;
+    display: inline-flex !important;
+  }
+
+  .sidebar-mobile-head.mobile-only {
+    display: flex !important;
+  }
+
+  .mobile-bottom-nav.mobile-only {
+    display: grid !important;
   }
 
   .topbar {
@@ -1229,11 +1660,7 @@ svg.lucide {
 
   /* Backdrop escuro ao abrir Sidebar ou Drawer no celular */
   .mobile-overlay {
-    position: fixed;
-    inset: 54px 0 0 0;
-    background: rgba(9, 30, 66, 0.5);
-    backdrop-filter: blur(1.5px);
-    z-index: 55;
+    top: 54px;
   }
 
   .sidebar {

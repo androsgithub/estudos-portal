@@ -32,10 +32,17 @@
     loggedInView: document.getElementById("loggedInView"),
     userEmailDisplay: document.getElementById("userEmailDisplay"),
     authFeedback: document.getElementById("authFeedback"),
+    imgLightboxModal: document.getElementById("imgLightboxModal"),
+    lightboxImg: document.getElementById("lightboxImg"),
+    lightboxCaption: document.getElementById("lightboxCaption"),
   };
 
   function isMobileViewport() {
     return window.innerWidth <= 860;
+  }
+
+  function isDrawerOverlayViewport() {
+    return window.innerWidth < 1360;
   }
 
   function refreshIcons(root) {
@@ -55,6 +62,92 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function prettifyMath(raw) {
+    return raw
+      .replace(/\\cdot/g, " · ")
+      .replace(/\\times/g, " × ")
+      .replace(/\\log_2/g, "log₂")
+      .replace(/\\log_\{2\}/g, "log₂")
+      .replace(/\\le/g, "≤")
+      .replace(/\\ge/g, "≥")
+      .replace(/\\neq/g, "≠")
+      .replace(/\\approx/g, "≈")
+      .replace(/\\to|\\rightarrow/g, "→")
+      .replace(/\\leftrightarrow/g, "↔")
+      .replace(/\\pm/g, "±")
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1) / ($2)")
+      .replace(/\\text\{([^}]+)\}/g, "$1")
+      .replace(/\\_/g, "_")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function formatInlineMarkdown(escapedText) {
+    let html = escapedText;
+    // Display math $$...$$
+    html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `<div class="math-block">${prettifyMath(m)}</div>`);
+    // Inline math $...$
+    html = html.replace(/\$([^$\n]+?)\$/g, (_, m) => `<span class="math-inline">${prettifyMath(m)}</span>`);
+    // Inline code `...`
+    html = html.replace(/`([^`\n]+?)`/g, '<code class="inline-code">$1</code>');
+    // Highlight ==...==
+    html = html.replace(/==([^=\n]+?)==/g, '<mark class="rich-mark">$1</mark>');
+    // Bold **...**
+    html = html.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+    // Italic *...* (only when not surrounded by spaces)
+    html = html.replace(/(^|[\s(])\*([^*\n]+?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>");
+    return html;
+  }
+
+  function renderRichText(str) {
+    if (!str) return "";
+    const escaped = escapeHtml(str);
+    const lines = escaped.split(/\r?\n/);
+    const out = [];
+    let inList = false;
+
+    for (const rawLine of lines) {
+      const trimmed = rawLine.trim();
+      if (/^[-•]\s+/.test(trimmed)) {
+        if (!inList) {
+          out.push('<ul class="rich-list">');
+          inList = true;
+        }
+        out.push(`<li>${formatInlineMarkdown(trimmed.replace(/^[-•]\s+/, ""))}</li>`);
+      } else {
+        if (inList) {
+          out.push("</ul>");
+          inList = false;
+        }
+        if (trimmed === "") {
+          continue;
+        }
+        out.push(`<p>${formatInlineMarkdown(trimmed)}</p>`);
+      }
+    }
+    if (inList) out.push("</ul>");
+    return `<div class="rich-text">${out.join("")}</div>`;
+  }
+
+  function renderVisualSafe(visual) {
+    if (!visual || !window.StudyVisuals) return "";
+    return window.StudyVisuals.renderVisual(visual);
+  }
+
+  function openLightbox(src, caption) {
+    if (!els.imgLightboxModal || !els.lightboxImg) return;
+    els.lightboxImg.src = src;
+    els.lightboxImg.alt = caption || "Visualização ampliada";
+    els.lightboxCaption.textContent = caption || "Visualização ampliada";
+    els.imgLightboxModal.classList.remove("hidden");
+    refreshIcons();
+  }
+
+  function closeLightbox() {
+    if (!els.imgLightboxModal) return;
+    els.imgLightboxModal.classList.add("hidden");
   }
 
   function statusLozenge(status) {
@@ -78,13 +171,17 @@
   }
 
   function syncMobileOverlay() {
-    if (!isMobileViewport()) {
-      els.mobileOverlay.classList.add("hidden");
-      return;
-    }
     const sidebarOpen = !els.sidebar.classList.contains("collapsed");
     const drawerOpen = !els.detailDrawer.classList.contains("hidden");
-    els.mobileOverlay.classList.toggle("hidden", !sidebarOpen && !drawerOpen);
+    if (isMobileViewport()) {
+      els.mobileOverlay.classList.toggle("hidden", !sidebarOpen && !drawerOpen);
+      return;
+    }
+    if (isDrawerOverlayViewport()) {
+      els.mobileOverlay.classList.toggle("hidden", !drawerOpen);
+      return;
+    }
+    els.mobileOverlay.classList.add("hidden");
   }
 
   function closeMobileNavigation() {
@@ -271,6 +368,8 @@
     let totalQuestions = 0;
     let totalCards = 0;
     let dueCards = 0;
+    let newCards = 0;
+    let scheduledCards = 0;
     const rows = [];
 
     for (const subj of catalog.subjects) {
@@ -281,7 +380,15 @@
         totalQuestions += qCount;
         totalCards += cCount;
         for (const fc of data.flashcards) {
-          if (window.FSRS.isDue(st.flashcards[fc.id])) dueCards++;
+          const fcState = st.flashcards[fc.id];
+          if (!fcState) {
+            newCards++;
+            dueCards++;
+          } else if (window.FSRS.isDue(fcState)) {
+            dueCards++;
+          } else {
+            scheduledCards++;
+          }
         }
         const meta = st.modules[mod.key] || {
           status: "todo",
@@ -302,6 +409,57 @@
     const errCount = Object.values(st.mastery).filter((m) => m.needs_review).length;
     const doneMods = rows.filter((r) => r.meta.status === "done").length;
 
+    const moduleChartHtml = window.StudyVisuals
+      ? window.StudyVisuals.renderBarChart({
+          title: "Domínio por Módulo (Melhor Nota)",
+          subtitle: "Meta de aprovação ≥ 80%",
+          unit: "%",
+          targetLine: 80,
+          items: rows.map(({ mod, meta }) => {
+            const pct = meta.best_score_pct != null ? Math.round(meta.best_score_pct) : 0;
+            const color =
+              pct >= 80 ? "#1f845a" : pct >= 60 ? "#d97706" : pct > 0 ? "var(--brand-blue)" : "var(--border-strong)";
+            return {
+              label: mod.code,
+              sub: meta.attempts_count ? `${meta.attempts_count}x` : "novo",
+              value: pct,
+              color,
+            };
+          }),
+        })
+      : "";
+
+    let secondaryChartHtml = "";
+    if (window.StudyVisuals) {
+      if (attempts.length >= 2) {
+        const recent = attempts.slice(0, 8).reverse();
+        secondaryChartHtml = window.StudyVisuals.renderLineChart({
+          title: "Evolução das Notas (Últimas Baterias)",
+          subtitle: "Percentual de acerto por tentativa",
+          yUnit: "%",
+          yMax: 100,
+          points: recent.map((a, i) => ({
+            x: `#${i + 1}`,
+            y: Math.round(Number(a.score_pct || 0)),
+          })),
+        });
+      } else {
+        const reviewedDue = Math.max(0, dueCards - newCards);
+        secondaryChartHtml = window.StudyVisuals.renderBarChart({
+          title: "Distribuição FSRS dos Flashcards",
+          subtitle: `${totalCards} cartões no banco`,
+          unit: "",
+          items: [
+            { label: "Novos", sub: "1ª revisão", value: newCards, color: "var(--brand-blue)" },
+            { label: "Vencidos", sub: "revisar hoje", value: reviewedDue, color: "#d97706" },
+            { label: "Agendados", sub: "futuro", value: scheduledCards, color: "#1f845a" },
+          ],
+        });
+      }
+    }
+
+    const nextRecommended = rows.find((r) => r.meta.status !== "done") || rows[0];
+
     setWorkspaceHtml(`
       <div class="breadcrumbs">
         <i data-lucide="home"></i>
@@ -315,15 +473,16 @@
           <h1>Painel de Progresso e Retenção</h1>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a href="#view=mixed" class="btn btn-primary">
-            <i data-lucide="shuffle"></i>
-            <span>Gerar Simulado Misto</span>
-          </a>
           ${
             errCount > 0
               ? `<a href="#view=errors" class="btn btn-danger-subtle">
                   <i data-lucide="target"></i>
                   <span>Revisar ${errCount} Erro(s)</span>
+                 </a>`
+              : nextRecommended
+              ? `<a href="#module=${encodeURIComponent(nextRecommended.mod.key)}&tab=quiz" class="btn btn-subtle">
+                  <i data-lucide="play-circle"></i>
+                  <span>Continuar ${escapeHtml(nextRecommended.mod.code)}</span>
                  </a>`
               : ""
           }
@@ -365,6 +524,11 @@
         </div>
       </div>
 
+      <div class="dashboard-charts-grid">
+        ${moduleChartHtml}
+        ${secondaryChartHtml}
+      </div>
+
       <div class="dashboard-ultrawide-split">
         <div>
           <h3 style="margin: 6px 0 12px; display:flex; align-items:center; gap:8px;">
@@ -377,21 +541,24 @@
             <table class="jira-table">
               <thead>
                 <tr>
-                  <th style="width:42px;">Fav</th>
+                  <th style="width:40px;">Fav</th>
                   <th>Chave</th>
                   <th>Matéria / Submatéria</th>
                   <th>Status</th>
                   <th>Itens</th>
-                  <th>Última / Melhor Nota</th>
+                  <th>Nota</th>
                   <th>Ações</th>
                 </tr>
               </thead>
               <tbody>
                 ${rows
                   .map(({ subj, mod, qCount, cCount, meta }) => {
+                    const bestPct = meta.best_score_pct != null ? Math.round(meta.best_score_pct) : 0;
+                    const barCls = bestPct >= 80 ? "high" : bestPct >= 60 ? "mid" : "";
                     const scoreTxt =
                       meta.last_score_pct != null
-                        ? `<strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> <span class="muted-xs">(máx ${(meta.best_score_pct / 10).toFixed(1)})</span>`
+                        ? `<div><strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> <span class="muted-xs">(máx ${(meta.best_score_pct / 10).toFixed(1)})</span></div>
+                           <div class="progress-mini-wrap"><div class="progress-mini-bar ${barCls}" style="width:${bestPct}%"></div></div>`
                         : `<span class="muted-xs">Sem nota</span>`;
                     return `
                     <tr data-goto-mod="${escapeHtml(mod.key)}">
@@ -400,12 +567,12 @@
                           <i data-lucide="star"></i>
                         </button>
                       </td>
-                      <td><span class="issue-key">${escapeHtml(mod.code)}</span></td>
+                      <td class="col-nowrap"><span class="issue-key">${escapeHtml(mod.code)}</span></td>
                       <td>
                         <div style="font-weight:600;">${escapeHtml(mod.title)}</div>
                         <div class="muted-xs">${escapeHtml(subj.title)}</div>
                       </td>
-                      <td data-stop-row="1">
+                      <td data-stop-row="1" class="col-nowrap">
                         <select class="status-select" data-status-mod="${escapeHtml(mod.key)}">
                           <option value="todo" ${meta.status === "todo" ? "selected" : ""}>TO DO</option>
                           <option value="in_progress" ${meta.status === "in_progress" ? "selected" : ""}>IN PROGRESS</option>
@@ -413,12 +580,12 @@
                           <option value="done" ${meta.status === "done" ? "selected" : ""}>DOMINADO</option>
                         </select>
                       </td>
-                      <td class="muted-xs">${qCount} Q • ${cCount} FC</td>
-                      <td>${scoreTxt}</td>
-                      <td data-stop-row="1" style="white-space:nowrap;">
+                      <td class="muted-xs col-nowrap">${qCount} Q • ${cCount} FC</td>
+                      <td class="col-nowrap">${scoreTxt}</td>
+                      <td data-stop-row="1" class="col-nowrap">
                         <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="btn btn-primary btn-sm">
                           <i data-lucide="file-question"></i>
-                          <span>Questionário</span>
+                          <span>Quiz</span>
                         </a>
                         <a href="#module=${encodeURIComponent(mod.key)}&tab=flashcards" class="btn btn-subtle btn-sm">
                           <i data-lucide="layers"></i>
@@ -636,7 +803,43 @@
     }
   }
 
+  function isMultiQuestion(q) {
+    return q.type === "multi" || Array.isArray(q.answerIndices);
+  }
+
+  function getExpectedIndices(q) {
+    if (isMultiQuestion(q)) {
+      return (q.answerIndices || []).slice().sort((a, b) => a - b);
+    }
+    return [q.answerIndex];
+  }
+
+  function isQuestionCorrect(q, chosen) {
+    const exp = getExpectedIndices(q);
+    if (isMultiQuestion(q)) {
+      if (!Array.isArray(chosen) || chosen.length !== exp.length) return false;
+      return exp.every((idx) => chosen.includes(idx));
+    }
+    return chosen === q.answerIndex;
+  }
+
   function shuffleQuestionOptions(q) {
+    if (q.keepOptionOrder) {
+      return Object.assign({}, q);
+    }
+    if (isMultiQuestion(q)) {
+      const expSet = new Set(q.answerIndices || []);
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: expSet.has(idx) }));
+      const mixed = shuffleArray(indexed);
+      const newIndices = [];
+      mixed.forEach((x, idx) => {
+        if (x.isCorrect) newIndices.push(idx);
+      });
+      return Object.assign({}, q, {
+        options: mixed.map((x) => x.text),
+        answerIndices: newIndices,
+      });
+    }
     const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answerIndex }));
     const mixed = shuffleArray(indexed);
     return Object.assign({}, q, {
@@ -751,17 +954,61 @@
                  </div>`
               : qs
                   .map((q, idx) => {
+                    const isMulti = isMultiQuestion(q);
                     const chosen = activeQuizSession.selections[q.id];
                     const isSub = activeQuizSession.submitted;
-                    const isCorrect = isSub && chosen === q.answerIndex;
+                    const isCorrect = isSub && isQuestionCorrect(q, chosen);
                     const cardCls = isSub ? (isCorrect ? "graded-correct" : "graded-wrong") : "";
+                    const expSet = new Set(getExpectedIndices(q));
+                    const chosenSet = new Set(Array.isArray(chosen) ? chosen : chosen != null ? [chosen] : []);
+                    const suppressCatPill =
+                      q.interleaving && (q.category || "").trim().toLowerCase() === "interleaving";
+
+                    const typePill = isMulti
+                      ? `<span class="lozenge lozenge-todo"><i data-lucide="check-square"></i> MÚLTIPLA SELEÇÃO</span>`
+                      : q.type === "assertion_reason"
+                      ? `<span class="lozenge lozenge-todo"><i data-lucide="scale"></i> ASSERÇÃO–RAZÃO</span>`
+                      : "";
+
+                    const scenarioHtml = q.scenario
+                      ? `<div class="case-box">
+                          <div class="case-box-label"><i data-lucide="briefcase" style="width:13px;height:13px;"></i><span>Cenário / Estudo de Caso</span></div>
+                          ${renderRichText(q.scenario)}
+                         </div>`
+                      : "";
+
+                    const visualHtml = renderVisualSafe(q.visual);
+
+                    const assertionsHtml =
+                      q.assertions && q.assertions.first && q.assertions.second
+                        ? `<div class="assertion-box">
+                            <div class="assertion-item">
+                              <span class="assertion-num">I</span>
+                              <div>${renderRichText(q.assertions.first)}</div>
+                            </div>
+                            <div class="assertion-because">PORQUE</div>
+                            <div class="assertion-item">
+                              <span class="assertion-num">II</span>
+                              <div>${renderRichText(q.assertions.second)}</div>
+                            </div>
+                           </div>`
+                        : "";
+
+                    const multiBanner = isMulti
+                      ? `<div class="multi-hint-banner"><i data-lucide="list-checks"></i><span>Marque TODAS as alternativas verdadeiras (acerto integral)</span></div>`
+                      : "";
 
                     return `
                     <div class="question-card ${cardCls}" id="qcard-${escapeHtml(q.id)}">
                       <div class="q-meta">
                         <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
                           <span class="issue-key">${escapeHtml(q.code || `Q-${idx + 1}`)}</span>
-                          <span class="lozenge lozenge-prog">${escapeHtml(q.category || "Conceitual")}</span>
+                          ${
+                            !suppressCatPill
+                              ? `<span class="lozenge lozenge-prog">${escapeHtml(q.category || "Conceitual")}</span>`
+                              : ""
+                          }
+                          ${typePill}
                           ${
                             q.interleaving
                               ? `<span class="lozenge lozenge-rev"><i data-lucide="git-merge"></i> INTERLEAVING</span>`
@@ -777,21 +1024,40 @@
                             : ""
                         }
                       </div>
+                      ${scenarioHtml}
                       <div class="q-prompt">${idx + 1}. ${escapeHtml(q.question)}</div>
-                      <div class="options-list">
+                      ${visualHtml}
+                      ${assertionsHtml}
+                      ${multiBanner}
+                      <div class="options-list" role="${isMulti ? "group" : "radiogroup"}">
                         ${q.options
                           .map((opt, oIdx) => {
+                            const isSelected = chosenSet.has(oIdx);
+                            const isExp = expSet.has(oIdx);
                             let rowCls = "";
-                            if (!isSub && chosen === oIdx) rowCls = "selected";
+                            let tagHtml = "";
+                            if (!isSub && isSelected) rowCls = "selected";
                             if (isSub) {
-                              if (oIdx === q.answerIndex) rowCls = "correct-answer";
-                              else if (chosen === oIdx && chosen !== q.answerIndex) rowCls = "wrong-choice";
+                              if (isMulti) {
+                                if (isExp && isSelected) rowCls = "correct-answer";
+                                else if (isExp && !isSelected) {
+                                  rowCls = "missed-answer";
+                                  tagHtml = `<span class="option-tag option-tag-missed">FALTOU MARCAR</span>`;
+                                } else if (!isExp && isSelected) rowCls = "wrong-choice";
+                              } else {
+                                if (isExp) rowCls = "correct-answer";
+                                else if (isSelected && !isExp) rowCls = "wrong-choice";
+                              }
                             }
                             const letter = String.fromCharCode(65 + oIdx);
+                            const indicator = isMulti
+                              ? `<span class="option-check"><i data-lucide="check"></i></span>`
+                              : `<span class="option-letter">${letter}</span>`;
                             return `
-                              <div class="option-row ${rowCls}" data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
-                                <span class="option-letter">${letter}</span>
+                              <div class="option-row ${rowCls}" role="${isMulti ? "checkbox" : "radio"}" aria-checked="${isSelected ? "true" : "false"}" tabindex="0" data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
+                                ${indicator}
                                 <span>${escapeHtml(opt)}</span>
+                                ${tagHtml}
                               </div>`;
                           })
                           .join("")}
@@ -835,15 +1101,37 @@
         rebuildPool();
       });
 
+      function handleOptionActivate(row) {
+        const qObj = qs.find((x) => x.id === row.dataset.qid);
+        if (!qObj) return;
+        if (activeQuizSession.submitted) {
+          openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id]);
+          return;
+        }
+        const oIdx = Number(row.dataset.oidx);
+        if (isMultiQuestion(qObj)) {
+          const cur = Array.isArray(activeQuizSession.selections[qObj.id])
+            ? activeQuizSession.selections[qObj.id].slice()
+            : [];
+          const pos = cur.indexOf(oIdx);
+          if (pos >= 0) cur.splice(pos, 1);
+          else cur.push(oIdx);
+          cur.sort((a, b) => a - b);
+          if (cur.length === 0) delete activeQuizSession.selections[qObj.id];
+          else activeQuizSession.selections[qObj.id] = cur;
+        } else {
+          activeQuizSession.selections[qObj.id] = oIdx;
+        }
+        drawQuiz();
+      }
+
       container.querySelectorAll(".option-row").forEach((row) => {
-        row.addEventListener("click", () => {
-          if (activeQuizSession.submitted) {
-            const qObj = qs.find((x) => x.id === row.dataset.qid);
-            if (qObj) openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id]);
-            return;
+        row.addEventListener("click", () => handleOptionActivate(row));
+        row.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleOptionActivate(row);
           }
-          activeQuizSession.selections[row.dataset.qid] = Number(row.dataset.oidx);
-          drawQuiz();
         });
       });
 
@@ -864,14 +1152,14 @@
         const durSec = Math.max(1, Math.round((Date.now() - activeQuizSession.startedAt) / 1000));
         let correct = 0;
         const detailed = qs.map((q) => {
-          const chosen = activeQuizSession.selections[q.id] ?? -1;
-          const isOk = chosen === q.answerIndex;
+          const chosen = activeQuizSession.selections[q.id];
+          const isOk = isQuestionCorrect(q, chosen);
           if (isOk) correct++;
           return {
             question_id: q.id,
             module_key: q.module_key,
-            chosen_index: chosen,
-            correct_index: q.answerIndex,
+            chosen_index: isMultiQuestion(q) ? (Array.isArray(chosen) ? chosen.join(",") : "") : chosen ?? -1,
+            correct_index: isMultiQuestion(q) ? getExpectedIndices(q).join(",") : q.answerIndex,
             is_correct: isOk,
           };
         });
@@ -898,8 +1186,8 @@
         renderSidebar();
         window.scrollTo({ top: 0, behavior: "smooth" });
 
-        const firstWrong = qs.find((q) => (activeQuizSession.selections[q.id] ?? -1) !== q.answerIndex);
-        if (firstWrong && !isMobileViewport()) {
+        const firstWrong = qs.find((q) => !isQuestionCorrect(q, activeQuizSession.selections[q.id]));
+        if (firstWrong && !isDrawerOverlayViewport()) {
           openQuestionDrawer(firstWrong, activeQuizSession.selections[firstWrong.id]);
         }
       });
@@ -921,9 +1209,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Drawer Lateral Direito / Bottom Sheet Mobile
+     Drawer Lateral Direito / Overlay (<1360px) / Bottom Sheet Mobile
      ------------------------------------------------------------------------ */
-  function openQuestionDrawer(q, chosenIdx) {
+  function openQuestionDrawer(q, chosenVal) {
     const mast = window.StudyStore.getState().mastery[q.id];
     els.drawerKey.textContent = q.code || q.id;
 
@@ -935,33 +1223,55 @@
       els.drawerStatusPill.textContent = "NOVA";
     }
 
-    const correctLetter = String.fromCharCode(65 + q.answerIndex);
-    const chosenText =
-      chosenIdx != null && chosenIdx >= 0
-        ? `${String.fromCharCode(65 + chosenIdx)}) ${escapeHtml(q.options[chosenIdx])}`
-        : "Não respondida nesta sessão";
+    const fromActiveSession = chosenVal !== undefined;
+    const isMulti = isMultiQuestion(q);
+    const expIndices = getExpectedIndices(q);
+
+    const correctHtml = expIndices
+      .map((idx) => {
+        const prefix = fromActiveSession && !isMulti ? `${String.fromCharCode(65 + idx)}) ` : isMulti ? "• " : "";
+        return `<div style="margin-bottom:4px;">${prefix}${escapeHtml(q.options[idx])}</div>`;
+      })
+      .join("");
+
+    let chosenHtml = "";
+    if (fromActiveSession) {
+      if (isMulti) {
+        chosenHtml =
+          Array.isArray(chosenVal) && chosenVal.length > 0
+            ? chosenVal.map((i) => `<div>• ${escapeHtml(q.options[i])}</div>`).join("")
+            : "Nenhuma opção marcada nesta sessão";
+      } else {
+        chosenHtml =
+          chosenVal != null && chosenVal >= 0
+            ? `${String.fromCharCode(65 + chosenVal)}) ${escapeHtml(q.options[chosenVal])}`
+            : "Não respondida nesta sessão";
+      }
+    }
+
+    const drawerVisualHtml = renderVisualSafe(q.explanationVisual || q.visual);
 
     els.drawerBody.innerHTML = `
-      <div style="font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:14px;">
+      <div style="font-size:15px;font-weight:700;line-height:1.5;margin-bottom:14px;">
         ${escapeHtml(q.question)}
       </div>
 
       <div style="margin-bottom:12px;">
         <div class="muted-xs" style="display:flex;align-items:center;gap:5px;font-weight:700;">
           <i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--loz-done-fg);"></i>
-          <span>ALTERNATIVA CORRETA</span>
+          <span>${isMulti ? "ALTERNATIVAS CORRETAS" : "RESPOSTA CORRETA"}</span>
         </div>
-        <div style="margin-top:5px;padding:10px 12px;border-radius:7px;background:var(--loz-done-bg);color:var(--loz-done-fg);font-weight:600;">
-          ${correctLetter}) ${escapeHtml(q.options[q.answerIndex])}
+        <div style="margin-top:5px;padding:10px 12px;border-radius:7px;background:var(--loz-done-bg);color:var(--loz-done-fg);font-weight:600;font-size:13.5px;">
+          ${correctHtml}
         </div>
       </div>
 
       ${
-        chosenIdx !== undefined
+        fromActiveSession
           ? `
         <div style="margin-bottom:12px;">
           <div class="muted-xs" style="font-weight:700;">SUA MARCAÇÃO</div>
-          <div style="margin-top:4px;font-size:13.5px;">${chosenText}</div>
+          <div style="margin-top:4px;font-size:13.5px;">${chosenHtml}</div>
         </div>`
           : ""
       }
@@ -971,8 +1281,10 @@
           <i data-lucide="lightbulb" style="color:var(--brand-blue);"></i>
           <span>Raciocínio & Explicação Científica</span>
         </div>
-        <div style="font-size:13.5px;line-height:1.6;">${escapeHtml(q.explanation)}</div>
+        <div style="font-size:13.5px;line-height:1.6;">${renderRichText(q.explanation)}</div>
       </div>
+
+      ${drawerVisualHtml}
 
       ${
         q.concept
@@ -1069,10 +1381,14 @@
                     <span class="issue-key">${escapeHtml(curCard.id.toUpperCase())}</span>
                     <span class="lozenge lozenge-prog">${escapeHtml(curCard.tag || "Conceito Atômico")}</span>
                   </div>
-                  <div class="fc-front">${escapeHtml(curCard.front)}</div>
+                  <div class="fc-front">${renderRichText(curCard.front)}</div>
+                  ${curCard.visual && curCard.visualPosition === "front" ? renderVisualSafe(curCard.visual) : ""}
                   ${
                     activeFcSession.flipped
-                      ? `<div class="fc-back">${escapeHtml(curCard.back)}</div>`
+                      ? `<div class="fc-back">
+                          ${renderRichText(curCard.back)}
+                          ${curCard.visual && curCard.visualPosition !== "front" ? renderVisualSafe(curCard.visual) : ""}
+                         </div>`
                       : ""
                   }
                 </div>
@@ -1135,7 +1451,8 @@
         drawFc();
       });
 
-      document.getElementById("fcFlipBox")?.addEventListener("click", () => {
+      document.getElementById("fcFlipBox")?.addEventListener("click", (e) => {
+        if (e.target.closest(".zoomable-img")) return;
         if (!activeFcSession.flipped) {
           activeFcSession.flipped = true;
           drawFc();
@@ -1417,9 +1734,27 @@
     });
 
     els.mobileOverlay?.addEventListener("click", () => {
-      els.sidebar.classList.add("collapsed");
+      if (isMobileViewport()) {
+        els.sidebar.classList.add("collapsed");
+      }
       els.detailDrawer.classList.add("hidden");
       syncMobileOverlay();
+    });
+
+    // Click delegado em imagens ampliáveis (Lightbox)
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest(".zoomable-img");
+      if (!img) return;
+      e.stopPropagation();
+      const card = img.closest(".visual-card");
+      const title = card?.querySelector(".visual-head strong")?.textContent || img.alt || "";
+      const caption = card?.querySelector(".visual-caption")?.textContent || "";
+      openLightbox(img.src, caption ? `${title} — ${caption}` : title);
+    });
+
+    document.getElementById("btnCloseLightbox")?.addEventListener("click", closeLightbox);
+    els.imgLightboxModal?.addEventListener("click", (e) => {
+      if (e.target === els.imgLightboxModal) closeLightbox();
     });
 
     document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
@@ -1461,6 +1796,7 @@
     window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
       if (e.key === "Escape") {
+        closeLightbox();
         closeDrawer();
         closeMobileNavigation();
         els.authModal.classList.add("hidden");

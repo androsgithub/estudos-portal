@@ -18,7 +18,13 @@
         "A afirmação falha, pois otimizações de algoritmos de busca modificam diretamente o contato físico ergonômico dos periféricos."
       ],
       "answerIndex": 1,
-      "explanation": "Interface é o meio de contato, mas Interação é o diálogo completo (ação -> tempo de resposta -> interpretação). Cair de 8s para 80ms (<100ms) elimina a ruptura de atenção e fecha o Golfo da Avaliação instantaneamente."
+      "explanation": "Interface é o meio de contato, mas Interação é o diálogo completo (ação -> tempo de resposta -> interpretação). Cair de 8s para 80ms (<100ms) elimina a ruptura de atenção e fecha o Golfo da Avaliação instantaneamente.",
+      "explanationVisual": {
+        "type": "image",
+        "title": "Interseção entre IHC, Fatores Humanos, UI e UX (Dan Saffer — Aula 01)",
+        "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp",
+        "caption": "IHC e Fatores Humanos sustentam tecnicamente o Interaction Design e o UX Design."
+      }
     },
     {
       "id": "ihc-m1-q02",
@@ -66,7 +72,13 @@
         "O efeito de pós-imagem cromática neutraliza alertas de erro quando o usuário mantém fixação prolongada sobre botões escuros."
       ],
       "answerIndex": 0,
-      "explanation": "Nossa fóvea enxerga detalhes nítidos em apenas ~2 graus do campo visual. Alertas estáticos longe do ponto de foco caem na periferia de baixa resolução espacial (Change Blindness)."
+      "explanation": "Nossa fóvea enxerga detalhes nítidos em apenas ~2 graus do campo visual. Alertas estáticos longe do ponto de foco caem na periferia de baixa resolução espacial (Change Blindness).",
+      "visual": {
+        "type": "svg",
+        "preset": "foveal-vision-screen",
+        "title": "Diagrama de Campo Visual: Fóvea (~2°) vs. Visão Periférica",
+        "caption": "Observe a distância angular entre o clique em Salvar e o alerta estático no topo direito."
+      }
     },
     {
       "id": "ihc-m1-q05",
@@ -82,7 +94,13 @@
         "Restringir o uso de cores semânticas aos modais de confirmação final, mantendo os campos de entrada neutros durante a edição."
       ],
       "answerIndex": 2,
-      "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1)."
+      "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1).",
+      "visual": {
+        "type": "image",
+        "title": "Semáforo acessível com redundância de forma e posição (Aula 01)",
+        "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
+        "caption": "Sinalização que combina cor, forma geométrica e posição fixa para usuários daltônicos."
+      }
     },
     {
       "id": "ihc-m1-q06",
@@ -98,7 +116,13 @@
         "Conflito de mapeamento natural entre a direção do movimento do cursor e a hierarquia de pastas exibida pelo navegador."
       ],
       "answerIndex": 1,
-      "explanation": "Quando o usuário executa a ação mas não consegue avaliar se funcionou, se está carregando ou se falhou, abriu-se o Golfo da Avaliação."
+      "explanation": "Quando o usuário executa a ação mas não consegue avaliar se funcionou, se está carregando ou se falhou, abriu-se o Golfo da Avaliação.",
+      "explanationVisual": {
+        "type": "svg",
+        "preset": "norman-gulfs-diagram",
+        "title": "Os Dois Abismos da Interação de Don Norman",
+        "caption": "O Golfo da Execução conecta Intenção -> Ação; o Golfo da Avaliação conecta Estado -> Interpretação."
+      }
     },
     {
       "id": "ihc-m1-q07",
@@ -114,7 +138,13 @@
         "Porque ações destrutivas exigem menor distância angular para permanecerem dentro da região de acuidade foveal imediata."
       ],
       "answerIndex": 0,
-      "explanation": "Em ações destrutivas irreversíveis aplicamos 'atrito intencional': afastar espacialmente (D alto), reduzir destaque visual e exigir confirmação/reversão."
+      "explanation": "Em ações destrutivas irreversíveis aplicamos 'atrito intencional': afastar espacialmente (D alto), reduzir destaque visual e exigir confirmação/reversão.",
+      "visual": {
+        "type": "svg",
+        "preset": "fitts-mobile-compare",
+        "title": "Comparativo da Lei de Fitts em Ações Frequentes vs. Destrutivas",
+        "caption": "Compare a distância D e largura W dos alvos no Layout A versus o Layout B."
+      }
     },
     {
       "id": "ihc-m1-q08",
@@ -163,6 +193,114 @@
       ],
       "answerIndex": 0,
       "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes)."
+    },
+    {
+      "id": "ihc-m1-q11",
+      "code": "IHC-111",
+      "type": "multi",
+      "category": "Auditoria Visual",
+      "concept": "Affordance e Significantes",
+      "interleaving": false,
+      "scenario": "Você recebeu o mockup abaixo de uma tela de transferência bancária antes de ir para desenvolvimento. Faça uma auditoria técnica considerando **Gestalt**, **Acessibilidade (WCAG)** e **Significantes de Norman**.",
+      "question": "Inspecione a tela de checkout abaixo e marque TODAS as violações reais de IHC presentes no layout:",
+      "visual": {
+        "type": "svg",
+        "preset": "ui-flaw-checkout",
+        "title": "Mockup para Auditoria Visual — Tela de Transferência Bancária",
+        "caption": "Analise rótulos, espaçamento entre campos, cores semânticas e destaque dos botões."
+      },
+      "options": [
+        "O rótulo do segundo campo está espacialmente mais próximo do campo anterior, quebrando a Lei da Proximidade da Gestalt.",
+        "A validação utiliza apenas bordas vermelha e verde sem ícone ou texto explicativo, falhando para pessoas com daltonismo.",
+        "O botão destrutivo recebe enorme saliência visual em cor positiva enquanto a ação principal carece de significante claro.",
+        "O cabeçalho emprega contraste excessivo entre fundo e título principal, causando ofuscamento imediato na região foveal.",
+        "A tela exige digitação de seis campos obrigatórios simultâneos, superando a capacidade máxima da memória sensorial icônica."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "O mockup reúne **3 violações clássicas**:\n- **Gestalt (Proximidade):** 'Montante Fiduciário' está colado no input superior, gerando associação errada.\n- **Acessibilidade (Cor isolada + Contraste 2.1:1):** erro/sucesso só por borda colorida e texto cinza ilegível.\n- **Significantes & Atrito:** 'efetivar pacs.008' parece texto morto, enquanto 'ENCERRAR MINHA CONTA' é um botão verde gigante chamativo."
+    },
+    {
+      "id": "ihc-m1-q12",
+      "code": "IHC-112",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Fatores Humanos",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "Analise o slide de agrupamento visual de formulário e avalie a relação entre as duas asserções:",
+      "visual": {
+        "type": "image",
+        "title": "Agrupamento Gestalt em Formulário de Cadastro (Aula 04)",
+        "src": "./assets/ihc/aula04-agrupamento-gestalt-formulario.webp",
+        "caption": "Separação espacial de campos relacionados em blocos semânticos."
+      },
+      "assertions": {
+        "first": "Agrupar campos relacionados por proximidade espacial e espaço em branco reduz a **Carga Cognitiva Extrínseca** durante o preenchimento de formulários extensos.",
+        "second": "A **Memória de Trabalho** humana opera com capacidade reduzida (~4±1 *chunks*), e o agrupamento visual permite que o cérebro processe conjuntos coesos de campos como poucos blocos semânticos em vez de dezenas de itens isolados."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ambas as asserções são verdadeiras e a II justifica diretamente a I: o princípio da **Proximidade da Gestalt** transforma uma lista dispersa de campos em poucos *chunks* organizados, poupando a memória de trabalho."
+    },
+    {
+      "id": "ihc-m1-q13",
+      "code": "IHC-113",
+      "type": "single",
+      "category": "Psicofísica",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": false,
+      "scenario": "Um time de produto mediu em laboratório o tempo médio de apontamento (**MT**) para alcançar um botão de confirmação conforme aumentava o **Índice de Dificuldade** $ID = \\log_2(1 + D/W)$.",
+      "question": "Com base no gráfico empírico da Lei de Fitts abaixo, qual decisão de redesign entrega o maior ganho de velocidade motora no ponto crítico (ID = 5)?",
+      "visual": {
+        "type": "chart",
+        "chartType": "line",
+        "title": "Tempo Médio de Movimento (ms) × Índice de Dificuldade (bits)",
+        "subtitle": "Lei de Fitts: MT = a + b · ID",
+        "xLabel": "Índice de Dificuldade (ID = log₂(1 + D/W))",
+        "yUnit": "ms",
+        "yMax": 900,
+        "highlightIndex": 4,
+        "points": [
+          {
+            "x": "ID 1",
+            "y": 240
+          },
+          {
+            "x": "ID 2",
+            "y": 380
+          },
+          {
+            "x": "ID 3",
+            "y": 520
+          },
+          {
+            "x": "ID 4",
+            "y": 660
+          },
+          {
+            "x": "ID 5",
+            "y": 800
+          }
+        ]
+      },
+      "options": [
+        "Dobrar a largura efetiva do botão e aproximá-lo do foco atual, reduzindo a razão D/W e deslocando o alvo para menor ID.",
+        "Manter a posição original no canto oposto da tela e aplicar cor vermelha saturada para eliminar a etapa de ajuste fino.",
+        "Substituir o botão único por três submenus em cascata na mesma distância para dividir o tempo motor em trajetos menores.",
+        "Diminuir a área clicável em metade do tamanho atual para evitar que o cursor ultrapasse o centro geométrico do botão."
+      ],
+      "answerIndex": 0,
+      "explanation": "Como a relação entre **MT** e **ID** é linear ($MT = a + b \\cdot \\log_2(1 + D/W)$), reduzir a distância $D$ e aumentar a largura $W$ derruba o índice de dificuldade de 5 bits para ~2–3 bits, economizando centenas de milissegundos por ação."
     }
   ],
   "flashcards": [
@@ -188,7 +326,14 @@
       "front": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, [ ... ] — é [ ... ].",
       "back": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, NÃO é culpa do usuário — é falha de design/projeto.  (Chave: NÃO é culpa do usuário, falha de design/projeto)",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc04"
+      "id": "ihc-m1-fc04",
+      "visual": {
+        "type": "image",
+        "title": "Falha de design no encaixe físico (Aula 01)",
+        "src": "./assets/ihc/aula01-falha-design-conector.webp",
+        "caption": "Quando o projeto não impõe restrições claras, o erro é de design, não do usuário."
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Qual decreto brasileiro citado na Aula 01 tornou obrigatória por lei a acessibilidade em portais públicos na internet (complementado depois pela LBI Lei 13.146/2015)?",
@@ -200,7 +345,13 @@
       "front": "No diagrama de Dan Saffer visto no fim da Aula 01, qual campo amplo engloba *Interaction Design*, *Visual Design (UI)*, *Information Architecture* e *parte de HCI + Human Factors*?",
       "back": "**User Experience Design (UX Design)**.",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc06"
+      "id": "ihc-m1-fc06",
+      "visual": {
+        "type": "image",
+        "title": "Diagrama de Dan Saffer — IHC, UI e UX",
+        "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Affordance vs. Significante (Don Norman)",
@@ -212,7 +363,13 @@
       "front": "Golfo da Execução",
       "back": "Distância entre a **intenção/meta do usuário** e descobrir **quais ações realizar** na interface para alcançá-la.",
       "tag": "Princípios de Design e Golfos de Norman",
-      "id": "ihc-m1-fc08"
+      "id": "ihc-m1-fc08",
+      "visual": {
+        "type": "image",
+        "title": "Golfos da Execução e Avaliação (Aula 05)",
+        "src": "./assets/ihc/aula05-golfos-norman.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Golfo da Avaliação",
@@ -236,7 +393,13 @@
       "front": "Qual o limite aproximado da **Memória de Trabalho** humana ativa segundo a psicologia cognitiva moderna (Cowan)?",
       "back": "Cerca de **4 ± 1 blocos (*chunks*)** de informação simultâneos (decaindo rapidamente se houver distração).",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc12"
+      "id": "ihc-m1-fc12",
+      "visual": {
+        "type": "image",
+        "title": "Modelo do Processador Humano (Card, Moran & Newell — Aula 04)",
+        "src": "./assets/ihc/aula04-mpih-card-moran-newell.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Na Teoria da Carga Cognitiva, a carga [ ... ] vem da dificuldade natural do domínio, enquanto a carga [ ... ] é o desperdício mental causado por uma interface confusa ou mal estruturada.",
@@ -254,7 +417,13 @@
       "front": "Por que nunca devemos sinalizar erro ou status em UI usando **apenas cor** (ex.: borda vermelha vs. verde)?",
       "back": "Porque cerca de 8% dos homens possuem **daltonismo** (além de usuários em telas monocromáticas/sol forte); exige-se **codificação redundante** (cor + ícone + texto).",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc15"
+      "id": "ihc-m1-fc15",
+      "visual": {
+        "type": "image",
+        "title": "Semáforo com redundância de forma para daltonismo",
+        "src": "./assets/ihc/aula01-semaforo-daltonismo.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Qual é a equação de Shannon para a **Lei de Fitts** e o que significam $D$ e $W$?",

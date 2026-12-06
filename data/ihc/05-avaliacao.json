@@ -34,7 +34,45 @@
         "A legislação de qualidade de software determina número ímpar de auditores para aprovar lançamentos por votação simples."
       ],
       "answerIndex": 0,
-      "explanation": "Avaliar sozinho primeiro evita ancoragem/pensamento de grupo, e a faixa de 3–5 especialistas captura a grande maioria dos problemas com ótimo custo-benefício."
+      "explanation": "Avaliar sozinho primeiro evita ancoragem/pensamento de grupo, e a faixa de 3–5 especialistas captura a grande maioria dos problemas com ótimo custo-benefício.",
+      "visual": {
+        "type": "chart",
+        "chartType": "line",
+        "title": "Curva de Descoberta de Problemas × Número de Avaliadores (Nielsen)",
+        "subtitle": "Ponto de equilíbrio custo-benefício em 3–5 avaliadores",
+        "xLabel": "Quantidade de Avaliadores Independentes",
+        "yUnit": "%",
+        "yMax": 100,
+        "highlightIndex": 2,
+        "points": [
+          {
+            "x": "1 aval.",
+            "y": 31
+          },
+          {
+            "x": "3 aval.",
+            "y": 65
+          },
+          {
+            "x": "5 aval.",
+            "y": 77
+          },
+          {
+            "x": "10 aval.",
+            "y": 88
+          },
+          {
+            "x": "15 aval.",
+            "y": 92
+          }
+        ]
+      },
+      "explanationVisual": {
+        "type": "image",
+        "title": "Slide Original — Curva de Avaliadores de Jakob Nielsen (Aula 20)",
+        "src": "./assets/ihc/aula20-curva-avaliadores.webp",
+        "caption": "Após 5 avaliadores, o ganho marginal cai drasticamente enquanto o custo continua subindo."
+      }
     },
     {
       "id": "ihc-m5-q03",
@@ -114,7 +152,13 @@
         "X recebe severidade 1 (cosmético sem impacto funcional); Y recebe severidade 4 (catástrofe bloqueante sem contorno)."
       ],
       "answerIndex": 3,
-      "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4)."
+      "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4).",
+      "visual": {
+        "type": "image",
+        "title": "Escala de Graus de Severidade 0–4 de Nielsen (Aula 20)",
+        "src": "./assets/ihc/aula20-escala-severidade.webp",
+        "caption": "Combinação de Frequência, Impacto e Persistência define a prioridade de correção."
+      }
     },
     {
       "id": "ihc-m5-q08",
@@ -163,6 +207,103 @@
       ],
       "answerIndex": 0,
       "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes."
+    },
+    {
+      "id": "ihc-m5-q11",
+      "code": "IHC-511",
+      "type": "multi",
+      "category": "Inspeção Heurística",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": true,
+      "scenario": "Você está conduzindo uma **Avaliação Heurística** independente da tela de liquidação bancária abaixo antes de consolidar o relatório com os demais avaliadores.",
+      "question": "Marque TODAS as Heurísticas de Nielsen claramente violadas neste mockup:",
+      "visual": {
+        "type": "svg",
+        "preset": "ui-flaw-checkout",
+        "title": "Tela Submetida à Inspeção Heurística",
+        "caption": "Avalie linguagem técnica, padrões de cor de ação destrutiva e risco de clique acidental."
+      },
+      "options": [
+        "H2 (Compatibilidade com o mundo real): usa jargões internos como 'pacs.008' e 'DictKey EndToEnd' em vez da linguagem do cliente.",
+        "H4 (Consistência e padrões): aplica verde positivo ao botão destrutivo de encerrar conta e omite aparência clicável na ação principal.",
+        "H5 (Prevenção de erros): coloca uma ação irreversível gigante no centro do fluxo normal de pagamento, induzindo deslizes críticos.",
+        "H7 (Flexibilidade e eficiência): oferece atalhos avançados ocultos demais para especialistas em liquidação interbancária.",
+        "H10 (Ajuda e documentação): viola a obrigatoriedade legal de exibir um tutorial em vídeo incorporado acima de cada campo."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "O mockup exemplifica violações severas de **H2** (jargão ISO-20022/pacs.008), **H4** (quebra total do padrão cromático e de botões) e **H5** (convite visual a um erro catastrófico de encerramento de conta)."
+    },
+    {
+      "id": "ihc-m5-q12",
+      "code": "IHC-512",
+      "type": "single",
+      "category": "Estratégia UX",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "scenario": "Uma empresa tem orçamento para pagar exatamente **15 sessões de avaliação** antes de lançar seu aplicativo. O gerente sugere gastar todas as 15 de uma só vez na versão final.",
+      "question": "Observando o retorno decrescente no gráfico abaixo, qual alocação dos mesmos 15 recursos entrega drasticamente melhor qualidade de interface?",
+      "visual": {
+        "type": "chart",
+        "chartType": "bar",
+        "title": "Ganho Marginal de Novos Problemas Encontrados por Lote (%)",
+        "subtitle": "Mesmo orçamento total de 15 avaliações",
+        "unit": "%",
+        "items": [
+          {
+            "label": "Aval. 1–5",
+            "sub": "1º bloco (5)",
+            "value": 77,
+            "color": "#1f845a"
+          },
+          {
+            "label": "Aval. 6–10",
+            "sub": "2º bloco (+5)",
+            "value": 11,
+            "color": "#d97706"
+          },
+          {
+            "label": "Aval. 11–15",
+            "sub": "3º bloco (+5)",
+            "value": 4,
+            "color": "#ae2e24"
+          }
+        ]
+      },
+      "options": [
+        "Realizar 3 rodadas iterativas de 5 avaliadores com correções entre elas, capturando novos problemas após cada redesign.",
+        "Concentrar os 15 avaliadores em uma única bateria somativa na véspera do lançamento para atingir 92% de cobertura estática.",
+        "Substituir os 15 avaliadores por apenas 1 especialista trabalhando por 15 dias seguidos no mesmo protótipo congelado.",
+        "Reunir os 15 avaliadores na mesma sala desde o minuto zero para que votem coletivamente cada defeito encontrado."
+      ],
+      "answerIndex": 0,
+      "explanation": "Como os avaliadores 6 a 15 na mesma versão rendem apenas +15% adicionais (com muita duplicação), dividir o orçamento em **3 ciclos iterativos de 5** permite corrigir os 77% iniciais e validar se as correções introduziram novos problemas."
+    },
+    {
+      "id": "ihc-m5-q13",
+      "code": "IHC-513",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Protocolo Teste",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre protocolos de verbalização em Testes Empíricos de Usabilidade:",
+      "assertions": {
+        "first": "O protocolo **Think Aloud simultâneo** é a escolha ideal quando o objetivo principal do experimento é aferir com rigor quantitativo o tempo exato de conclusão de uma tarefa.",
+        "second": "Verbalizar pensamentos durante a execução impõe carga cognitiva adicional e desacelera a ação natural do usuário, tornando o **Think Aloud retrospectivo** mais adequado para benchmarks de tempo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A **Asserção I é FALSA** (o simultâneo distorce métricas puras de tempo justamente pela sobrecarga da fala); a **Asserção II é VERDADEIRA** (no modo retrospectivo, o participante executa em ritmo natural e comenta assistindo à gravação depois)."
     }
   ],
   "flashcards": [
@@ -200,7 +341,13 @@
       "front": "Na Avaliação Heurística, qual é a **faixa ideal de avaliadores** independentes e quanto ela descobre aproximadamente?",
       "back": "De **3 a 5 avaliadores** (descobrindo cerca de **75%** dos problemas na curva de Nielsen, antes do platô de retornos decrescentes).",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc06"
+      "id": "ihc-m5-fc06",
+      "visual": {
+        "type": "image",
+        "title": "Curva de Avaliadores de Nielsen (Aula 20)",
+        "src": "./assets/ihc/aula20-curva-avaliadores.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "**H1 — Visibilidade do status do sistema**",
@@ -272,7 +419,13 @@
       "front": "Na escala de severidade de Nielsen, o que diferencia o nível **3** do nível **4**?",
       "back": "**3 = Problema grave** (correção de alta prioridade); **4 = Catástrofe de usabilidade** (correção imperativa antes de lançar o produto).",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc18"
+      "id": "ihc-m5-fc18",
+      "visual": {
+        "type": "image",
+        "title": "Graus de Severidade 0–4 de Nielsen",
+        "src": "./assets/ihc/aula20-escala-severidade.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Confiabilidade vs. Validade em Testes de Usabilidade?",

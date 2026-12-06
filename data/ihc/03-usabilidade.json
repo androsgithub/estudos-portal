@@ -34,7 +34,13 @@
         "Na confiabilidade técnica da aceitabilidade prática, dado o desconforto gerado por falhas intermitentes de reconhecimento."
       ],
       "answerIndex": 0,
-      "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social)."
+      "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social).",
+      "visual": {
+        "type": "image",
+        "title": "Árvore de Aceitabilidade do Sistema — Jakob Nielsen (Aula 12)",
+        "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
+        "caption": "Decomposição entre Aceitabilidade Social e Aceitabilidade Prática (Utilidade + Usabilidade)."
+      }
     },
     {
       "id": "ihc-m3-q03",
@@ -66,7 +72,13 @@
         "Perceptível pelo baixo contraste, Operável pela falta de teclado e Robusto pela ausência de semântica e estados assistivos."
       ],
       "answerIndex": 3,
-      "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez."
+      "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez.",
+      "visual": {
+        "type": "svg",
+        "preset": "wcag-contrast-audit",
+        "title": "Auditoria Visual de Razão de Contraste WCAG (AA vs. AAA)",
+        "caption": "Compare a legibilidade e aprovação de #999, #767676 e #595959 sobre fundo branco."
+      }
     },
     {
       "id": "ihc-m3-q05",
@@ -163,6 +175,104 @@
       ],
       "answerIndex": 2,
       "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia."
+    },
+    {
+      "id": "ihc-m3-q11",
+      "code": "IHC-311",
+      "type": "multi",
+      "category": "Auditoria Código WCAG",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "scenario": "Você está fazendo revisão de Pull Request de um formulário de pagamento web antes do deploy. Inspecione o trecho HTML/CSS abaixo à luz da **WCAG 2.1 Nível AA (POUR)**.",
+      "question": "Marque TODAS as falhas reais de acessibilidade presentes no código abaixo:",
+      "visual": {
+        "type": "code",
+        "title": "checkout-form.html — Trecho para Auditoria WCAG",
+        "lang": "HTML / CSS",
+        "code": "<div class=\"field\">\n  <input type=\"text\" placeholder=\"Digite seu CPF\" style=\"border: 2px solid red;\" />\n  <span style=\"color: #999999; background: #ffffff;\">Campo obrigatório</span>\n</div>\n<div class=\"submit-btn\" onclick=\"pagar()\">Confirmar Pagamento</div>"
+      },
+      "options": [
+        "O controle de envio usa <div> clicável sem foco de teclado nem papel semântico de botão, ferindo Operável e Robusto.",
+        "O texto auxiliar em #999999 sobre #ffffff possui contraste de 2,85:1, reprovando o mínimo de 4,5:1 do pilar Perceptível.",
+        "O campo carece de <label> associado e sinaliza erro apenas com borda vermelha muda, prejudicando leitores e daltônicos.",
+        "O atributo placeholder é proibido pela especificação WCAG em qualquer campo de texto voltado a dados numéricos.",
+        "O uso de classe CSS com hífen em submit-btn impede a árvore de acessibilidade de calcular a área mínima de toque."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "O trecho quebra 3 pilares **POUR** simultaneamente:\n- **Operável / Robusto:** `<div onclick>` não recebe foco via `Tab`, não dispara com `Enter`/`Espaço` e não anuncia `role=\"button\"` (use `<button type=\"submit\">`).\n- **Perceptível:** `#999` em `#FFF` dá **2.85:1** (< 4.5:1 AA) e erro apenas por borda vermelha viola WCAG 1.4.1.\n- **Compreensível / Robusto:** `<input>` sem `<label for>` vinculado deixa o usuário de leitor de tela sem contexto ao focar o campo."
+    },
+    {
+      "id": "ihc-m3-q12",
+      "code": "IHC-312",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Acessibilidade",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Avalie as asserções sobre validadores automatizados de acessibilidade e conformidade WCAG:",
+      "assertions": {
+        "first": "Obter pontuação máxima ('0 erros') em scanners automáticos como Lighthouse ou Google Accessibility Scanner **não garante** conformidade integral com o nível WCAG AA.",
+        "second": "Ferramentas automatizadas verificam regras objetivas no código (como ausência de atributo `alt` ou contraste estático), mas não conseguem julgar se a descrição do `alt` faz sentido semântico nem se a ordem lógica de navegação por teclado apoia a tarefa real."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ambas são verdadeiras e a II justifica perfeitamente a I: testes automáticos são indispensáveis como filtro rápido, mas precisam ser complementados por inspeção manual por teclado e leitores de tela reais (NVDA/VoiceOver)."
+    },
+    {
+      "id": "ihc-m3-q13",
+      "code": "IHC-313",
+      "type": "single",
+      "category": "Métricas ISO",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "scenario": "Um laboratório comparou 3 protótipos de emissão de nota fiscal com 12 usuários reais medindo **Eficácia (% de conclusão sem ajuda)** conforme a ISO 9241-11.",
+      "question": "Analisando o gráfico de Eficácia abaixo e sabendo que a Versão B tem tempo médio 20% maior que a Versão A mas reduz erros críticos em 70%, qual conclusão é tecnicamente correta?",
+      "visual": {
+        "type": "chart",
+        "chartType": "bar",
+        "title": "Eficácia — Taxa de Conclusão sem Ajuda por Protótipo (%)",
+        "subtitle": "Meta ISO 9241-11 de liberação: ≥ 85%",
+        "unit": "%",
+        "targetLine": 85,
+        "items": [
+          {
+            "label": "Versão A",
+            "sub": "42s • 9 erros",
+            "value": 58,
+            "color": "#ae2e24"
+          },
+          {
+            "label": "Versão B",
+            "sub": "51s • 2 erros",
+            "value": 92,
+            "color": "#1f845a"
+          },
+          {
+            "label": "Versão C",
+            "sub": "68s • 4 erros",
+            "value": 75,
+            "color": "#d97706"
+          }
+        ]
+      },
+      "options": [
+        "A Versão B supera a meta de eficácia com baixa taxa de erros, sendo preferível a uma versão rápida que falha na tarefa.",
+        "A Versão A deve ser aprovada imediatamente, pois o menor tempo em segundos garante máxima eficiência mesmo sem concluir.",
+        "A Versão C apresenta a melhor relação entre velocidade e aprendizado, pois permanece abaixo da meta com menos atalhos.",
+        "Nenhuma conclusão é válida, visto que eficácia e taxa de erros não fazem parte das dimensões previstas na ISO 9241-11."
+      ],
+      "answerIndex": 0,
+      "explanation": "Não existe eficiência real sem eficácia: concluir errado em 42 segundos (58% de sucesso na Versão A) fracassa no objetivo do usuário. A **Versão B (92% de conclusão e apenas 2 erros)** atinge a meta com folga."
     }
   ],
   "flashcards": [
@@ -218,7 +328,13 @@
       "front": "Razão de contraste mínima na WCAG Nível AA para texto normal vs. texto grande",
       "back": "Texto normal: **4.5:1** · Texto grande (ou componentes de UI): **3.0:1**.",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc09"
+      "id": "ihc-m3-fc09",
+      "visual": {
+        "type": "svg",
+        "preset": "wcag-contrast-audit",
+        "title": "Referência Visual de Contraste WCAG"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Razão de contraste mínima na WCAG Nível AAA para texto normal vs. texto grande",
@@ -242,7 +358,13 @@
       "front": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina [ ... ] e [ ... ].",
       "back": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina Aceitabilidade Social e Aceitabilidade Prática.  (Chave: Aceitabilidade Social, Aceitabilidade Prática)",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc13"
+      "id": "ihc-m3-fc13",
+      "visual": {
+        "type": "image",
+        "title": "Árvore de Aceitabilidade de Nielsen",
+        "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp"
+      },
+      "visualPosition": "back"
     },
     {
       "front": "Utilidade (*Utility*) vs. Usabilidade (*Usability*)",
