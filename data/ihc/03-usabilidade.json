@@ -1,0 +1,278 @@
+{
+  "moduleKey": "ihc/03-usabilidade",
+  "subject": "IHC",
+  "code": "IHC-03",
+  "title": "03 — Qualidade, Acessibilidade e Usabilidade",
+  "questions": [
+    {
+      "id": "ihc-m3-q01",
+      "code": "IHC-301",
+      "category": "ISO 25010",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Um app bancário tem zero bugs de back-end e criptografia perfeita, mas os clientes abandonam o PIX por não entenderem o fluxo. Qual modelo da ISO/IEC 25010 falhou?",
+      "options": [
+        "Apenas a Portabilidade interna de código.",
+        "O Modelo de Qualidade em Uso (cujo subconjunto de Usabilidade exige Eficácia, Eficiência e Satisfação em contexto real).",
+        "A conformidade sintática de banco de dados SQL.",
+        "O protocolo TCP/IP."
+      ],
+      "answerIndex": 1,
+      "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha."
+    },
+    {
+      "id": "ihc-m3-q02",
+      "code": "IHC-302",
+      "category": "Nielsen",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Um caixa biométrico tem 99,9% de precisão e é super rápido, mas os clientes recusam usá-lo por desconforto com privacidade e vigilância. Na Árvore de Nielsen, onde falhou?",
+      "options": [
+        "Na Eficiência de CPU.",
+        "Na Aceitabilidade Social (mesmo possuindo alta Aceitabilidade Prática/Usabilidade técnica).",
+        "Na Memorabilidade de ícones.",
+        "No contraste WCAG AAA."
+      ],
+      "answerIndex": 1,
+      "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social)."
+    },
+    {
+      "id": "ihc-m3-q03",
+      "code": "IHC-303",
+      "category": "Nielsen",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Dentro de Usefulness (Aceitabilidade Prática), qual a diferença exata entre Utilidade (Utility) e Usabilidade (Usability)?",
+      "options": [
+        "São palavras idênticas usadas apenas em países diferentes.",
+        "Utilidade verifica SE o sistema faz o que é necessário (funcionalidades certas); Usabilidade verifica QUÃO BEM os usuários conseguem usar essas funcionalidades.",
+        "Utilidade mede apenas beleza visual; Usabilidade mede preço da assinatura.",
+        "Usabilidade refere-se ao servidor e Utilidade refere-se ao mouse."
+      ],
+      "answerIndex": 1,
+      "explanation": "Não adianta uma interface fácil de clicar se falta a função que resolve o problema (baixa Utilidade), nem ter todas as funções se ninguém consegue operá-las (baixa Usabilidade)."
+    },
+    {
+      "id": "ihc-m3-q04",
+      "code": "IHC-304",
+      "category": "WCAG POUR",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Um menu customizado feito só com <div> sem suporte a Tab/Teclado, sem atributos ARIA para leitores de tela e texto #999 sobre #FFF viola quais pilares POUR da WCAG?",
+      "options": [
+        "Nenhum, desde que funcione no Chrome com mouse.",
+        "Perceptível (baixo contraste ~2.8:1), Operável (inacessível via teclado) e Robusto (sem semântica/ARIA para tecnologias assistivas).",
+        "Apenas o pilar Financeiro.",
+        "Apenas o nível opcional AAA de animação."
+      ],
+      "answerIndex": 1,
+      "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez."
+    },
+    {
+      "id": "ihc-m3-q05",
+      "code": "IHC-305",
+      "category": "Métricas ISO",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Em um teste, 10 usuários usaram o sistema por 5 min cada (50 min totais) cometendo 15 erros ao todo. Qual a Frequência de Erros (X = A/T) e por que um scanner estático não mede isso?",
+      "options": [
+        "X = 3,0 erros/min; scanners medem isso automaticamente.",
+        "X = 0,3 erros/min (quanto mais perto de 0, melhor); scanners estáticos só checam código/contraste, não observam erros humanos de tarefa no tempo.",
+        "X = 50 erros; quanto maior X, melhor a usabilidade.",
+        "X = 0,0 erros/min."
+      ],
+      "answerIndex": 1,
+      "explanation": "X = 15 / 50 = 0,3 erros por minuto. Métricas de Qualidade em Uso exigem observar execução real de tarefas, algo fora do alcance de analisadores estáticos de DOM."
+    },
+    {
+      "id": "ihc-m3-q06",
+      "code": "IHC-306",
+      "category": "Design Systems",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "Como ferramentas como Figma ou VS Code conciliam Facilidade de Aprendizagem (novatos) com alta Eficiência (power users que usam 8h/dia)?",
+      "options": [
+        "Criando dois softwares separados com nomes diferentes.",
+        "Removendo todos os menus visuais e forçando todos a lerem documentação.",
+        "Combinando Progressive Disclosure (interface inicial limpa e compreensível) com aceleradores opcionais (atalhos e Command Palette Ctrl+K).",
+        "Limitando o número total de funcionalidades a 4 botões."
+      ],
+      "answerIndex": 2,
+      "explanation": "Progressive Disclosure protege o novato da sobrecarga inicial, enquanto atalhos e paletas de comando entregam velocidade máxima ao especialista."
+    },
+    {
+      "id": "ihc-m3-q07",
+      "code": "IHC-307",
+      "category": "Slogans Nielsen",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Um PM decide colocar 12 botões secundários na barra principal dizendo: 'Se ficar confuso, colocamos um botão de Ajuda explicando'. Quais slogans de Nielsen refutam essa ideia?",
+      "options": [
+        "'Mais é sempre melhor' e 'O usuário lê todo o manual'.",
+        "'Menos é mais' (excesso de opções degrada a localização do essencial) e 'Help não ajuda' (documentação não conserta interface confusa).",
+        "'Designers são iguais aos usuários'.",
+        "'Códigos de erro numéricos educam o cliente'."
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada item extra compete pela atenção visual de todos os elementos importantes ('Menos é mais'), e usuários querem concluir sua tarefa, não estudar manuais ('Help não ajuda')."
+    },
+    {
+      "id": "ihc-m3-q08",
+      "code": "IHC-308",
+      "category": "Acessibilidade",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "O site passou com '0 erros' em um validador automático de acessibilidade, e o time declarou 100% de conformidade WCAG AA. Por que isso é falso?",
+      "options": [
+        "Porque validadores automáticos sempre erram contas matemáticas de RGB.",
+        "Porque ferramentas automáticas checam apenas ~30–40% das regras (sintaxe), não avaliando se um alt='foto1.jpg' faz sentido real no leitor de tela ou se a ordem de Tab é lógica.",
+        "Porque o nível AA não existe na WCAG.",
+        "Porque sites em português não podem usar WAI-ARIA."
+      ],
+      "answerIndex": 1,
+      "explanation": "Presença de atributo não significa qualidade semântica: validar navegação real por teclado e compreensão com leitor de tela (NVDA/VoiceOver) exige inspeção humana."
+    },
+    {
+      "id": "ihc-m3-q09",
+      "code": "IHC-309",
+      "category": "Interleaving",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "question": "Relacione (1) uma maquininha onde ninguém sabe de que lado inserir o cartão e (2) o alerta 'Erro 0x8007232B' aos Golfos de Norman:",
+      "options": [
+        "(1) abre o Golfo da Execução por falta de Significante; (2) abre o Golfo da Avaliação por feedback técnico incompreensível.",
+        "(1) abre o Golfo da Avaliação; (2) fecha o Golfo da Execução.",
+        "Ambos são exemplos de excelente Affordance e Memorabilidade.",
+        "Nenhum dos dois tem relação com usabilidade."
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem pista visual na fenda, o usuário não sabe como agir (Execução); com código hexadecimal críptico, não consegue interpretar o que ocorreu nem como recuperar (Avaliação)."
+    },
+    {
+      "id": "ihc-m3-q10",
+      "code": "IHC-310",
+      "category": "Interleaving",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": true,
+      "question": "Por que testar um protótipo de baixa fidelidade no ciclo HCD já detecta falhas graves de Carga Cognitiva e Compreensibilidade (WCAG) antes de existir CSS?",
+      "options": [
+        "Porque o papel mede automaticamente luminância relativa sRGB.",
+        "Porque jargões obscuros, excesso de etapas e sobrecarga de escolhas nascem na arquitetura da informação e no modelo conceitual, antes da camada estética.",
+        "Porque protótipos de papel substituem testes finais em dispositivos móveis.",
+        "Porque baixa fidelidade elimina a necessidade de Personas."
+      ],
+      "answerIndex": 1,
+      "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Qual norma internacional substituiu a ISO/IEC 9126 para modelos de qualidade de software?",
+      "back": "ISO/IEC 25010 (série SQuaRE).",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc01"
+    },
+    {
+      "front": "Quais são os dois modelos principais definidos pela família ISO/IEC 25000 (SQuaRE) para qualidade de produto?",
+      "back": "Modelo de Qualidade do Produto e Modelo de Qualidade em Uso.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc02"
+    },
+    {
+      "front": "Quais são as 5 características do Modelo de Qualidade em Uso na ISO/IEC 25010?",
+      "back": "1. Eficácia (*Effectiveness*)\n2. Eficiência (*Efficiency*)\n3. Satisfação (*Satisfaction*: Usefulness, Trust, Pleasure, Comfort)\n4. Mitigação / Liberdade de risco (*Freedom from risk*)\n5. Cobertura de contexto (*Context coverage*: Context completeness, Flexibility)",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc03"
+    },
+    {
+      "front": "Na ISO/IEC 25010, a Usabilidade é definida como um subconjunto da [ ... ] composto por [ ... ].",
+      "back": "Na ISO/IEC 25010, a Usabilidade é definida como um subconjunto da Qualidade em Uso composto por eficácia, eficiência e satisfação.  (Chave: Qualidade em Uso, eficácia, eficiência e satisfação)",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc04"
+    },
+    {
+      "front": "Na divisão de medição ISO 2502n, como é calculada e interpretada a métrica de Frequência de Erros?",
+      "back": "$$X = \\frac{A}{T}$$\nOnde $A$ = número de erros feitos pelo usuário e $T$ = tempo ou número de tarefas executadas ($X \\ge 0$, quanto mais próximo de $0$, melhor).",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc05"
+    },
+    {
+      "front": "Durante a interação, quais são as 3 capacidades humanas que ficam comprometidas quando há uma barreira na interface?",
+      "back": "Habilidade motora (entrada), sentidos e percepção (saída) e capacidade cognitiva (interpretação/raciocínio).",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc06"
+    },
+    {
+      "front": "Quais são os 4 princípios fundamentais (POUR) da WCAG?",
+      "back": "Perceptível, Operável, Compreensível e Robusto.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc07"
+    },
+    {
+      "front": "Quais são os 3 níveis de conformidade testáveis dos critérios de sucesso da WCAG?",
+      "back": "Nível A (mínimo), Nível AA (padrão de mercado/legal) e Nível AAA (máximo).",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc08"
+    },
+    {
+      "front": "Razão de contraste mínima na WCAG Nível AA para texto normal vs. texto grande",
+      "back": "Texto normal: **4.5:1** · Texto grande (ou componentes de UI): **3.0:1**.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc09"
+    },
+    {
+      "front": "Razão de contraste mínima na WCAG Nível AAA para texto normal vs. texto grande",
+      "back": "Texto normal: **7.0:1** · Texto grande: **4.5:1**.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc10"
+    },
+    {
+      "front": "Qual a principal limitação apontada na Aula 11 para o Google Accessibility Scanner em aplicativos móveis?",
+      "back": "Foca principalmente deficiências visuais e motoras (rótulos, área de toque, itens clicáveis e contraste), não cobrindo adequadamente perfis cognitivos/auditivos nem validação semântica humana.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc11"
+    },
+    {
+      "front": "Cite 3 leitores de tela apresentados na Aula 11 para usuários com deficiência visual.",
+      "back": "NVDA, JAWS, Virtual Vision, Orca ou DosVox.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc12"
+    },
+    {
+      "front": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina [ ... ] e [ ... ].",
+      "back": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina Aceitabilidade Social e Aceitabilidade Prática.  (Chave: Aceitabilidade Social, Aceitabilidade Prática)",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc13"
+    },
+    {
+      "front": "Utilidade (*Utility*) vs. Usabilidade (*Usability*)",
+      "back": "Utilidade verifica se o sistema possui as funções necessárias (requisitos funcionais); Usabilidade verifica quão bem o usuário consegue operar essas funções. Juntas formam *Usefulness*.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc14"
+    },
+    {
+      "front": "Quais são os 5 atributos de Usabilidade definidos por Jakob Nielsen?",
+      "back": "1. Facilidade de aprendizagem (*Learnability*)\n2. Eficiência (*Efficiency*)\n3. Facilidade de relembrar (*Memorability*)\n4. Baixa taxa de erros (*Low error rate* + fácil recuperação)\n5. Satisfação subjetiva (*Subjective satisfaction*)",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc15"
+    },
+    {
+      "front": "Qual atributo de usabilidade de Nielsen é especialmente crítico para usuários casuais (ex.: sistema de Imposto de Renda usado uma vez por ano)?",
+      "back": "Facilidade de relembrar (*Memorability*) — o usuário precisa retomar o uso sem reaprender tudo do zero.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc16"
+    },
+    {
+      "front": "Na definição da ISO 9241-11, Usabilidade é o grau em que um produto pode ser usado por [ ... ] para atingir [ ... ] com eficácia, eficiência e satisfação em um [ ... ].",
+      "back": "Na definição da ISO 9241-11, Usabilidade é o grau em que um produto pode ser usado por usuários específicos para atingir objetivos específicos com eficácia, eficiência e satisfação em um contexto de uso específico.  (Chave: usuários específicos, objetivos específicos, contexto de uso específico)",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc17"
+    },
+    {
+      "front": "Qual é o trade-off clássico entre novatos e usuários experientes citado na Aula 12?",
+      "back": "Tutoriais e guias aumentam a *Learnability* para novatos, mas reduzem a *Eficiência* de experientes; muitos atalhos aceleram experientes, mas prejudicam a *Memorability* de usuários ocasionais.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc18"
+    }
+  ]
+}

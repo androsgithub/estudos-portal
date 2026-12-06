@@ -1,0 +1,302 @@
+{
+  "moduleKey": "ihc/05-avaliacao",
+  "subject": "IHC",
+  "code": "IHC-05",
+  "title": "05 — Avaliação Heurística e Testes de Usabilidade",
+  "questions": [
+    {
+      "id": "ihc-m5-q01",
+      "code": "IHC-501",
+      "category": "Estratégia UX",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Qual o erro estratégico de deixar toda avaliação de usabilidade para a semana anterior ao lançamento (Avaliação Somativa), ignorando avaliações formativas?",
+      "options": [
+        "Testes finais nunca geram métricas numéricas.",
+        "Falhas estruturais de fluxo e arquitetura só aparecem quando o código já está pronto, multiplicando o custo de correção frente a inspeções formativas em protótipos.",
+        "A avaliação somativa é proibida pela ISO 9241.",
+        "Usuários reais só podem testar wireframes de papel."
+      ],
+      "answerIndex": 1,
+      "explanation": "Avaliação Formativa diagnostica e guia o design *durante* a construção com baixo custo; Avaliação Somativa mede o desempenho consolidado."
+    },
+    {
+      "id": "ihc-m5-q02",
+      "code": "IHC-502",
+      "category": "Heurísticas",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Por que Jakob Nielsen recomenda de 3 a 5 avaliadores inspecionando a interface individualmente antes de se reunirem?",
+      "options": [
+        "Porque 1 único avaliador já encontra 98% dos problemas.",
+        "1 avaliador acha só ~35%; 3 a 5 avaliadores independentes cobrem ~75% dos problemas evitando viés de grupo, antes da curva entrar em retornos decrescentes.",
+        "Porque a lei exige número ímpar para votação secreta.",
+        "Para dividir as 10 heurísticas dando apenas 2 heurísticas para cada pessoa."
+      ],
+      "answerIndex": 1,
+      "explanation": "Avaliar sozinho primeiro evita ancoragem/pensamento de grupo, e a faixa de 3–5 especialistas captura a grande maioria dos problemas com ótimo custo-benefício."
+    },
+    {
+      "id": "ihc-m5-q03",
+      "code": "IHC-503",
+      "category": "Rigor Empírico",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Testar um app de aposentadoria do INSS com roteiro super padronizado em laboratório, mas usando apenas universitários de Computação de 20 anos, gera:",
+      "options": [
+        "Baixa confiabilidade e alta validade.",
+        "Alta confiabilidade (procedimento padronizado e repetível), porém BAIXA validade (amostra não representa o repertório e limites do público idoso real).",
+        "Alta validade e alta confiabilidade.",
+        "Uma Avaliação Heurística automática."
+      ],
+      "answerIndex": 1,
+      "explanation": "Confiabilidade mede consistência/repetibilidade do método; Validade mede se estamos de fato avaliando o uso real pelo público-alvo correto."
+    },
+    {
+      "id": "ihc-m5-q04",
+      "code": "IHC-504",
+      "category": "Protocolo Teste",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Quando o protocolo Think Aloud simultâneo (falar enquanto usa) DISTORCE os resultados do teste, e qual a alternativa correta?",
+      "options": [
+        "Sempre distorce testes em protótipos de papel.",
+        "Quando precisamos cronometrar com precisão o TEMPO de execução da tarefa (pois falar desacelera e adiciona carga cognitiva); resolve-se usando Think Aloud Retrospectivo sobre a gravação.",
+        "Quando o usuário assina o TCLE.",
+        "Quando há menos de 20 participantes na sala."
+      ],
+      "answerIndex": 1,
+      "explanation": "Verbalizar pensamentos altera a velocidade motora/cognitiva natural. Para métricas puras de tempo, mede-se em silêncio e comenta-se assistindo ao vídeo depois."
+    },
+    {
+      "id": "ihc-m5-q05",
+      "code": "IHC-505",
+      "category": "Heurísticas",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Ao clicar em 'Excluir conta', surge um modal: 'ERR_409: ForeignKeyConstraintViolation on subscriptions' com apenas um botão 'OK'. Quais heurísticas de Nielsen foram violadas em cheio?",
+      "options": [
+        "Apenas H10 (Ajuda e documentação).",
+        "H9 (Recuperação clara de erros em linguagem simples), H2 (Compatibilidade com o mundo real) e H5 (Prevenção de erros antes da ação inválida).",
+        "Apenas H8 (Excesso de ícones coloridos).",
+        "Nenhuma heurística foi violada."
+      ],
+      "answerIndex": 1,
+      "explanation": "O sistema expôs jargão interno do SGBD (ferindo H2 e H9), não explicou que era preciso encerrar a assinatura ativa antes (H9) nem preveniu o estado inválido (H5)."
+    },
+    {
+      "id": "ihc-m5-q06",
+      "code": "IHC-506",
+      "category": "Inspeção",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Para verificar cirurgicamente se um usuário NOVATO sem treinamento descobrirá passo a passo como realizar uma triagem de emergência por exploração, qual método de inspeção se destaca?",
+      "options": [
+        "Teste A/B de cores de marketing.",
+        "Percurso Cognitivo (Cognitive Walkthrough), aplicando suas 4 perguntas de intenção, visibilidade, associação e feedback de progresso em cada ação.",
+        "Análise exclusiva de logs Apache.",
+        "Card Sorting aberto."
+      ],
+      "answerIndex": 1,
+      "explanation": "Enquanto a Avaliação Heurística é ampla por princípios gerais, o Percurso Cognitivo foca especificamente na aprendibilidade exploratória passo a passo."
+    },
+    {
+      "id": "ihc-m5-q07",
+      "code": "IHC-507",
+      "category": "Severidade 0–4",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Problema X: logo desalinhado 4px em todas as telas. Problema Y: em 15% dos celulares, o botão 'Finalizar Compra' fica oculto sem scroll, impedindo o pedido. Quais severidades (0–4) de Nielsen aplicar?",
+      "options": [
+        "X = Severidade 4 (100% de frequência); Y = Severidade 1 (só 15% dos aparelhos).",
+        "X = Severidade 1 (Cosmético, impacto nulo na tarefa); Y = Severidade 4 (Catástrofe de usabilidade: impacto bloqueante e persistência intransponível, exigindo correção imediata).",
+        "Ambos = Severidade 0.",
+        "Ambos = Severidade 2."
+      ],
+      "answerIndex": 1,
+      "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4)."
+    },
+    {
+      "id": "ihc-m5-q08",
+      "code": "IHC-508",
+      "category": "Condução Teste",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Durante um teste de usabilidade, o participante hesita por 10 segundos e o moderador diz: 'Clique ali no ícone de engrenagem no canto direito'. Por que isso invalida a coleta daquela tarefa?",
+      "options": [
+        "Porque o moderador deveria ter pego o mouse da mão do usuário.",
+        "Porque entregou a pista de navegação (contaminando a medição de descoberta e autonomia); além disso, um Teste-Piloto prévio deve calibrar o roteiro sem interferência.",
+        "Porque testes não permitem observar a tela.",
+        "Porque o participante deveria ser repreendido pelo erro."
+      ],
+      "answerIndex": 1,
+      "explanation": "Na condução ética e válida, testamos a interface (nunca o participante), mantemos neutralidade sem guiar cliques e sempre rodamos 1–3 testes-piloto descartáveis antes."
+    },
+    {
+      "id": "ihc-m5-q09",
+      "code": "IHC-509",
+      "category": "Interleaving",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": true,
+      "question": "Num app de delivery, 'Cancelar Pedido' e 'Pagar Agora' têm 28px de altura e estão colados no topo direito sem confirmação. Quais 3 conceitos (Módulos 01, 04 e 05) explicam o desastre?",
+      "options": [
+        "Lei de Hick, Cascata e WCAG AAA.",
+        "Lei de Fitts (alvos pequenos e colados geram erro motor), Violação da Thumb Zone/48dp Mobile e Violação das Heurísticas H5/H3 de Nielsen (Severidade 3–4).",
+        "Grade de Hermann, Log de Servidor e Severidade 0.",
+        "Apenas falta de animações CSS."
+      ],
+      "answerIndex": 1,
+      "explanation": "Une a psicofísica motora (Fitts), ergonomia de alcance de uma mão no celular (Thumb Zone + Touch Target) e inspeção de prevenção/reversão de erros críticos (Nielsen)."
+    },
+    {
+      "id": "ihc-m5-q10",
+      "code": "IHC-510",
+      "category": "Interleaving",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": true,
+      "question": "Cinco especialistas aprovaram um formulário na Avaliação Heurística, mas no Teste de Usabilidade um usuário cego (NVDA) e um daltônico travaram em erros sinalizados só por borda vermelha muda. O que isso prova?",
+      "options": [
+        "Que a Avaliação Heurística deve ser abandonada em qualquer projeto.",
+        "Que inspeção heurística geral não substitui auditoria WCAG POUR (Perceptível 1.4.1 cor + Robusto aria-live) nem testes empíricos HCD com diversidade real de usuários.",
+        "Que leitores de tela não funcionam na internet.",
+        "Que usuários daltônicos não usam formulários."
+      ],
+      "answerIndex": 1,
+      "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Avaliação Formativa",
+      "back": "Avaliação realizada **durante** a construção (protótipos/wireframes) para diagnosticar falhas e guiar redesign rápido.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc01"
+    },
+    {
+      "front": "Avaliação Somativa",
+      "back": "Avaliação realizada ao **final** de uma etapa/release para medir qualidade global, benchmark ou validar metas de desempenho.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc02"
+    },
+    {
+      "front": "Qual é a diferença central entre **Inspeção de Usabilidade** e **Teste de Usabilidade**?",
+      "back": "A Inspeção é **preditiva** e feita por avaliadores/especialistas **sem usuários finais**; o Teste de Usabilidade é **empírico** e observa **usuários representativos** executando tarefas reais.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc03"
+    },
+    {
+      "front": "Qual é o foco específico do **Percurso Cognitivo** (*Cognitive Walkthrough*)?",
+      "back": "Avaliar a **facilidade de aprendizagem por exploração** (*learnability*) de uma interface por **usuários novatos**, passo a passo.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc04"
+    },
+    {
+      "front": "Quais são as **4 perguntas** da Fase de Análise do Percurso Cognitivo para cada ação?",
+      "back": "1. O usuário tentará fazer a **ação correta**?\n2. Perceberá que a ação correta **está disponível**?\n3. **Associará** a ação ao efeito desejado?\n4. Perceberá **progresso** após executar a ação?",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc05"
+    },
+    {
+      "front": "Na Avaliação Heurística, qual é a **faixa ideal de avaliadores** independentes e quanto ela descobre aproximadamente?",
+      "back": "De **3 a 5 avaliadores** (descobrindo cerca de **75%** dos problemas na curva de Nielsen, antes do platô de retornos decrescentes).",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc06"
+    },
+    {
+      "front": "**H1 — Visibilidade do status do sistema**",
+      "back": "Manter o usuário informado sobre o que está acontecendo por meio de **feedback adequado em tempo razoável** (ex.: barra de progresso, *loading*).",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc07"
+    },
+    {
+      "front": "**H2 — Compatibilidade do sistema com o mundo real**",
+      "back": "Falar a **linguagem do usuário** (sem jargões técnicos) e seguir convenções e metáforas naturais do domínio.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc08"
+    },
+    {
+      "front": "**H3 — Controle do usuário e liberdade**",
+      "back": "Oferecer **\"saídas de emergência\"** claras para desfazer ou cancelar ações acidentais (ex.: *Undo/Redo*, restaurar da lixeira).",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc09"
+    },
+    {
+      "front": "**H4 — Consistência e padrões**",
+      "back": "Garantir que palavras, ícones, cores e ações idênticas signifiquem a **mesma coisa** em toda a interface e sigam convenções da plataforma.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc10"
+    },
+    {
+      "front": "**H5 — Prevenção de erros**",
+      "back": "Projetar a interface para **impedir que o erro ocorra** antes mesmo de precisar exibir uma mensagem de erro (ex.: desabilitar datas inválidas, confirmação destrutiva).",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc11"
+    },
+    {
+      "front": "**H6 — Reconhecimento em vez de lembrança**",
+      "back": "Minimizar carga de memória do usuário tornando **objetos, ações e opções visíveis** ou recuperáveis (ex.: autocomplete, histórico recente).",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc12"
+    },
+    {
+      "front": "**H7 — Flexibilidade e eficiência de uso**",
+      "back": "Oferecer **aceleradores** invisíveis ao novato (atalhos de teclado, macros, login social) para acelerar usuários experientes.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc13"
+    },
+    {
+      "front": "**H8 — Estética e design minimalista**",
+      "back": "Evitar informações irrelevantes ou raramente necessárias nos diálogos, pois cada elemento extra **compete com os dados relevantes**.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc14"
+    },
+    {
+      "front": "**H9 — Ajudar a reconhecer, diagnosticar e recuperar erros**",
+      "back": "Exibir mensagens de erro em **linguagem clara (sem códigos crípticos)**, explicando o problema e sugerindo solução construtiva.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc15"
+    },
+    {
+      "front": "**H10 — Ajuda e documentação**",
+      "back": "Quando necessária, a documentação deve ser **fácil de buscar**, focada na tarefa do usuário, concisa e com passos objetivos.",
+      "tag": "As 10 Heurísticas de Nielsen",
+      "id": "ihc-m5-fc16"
+    },
+    {
+      "front": "Quais são os **3 fatores** combinados para atribuir o **Grau de Severidade (0–4)** de Nielsen?",
+      "back": "**Frequência** (comum vs. raro), **Impacto** (fácil vs. difícil de contornar) e **Persistência** (esporádica vs. repetitiva).",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc17"
+    },
+    {
+      "front": "Na escala de severidade de Nielsen, o que diferencia o nível **3** do nível **4**?",
+      "back": "**3 = Problema grave** (correção de alta prioridade); **4 = Catástrofe de usabilidade** (correção imperativa antes de lançar o produto).",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc18"
+    },
+    {
+      "front": "Confiabilidade vs. Validade em Testes de Usabilidade?",
+      "back": "- **Confiabilidade:** Grau de certeza de que o mesmo resultado será obtido ao **repetir** o teste (padronização).\n- **Validade:** Grau em que o teste reflete **de fato** os aspectos da interface para o **público-alvo real**.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc19"
+    },
+    {
+      "front": "Por que o protocolo ==Think Aloud simultâneo== é inadequado para ==métricas quantitativas de desempenho (tempo/erros)==?",
+      "back": "Porque verbalizar o pensamento enquanto opera cria carga extra, deixando o usuário **mais lento e propenso a erros** (use *Think Aloud* retrospectivo nesse caso).",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc20"
+    },
+    {
+      "front": "Para que serve o **Teste-Piloto** (1 a 3 pessoas) antes do Teste de Usabilidade oficial?",
+      "back": "Refinar roteiro, enunciados das tarefas, equipamentos e tempo de sessão; os **dados do piloto são descartados**.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc21"
+    },
+    {
+      "front": "Quais garantias éticas (**TCLE**) devem ser comunicadas na **Introdução** de um Teste de Usabilidade?",
+      "back": "O **sistema** está sendo avaliado (não o usuário); participação é **voluntária** e pode parar a qualquer momento; resultados são **confidenciais/anônimos**; gravações exigem consentimento.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc22"
+    }
+  ]
+}

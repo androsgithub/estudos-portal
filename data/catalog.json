@@ -1,0 +1,49 @@
+{
+  "title": "Estudos Hub",
+  "updatedAt": "2026-12-06",
+  "subjects": [
+    {
+      "id": "ihc",
+      "title": "IHC — Interface Humano-Computador",
+      "icon": "🖥️",
+      "color": "#0c66e4",
+      "modules": [
+        {
+          "key": "ihc/01-fundamentos",
+          "code": "IHC-01",
+          "shortTitle": "01. Fundamentos & Fatores Humanos",
+          "title": "01 — Fundamentos de IHC e Fatores Humanos",
+          "dataFile": "./data/ihc/01-fundamentos.json"
+        },
+        {
+          "key": "ihc/02-hcd",
+          "code": "IHC-02",
+          "shortTitle": "02. HCD & Prototipação",
+          "title": "02 — Design Centrado no Humano e Prototipação",
+          "dataFile": "./data/ihc/02-hcd.json"
+        },
+        {
+          "key": "ihc/03-usabilidade",
+          "code": "IHC-03",
+          "shortTitle": "03. Acessibilidade & Usabilidade",
+          "title": "03 — Qualidade, Acessibilidade e Usabilidade",
+          "dataFile": "./data/ihc/03-usabilidade.json"
+        },
+        {
+          "key": "ihc/04-regras-web",
+          "code": "IHC-04",
+          "shortTitle": "04. Regras, Mobile & Web/RIA",
+          "title": "04 — Modelos, Regras de Design, Mobile e Web",
+          "dataFile": "./data/ihc/04-regras-web.json"
+        },
+        {
+          "key": "ihc/05-avaliacao",
+          "code": "IHC-05",
+          "shortTitle": "05. Heurísticas & Testes",
+          "title": "05 — Avaliação Heurística e Testes de Usabilidade",
+          "dataFile": "./data/ihc/05-avaliacao.json"
+        }
+      ]
+    }
+  ]
+}

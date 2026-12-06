@@ -1,0 +1,278 @@
+{
+  "moduleKey": "ihc/01-fundamentos",
+  "subject": "IHC",
+  "code": "IHC-01",
+  "title": "01 — Fundamentos de IHC e Fatores Humanos",
+  "questions": [
+    {
+      "id": "ihc-m1-q01",
+      "code": "IHC-101",
+      "category": "Conceitual",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": false,
+      "question": "Um dev otimiza uma busca no back-end de 8 segundos para 80ms sem alterar um único pixel do layout e afirma que 'não mexeu em nada de IHC nem de Interação'. Qual o erro dessa afirmação?",
+      "options": [
+        "Nenhum erro: IHC só estuda a camada gráfica de pixels e cores (UI).",
+        "Embora os pixels estáticos da Interface não tenham mudado, a Interação é dinâmica no tempo: cair abaixo de 100ms muda a percepção para instantânea e preserva a memória de trabalho.",
+        "A otimização piora a usabilidade, pois respostas abaixo de 1 segundo confundem o processador motor humano.",
+        "Back-end faz parte apenas do Contato Físico da ergonomia de hardware, não da Interação."
+      ],
+      "answerIndex": 1,
+      "explanation": "Interface é o meio de contato, mas Interação é o diálogo completo (ação -> tempo de resposta -> interpretação). Cair de 8s para 80ms (<100ms) elimina a ruptura de atenção e fecha o Golfo da Avaliação instantaneamente."
+    },
+    {
+      "id": "ihc-m1-q02",
+      "code": "IHC-102",
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Em um totem hospitalar, a tela fica a 1,75m (inacessível para cadeirantes) e o botão diz 'Efetivar Triagem Nosológica'. Como a Aula 01 classifica essas duas falhas respectivamente?",
+      "options": [
+        "Ambas são falhas puras de Contato Conceitual.",
+        "Falha no Contato Conceitual (altura) e falha no Contato Físico (jargão médico).",
+        "Falha no Contato Físico/Ergonomia (altura motora) e falha no Contato Conceitual (jargão incompatível com o modelo mental do paciente).",
+        "Falha exclusiva de Engenharia de Software no banco de dados."
+      ],
+      "answerIndex": 2,
+      "explanation": "A altura física viola os limites antropométricos e motores (Contato Físico / Ergonomia), enquanto o termo técnico 'Nosológica' falha na interpretação cognitiva da Imagem do Sistema (Contato Conceitual)."
+    },
+    {
+      "id": "ihc-m1-q03",
+      "code": "IHC-103",
+      "category": "Norman",
+      "concept": "Affordance e Significantes",
+      "interleaving": false,
+      "question": "Um card mobile suporta o gesto de arrastar para o lado (swipe) para favoritar, mas é 100% liso sem ícone ou pista visual — e ninguém descobre a função. Segundo Don Norman, o que falta?",
+      "options": [
+        "Falta Affordance, pois a tela touch não permite o gesto fisicamente.",
+        "Falta Significante (Signifier): a affordance real já existe no código, mas falta a pista perceptível que comunique onde e como agir.",
+        "Falta apenas aumentar a Carga Cognitiva Extrínseca do card.",
+        "Falta aplicar a Grade de Hermann para criar pontos periféricos."
+      ],
+      "answerIndex": 1,
+      "explanation": "A possibilidade de ação (Affordance) já foi programada, mas está invisível. O designer de UI precisa projetar Significantes claros para fechar o Golfo da Execução."
+    },
+    {
+      "id": "ihc-m1-q04",
+      "code": "IHC-104",
+      "category": "Fatores Humanos",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "O usuário clica em 'Salvar' no canto inferior esquerdo de um monitor de 27 polegadas; um texto vermelho estático surge silenciosamente no topo direito e ele não vê. Qual propriedade biológica explica isso?",
+      "options": [
+        "A visão foveal de alta acuidade cobre apenas ~2° ao redor do botão clicado; a visão periférica não lê texto fino estático distante.",
+        "O efeito cocktail party auditivo bloqueia cores quentes.",
+        "A memória de longo prazo apaga cores vermelhas após 70ms.",
+        "A Lei de Hick impede que monitores grandes exibam alertas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Nossa fóvea enxerga detalhes nítidos em apenas ~2 graus do campo visual. Alertas estáticos longe do ponto de foco caem na periferia de baixa resolução espacial (Change Blindness)."
+    },
+    {
+      "id": "ihc-m1-q05",
+      "code": "IHC-105",
+      "category": "Acessibilidade",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Com base no exemplo dos semáforos para daltônicos e no Decreto nº 5.296/2004 vistos na Aula 01, como um Design System deve sinalizar estados de erro e sucesso em inputs?",
+      "options": [
+        "Usando tons mais vibrantes de verde e vermelho puros.",
+        "Usando codificação redundante: cor combinada com ícone distinto (✓ / ⚠) e mensagem textual explícita próxima ao campo.",
+        "Removendo todas as cores da interface inteira.",
+        "Exibindo códigos de erro hexadecimais no título da janela."
+      ],
+      "answerIndex": 1,
+      "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1)."
+    },
+    {
+      "id": "ihc-m1-q06",
+      "code": "IHC-106",
+      "category": "Norman",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": false,
+      "question": "Você arrasta um arquivo para upload na nuvem; o modal fecha na hora sem barra de progresso, sem toast e o arquivo não aparece na lista. Qual abismo de Norman ocorreu?",
+      "options": [
+        "Golfo da Execução.",
+        "Golfo da Avaliação, pois a ação já foi disparada, mas falta feedback visível para interpretar o novo estado do sistema.",
+        "Inibição lateral da Grade de Hermann.",
+        "Violação da Lei de Hick-Hyman."
+      ],
+      "answerIndex": 1,
+      "explanation": "Quando o usuário executa a ação mas não consegue avaliar se funcionou, se está carregando ou se falhou, abriu-se o Golfo da Avaliação."
+    },
+    {
+      "id": "ihc-m1-q07",
+      "code": "IHC-107",
+      "category": "Psicofísica",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": false,
+      "question": "Pela Lei de Fitts, diminuir a distância D e aumentar a largura W acelera o clique. Por que colocar 'Excluir Conta' grande e colado em 'Salvar Perfil' é um grave erro de UX?",
+      "options": [
+        "Porque a Lei de Fitts só vale para mouses mecânicos antigos.",
+        "Porque facilitar motoramente (baixo D, alto W) uma ação destrutiva irreversível ao lado de uma ação frequente maximiza cliques acidentais (slips).",
+        "Porque botões grandes aumentam o tempo de reação pela Lei de Hick.",
+        "Porque cores vermelhas anulam a equação logarítmica de Shannon."
+      ],
+      "answerIndex": 1,
+      "explanation": "Em ações destrutivas irreversíveis aplicamos 'atrito intencional': afastar espacialmente (D alto), reduzir destaque visual e exigir confirmação/reversão."
+    },
+    {
+      "id": "ihc-m1-q08",
+      "code": "IHC-108",
+      "category": "Psicofísica",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": false,
+      "question": "Trocar um seletor alfabético dos 27 Estados brasileiros (UF) por 4 telas em árvore de 5 botões cada (invocando a Lei de Hick) piora a usabilidade. Por quê?",
+      "options": [
+        "Porque a Lei de Hick modela escolhas que exigem análise entre alternativas desconhecidas; como o usuário já sabe sua UF na memória de longo prazo, quebrar em 4 telas só multiplica cliques e carga extrínseca.",
+        "Porque listas com mais de 20 itens são proibidas em HTML5.",
+        "Porque 4 telas reduzem demais o Golfo da Execução.",
+        "Porque a memória sensorial apaga siglas de 2 letras."
+      ],
+      "answerIndex": 0,
+      "explanation": "Listas ordenadas cujo alvo já é conhecido pelo usuário (UF, mês de nascimento) são escaneadas/filtradas rapidamente; fragmentá-las em múltiplas etapas adiciona custo motor desnecessário."
+    },
+    {
+      "id": "ihc-m1-q09",
+      "code": "IHC-109",
+      "category": "Interleaving",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": true,
+      "question": "Como o limite de ~4±1 chunks da Memória de Trabalho e a Teoria de Dual Coding explicam por que um KPI com mini-gráfico (sparkline) supera uma tabela crua de 15 colunas numéricas?",
+      "options": [
+        "Gráficos desligam completamente o córtex visual.",
+        "Combinar síntese verbal + padrão visual espacial distribui o processamento em dois canais paralelos, comprimindo dezenas de números em um único chunk pré-atentivo.",
+        "Tabelas numéricas violam o Decreto 5.296/2004.",
+        "A memória de trabalho humana armazena até 50 gráficos, mas zero números."
+      ],
+      "answerIndex": 1,
+      "explanation": "Dual Coding aproveita os canais verbal e visual-espacial em paralelo, poupando os ~4 chunks da memória de trabalho e reduzindo a Carga Cognitiva Extrínseca."
+    },
+    {
+      "id": "ihc-m1-q10",
+      "code": "IHC-110",
+      "category": "Interleaving",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": true,
+      "question": "Se interfaces WIMP/GUI venceram a CLI para novatos trocando memorização por reconhecimento, por que devs experientes preferem atalhos como Ctrl+P e linha de comando?",
+      "options": [
+        "Apenas por hábito nostálgico da 1ª geração dos anos 1960.",
+        "Porque para especialistas com comandos já na memória de longo prazo, tirar a mão do teclado e percorrer distância D com o mouse (Lei de Fitts + homing time) é mais lento que disparar atalhos diretos.",
+        "Porque GUIs não possuem Modelo Conceitual.",
+        "Porque terminais CLI eliminam a necessidade de feedback."
+      ],
+      "answerIndex": 1,
+      "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes)."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Qual a diferença fundamental entre **Interface** e **Interação** em IHC?",
+      "back": "- **Interface:** o meio/superfície de contato (físico e conceitual) entre humano e sistema.\n- **Interação:** o processo dinâmico de comunicação/troca (ação e interpretação) que acontece *através* da interface em um determinado contexto de uso.",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc01"
+    },
+    {
+      "front": "Na Aula 01 de IHC, quais são os dois tipos de **contato** que compõem uma interface?",
+      "back": "**Contato Físico** (dispositivos motores/perceptivos, ergonomia) e **Contato Conceitual** (interpretação, raciocínio e modelo mental).",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc02"
+    },
+    {
+      "front": "Por que o **Contexto de Uso** altera completamente o projeto de uma interface para a mesma funcionalidade?",
+      "back": "Porque o ambiente físico, social e psicológico (ex.: sala de cirurgia com luvas e urgência vs. mesa de escritório silenciosa) muda os limites perceptivos, motores e de atenção do usuário.",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc03"
+    },
+    {
+      "front": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, [ ... ] — é [ ... ].",
+      "back": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, NÃO é culpa do usuário — é falha de design/projeto.  (Chave: NÃO é culpa do usuário, falha de design/projeto)",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc04"
+    },
+    {
+      "front": "Qual decreto brasileiro citado na Aula 01 tornou obrigatória por lei a acessibilidade em portais públicos na internet (complementado depois pela LBI Lei 13.146/2015)?",
+      "back": "**Decreto Presidencial nº 5.296 de 2004 (art. 47)**.",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc05"
+    },
+    {
+      "front": "No diagrama de Dan Saffer visto no fim da Aula 01, qual campo amplo engloba *Interaction Design*, *Visual Design (UI)*, *Information Architecture* e *parte de HCI + Human Factors*?",
+      "back": "**User Experience Design (UX Design)**.",
+      "tag": "Conceitos Base (Aula 01)",
+      "id": "ihc-m1-fc06"
+    },
+    {
+      "front": "Affordance vs. Significante (Don Norman)",
+      "back": "- **Affordance:** possibilidade real de ação entre usuário e objeto (ex.: um painel permite ser arrastado).\n- **Significante (*Signifier*):** pista perceptível (borda, sombra, ícone, cursor) que sinaliza *onde* e *como* executar a ação.",
+      "tag": "Princípios de Design e Golfos de Norman",
+      "id": "ihc-m1-fc07"
+    },
+    {
+      "front": "Golfo da Execução",
+      "back": "Distância entre a **intenção/meta do usuário** e descobrir **quais ações realizar** na interface para alcançá-la.",
+      "tag": "Princípios de Design e Golfos de Norman",
+      "id": "ihc-m1-fc08"
+    },
+    {
+      "front": "Golfo da Avaliação",
+      "back": "Esforço do usuário para **perceber e interpretar o estado do sistema** após uma ação e saber se sua meta foi atingida.",
+      "tag": "Princípios de Design e Golfos de Norman",
+      "id": "ihc-m1-fc09"
+    },
+    {
+      "front": "Como o designer que criou o sistema se comunica com o Modelo Mental do usuário se ele não está presente ao lado do usuário?",
+      "back": "Exclusivamente através da **Imagem do Sistema** (a interface visível, microcopy, feedbacks e comportamento).",
+      "tag": "Princípios de Design e Golfos de Norman",
+      "id": "ihc-m1-fc10"
+    },
+    {
+      "front": "Por que interfaces Gráficas (WIMP/GUI) democratizaram os computadores pessoais frente ao terminal CLI?",
+      "back": "Porque substituíram a exigência de **memorização pura (recall)** de comandos exatos pelo **reconhecimento visual (recognition)** e manipulação direta.",
+      "tag": "Princípios de Design e Golfos de Norman",
+      "id": "ihc-m1-fc11"
+    },
+    {
+      "front": "Qual o limite aproximado da **Memória de Trabalho** humana ativa segundo a psicologia cognitiva moderna (Cowan)?",
+      "back": "Cerca de **4 ± 1 blocos (*chunks*)** de informação simultâneos (decaindo rapidamente se houver distração).",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc12"
+    },
+    {
+      "front": "Na Teoria da Carga Cognitiva, a carga [ ... ] vem da dificuldade natural do domínio, enquanto a carga [ ... ] é o desperdício mental causado por uma interface confusa ou mal estruturada.",
+      "back": "Na Teoria da Carga Cognitiva, a carga intrínseca vem da dificuldade natural do domínio, enquanto a carga extrínseca é o desperdício mental causado por uma interface confusa ou mal estruturada.  (Chave: intrínseca, extrínseca)",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc13"
+    },
+    {
+      "front": "Por que um alerta de erro estático num canto distante de um monitor grande passa batido pelo usuário?",
+      "back": "Porque a **visão foveal** (alta acuidade para leitura) cobre apenas ~2° do campo visual sobre o ponto de foco atual, enquanto a **visão periférica** não lê texto fino estático.",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc14"
+    },
+    {
+      "front": "Por que nunca devemos sinalizar erro ou status em UI usando **apenas cor** (ex.: borda vermelha vs. verde)?",
+      "back": "Porque cerca de 8% dos homens possuem **daltonismo** (além de usuários em telas monocromáticas/sol forte); exige-se **codificação redundante** (cor + ícone + texto).",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc15"
+    },
+    {
+      "front": "Qual é a equação de Shannon para a **Lei de Fitts** e o que significam $D$ e $W$?",
+      "back": "$$MT = a + b \\log_2\\left(1 + \\frac{D}{W}\\right)$$\nOnde $MT$ é o tempo de movimento, $D$ é a distância até o centro do alvo e $W$ é a largura/tamanho do alvo na direção do movimento.",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc16"
+    },
+    {
+      "front": "Por que cantos e bordas externas da tela num PC desktop têm altíssima velocidade de clique pela Lei de Fitts?",
+      "back": "Porque o cursor trava na borda física do monitor, tornando a largura efetiva do alvo $W$ **virtualmente infinita** (\"borda infinita\").",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc17"
+    },
+    {
+      "front": "Usabilidade (ISO 9241-11)",
+      "back": "Grau em que um sistema pode ser usado por usuários específicos para atingir objetivos com **eficácia, eficiência e satisfação** em um contexto específico de uso.",
+      "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
+      "id": "ihc-m1-fc18"
+    }
+  ]
+}

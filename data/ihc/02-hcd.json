@@ -1,0 +1,284 @@
+{
+  "moduleKey": "ihc/02-hcd",
+  "subject": "IHC",
+  "code": "IHC-02",
+  "title": "02 — Design Centrado no Humano e Prototipação",
+  "questions": [
+    {
+      "id": "ihc-m2-q01",
+      "code": "IHC-201",
+      "category": "Analytics",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Ao analisar apenas logs brutos de servidor HTTP para estudar uma aplicação web moderna (SPA), quais limitações obrigam o uso complementar de Tags JS?",
+      "options": [
+        "Logs de servidor apagam dados a cada 5 minutos por padrão.",
+        "Logs misturam tráfego de bots/arquivos estáticos e são cegos para interações client-side (cliques, abas e erros locais no navegador sem nova requisição HTTP).",
+        "Tags JS não precisam respeitar a LGPD, enquanto logs precisam.",
+        "Logs só funcionam em dispositivos mobile Android."
+      ],
+      "answerIndex": 1,
+      "explanation": "Na Aula 06 vimos que logs de servidor registram spiders/assets e não enxergam eventos ricos dentro da página no navegador, exigindo tagging ou abordagem híbrida."
+    },
+    {
+      "id": "ihc-m2-q02",
+      "code": "IHC-202",
+      "category": "LGPD & Ética",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Segundo a LGPD (Lei 13.709/2018), por que um banner com a opção 'Aceito rastreamento de marketing' já pré-marcada é ilegal?",
+      "options": [
+        "Porque a LGPD proíbe qualquer uso de cookies no Brasil.",
+        "Porque o consentimento deve ser uma manifestação livre, informada, inequívoca/explícita e granular (permitindo aceitar uns e rejeitar outros sem dark patterns).",
+        "Porque caixas de seleção (checkboxes) violam a Lei de Fitts.",
+        "Porque apenas o DPO pode clicar em banners de cookies."
+      ],
+      "answerIndex": 1,
+      "explanation": "Caixas pré-marcadas ou ausência de botão claro de rejeição configuram consentimento viciado; a LGPD exige ação afirmativa explícita para finalidade determinada."
+    },
+    {
+      "id": "ihc-m2-q03",
+      "code": "IHC-203",
+      "category": "Processos HCD",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Qual a diferença estrutural decisiva do Modelo Estrela (Hartson & Hix) frente ao Modelo Cascata no projeto de sistemas interativos?",
+      "options": [
+        "O Modelo Estrela elimina completamente a fase de implementação.",
+        "No Modelo Estrela, a Avaliação fica no centro conectada a todas as pontas, permitindo iniciar o ciclo por qualquer atividade (ex.: prototipar -> avaliar -> refinar requisitos).",
+        "O Modelo Estrela exige concluir 100% da documentação antes do primeiro rascunho.",
+        "O Modelo Estrela proíbe testes com usuários reais."
+      ],
+      "answerIndex": 1,
+      "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição."
+    },
+    {
+      "id": "ihc-m2-q04",
+      "code": "IHC-204",
+      "category": "Prototipação",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Qual risco clássico ocorre ao mostrar um protótipo de ALTA fidelidade cedo demais para clientes ou stakeholders não técnicos?",
+      "options": [
+        "Eles não conseguem clicar nos botões no Figma.",
+        "Cria-se a 'ilusão de sistema pronto' (acham que falta pouco para lançar, ignorando ausência de back-end) e o feedback desvia para detalhes cosméticos de cor em vez do fluxo.",
+        "Protótipos de alta fidelidade não permitem medir contraste.",
+        "Reduz excessivamente a expectativa comercial do cliente."
+      ],
+      "answerIndex": 1,
+      "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado."
+    },
+    {
+      "id": "ihc-m2-q05",
+      "code": "IHC-205",
+      "category": "UX Research",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Uma healthtech entrevistou apenas os diretores compradores das clínicas e ignorou médicos e recepcionistas; no lançamento, o atendimento travou. Qual regra de HCD foi violada?",
+      "options": [
+        "Cliente pagante ≠ Usuário final: Personas e Cenários precisam refletir quem opera o sistema no contexto real de pressão, não apenas quem assina o contrato.",
+        "Nunca se deve entrevistar gestores em projetos de software.",
+        "Sistemas médicos só podem usar interfaces de linha de comando.",
+        "Faltou usar cores primárias mais saturadas."
+      ],
+      "answerIndex": 0,
+      "explanation": "O comprador foca em custo e relatórios executivos; o usuário real enfrenta a rotina operacional minuto a minuto. Confundir os dois destrói a validade dos requisitos."
+    },
+    {
+      "id": "ihc-m2-q06",
+      "code": "IHC-206",
+      "category": "UX Research",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "O Analytics revelou 60% de abandono no passo 2 do cadastro. Qual técnica descobre com maior precisão O PORQUÊ cognitivo no exato instante em que a pessoa trava?",
+      "options": [
+        "Enviar um questionário NPS por e-mail 15 dias depois.",
+        "Aumentar o tamanho do servidor HTTP.",
+        "Observação direta da tarefa com protocolo Think Aloud (verbalização concorrente do pensamento).",
+        "Analisar apenas os logs de IP do firewall."
+      ],
+      "answerIndex": 2,
+      "explanation": "Analytics diz ONDE abandonam; questionários capturam opinião tardia racionalizada; o Think Aloud revela em tempo real qual expectativa mental quebrou."
+    },
+    {
+      "id": "ihc-m2-q07",
+      "code": "IHC-207",
+      "category": "Figma & Fluxo",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Para validar apenas se a estrutura de menus e a quantidade de etapas de um checkout fazem sentido, qual artefato oferece o melhor custo-benefício?",
+      "options": [
+        "Codificar tudo em React + banco Postgres em produção.",
+        "Wireframe de baixa fidelidade (papel ou blocos cinza #C4C4C4 navegáveis no Figma) focado em arquitetura e fluxo.",
+        "Renderizar animações 3D de alta fidelidade.",
+        "Escrever um manual PDF de 80 páginas."
+      ],
+      "answerIndex": 1,
+      "explanation": "Baixa fidelidade permite testar e descartar fluxos inteiros em minutos, mantendo o foco dos avaliadores na estrutura da tarefa e não na paleta de cores."
+    },
+    {
+      "id": "ihc-m2-q08",
+      "code": "IHC-208",
+      "category": "Modelagem",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Qual a diferença entre Design Conceitual e Design Físico na concepção centrada no humano?",
+      "options": [
+        "Design Conceitual define metáforas, objetos, conceitos do domínio e relações de tarefa; Design Físico traduz isso em componentes concretos de tela, grids e interações.",
+        "Design Físico refere-se exclusivamente à fabricação de teclados e mouses.",
+        "Design Conceitual escolhe fontes CSS e códigos hexadecimais.",
+        "São sinônimos exatos na ISO 9241-210."
+      ],
+      "answerIndex": 0,
+      "explanation": "Resolver pixels (Design Físico) antes de alinhar o vocabulário e o modelo de tarefas (Design Conceitual) gera interfaces bonitas para o fluxo errado."
+    },
+    {
+      "id": "ihc-m2-q09",
+      "code": "IHC-209",
+      "category": "Interleaving",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "question": "Em um protótipo HTML/Bootstrap (Aula 09), o dev estiliza um botão Dropdown com setinha, mas esquece o script JS: o usuário clica e nada abre nem muda na tela. O que ocorreu nos Golfos de Norman?",
+      "options": [
+        "Ambos os golfos foram fechados com sucesso.",
+        "O significante visual induziu a ação, mas a falha funcional e a ausência total de resposta visual romperam tanto a Execução quanto o Golfo da Avaliação.",
+        "Apenas a Lei de Hick foi afetada.",
+        "Ocorreu excesso de Computação Afetiva."
+      ],
+      "answerIndex": 1,
+      "explanation": "O botão promete uma ação (significante de dropdown), falha em executar o estado esperado e deixa o usuário no escuro sem feedback para avaliar o que houve."
+    },
+    {
+      "id": "ihc-m2-q10",
+      "code": "IHC-210",
+      "category": "Interleaving",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": true,
+      "question": "Um Cenário HCD descreve um pai declarando Imposto de Renda no último dia em ambiente barulhento e cheio de interrupções. Que requisito de UI deriva diretamente dos limites da Memória de Trabalho?",
+      "options": [
+        "Exigir que ele decore códigos fiscais de 10 dígitos entre uma aba e outra.",
+        "Deslogar a sessão sem salvar a cada 60 segundos de pausa.",
+        "Auto-salvamento contínuo, indicação clara de etapa atual e resumo visível dos dados já inseridos (zero dependência de memória volátil após interrupções).",
+        "Exibir animações piscantes nas bordas para competir com o barulho."
+      ],
+      "answerIndex": 2,
+      "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho."
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "Análise descritiva vs. preditiva em Analytics?",
+      "back": "**Descritiva** detalha o que já ocorreu (base para ações corretivas); **Preditiva** estuda causas e consequências para antecipar comportamentos futuros.",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc01"
+    },
+    {
+      "front": "Principal limitação da coleta de dados apenas por **logs de servidor**?",
+      "back": "Coleta grande volume de ruído (incluindo *bots/spiders* e requisições de imagens) e não mede interações *client-side* dentro de páginas sem recarregamento.",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc02"
+    },
+    {
+      "front": "Principal vantagem da coleta por **tags (JavaScript)** sobre logs de servidor?",
+      "back": "Permite rastrear visitantes únicos, preenchimentos individuais de formulários e eventos específicos por página controlada.",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc03"
+    },
+    {
+      "front": "CAC (Custo de Aquisição por Cliente)",
+      "back": "Investimento total na aquisição de clientes dividido pela quantidade de novos clientes conquistados.",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc04"
+    },
+    {
+      "front": "LTV (Lifetime Value)",
+      "back": "Tempo médio de relacionamento do cliente com a empresa multiplicado pelo ticket médio do produto.",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc05"
+    },
+    {
+      "front": "Na LGPD (Lei nº 13.709/2018), o consentimento do usuário para coleta de dados exige [ ... ] com propósito específico, formalizada por [ ... ] e possibilidade de aceitação/rejeição granular.",
+      "back": "Na LGPD (Lei nº 13.709/2018), o consentimento do usuário para coleta de dados exige ação afirmativa, positiva e explícita com propósito específico, formalizada por TCLE (Termo de Consentimento Livre e Esclarecido) e possibilidade de aceitação/rejeição granular.  (Chave: ação afirmativa, positiva e explícita, TCLE (Termo de Consentimento Livre e Esclarecido))",
+      "tag": "Analytics, Métricas e LGPD (Aula 06)",
+      "id": "ihc-m2-fc06"
+    },
+    {
+      "front": "Qual é a principal desvantagem do **Modelo Cascata** para sistemas interativos?",
+      "back": "Assume que todos os requisitos são conhecidos no início e só detecta erros no final do processo, tornando correções tardias muito caras.",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc07"
+    },
+    {
+      "front": "No **Modelo Espiral** de Barry Boehm, qual é o papel central da **prototipação**?",
+      "back": "Atuar como mecanismo de **redução de risco** a cada volta antes do comprometimento total da engenharia.",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc08"
+    },
+    {
+      "front": "Quais são os 4 quadrantes do Modelo Espiral de Boehm?",
+      "back": "1. **Planejamento** (objetivos, alternativas, restrições)\n2. **Análise de riscos** (e prototipação para mitigá-los)\n3. **Engenharia** (construção/diagramação)\n4. **Avaliação do cliente** (feedback para a próxima volta)",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc09"
+    },
+    {
+      "front": "Modelo Estrela (*Star Model*)",
+      "back": "Modelo de processo centrado no humano com a **Avaliação no centro**, permitindo iniciar o projeto por qualquer atividade (requisitos, prototipação, análise de tarefas etc.).",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc10"
+    },
+    {
+      "front": "Quais são os **3 Pilares de Shneiderman** para design de interface?",
+      "back": "1. **Especificação de elementos** (cores, fontes, ações, terminologia, layout)\n2. **Prototipagem** clara e cuidadosa (ferramentas/softwares)\n3. **Teste de usabilidade** com usuários (experimentos)",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc11"
+    },
+    {
+      "front": "Qual armadilha ocorre ao apresentar um protótipo de alta fidelidade muito polido a clientes/stakeholders?",
+      "back": "O usuário pode confundir o protótipo com o **produto final já pronto**, gerando expectativas irreais de prazo e escopo.",
+      "tag": "Processos e Modelos de Design (Aula 07)",
+      "id": "ihc-m2-fc12"
+    },
+    {
+      "front": "Persona",
+      "back": "Representação arquetípica de um grupo de usuários com nome, *background*, expectativas, restrições e metas para desafiar o viés do designer.",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc13"
+    },
+    {
+      "front": "Cenário (em HCD)",
+      "back": "Narrativa de uma **Persona** em um contexto real e específico realizando atividades com o uso da tecnologia.",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc14"
+    },
+    {
+      "front": "Regra de ouro sobre quem entrevistar na concepção de um sistema?",
+      "back": "Entrevistar o **usuário final** (quem opera o sistema), e não apenas o **cliente** (quem compra ou patrocina).",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc15"
+    },
+    {
+      "front": "Quando escolher **Questionário** em vez de **Entrevista**?",
+      "back": "Quando for preciso alcançar um **público amplo** com baixo custo, proteger privacidade ou corroborar achados — aceitando menor flexibilidade e maior risco de ambiguidade.",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc16"
+    },
+    {
+      "front": "Think Aloud",
+      "back": "Técnica de observação *in situ* em que o usuário executa tarefas no sistema enquanto **verbaliza em voz alta** o que está pensando e sentindo.",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc17"
+    },
+    {
+      "front": "Storyboard (prototipação)",
+      "back": "Sequência de desenhos/diagramas em papel mostrando *snapshots-chave* e o *walkthrough* de aparência e funcionalidade (cliques e transições) nas fases iniciais.",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc18"
+    },
+    {
+      "front": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar [ ... ] com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e [ ... ].",
+      "back": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar fluxo, arquitetura e conceito com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e ainda assim nunca é o produto final.  (Chave: fluxo, arquitetura e conceito, ainda assim nunca é o produto final)",
+      "tag": "Concepção e Prototipação (Aulas 08 e 09)",
+      "id": "ihc-m2-fc19"
+    }
+  ]
+}
