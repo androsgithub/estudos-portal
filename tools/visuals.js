@@ -18,11 +18,11 @@ window.StudyVisuals = (function () {
      ------------------------------------------------------------------------ */
   function renderBarChart({ title, subtitle, unit = "", targetLine = null, items = [] }) {
     const W = 680;
-    const H = 228;
-    const padL = 46;
-    const padR = 22;
+    const H = 246;
+    const padL = 48;
+    const padR = 24;
     const padT = 26;
-    const padB = 46;
+    const padB = 56;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const maxVal = Math.max(
@@ -59,8 +59,8 @@ window.StudyVisuals = (function () {
           <g>
             <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fill}" opacity="0.92" />
             <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" fill="var(--text-main)" font-size="11.5" font-weight="700">${val}${esc(unit)}</text>
-            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 22}" text-anchor="middle" fill="var(--text-sub)" font-size="11.5" font-weight="600">${esc(d.label)}</text>
-            ${d.sub ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--text-muted)" font-size="10">${esc(d.sub)}</text>` : ""}
+            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 30}" text-anchor="middle" fill="var(--text-sub)" font-size="11.5" font-weight="600">${esc(d.label)}</text>
+            ${d.sub ? `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 13}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">${esc(d.sub)}</text>` : ""}
           </g>`;
       })
       .join("");
@@ -88,13 +88,15 @@ window.StudyVisuals = (function () {
 
   function renderLineChart({ title, subtitle, xLabel = "", yUnit = "%", points = [], highlightIndex = null, yMax = 100 }) {
     const W = 680;
-    const H = 225;
-    const padL = 48;
-    const padR = 26;
-    const padT = 24;
-    const padB = 42;
+    const H = 244;
+    const padL = 52;
+    const padR = 28;
+    const padT = 28;
+    const padB = 48;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
+    const innerPadX = 28;
+    const usableW = Math.max(40, plotW - innerPadX * 2);
     const maxV = Math.max(yMax || 100, ...points.map((p) => Number(p.y || 0)));
 
     const grid = [0, 0.25, 0.5, 0.75, 1]
@@ -107,7 +109,10 @@ window.StudyVisuals = (function () {
       .join("");
 
     const coords = points.map((p, i) => {
-      const x = padL + (points.length <= 1 ? plotW / 2 : (i / (points.length - 1)) * plotW);
+      const x =
+        points.length <= 1
+          ? padL + plotW / 2
+          : padL + innerPadX + (i / (points.length - 1)) * usableW;
       const y = padT + plotH * (1 - Number(p.y || 0) / maxV);
       return { x, y, p, i };
     });
@@ -194,10 +199,10 @@ window.StudyVisuals = (function () {
         <text x="99" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Salvar</text>
 
         <!-- Cone foveal de 2 graus -->
-        <circle cx="99" cy="156" r="42" fill="#0c66e4" opacity="0.14" stroke="#0c66e4" stroke-width="2"/>
-        <circle cx="99" cy="156" r="105" fill="none" stroke="var(--text-muted)" stroke-dasharray="5 5" opacity="0.5"/>
+        <circle cx="99" cy="156" r="42" fill="var(--brand-blue)" opacity="0.16" stroke="var(--brand-blue)" stroke-width="2"/>
+        <circle cx="99" cy="156" r="105" fill="none" stroke="var(--text-sub)" stroke-dasharray="5 5" opacity="0.55"/>
         <text x="150" y="196" fill="var(--brand-blue)" font-size="11.5" font-weight="700">Fóvea (~2°): foco do clique</text>
-        <text x="360" y="150" fill="var(--text-muted)" font-size="11">Visão Periférica: baixa acuidade p/ texto estático</text>
+        <text x="355" y="150" fill="var(--text-sub)" font-size="11.5" font-weight="600">Visão Periférica: baixa acuidade p/ texto estático</text>
       </svg>`,
 
     "norman-gulfs-diagram": () => `
@@ -238,13 +243,13 @@ window.StudyVisuals = (function () {
         <rect x="95" y="10" width="490" height="34" rx="12" fill="var(--bg-surface)"/>
         <text x="118" y="31" fill="var(--text-main)" font-size="12.5" font-weight="700">Liquidação SPI — Mensagem ISO-20022 pacs.008</text>
 
-        <!-- Campo 1 com borda só vermelha e texto cinza claríssimo -->
-        <text x="118" y="64" fill="#9ca3af" font-size="10.5">DictKey EndToEnd (contraste 2.1:1)</text>
+        <!-- Campo 1 com borda só vermelha e texto cinza claríssimo (sem pista textual!) -->
+        <text x="118" y="64" fill="#a8b0bb" font-size="10.5">DictKey EndToEnd</text>
         <rect x="118" y="72" width="444" height="30" rx="5" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
         <text x="130" y="91" fill="#374151" font-size="11.5">andre@email.com</text>
 
-        <!-- Violação de Proximidade Gestalt: label colada no input de cima! -->
-        <text x="118" y="114" fill="var(--text-sub)" font-size="10.5">Montante Fiduciário (label longe do campo abaixo!)</text>
+        <!-- Violação de Proximidade Gestalt: label colada no input de cima (sem spoiler!) -->
+        <text x="118" y="114" fill="var(--text-sub)" font-size="10.5">Montante Fiduciário (BRL)</text>
         <rect x="118" y="138" width="444" height="30" rx="5" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
         <text x="130" y="157" fill="#374151" font-size="11.5">150,00</text>
 
@@ -293,13 +298,14 @@ window.StudyVisuals = (function () {
       const svgInner = visual.preset && SVG_PRESETS[visual.preset] ? SVG_PRESETS[visual.preset]() : visual.raw || "";
       return `
         <div class="visual-card">
-          ${visual.title ? `<div class="visual-head"><strong>${esc(visual.title)}</strong>${visual.caption ? `<span class="muted-xs">${esc(visual.caption)}</span>` : ""}</div>` : ""}
-          <div class="visual-svg-wrap">${svgInner}</div>
+          ${visual.title ? `<div class="visual-head"><strong>${esc(visual.title)}</strong><span class="muted-xs">Clique para ampliar</span></div>` : ""}
+          <div class="visual-svg-wrap zoomable-svg" title="Clique para ampliar">${svgInner}</div>
+          ${visual.caption ? `<div class="visual-caption">${esc(visual.caption)}</div>` : ""}
         </div>`;
     }
     if (visual.type === "chart") {
-      if (visual.chartType === "line") return renderLineChart(visual);
-      return renderBarChart(visual);
+      const rawChart = visual.chartType === "line" ? renderLineChart(visual) : renderBarChart(visual);
+      return rawChart.replace('class="visual-svg-wrap"', 'class="visual-svg-wrap zoomable-svg" title="Clique para ampliar"');
     }
     if (visual.type === "code") {
       return `

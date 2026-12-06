@@ -6,6 +6,7 @@
 (function () {
   let catalog = null;
   const moduleCache = {};
+  const quizSessionCache = {};
 
   let activeQuizSession = null;
   let activeFcSession = null;
@@ -33,6 +34,7 @@
     userEmailDisplay: document.getElementById("userEmailDisplay"),
     authFeedback: document.getElementById("authFeedback"),
     imgLightboxModal: document.getElementById("imgLightboxModal"),
+    lightboxBody: document.getElementById("lightboxBody"),
     lightboxImg: document.getElementById("lightboxImg"),
     lightboxCaption: document.getElementById("lightboxCaption"),
   };
@@ -137,10 +139,21 @@
   }
 
   function openLightbox(src, caption) {
-    if (!els.imgLightboxModal || !els.lightboxImg) return;
-    els.lightboxImg.src = src;
-    els.lightboxImg.alt = caption || "Visualização ampliada";
+    if (!els.imgLightboxModal || !els.lightboxBody) return;
+    els.lightboxBody.innerHTML = `<img src="${escapeHtml(src)}" alt="${escapeHtml(caption || "Visualização ampliada")}" />`;
     els.lightboxCaption.textContent = caption || "Visualização ampliada";
+    els.imgLightboxModal.classList.remove("hidden");
+    refreshIcons();
+  }
+
+  function openLightboxSvg(svgEl, caption) {
+    if (!els.imgLightboxModal || !els.lightboxBody || !svgEl) return;
+    els.lightboxBody.innerHTML = "";
+    const clone = svgEl.cloneNode(true);
+    clone.removeAttribute("width");
+    clone.removeAttribute("height");
+    els.lightboxBody.appendChild(clone);
+    els.lightboxCaption.textContent = caption || "Diagrama ampliado";
     els.imgLightboxModal.classList.remove("hidden");
     refreshIcons();
   }
@@ -649,7 +662,7 @@
               ? `<div class="kpi-card">
                   <div>
                     <div style="font-weight:600;margin-bottom:4px;">Nenhuma tentativa registrada ainda</div>
-                    <div class="muted-xs">Abra qualquer módulo ao lado e clique em Questionário para registrar sua primeira nota!</div>
+                    <div class="muted-xs">Abra qualquer módulo ao lado e clique em Quiz para registrar sua primeira nota!</div>
                   </div>
                  </div>`
               : `<div class="jira-table-wrap">
@@ -748,9 +761,9 @@
             <i data-lucide="star"></i>
           </button>
           <h1>${escapeHtml(data.title)}</h1>
-          ${statusLozenge(meta.status)}
+          <span id="modStatusWrap">${statusLozenge(meta.status)}</span>
         </div>
-        <div class="muted-xs">
+        <div id="modMetaSummary" class="muted-xs">
           ${
             meta.last_score_pct != null
               ? `Última nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> • Recorde: <strong>${(meta.best_score_pct / 10).toFixed(1)}/10</strong> (${meta.attempts_count}x)`
@@ -770,7 +783,7 @@
         </button>
         <button class="jira-tab ${activeTab === "list" ? "active" : ""}" data-tab="list">
           <i data-lucide="table-2"></i>
-          <span>Mapa de Questões (${wrongIds.size} em revisão)</span>
+          <span id="tabListLabel">Mapa de Questões (${wrongIds.size} em revisão)</span>
         </button>
       </div>
 
@@ -799,6 +812,19 @@
         title: data.title,
         allQuestions: data.questions.map((q) => Object.assign({}, q, { module_key: moduleKey })),
         defaultMode: "module",
+        onSubmitted: () => {
+          const latest = window.StudyStore.getState();
+          const m = latest.modules[moduleKey];
+          const wCount = data.questions.filter((q) => latest.mastery[q.id]?.needs_review).length;
+          const sw = document.getElementById("modStatusWrap");
+          const ms = document.getElementById("modMetaSummary");
+          const tl = document.getElementById("tabListLabel");
+          if (sw && m) sw.innerHTML = statusLozenge(m.status);
+          if (ms && m && m.last_score_pct != null) {
+            ms.innerHTML = `Última nota: <strong>${(m.last_score_pct / 10).toFixed(1)}/10</strong> • Recorde: <strong>${(m.best_score_pct / 10).toFixed(1)}/10</strong> (${m.attempts_count}x)`;
+          }
+          if (tl) tl.textContent = `Mapa de Questões (${wCount} em revisão)`;
+        },
       });
     }
   }
@@ -851,22 +877,31 @@
   /* ------------------------------------------------------------------------
      Motor de Questionário / Simulado com Nota Final + Drawer Lateral
      ------------------------------------------------------------------------ */
-  function initQuestionnaireView(container, { quizKey, title, allQuestions, defaultMode }) {
+  function initQuestionnaireView(container, { quizKey, title, allQuestions, defaultMode, onSubmitted }) {
     const st = window.StudyStore.getState();
     const wrongPool = allQuestions.filter((q) => st.mastery[q.id]?.needs_review);
+    const cacheKey = defaultMode === "module" ? quizKey : null;
 
-    activeQuizSession = {
-      quizKey,
-      title,
-      allQuestions,
-      filterMode: defaultMode === "errors_only" ? "errors_only" : "all",
-      shuffled: false,
-      questions: allQuestions.map(shuffleQuestionOptions),
-      selections: {},
-      submitted: false,
-      startedAt: Date.now(),
-      result: null,
-    };
+    if (cacheKey && quizSessionCache[cacheKey]) {
+      activeQuizSession = quizSessionCache[cacheKey];
+    } else {
+      activeQuizSession = {
+        quizKey,
+        title,
+        allQuestions,
+        filterMode: defaultMode === "errors_only" ? "errors_only" : "all",
+        shuffled: false,
+        questions:
+          defaultMode === "errors_only" && wrongPool.length > 0
+            ? wrongPool.map(shuffleQuestionOptions)
+            : allQuestions.map(shuffleQuestionOptions),
+        selections: {},
+        submitted: false,
+        startedAt: Date.now(),
+        result: null,
+      };
+      if (cacheKey) quizSessionCache[cacheKey] = activeQuizSession;
+    }
 
     function rebuildPool() {
       const latestMastery = window.StudyStore.getState().mastery;
@@ -937,7 +972,11 @@
             </button>
           </div>
           <div class="muted-xs">
-            Progresso: <strong>${answeredCount} / ${qs.length}</strong> respondida(s)
+            ${
+              activeQuizSession.submitted && activeQuizSession.result
+                ? `Avaliado • <strong>${activeQuizSession.result.correct_count} / ${activeQuizSession.result.total_questions}</strong> acerto(s)`
+                : `Progresso: <strong>${answeredCount} / ${qs.length}</strong> respondida(s)`
+            }
           </div>
         </div>
 
@@ -1184,6 +1223,7 @@
         activeQuizSession.result = attempt;
         drawQuiz();
         renderSidebar();
+        if (typeof onSubmitted === "function") onSubmitted();
         window.scrollTo({ top: 0, behavior: "smooth" });
 
         const firstWrong = qs.find((q) => !isQuestionCorrect(q, activeQuizSession.selections[q.id]));
@@ -1202,9 +1242,6 @@
       });
     }
 
-    if (defaultMode === "errors_only" && wrongPool.length > 0) {
-      activeQuizSession.questions = wrongPool.map(shuffleQuestionOptions);
-    }
     drawQuiz();
   }
 
@@ -1291,10 +1328,10 @@
           ? `
         <div style="margin-top:16px;">
           <span class="muted-xs" style="font-weight:700;">CONCEITO ATÔMICO NO OBSIDIAN</span>
-          <div style="margin-top:5px;">
-            <span class="lozenge lozenge-prog">
+          <div style="margin-top:6px;">
+            <span class="concept-pill">
               <i data-lucide="atom"></i>
-              <span>[[${escapeHtml(q.concept)}]]</span>
+              <span>${escapeHtml(q.concept)}</span>
             </span>
           </div>
         </div>`
@@ -1402,19 +1439,19 @@
                 activeFcSession.flipped
                   ? `
                   <div class="fc-grade-bar">
-                    <button class="fc-grade-btn" data-grade="1" style="border-color:#ae2e24;">
+                    <button class="fc-grade-btn" data-grade="1">
                       1 • Errei
                       <small>${labels[1]}</small>
                     </button>
-                    <button class="fc-grade-btn" data-grade="2" style="border-color:#d97706;">
+                    <button class="fc-grade-btn" data-grade="2">
                       2 • Difícil
                       <small>${labels[2]}</small>
                     </button>
-                    <button class="fc-grade-btn" data-grade="3" style="border-color:#0c66e4;">
+                    <button class="fc-grade-btn" data-grade="3">
                       3 • Bom
                       <small>${labels[3]}</small>
                     </button>
-                    <button class="fc-grade-btn" data-grade="4" style="border-color:#1f845a;">
+                    <button class="fc-grade-btn" data-grade="4">
                       4 • Fácil
                       <small>${labels[4]}</small>
                     </button>
@@ -1452,7 +1489,7 @@
       });
 
       document.getElementById("fcFlipBox")?.addEventListener("click", (e) => {
-        if (e.target.closest(".zoomable-img")) return;
+        if (e.target.closest(".zoomable-img") || e.target.closest(".zoomable-svg")) return;
         if (!activeFcSession.flipped) {
           activeFcSession.flipped = true;
           drawFc();
@@ -1505,11 +1542,11 @@
                 const hist = m ? `${m.times_answered - m.times_wrong}/${m.times_answered} acertos` : "—";
                 return `
                   <tr data-open-qid="${escapeHtml(q.id)}">
-                    <td><span class="issue-key">${escapeHtml(q.code || q.id)}</span></td>
+                    <td class="col-nowrap"><span class="issue-key">${escapeHtml(q.code || q.id)}</span></td>
                     <td style="font-weight:500;">${escapeHtml(q.question)}</td>
-                    <td>${escapeHtml(q.category || "Conceitual")}</td>
-                    <td>${loz}</td>
-                    <td class="muted-xs" style="white-space:nowrap;">${hist}</td>
+                    <td class="col-nowrap">${escapeHtml(q.category || "Conceitual")}</td>
+                    <td class="col-nowrap">${loz}</td>
+                    <td class="muted-xs col-nowrap">${hist}</td>
                   </tr>`;
               })
               .join("")}
@@ -1741,15 +1778,26 @@
       syncMobileOverlay();
     });
 
-    // Click delegado em imagens ampliáveis (Lightbox)
+    // Click delegado em imagens e SVGs ampliáveis (Lightbox)
     document.addEventListener("click", (e) => {
       const img = e.target.closest(".zoomable-img");
-      if (!img) return;
-      e.stopPropagation();
-      const card = img.closest(".visual-card");
-      const title = card?.querySelector(".visual-head strong")?.textContent || img.alt || "";
-      const caption = card?.querySelector(".visual-caption")?.textContent || "";
-      openLightbox(img.src, caption ? `${title} — ${caption}` : title);
+      if (img) {
+        e.stopPropagation();
+        const card = img.closest(".visual-card");
+        const title = card?.querySelector(".visual-head strong")?.textContent || img.alt || "";
+        const caption = card?.querySelector(".visual-caption")?.textContent || "";
+        openLightbox(img.src, caption ? `${title} — ${caption}` : title);
+        return;
+      }
+      const svgWrap = e.target.closest(".zoomable-svg");
+      if (svgWrap) {
+        const svgEl = svgWrap.querySelector("svg");
+        if (!svgEl) return;
+        e.stopPropagation();
+        const card = svgWrap.closest(".visual-card");
+        const title = card?.querySelector(".visual-head strong")?.textContent || "Diagrama";
+        openLightboxSvg(svgEl, title);
+      }
     });
 
     document.getElementById("btnCloseLightbox")?.addEventListener("click", closeLightbox);

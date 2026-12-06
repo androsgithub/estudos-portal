@@ -202,7 +202,7 @@
       "concept": "Affordance e Significantes",
       "interleaving": false,
       "scenario": "Você recebeu o mockup abaixo de uma tela de transferência bancária antes de ir para desenvolvimento. Faça uma auditoria técnica considerando **Gestalt**, **Acessibilidade (WCAG)** e **Significantes de Norman**.",
-      "question": "Inspecione a tela de checkout abaixo e marque TODAS as violações reais de IHC presentes no layout:",
+      "question": "Inspecione a tela de transferência bancária abaixo e marque TODAS as violações reais de IHC presentes no layout:",
       "visual": {
         "type": "svg",
         "preset": "ui-flaw-checkout",
