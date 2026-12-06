@@ -5,7 +5,7 @@
     {
       "id": "ihc",
       "title": "IHC — Interface Humano-Computador",
-      "icon": "🖥️",
+      "icon": "monitor",
       "color": "#0c66e4",
       "modules": [
         {

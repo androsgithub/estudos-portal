@@ -1,19 +1,18 @@
 /* ==========================================================================
    Aplicação Principal Jira-like — Estudos Hub (tools/app.js)
-   Suporta: Visão Geral, Questionários com Nota Final, Refazer Erros,
-            Drawer Lateral Direito de Explicação, Flashcards FSRS e Simulado Misto
+   Lucide Icons + Ultrawide (21:9 / 32:9) + Mobile Thumb Zone (<860px)
    ========================================================================== */
 
 (function () {
   let catalog = null;
-  const moduleCache = {}; // moduleKey -> JSON carregado
+  const moduleCache = {};
 
-  // Estado da sessão ativa de Quiz ou Flashcards
   let activeQuizSession = null;
   let activeFcSession = null;
 
   const els = {
     sidebar: document.getElementById("sidebar"),
+    mobileOverlay: document.getElementById("mobileOverlay"),
     starredList: document.getElementById("starredList"),
     subjectsTree: document.getElementById("subjectsTree"),
     mainContent: document.getElementById("mainContent"),
@@ -22,7 +21,10 @@
     drawerStatusPill: document.getElementById("drawerStatusPill"),
     drawerBody: document.getElementById("drawerBody"),
     globalSearch: document.getElementById("globalSearch"),
+    mobileSearchBar: document.getElementById("mobileSearchBar"),
+    mobileSearchInput: document.getElementById("mobileSearchInput"),
     globalErrorBadge: document.getElementById("globalErrorBadge"),
+    mErrorDot: document.getElementById("mErrorDot"),
     syncDot: document.getElementById("syncDot"),
     syncLabel: document.getElementById("syncLabel"),
     authModal: document.getElementById("authModal"),
@@ -30,8 +32,22 @@
     loggedInView: document.getElementById("loggedInView"),
     userEmailDisplay: document.getElementById("userEmailDisplay"),
     authFeedback: document.getElementById("authFeedback"),
-    themeIcon: document.getElementById("themeIcon"),
   };
+
+  function isMobileViewport() {
+    return window.innerWidth <= 860;
+  }
+
+  function refreshIcons(root) {
+    if (window.lucide && window.lucide.createIcons) {
+      window.lucide.createIcons(root ? { attrs: {}, nameAttr: "data-lucide" } : undefined);
+    }
+  }
+
+  function setWorkspaceHtml(html) {
+    els.mainContent.innerHTML = `<div class="workspace-inner">${html}</div>`;
+    refreshIcons();
+  }
 
   function escapeHtml(str) {
     return String(str ?? "")
@@ -59,6 +75,23 @@
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
+  }
+
+  function syncMobileOverlay() {
+    if (!isMobileViewport()) {
+      els.mobileOverlay.classList.add("hidden");
+      return;
+    }
+    const sidebarOpen = !els.sidebar.classList.contains("collapsed");
+    const drawerOpen = !els.detailDrawer.classList.contains("hidden");
+    els.mobileOverlay.classList.toggle("hidden", !sidebarOpen && !drawerOpen);
+  }
+
+  function closeMobileNavigation() {
+    if (isMobileViewport()) {
+      els.sidebar.classList.add("collapsed");
+      syncMobileOverlay();
+    }
   }
 
   async function loadCatalog() {
@@ -92,7 +125,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Sidebar & Header Sync Status
+     Sidebar, Mobile Bottom Nav & Sync Header
      ------------------------------------------------------------------------ */
   function renderSidebar() {
     if (!catalog) return;
@@ -103,10 +136,15 @@
     document.getElementById("navMixed").classList.toggle("active", hashParams.view === "mixed");
     document.getElementById("navErrors").classList.toggle("active", hashParams.view === "errors");
 
-    // Contador global de questões pendentes no Caderno de Erros
+    document.getElementById("mNavDash")?.classList.toggle("active", hashParams.view === "dashboard");
+    document.getElementById("mNavMixed")?.classList.toggle("active", hashParams.view === "mixed");
+    document.getElementById("mNavErrors")?.classList.toggle("active", hashParams.view === "errors");
+    document.getElementById("mNavSubjects")?.classList.toggle("active", hashParams.view === "module");
+
     const errCount = Object.values(st.mastery).filter((m) => m.needs_review).length;
     els.globalErrorBadge.textContent = errCount;
     els.globalErrorBadge.classList.toggle("hidden", errCount === 0);
+    els.mErrorDot?.classList.toggle("hidden", errCount === 0);
 
     // Favoritos (Starred)
     const starredItems = [];
@@ -118,13 +156,16 @@
       }
     }
     if (starredItems.length === 0) {
-      els.starredList.innerHTML = `<div class="muted-xs" style="padding: 4px 10px;">Marque ★ em um módulo para fixar aqui.</div>`;
+      els.starredList.innerHTML = `<div class="muted-xs" style="padding: 4px 12px;">Clique na estrela de um módulo para fixar aqui.</div>`;
     } else {
       els.starredList.innerHTML = starredItems
         .map(
           ({ mod }) => `
         <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="module-link ${hashParams.module === mod.key ? "active" : ""}">
-          <span>⭐ ${escapeHtml(mod.shortTitle)}</span>
+          <span style="display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            <i data-lucide="star" style="width:13px;height:13px;color:#f59e0b;fill:#f59e0b;"></i>
+            <span>${escapeHtml(mod.shortTitle)}</span>
+          </span>
         </a>`
         )
         .join("");
@@ -133,6 +174,7 @@
     // Árvore de Matérias -> Submatérias
     els.subjectsTree.innerHTML = catalog.subjects
       .map((subj) => {
+        const iconName = /^[a-z0-9-]+$/i.test(subj.icon || "") ? subj.icon : "layers";
         const modsHtml = subj.modules
           .map((mod) => {
             const meta = st.modules[mod.key];
@@ -141,20 +183,28 @@
             return `
               <a href="#module=${encodeURIComponent(mod.key)}&tab=${hashParams.tab || "quiz"}" class="module-link ${isAct ? "active" : ""}">
                 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(mod.shortTitle)}</span>
-                <span class="module-score-mini">${best}</span>
+                ${best ? `<span class="module-score-mini">${best}</span>` : ""}
               </a>`;
           })
           .join("");
         return `
           <div class="subject-group">
             <div class="subject-header">
-              <span class="subject-badge" style="background:${subj.color || "#0c66e4"}">${escapeHtml(subj.icon || "📚")}</span>
-              <span>${escapeHtml(subj.title)}</span>
+              <span class="subject-badge" style="background:${subj.color || "#0c66e4"}">
+                <i data-lucide="${escapeHtml(iconName)}"></i>
+              </span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(subj.title)}</span>
             </div>
             <div>${modsHtml}</div>
           </div>`;
       })
       .join("");
+
+    els.sidebar.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", closeMobileNavigation);
+    });
+
+    refreshIcons();
   }
 
   function updateSyncHeader(_state, user) {
@@ -174,7 +224,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Roteamento por Hash (#view=dashboard | #module=ihc/01-fundamentos&tab=quiz)
+     Roteamento por Hash
      ------------------------------------------------------------------------ */
   function parseHash() {
     const raw = window.location.hash.replace(/^#/, "");
@@ -196,6 +246,7 @@
   async function route() {
     if (!catalog) return;
     closeDrawer();
+    closeMobileNavigation();
     renderSidebar();
     const r = parseHash();
 
@@ -211,7 +262,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     1. Visão Geral (Dashboard Jira-like)
+     1. Visão Geral (Dashboard Jira-like + Ultrawide Split + Mobile Cards)
      ------------------------------------------------------------------------ */
   async function renderDashboard() {
     await loadAllModules();
@@ -232,7 +283,13 @@
         for (const fc of data.flashcards) {
           if (window.FSRS.isDue(st.flashcards[fc.id])) dueCards++;
         }
-        const meta = st.modules[mod.key] || { status: "todo", starred: false, last_score_pct: null, best_score_pct: null, attempts_count: 0 };
+        const meta = st.modules[mod.key] || {
+          status: "todo",
+          starred: false,
+          last_score_pct: null,
+          best_score_pct: null,
+          attempts_count: 0,
+        };
         rows.push({ subj, mod, qCount, cCount, meta });
       }
     }
@@ -243,131 +300,232 @@
         ? (attempts.reduce((acc, a) => acc + Number(a.score_pct || 0), 0) / attempts.length).toFixed(1) + "%"
         : "—";
     const errCount = Object.values(st.mastery).filter((m) => m.needs_review).length;
+    const doneMods = rows.filter((r) => r.meta.status === "done").length;
 
-    els.mainContent.innerHTML = `
-      <div class="breadcrumbs">Estudos Hub / Painel Geral</div>
+    setWorkspaceHtml(`
+      <div class="breadcrumbs">
+        <i data-lucide="home"></i>
+        <span>Estudos Hub</span>
+        <i data-lucide="chevron-right"></i>
+        <span>Painel Geral</span>
+      </div>
+
       <div class="workspace-header">
         <div class="workspace-title-row">
           <h1>Painel de Progresso e Retenção</h1>
         </div>
-        <div style="display:flex;gap:8px;">
-          <a href="#view=mixed" class="btn btn-primary">🔀 Gerar Simulado Misto</a>
-          ${errCount > 0 ? `<a href="#view=errors" class="btn btn-danger-subtle">🎯 Revisar ${errCount} Erro(s)</a>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a href="#view=mixed" class="btn btn-primary">
+            <i data-lucide="shuffle"></i>
+            <span>Gerar Simulado Misto</span>
+          </a>
+          ${
+            errCount > 0
+              ? `<a href="#view=errors" class="btn btn-danger-subtle">
+                  <i data-lucide="target"></i>
+                  <span>Revisar ${errCount} Erro(s)</span>
+                 </a>`
+              : ""
+          }
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Média Geral nos Questionários</div>
-          <div class="kpi-val">${avgScore}</div>
-          <div class="muted-xs">${attempts.length} simulado(s) concluído(s)</div>
+          <div>
+            <div class="kpi-label">Média nos Questionários</div>
+            <div class="kpi-val">${avgScore}</div>
+            <div class="muted-xs">${attempts.length} bateria(s) concluída(s)</div>
+          </div>
+          <div class="kpi-icon-box"><i data-lucide="award"></i></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Banco de Questões Ativo</div>
-          <div class="kpi-val">${totalQuestions}</div>
-          <div class="muted-xs">${errCount} marcada(s) para revisão</div>
+          <div>
+            <div class="kpi-label">Banco de Questões</div>
+            <div class="kpi-val">${totalQuestions}</div>
+            <div class="muted-xs">${errCount} pendente(s) no caderno de erros</div>
+          </div>
+          <div class="kpi-icon-box"><i data-lucide="clipboard-check"></i></div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Flashcards para Hoje (FSRS)</div>
-          <div class="kpi-val">${dueCards} <span class="muted-xs">/ ${totalCards}</span></div>
-          <div class="muted-xs">Repetição espaçada ativa</div>
+          <div>
+            <div class="kpi-label">Flashcards p/ Hoje (FSRS)</div>
+            <div class="kpi-val">${dueCards} <span class="muted-xs">/ ${totalCards}</span></div>
+            <div class="muted-xs">Repetição espaçada inteligente</div>
+          </div>
+          <div class="kpi-icon-box"><i data-lucide="layers"></i></div>
+        </div>
+        <div class="kpi-card">
+          <div>
+            <div class="kpi-label">Módulos Dominados</div>
+            <div class="kpi-val">${doneMods} <span class="muted-xs">/ ${rows.length}</span></div>
+            <div class="muted-xs">Meta de aprovação ≥ 8.0 / 10</div>
+          </div>
+          <div class="kpi-icon-box"><i data-lucide="check-circle-2"></i></div>
         </div>
       </div>
 
-      <h3 style="margin: 22px 0 10px;">Módulos por Matéria</h3>
-      <div class="jira-table-wrap">
-        <table class="jira-table">
-          <thead>
-            <tr>
-              <th> ★ </th>
-              <th>Chave</th>
-              <th>Matéria / Submatéria</th>
-              <th>Status</th>
-              <th>Questões</th>
-              <th>Flashcards</th>
-              <th>Última / Melhor Nota</th>
-              <th>Ações Rápidas</th>
-            </tr>
-          </thead>
-          <tbody>
+      <div class="dashboard-ultrawide-split">
+        <div>
+          <h3 style="margin: 6px 0 12px; display:flex; align-items:center; gap:8px;">
+            <i data-lucide="folder-kanban" style="color:var(--brand-blue);"></i>
+            <span>Módulos por Matéria</span>
+          </h3>
+
+          <!-- Desktop & Ultrawide Jira Table -->
+          <div class="jira-table-wrap desktop-modules-table">
+            <table class="jira-table">
+              <thead>
+                <tr>
+                  <th style="width:42px;">Fav</th>
+                  <th>Chave</th>
+                  <th>Matéria / Submatéria</th>
+                  <th>Status</th>
+                  <th>Itens</th>
+                  <th>Última / Melhor Nota</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows
+                  .map(({ subj, mod, qCount, cCount, meta }) => {
+                    const scoreTxt =
+                      meta.last_score_pct != null
+                        ? `<strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> <span class="muted-xs">(máx ${(meta.best_score_pct / 10).toFixed(1)})</span>`
+                        : `<span class="muted-xs">Sem nota</span>`;
+                    return `
+                    <tr data-goto-mod="${escapeHtml(mod.key)}">
+                      <td data-stop-row="1">
+                        <button class="star-btn ${meta.starred ? "starred" : ""}" data-star-mod="${escapeHtml(mod.key)}" title="Favoritar">
+                          <i data-lucide="star"></i>
+                        </button>
+                      </td>
+                      <td><span class="issue-key">${escapeHtml(mod.code)}</span></td>
+                      <td>
+                        <div style="font-weight:600;">${escapeHtml(mod.title)}</div>
+                        <div class="muted-xs">${escapeHtml(subj.title)}</div>
+                      </td>
+                      <td data-stop-row="1">
+                        <select class="status-select" data-status-mod="${escapeHtml(mod.key)}">
+                          <option value="todo" ${meta.status === "todo" ? "selected" : ""}>TO DO</option>
+                          <option value="in_progress" ${meta.status === "in_progress" ? "selected" : ""}>IN PROGRESS</option>
+                          <option value="review" ${meta.status === "review" ? "selected" : ""}>REVISAR</option>
+                          <option value="done" ${meta.status === "done" ? "selected" : ""}>DOMINADO</option>
+                        </select>
+                      </td>
+                      <td class="muted-xs">${qCount} Q • ${cCount} FC</td>
+                      <td>${scoreTxt}</td>
+                      <td data-stop-row="1" style="white-space:nowrap;">
+                        <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="btn btn-primary btn-sm">
+                          <i data-lucide="file-question"></i>
+                          <span>Questionário</span>
+                        </a>
+                        <a href="#module=${encodeURIComponent(mod.key)}&tab=flashcards" class="btn btn-subtle btn-sm">
+                          <i data-lucide="layers"></i>
+                          <span>Cards</span>
+                        </a>
+                      </td>
+                    </tr>`;
+                  })
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Touch Cards (<860px) -->
+          <div class="mobile-modules-list">
             ${rows
               .map(({ subj, mod, qCount, cCount, meta }) => {
                 const scoreTxt =
                   meta.last_score_pct != null
-                    ? `<strong>${ (meta.last_score_pct / 10).toFixed(1) }/10</strong> <span class="muted-xs">(melhor ${(meta.best_score_pct / 10).toFixed(1)})</span>`
-                    : `<span class="muted-xs">Sem tentativa</span>`;
+                    ? `Nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> (máx ${(meta.best_score_pct / 10).toFixed(1)})`
+                    : "Ainda não avaliado";
                 return `
-                <tr data-goto-mod="${escapeHtml(mod.key)}">
-                  <td data-stop-row="1">
-                    <button class="star-btn ${meta.starred ? "starred" : ""}" data-star-mod="${escapeHtml(mod.key)}">${meta.starred ? "★" : "☆"}</button>
-                  </td>
-                  <td><span class="issue-key">${escapeHtml(mod.code)}</span></td>
-                  <td>
-                    <div style="font-weight:600;">${escapeHtml(mod.title)}</div>
-                    <div class="muted-xs">${escapeHtml(subj.title)}</div>
-                  </td>
-                  <td data-stop-row="1">
-                    <select data-status-mod="${escapeHtml(mod.key)}" style="padding:3px 6px;border-radius:4px;border:1px solid var(--border);background:var(--bg-page);color:var(--text-main);font-size:12px;font-weight:600;">
-                      <option value="todo" ${meta.status === "todo" ? "selected" : ""}>TO DO</option>
-                      <option value="in_progress" ${meta.status === "in_progress" ? "selected" : ""}>IN PROGRESS</option>
-                      <option value="review" ${meta.status === "review" ? "selected" : ""}>REVISAR</option>
-                      <option value="done" ${meta.status === "done" ? "selected" : ""}>DOMINADO</option>
-                    </select>
-                  </td>
-                  <td>${qCount}</td>
-                  <td>${cCount}</td>
-                  <td>${scoreTxt}</td>
-                  <td data-stop-row="1" style="white-space:nowrap;">
-                    <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="btn btn-primary btn-sm">Questionário</a>
-                    <a href="#module=${encodeURIComponent(mod.key)}&tab=flashcards" class="btn btn-subtle btn-sm">Flashcards</a>
-                  </td>
-                </tr>`;
+                <div class="m-mod-card">
+                  <div class="m-mod-top">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+                        <span class="issue-key">${escapeHtml(mod.code)}</span>
+                        ${statusLozenge(meta.status)}
+                      </div>
+                      <div style="font-weight:700;font-size:15px;">${escapeHtml(mod.title)}</div>
+                      <div class="muted-xs">${escapeHtml(subj.title)} • ${qCount} questões • ${cCount} cards</div>
+                    </div>
+                    <button class="star-btn ${meta.starred ? "starred" : ""}" data-star-mod="${escapeHtml(mod.key)}" aria-label="Favoritar">
+                      <i data-lucide="star"></i>
+                    </button>
+                  </div>
+                  <div class="muted-xs">${scoreTxt}</div>
+                  <div class="m-mod-actions">
+                    <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="btn btn-primary">
+                      <i data-lucide="file-question"></i>
+                      <span>Questionário</span>
+                    </a>
+                    <a href="#module=${encodeURIComponent(mod.key)}&tab=flashcards" class="btn btn-subtle">
+                      <i data-lucide="layers"></i>
+                      <span>Flashcards</span>
+                    </a>
+                  </div>
+                </div>`;
               })
               .join("")}
-          </tbody>
-        </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin: 6px 0 12px; display:flex; align-items:center; gap:8px;">
+            <i data-lucide="history" style="color:var(--brand-blue);"></i>
+            <span>Últimas Baterias Realizadas</span>
+          </h3>
+          ${
+            attempts.length === 0
+              ? `<div class="kpi-card">
+                  <div>
+                    <div style="font-weight:600;margin-bottom:4px;">Nenhuma tentativa registrada ainda</div>
+                    <div class="muted-xs">Abra qualquer módulo ao lado e clique em Questionário para registrar sua primeira nota!</div>
+                  </div>
+                 </div>`
+              : `<div class="jira-table-wrap">
+                  <table class="jira-table">
+                    <thead>
+                      <tr>
+                        <th>Data</th>
+                        <th>Módulo</th>
+                        <th>Nota Final</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${attempts
+                        .slice(0, 10)
+                        .map((a) => {
+                          const d = new Date(a.created_at).toLocaleString("pt-BR", {
+                            day: "2-digit",
+                            month: "2-digit",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          });
+                          const nota10 = (a.score_pct / 10).toFixed(1);
+                          const cls =
+                            a.score_pct >= 80 ? "lozenge-done" : a.score_pct >= 60 ? "lozenge-rev" : "lozenge-err";
+                          return `
+                          <tr>
+                            <td class="muted-xs" style="white-space:nowrap;">${d}</td>
+                            <td>
+                              <div style="font-weight:600;">${escapeHtml(a.quiz_key)}</div>
+                              <div class="muted-xs">${a.correct_count}/${a.total_questions} em ${a.duration_sec}s</div>
+                            </td>
+                            <td><span class="lozenge ${cls}">${nota10} / 10</span></td>
+                          </tr>`;
+                        })
+                        .join("")}
+                    </tbody>
+                  </table>
+                 </div>`
+          }
+        </div>
       </div>
+    `);
 
-      ${
-        attempts.length > 0
-          ? `
-      <h3 style="margin: 26px 0 10px;">Últimas Notas Registradas</h3>
-      <div class="jira-table-wrap">
-        <table class="jira-table">
-          <thead>
-            <tr>
-              <th>Data</th>
-              <th>Bateria / Modo</th>
-              <th>Acertos</th>
-              <th>Nota Final</th>
-              <th>Tempo</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${attempts
-              .slice(0, 8)
-              .map((a) => {
-                const d = new Date(a.created_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
-                const nota10 = (a.score_pct / 10).toFixed(1);
-                const cls = a.score_pct >= 80 ? "lozenge-done" : a.score_pct >= 60 ? "lozenge-rev" : "lozenge-err";
-                return `
-                <tr>
-                  <td>${d}</td>
-                  <td><strong>${escapeHtml(a.quiz_key)}</strong> <span class="muted-xs">(${escapeHtml(a.mode)})</span></td>
-                  <td>${a.correct_count} / ${a.total_questions}</td>
-                  <td><span class="lozenge ${cls}">${nota10} / 10 (${a.score_pct}%)</span></td>
-                  <td>${a.duration_sec}s</td>
-                </tr>`;
-              })
-              .join("")}
-          </tbody>
-        </table>
-      </div>`
-          : ""
-      }
-    `;
-
-    // Eventos da tabela
     els.mainContent.querySelectorAll("[data-goto-mod]").forEach((tr) => {
       tr.addEventListener("click", (e) => {
         if (e.target.closest("[data-stop-row]")) return;
@@ -390,49 +548,67 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Workspace de Submatéria (Abas: Questionário | Flashcards | Lista)
+     2. Workspace de Submatéria
      ------------------------------------------------------------------------ */
   async function renderModuleWorkspace(moduleKey, activeTab) {
     const data = await getModuleData(moduleKey);
     const st = window.StudyStore.getState();
-    const meta = st.modules[moduleKey] || { status: "todo", starred: false, last_score_pct: null, best_score_pct: null, attempts_count: 0 };
+    const meta = st.modules[moduleKey] || {
+      status: "todo",
+      starred: false,
+      last_score_pct: null,
+      best_score_pct: null,
+      attempts_count: 0,
+    };
 
     const wrongIds = new Set(
       data.questions.filter((q) => st.mastery[q.id]?.needs_review).map((q) => q.id)
     );
     const dueCount = data.flashcards.filter((fc) => window.FSRS.isDue(st.flashcards[fc.id])).length;
 
-    els.mainContent.innerHTML = `
-      <div class="breadcrumbs">Matérias / ${escapeHtml(data.subject)} / ${escapeHtml(data.code)}</div>
+    setWorkspaceHtml(`
+      <div class="breadcrumbs">
+        <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Matérias</a>
+        <i data-lucide="chevron-right"></i>
+        <span>${escapeHtml(data.subject)}</span>
+        <i data-lucide="chevron-right"></i>
+        <span class="issue-key">${escapeHtml(data.code)}</span>
+      </div>
+
       <div class="workspace-header">
         <div class="workspace-title-row">
-          <button id="modStarBtn" class="star-btn ${meta.starred ? "starred" : ""}" title="Favoritar módulo">${meta.starred ? "★" : "☆"}</button>
+          <button id="modStarBtn" class="star-btn ${meta.starred ? "starred" : ""}" title="Favoritar módulo">
+            <i data-lucide="star"></i>
+          </button>
           <h1>${escapeHtml(data.title)}</h1>
           ${statusLozenge(meta.status)}
         </div>
         <div class="muted-xs">
           ${
             meta.last_score_pct != null
-              ? `Última nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> • Melhor: <strong>${(meta.best_score_pct / 10).toFixed(1)}/10</strong> (${meta.attempts_count}x)`
-              : "Ainda não avaliado"
+              ? `Última nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> • Recorde: <strong>${(meta.best_score_pct / 10).toFixed(1)}/10</strong> (${meta.attempts_count}x)`
+              : "Sem tentativas registradas"
           }
         </div>
       </div>
 
       <div class="jira-tabs">
         <button class="jira-tab ${activeTab === "quiz" ? "active" : ""}" data-tab="quiz">
-          📋 Questionário & Nota (${data.questions.length})
+          <i data-lucide="file-question"></i>
+          <span>Questionário & Nota (${data.questions.length})</span>
         </button>
         <button class="jira-tab ${activeTab === "flashcards" ? "active" : ""}" data-tab="flashcards">
-          🃏 Flashcards FSRS (${dueCount} p/ hoje de ${data.flashcards.length})
+          <i data-lucide="layers"></i>
+          <span>Flashcards FSRS (${dueCount} hoje / ${data.flashcards.length})</span>
         </button>
         <button class="jira-tab ${activeTab === "list" ? "active" : ""}" data-tab="list">
-          📊 Mapa de Questões (${wrongIds.size} em revisão)
+          <i data-lucide="table-2"></i>
+          <span>Mapa de Questões (${wrongIds.size} em revisão)</span>
         </button>
       </div>
 
       <div id="moduleTabBody"></div>
-    `;
+    `);
 
     document.getElementById("modStarBtn").addEventListener("click", async () => {
       await window.StudyStore.updateModuleMeta(moduleKey, { starred: !meta.starred });
@@ -474,7 +650,7 @@
       filterMode: defaultMode === "errors_only" ? "errors_only" : "all",
       shuffled: false,
       questions: allQuestions.slice(),
-      selections: {}, // qId -> chosenIdx
+      selections: {},
       submitted: false,
       startedAt: Date.now(),
       result: null,
@@ -510,17 +686,23 @@
         scoreBannerHtml = `
           <div class="score-banner">
             <div>
-              <div class="muted-xs">RESULTADO DO QUESTIONÁRIO</div>
+              <div class="muted-xs" style="font-weight:700;">RESULTADO DO QUESTIONÁRIO</div>
               <div class="score-big">Nota: ${nota10} / 10 <span style="font-size:18px;">(${r.score_pct}%)</span></div>
-              <div class="muted-text">Você acertou <strong>${r.correct_count} de ${r.total_questions}</strong> questões em ${r.duration_sec}s. Clique em qualquer questão para abrir a explicação completa no painel direito!</div>
+              <div class="muted-text">Acertos: <strong>${r.correct_count} de ${r.total_questions}</strong> em ${r.duration_sec}s. Toque em qualquer questão para inspecionar o diagnóstico completo.</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${
                 r.correct_count < r.total_questions
-                  ? `<button id="btnRetryWrongNow" class="btn btn-danger-subtle">🎯 Refazer só as que errei</button>`
+                  ? `<button id="btnRetryWrongNow" class="btn btn-danger-subtle">
+                      <i data-lucide="target"></i>
+                      <span>Refazer só as que errei</span>
+                     </button>`
                   : ""
               }
-              <button id="btnResetQuiz" class="btn btn-primary">Nova Tentativa</button>
+              <button id="btnResetQuiz" class="btn btn-primary">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Nova Tentativa</span>
+              </button>
             </div>
           </div>`;
       }
@@ -529,84 +711,106 @@
         <div class="toolbar-row">
           <div class="filter-pills">
             <button class="pill-btn ${activeQuizSession.filterMode === "all" ? "active" : ""}" id="pillAll">
-              Todas as Questões (${allQuestions.length})
+              <i data-lucide="list-checks"></i>
+              <span>Todas (${allQuestions.length})</span>
             </button>
             <button class="pill-btn ${activeQuizSession.filterMode === "errors_only" ? "active" : ""}" id="pillErrors" ${curWrongCount === 0 ? "disabled" : ""}>
-              🔴 Só as que errei (${curWrongCount})
+              <i data-lucide="alert-circle"></i>
+              <span>Só as que errei (${curWrongCount})</span>
             </button>
             <button class="pill-btn ${activeQuizSession.shuffled ? "active" : ""}" id="pillShuffle">
-              🔀 Embaralhar Ordem
+              <i data-lucide="shuffle"></i>
+              <span>Embaralhar</span>
             </button>
           </div>
           <div class="muted-xs">
-            Respondidas: <strong>${answeredCount} / ${qs.length}</strong>
+            Progresso: <strong>${answeredCount} / ${qs.length}</strong> respondida(s)
           </div>
         </div>
 
         ${scoreBannerHtml}
 
-        ${
-          qs.length === 0
-            ? `<div class="kpi-card"><p>🎉 Nenhuma questão pendente neste filtro! Todas as questões estão dominadas.</p></div>`
-            : qs
-                .map((q, idx) => {
-                  const chosen = activeQuizSession.selections[q.id];
-                  const isSub = activeQuizSession.submitted;
-                  const isCorrect = isSub && chosen === q.answerIndex;
-                  const cardCls = isSub ? (isCorrect ? "graded-correct" : "graded-wrong") : "";
+        <div class="questions-stack">
+          ${
+            qs.length === 0
+              ? `<div class="kpi-card">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <i data-lucide="check-circle-2" class="ok-ico"></i>
+                    <span>Nenhuma questão pendente neste filtro! Todas estão dominadas.</span>
+                  </div>
+                 </div>`
+              : qs
+                  .map((q, idx) => {
+                    const chosen = activeQuizSession.selections[q.id];
+                    const isSub = activeQuizSession.submitted;
+                    const isCorrect = isSub && chosen === q.answerIndex;
+                    const cardCls = isSub ? (isCorrect ? "graded-correct" : "graded-wrong") : "";
 
-                  return `
-                  <div class="question-card ${cardCls}" id="qcard-${escapeHtml(q.id)}">
-                    <div class="q-meta">
-                      <div style="display:flex;align-items:center;gap:8px;">
-                        <span class="issue-key">${escapeHtml(q.code || `Q-${idx + 1}`)}</span>
-                        <span class="lozenge lozenge-prog">${escapeHtml(q.category || "Conceitual")}</span>
-                        ${q.interleaving ? `<span class="lozenge lozenge-rev">INTERLEAVING</span>` : ""}
-                      </div>
-                      ${
-                        isSub
-                          ? `<button class="btn btn-subtle btn-sm" data-inspect-q="${escapeHtml(q.id)}">
-                              ${isCorrect ? "✅ Acertou • Ver Explicação" : "❌ Errou • Abrir Diagnóstico"}
-                             </button>`
-                          : ""
-                      }
-                    </div>
-                    <div class="q-prompt">${idx + 1}. ${escapeHtml(q.question)}</div>
-                    <div class="options-list">
-                      ${q.options
-                        .map((opt, oIdx) => {
-                          let rowCls = "";
-                          if (!isSub && chosen === oIdx) rowCls = "selected";
-                          if (isSub) {
-                            if (oIdx === q.answerIndex) rowCls = "correct-answer";
-                            else if (chosen === oIdx && chosen !== q.answerIndex) rowCls = "wrong-choice";
+                    return `
+                    <div class="question-card ${cardCls}" id="qcard-${escapeHtml(q.id)}">
+                      <div class="q-meta">
+                        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+                          <span class="issue-key">${escapeHtml(q.code || `Q-${idx + 1}`)}</span>
+                          <span class="lozenge lozenge-prog">${escapeHtml(q.category || "Conceitual")}</span>
+                          ${
+                            q.interleaving
+                              ? `<span class="lozenge lozenge-rev"><i data-lucide="git-merge"></i> INTERLEAVING</span>`
+                              : ""
                           }
-                          const letter = String.fromCharCode(65 + oIdx);
-                          return `
-                            <div class="option-row ${rowCls}" data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
-                              <strong>${letter})</strong>
-                              <span>${escapeHtml(opt)}</span>
-                            </div>`;
-                        })
-                        .join("")}
-                    </div>
-                  </div>`;
-                })
-                .join("")
-        }
+                        </div>
+                        ${
+                          isSub
+                            ? `<button class="btn btn-subtle btn-sm" data-inspect-q="${escapeHtml(q.id)}">
+                                <i data-lucide="${isCorrect ? "check-circle-2" : "info"}"></i>
+                                <span>${isCorrect ? "Ver Explicação" : "Abrir Diagnóstico"}</span>
+                               </button>`
+                            : ""
+                        }
+                      </div>
+                      <div class="q-prompt">${idx + 1}. ${escapeHtml(q.question)}</div>
+                      <div class="options-list">
+                        ${q.options
+                          .map((opt, oIdx) => {
+                            let rowCls = "";
+                            if (!isSub && chosen === oIdx) rowCls = "selected";
+                            if (isSub) {
+                              if (oIdx === q.answerIndex) rowCls = "correct-answer";
+                              else if (chosen === oIdx && chosen !== q.answerIndex) rowCls = "wrong-choice";
+                            }
+                            const letter = String.fromCharCode(65 + oIdx);
+                            return `
+                              <div class="option-row ${rowCls}" data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
+                                <span class="option-letter">${letter}</span>
+                                <span>${escapeHtml(opt)}</span>
+                              </div>`;
+                          })
+                          .join("")}
+                      </div>
+                    </div>`;
+                  })
+                  .join("")
+          }
+        </div>
 
         ${
           !activeQuizSession.submitted && qs.length > 0
             ? `
-          <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;">
-            <span class="muted-text">Responda todas sem pressa — o gabarito só abre ao finalizar para garantir Active Recall real.</span>
-            <button id="btnSubmitQuiz" class="btn btn-primary">✅ Finalizar e Calcular Nota</button>
+          <div class="submit-bar">
+            <span class="muted-text" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="shield-alert" style="color:var(--brand-blue);"></i>
+              <span>O gabarito permanece oculto até finalizar para garantir Active Recall real.</span>
+            </span>
+            <button id="btnSubmitQuiz" class="btn btn-primary">
+              <i data-lucide="check-check"></i>
+              <span>Finalizar e Calcular Nota</span>
+            </button>
           </div>`
             : ""
         }
       `;
 
-      // Bindings
+      refreshIcons();
+
       document.getElementById("pillAll")?.addEventListener("click", () => {
         activeQuizSession.filterMode = "all";
         rebuildPool();
@@ -684,9 +888,8 @@
         renderSidebar();
         window.scrollTo({ top: 0, behavior: "smooth" });
 
-        // Se errou alguma, já abre a primeira errada no Drawer lateral direito!
         const firstWrong = qs.find((q) => (activeQuizSession.selections[q.id] ?? -1) !== q.answerIndex);
-        if (firstWrong) {
+        if (firstWrong && !isMobileViewport()) {
           openQuestionDrawer(firstWrong, activeQuizSession.selections[firstWrong.id]);
         }
       });
@@ -708,7 +911,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Drawer Lateral Direito Estilo Jira (Explicação & Histórico da Questão)
+     Drawer Lateral Direito / Bottom Sheet Mobile
      ------------------------------------------------------------------------ */
   function openQuestionDrawer(q, chosenIdx) {
     const mast = window.StudyStore.getState().mastery[q.id];
@@ -729,13 +932,16 @@
         : "Não respondida nesta sessão";
 
     els.drawerBody.innerHTML = `
-      <div style="font-size:15px;font-weight:700;line-height:1.45;margin-bottom:12px;">
+      <div style="font-size:15.5px;font-weight:700;line-height:1.5;margin-bottom:14px;">
         ${escapeHtml(q.question)}
       </div>
 
       <div style="margin-bottom:12px;">
-        <div class="muted-xs">ALTERNATIVA CORRETA</div>
-        <div style="margin-top:4px;padding:8px 10px;border-radius:6px;background:var(--loz-done-bg);color:var(--loz-done-fg);font-weight:600;">
+        <div class="muted-xs" style="display:flex;align-items:center;gap:5px;font-weight:700;">
+          <i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--loz-done-fg);"></i>
+          <span>ALTERNATIVA CORRETA</span>
+        </div>
+        <div style="margin-top:5px;padding:10px 12px;border-radius:7px;background:var(--loz-done-bg);color:var(--loz-done-fg);font-weight:600;">
           ${correctLetter}) ${escapeHtml(q.options[q.answerIndex])}
         </div>
       </div>
@@ -744,23 +950,31 @@
         chosenIdx !== undefined
           ? `
         <div style="margin-bottom:12px;">
-          <div class="muted-xs">SUA MARCAÇÃO</div>
-          <div style="margin-top:4px;font-size:13px;">${chosenText}</div>
+          <div class="muted-xs" style="font-weight:700;">SUA MARCAÇÃO</div>
+          <div style="margin-top:4px;font-size:13.5px;">${chosenText}</div>
         </div>`
           : ""
       }
 
       <div class="explanation-box">
-        <div style="font-weight:700;margin-bottom:6px;">💡 Raciocínio & Explicação Científica</div>
-        <div style="font-size:13.5px;line-height:1.55;">${escapeHtml(q.explanation)}</div>
+        <div style="font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+          <i data-lucide="lightbulb" style="color:var(--brand-blue);"></i>
+          <span>Raciocínio & Explicação Científica</span>
+        </div>
+        <div style="font-size:13.5px;line-height:1.6;">${escapeHtml(q.explanation)}</div>
       </div>
 
       ${
         q.concept
           ? `
-        <div style="margin-top:14px;">
-          <span class="muted-xs">CONCEITO ATÔMICO NO OBSIDIAN:</span>
-          <div style="margin-top:4px;"><span class="lozenge lozenge-prog">⚛️ [[${escapeHtml(q.concept)}]]</span></div>
+        <div style="margin-top:16px;">
+          <span class="muted-xs" style="font-weight:700;">CONCEITO ATÔMICO NO OBSIDIAN</span>
+          <div style="margin-top:5px;">
+            <span class="lozenge lozenge-prog">
+              <i data-lucide="atom"></i>
+              <span>[[${escapeHtml(q.concept)}]]</span>
+            </span>
+          </div>
         </div>`
           : ""
       }
@@ -768,17 +982,21 @@
       ${
         mast
           ? `
-        <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);" class="muted-xs">
-          Histórico pessoal nesta questão: respondida <strong>${mast.times_answered}x</strong> • erros: <strong>${mast.times_wrong}x</strong>.
+        <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:6px;" class="muted-xs">
+          <i data-lucide="bar-chart-3" style="width:14px;height:14px;"></i>
+          <span>Histórico nesta questão: respondida <strong>${mast.times_answered}x</strong> • erros: <strong>${mast.times_wrong}x</strong>.</span>
         </div>`
           : ""
       }
     `;
     els.detailDrawer.classList.remove("hidden");
+    syncMobileOverlay();
+    refreshIcons();
   }
 
   function closeDrawer() {
     els.detailDrawer.classList.add("hidden");
+    syncMobileOverlay();
   }
 
   /* ------------------------------------------------------------------------
@@ -800,35 +1018,44 @@
       const curCard = q[activeFcSession.index];
       const curFsrs = curCard ? window.StudyStore.getState().flashcards[curCard.id] : null;
       const labels = curCard ? window.FSRS.previewLabels(curFsrs) : null;
+      const dueNowCount = cards.filter((c) => window.FSRS.isDue(window.StudyStore.getState().flashcards[c.id])).length;
 
       container.innerHTML = `
         <div class="toolbar-row">
           <div class="filter-pills">
             <button class="pill-btn ${activeFcSession.mode === "due" ? "active" : ""}" id="fcModeDue">
-              📅 Pendentes para Hoje (${cards.filter((c) => window.FSRS.isDue(window.StudyStore.getState().flashcards[c.id])).length})
+              <i data-lucide="calendar-clock"></i>
+              <span>Pendentes Hoje (${dueNowCount})</span>
             </button>
             <button class="pill-btn ${activeFcSession.mode === "all" ? "active" : ""}" id="fcModeAll">
-              📚 Praticar Todos (${cards.length})
+              <i data-lucide="layers"></i>
+              <span>Praticar Todos (${cards.length})</span>
             </button>
           </div>
           <div class="muted-xs">
-            ${q.length > 0 ? `Cartão <strong>${Math.min(activeFcSession.index + 1, q.length)} de ${q.length}</strong> (Atalho: Espaço vira, 1-4 avalia)` : ""}
+            ${q.length > 0 ? `Cartão <strong>${Math.min(activeFcSession.index + 1, q.length)} de ${q.length}</strong>` : ""}
           </div>
         </div>
 
         ${
           !curCard
             ? `
-            <div class="kpi-card" style="text-align:center;padding:32px;">
-              <h3>🎉 Sessão de Flashcards Concluída!</h3>
-              <p class="muted-text">Todos os cartões desta fila foram revisados e reagendados pelo algoritmo FSRS.</p>
-              <button id="fcRestartAll" class="btn btn-primary" style="margin-top:8px;">Revisar Baralho Completo</button>
+            <div class="kpi-card" style="max-width:640px;margin:20px auto;justify-content:center;text-align:center;padding:32px;">
+              <div>
+                <i data-lucide="party-popper" style="width:32px;height:32px;color:var(--brand-blue);margin-bottom:8px;"></i>
+                <h3 style="margin:4px 0 8px;">Sessão de Flashcards Concluída!</h3>
+                <p class="muted-text">Todos os cartões desta fila foram revisados e agendados pelo algoritmo FSRS.</p>
+                <button id="fcRestartAll" class="btn btn-primary" style="margin-top:8px;">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Revisar Baralho Completo</span>
+                </button>
+              </div>
             </div>`
             : `
             <div class="fc-container">
               <div class="fc-card" id="fcFlipBox">
                 <div>
-                  <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
                     <span class="issue-key">${escapeHtml(curCard.id.toUpperCase())}</span>
                     <span class="lozenge lozenge-prog">${escapeHtml(curCard.tag || "Conceito Atômico")}</span>
                   </div>
@@ -839,8 +1066,9 @@
                       : ""
                   }
                 </div>
-                <div class="muted-xs" style="margin-top:20px;text-align:center;">
-                  ${activeFcSession.flipped ? "Classifique o esforço de lembrança abaixo:" : "👆 Clique no cartão (ou aperte Espaço) para revelar a resposta"}
+                <div class="muted-xs fc-hint-row">
+                  <i data-lucide="${activeFcSession.flipped ? "gauge" : "mouse-pointer-click"}" style="width:14px;height:14px;"></i>
+                  <span>${activeFcSession.flipped ? "Classifique o esforço de lembrança (teclas 1–4):" : "Toque no cartão (ou Espaço) para revelar a resposta"}</span>
                 </div>
               </div>
 
@@ -852,7 +1080,7 @@
                       1 • Errei
                       <small>${labels[1]}</small>
                     </button>
-                    <button class="fc-grade-btn" data-grade="2" style="border-color:#974f0c;">
+                    <button class="fc-grade-btn" data-grade="2" style="border-color:#d97706;">
                       2 • Difícil
                       <small>${labels[2]}</small>
                     </button>
@@ -870,6 +1098,8 @@
             </div>`
         }
       `;
+
+      refreshIcons();
 
       document.getElementById("fcModeDue")?.addEventListener("click", () => {
         activeFcSession.mode = "due";
@@ -952,7 +1182,7 @@
                     <td style="font-weight:500;">${escapeHtml(q.question)}</td>
                     <td>${escapeHtml(q.category || "Conceitual")}</td>
                     <td>${loz}</td>
-                    <td class="muted-xs">${hist}</td>
+                    <td class="muted-xs" style="white-space:nowrap;">${hist}</td>
                   </tr>`;
               })
               .join("")}
@@ -970,7 +1200,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Gerador de Simulado Misto (Interleaving entre Módulos/Matérias)
+     3. Gerador de Simulado Misto (Interleaving)
      ------------------------------------------------------------------------ */
   async function renderMixedBuilder() {
     await loadAllModules();
@@ -981,39 +1211,47 @@
       }
     }
 
-    els.mainContent.innerHTML = `
-      <div class="breadcrumbs">Estudos Hub / Prática Intercalada (Interleaving)</div>
+    setWorkspaceHtml(`
+      <div class="breadcrumbs">
+        <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Estudos Hub</a>
+        <i data-lucide="chevron-right"></i>
+        <span>Prática Intercalada (Interleaving)</span>
+      </div>
       <div class="workspace-header">
         <div class="workspace-title-row">
-          <h1>🔀 Gerador de Simulado Misto</h1>
+          <i data-lucide="shuffle" class="brand-ico-accent"></i>
+          <h1>Gerador de Simulado Misto</h1>
         </div>
       </div>
 
-      <div class="question-card" style="margin-bottom:20px;">
+      <div class="question-card" style="margin-bottom:22px;max-width:1180px;">
         <p class="muted-text" style="margin-top:0;">
-          Misturar questões de diferentes submatérias na mesma prova (<strong>Interleaving</strong>) obriga o cérebro a diagnosticar qual conceito aplicar sem saber o "assunto da página" de antemão.
+          Misturar questões de diferentes módulos na mesma bateria (<strong>Interleaving</strong>) treina a discriminação conceitual sem saber o assunto da página de antemão.
         </p>
-        <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;">
           <label>
-            <div class="muted-xs" style="margin-bottom:4px;">QUANTIDADE DE QUESTÕES</div>
-            <select id="mixedQty" style="padding:7px 12px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-page);color:var(--text-main);font-weight:600;">
+            <div class="muted-xs" style="margin-bottom:4px;font-weight:700;">QUANTIDADE DE QUESTÕES</div>
+            <select id="mixedQty" class="status-select" style="height:36px;padding:0 12px;">
               <option value="10" selected>10 questões (Rápido)</option>
               <option value="15">15 questões (Padrão)</option>
               <option value="25">25 questões (Prova Completa)</option>
               <option value="999">Todas disponíveis</option>
             </select>
           </label>
-          <button id="btnStartMixed" class="btn btn-primary">🚀 Sortear e Iniciar Simulado</button>
+          <button id="btnStartMixed" class="btn btn-primary">
+            <i data-lucide="play"></i>
+            <span>Sortear e Iniciar Simulado</span>
+          </button>
         </div>
 
-        <div class="muted-xs" style="margin-bottom:6px;">SELECIONE OS MÓDULOS INCLUÍDOS:</div>
+        <div class="muted-xs" style="margin-bottom:8px;font-weight:700;">MÓDULOS INCLUÍDOS NO SORTEIO:</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;">
           ${allMods
             .map(
               ({ subj, mod, count }) => `
-            <label style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;">
+            <label style="display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--border);border-radius:7px;cursor:pointer;background:var(--bg-page);">
               <input type="checkbox" class="mixed-mod-chk" value="${escapeHtml(mod.key)}" checked />
-              <span><strong>${escapeHtml(subj.title)}:</strong> ${escapeHtml(mod.shortTitle)} <span class="muted-xs">(${count})</span></span>
+              <span><strong>${escapeHtml(subj.id.toUpperCase())}:</strong> ${escapeHtml(mod.shortTitle)} <span class="muted-xs">(${count})</span></span>
             </label>`
             )
             .join("")}
@@ -1021,7 +1259,7 @@
       </div>
 
       <div id="mixedExamStage"></div>
-    `;
+    `);
 
     document.getElementById("btnStartMixed").addEventListener("click", () => {
       const checked = Array.from(document.querySelectorAll(".mixed-mod-chk:checked")).map((c) => c.value);
@@ -1046,7 +1284,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Caderno Global de Erros (#view=errors)
+     4. Caderno Global de Erros
      ------------------------------------------------------------------------ */
   async function renderErrorsNotebook() {
     await loadAllModules();
@@ -1064,23 +1302,35 @@
       }
     }
 
-    els.mainContent.innerHTML = `
-      <div class="breadcrumbs">Estudos Hub / Recuperação Direcionada</div>
+    setWorkspaceHtml(`
+      <div class="breadcrumbs">
+        <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Estudos Hub</a>
+        <i data-lucide="chevron-right"></i>
+        <span>Recuperação Direcionada</span>
+      </div>
       <div class="workspace-header">
         <div class="workspace-title-row">
-          <h1>🎯 Caderno de Erros Global (${wrongQuestions.length})</h1>
+          <i data-lucide="target" class="brand-ico-accent"></i>
+          <h1>Caderno de Erros Global (${wrongQuestions.length})</h1>
         </div>
       </div>
       <div id="errorsStage"></div>
-    `;
+    `);
 
     if (wrongQuestions.length === 0) {
       document.getElementById("errorsStage").innerHTML = `
-        <div class="kpi-card" style="padding:28px;text-align:center;">
-          <h3>✅ Caderno de Erros Zerado!</h3>
-          <p class="muted-text">Nenhuma questão errada pendente de domínio no momento.</p>
-          <a href="#view=mixed" class="btn btn-primary">Fazer um Simulado Misto</a>
+        <div class="kpi-card" style="max-width:620px;padding:28px;justify-content:center;text-align:center;">
+          <div>
+            <i data-lucide="check-circle-2" class="ok-ico" style="width:32px !important;height:32px !important;margin-bottom:6px;"></i>
+            <h3 style="margin:4px 0 8px;">Caderno de Erros Zerado!</h3>
+            <p class="muted-text">Nenhuma questão errada pendente de revisão no momento.</p>
+            <a href="#view=mixed" class="btn btn-primary" style="margin-top:6px;">
+              <i data-lucide="shuffle"></i>
+              <span>Iniciar Simulado Misto</span>
+            </a>
+          </div>
         </div>`;
+      refreshIcons();
       return;
     }
 
@@ -1093,11 +1343,73 @@
   }
 
   /* ------------------------------------------------------------------------
-     Busca Global, Tema, Teclado e Modal Auth
+     Busca, Tema, Mobile Events e Auth
      ------------------------------------------------------------------------ */
+  async function executeSearch(rawTerm) {
+    const term = rawTerm.trim().toLowerCase();
+    if (!term) return;
+    await loadAllModules();
+    const matches = [];
+    for (const s of catalog.subjects) {
+      for (const m of s.modules) {
+        for (const q of moduleCache[m.key].questions) {
+          if (
+            q.question.toLowerCase().includes(term) ||
+            (q.concept || "").toLowerCase().includes(term) ||
+            (q.explanation || "").toLowerCase().includes(term)
+          ) {
+            matches.push(Object.assign({}, q, { module_key: m.key }));
+          }
+        }
+      }
+    }
+    setWorkspaceHtml(`
+      <div class="breadcrumbs">
+        <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Estudos Hub</a>
+        <i data-lucide="chevron-right"></i>
+        <span>Busca Global</span>
+      </div>
+      <div class="workspace-header">
+        <div class="workspace-title-row">
+          <i data-lucide="search" class="brand-ico-accent"></i>
+          <h1>Resultados para "${escapeHtml(rawTerm)}" (${matches.length})</h1>
+        </div>
+      </div>
+      <div id="searchStage"></div>
+    `);
+    renderQuestionsJiraTable(document.getElementById("searchStage"), matches);
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("estudos_hub_theme", theme);
+    const btn = document.getElementById("btnToggleTheme");
+    btn.innerHTML = `<i data-lucide="${theme === "dark" ? "sun" : "moon"}"></i>`;
+    refreshIcons();
+  }
+
   function setupGlobalEvents() {
+    // Em telas mobile, a sidebar inicia recolhida para não cobrir o conteúdo
+    if (isMobileViewport()) {
+      els.sidebar.classList.add("collapsed");
+    }
+
     document.getElementById("btnToggleSidebar").addEventListener("click", () => {
       els.sidebar.classList.toggle("collapsed");
+      syncMobileOverlay();
+    });
+
+    document.getElementById("btnCloseSidebarMobile")?.addEventListener("click", closeMobileNavigation);
+
+    document.getElementById("mNavSubjects")?.addEventListener("click", () => {
+      els.sidebar.classList.toggle("collapsed");
+      syncMobileOverlay();
+    });
+
+    els.mobileOverlay?.addEventListener("click", () => {
+      els.sidebar.classList.add("collapsed");
+      els.detailDrawer.classList.add("hidden");
+      syncMobileOverlay();
     });
 
     document.getElementById("btnCloseDrawer").addEventListener("click", closeDrawer);
@@ -1106,50 +1418,43 @@
       window.location.hash = "view=mixed";
     });
 
-    // Tema claro/escuro
+    // Busca Mobile Toggle
+    document.getElementById("btnMobileSearchToggle")?.addEventListener("click", () => {
+      els.mobileSearchBar.classList.toggle("hidden");
+      if (!els.mobileSearchBar.classList.contains("hidden")) {
+        els.mobileSearchInput.focus();
+      }
+    });
+
     const savedTheme = localStorage.getItem("estudos_hub_theme") || "light";
-    document.documentElement.setAttribute("data-theme", savedTheme);
-    els.themeIcon.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+    applyTheme(savedTheme);
 
     document.getElementById("btnToggleTheme").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("estudos_hub_theme", next);
-      els.themeIcon.textContent = next === "dark" ? "☀️" : "🌙";
+      applyTheme(cur === "dark" ? "light" : "dark");
     });
 
-    // Busca rápida global
-    els.globalSearch.addEventListener("keydown", async (e) => {
-      if (e.key !== "Enter") return;
-      const term = els.globalSearch.value.trim().toLowerCase();
-      if (!term) return;
-      await loadAllModules();
-      const matches = [];
-      for (const s of catalog.subjects) {
-        for (const m of s.modules) {
-          for (const q of moduleCache[m.key].questions) {
-            if (
-              q.question.toLowerCase().includes(term) ||
-              (q.concept || "").toLowerCase().includes(term) ||
-              (q.explanation || "").toLowerCase().includes(term)
-            ) {
-              matches.push(Object.assign({}, q, { module_key: m.key }));
-            }
-          }
-        }
+    els.globalSearch.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") executeSearch(els.globalSearch.value);
+    });
+    els.mobileSearchInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        els.mobileSearchBar.classList.add("hidden");
+        executeSearch(els.mobileSearchInput.value);
       }
-      els.mainContent.innerHTML = `
-        <div class="breadcrumbs">Busca Global</div>
-        <div class="workspace-header"><h1>🔍 Resultados para "${escapeHtml(els.globalSearch.value)}" (${matches.length})</h1></div>
-        <div id="searchStage"></div>
-      `;
-      renderQuestionsJiraTable(document.getElementById("searchStage"), matches);
     });
 
-    // Atalhos de teclado nos Flashcards (Space / 1..4)
+    window.addEventListener("resize", () => {
+      syncMobileOverlay();
+    });
+
     window.addEventListener("keydown", (e) => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeMobileNavigation();
+        els.authModal.classList.add("hidden");
+      }
       const flipBox = document.getElementById("fcFlipBox");
       if (!flipBox) return;
       if (e.code === "Space" && !activeFcSession?.flipped) {
@@ -1161,7 +1466,6 @@
       }
     });
 
-    // Modal Supabase Auth
     document.getElementById("btnAuthModal").addEventListener("click", () => {
       els.authFeedback.classList.add("hidden");
       els.authModal.classList.remove("hidden");
@@ -1228,6 +1532,7 @@
   }
 
   async function boot() {
+    refreshIcons();
     setupGlobalEvents();
     await loadCatalog();
     await window.StudyStore.init(updateSyncHeader);

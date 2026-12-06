@@ -2,70 +2,98 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Estudos Hub — Questionários, Simulados & Flashcards</title>
   <link rel="stylesheet" href="./tools/jira-theme.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
   <!-- Top Bar (Atlassian / Jira Style) -->
   <header class="topbar">
     <div class="topbar-left">
       <button id="btnToggleSidebar" class="icon-btn" title="Alternar menu lateral" aria-label="Alternar menu lateral">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        <i data-lucide="panel-left"></i>
       </button>
       <a href="#view=dashboard" class="brand">
-        <span class="brand-logo">E</span>
+        <span class="brand-logo">
+          <i data-lucide="graduation-cap"></i>
+        </span>
         <span class="brand-name">Estudos Hub</span>
       </a>
     </div>
 
-    <div class="topbar-center">
+    <div class="topbar-center" id="topbarSearchWrap">
       <div class="search-box">
-        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <i data-lucide="search" class="search-icon"></i>
         <input id="globalSearch" type="search" placeholder="Buscar matérias, conceitos ou questões..." autocomplete="off" />
       </div>
     </div>
 
     <div class="topbar-right">
-      <button id="btnMixedExamTop" class="btn btn-primary btn-sm">
-        + Simulado Misto
+      <button id="btnMobileSearchToggle" class="icon-btn mobile-only" title="Buscar" aria-label="Buscar">
+        <i data-lucide="search"></i>
       </button>
-      <button id="btnToggleTheme" class="icon-btn" title="Alternar tema Claro / Escuro">
-        <span id="themeIcon">🌙</span>
+      <button id="btnMixedExamTop" class="btn btn-primary btn-sm desktop-only">
+        <i data-lucide="shuffle"></i>
+        <span>Simulado Misto</span>
+      </button>
+      <button id="btnToggleTheme" class="icon-btn" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
+        <i id="themeIcon" data-lucide="moon"></i>
       </button>
       <button id="btnAuthModal" class="sync-pill" title="Sincronização na nuvem (Supabase)">
         <span id="syncDot" class="sync-dot offline"></span>
-        <span id="syncLabel">Local (Entrar)</span>
+        <i data-lucide="cloud" class="sync-cloud-ico"></i>
+        <span id="syncLabel" class="sync-label-text">Local</span>
       </button>
     </div>
   </header>
 
+  <!-- Mobile Collapsible Search Bar -->
+  <div id="mobileSearchBar" class="mobile-search-bar hidden">
+    <div class="search-box">
+      <i data-lucide="search" class="search-icon"></i>
+      <input id="mobileSearchInput" type="search" placeholder="Buscar questões ou conceitos..." autocomplete="off" />
+    </div>
+  </div>
+
   <div class="app-shell">
+    <!-- Mobile Backdrop Overlay for Sidebar / Drawer -->
+    <div id="mobileOverlay" class="mobile-overlay hidden"></div>
+
     <!-- Left Sidebar (Jira Navigation) -->
     <aside id="sidebar" class="sidebar">
+      <div class="sidebar-mobile-head mobile-only">
+        <span class="sidebar-mobile-title">Navegação</span>
+        <button id="btnCloseSidebarMobile" class="icon-btn" aria-label="Fechar menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
       <nav class="sidebar-nav">
         <a href="#view=dashboard" id="navDashboard" class="nav-item active">
-          <span class="nav-ico">🏠</span>
+          <i data-lucide="layout-dashboard" class="nav-ico"></i>
           <span>Visão Geral</span>
         </a>
         <a href="#view=mixed" id="navMixed" class="nav-item">
-          <span class="nav-ico">🔀</span>
+          <i data-lucide="shuffle" class="nav-ico"></i>
           <span>Simulado Misto</span>
         </a>
         <a href="#view=errors" id="navErrors" class="nav-item">
-          <span class="nav-ico">🎯</span>
+          <i data-lucide="target" class="nav-ico"></i>
           <span>Caderno de Erros</span>
           <span id="globalErrorBadge" class="nav-counter hidden">0</span>
         </a>
 
         <div class="nav-section-header">
-          <span>FAVORITOS (STARRED)</span>
+          <i data-lucide="star" class="sec-ico"></i>
+          <span>FAVORITOS</span>
         </div>
         <div id="starredList" class="nav-sublist"></div>
 
         <div class="nav-section-header">
-          <span>MATÉRIAS (PROJECTS)</span>
+          <i data-lucide="folder-kanban" class="sec-ico"></i>
+          <span>MATÉRIAS</span>
         </div>
         <div id="subjectsTree" class="subjects-tree"></div>
       </nav>
@@ -73,34 +101,65 @@
 
     <!-- Main Center Workspace -->
     <main id="mainContent" class="main-workspace">
-      <div class="loading-state">Carregando catálogo de estudos...</div>
+      <div class="workspace-inner">
+        <div class="loading-state">Carregando catálogo de estudos...</div>
+      </div>
     </main>
 
     <!-- Right-Side Detail Drawer (Jira Issue / Question Inspector) -->
     <aside id="detailDrawer" class="detail-drawer hidden" aria-label="Detalhes da questão">
       <div class="drawer-header">
         <div class="drawer-breadcrumb">
+          <i data-lucide="file-check-2" class="drawer-head-ico"></i>
           <span id="drawerKey" class="issue-key">IHC-01</span>
           <span id="drawerStatusPill" class="lozenge lozenge-todo">PENDENTE</span>
         </div>
-        <button id="btnCloseDrawer" class="icon-btn" title="Fechar painel">✕</button>
+        <button id="btnCloseDrawer" class="icon-btn" title="Fechar painel" aria-label="Fechar painel">
+          <i data-lucide="x"></i>
+        </button>
       </div>
       <div id="drawerBody" class="drawer-body"></div>
     </aside>
   </div>
 
+  <!-- Mobile Bottom Navigation Bar (Thumb Zone Ergonomics) -->
+  <nav class="mobile-bottom-nav mobile-only" aria-label="Navegação rápida mobile">
+    <a href="#view=dashboard" id="mNavDash" class="m-nav-btn active">
+      <i data-lucide="layout-dashboard"></i>
+      <span>Painel</span>
+    </a>
+    <button type="button" id="mNavSubjects" class="m-nav-btn">
+      <i data-lucide="book-open"></i>
+      <span>Matérias</span>
+    </button>
+    <a href="#view=mixed" id="mNavMixed" class="m-nav-btn">
+      <i data-lucide="shuffle"></i>
+      <span>Simulado</span>
+    </a>
+    <a href="#view=errors" id="mNavErrors" class="m-nav-btn">
+      <i data-lucide="target"></i>
+      <span>Erros</span>
+      <span id="mErrorDot" class="m-badge-dot hidden"></span>
+    </a>
+  </nav>
+
   <!-- Auth & Cloud Sync Modal (Supabase) -->
   <div id="authModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h3>☁️ Sincronização Multi-Dispositivo (Supabase)</h3>
-        <button id="btnCloseAuthModal" class="icon-btn">✕</button>
+        <div class="modal-title-wrap">
+          <i data-lucide="cloud-cog" class="brand-ico-accent"></i>
+          <h3>Sincronização na Nuvem (Supabase)</h3>
+        </div>
+        <button id="btnCloseAuthModal" class="icon-btn" aria-label="Fechar modal">
+          <i data-lucide="x"></i>
+        </button>
       </div>
       <div id="authModalBody" class="modal-body">
         <div id="loggedOutView">
           <p class="muted-text">
             Entre ou crie sua conta gratuita para sincronizar suas <strong>notas dos questionários</strong>,
-            <strong>caderno de erros</strong> e <strong>agendamento FSRS dos flashcards</strong> entre PC, Trabalho, Celular e Tablet.
+            <strong>caderno de erros</strong> e <strong>agendamento FSRS dos flashcards</strong> entre PC, Ultrawide, Trabalho, Celular e Tablet.
           </p>
           <form id="authForm" class="auth-form">
             <label>
@@ -113,27 +172,45 @@
             </label>
             <div id="authFeedback" class="auth-feedback hidden"></div>
             <div class="auth-actions">
-              <button type="submit" data-mode="login" class="btn btn-primary">Entrar e Sincronizar</button>
-              <button type="button" id="btnSignUp" class="btn btn-subtle">Criar Conta</button>
+              <button type="submit" data-mode="login" class="btn btn-primary">
+                <i data-lucide="log-in"></i>
+                <span>Entrar e Sincronizar</span>
+              </button>
+              <button type="button" id="btnSignUp" class="btn btn-subtle">
+                <i data-lucide="user-plus"></i>
+                <span>Criar Conta</span>
+              </button>
             </div>
           </form>
         </div>
 
         <div id="loggedInView" class="hidden">
           <div class="account-box">
-            <div>
-              <div class="muted-xs">Conectado como</div>
-              <strong id="userEmailDisplay"></strong>
+            <div class="account-info">
+              <i data-lucide="shield-check" class="ok-ico"></i>
+              <div>
+                <div class="muted-xs">Conectado como</div>
+                <strong id="userEmailDisplay"></strong>
+              </div>
             </div>
             <span class="lozenge lozenge-done">SINCRONIZADO</span>
           </div>
           <p class="muted-text">
-            Todas as respostas, notas e revisões são salvas no cache local e sincronizadas com o banco Postgres protegido por RLS.
+            Respostas, notas e revisões ficam em cache local imediato e sincronizam com o banco Postgres protegido por RLS.
           </p>
           <div class="auth-actions">
-            <button type="button" id="btnForceSync" class="btn btn-primary">Sincronizar Agora</button>
-            <button type="button" id="btnExportBackup" class="btn btn-subtle">Exportar JSON</button>
-            <button type="button" id="btnLogout" class="btn btn-danger-subtle">Sair</button>
+            <button type="button" id="btnForceSync" class="btn btn-primary">
+              <i data-lucide="refresh-cw"></i>
+              <span>Sincronizar Agora</span>
+            </button>
+            <button type="button" id="btnExportBackup" class="btn btn-subtle">
+              <i data-lucide="download"></i>
+              <span>Exportar JSON</span>
+            </button>
+            <button type="button" id="btnLogout" class="btn btn-danger-subtle">
+              <i data-lucide="log-out"></i>
+              <span>Sair</span>
+            </button>
           </div>
         </div>
       </div>
