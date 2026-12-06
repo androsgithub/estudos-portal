@@ -12,12 +12,12 @@
       "interleaving": false,
       "question": "Um app bancário tem zero bugs de back-end e criptografia perfeita, mas os clientes abandonam o PIX por não entenderem o fluxo. Qual modelo da ISO/IEC 25010 falhou?",
       "options": [
-        "Apenas a Portabilidade interna de código.",
-        "O Modelo de Qualidade em Uso (cujo subconjunto de Usabilidade exige Eficácia, Eficiência e Satisfação em contexto real).",
-        "A conformidade sintática de banco de dados SQL.",
-        "O protocolo TCP/IP."
+        "O modelo de manutenibilidade modular, responsável por isolar falhas de regras financeiras da camada visual mobile.",
+        "O modelo de confiabilidade transacional, encarregado de validar integridade semântica antes da confirmação bancária.",
+        "O modelo de qualidade em uso, cujo recorte de usabilidade avalia eficácia, eficiência e satisfação no contexto real.",
+        "O modelo de compatibilidade funcional, voltado à padronização de fluxos entre diferentes sistemas operacionais móveis."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha."
     },
     {
@@ -28,12 +28,12 @@
       "interleaving": false,
       "question": "Um caixa biométrico tem 99,9% de precisão e é super rápido, mas os clientes recusam usá-lo por desconforto com privacidade e vigilância. Na Árvore de Nielsen, onde falhou?",
       "options": [
-        "Na Eficiência de CPU.",
-        "Na Aceitabilidade Social (mesmo possuindo alta Aceitabilidade Prática/Usabilidade técnica).",
-        "Na Memorabilidade de ícones.",
-        "No contraste WCAG AAA."
+        "Na aceitabilidade social do sistema, pois barreiras culturais e de privacidade inviabilizam a adoção apesar da eficiência.",
+        "No atributo de utilidade funcional, visto que sensores ópticos deixam de cumprir o requisito primário de cobrança rápida.",
+        "No critério de facilidade de memorização, exigindo retreinamento constante dos consumidores a cada visita ao estabelecimento.",
+        "Na confiabilidade técnica da aceitabilidade prática, dado o desconforto gerado por falhas intermitentes de reconhecimento."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social)."
     },
     {
@@ -44,10 +44,10 @@
       "interleaving": false,
       "question": "Dentro de Usefulness (Aceitabilidade Prática), qual a diferença exata entre Utilidade (Utility) e Usabilidade (Usability)?",
       "options": [
-        "São palavras idênticas usadas apenas em países diferentes.",
-        "Utilidade verifica SE o sistema faz o que é necessário (funcionalidades certas); Usabilidade verifica QUÃO BEM os usuários conseguem usar essas funcionalidades.",
-        "Utilidade mede apenas beleza visual; Usabilidade mede preço da assinatura.",
-        "Usabilidade refere-se ao servidor e Utilidade refere-se ao mouse."
+        "Utilidade mensura a relação custo-benefício comercial do software; usabilidade afere a conformidade estética da interface.",
+        "Utilidade avalia se as funções necessárias existem para a meta; usabilidade avalia quão bem o usuário consegue operá-las.",
+        "Utilidade refere-se à velocidade de usuários especialistas; usabilidade refere-se exclusivamente ao aprendizado inicial.",
+        "Utilidade abrange os requisitos não funcionais de desempenho; usabilidade restringe-se à prevenção de erros de digitação."
       ],
       "answerIndex": 1,
       "explanation": "Não adianta uma interface fácil de clicar se falta a função que resolve o problema (baixa Utilidade), nem ter todas as funções se ninguém consegue operá-las (baixa Usabilidade)."
@@ -60,12 +60,12 @@
       "interleaving": false,
       "question": "Um menu customizado feito só com <div> sem suporte a Tab/Teclado, sem atributos ARIA para leitores de tela e texto #999 sobre #FFF viola quais pilares POUR da WCAG?",
       "options": [
-        "Nenhum, desde que funcione no Chrome com mouse.",
-        "Perceptível (baixo contraste ~2.8:1), Operável (inacessível via teclado) e Robusto (sem semântica/ARIA para tecnologias assistivas).",
-        "Apenas o pilar Financeiro.",
-        "Apenas o nível opcional AAA de animação."
+        "Apenas Compreensível e Operável, visto que elementos genéricos estilizados mantêm compatibilidade nativa com leitores.",
+        "Apenas Perceptível e Compreensível, pois a navegação por teclado prescinde de papéis semânticos na árvore de acessibilidade.",
+        "Operável, Compreensível e Robusto, uma vez que a razão cromática informada atende ao patamar mínimo exigido para textos.",
+        "Perceptível pelo baixo contraste, Operável pela falta de teclado e Robusto pela ausência de semântica e estados assistivos."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez."
     },
     {
@@ -76,12 +76,12 @@
       "interleaving": false,
       "question": "Em um teste, 10 usuários usaram o sistema por 5 min cada (50 min totais) cometendo 15 erros ao todo. Qual a Frequência de Erros (X = A/T) e por que um scanner estático não mede isso?",
       "options": [
-        "X = 3,0 erros/min; scanners medem isso automaticamente.",
-        "X = 0,3 erros/min (quanto mais perto de 0, melhor); scanners estáticos só checam código/contraste, não observam erros humanos de tarefa no tempo.",
-        "X = 50 erros; quanto maior X, melhor a usabilidade.",
-        "X = 0,0 erros/min."
+        "Resulta em 0,3 erros por minuto; analisadores estáticos inspecionam código e layout, sem observar tarefas reais no tempo.",
+        "Resulta em 1,5 erros por usuário; ferramentas automáticas calculam esse índice simulando cliques sintéticos no formulário.",
+        "Resulta em 3,3 minutos por erro; scanners móveis deixam de medi-lo apenas quando o aplicativo utiliza componentes nativos.",
+        "Resulta em 0,15 erros por minuto; validadores de contraste exigem logs de servidor acoplados para aferir essa proporção."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "X = 15 / 50 = 0,3 erros por minuto. Métricas de Qualidade em Uso exigem observar execução real de tarefas, algo fora do alcance de analisadores estáticos de DOM."
     },
     {
@@ -92,10 +92,10 @@
       "interleaving": false,
       "question": "Como ferramentas como Figma ou VS Code conciliam Facilidade de Aprendizagem (novatos) com alta Eficiência (power users que usam 8h/dia)?",
       "options": [
-        "Criando dois softwares separados com nomes diferentes.",
-        "Removendo todos os menus visuais e forçando todos a lerem documentação.",
-        "Combinando Progressive Disclosure (interface inicial limpa e compreensível) com aceleradores opcionais (atalhos e Command Palette Ctrl+K).",
-        "Limitando o número total de funcionalidades a 4 botões."
+        "Separando o produto em modo básico fixo e modo profissional distinto, exigindo migração manual de perfil após treinamento.",
+        "Exibindo integralmente todas as barras de ferramentas desde o início acompanhadas de dicas flutuantes obrigatórias em tela.",
+        "Unindo revelação progressiva na interface principal com atalhos de teclado e paletas de comando para usuários experientes.",
+        "Priorizando exclusivamente a facilidade de aprendizado inicial, já que a eficiência converge naturalmente com a prática."
       ],
       "answerIndex": 2,
       "explanation": "Progressive Disclosure protege o novato da sobrecarga inicial, enquanto atalhos e paletas de comando entregam velocidade máxima ao especialista."
@@ -108,10 +108,10 @@
       "interleaving": false,
       "question": "Um PM decide colocar 12 botões secundários na barra principal dizendo: 'Se ficar confuso, colocamos um botão de Ajuda explicando'. Quais slogans de Nielsen refutam essa ideia?",
       "options": [
-        "'Mais é sempre melhor' e 'O usuário lê todo o manual'.",
-        "'Menos é mais' (excesso de opções degrada a localização do essencial) e 'Help não ajuda' (documentação não conserta interface confusa).",
-        "'Designers são iguais aos usuários'.",
-        "'Códigos de erro numéricos educam o cliente'."
+        "Os usuários sempre sabem o que querem e a consistência visual resolve qualquer aumento na quantidade de controles.",
+        "Menos é mais na disputa por atenção visual e documentação de ajuda não substitui uma interface intuitiva por si mesma.",
+        "Designers não são usuários típicos e códigos descritivos longos reduzem a necessidade de treinamento prévio da equipe.",
+        "Sua melhor tentativa inicial raramente basta e interfaces densas favorecem a memorização espacial em usos esporádicos."
       ],
       "answerIndex": 1,
       "explanation": "Cada item extra compete pela atenção visual de todos os elementos importantes ('Menos é mais'), e usuários querem concluir sua tarefa, não estudar manuais ('Help não ajuda')."
@@ -124,12 +124,12 @@
       "interleaving": false,
       "question": "O site passou com '0 erros' em um validador automático de acessibilidade, e o time declarou 100% de conformidade WCAG AA. Por que isso é falso?",
       "options": [
-        "Porque validadores automáticos sempre erram contas matemáticas de RGB.",
-        "Porque ferramentas automáticas checam apenas ~30–40% das regras (sintaxe), não avaliando se um alt='foto1.jpg' faz sentido real no leitor de tela ou se a ordem de Tab é lógica.",
-        "Porque o nível AA não existe na WCAG.",
-        "Porque sites em português não podem usar WAI-ARIA."
+        "Validadores automáticos cobrem apenas regras sintáticas mensuráveis, sem julgar sentido real de textos alternativos ou fluxo.",
+        "Relatórios automatizados avaliam apenas o nível triplo AAA, ignorando falhas intermediárias exigidas pelo patamar padrão AA.",
+        "Inspeções algorítmicas deixam de verificar folhas de estilo externas carregadas dinamicamente em navegadores modernos.",
+        "A conformidade legal exige exclusivamente testes presenciais em laboratório homologado, descartando varreduras de código."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Presença de atributo não significa qualidade semântica: validar navegação real por teclado e compreensão com leitor de tela (NVDA/VoiceOver) exige inspeção humana."
     },
     {
@@ -140,12 +140,12 @@
       "interleaving": true,
       "question": "Relacione (1) uma maquininha onde ninguém sabe de que lado inserir o cartão e (2) o alerta 'Erro 0x8007232B' aos Golfos de Norman:",
       "options": [
-        "(1) abre o Golfo da Execução por falta de Significante; (2) abre o Golfo da Avaliação por feedback técnico incompreensível.",
-        "(1) abre o Golfo da Avaliação; (2) fecha o Golfo da Execução.",
-        "Ambos são exemplos de excelente Affordance e Memorabilidade.",
-        "Nenhum dos dois tem relação com usabilidade."
+        "O primeiro amplia o golfo da avaliação pela fenda ambígua; o segundo amplia o golfo da execução pela mensagem numérica.",
+        "Ambos estreitam o golfo da execução física, mas comprometem a satisfação subjetiva medida após o encerramento da compra.",
+        "O primeiro reduz a affordance mecânica do leitor; o segundo fortalece a consistência interna do sistema operacional.",
+        "O primeiro abre o golfo da execução por falta de significante; o segundo abre o da avaliação por diagnóstico indecifrável."
       ],
-      "answerIndex": 0,
+      "answerIndex": 3,
       "explanation": "Sem pista visual na fenda, o usuário não sabe como agir (Execução); com código hexadecimal críptico, não consegue interpretar o que ocorreu nem como recuperar (Avaliação)."
     },
     {
@@ -156,12 +156,12 @@
       "interleaving": true,
       "question": "Por que testar um protótipo de baixa fidelidade no ciclo HCD já detecta falhas graves de Carga Cognitiva e Compreensibilidade (WCAG) antes de existir CSS?",
       "options": [
-        "Porque o papel mede automaticamente luminância relativa sRGB.",
-        "Porque jargões obscuros, excesso de etapas e sobrecarga de escolhas nascem na arquitetura da informação e no modelo conceitual, antes da camada estética.",
-        "Porque protótipos de papel substituem testes finais em dispositivos móveis.",
-        "Porque baixa fidelidade elimina a necessidade de Personas."
+        "Esboços em papel permitem aferir com precisão o contraste luminoso e a área mínima de toque exigida em telas móveis.",
+        "Protótipos simples eliminam a necessidade de testes empíricos posteriores quando validados por especialistas de domínio.",
+        "Rótulos ambíguos, excesso de etapas e sobrecarga na memória curta nascem no modelo conceitual, antes da estética visual.",
+        "Testes preliminares focam na velocidade motora fina, antecipando gargalos de renderização gráfica das folhas de estilo."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia."
     }
   ],

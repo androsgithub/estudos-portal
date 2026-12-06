@@ -12,10 +12,10 @@
       "interleaving": false,
       "question": "Um dev otimiza uma busca no back-end de 8 segundos para 80ms sem alterar um único pixel do layout e afirma que 'não mexeu em nada de IHC nem de Interação'. Qual o erro dessa afirmação?",
       "options": [
-        "Nenhum erro: IHC só estuda a camada gráfica de pixels e cores (UI).",
-        "Embora os pixels estáticos da Interface não tenham mudado, a Interação é dinâmica no tempo: cair abaixo de 100ms muda a percepção para instantânea e preserva a memória de trabalho.",
-        "A otimização piora a usabilidade, pois respostas abaixo de 1 segundo confundem o processador motor humano.",
-        "Back-end faz parte apenas do Contato Físico da ergonomia de hardware, não da Interação."
+        "A afirmação procede, pois a disciplina de IHC delimita seu escopo aos elementos visuais renderizados na camada de apresentação.",
+        "A afirmação falha, pois reduzir a latência abaixo de 100ms altera a dinâmica temporal da interação e preserva o fluxo cognitivo.",
+        "A afirmação procede parcialmente, pois tempos de resposta inferiores a um segundo afetam apenas a qualidade interna do código.",
+        "A afirmação falha, pois otimizações de algoritmos de busca modificam diretamente o contato físico ergonômico dos periféricos."
       ],
       "answerIndex": 1,
       "explanation": "Interface é o meio de contato, mas Interação é o diálogo completo (ação -> tempo de resposta -> interpretação). Cair de 8s para 80ms (<100ms) elimina a ruptura de atenção e fecha o Golfo da Avaliação instantaneamente."
@@ -28,10 +28,10 @@
       "interleaving": false,
       "question": "Em um totem hospitalar, a tela fica a 1,75m (inacessível para cadeirantes) e o botão diz 'Efetivar Triagem Nosológica'. Como a Aula 01 classifica essas duas falhas respectivamente?",
       "options": [
-        "Ambas são falhas puras de Contato Conceitual.",
-        "Falha no Contato Conceitual (altura) e falha no Contato Físico (jargão médico).",
-        "Falha no Contato Físico/Ergonomia (altura motora) e falha no Contato Conceitual (jargão incompatível com o modelo mental do paciente).",
-        "Falha exclusiva de Engenharia de Software no banco de dados."
+        "O primeiro decorre de falha no contato conceitual simbólico, enquanto o segundo reflete limitação no processador perceptual.",
+        "Ambos exemplificam rupturas estritas de contato físico, pois ocorrem diretamente sobre o hardware do terminal hospitalar.",
+        "O primeiro configura barreira no contato físico antropométrico, enquanto o segundo caracteriza falha no contato conceitual.",
+        "O primeiro representa erro de mapeamento semântico na interface, enquanto o segundo indica ausência de feedback sensorial."
       ],
       "answerIndex": 2,
       "explanation": "A altura física viola os limites antropométricos e motores (Contato Físico / Ergonomia), enquanto o termo técnico 'Nosológica' falha na interpretação cognitiva da Imagem do Sistema (Contato Conceitual)."
@@ -44,12 +44,12 @@
       "interleaving": false,
       "question": "Um card mobile suporta o gesto de arrastar para o lado (swipe) para favoritar, mas é 100% liso sem ícone ou pista visual — e ninguém descobre a função. Segundo Don Norman, o que falta?",
       "options": [
-        "Falta Affordance, pois a tela touch não permite o gesto fisicamente.",
-        "Falta Significante (Signifier): a affordance real já existe no código, mas falta a pista perceptível que comunique onde e como agir.",
-        "Falta apenas aumentar a Carga Cognitiva Extrínseca do card.",
-        "Falta aplicar a Grade de Hermann para criar pontos periféricos."
+        "Ausência de affordance real no componente, já que superfícies capacitivas impedem ações de arraste sem botões dedicados.",
+        "Excesso de restrições semânticas na tela, bloqueando a associação entre o modelo do designer e a memória procedural.",
+        "Ruptura primária no golfo da avaliação, visto que o sistema deixa de confirmar visualmente o estado após o gesto tátil.",
+        "Ausência de significante perceptível na interface, pois a possibilidade de ação existe no código, mas não é comunicada."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "A possibilidade de ação (Affordance) já foi programada, mas está invisível. O designer de UI precisa projetar Significantes claros para fechar o Golfo da Execução."
     },
     {
@@ -60,10 +60,10 @@
       "interleaving": false,
       "question": "O usuário clica em 'Salvar' no canto inferior esquerdo de um monitor de 27 polegadas; um texto vermelho estático surge silenciosamente no topo direito e ele não vê. Qual propriedade biológica explica isso?",
       "options": [
-        "A visão foveal de alta acuidade cobre apenas ~2° ao redor do botão clicado; a visão periférica não lê texto fino estático distante.",
-        "O efeito cocktail party auditivo bloqueia cores quentes.",
-        "A memória de longo prazo apaga cores vermelhas após 70ms.",
-        "A Lei de Hick impede que monitores grandes exibam alertas."
+        "A visão foveal concentra alta acuidade em cerca de dois graus do foco atual, impedindo a leitura periférica de texto distante.",
+        "O fenômeno de inibição lateral da grade de Hermann suprime estímulos vermelhos estáticos exibidos em telas de alta resolução.",
+        "A memória sensorial icônica descarta automaticamente mudanças cromáticas que ocorrem fora do eixo horizontal de varredura.",
+        "O efeito de pós-imagem cromática neutraliza alertas de erro quando o usuário mantém fixação prolongada sobre botões escuros."
       ],
       "answerIndex": 0,
       "explanation": "Nossa fóvea enxerga detalhes nítidos em apenas ~2 graus do campo visual. Alertas estáticos longe do ponto de foco caem na periferia de baixa resolução espacial (Change Blindness)."
@@ -76,12 +76,12 @@
       "interleaving": false,
       "question": "Com base no exemplo dos semáforos para daltônicos e no Decreto nº 5.296/2004 vistos na Aula 01, como um Design System deve sinalizar estados de erro e sucesso em inputs?",
       "options": [
-        "Usando tons mais vibrantes de verde e vermelho puros.",
-        "Usando codificação redundante: cor combinada com ícone distinto (✓ / ⚠) e mensagem textual explícita próxima ao campo.",
-        "Removendo todas as cores da interface inteira.",
-        "Exibindo códigos de erro hexadecimais no título da janela."
+        "Aumentar a saturação cromática entre verde e vermelho puros para garantir distinção pré-atentiva em qualquer iluminação.",
+        "Substituir integralmente os indicadores coloridos por códigos numéricos padronizados no cabeçalho global do formulário.",
+        "Combinar cor com ícones distintos e mensagens textuais explícitas junto ao campo, assegurando codificação redundante.",
+        "Restringir o uso de cores semânticas aos modais de confirmação final, mantendo os campos de entrada neutros durante a edição."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1)."
     },
     {
@@ -92,10 +92,10 @@
       "interleaving": false,
       "question": "Você arrasta um arquivo para upload na nuvem; o modal fecha na hora sem barra de progresso, sem toast e o arquivo não aparece na lista. Qual abismo de Norman ocorreu?",
       "options": [
-        "Golfo da Execução.",
-        "Golfo da Avaliação, pois a ação já foi disparada, mas falta feedback visível para interpretar o novo estado do sistema.",
-        "Inibição lateral da Grade de Hermann.",
-        "Violação da Lei de Hick-Hyman."
+        "Alargamento do golfo da execução, pois os controles de envio não apresentavam pistas espaciais compatíveis com a tarefa.",
+        "Alargamento do golfo da avaliação, pois a ação foi disparada sem retorno perceptível que permita inferir o novo estado.",
+        "Sobrecarga da memória procedural de longo prazo, exigindo repetição motora para consolidar o envio do arquivo na rede.",
+        "Conflito de mapeamento natural entre a direção do movimento do cursor e a hierarquia de pastas exibida pelo navegador."
       ],
       "answerIndex": 1,
       "explanation": "Quando o usuário executa a ação mas não consegue avaliar se funcionou, se está carregando ou se falhou, abriu-se o Golfo da Avaliação."
@@ -108,12 +108,12 @@
       "interleaving": false,
       "question": "Pela Lei de Fitts, diminuir a distância D e aumentar a largura W acelera o clique. Por que colocar 'Excluir Conta' grande e colado em 'Salvar Perfil' é um grave erro de UX?",
       "options": [
-        "Porque a Lei de Fitts só vale para mouses mecânicos antigos.",
-        "Porque facilitar motoramente (baixo D, alto W) uma ação destrutiva irreversível ao lado de uma ação frequente maximiza cliques acidentais (slips).",
-        "Porque botões grandes aumentam o tempo de reação pela Lei de Hick.",
-        "Porque cores vermelhas anulam a equação logarítmica de Shannon."
+        "Porque a redução do índice de dificuldade motor acelera tanto cliques intencionais quanto toques acidentais irreversíveis.",
+        "Porque alvos largos adjacentes elevam logaritmicamente o tempo de decisão cognitiva previsto pela equação de Hick-Hyman.",
+        "Porque botões com largura elevada sofrem perda de saliência visual quando posicionados fora das bordas físicas da tela.",
+        "Porque ações destrutivas exigem menor distância angular para permanecerem dentro da região de acuidade foveal imediata."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Em ações destrutivas irreversíveis aplicamos 'atrito intencional': afastar espacialmente (D alto), reduzir destaque visual e exigir confirmação/reversão."
     },
     {
@@ -124,12 +124,12 @@
       "interleaving": false,
       "question": "Trocar um seletor alfabético dos 27 Estados brasileiros (UF) por 4 telas em árvore de 5 botões cada (invocando a Lei de Hick) piora a usabilidade. Por quê?",
       "options": [
-        "Porque a Lei de Hick modela escolhas que exigem análise entre alternativas desconhecidas; como o usuário já sabe sua UF na memória de longo prazo, quebrar em 4 telas só multiplica cliques e carga extrínseca.",
-        "Porque listas com mais de 20 itens são proibidas em HTML5.",
-        "Porque 4 telas reduzem demais o Golfo da Execução.",
-        "Porque a memória sensorial apaga siglas de 2 letras."
+        "Porque árvores hierárquicas violam a lei da proximidade da Gestalt quando apresentam menos de sete categorias por nível.",
+        "Porque seletores nativos eliminam completamente o tempo de movimento motor descrito pelo índice de dificuldade de Shannon.",
+        "Porque o usuário já conhece sua própria sigla na memória de longo prazo, tornando a fragmentação em etapas puro custo motor.",
+        "Porque a lei de Hick aplica-se apenas a dispositivos apontadores físicos, perdendo validade em telas sensíveis ao toque."
       ],
-      "answerIndex": 0,
+      "answerIndex": 2,
       "explanation": "Listas ordenadas cujo alvo já é conhecido pelo usuário (UF, mês de nascimento) são escaneadas/filtradas rapidamente; fragmentá-las em múltiplas etapas adiciona custo motor desnecessário."
     },
     {
@@ -140,12 +140,12 @@
       "interleaving": true,
       "question": "Como o limite de ~4±1 chunks da Memória de Trabalho e a Teoria de Dual Coding explicam por que um KPI com mini-gráfico (sparkline) supera uma tabela crua de 15 colunas numéricas?",
       "options": [
-        "Gráficos desligam completamente o córtex visual.",
-        "Combinar síntese verbal + padrão visual espacial distribui o processamento em dois canais paralelos, comprimindo dezenas de números em um único chunk pré-atentivo.",
-        "Tabelas numéricas violam o Decreto 5.296/2004.",
-        "A memória de trabalho humana armazena até 50 gráficos, mas zero números."
+        "Gráficos lineares substituem o processamento cognitivo pelo buffer auditivo, dobrando o tempo de retenção na memória curta.",
+        "Tabelas densas reduzem a carga cognitiva extrínseca ao exigir leitura sequencial célula por célula na região periférica.",
+        "Mini-gráficos eliminam a carga intrínseca do domínio financeiro ao ocultar variações numéricas de pequena amplitude.",
+        "A integração verbal e visual distribui os dados em dois canais paralelos, condensando múltiplas séries em um único chunk."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "Dual Coding aproveita os canais verbal e visual-espacial em paralelo, poupando os ~4 chunks da memória de trabalho e reduzindo a Carga Cognitiva Extrínseca."
     },
     {
@@ -156,12 +156,12 @@
       "interleaving": true,
       "question": "Se interfaces WIMP/GUI venceram a CLI para novatos trocando memorização por reconhecimento, por que devs experientes preferem atalhos como Ctrl+P e linha de comando?",
       "options": [
-        "Apenas por hábito nostálgico da 1ª geração dos anos 1960.",
-        "Porque para especialistas com comandos já na memória de longo prazo, tirar a mão do teclado e percorrer distância D com o mouse (Lei de Fitts + homing time) é mais lento que disparar atalhos diretos.",
-        "Porque GUIs não possuem Modelo Conceitual.",
-        "Porque terminais CLI eliminam a necessidade de feedback."
+        "Comandos consolidados na memória procedural evitam o custo motor de alternar ao mouse e percorrer menus visuais na tela.",
+        "Interfaces gráficas possuem menor expressividade funcional, impedindo a execução de operações compostas sobre arquivos.",
+        "Terminais textuais reduzem a carga de evocação na memória de longo prazo ao fornecerem dicas sintáticas passo a passo.",
+        "Menus hierárquicos violam o princípio de consistência interna quando utilizados repetidamente em sessões prolongadas."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes)."
     }
   ],

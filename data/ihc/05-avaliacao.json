@@ -12,10 +12,10 @@
       "interleaving": false,
       "question": "Qual o erro estratégico de deixar toda avaliação de usabilidade para a semana anterior ao lançamento (Avaliação Somativa), ignorando avaliações formativas?",
       "options": [
-        "Testes finais nunca geram métricas numéricas.",
-        "Falhas estruturais de fluxo e arquitetura só aparecem quando o código já está pronto, multiplicando o custo de correção frente a inspeções formativas em protótipos.",
-        "A avaliação somativa é proibida pela ISO 9241.",
-        "Usuários reais só podem testar wireframes de papel."
+        "Avaliações finais em código pronto impedem a coleta de métricas objetivas como tempo de conclusão e taxa de sucesso.",
+        "Descobrir falhas estruturais de fluxo apenas às vésperas do lançamento multiplica o custo de correção frente a protótipos.",
+        "Testes somativos exigem amostras superiores a cem usuários para identificar bloqueios graves na navegação principal.",
+        "Inspeções formativas substituem integralmente a validação com usuários reais quando aplicadas no início do projeto."
       ],
       "answerIndex": 1,
       "explanation": "Avaliação Formativa diagnostica e guia o design *durante* a construção com baixo custo; Avaliação Somativa mede o desempenho consolidado."
@@ -28,12 +28,12 @@
       "interleaving": false,
       "question": "Por que Jakob Nielsen recomenda de 3 a 5 avaliadores inspecionando a interface individualmente antes de se reunirem?",
       "options": [
-        "Porque 1 único avaliador já encontra 98% dos problemas.",
-        "1 avaliador acha só ~35%; 3 a 5 avaliadores independentes cobrem ~75% dos problemas evitando viés de grupo, antes da curva entrar em retornos decrescentes.",
-        "Porque a lei exige número ímpar para votação secreta.",
-        "Para dividir as 10 heurísticas dando apenas 2 heurísticas para cada pessoa."
+        "Um avaliador isolado detecta cerca de 35% das falhas, enquanto 3 a 5 independentes cobrem ~75% sem viés de ancoragem.",
+        "Grupos maiores que cinco especialistas anulam estatisticamente as notas de severidade durante o cálculo da média final.",
+        "Cada especialista fica responsável por apenas duas heurísticas exclusivas, exigindo cinco membros para cobrir as dez.",
+        "A legislação de qualidade de software determina número ímpar de auditores para aprovar lançamentos por votação simples."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Avaliar sozinho primeiro evita ancoragem/pensamento de grupo, e a faixa de 3–5 especialistas captura a grande maioria dos problemas com ótimo custo-benefício."
     },
     {
@@ -44,12 +44,12 @@
       "interleaving": false,
       "question": "Testar um app de aposentadoria do INSS com roteiro super padronizado em laboratório, mas usando apenas universitários de Computação de 20 anos, gera:",
       "options": [
-        "Baixa confiabilidade e alta validade.",
-        "Alta confiabilidade (procedimento padronizado e repetível), porém BAIXA validade (amostra não representa o repertório e limites do público idoso real).",
-        "Alta validade e alta confiabilidade.",
-        "Uma Avaliação Heurística automática."
+        "Baixa confiabilidade metodológica e alta validade ecológica, pois jovens dominam rapidamente o fluxo em laboratório.",
+        "Baixa confiabilidade e baixa validade, visto que ambientes controlados impedem qualquer medição consistente de tempo.",
+        "Alta validade externa e baixa confiabilidade, pois o roteiro fixo elimina variações naturais de uso doméstico.",
+        "Alta confiabilidade pela padronização repetível do protocolo, mas baixa validade por não representar o público real."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "Confiabilidade mede consistência/repetibilidade do método; Validade mede se estamos de fato avaliando o uso real pelo público-alvo correto."
     },
     {
@@ -60,10 +60,10 @@
       "interleaving": false,
       "question": "Quando o protocolo Think Aloud simultâneo (falar enquanto usa) DISTORCE os resultados do teste, e qual a alternativa correta?",
       "options": [
-        "Sempre distorce testes em protótipos de papel.",
-        "Quando precisamos cronometrar com precisão o TEMPO de execução da tarefa (pois falar desacelera e adiciona carga cognitiva); resolve-se usando Think Aloud Retrospectivo sobre a gravação.",
-        "Quando o usuário assina o TCLE.",
-        "Quando há menos de 20 participantes na sala."
+        "Em fases iniciais com esboços de papel; resolve-se aplicando questionários fechados logo após a apresentação das telas.",
+        "Ao medir com precisão o tempo de execução da tarefa, pois verbalizar desacelera a ação; usa-se o modo retrospectivo.",
+        "Quando o participante assina termo de consentimento; resolve-se ocultando o objetivo geral da pesquisa até o encerramento.",
+        "Em interfaces mobile com gestos contínuos; resolve-se substituindo usuários reais por percurso cognitivo automatizado."
       ],
       "answerIndex": 1,
       "explanation": "Verbalizar pensamentos altera a velocidade motora/cognitiva natural. Para métricas puras de tempo, mede-se em silêncio e comenta-se assistindo ao vídeo depois."
@@ -76,12 +76,12 @@
       "interleaving": false,
       "question": "Ao clicar em 'Excluir conta', surge um modal: 'ERR_409: ForeignKeyConstraintViolation on subscriptions' com apenas um botão 'OK'. Quais heurísticas de Nielsen foram violadas em cheio?",
       "options": [
-        "Apenas H10 (Ajuda e documentação).",
-        "H9 (Recuperação clara de erros em linguagem simples), H2 (Compatibilidade com o mundo real) e H5 (Prevenção de erros antes da ação inválida).",
-        "Apenas H8 (Excesso de ícones coloridos).",
-        "Nenhuma heurística foi violada."
+        "Visibilidade do status do sistema, estética minimalista e flexibilidade de atalhos voltados a usuários frequentes.",
+        "Consistência visual entre telas, reconhecimento em vez de memorização e documentação completa no menu de suporte.",
+        "Recuperação clara de erros, compatibilidade com a linguagem do mundo real e prevenção prévia de estados inválidos.",
+        "Liberdade de navegação global, padronização cromática de alertas e alinhamento geométrico dos componentes modais."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "O sistema expôs jargão interno do SGBD (ferindo H2 e H9), não explicou que era preciso encerrar a assinatura ativa antes (H9) nem preveniu o estado inválido (H5)."
     },
     {
@@ -92,12 +92,12 @@
       "interleaving": false,
       "question": "Para verificar cirurgicamente se um usuário NOVATO sem treinamento descobrirá passo a passo como realizar uma triagem de emergência por exploração, qual método de inspeção se destaca?",
       "options": [
-        "Teste A/B de cores de marketing.",
-        "Percurso Cognitivo (Cognitive Walkthrough), aplicando suas 4 perguntas de intenção, visibilidade, associação e feedback de progresso em cada ação.",
-        "Análise exclusiva de logs Apache.",
-        "Card Sorting aberto."
+        "Percurso Cognitivo, avaliando em cada passo intenção, visibilidade do controle, associação e feedback de progresso.",
+        "Avaliação Heurística livre, priorizando estética minimalista e velocidade de digitação para operadores experientes.",
+        "Teste A/B remoto não moderado, comparando taxas de conversão entre duas paletas cromáticas distintas em produção.",
+        "Análise de logs de sessão, contabilizando requisições ao servidor durante a primeira semana de operação hospitalar."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Enquanto a Avaliação Heurística é ampla por princípios gerais, o Percurso Cognitivo foca especificamente na aprendibilidade exploratória passo a passo."
     },
     {
@@ -108,12 +108,12 @@
       "interleaving": false,
       "question": "Problema X: logo desalinhado 4px em todas as telas. Problema Y: em 15% dos celulares, o botão 'Finalizar Compra' fica oculto sem scroll, impedindo o pedido. Quais severidades (0–4) de Nielsen aplicar?",
       "options": [
-        "X = Severidade 4 (100% de frequência); Y = Severidade 1 (só 15% dos aparelhos).",
-        "X = Severidade 1 (Cosmético, impacto nulo na tarefa); Y = Severidade 4 (Catástrofe de usabilidade: impacto bloqueante e persistência intransponível, exigindo correção imediata).",
-        "Ambos = Severidade 0.",
-        "Ambos = Severidade 2."
+        "X recebe severidade 3 pela exposição universal na marca; Y recebe severidade 2 pela ocorrência restrita a poucos aparelhos.",
+        "Ambos recebem severidade 3, pois frequência máxima e impacto bloqueante possuem pesos equivalentes na consolidação.",
+        "X recebe severidade 0 por não afetar regras de negócio; Y recebe severidade 3 por permitir troca futura de navegador.",
+        "X recebe severidade 1 (cosmético sem impacto funcional); Y recebe severidade 4 (catástrofe bloqueante sem contorno)."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4)."
     },
     {
@@ -124,10 +124,10 @@
       "interleaving": false,
       "question": "Durante um teste de usabilidade, o participante hesita por 10 segundos e o moderador diz: 'Clique ali no ícone de engrenagem no canto direito'. Por que isso invalida a coleta daquela tarefa?",
       "options": [
-        "Porque o moderador deveria ter pego o mouse da mão do usuário.",
-        "Porque entregou a pista de navegação (contaminando a medição de descoberta e autonomia); além disso, um Teste-Piloto prévio deve calibrar o roteiro sem interferência.",
-        "Porque testes não permitem observar a tela.",
-        "Porque o participante deveria ser repreendido pelo erro."
+        "O moderador aguardou dez segundos inteiros antes de intervir, elevando artificialmente a ansiedade do participante.",
+        "A instrução verbal entregou o caminho da interface, invalidando a observação autônoma que um teste-piloto calibraria.",
+        "Sessões empíricas exigem que todas as dúvidas sejam respondidas imediatamente para medir apenas a precisão do clique.",
+        "Roteiros de teste devem indicar explicitamente o nome exato de cada menu para isolar fatores de percepção visual."
       ],
       "answerIndex": 1,
       "explanation": "Na condução ética e válida, testamos a interface (nunca o participante), mantemos neutralidade sem guiar cliques e sempre rodamos 1–3 testes-piloto descartáveis antes."
@@ -140,12 +140,12 @@
       "interleaving": true,
       "question": "Num app de delivery, 'Cancelar Pedido' e 'Pagar Agora' têm 28px de altura e estão colados no topo direito sem confirmação. Quais 3 conceitos (Módulos 01, 04 e 05) explicam o desastre?",
       "options": [
-        "Lei de Hick, Cascata e WCAG AAA.",
-        "Lei de Fitts (alvos pequenos e colados geram erro motor), Violação da Thumb Zone/48dp Mobile e Violação das Heurísticas H5/H3 de Nielsen (Severidade 3–4).",
-        "Grade de Hermann, Log de Servidor e Severidade 0.",
-        "Apenas falta de animações CSS."
+        "Lei de Hick pelo excesso de botões, modelo cascata tardio e violação da heurística de documentação e ajuda contextual.",
+        "Inibição periférica de Hermann, falha de persistência de sessão web e severidade cosmética na escala de priorização.",
+        "Lei de Fitts em alvos diminutos vizinhos, violação da Thumb Zone mobile e quebra das heurísticas de prevenção e controle.",
+        "Sobrecarga da memória semântica, ausência de protótipo conceitual e falha na heurística de compatibilidade metafórica."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Une a psicofísica motora (Fitts), ergonomia de alcance de uma mão no celular (Thumb Zone + Touch Target) e inspeção de prevenção/reversão de erros críticos (Nielsen)."
     },
     {
@@ -156,12 +156,12 @@
       "interleaving": true,
       "question": "Cinco especialistas aprovaram um formulário na Avaliação Heurística, mas no Teste de Usabilidade um usuário cego (NVDA) e um daltônico travaram em erros sinalizados só por borda vermelha muda. O que isso prova?",
       "options": [
-        "Que a Avaliação Heurística deve ser abandonada em qualquer projeto.",
-        "Que inspeção heurística geral não substitui auditoria WCAG POUR (Perceptível 1.4.1 cor + Robusto aria-live) nem testes empíricos HCD com diversidade real de usuários.",
-        "Que leitores de tela não funcionam na internet.",
-        "Que usuários daltônicos não usam formulários."
+        "A inspeção heurística geral não substitui auditoria WCAG (cor e aria-live) nem testes HCD com usuários diversos reais.",
+        "Avaliações por especialistas devem sempre ocorrer após os testes com leitores de tela para evitar retrabalho técnico.",
+        "As dez heurísticas de Nielsen aplicam-se apenas a interfaces desktop visuais, perdendo validade em formulários web.",
+        "Erros de validação em formulários devem ser exibidos exclusivamente em caixas modais bloqueantes no topo da janela."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes."
     }
   ],

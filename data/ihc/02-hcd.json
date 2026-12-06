@@ -12,10 +12,10 @@
       "interleaving": false,
       "question": "Ao analisar apenas logs brutos de servidor HTTP para estudar uma aplicação web moderna (SPA), quais limitações obrigam o uso complementar de Tags JS?",
       "options": [
-        "Logs de servidor apagam dados a cada 5 minutos por padrão.",
-        "Logs misturam tráfego de bots/arquivos estáticos e são cegos para interações client-side (cliques, abas e erros locais no navegador sem nova requisição HTTP).",
-        "Tags JS não precisam respeitar a LGPD, enquanto logs precisam.",
-        "Logs só funcionam em dispositivos mobile Android."
+        "Logs de servidor expiram a cada sessão autenticada e impedem o cruzamento temporal entre páginas estáticas e dinâmicas.",
+        "Logs incluem requisições automatizadas de robôs e não capturam eventos locais de interface que ocorrem sem recarregar a rota.",
+        "Tags em JavaScript dispensam anonimização de dados pessoais, enquanto registros de servidor exigem criptografia ponta a ponta.",
+        "Logs capturam cliques em componentes visuais, mas falham ao registrar códigos de erro retornados pelas camadas de rede."
       ],
       "answerIndex": 1,
       "explanation": "Na Aula 06 vimos que logs de servidor registram spiders/assets e não enxergam eventos ricos dentro da página no navegador, exigindo tagging ou abordagem híbrida."
@@ -28,12 +28,12 @@
       "interleaving": false,
       "question": "Segundo a LGPD (Lei 13.709/2018), por que um banner com a opção 'Aceito rastreamento de marketing' já pré-marcada é ilegal?",
       "options": [
-        "Porque a LGPD proíbe qualquer uso de cookies no Brasil.",
-        "Porque o consentimento deve ser uma manifestação livre, informada, inequívoca/explícita e granular (permitindo aceitar uns e rejeitar outros sem dark patterns).",
-        "Porque caixas de seleção (checkboxes) violam a Lei de Fitts.",
-        "Porque apenas o DPO pode clicar em banners de cookies."
+        "A legislação veda qualquer coleta de métricas comportamentais em aplicações comerciais sem autorização prévia de órgão público.",
+        "O titular só pode fornecer consentimento válido por meio de assinatura eletrônica certificada fora do fluxo principal de tela.",
+        "O consentimento válido exige manifestação livre, afirmativa e granular por finalidade, vedando opções padrão pré-selecionadas.",
+        "Banners de privacidade devem bloquear integralmente o acesso ao serviço caso o usuário recuse cookies analíticos opcionais."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Caixas pré-marcadas ou ausência de botão claro de rejeição configuram consentimento viciado; a LGPD exige ação afirmativa explícita para finalidade determinada."
     },
     {
@@ -44,12 +44,12 @@
       "interleaving": false,
       "question": "Qual a diferença estrutural decisiva do Modelo Estrela (Hartson & Hix) frente ao Modelo Cascata no projeto de sistemas interativos?",
       "options": [
-        "O Modelo Estrela elimina completamente a fase de implementação.",
-        "No Modelo Estrela, a Avaliação fica no centro conectada a todas as pontas, permitindo iniciar o ciclo por qualquer atividade (ex.: prototipar -> avaliar -> refinar requisitos).",
-        "O Modelo Estrela exige concluir 100% da documentação antes do primeiro rascunho.",
-        "O Modelo Estrela proíbe testes com usuários reais."
+        "Posiciona a avaliação no núcleo conectado a todas as etapas, permitindo iniciar e iterar a partir de qualquer atividade.",
+        "Substitui a levantamento de requisitos por ciclos fixos de análise financeira antes de cada bateria de codificação final.",
+        "Exige o congelamento formal da especificação de interface antes de autorizar a criação dos primeiros esboços navegáveis.",
+        "Restringe a validação com usuários ao encerramento de cada entrega trimestral para preservar a estabilidade arquitetural."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição."
     },
     {
@@ -60,12 +60,12 @@
       "interleaving": false,
       "question": "Qual risco clássico ocorre ao mostrar um protótipo de ALTA fidelidade cedo demais para clientes ou stakeholders não técnicos?",
       "options": [
-        "Eles não conseguem clicar nos botões no Figma.",
-        "Cria-se a 'ilusão de sistema pronto' (acham que falta pouco para lançar, ignorando ausência de back-end) e o feedback desvia para detalhes cosméticos de cor em vez do fluxo.",
-        "Protótipos de alta fidelidade não permitem medir contraste.",
-        "Reduz excessivamente a expectativa comercial do cliente."
+        "Impede a verificação de fluxos alternativos de navegação, pois ferramentas vetoriais bloqueiam vínculos entre telas.",
+        "Aumenta a incidência de erros motores durante o teste, já que componentes detalhados reduzem a área clicável efetiva.",
+        "Dificulta a identificação da paleta institucional, forçando retrabalho posterior na etapa de especificação tipográfica.",
+        "Induz a percepção equivocada de software finalizado e desvia críticas estruturais de fluxo para detalhes estéticos."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado."
     },
     {
@@ -76,12 +76,12 @@
       "interleaving": false,
       "question": "Uma healthtech entrevistou apenas os diretores compradores das clínicas e ignorou médicos e recepcionistas; no lançamento, o atendimento travou. Qual regra de HCD foi violada?",
       "options": [
-        "Cliente pagante ≠ Usuário final: Personas e Cenários precisam refletir quem opera o sistema no contexto real de pressão, não apenas quem assina o contrato.",
-        "Nunca se deve entrevistar gestores em projetos de software.",
-        "Sistemas médicos só podem usar interfaces de linha de comando.",
-        "Faltou usar cores primárias mais saturadas."
+        "Substituiu questionários quantitativos de larga escala por sessões qualitativas presenciais com amostragem reduzida.",
+        "Confundiu o cliente comprador com o usuário final, modelando personas distantes da rotina operacional sob pressão real.",
+        "Priorizou requisitos funcionais de prontuário antes de definir a identidade visual e o sistema de ícones da plataforma.",
+        "Adotou prototipação iterativa em vez de documentar integralmente as regras de negócio junto à diretoria administrativa."
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "explanation": "O comprador foca em custo e relatórios executivos; o usuário real enfrenta a rotina operacional minuto a minuto. Confundir os dois destrói a validade dos requisitos."
     },
     {
@@ -92,12 +92,12 @@
       "interleaving": false,
       "question": "O Analytics revelou 60% de abandono no passo 2 do cadastro. Qual técnica descobre com maior precisão O PORQUÊ cognitivo no exato instante em que a pessoa trava?",
       "options": [
-        "Enviar um questionário NPS por e-mail 15 dias depois.",
-        "Aumentar o tamanho do servidor HTTP.",
-        "Observação direta da tarefa com protocolo Think Aloud (verbalização concorrente do pensamento).",
-        "Analisar apenas os logs de IP do firewall."
+        "Observação direta da tarefa com verbalização simultânea Think Aloud para capturar expectativas frustradas em tempo real.",
+        "Disparo de pesquisa estruturada por e-mail aos desistentes para mensurar o índice declarativo de satisfação com o layout.",
+        "Entrevista em grupo focal reunindo usuários potenciais para debater preferências visuais sobre cadastros concorrentes.",
+        "Inspeção automatizada de logs de requisição para contabilizar o tempo médio de carregamento dos recursos estáticos."
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "explanation": "Analytics diz ONDE abandonam; questionários capturam opinião tardia racionalizada; o Think Aloud revela em tempo real qual expectativa mental quebrou."
     },
     {
@@ -108,12 +108,12 @@
       "interleaving": false,
       "question": "Para validar apenas se a estrutura de menus e a quantidade de etapas de um checkout fazem sentido, qual artefato oferece o melhor custo-benefício?",
       "options": [
-        "Codificar tudo em React + banco Postgres em produção.",
-        "Wireframe de baixa fidelidade (papel ou blocos cinza #C4C4C4 navegáveis no Figma) focado em arquitetura e fluxo.",
-        "Renderizar animações 3D de alta fidelidade.",
-        "Escrever um manual PDF de 80 páginas."
+        "Implementação funcional em framework front-end com dados reais para aferir latência de rede e responsividade fina.",
+        "Mockup estático em alta resolução contendo fotografia definitiva, sombras realistas e microtipografia institucional.",
+        "Wireframe navegável de baixa fidelidade em tons neutros focado exclusivamente na hierarquia de informação e etapas.",
+        "Especificação textual exaustiva dos casos de uso acompanhada do diagrama entidade-relacional do banco de compras."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Baixa fidelidade permite testar e descartar fluxos inteiros em minutos, mantendo o foco dos avaliadores na estrutura da tarefa e não na paleta de cores."
     },
     {
@@ -124,12 +124,12 @@
       "interleaving": false,
       "question": "Qual a diferença entre Design Conceitual e Design Físico na concepção centrada no humano?",
       "options": [
-        "Design Conceitual define metáforas, objetos, conceitos do domínio e relações de tarefa; Design Físico traduz isso em componentes concretos de tela, grids e interações.",
-        "Design Físico refere-se exclusivamente à fabricação de teclados e mouses.",
-        "Design Conceitual escolhe fontes CSS e códigos hexadecimais.",
-        "São sinônimos exatos na ISO 9241-210."
+        "O conceitual determina grades responsivas e contrastes cromáticos; o físico especifica protocolos de persistência em nuvem.",
+        "O conceitual estrutura objetos, metáforas e fluxos do domínio; o físico materializa layouts, controles e restrições de tela.",
+        "O conceitual restringe-se à ergonomia de hardware tangível; o físico abrange toda a camada lógica do software interativo.",
+        "Ambos ocorrem simultaneamente na etapa de codificação, diferindo apenas quanto ao nível de detalhamento das animações."
       ],
-      "answerIndex": 0,
+      "answerIndex": 1,
       "explanation": "Resolver pixels (Design Físico) antes de alinhar o vocabulário e o modelo de tarefas (Design Conceitual) gera interfaces bonitas para o fluxo errado."
     },
     {
@@ -140,12 +140,12 @@
       "interleaving": true,
       "question": "Em um protótipo HTML/Bootstrap (Aula 09), o dev estiliza um botão Dropdown com setinha, mas esquece o script JS: o usuário clica e nada abre nem muda na tela. O que ocorreu nos Golfos de Norman?",
       "options": [
-        "Ambos os golfos foram fechados com sucesso.",
-        "O significante visual induziu a ação, mas a falha funcional e a ausência total de resposta visual romperam tanto a Execução quanto o Golfo da Avaliação.",
-        "Apenas a Lei de Hick foi afetada.",
-        "Ocorreu excesso de Computação Afetiva."
+        "Apenas o golfo da execução é reduzido, pois o rótulo textual compensa integralmente a inatividade do componente dinâmico.",
+        "O modelo mental do usuário alinha-se ao modelo de implementação devido à previsibilidade estática da barra superior.",
+        "A carga cognitiva intrínseca diminui, visto que menos opções suspensas reduzem o tempo decisório previsto por Hick-Hyman.",
+        "O significante promete ação que falha ao executar e a ausência de resposta visual impede avaliar o estado do sistema."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "O botão promete uma ação (significante de dropdown), falha em executar o estado esperado e deixa o usuário no escuro sem feedback para avaliar o que houve."
     },
     {
@@ -156,12 +156,12 @@
       "interleaving": true,
       "question": "Um Cenário HCD descreve um pai declarando Imposto de Renda no último dia em ambiente barulhento e cheio de interrupções. Que requisito de UI deriva diretamente dos limites da Memória de Trabalho?",
       "options": [
-        "Exigir que ele decore códigos fiscais de 10 dígitos entre uma aba e outra.",
-        "Deslogar a sessão sem salvar a cada 60 segundos de pausa.",
-        "Auto-salvamento contínuo, indicação clara de etapa atual e resumo visível dos dados já inseridos (zero dependência de memória volátil após interrupções).",
-        "Exibir animações piscantes nas bordas para competir com o barulho."
+        "Persistência automática de rascunho, indicação clara da etapa atual e contexto visível sem exigir memorização entre telas.",
+        "Agrupamento de todos os campos fiscais em tela única compacta sem rolagem para evitar mudanças no plano de navegação.",
+        "Exibição de alertas sonoros periódicos e contadores regressivos destacados para manter a atenção focada no preenchimento.",
+        "Confirmação por senha a cada mudança de seção para prevenir alterações acidentais causadas por distrações domésticas."
       ],
-      "answerIndex": 2,
+      "answerIndex": 0,
       "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho."
     }
   ],

@@ -12,10 +12,10 @@
       "interleaving": false,
       "question": "Usuários confundem o ícone de 'transferência agendada' com 'transferência concluída'. Na tríade de Norman (Aula 13), onde está a falha e por que um texto lá no FAQ não resolve?",
       "options": [
-        "A falha está na memória genética do usuário.",
-        "A falha está na Imagem do Sistema (único canal real entre o Modelo do Designer e o Modelo Mental do Usuário durante o uso; FAQs externos não consertam significantes ambíguos na tela).",
-        "A falha está apenas na velocidade da internet móvel.",
-        "O Modelo de Projeto não deveria existir em aplicativos bancários."
+        "No modelo conceitual do projetista, que deveria espelhar literalmente as tabelas assíncronas de liquidação bancária.",
+        "Na imagem do sistema, único canal real entre projetista e usuário durante o uso, que comunicou um estado visual ambíguo.",
+        "No repertório prévio do usuário, cuja falta de leitura da documentação externa invalida as pistas gráficas da tela.",
+        "Na camada de persistência da aplicação, responsável por atrasar a sincronização entre agendamento e extrato consolidado."
       ],
       "answerIndex": 1,
       "explanation": "Como o designer não está sentado ao lado do usuário, toda formação do Modelo Mental depende exclusivamente do que a Imagem do Sistema comunica no instante da ação."
@@ -28,12 +28,12 @@
       "interleaving": false,
       "question": "No espectro Autoridade × Generalidade (Aula 14), qual a diferença correta entre Princípios, Diretrizes (Guidelines) e Padrões (Standards)?",
       "options": [
-        "Princípios têm força de lei federal, enquanto Padrões são sugestões vagas.",
-        "Princípios são gerais e conceituais (ex.: reduzir carga de memória); Guidelines são guias práticos de plataforma (Material/HIG); Standards têm alta autoridade e especificidade verificável (ex.: ISO / WCAG 4.5:1).",
-        "Guidelines só valem para hardware e Standards só para tipografia.",
-        "Todos têm exatamente a mesma autoridade e generalidade."
+        "Princípios possuem alta generalidade conceitual, diretrizes orientam plataformas e padrões impõem regras formais verificáveis.",
+        "Padrões apresentam alta generalidade filosófica, enquanto princípios definem medidas exatas obrigatórias por legislação.",
+        "Diretrizes detêm máxima autoridade normativa internacional, ao passo que padrões servem como heurísticas flexíveis.",
+        "Os três níveis compartilham idêntica força mandatória, variando apenas conforme o porte da equipe de desenvolvimento."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Quanto mais descemos de Princípios abstratos para Padrões formais/Design Tokens, menor a generalidade aberta à interpretação e maior a autoridade normativa."
     },
     {
@@ -44,12 +44,12 @@
       "interleaving": false,
       "question": "A mensagem 'Erro 422: Payload validation failed on field amount' viola diretamente quais Regras de Ouro de Shneiderman?",
       "options": [
-        "Nenhuma, pois códigos HTTP são universais para qualquer cidadão.",
-        "Viola o uso de linguagem compreensível/fechamento claro e a Prevenção/Tratamento construtivo de erros (que exige mensagens específicas, sem jargão de backend e indicando como corrigir).",
-        "Viola apenas o suporte a monitores ultrawide.",
-        "Excesso de computação vestível."
+        "Fere apenas a regra de reversão fácil de ações, pois códigos numéricos impedem o uso imediato do atalho de desfazer.",
+        "Atende à regra de feedback informativo preciso, mas falha por não destacar visualmente o número do protocolo HTTP.",
+        "Fere o diálogo na linguagem do usuário e o tratamento construtivo de erros, que deve indicar claramente como corrigir.",
+        "Compromete a consistência interna da plataforma ao misturar termos em inglês com campos monetários no padrão nacional."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Mensagens de erro devem falar a língua da tarefa humana ('O valor mínimo é R$ 10,00. Digite um valor a partir de R$ 10,00') em vez de despejar exceções internas da API."
     },
     {
@@ -60,12 +60,12 @@
       "interleaving": false,
       "question": "Um app mobile coloca 'Nova Tarefa' (frequente) no canto superior esquerdo e 'Apagar Tudo' (destrutivo) no canto inferior direito. Qual o diagnóstico pela Thumb Zone (Aula 15)?",
       "options": [
-        "Perfeito, pois segue a ordem de leitura ocidental de cima para baixo.",
-        "Invertido: colocou a ação principal na Zona Vermelha de esforço do polegar e entregou a Zona Verde natural de toque fácil para uma ação destrutiva acidental.",
-        "A posição vertical na tela mobile não afeta a ergonomia de uma mão.",
-        "Botões destrutivos devem sempre ocupar 100% da barra inferior."
+        "Adequado à leitura ocidental, pois posiciona a criação no ponto inicial de varredura ocular e isola o descarte na base.",
+        "Adequado apenas para tablets em modo paisagem, onde os polegares alcançam com menor esforço as extremidades superiores.",
+        "Inadequado apenas pela cor dos botões, visto que a posição vertical pouco interfere na precisão motora de uma só mão.",
+        "Invertido ergonomicamente: pôs a ação frequente na zona de esforço do polegar e a ação destrutiva na zona de toque fácil."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "No uso com uma mão (polegar), a parte inferior central/próxima é a Zona Verde para ações primárias; ações negativas/destrutivas devem ficar afastadas (zona difícil + confirmação)."
     },
     {
@@ -76,12 +76,12 @@
       "interleaving": false,
       "question": "Qual o tamanho físico recomendado para alvos de toque mobile na Aula 15 e por que o contraste ≥ 4.5:1 é ainda mais crítico em celulares?",
       "options": [
-        "Alvos de 2mm (12px); celulares têm telas escuras demais em ambientes fechados.",
-        "Alvos de 7 a 10 mm (~44pt Apple / 48dp Android) para evitar erro da polpa do dedo; contraste alto é vital porque celulares são usados sob sol forte e reflexos na rua.",
-        "Alvos de 30 mm mínimos; contraste só importa em TVs.",
-        "Qualquer tamanho serve se houver som ao tocar."
+        "Alvos entre 7 e 10 mm (~44–48px) para precisão da polpa digital, e alto contraste devido ao uso externo sob luz solar.",
+        "Alvos mínimos de 4 mm (~24px) para caberem em barras compactas, e contraste reduzido para economizar bateria em telas OLED.",
+        "Alvos acima de 18 mm obrigatórios em qualquer botão, pois o brilho automático elimina perdas de leitura em ambientes abertos.",
+        "Alvos proporcionais apenas à resolução em DPI do aparelho, mantendo contraste idêntico ao exigido em monitores de estúdio."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "O contexto móvel envolve movimento (caminhando/transporte) e iluminação adversa (luz solar direta reduzindo a razão de contraste efetiva da tela)."
     },
     {
@@ -92,12 +92,12 @@
       "interleaving": false,
       "question": "Em uma SPA (Rich Internet Application), o usuário aplica 4 filtros num catálogo, abre um item, clica em 'Voltar' no navegador e perde todos os filtros (saindo do site). Como resolver segundo as Aulas 16 e 17?",
       "options": [
-        "Bloquear o botão Voltar do navegador com scripts agressivos.",
-        "Sincronizar estados relevantes de navegação com a History API / URL query params, manter persistência de sessão e avisar antes de descartar formulários não salvos.",
-        "Remover todos os filtros da aplicação.",
-        "Obrigar o usuário a abrir cada filtro em um navegador diferente."
+        "Interceptar e desativar o botão nativo do navegador para obrigar o uso exclusivo dos menus internos da aplicação web.",
+        "Limpar automaticamente a sessão a cada mudança de aba para manter previsibilidade no consumo de memória do cliente.",
+        "Integrar estados de navegação à History API ou parâmetros de URL e alertar antes do descarte de formulários não salvos.",
+        "Substituir listagens filtráveis por páginas estáticas independentes abertas sempre em novas janelas do navegador."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "Quebrar a expectativa do botão Voltar viola o modelo mental consolidado da Web e o Locus de Controle Interno de Shneiderman."
     },
     {
@@ -108,10 +108,10 @@
       "interleaving": false,
       "question": "Qual a diferença entre Skeleton Screen e Optimistic UI em aplicações assíncronas — e qual salvaguarda é obrigatória na Optimistic UI?",
       "options": [
-        "São nomes diferentes para o mesmo ícone giratório.",
-        "Skeleton preserva a estrutura espacial durante leituras; Optimistic UI reflete mutações rápidas na hora (ex.: curtir), mas exige rollback automático + aviso claro/retry se a requisição falhar.",
-        "Optimistic UI ignora erros do servidor silenciosamente para o usuário nunca saber que falhou.",
-        "Skeleton Screen só funciona em conexões 5G."
+        "Skeleton aplica-se a envios de formulário, enquanto Optimistic UI bloqueia a tela inteira até a confirmação do banco.",
+        "Skeleton preserva o layout durante leituras; Optimistic UI atualiza mutações na hora, exigindo reversão clara se falhar.",
+        "Ambos ocultam falhas de rede silenciosamente para preservar a percepção de fluidez contínua em conexões móveis instáveis.",
+        "Optimistic UI pré-carrega imagens pesadas em segundo plano, dispensando tratamento de erro quando há cache local ativo."
       ],
       "answerIndex": 1,
       "explanation": "Atualizar a tela otimistamente fecha o Golfo da Avaliação em <100ms, mas se o servidor recusar a operação é obrigatório reverter o estado visual e informar o usuário."
@@ -124,12 +124,12 @@
       "interleaving": false,
       "question": "No padrão de Interfaces Indutivas e fluxos Wizard vs. Hub-and-Spoke (Aula 17), quando o padrão Wizard é preferível?",
       "options": [
-        "Para painéis de edição livre onde o usuário experiente salta entre abas em qualquer ordem.",
-        "Para tarefas sequenciais complexas ou esporádicas (ex.: onboarding ou checkout), guiando 1 objetivo claro por tela para reduzir carga cognitiva.",
-        "Para substituir barras de busca em portais de notícias.",
-        "Nunca se deve usar Wizards na Web moderna."
+        "Em ferramentas diárias de edição não linear, onde especialistas alternam livremente entre múltiplos painéis simultâneos.",
+        "Em catálogos abertos de exploração livre, nos quais a comparação cruzada entre dezenas de filtros ocorre na mesma tela.",
+        "Em dashboards analíticos de monitoramento contínuo que exigem visão panorâmica constante de todos os indicadores críticos.",
+        "Em tarefas sequenciais complexas ou pouco frequentes, isolando uma decisão clara por etapa para reduzir carga mental."
       ],
-      "answerIndex": 1,
+      "answerIndex": 3,
       "explanation": "Interfaces indutivas deixam óbvio 'qual é o objetivo desta tela' e 'qual o próximo passo', sendo ideais em processos lineares dependentes."
     },
     {
@@ -140,12 +140,12 @@
       "interleaving": true,
       "question": "Em um visualizador médico Web em tablet, o botão 'Inverter Contraste' mede 22x22px e atualiza um <div id='msg'> via AJAX sem aria-live. Quais dois problemas de módulos distintos se combinam aqui?",
       "options": [
-        "Excesso de largura W na Lei de Fitts e excesso de tags semânticas.",
-        "Alvo motor minúsculo pela Lei de Fitts (<44-48px em tablet móvel) + falha Perceptível/Robusta em WAI-ARIA (leitores de tela não anunciam a mudança assíncrona sem aria-live).",
-        "Violação da LGPD e do Modelo Cascata.",
-        "Apenas um problema estético cosmético (Severidade 1)."
+        "Alvo motor diminuto segundo a Lei de Fitts (<44–48px) somado à ausência de região viva aria-live para leitores de tela.",
+        "Excesso de opções simultâneas pela Lei de Hick somado à violação de contraste mínimo exigido para componentes gráficos.",
+        "Ruptura do modelo mental metafórico somada ao bloqueio do histórico de navegação padrão em aplicações ricas de página única.",
+        "Falta de persistência entre sessões somada ao uso indevido de elementos nativos de botão em dispositivos hospitalares."
       ],
-      "answerIndex": 1,
+      "answerIndex": 0,
       "explanation": "Conecta diretamente Fatores Humanos/Mobile (Lei de Fitts em toque em movimento) com Acessibilidade em RIAs dinâmicas (regiões vivas WAI-ARIA)."
     },
     {
@@ -156,12 +156,12 @@
       "interleaving": true,
       "question": "Por que pular a Análise Hierárquica de Tarefas (HTA) e a prototipação de baixa fidelidade (Módulo 02), indo direto codificar em React, costuma gerar telas confusas?",
       "options": [
-        "Porque o React não suporta CSS Grid.",
-        "Porque o código cristaliza o modelo de banco de dados/implementação dos devs em vez de decompor as metas e planos reais do usuário.",
-        "Porque HTA é obrigatória pelo compilador TypeScript.",
-        "Porque protótipos de baixa fidelidade aumentam o custo de servidor."
+        "Frameworks reativos impedem alterações posteriores na ordem das telas sem reconstruir toda a camada de estado global.",
+        "A análise hierárquica de tarefas destina-se apenas a sistemas legados desktop, sendo opcional em fluxos mobile enxutos.",
+        "Ir direto ao código tende a espelhar a estrutura interna de dados dos devs, gerando telas sem foco claro na tarefa real.",
+        "Protótipos de baixa fidelidade servem unicamente para estimar prazos de engenharia, sem impacto na clareza do fluxo."
       ],
-      "answerIndex": 1,
+      "answerIndex": 2,
       "explanation": "A HTA decompõe objetivos humanos em subtarefas e planos; combinada a testes rápidos em baixa fidelidade, evita codificar fluxos desalinhados da tarefa real."
     }
   ],

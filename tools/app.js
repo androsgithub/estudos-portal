@@ -636,6 +636,15 @@
     }
   }
 
+  function shuffleQuestionOptions(q) {
+    const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answerIndex }));
+    const mixed = shuffleArray(indexed);
+    return Object.assign({}, q, {
+      options: mixed.map((x) => x.text),
+      answerIndex: mixed.findIndex((x) => x.isCorrect),
+    });
+  }
+
   /* ------------------------------------------------------------------------
      Motor de Questionário / Simulado com Nota Final + Drawer Lateral
      ------------------------------------------------------------------------ */
@@ -649,7 +658,7 @@
       allQuestions,
       filterMode: defaultMode === "errors_only" ? "errors_only" : "all",
       shuffled: false,
-      questions: allQuestions.slice(),
+      questions: allQuestions.map(shuffleQuestionOptions),
       selections: {},
       submitted: false,
       startedAt: Date.now(),
@@ -665,6 +674,7 @@
       if (activeQuizSession.shuffled) {
         pool = shuffleArray(pool);
       }
+      pool = pool.map(shuffleQuestionOptions);
       activeQuizSession.questions = pool;
       activeQuizSession.selections = {};
       activeQuizSession.submitted = false;
@@ -905,7 +915,7 @@
     }
 
     if (defaultMode === "errors_only" && wrongPool.length > 0) {
-      activeQuizSession.questions = wrongPool;
+      activeQuizSession.questions = wrongPool.map(shuffleQuestionOptions);
     }
     drawQuiz();
   }
