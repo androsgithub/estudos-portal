@@ -1612,7 +1612,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;">
           <label>
             <div class="muted-xs" style="margin-bottom:4px;font-weight:700;">QUANTIDADE DE QUESTÕES</div>
-            <select id="mixedQty" class="status-select" style="height:36px;padding:0 32px 0 12px;">
+            <select id="mixedQty" class="status-select" style="height:36px;padding:0 12px;">
               <option value="10" selected>10 questões (Rápido)</option>
               <option value="15">15 questões (Padrão)</option>
               <option value="25">25 questões (Prova Completa)</option>
