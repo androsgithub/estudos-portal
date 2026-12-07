@@ -51,7 +51,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição.",
-      "visual": {
+      "explanationVisual": {
         "type": "image",
         "title": "Modelo Estrela — Hartson & Hix (Aula 07)",
         "src": "./assets/ihc/aula07-modelo-estrela.webp",
@@ -75,9 +75,9 @@
       "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado.",
       "visual": {
         "type": "image",
-        "title": "Espectro de Fidelidade de Protótipos (Aula 08)",
+        "title": "Níveis de Fidelidade de Protótipos (Aula 08)",
         "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
-        "caption": "Evolução de esboços de baixa fidelidade até protótipos digitais interativos."
+        "caption": "Comparativo visual entre esboços iniciais e protótipos digitais detalhados."
       }
     },
     {
@@ -209,19 +209,19 @@
             "label": "Passo 2",
             "sub": "Doc/Foto",
             "value": 31,
-            "color": "#ae2e24"
+            "color": "#0c66e4"
           },
           {
             "label": "Passo 3",
             "sub": "Senha",
             "value": 28,
-            "color": "#d97706"
+            "color": "#0c66e4"
           },
           {
             "label": "Concluiu",
             "sub": "Conta OK",
             "value": 26,
-            "color": "#1f845a"
+            "color": "#0c66e4"
           }
         ]
       },

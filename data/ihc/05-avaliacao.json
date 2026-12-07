@@ -39,11 +39,11 @@
         "type": "chart",
         "chartType": "line",
         "title": "Curva de Descoberta de Problemas × Número de Avaliadores (Nielsen)",
-        "subtitle": "Ponto de equilíbrio custo-benefício em 3–5 avaliadores",
+        "subtitle": "Percentual médio acumulado de problemas identificados",
         "xLabel": "Quantidade de Avaliadores Independentes",
         "yUnit": "%",
         "yMax": 100,
-        "highlightIndex": 2,
+        "highlightIndex": null,
         "points": [
           {
             "x": "1 aval.",
@@ -153,7 +153,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4).",
-      "visual": {
+      "explanationVisual": {
         "type": "image",
         "title": "Escala de Graus de Severidade 0–4 de Nielsen (Aula 20)",
         "src": "./assets/ihc/aula20-escala-severidade.webp",
@@ -221,7 +221,7 @@
         "type": "svg",
         "preset": "ui-flaw-checkout",
         "title": "Tela Submetida à Inspeção Heurística",
-        "caption": "Avalie linguagem técnica, padrões de cor de ação destrutiva e risco de clique acidental."
+        "caption": "Inspecione livremente os elementos visuais e textuais da tela proposta."
       },
       "options": [
         "H2 (Compatibilidade com o mundo real): usa jargões internos como 'pacs.008' e 'DictKey EndToEnd' em vez da linguagem do cliente.",
@@ -257,19 +257,19 @@
             "label": "Aval. 1–5",
             "sub": "1º bloco (5)",
             "value": 77,
-            "color": "#1f845a"
+            "color": "#0c66e4"
           },
           {
             "label": "Aval. 6–10",
             "sub": "2º bloco (+5)",
             "value": 11,
-            "color": "#d97706"
+            "color": "#0c66e4"
           },
           {
             "label": "Aval. 11–15",
             "sub": "3º bloco (+5)",
             "value": 4,
-            "color": "#ae2e24"
+            "color": "#0c66e4"
           }
         ]
       },

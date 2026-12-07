@@ -35,7 +35,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social).",
-      "visual": {
+      "explanationVisual": {
         "type": "image",
         "title": "Árvore de Aceitabilidade do Sistema — Jakob Nielsen (Aula 12)",
         "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
@@ -73,7 +73,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez.",
-      "visual": {
+      "explanationVisual": {
         "type": "svg",
         "preset": "wcag-contrast-audit",
         "title": "Auditoria Visual de Razão de Contraste WCAG (AA vs. AAA)",
@@ -249,19 +249,19 @@
             "label": "Versão A",
             "sub": "42s • 9 erros",
             "value": 58,
-            "color": "#ae2e24"
+            "color": "#0c66e4"
           },
           {
             "label": "Versão B",
             "sub": "51s • 2 erros",
             "value": 92,
-            "color": "#1f845a"
+            "color": "#0c66e4"
           },
           {
             "label": "Versão C",
             "sub": "68s • 4 erros",
             "value": 75,
-            "color": "#d97706"
+            "color": "#0c66e4"
           }
         ]
       },

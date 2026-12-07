@@ -76,8 +76,14 @@
       "visual": {
         "type": "svg",
         "preset": "foveal-vision-screen",
-        "title": "Diagrama de Campo Visual: Fóvea (~2°) vs. Visão Periférica",
-        "caption": "Observe a distância angular entre o clique em Salvar e o alerta estático no topo direito."
+        "title": "Cenário em Tela — Formulário em Monitor 27\"",
+        "caption": "O usuário aciona o botão Salvar no canto inferior esquerdo enquanto o alerta surge no topo direito."
+      },
+      "explanationVisual": {
+        "type": "svg",
+        "preset": "foveal-vision-explained",
+        "title": "Diagnóstico de Campo Visual: Fóvea (~2°) vs. Visão Periférica",
+        "caption": "A alta acuidade visual cobre apenas ~2° sobre o ponto de foco; alertas estáticos distantes caem na periferia."
       }
     },
     {
@@ -97,9 +103,9 @@
       "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1).",
       "visual": {
         "type": "image",
-        "title": "Semáforo acessível com redundância de forma e posição (Aula 01)",
+        "title": "Referência Visual — Semáforo (Aula 01)",
         "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
-        "caption": "Sinalização que combina cor, forma geométrica e posição fixa para usuários daltônicos."
+        "caption": "Observe os elementos visuais presentes no exemplo discutido em aula."
       }
     },
     {
@@ -142,8 +148,8 @@
       "visual": {
         "type": "svg",
         "preset": "fitts-mobile-compare",
-        "title": "Comparativo da Lei de Fitts em Ações Frequentes vs. Destrutivas",
-        "caption": "Compare a distância D e largura W dos alvos no Layout A versus o Layout B."
+        "title": "Comparativo de Disposição de Controles — Layout A vs. Layout B",
+        "caption": "Compare o posicionamento e a dimensão dos alvos nas duas propostas."
       }
     },
     {
@@ -207,7 +213,7 @@
         "type": "svg",
         "preset": "ui-flaw-checkout",
         "title": "Mockup para Auditoria Visual — Tela de Transferência Bancária",
-        "caption": "Analise rótulos, espaçamento entre campos, cores semânticas e destaque dos botões."
+        "caption": "Inspecione livremente os elementos visuais e textuais da tela proposta."
       },
       "options": [
         "O rótulo do segundo campo está espacialmente mais próximo do campo anterior, quebrando a Lei da Proximidade da Gestalt.",
@@ -234,9 +240,9 @@
       "question": "Analise o slide de agrupamento visual de formulário e avalie a relação entre as duas asserções:",
       "visual": {
         "type": "image",
-        "title": "Agrupamento Gestalt em Formulário de Cadastro (Aula 04)",
+        "title": "Exemplo de Formulário de Cadastro (Aula 04)",
         "src": "./assets/ihc/aula04-agrupamento-gestalt-formulario.webp",
-        "caption": "Separação espacial de campos relacionados em blocos semânticos."
+        "caption": "Observe a organização dos campos na tela apresentada."
       },
       "assertions": {
         "first": "Agrupar campos relacionados por proximidade espacial e espaço em branco reduz a **Carga Cognitiva Extrínseca** durante o preenchimento de formulários extensos.",
@@ -265,11 +271,11 @@
         "type": "chart",
         "chartType": "line",
         "title": "Tempo Médio de Movimento (ms) × Índice de Dificuldade (bits)",
-        "subtitle": "Lei de Fitts: MT = a + b · ID",
+        "subtitle": "Dados medidos em laboratório de apontamento",
         "xLabel": "Índice de Dificuldade (ID = log₂(1 + D/W))",
         "yUnit": "ms",
         "yMax": 900,
-        "highlightIndex": 4,
+        "highlightIndex": null,
         "points": [
           {
             "x": "ID 1",

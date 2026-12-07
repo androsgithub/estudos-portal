@@ -19,7 +19,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Como o designer não está sentado ao lado do usuário, toda formação do Modelo Mental depende exclusivamente do que a Imagem do Sistema comunica no instante da ação.",
-      "visual": {
+      "explanationVisual": {
         "type": "image",
         "title": "Tríade de Modelos de Don Norman (Aula 13)",
         "src": "./assets/ihc/aula13-modelos-norman.webp",
@@ -73,7 +73,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No uso com uma mão (polegar), a parte inferior central/próxima é a Zona Verde para ações primárias; ações negativas/destrutivas devem ficar afastadas (zona difícil + confirmação).",
-      "visual": {
+      "explanationVisual": {
         "type": "image",
         "title": "Mapa da Zona do Polegar — Thumb Zone (Aula 15)",
         "src": "./assets/ihc/aula15-thumb-zone.webp",
@@ -189,7 +189,7 @@
         "type": "svg",
         "preset": "fitts-mobile-compare",
         "title": "Comparativo Mobile — Layout A (Antigo) vs. Layout B (Redesign)",
-        "caption": "Analise posição na Thumb Zone, dimensão dos alvos e proteção contra ações destrutivas."
+        "caption": "Compare a disposição espacial e o tamanho dos controles nas duas propostas."
       },
       "options": [
         "Posiciona a ação primária frequente na Zona Verde do polegar, encurtando a distância D de movimento motor.",

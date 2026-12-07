@@ -156,41 +156,37 @@ window.StudyVisuals = (function () {
      ------------------------------------------------------------------------ */
   const SVG_PRESETS = {
     "fitts-mobile-compare": () => `
-      <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Comparativo Lei de Fitts em Layout Mobile">
-        <!-- Layout A (Ruim) -->
+      <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="Comparativo de dois layouts mobile (Layout A e Layout B)">
+        <!-- Layout A (Neutro — sem rótulo de julgamento) -->
         <rect x="26" y="14" width="290" height="222" rx="14" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5"/>
-        <text x="44" y="38" fill="var(--loz-err-fg)" font-size="12" font-weight="700">LAYOUT A — Alta Dificuldade Motora</text>
-        <rect x="44" y="50" width="52" height="22" rx="4" fill="var(--brand-blue)" opacity="0.85"/>
-        <text x="70" y="65" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Novo (22px)</text>
-        <line x1="70" y1="74" x2="215" y2="195" stroke="#ae2e24" stroke-width="2" stroke-dasharray="5 4"/>
-        <text x="165" y="130" fill="#ae2e24" font-size="11" font-weight="700">D = 640px</text>
-        <circle cx="222" cy="200" r="14" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="1.5"/>
-        <text x="222" y="204" text-anchor="middle" fill="var(--text-sub)" font-size="9" font-weight="700">Polegar</text>
+        <text x="44" y="38" fill="var(--text-main)" font-size="12.5" font-weight="700">LAYOUT A</text>
+        <rect x="44" y="50" width="66" height="22" rx="4" fill="var(--brand-blue)" opacity="0.9"/>
+        <text x="77" y="65" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Novo (22px)</text>
+        <circle cx="222" cy="204" r="14" fill="var(--bg-surface)" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <text x="222" y="208" text-anchor="middle" fill="var(--text-sub)" font-size="8.5" font-weight="700">Polegar</text>
         <rect x="195" y="150" width="104" height="34" rx="6" fill="#ae2e24"/>
         <text x="247" y="171" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">APAGAR TUDO</text>
 
-        <!-- Layout B (Ergonômico) -->
+        <!-- Layout B (Neutro — sem arco verde nem rótulo de julgamento) -->
         <rect x="364" y="14" width="290" height="222" rx="14" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5"/>
-        <text x="382" y="38" fill="var(--loz-done-fg)" font-size="12" font-weight="700">LAYOUT B — Zona do Polegar + Atrito</text>
+        <text x="382" y="38" fill="var(--text-main)" font-size="12.5" font-weight="700">LAYOUT B</text>
         <rect x="556" y="48" width="80" height="24" rx="5" fill="var(--bg-surface)" stroke="var(--border-strong)"/>
         <text x="596" y="64" text-anchor="middle" fill="var(--text-muted)" font-size="9.5" font-weight="600">Menu ⋮</text>
-        <path d="M405 224 Q490 120 634 176 L634 224 Z" fill="#1f845a" opacity="0.14"/>
         <rect x="448" y="168" width="176" height="48" rx="9" fill="#0c66e4"/>
         <text x="536" y="196" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="700">+ Nova Tarefa (48px)</text>
-        <line x1="536" y1="216" x2="536" y2="228" stroke="#1f845a" stroke-width="2"/>
-        <text x="386" y="156" fill="#1f845a" font-size="11" font-weight="700">D = 110px • W = 48px</text>
+        <circle cx="536" cy="208" r="0" fill="none"/>
       </svg>`,
 
     "foveal-vision-screen": () => `
-      <svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Visão Foveal vs Periférica em Monitor Grande">
+      <svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Cenário em tela: formulário em monitor de 27 polegadas">
         <rect x="20" y="14" width="640" height="202" rx="12" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5"/>
         <rect x="20" y="14" width="640" height="28" rx="12" fill="var(--bg-surface)"/>
         <circle cx="38" cy="28" r="4.5" fill="#f87168"/><circle cx="52" cy="28" r="4.5" fill="#f5cd47"/><circle cx="66" cy="28" r="4.5" fill="#4bce97"/>
         <text x="90" y="32" fill="var(--text-muted)" font-size="11">Monitor 27" — Formulário de Cadastro</text>
 
-        <!-- Alerta perdido no topo direito -->
-        <rect x="470" y="52" width="174" height="32" rx="6" fill="var(--loz-err-bg)" stroke="#ae2e24" stroke-dasharray="4 3"/>
-        <text x="557" y="72" text-anchor="middle" fill="var(--loz-err-fg)" font-size="10.5" font-weight="700">Erro: CPF inválido (45° fora!)</text>
+        <!-- Alerta estático no topo direito (sem spoiler!) -->
+        <rect x="486" y="52" width="154" height="32" rx="6" fill="var(--loz-err-bg)" stroke="#ae2e24" stroke-dasharray="4 3"/>
+        <text x="563" y="72" text-anchor="middle" fill="var(--loz-err-fg)" font-size="11" font-weight="700">Erro: CPF inválido</text>
 
         <!-- Formulário à esquerda -->
         <rect x="44" y="58" width="190" height="24" rx="5" fill="var(--bg-card)" stroke="var(--border)"/>
@@ -198,7 +194,26 @@ window.StudyVisuals = (function () {
         <rect x="44" y="138" width="110" height="36" rx="7" fill="#0c66e4"/>
         <text x="99" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Salvar</text>
 
-        <!-- Cone foveal de 2 graus -->
+        <!-- Indicador neutro do foco do clique -->
+        <circle cx="99" cy="156" r="28" fill="var(--brand-blue)" opacity="0.12" stroke="var(--brand-blue)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="164" y="160" fill="var(--text-sub)" font-size="11.5" font-weight="600">← Ponto de foco do clique</text>
+      </svg>`,
+
+    "foveal-vision-explained": () => `
+      <svg viewBox="0 0 680 230" width="100%" role="img" aria-label="Explicação: Visão Foveal vs Periférica em Monitor Grande">
+        <rect x="20" y="14" width="640" height="202" rx="12" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <rect x="20" y="14" width="640" height="28" rx="12" fill="var(--bg-surface)"/>
+        <circle cx="38" cy="28" r="4.5" fill="#f87168"/><circle cx="52" cy="28" r="4.5" fill="#f5cd47"/><circle cx="66" cy="28" r="4.5" fill="#4bce97"/>
+        <text x="90" y="32" fill="var(--text-muted)" font-size="11">Monitor 27" — Diagnóstico de Campo Visual</text>
+
+        <rect x="470" y="52" width="174" height="32" rx="6" fill="var(--loz-err-bg)" stroke="#ae2e24" stroke-dasharray="4 3"/>
+        <text x="557" y="72" text-anchor="middle" fill="var(--loz-err-fg)" font-size="10.5" font-weight="700">Erro: CPF inválido (~45° fora)</text>
+
+        <rect x="44" y="58" width="190" height="24" rx="5" fill="var(--bg-card)" stroke="var(--border)"/>
+        <rect x="44" y="92" width="190" height="24" rx="5" fill="var(--bg-card)" stroke="var(--border)"/>
+        <rect x="44" y="138" width="110" height="36" rx="7" fill="#0c66e4"/>
+        <text x="99" y="160" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Salvar</text>
+
         <circle cx="99" cy="156" r="42" fill="var(--brand-blue)" opacity="0.16" stroke="var(--brand-blue)" stroke-width="2"/>
         <circle cx="99" cy="156" r="105" fill="none" stroke="var(--text-sub)" stroke-dasharray="5 5" opacity="0.55"/>
         <text x="150" y="196" fill="var(--brand-blue)" font-size="11.5" font-weight="700">Fóvea (~2°): foco do clique</text>
