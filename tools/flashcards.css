@@ -3,6 +3,11 @@
    Editorial study sheet, crisp 1-4 rating controls, mobile-first scroll
    ========================================================================== */
 
+.fc-toolbar {
+  max-width: 700px;
+  margin: 0 auto 16px;
+}
+
 .fc-container {
   max-width: 700px;
   margin: 20px auto 0;
@@ -209,6 +214,10 @@
 
 /* Mobile Ergonomics (fits card + 2x2 grade bar cleanly above 60px bottom nav) */
 @media (max-width: 860px) {
+  .fc-toolbar {
+    margin: 0 auto 10px;
+  }
+
   .fc-container {
     margin: 4px auto 0;
   }

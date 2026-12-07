@@ -776,8 +776,11 @@
   }
 
   .workspace-sticky-head {
-    padding: 10px 0 0;
-    margin: -16px 0 18px;
+    display: contents;
+    position: static;
+    margin-top: 0;
+    padding-top: 0;
+    border-bottom: none;
   }
 
   .workspace-title-row {
@@ -796,9 +799,22 @@
     line-height: 1.3;
   }
 
-  .jira-tabs {
+  .jira-tabs,
+  .workspace-sticky-head .jira-tabs {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 30;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
     gap: 16px;
-    padding-right: 20px;
+    padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+  }
+
+  .workspace-sticky-head .jira-tab {
+    margin-bottom: -1px;
   }
 
   /* Prevent forced iOS zoom on inputs */

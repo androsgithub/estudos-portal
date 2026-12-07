@@ -968,7 +968,7 @@
       }
 
       container.innerHTML = `
-        <div class="toolbar-row">
+        <div class="toolbar-row quiz-toolbar">
           <div class="filter-pills">
             <button class="pill-btn ${activeQuizSession.filterMode === "all" ? "active" : ""}" id="pillAll">
               <i data-lucide="list-checks"></i>
@@ -1125,7 +1125,7 @@
           !activeQuizSession.submitted && qs.length > 0
             ? `
           <div class="submit-bar">
-            <span class="muted-text" style="display:flex;align-items:center;gap:8px;">
+            <span class="muted-text submit-bar-note">
               <i data-lucide="shield-alert" style="color:var(--brand-blue);"></i>
               <span>O gabarito permanece oculto até finalizar para garantir Active Recall real.</span>
             </span>
@@ -1397,7 +1397,7 @@
       const dueNowCount = cards.filter((c) => window.FSRS.isDue(window.StudyStore.getState().flashcards[c.id])).length;
 
       container.innerHTML = `
-        <div class="toolbar-row">
+        <div class="toolbar-row fc-toolbar">
           <div class="filter-pills">
             <button class="pill-btn ${activeFcSession.mode === "due" ? "active" : ""}" id="fcModeDue">
               <i data-lucide="calendar-clock"></i>
@@ -1771,7 +1771,8 @@
 
   function setupGlobalEvents() {
     // Em telas mobile, a sidebar inicia recolhida para não cobrir o conteúdo
-    if (isMobileViewport()) {
+    let prevIsMobile = isMobileViewport();
+    if (prevIsMobile) {
       els.sidebar.classList.add("collapsed");
     }
 
@@ -1855,6 +1856,13 @@
     });
 
     window.addEventListener("resize", () => {
+      const nowMobile = isMobileViewport();
+      if (prevIsMobile && !nowMobile) {
+        els.sidebar.classList.remove("collapsed");
+      } else if (!prevIsMobile && nowMobile) {
+        els.sidebar.classList.add("collapsed");
+      }
+      prevIsMobile = nowMobile;
       syncMobileOverlay();
     });
 

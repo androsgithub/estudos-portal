@@ -3,8 +3,12 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Flat Editorial Question Stream
+   Quiz Toolbar & Flat Editorial Question Stream
    -------------------------------------------------------------------------- */
+.quiz-toolbar {
+  max-width: 780px;
+}
+
 .questions-stack {
   max-width: 780px;
 }
@@ -17,6 +21,7 @@
   box-shadow: none;
   padding: 28px 0 30px;
   margin-bottom: 0;
+  scroll-margin-top: 196px;
 }
 
 .question-card:last-child {
@@ -395,6 +400,23 @@
   gap: 14px;
 }
 
+.submit-bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 22px;
+  background: linear-gradient(to top, var(--bg-page), transparent);
+  pointer-events: none;
+}
+
+.submit-bar-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .submit-bar-actions {
   display: flex;
   align-items: center;
@@ -486,11 +508,24 @@
 }
 
 /* --------------------------------------------------------------------------
+   Ultrawide Breakpoint (>= 1680px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1680px) {
+  .quiz-toolbar,
+  .questions-stack,
+  .score-banner,
+  .submit-bar {
+    max-width: 860px;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Mobile & Tablet Portrait Breakpoint (<= 860px)
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
   .question-card {
     padding: 22px 0 24px;
+    scroll-margin-top: 108px;
   }
 
   .q-prompt {
@@ -515,12 +550,12 @@
 
   .submit-bar {
     bottom: calc(60px + env(safe-area-inset-bottom, 0px));
-    padding: 12px 0;
+    padding: 10px 0;
     gap: 10px;
   }
 
-  .submit-bar .muted-text {
-    font-size: 12.5px;
+  .submit-bar-note {
+    display: none;
   }
 
   .submit-bar-actions {
