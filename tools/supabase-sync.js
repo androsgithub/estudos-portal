@@ -247,19 +247,26 @@ window.StudyStore = (function () {
     saveLocal();
 
     if (sb && currentUser) {
-      await sb.from("study_module_progress").upsert(
-        {
-          user_id: currentUser.id,
-          module_key: moduleKey,
-          status: next.status,
-          starred: next.starred,
-          last_score_pct: next.last_score_pct,
-          best_score_pct: next.best_score_pct,
-          attempts_count: next.attempts_count,
-          updated_at: next.updated_at,
-        },
-        { onConflict: "user_id,module_key" }
-      );
+      const uid = currentUser.id;
+      (async () => {
+        try {
+          await sb.from("study_module_progress").upsert(
+            {
+              user_id: uid,
+              module_key: moduleKey,
+              status: next.status,
+              starred: next.starred,
+              last_score_pct: next.last_score_pct,
+              best_score_pct: next.best_score_pct,
+              attempts_count: next.attempts_count,
+              updated_at: next.updated_at,
+            },
+            { onConflict: "user_id,module_key" }
+          );
+        } catch (err) {
+          console.warn("Falha ao sincronizar status do módulo:", err);
+        }
+      })();
     }
   }
 
@@ -332,34 +339,40 @@ window.StudyStore = (function () {
 
     if (sb && currentUser) {
       const uid = currentUser.id;
-      const { error } = await sb.from("quiz_attempts").insert({
-        user_id: uid,
-        quiz_key: quizKey,
-        mode,
-        total_questions: total,
-        correct_count: correct,
-        score_pct: pct,
-        duration_sec: durationSec,
-        answers_json: detailedAnswers,
-        created_at: nowIso,
-      });
-      if (!error) {
-        attemptObj.synced = true;
-        saveLocal();
-      }
-      if (masteryBatch.length) {
-        await sb.from("question_mastery").upsert(
-          masteryBatch.map((m) => Object.assign({ user_id: uid }, m)),
-          { onConflict: "user_id,question_id" }
-        );
-      }
-      if (mode === "module" && state.modules[quizKey]) {
-        const m = state.modules[quizKey];
-        await sb.from("study_module_progress").upsert(
-          Object.assign({ user_id: uid }, m),
-          { onConflict: "user_id,module_key" }
-        );
-      }
+      (async () => {
+        try {
+          const { error } = await sb.from("quiz_attempts").insert({
+            user_id: uid,
+            quiz_key: quizKey,
+            mode,
+            total_questions: total,
+            correct_count: correct,
+            score_pct: pct,
+            duration_sec: durationSec,
+            answers_json: detailedAnswers,
+            created_at: nowIso,
+          });
+          if (!error) {
+            attemptObj.synced = true;
+            saveLocal();
+          }
+          if (masteryBatch.length) {
+            await sb.from("question_mastery").upsert(
+              masteryBatch.map((m) => Object.assign({ user_id: uid }, m)),
+              { onConflict: "user_id,question_id" }
+            );
+          }
+          if (mode === "module" && state.modules[quizKey]) {
+            const m = state.modules[quizKey];
+            await sb.from("study_module_progress").upsert(
+              Object.assign({ user_id: uid }, m),
+              { onConflict: "user_id,module_key" }
+            );
+          }
+        } catch (err) {
+          console.warn("Sincronização da tentativa adiada (salvo localmente):", err);
+        }
+      })();
     }
 
     return attemptObj;
@@ -369,10 +382,17 @@ window.StudyStore = (function () {
     state.flashcards[cardId] = nextFsrsState;
     saveLocal();
     if (sb && currentUser) {
-      await sb.from("flashcard_fsrs_state").upsert(
-        Object.assign({ user_id: currentUser.id, card_id: cardId, module_key: moduleKey }, nextFsrsState),
-        { onConflict: "user_id,card_id" }
-      );
+      const uid = currentUser.id;
+      (async () => {
+        try {
+          await sb.from("flashcard_fsrs_state").upsert(
+            Object.assign({ user_id: uid, card_id: cardId, module_key: moduleKey }, nextFsrsState),
+            { onConflict: "user_id,card_id" }
+          );
+        } catch (err) {
+          console.warn("Falha ao sincronizar flashcard:", err);
+        }
+      })();
     }
   }
 

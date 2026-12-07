@@ -909,6 +909,7 @@
             ? wrongPool.map(shuffleQuestionOptions)
             : allQuestions.map(shuffleQuestionOptions),
         selections: {},
+        confirmingBlank: false,
         submitted: false,
         startedAt: Date.now(),
         result: null,
@@ -928,6 +929,7 @@
       pool = pool.map(shuffleQuestionOptions);
       activeQuizSession.questions = pool;
       activeQuizSession.selections = {};
+      activeQuizSession.confirmingBlank = false;
       activeQuizSession.submitted = false;
       activeQuizSession.result = null;
       activeQuizSession.startedAt = Date.now();
@@ -1133,7 +1135,24 @@
 
         ${
           !activeQuizSession.submitted && qs.length > 0
-            ? `
+            ? activeQuizSession.confirmingBlank
+              ? `
+          <div class="submit-bar">
+            <span class="muted-text" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="alert-circle" style="color:var(--loz-rev-fg);"></i>
+              <span><strong>${qs.length - answeredCount} em branco</strong> (entram no Caderno de Erros sem viés de chute). Finalizar agora?</span>
+            </span>
+            <div class="submit-bar-actions">
+              <button type="button" id="btnCancelSubmitQuiz" class="btn btn-subtle">
+                <span>Voltar</span>
+              </button>
+              <button type="button" id="btnConfirmSubmitQuiz" class="btn btn-primary">
+                <i data-lucide="check-check"></i>
+                <span>Confirmar e Ver Nota</span>
+              </button>
+            </div>
+          </div>`
+              : `
           <div class="submit-bar">
             <span class="muted-text submit-bar-note">
               <i data-lucide="shield-alert" style="color:var(--brand-blue);"></i>
@@ -1141,7 +1160,7 @@
             </span>
             <div class="submit-bar-actions">
               <span class="muted-xs tabular"><strong>${answeredCount}/${qs.length}</strong> respondidas</span>
-              <button id="btnSubmitQuiz" class="btn btn-primary">
+              <button type="button" id="btnSubmitQuiz" class="btn btn-primary">
                 <i data-lucide="check-check"></i>
                 <span>Finalizar e Calcular Nota</span>
               </button>
@@ -1171,9 +1190,10 @@
         const qObj = qs.find((x) => x.id === row.dataset.qid);
         if (!qObj) return;
         if (activeQuizSession.submitted) {
-          openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id]);
+          openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id], true);
           return;
         }
+        activeQuizSession.confirmingBlank = false;
         const oIdx = Number(row.dataset.oidx);
         if (isMultiQuestion(qObj)) {
           const cur = Array.isArray(activeQuizSession.selections[qObj.id])
@@ -1198,6 +1218,7 @@
       container.querySelectorAll("[data-clear-q]").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (activeQuizSession.submitted) return;
+          activeQuizSession.confirmingBlank = false;
           delete activeQuizSession.selections[btn.dataset.clearQ];
           drawQuiz();
         });
@@ -1216,19 +1237,14 @@
       container.querySelectorAll("[data-inspect-q]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const qObj = qs.find((x) => x.id === btn.dataset.inspectQ);
-          if (qObj) openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id]);
+          if (qObj) openQuestionDrawer(qObj, activeQuizSession.selections[qObj.id], true);
         });
       });
 
-      document.getElementById("btnSubmitQuiz")?.addEventListener("click", async () => {
-        const answeredNow = Object.keys(activeQuizSession.selections).length;
-        if (answeredNow < qs.length) {
-          const blankCount = qs.length - answeredNow;
-          const ok = confirm(
-            `Você respondeu ${answeredNow} de ${qs.length} questões (${blankCount} em branco). Questões em branco entram no Caderno de Erros para revisão sem viés de chute. Deseja finalizar e ver o gabarito?`
-          );
-          if (!ok) return;
-        }
+      async function finalizeQuizNow() {
+        if (activeQuizSession.submitted) return;
+        activeQuizSession.confirmingBlank = false;
+
         const durSec = Math.max(1, Math.round((Date.now() - activeQuizSession.startedAt) / 1000));
         let correct = 0;
         const detailed = qs.map((q) => {
@@ -1265,12 +1281,40 @@
         drawQuiz();
         renderSidebar();
         if (typeof onSubmitted === "function") onSubmitted();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        requestAnimationFrame(() => {
+          const banner = container.querySelector(".score-banner");
+          if (defaultMode === "mixed" && banner) {
+            banner.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
 
         const firstWrong = qs.find((q) => !isQuestionCorrect(q, activeQuizSession.selections[q.id]));
         if (firstWrong && !isDrawerOverlayViewport()) {
-          openQuestionDrawer(firstWrong, activeQuizSession.selections[firstWrong.id]);
+          openQuestionDrawer(firstWrong, activeQuizSession.selections[firstWrong.id], true);
         }
+      }
+
+      document.getElementById("btnSubmitQuiz")?.addEventListener("click", () => {
+        if (activeQuizSession.submitted) return;
+        const answeredNow = Object.keys(activeQuizSession.selections).length;
+        if (answeredNow < qs.length) {
+          activeQuizSession.confirmingBlank = true;
+          drawQuiz();
+          return;
+        }
+        finalizeQuizNow();
+      });
+
+      document.getElementById("btnCancelSubmitQuiz")?.addEventListener("click", () => {
+        activeQuizSession.confirmingBlank = false;
+        drawQuiz();
+      });
+
+      document.getElementById("btnConfirmSubmitQuiz")?.addEventListener("click", () => {
+        finalizeQuizNow();
       });
 
       document.getElementById("btnRetryWrongNow")?.addEventListener("click", () => {
@@ -1289,7 +1333,7 @@
   /* ------------------------------------------------------------------------
      Drawer Lateral Direito / Overlay (<1360px) / Bottom Sheet Mobile
      ------------------------------------------------------------------------ */
-  function openQuestionDrawer(q, chosenVal) {
+  function openQuestionDrawer(q, chosenVal, isSession = false) {
     const mast = window.StudyStore.getState().mastery[q.id];
     els.drawerKey.textContent = q.code || q.id;
 
@@ -1301,7 +1345,7 @@
       els.drawerStatusPill.textContent = "NOVA";
     }
 
-    const fromActiveSession = chosenVal !== undefined;
+    const fromActiveSession = isSession || chosenVal !== undefined;
     const isMulti = isMultiQuestion(q);
     const expIndices = getExpectedIndices(q);
 
