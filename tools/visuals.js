@@ -305,7 +305,7 @@ window.StudyVisuals = (function () {
       return `
         <figure class="visual-card visual-image-card">
           ${visual.title ? `<div class="visual-head"><strong>${esc(visual.title)}</strong><span class="muted-xs">Clique para ampliar</span></div>` : ""}
-          <img src="${esc(visual.src)}" alt="${esc(visual.alt || visual.title || "Ilustração")}" class="visual-img zoomable-img" loading="lazy" />
+          <img src="${esc(visual.src)}" alt="${esc(visual.alt || visual.title || "Ilustração")}" class="visual-img zoomable-img" loading="eager" decoding="async" />
           ${visual.caption ? `<figcaption class="visual-caption">${esc(visual.caption)}</figcaption>` : ""}
         </figure>`;
     }

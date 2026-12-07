@@ -163,6 +163,23 @@
     els.imgLightboxModal.classList.add("hidden");
   }
 
+  function formatQuizKeyLabel(quizKey) {
+    if (!quizKey) return "Bateria";
+    if (quizKey === "caderno-de-erros") return "Caderno de Erros";
+    if (quizKey.startsWith("mixed-")) {
+      const m = quizKey.match(/^mixed-(\d+)-/);
+      return m ? `Simulado Misto (${m[1]} módulos)` : "Simulado Misto";
+    }
+    if (catalog) {
+      for (const s of catalog.subjects) {
+        for (const mod of s.modules) {
+          if (mod.key === quizKey) return `${mod.code} — ${mod.shortTitle}`;
+        }
+      }
+    }
+    return quizKey;
+  }
+
   function statusLozenge(status) {
     const map = {
       todo: ["lozenge-todo", "TO DO"],
@@ -505,7 +522,7 @@
       <div class="kpi-grid">
         <div class="kpi-card">
           <div>
-            <div class="kpi-label">Média nos Questionários</div>
+            <div class="kpi-label">Média Geral</div>
             <div class="kpi-val">${avgScore}</div>
             <div class="muted-xs">${attempts.length} bateria(s) concluída(s)</div>
           </div>
@@ -513,7 +530,7 @@
         </div>
         <div class="kpi-card">
           <div>
-            <div class="kpi-label">Banco de Questões</div>
+            <div class="kpi-label">Questões</div>
             <div class="kpi-val">${totalQuestions}</div>
             <div class="muted-xs">${errCount} pendente(s) no caderno de erros</div>
           </div>
@@ -521,9 +538,9 @@
         </div>
         <div class="kpi-card">
           <div>
-            <div class="kpi-label">Flashcards p/ Hoje (FSRS)</div>
+            <div class="kpi-label">Flashcards Hoje</div>
             <div class="kpi-val">${dueCards} <span class="muted-xs">/ ${totalCards}</span></div>
-            <div class="muted-xs">Repetição espaçada inteligente</div>
+            <div class="muted-xs">Repetição espaçada FSRS</div>
           </div>
           <div class="kpi-icon-box"><i data-lucide="layers"></i></div>
         </div>
@@ -691,7 +708,7 @@
                           <tr>
                             <td class="muted-xs" style="white-space:nowrap;">${d}</td>
                             <td>
-                              <div style="font-weight:600;">${escapeHtml(a.quiz_key)}</div>
+                              <div style="font-weight:600;">${escapeHtml(formatQuizKeyLabel(a.quiz_key))}</div>
                               <div class="muted-xs">${a.correct_count}/${a.total_questions} em ${a.duration_sec}s</div>
                             </td>
                             <td><span class="lozenge ${cls}">${nota10} / 10</span></td>
@@ -1595,7 +1612,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:16px;">
           <label>
             <div class="muted-xs" style="margin-bottom:4px;font-weight:700;">QUANTIDADE DE QUESTÕES</div>
-            <select id="mixedQty" class="status-select" style="height:36px;padding:0 12px;">
+            <select id="mixedQty" class="status-select" style="height:36px;padding:0 32px 0 12px;">
               <option value="10" selected>10 questões (Rápido)</option>
               <option value="15">15 questões (Padrão)</option>
               <option value="25">25 questões (Prova Completa)</option>
@@ -1609,13 +1626,16 @@
         </div>
 
         <div class="muted-xs" style="margin-bottom:8px;font-weight:700;">MÓDULOS INCLUÍDOS NO SORTEIO:</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;">
           ${allMods
             .map(
               ({ subj, mod, count }) => `
-            <label style="display:flex;align-items:center;gap:9px;padding:8px 11px;border:1px solid var(--border);border-radius:7px;cursor:pointer;background:var(--bg-page);">
-              <input type="checkbox" class="mixed-mod-chk" value="${escapeHtml(mod.key)}" checked />
-              <span><strong>${escapeHtml(subj.id.toUpperCase())}:</strong> ${escapeHtml(mod.shortTitle)} <span class="muted-xs">(${count})</span></span>
+            <label class="mixed-mod-item">
+              <span class="mixed-mod-left">
+                <input type="checkbox" class="mixed-mod-chk" value="${escapeHtml(mod.key)}" checked />
+                <span><strong>${escapeHtml(subj.id.toUpperCase())}:</strong> ${escapeHtml(mod.shortTitle)}</span>
+              </span>
+              <span class="mixed-mod-count">${count} Q</span>
             </label>`
             )
             .join("")}
@@ -1712,6 +1732,7 @@
   async function executeSearch(rawTerm) {
     const term = rawTerm.trim().toLowerCase();
     if (!term) return;
+    els.sidebar.querySelectorAll(".nav-item.active, .module-link.active").forEach((el) => el.classList.remove("active"));
     await loadAllModules();
     const matches = [];
     for (const s of catalog.subjects) {
