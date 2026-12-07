@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Flashcards FSRS Stage — Estudos Hub (tools/flashcards.css)
+   Editorial study sheet, crisp 1-4 rating controls, mobile-first scroll
+   ========================================================================== */
+
+.fc-container {
+  max-width: 700px;
+  margin: 20px auto 0;
+}
+
+.fc-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-none, 0px);
+  box-shadow: none;
+  min-height: 280px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.fc-card:hover {
+  border-color: var(--border-strong);
+}
+
+.fc-card:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.fc-front {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 64ch;
+  color: var(--text-main);
+}
+
+.fc-back {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 15.5px;
+  line-height: 1.62;
+  max-width: 64ch;
+  color: var(--text-main);
+}
+
+.fc-hint-row {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.fc-hint-row svg.lucide {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* FSRS 1-4 Rating Controls */
+.fc-grade-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.fc-grade-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-ctrl, 4px);
+  box-shadow: none;
+  color: var(--text-main);
+  min-height: 52px;
+  padding: 10px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.fc-grade-btn small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-grade-btn:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* Subtle resting border cues + crisp high-contrast semantic states */
+.fc-grade-btn[data-grade="1"] {
+  border-color: rgba(185, 28, 28, 0.36);
+}
+.fc-grade-btn[data-grade="2"] {
+  border-color: rgba(180, 83, 9, 0.36);
+}
+.fc-grade-btn[data-grade="3"] {
+  border-color: rgba(29, 78, 216, 0.36);
+}
+.fc-grade-btn[data-grade="4"] {
+  border-color: rgba(21, 128, 61, 0.36);
+}
+
+[data-theme="dark"] .fc-grade-btn[data-grade="1"] {
+  border-color: rgba(248, 113, 104, 0.38);
+}
+[data-theme="dark"] .fc-grade-btn[data-grade="2"] {
+  border-color: rgba(251, 191, 36, 0.38);
+}
+[data-theme="dark"] .fc-grade-btn[data-grade="3"] {
+  border-color: rgba(96, 165, 250, 0.38);
+}
+[data-theme="dark"] .fc-grade-btn[data-grade="4"] {
+  border-color: rgba(74, 222, 128, 0.38);
+}
+
+.fc-grade-btn[data-grade="1"]:hover,
+.fc-grade-btn[data-grade="1"]:focus-visible,
+.fc-grade-btn[data-grade="1"]:active {
+  background: var(--loz-err-bg);
+  border-color: var(--loz-err-fg);
+  color: var(--loz-err-fg);
+}
+
+.fc-grade-btn[data-grade="2"]:hover,
+.fc-grade-btn[data-grade="2"]:focus-visible,
+.fc-grade-btn[data-grade="2"]:active {
+  background: var(--loz-rev-bg);
+  border-color: var(--loz-rev-fg);
+  color: var(--loz-rev-fg);
+}
+
+.fc-grade-btn[data-grade="3"]:hover,
+.fc-grade-btn[data-grade="3"]:focus-visible,
+.fc-grade-btn[data-grade="3"]:active {
+  background: var(--loz-prog-bg);
+  border-color: var(--loz-prog-fg);
+  color: var(--loz-prog-fg);
+}
+
+.fc-grade-btn[data-grade="4"]:hover,
+.fc-grade-btn[data-grade="4"]:focus-visible,
+.fc-grade-btn[data-grade="4"]:active {
+  background: var(--loz-done-bg);
+  border-color: var(--loz-done-fg);
+  color: var(--loz-done-fg);
+}
+
+.fc-grade-btn:hover small,
+.fc-grade-btn:focus-visible small,
+.fc-grade-btn:active small {
+  color: inherit;
+}
+
+/* Completion State */
+.fc-done-box {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 36px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-none, 0px);
+  box-shadow: none;
+  text-align: center;
+}
+
+.fc-done-box > svg.lucide {
+  width: 28px;
+  height: 28px;
+  color: var(--brand-blue);
+  margin-bottom: 10px;
+}
+
+.fc-done-box h3 {
+  margin: 4px 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.fc-done-box p {
+  margin: 0 auto 18px;
+  max-width: 48ch;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Mobile Ergonomics (fits card + 2x2 grade bar cleanly above 60px bottom nav) */
+@media (max-width: 860px) {
+  .fc-container {
+    margin: 4px auto 0;
+  }
+
+  .fc-card {
+    min-height: 150px;
+    max-height: calc(100dvh - 345px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+  }
+
+  .fc-front {
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+
+  .fc-back {
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.52;
+  }
+
+  .fc-hint-row {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .fc-grade-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .fc-grade-btn {
+    min-height: 46px;
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .fc-done-box {
+    margin: 12px auto 0;
+    padding: 24px 18px;
+  }
+}

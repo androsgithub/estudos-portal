@@ -523,34 +523,30 @@
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Média Geral</div>
-            <div class="kpi-val">${avgScore}</div>
-            <div class="muted-xs">${attempts.length} bateria(s) concluída(s)</div>
+            <div class="kpi-val tabular">${avgScore}</div>
+            <div class="muted-xs tabular">${attempts.length} bateria(s) concluída(s)</div>
           </div>
-          <div class="kpi-icon-box"><i data-lucide="award"></i></div>
         </div>
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Questões</div>
-            <div class="kpi-val">${totalQuestions}</div>
-            <div class="muted-xs">${errCount} pendente(s) no caderno de erros</div>
+            <div class="kpi-val tabular">${totalQuestions}</div>
+            <div class="muted-xs tabular">${errCount} pendente(s) no caderno de erros</div>
           </div>
-          <div class="kpi-icon-box"><i data-lucide="clipboard-check"></i></div>
         </div>
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Flashcards Hoje</div>
-            <div class="kpi-val">${dueCards} <span class="muted-xs">/ ${totalCards}</span></div>
+            <div class="kpi-val tabular">${dueCards} <span class="muted-xs">/ ${totalCards}</span></div>
             <div class="muted-xs">Repetição espaçada FSRS</div>
           </div>
-          <div class="kpi-icon-box"><i data-lucide="layers"></i></div>
         </div>
         <div class="kpi-card">
           <div>
             <div class="kpi-label">Módulos Dominados</div>
-            <div class="kpi-val">${doneMods} <span class="muted-xs">/ ${rows.length}</span></div>
+            <div class="kpi-val tabular">${doneMods} <span class="muted-xs">/ ${rows.length}</span></div>
             <div class="muted-xs">Meta de aprovação ≥ 8.0 / 10</div>
           </div>
-          <div class="kpi-icon-box"><i data-lucide="check-circle-2"></i></div>
         </div>
       </div>
 
@@ -610,8 +606,8 @@
                           <option value="done" ${meta.status === "done" ? "selected" : ""}>DOMINADO</option>
                         </select>
                       </td>
-                      <td class="muted-xs col-nowrap">${qCount} Q • ${cCount} FC</td>
-                      <td class="col-nowrap">${scoreTxt}</td>
+                      <td class="muted-xs col-nowrap tabular">${qCount} Q • ${cCount} FC</td>
+                      <td class="col-nowrap tabular">${scoreTxt}</td>
                       <td data-stop-row="1" class="col-nowrap">
                         <a href="#module=${encodeURIComponent(mod.key)}&tab=quiz" class="btn btn-primary btn-sm">
                           <i data-lucide="file-question"></i>
@@ -676,11 +672,9 @@
           </h3>
           ${
             attempts.length === 0
-              ? `<div class="kpi-card">
-                  <div>
-                    <div style="font-weight:600;margin-bottom:4px;">Nenhuma tentativa registrada ainda</div>
-                    <div class="muted-xs">Abra qualquer módulo ao lado e clique em Quiz para registrar sua primeira nota!</div>
-                  </div>
+              ? `<div class="empty-state-box">
+                  <div style="font-weight:600;margin-bottom:4px;">Nenhuma tentativa registrada ainda</div>
+                  <div class="muted-xs">Abra qualquer módulo ao lado e clique em Quiz para registrar sua primeira nota!</div>
                  </div>`
               : `<div class="jira-table-wrap">
                   <table class="jira-table">
@@ -764,44 +758,46 @@
     const dueCount = data.flashcards.filter((fc) => window.FSRS.isDue(st.flashcards[fc.id])).length;
 
     setWorkspaceHtml(`
-      <div class="breadcrumbs">
-        <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Matérias</a>
-        <i data-lucide="chevron-right"></i>
-        <span>${escapeHtml(data.subject)}</span>
-        <i data-lucide="chevron-right"></i>
-        <span class="issue-key">${escapeHtml(data.code)}</span>
-      </div>
+      <div class="workspace-sticky-head">
+        <div class="breadcrumbs">
+          <a href="#view=dashboard" style="color:inherit;text-decoration:none;">Matérias</a>
+          <i data-lucide="chevron-right"></i>
+          <span>${escapeHtml(data.subject)}</span>
+          <i data-lucide="chevron-right"></i>
+          <span class="issue-key">${escapeHtml(data.code)}</span>
+        </div>
 
-      <div class="workspace-header">
-        <div class="workspace-title-row">
-          <button id="modStarBtn" class="star-btn ${meta.starred ? "starred" : ""}" title="Favoritar módulo">
-            <i data-lucide="star"></i>
+        <div class="workspace-header">
+          <div class="workspace-title-row">
+            <button id="modStarBtn" class="star-btn ${meta.starred ? "starred" : ""}" title="Favoritar módulo">
+              <i data-lucide="star"></i>
+            </button>
+            <h1>${escapeHtml(data.title)}</h1>
+            <span id="modStatusWrap">${statusLozenge(meta.status)}</span>
+          </div>
+          <div id="modMetaSummary" class="muted-xs tabular">
+            ${
+              meta.last_score_pct != null
+                ? `Última nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> • Recorde: <strong>${(meta.best_score_pct / 10).toFixed(1)}/10</strong> (${meta.attempts_count}x)`
+                : "Sem tentativas registradas"
+            }
+          </div>
+        </div>
+
+        <div class="jira-tabs">
+          <button class="jira-tab ${activeTab === "quiz" ? "active" : ""}" data-tab="quiz">
+            <i data-lucide="file-question"></i>
+            <span>Questionário & Nota (${data.questions.length})</span>
           </button>
-          <h1>${escapeHtml(data.title)}</h1>
-          <span id="modStatusWrap">${statusLozenge(meta.status)}</span>
+          <button class="jira-tab ${activeTab === "flashcards" ? "active" : ""}" data-tab="flashcards">
+            <i data-lucide="layers"></i>
+            <span>Flashcards FSRS (${dueCount} hoje / ${data.flashcards.length})</span>
+          </button>
+          <button class="jira-tab ${activeTab === "list" ? "active" : ""}" data-tab="list">
+            <i data-lucide="table-2"></i>
+            <span id="tabListLabel">Mapa de Questões (${wrongIds.size} em revisão)</span>
+          </button>
         </div>
-        <div id="modMetaSummary" class="muted-xs">
-          ${
-            meta.last_score_pct != null
-              ? `Última nota: <strong>${(meta.last_score_pct / 10).toFixed(1)}/10</strong> • Recorde: <strong>${(meta.best_score_pct / 10).toFixed(1)}/10</strong> (${meta.attempts_count}x)`
-              : "Sem tentativas registradas"
-          }
-        </div>
-      </div>
-
-      <div class="jira-tabs">
-        <button class="jira-tab ${activeTab === "quiz" ? "active" : ""}" data-tab="quiz">
-          <i data-lucide="file-question"></i>
-          <span>Questionário & Nota (${data.questions.length})</span>
-        </button>
-        <button class="jira-tab ${activeTab === "flashcards" ? "active" : ""}" data-tab="flashcards">
-          <i data-lucide="layers"></i>
-          <span>Flashcards FSRS (${dueCount} hoje / ${data.flashcards.length})</span>
-        </button>
-        <button class="jira-tab ${activeTab === "list" ? "active" : ""}" data-tab="list">
-          <i data-lucide="table-2"></i>
-          <span id="tabListLabel">Mapa de Questões (${wrongIds.size} em revisão)</span>
-        </button>
       </div>
 
       <div id="moduleTabBody"></div>
@@ -951,9 +947,8 @@
         scoreBannerHtml = `
           <div class="score-banner">
             <div>
-              <div class="muted-xs" style="font-weight:700;">RESULTADO DO QUESTIONÁRIO</div>
-              <div class="score-big">Nota: ${nota10} / 10 <span style="font-size:18px;">(${r.score_pct}%)</span></div>
-              <div class="muted-text">Acertos: <strong>${r.correct_count} de ${r.total_questions}</strong> em ${r.duration_sec}s. Toque em qualquer questão para inspecionar o diagnóstico completo.</div>
+              <div class="score-big tabular">Nota: ${nota10} / 10 <span style="font-size:18px;">(${r.score_pct}%)</span></div>
+              <div class="muted-text tabular">Acertos: <strong>${r.correct_count} de ${r.total_questions}</strong> em ${r.duration_sec}s. Toque em qualquer questão para inspecionar o diagnóstico completo.</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               ${
@@ -1002,7 +997,7 @@
         <div class="questions-stack">
           ${
             qs.length === 0
-              ? `<div class="kpi-card">
+              ? `<div class="empty-state-box">
                   <div style="display:flex;align-items:center;gap:10px;">
                     <i data-lucide="check-circle-2" class="ok-ico"></i>
                     <span>Nenhuma questão pendente neste filtro! Todas estão dominadas.</span>
@@ -1094,15 +1089,17 @@
                             let tagHtml = "";
                             if (!isSub && isSelected) rowCls = "selected";
                             if (isSub) {
-                              if (isMulti) {
-                                if (isExp && isSelected) rowCls = "correct-answer";
-                                else if (isExp && !isSelected) {
-                                  rowCls = "missed-answer";
-                                  tagHtml = `<span class="option-tag option-tag-missed">FALTOU MARCAR</span>`;
-                                } else if (!isExp && isSelected) rowCls = "wrong-choice";
-                              } else {
-                                if (isExp) rowCls = "correct-answer";
-                                else if (isSelected && !isExp) rowCls = "wrong-choice";
+                              if (isExp && isSelected) {
+                                rowCls = "correct-answer";
+                                tagHtml = `<span class="option-tag option-tag-ok">CORRETA</span>`;
+                              } else if (isExp && !isSelected) {
+                                rowCls = isMulti ? "missed-answer" : "correct-answer";
+                                tagHtml = isMulti
+                                  ? `<span class="option-tag option-tag-missed">FALTOU MARCAR</span>`
+                                  : `<span class="option-tag option-tag-ok">GABARITO</span>`;
+                              } else if (!isExp && isSelected) {
+                                rowCls = "wrong-choice";
+                                tagHtml = `<span class="option-tag option-tag-err">SUA ESCOLHA</span>`;
                               }
                             }
                             const letter = String.fromCharCode(65 + oIdx);
@@ -1132,10 +1129,13 @@
               <i data-lucide="shield-alert" style="color:var(--brand-blue);"></i>
               <span>O gabarito permanece oculto até finalizar para garantir Active Recall real.</span>
             </span>
-            <button id="btnSubmitQuiz" class="btn btn-primary">
-              <i data-lucide="check-check"></i>
-              <span>Finalizar e Calcular Nota</span>
-            </button>
+            <div class="submit-bar-actions">
+              <span class="muted-xs tabular"><strong>${answeredCount}/${qs.length}</strong> respondidas</span>
+              <button id="btnSubmitQuiz" class="btn btn-primary">
+                <i data-lucide="check-check"></i>
+                <span>Finalizar e Calcular Nota</span>
+              </button>
+            </div>
           </div>`
             : ""
         }
@@ -1416,16 +1416,14 @@
         ${
           !curCard
             ? `
-            <div class="kpi-card" style="max-width:640px;margin:20px auto;justify-content:center;text-align:center;padding:32px;">
-              <div>
-                <i data-lucide="party-popper" style="width:32px;height:32px;color:var(--brand-blue);margin-bottom:8px;"></i>
-                <h3 style="margin:4px 0 8px;">Sessão de Flashcards Concluída!</h3>
-                <p class="muted-text">Todos os cartões desta fila foram revisados e agendados pelo algoritmo FSRS.</p>
-                <button id="fcRestartAll" class="btn btn-primary" style="margin-top:8px;">
-                  <i data-lucide="rotate-ccw"></i>
-                  <span>Revisar Baralho Completo</span>
-                </button>
-              </div>
+            <div class="empty-state-box fc-done-box">
+              <i data-lucide="party-popper"></i>
+              <h3>Sessão de Flashcards Concluída!</h3>
+              <p class="muted-text">Todos os cartões desta fila foram revisados e agendados pelo algoritmo FSRS.</p>
+              <button id="fcRestartAll" class="btn btn-primary">
+                <i data-lucide="rotate-ccw"></i>
+                <span>Revisar Baralho Completo</span>
+              </button>
             </div>`
             : `
             <div class="fc-container">
@@ -1563,7 +1561,7 @@
                     <td style="font-weight:500;">${escapeHtml(q.question)}</td>
                     <td class="col-nowrap">${escapeHtml(q.category || "Conceitual")}</td>
                     <td class="col-nowrap">${loz}</td>
-                    <td class="muted-xs col-nowrap">${hist}</td>
+                    <td class="muted-xs col-nowrap tabular">${hist}</td>
                   </tr>`;
               })
               .join("")}
@@ -1605,7 +1603,7 @@
         </div>
       </div>
 
-      <div class="question-card" style="margin-bottom:22px;max-width:1180px;">
+      <section class="mixed-config">
         <p class="muted-text" style="margin-top:0;">
           Misturar questões de diferentes módulos na mesma bateria (<strong>Interleaving</strong>) treina a discriminação conceitual sem saber o assunto da página de antemão.
         </p>
@@ -1626,7 +1624,7 @@
         </div>
 
         <div class="muted-xs" style="margin-bottom:8px;font-weight:700;">MÓDULOS INCLUÍDOS NO SORTEIO:</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;">
+        <div class="mixed-mod-grid">
           ${allMods
             .map(
               ({ subj, mod, count }) => `
@@ -1635,12 +1633,12 @@
                 <input type="checkbox" class="mixed-mod-chk" value="${escapeHtml(mod.key)}" checked />
                 <span><strong>${escapeHtml(subj.id.toUpperCase())}:</strong> ${escapeHtml(mod.shortTitle)}</span>
               </span>
-              <span class="mixed-mod-count">${count} Q</span>
+              <span class="mixed-mod-count tabular">${count} Q</span>
             </label>`
             )
             .join("")}
         </div>
-      </div>
+      </section>
 
       <div id="mixedExamStage"></div>
     `);
@@ -1703,16 +1701,14 @@
 
     if (wrongQuestions.length === 0) {
       document.getElementById("errorsStage").innerHTML = `
-        <div class="kpi-card" style="max-width:620px;padding:28px;justify-content:center;text-align:center;">
-          <div>
-            <i data-lucide="check-circle-2" class="ok-ico" style="width:32px !important;height:32px !important;margin-bottom:6px;"></i>
-            <h3 style="margin:4px 0 8px;">Caderno de Erros Zerado!</h3>
-            <p class="muted-text">Nenhuma questão errada pendente de revisão no momento.</p>
-            <a href="#view=mixed" class="btn btn-primary" style="margin-top:6px;">
-              <i data-lucide="shuffle"></i>
-              <span>Iniciar Simulado Misto</span>
-            </a>
-          </div>
+        <div class="empty-state-box empty-state-centered">
+          <i data-lucide="check-circle-2" class="ok-ico" style="width:28px !important;height:28px !important;margin-bottom:8px;"></i>
+          <h3 style="margin:4px 0 8px;">Caderno de Erros Zerado!</h3>
+          <p class="muted-text" style="margin:0 auto 14px;max-width:46ch;">Nenhuma questão errada pendente de revisão no momento.</p>
+          <a href="#view=mixed" class="btn btn-primary">
+            <i data-lucide="shuffle"></i>
+            <span>Iniciar Simulado Misto</span>
+          </a>
         </div>`;
       refreshIcons();
       return;
