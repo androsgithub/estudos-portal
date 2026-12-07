@@ -50,6 +50,32 @@
   margin-bottom: 10px;
 }
 
+.btn-link-clear {
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  border-radius: var(--radius-ctrl, 4px);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.btn-link-clear svg.lucide {
+  width: 13px;
+  height: 13px;
+}
+
+.btn-link-clear:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+}
+
 .q-prompt {
   font-size: 16px;
   font-weight: 600;

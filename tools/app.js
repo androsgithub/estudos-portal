@@ -1065,12 +1065,22 @@
                               ? `<span class="lozenge lozenge-rev"><i data-lucide="git-merge"></i> INTERLEAVING</span>`
                               : ""
                           }
+                          ${
+                            isSub && chosen === undefined
+                              ? `<span class="lozenge lozenge-todo">EM BRANCO</span>`
+                              : ""
+                          }
                         </div>
                         ${
                           isSub
                             ? `<button class="btn btn-subtle btn-sm" data-inspect-q="${escapeHtml(q.id)}">
                                 <i data-lucide="${isCorrect ? "check-circle-2" : "info"}"></i>
                                 <span>${isCorrect ? "Ver Explicação" : "Abrir Diagnóstico"}</span>
+                               </button>`
+                            : chosen !== undefined
+                            ? `<button type="button" class="btn-link-clear" data-clear-q="${escapeHtml(q.id)}" title="Desmarcar e deixar em branco">
+                                <i data-lucide="x"></i>
+                                <span>Limpar</span>
                                </button>`
                             : ""
                         }
@@ -1107,7 +1117,7 @@
                               ? `<span class="option-check"><i data-lucide="check"></i></span>`
                               : `<span class="option-letter">${letter}</span>`;
                             return `
-                              <div class="option-row ${rowCls}" role="${isMulti ? "checkbox" : "radio"}" aria-checked="${isSelected ? "true" : "false"}" tabindex="0" data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
+                              <div class="option-row ${rowCls}" role="${isMulti ? "checkbox" : "radio"}" aria-checked="${isSelected ? "true" : "false"}" tabindex="0" ${!isSub && isSelected ? 'title="Clique novamente para desmarcar"' : ""} data-qid="${escapeHtml(q.id)}" data-oidx="${oIdx}">
                                 ${indicator}
                                 <span>${escapeHtml(opt)}</span>
                                 ${tagHtml}
@@ -1176,10 +1186,22 @@
           if (cur.length === 0) delete activeQuizSession.selections[qObj.id];
           else activeQuizSession.selections[qObj.id] = cur;
         } else {
-          activeQuizSession.selections[qObj.id] = oIdx;
+          if (activeQuizSession.selections[qObj.id] === oIdx) {
+            delete activeQuizSession.selections[qObj.id];
+          } else {
+            activeQuizSession.selections[qObj.id] = oIdx;
+          }
         }
         drawQuiz();
       }
+
+      container.querySelectorAll("[data-clear-q]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (activeQuizSession.submitted) return;
+          delete activeQuizSession.selections[btn.dataset.clearQ];
+          drawQuiz();
+        });
+      });
 
       container.querySelectorAll(".option-row").forEach((row) => {
         row.addEventListener("click", () => handleOptionActivate(row));
@@ -1199,9 +1221,11 @@
       });
 
       document.getElementById("btnSubmitQuiz")?.addEventListener("click", async () => {
-        if (Object.keys(activeQuizSession.selections).length < qs.length) {
+        const answeredNow = Object.keys(activeQuizSession.selections).length;
+        if (answeredNow < qs.length) {
+          const blankCount = qs.length - answeredNow;
           const ok = confirm(
-            `Você respondeu ${Object.keys(activeQuizSession.selections).length} de ${qs.length} questões. Questões em branco contarão como erro. Deseja finalizar mesmo assim?`
+            `Você respondeu ${answeredNow} de ${qs.length} questões (${blankCount} em branco). Questões em branco entram no Caderno de Erros para revisão sem viés de chute. Deseja finalizar e ver o gabarito?`
           );
           if (!ok) return;
         }
@@ -1294,12 +1318,12 @@
         chosenHtml =
           Array.isArray(chosenVal) && chosenVal.length > 0
             ? chosenVal.map((i) => `<div>• ${escapeHtml(q.options[i])}</div>`).join("")
-            : "Nenhuma opção marcada nesta sessão";
+            : "Deixada em branco (sem chute)";
       } else {
         chosenHtml =
           chosenVal != null && chosenVal >= 0
             ? `${String.fromCharCode(65 + chosenVal)}) ${escapeHtml(q.options[chosenVal])}`
-            : "Não respondida nesta sessão";
+            : "Deixada em branco (sem chute)";
       }
     }
 
