@@ -276,19 +276,19 @@ window.StudyVisuals = (function () {
 
     "wcag-contrast-audit": () => `
       <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="Comparativo Visual de Contraste WCAG">
-        <rect x="22" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.5"/>
+        <rect x="22" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
         <text x="122" y="54" text-anchor="middle" fill="#999999" font-size="18" font-weight="700">Texto #999</text>
         <text x="122" y="80" text-anchor="middle" fill="#999999" font-size="12">sobre fundo #FFFFFF</text>
         <rect x="52" y="106" width="140" height="28" rx="6" fill="#ffeceb"/>
         <text x="122" y="124" text-anchor="middle" fill="#ae2e24" font-size="11.5" font-weight="800">2.85:1 • REPROVA AA</text>
 
-        <rect x="240" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.5"/>
+        <rect x="240" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
         <text x="340" y="54" text-anchor="middle" fill="#767676" font-size="18" font-weight="700">Texto #767676</text>
         <text x="340" y="80" text-anchor="middle" fill="#767676" font-size="12">sobre fundo #FFFFFF</text>
-        <rect x="270" y="106" width="140" height="28" rx="6" fill="#e9f2ff"/>
-        <text x="340" y="124" text-anchor="middle" fill="#0055cc" font-size="11.5" font-weight="800">4.54:1 • APROVA AA</text>
+        <rect x="270" y="106" width="140" height="28" rx="6" fill="#eff6ff"/>
+        <text x="340" y="124" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="800">4.54:1 • APROVA AA</text>
 
-        <rect x="458" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#dfe1e6" stroke-width="1.5"/>
+        <rect x="458" y="16" width="200" height="152" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
         <text x="558" y="54" text-anchor="middle" fill="#595959" font-size="18" font-weight="700">Texto #595959</text>
         <text x="558" y="80" text-anchor="middle" fill="#595959" font-size="12">sobre fundo #FFFFFF</text>
         <rect x="488" y="106" width="140" height="28" rx="6" fill="#dcfff1"/>
