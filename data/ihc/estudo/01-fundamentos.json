@@ -2,6 +2,7 @@
   "topics": [
     {
       "title": "Interface e interação",
+      "icon": "monitor",
       "text": "**Interface** é o que a pessoa vê, toca e ouve. **Interação** é a conversa que acontece por ela: agir, receber a resposta e interpretar.",
       "from": "1@5:56",
       "examples": [
@@ -26,6 +27,7 @@
     },
     {
       "title": "Do cartão perfurado ao toque",
+      "icon": "history",
       "text": "As interfaces trocaram **lembrar** por **reconhecer**: saíram o cartão perfurado e os comandos decorados, entraram menus, toque e voz.",
       "from": "2@7:24",
       "examples": [
@@ -52,6 +54,7 @@
     },
     {
       "title": "Affordance e significante",
+      "icon": "hand",
       "text": "**Affordance** é o que o objeto permite fazer. **Significante** é o sinal que mostra isso. Sem o sinal, a ação existe e ninguém descobre.",
       "from": "4@15:05",
       "image": "./capas/video-affordance.webp",
@@ -83,6 +86,7 @@
     },
     {
       "title": "Percepção e agrupamento",
+      "icon": "group",
       "text": "O cérebro **agrupa** sozinho o que está perto ou é parecido. Num formulário, o rótulo fica junto do campo dele.",
       "from": "4@23:29",
       "examples": [
@@ -113,6 +117,7 @@
     },
     {
       "title": "Memória e carga cognitiva",
+      "icon": "brain",
       "text": "A **memória de trabalho** guarda pouca coisa, por pouco tempo. Mostre as opções na tela em vez de pedir que a pessoa lembre.",
       "from": "5@4:03",
       "examples": [
@@ -142,6 +147,7 @@
     },
     {
       "title": "Lei de Fitts e Lei de Hick",
+      "icon": "target",
       "text": "**Fitts**: alvo grande e perto é mais rápido de acertar. **Hick**: quanto mais opções, mais demora a escolha.",
       "from": "5@8:25",
       "examples": [
@@ -165,6 +171,7 @@
     },
     {
       "title": "Golfos de Norman",
+      "icon": "git-compare-arrows",
       "text": "**Execução**: sei o que quero, não sei como fazer. **Avaliação**: fiz, não sei se funcionou.",
       "from": "5@22:52",
       "examples": [

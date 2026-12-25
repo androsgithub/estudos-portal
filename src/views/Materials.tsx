@@ -1,6 +1,6 @@
 import { passage, subjectOf, type Lesson, type Module, type Ref } from '@/lib/content'
 import { plural } from '@/ui/bits'
-import { Icon } from '@/ui/Icon'
+import { ChevronDown } from 'lucide-react'
 import { ModulePage } from '@/ui/ModulePage'
 
 /** Quantas questões e cartões do módulo saíram de cada trecho ou aula. */
@@ -26,7 +26,7 @@ export function Materials({ module: m }: { module: Module }) {
   const outside = Object.values(m.sources).filter((refs) => !refs.length).length
   return (
     <ModulePage module={m} tab="Materiais">
-      <div className="flex w-full max-w-190 flex-col gap-8">
+      <div className="flex w-full max-w-190 flex-col gap-8 @min-[81rem]:grid @min-[81rem]:max-w-400 @min-[81rem]:grid-cols-2 @min-[81rem]:items-start @min-[81rem]:gap-16">
         <section>
           <div className="flex items-end justify-between gap-4 pb-3">
             <div>
@@ -50,7 +50,7 @@ export function Materials({ module: m }: { module: Module }) {
               <details key={l.n} className="group">
                 <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
                   {name}
-                  <span className="text-mute transition-transform duration-150 group-open:rotate-180"><Icon name="down" size={18} /></span>
+                  <span className="text-mute transition-transform duration-150 group-open:rotate-180"><ChevronDown size={18} strokeWidth={1.75} /></span>
                 </summary>
                 <ul className="pb-3">
                   {refs.map((r) => {

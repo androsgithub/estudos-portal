@@ -1,5 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
+import { imagesOf, mapDoc, PRIVATE_IMAGE, PUBLIC_IMAGE, REF, type DocNode } from './doc'
+import { addOld, getNotes, liveNotes, mergeNotes, pendingNotes, refTarget, saveNotes, setOnNoteChange, titleOf, type Note, type OldNote, type Published } from './notes'
 import { merge, pending, type CloudRows } from './merge'
 import { getProgress, saveProgress, setOnLocalChange } from './progress'
 
@@ -56,14 +58,21 @@ async function syncOnce() {
     db.from('question_mastery').select('*'),
     db.from('flashcard_fsrs_state').select('*'),
     db.from('quiz_attempts').select('*').order('created_at', { ascending: false }).limit(100),
-    db.from('study_notes').select('*'),
+    db.from('notes').select('id, title, module_key, doc, created_at, updated_at, deleted'),
+    db.from('published_notes').select('note_id, slug, note_updated_at'),
+    db.from('study_notes').select('note_key, body, updated_at'),
   ])
   for (const r of results) if (r.error) throw r.error
-  const [modules, mastery, flashcards, attempts, notes] = results.map((r) => r.data)
-  const cloud = { modules, mastery, flashcards, attempts, notes } as CloudRows
+  const [modules, mastery, flashcards, attempts, notes, published, oldNotes] = results.map((r) => r.data)
+  const cloud = { modules, mastery, flashcards, attempts } as CloudRows
 
   const local = merge(getProgress(), cloud)
   saveProgress(local, true)
+
+  const rows = notes as Note[]
+  const mineNotes = addOld(mergeNotes(getNotes().notes, rows), oldNotes as OldNote[])
+  saveNotes({ notes: mineNotes, published: Object.fromEntries((published as Published[]).map((p) => [p.note_id, p])) }, true)
+  const sendNotes = pendingNotes(mineNotes, rows)
 
   const send = pending(local, cloud)
   const mine = <T extends object>(rows: T[]) => rows.map((r) => ({ ...r, user_id }))
@@ -72,14 +81,17 @@ async function syncOnce() {
   if (send.mastery.length) writes.push(db.from('question_mastery').upsert(mine(send.mastery), { onConflict: 'user_id,question_id' }))
   if (send.flashcards.length) writes.push(db.from('flashcard_fsrs_state').upsert(mine(send.flashcards), { onConflict: 'user_id,card_id' }))
   if (send.attempts.length) writes.push(db.from('quiz_attempts').insert(mine(send.attempts)))
-  if (send.notes.length) writes.push(db.from('study_notes').upsert(mine(send.notes), { onConflict: 'user_id,note_key' }))
+  if (sendNotes.length) writes.push(db.from('notes').upsert(mine(sendNotes), { onConflict: 'user_id,id' }))
   for (const r of await Promise.all(writes)) if (r.error) throw r.error
 
   const sent = new Set(send.attempts.map((a) => a.created_at))
   const now = getProgress()
-  const kept = { ...now.notes }
-  for (const n of send.notes) kept[n.note_key] = { ...kept[n.note_key], base: n.updated_at }
-  saveProgress({ ...now, attempts: now.attempts.map((a) => (sent.has(a.created_at) ? { ...a, synced: true } : a)), notes: kept }, true)
+  saveProgress({ ...now, attempts: now.attempts.map((a) => (sent.has(a.created_at) ? { ...a, synced: true } : a)) }, true)
+
+  const kept = { ...getNotes().notes }
+  for (const n of sendNotes) kept[n.id] = { ...kept[n.id], base: n.updated_at }
+  if (sendNotes.length) saveNotes({ notes: kept }, true)
+  for (const n of sendNotes) if (n.deleted) await removeImages(db, user_id, n.id)
 }
 
 /** Uma sincronização por vez. Se algo mudar no meio, roda de novo no fim. */
@@ -106,11 +118,13 @@ export function sync(): Promise<void> {
 
 let timer = 0
 export function startCloud() {
-  setOnLocalChange(() => {
+  const later = () => {
     if (!account) return
     clearTimeout(timer)
     timer = window.setTimeout(sync, 1500)
-  })
+  }
+  setOnLocalChange(later)
+  setOnNoteChange(later)
   window.addEventListener('online', sync)
   // Ao voltar para a aba, traz o que foi estudado em outro aparelho.
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && sync())
@@ -134,4 +148,139 @@ export async function signOut() {
   const db = await connect()
   await db.auth.signOut({ scope: 'local' })
   localStorage.removeItem(SESSION)
+}
+
+// ---- Imagens e publicação das notas ----
+
+const BUCKET = 'notas'
+const OPEN_BUCKET = 'notas-publicas'
+
+/** Nota apagada: apaga também as imagens dela, menos as que outra nota ainda usa. */
+async function removeImages(db: SupabaseClient, user: string, note: string) {
+  const used = new Set(liveNotes(getNotes()).flatMap((n) => imagesOf(n.doc)))
+  for (const bucket of [BUCKET, OPEN_BUCKET]) {
+    const { data } = await db.storage.from(bucket).list(`${user}/${note}`, { limit: 1000 })
+    const paths = (data ?? []).map((f) => `${user}/${note}/${f.name}`).filter((p) => bucket === OPEN_BUCKET || !used.has(p))
+    if (paths.length) await db.storage.from(bucket).remove(paths)
+  }
+}
+
+/** Foto de celular tem vários MB: vai no máximo com 1600 px de lado. GIF vai como está, para não perder o movimento. */
+async function shrink(file: File): Promise<Blob> {
+  if (file.type === 'image/gif') return file
+  const picture = await createImageBitmap(file)
+  const scale = Math.min(1, 1600 / Math.max(picture.width, picture.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(picture.width * scale)
+  canvas.height = Math.round(picture.height * scale)
+  canvas.getContext('2d')!.drawImage(picture, 0, 0, canvas.width, canvas.height)
+  const small = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/webp', 0.85))
+  if (!small) throw new Error('imagem')
+  return small
+}
+
+/** Guarda a imagem na conta e devolve o endereço que vai no texto da nota. */
+export async function uploadImage(note: string, file: File) {
+  const db = await connect()
+  const { data } = await db.auth.getSession()
+  if (!data.session) throw new Error('Entre na sua conta para guardar imagens.')
+  const image = await shrink(file).catch(() => {
+    throw new Error('Não deu para abrir essa imagem.')
+  })
+  const path = `${data.session.user.id}/${note}/${crypto.randomUUID()}.${image.type.split('/')[1]}`
+  const { error } = await db.storage.from(BUCKET).upload(path, image, { contentType: image.type, cacheControl: '31536000' })
+  if (error) throw new Error('A imagem não foi enviada. Confira a internet e tente de novo.')
+  return PRIVATE_IMAGE + path
+}
+
+const signed = new Map<string, Promise<string | null>>()
+export function imageUrl(src: string): Promise<string | null> {
+  if (src.startsWith(PUBLIC_IMAGE)) return Promise.resolve(`${URL}/storage/v1/object/public/${OPEN_BUCKET}/${src.slice(PUBLIC_IMAGE.length)}`)
+  if (!src.startsWith(PRIVATE_IMAGE)) return Promise.resolve(src)
+  const path = src.slice(PRIVATE_IMAGE.length)
+  if (!signed.has(path)) {
+    const link = connect()
+      .then((db) => db.storage.from(BUCKET).createSignedUrl(path, 86400))
+      .then((r) => r.data?.signedUrl ?? null, () => null)
+    signed.set(path, link)
+    // O link vale um dia. Se falhou, a próxima abertura tenta de novo.
+    void link.then((u) => setTimeout(() => signed.delete(path), u ? 80_000_000 : 0))
+  }
+  return signed.get(path)!
+}
+
+/** A cópia que vai ao ar: títulos atuais nas ligações e nada que aponte para uma nota particular. */
+export function publicDoc(doc: DocNode, image: (src: string) => string) {
+  const s = getNotes()
+  return mapDoc(doc, (n) => {
+    if (n.type === 'image') return { ...n, attrs: { ...n.attrs, src: image(String(n.attrs?.src ?? '')) } }
+    if (n.type !== REF) return n
+    const to = String(n.attrs?.to ?? '')
+    const label = refTarget(s, to)?.label ?? n.attrs?.label
+    return { ...n, attrs: { label, to: to.includes('#') ? to : s.published[to] ? `n/${s.published[to].slug}` : '' } }
+  })
+}
+
+/** Põe a nota no ar, ou troca a cópia que já está lá. */
+export async function publishNote(id: string) {
+  const db = await connect()
+  const { data } = await db.auth.getSession()
+  if (!data.session) throw new Error('Entre na sua conta para publicar.')
+  const user = data.session.user.id
+  await sync()
+  if (account?.failed) throw new Error('Sem conexão. A nota continua salva e não foi publicada.')
+  const note = getNotes().notes[id]
+  if (!note || note.deleted) throw new Error('Esta nota foi apagada.')
+
+  const fail = new Error('Não deu para publicar. Tente de novo.')
+  const folder = `${user}/${id}`
+  const open = db.storage.from(OPEN_BUCKET)
+  const { data: there, error: listing } = await open.list(folder, { limit: 1000 })
+  if (listing) throw fail
+  const has = new Set(there.map((f) => f.name))
+  const images = [...new Set(imagesOf(note.doc))]
+  const name = (path: string) => path.split('/').at(-1)!
+  for (const path of images) {
+    if (has.has(name(path))) continue
+    const { error } = await db.storage.from(BUCKET).copy(path, `${folder}/${name(path)}`, { destinationBucket: OPEN_BUCKET })
+    if (error) throw fail
+  }
+  const doc = publicDoc(note.doc ?? { type: 'doc', content: [] }, (src) => (src.startsWith(PRIVATE_IMAGE) ? `${PUBLIC_IMAGE}${folder}/${name(src)}` : src))
+  const { data: row, error } = await db
+    .from('published_notes')
+    .upsert({ user_id: user, note_id: id, title: titleOf(note), module_key: note.module_key, doc, note_updated_at: note.updated_at, published_at: new Date().toISOString() }, { onConflict: 'user_id,note_id' })
+    .select('note_id, slug, note_updated_at')
+    .single()
+  if (error) throw fail
+  saveNotes({ published: { ...getNotes().published, [id]: row as Published } }, true)
+
+  const extra = [...has].filter((f) => !images.some((path) => name(path) === f))
+  if (extra.length) await open.remove(extra.map((f) => `${folder}/${f}`))
+}
+
+export async function unpublishNote(id: string) {
+  const db = await connect()
+  const { data, error } = await db.from('published_notes').delete().eq('note_id', id).select('user_id')
+  if (error) throw new Error('Sem conexão. A nota continua publicada.')
+  const published = { ...getNotes().published }
+  delete published[id]
+  saveNotes({ published }, true)
+  const user = data[0]?.user_id
+  if (!user) return
+  const { data: files } = await db.storage.from(OPEN_BUCKET).list(`${user}/${id}`, { limit: 1000 })
+  if (files?.length) await db.storage.from(OPEN_BUCKET).remove(files.map((f) => `${user}/${id}/${f.name}`))
+}
+
+export interface PublicNote {
+  title: string
+  module_key: string | null
+  doc: DocNode
+  published_at: string
+}
+
+/** Lê uma nota publicada. Não precisa de conta. null: o link não existe ou a nota saiu do ar. */
+export async function readPublished(slug: string): Promise<PublicNote | null> {
+  const r = await fetch(`${URL}/rest/v1/rpc/read_published_note`, { method: 'POST', headers: { apikey: PUBLIC_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_slug: slug }) })
+  if (!r.ok) throw new Error('rede')
+  return ((await r.json()) as PublicNote[])[0] ?? null
 }

@@ -2,6 +2,7 @@
   "topics": [
     {
       "title": "Qualidade em uso",
+      "icon": "badge-check",
       "text": "Um sistema sem defeitos ainda pode falhar com quem usa. Conta se a pessoa **consegue**, **sem desperdício** e **satisfeita**, no contexto dela.",
       "from": "10@10:16",
       "examples": [
@@ -25,6 +26,7 @@
     },
     {
       "title": "Como medir",
+      "icon": "ruler",
       "text": "**Eficácia**: conseguiu? **Eficiência**: com quanto esforço? **Satisfação**: gostou? Cada uma vira um número.",
       "from": "10@13:26",
       "examples": [
@@ -50,6 +52,7 @@
     },
     {
       "title": "Acessibilidade e barreiras",
+      "icon": "accessibility",
       "text": "Para usar, a pessoa **age**, **percebe** e **entende**. Uma barreira em qualquer um dos três a deixa de fora.",
       "from": "11@1:28",
       "examples": [
@@ -74,6 +77,7 @@
     },
     {
       "title": "Os quatro princípios da WCAG",
+      "icon": "list-checks",
       "text": "O conteúdo precisa ser **perceptível**, **operável**, **compreensível** e **robusto**. Os níveis vão de A, o mínimo, a AAA.",
       "from": "11@6:27",
       "examples": [
@@ -97,6 +101,7 @@
     },
     {
       "title": "Verificação automática e humana",
+      "icon": "scan-search",
       "text": "O verificador acha rápido o que é **regra medível**. O **sentido** só uma pessoa julga.",
       "from": "11@11:07",
       "examples": [
@@ -121,6 +126,7 @@
     },
     {
       "title": "Aceitabilidade",
+      "icon": "thumbs-up",
       "text": "As pessoas adotam o que é **aceito socialmente** e **serve na prática**. Falhar em um já basta para rejeitarem.",
       "from": "12@0:52",
       "examples": [
@@ -145,6 +151,7 @@
     },
     {
       "title": "Utilidade e usabilidade",
+      "icon": "wrench",
       "text": "**Utilidade**: tem a função de que eu preciso? **Usabilidade**: consigo usar bem essa função?",
       "from": "12@2:32",
       "examples": [
@@ -170,6 +177,7 @@
     },
     {
       "title": "Os cinco atributos de usabilidade",
+      "icon": "gauge",
       "text": "Fácil de **aprender**, **eficiente**, fácil de **relembrar**, com **poucos erros** e **agradável**. Melhorar um pode piorar outro.",
       "from": "12@5:52",
       "examples": [

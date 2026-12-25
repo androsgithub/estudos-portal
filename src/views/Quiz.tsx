@@ -1,10 +1,10 @@
+import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { Module } from '@/lib/content'
 import { finishQuiz, getQuiz, saveQuiz } from '@/lib/progress'
 import { startQuiz, stillValid, toggle, type QuizSession } from '@/lib/quiz'
 import { Button, plural, Steps } from '@/ui/bits'
-import { Icon } from '@/ui/Icon'
 import { Line, Rich } from '@/ui/Rich'
 import { Visual } from '@/ui/Visual'
 
@@ -72,7 +72,7 @@ export function Quiz({ module: m }: { module: Module }) {
               return (
                 <button key={option} type="button" aria-pressed={on} onClick={() => pick(option)} className={`flex min-h-11 w-full gap-3 rounded-md border px-3.5 py-2.5 text-left leading-snug transition-colors duration-150 ${on ? 'border-acc bg-sel' : 'border-line bg-bg hover:border-strong'} ${q.visual ? 'text-[15px]' : 'md:px-4 md:py-3.5'}`}>
                   {q.answerIndices ? (
-                    <span className={`mt-px flex size-5 flex-none items-center justify-center rounded-sm border ${on ? 'border-acc bg-acc text-acc-ink' : 'border-field'}`}>{on && <Icon name="check" size={14} />}</span>
+                    <span className={`mt-px flex size-5 flex-none items-center justify-center rounded-sm border ${on ? 'border-acc bg-acc text-acc-ink' : 'border-field'}`}>{on && <Check size={14} strokeWidth={2.5} />}</span>
                   ) : (
                     <span className={`flex-none font-semibold ${on ? 'text-acc' : 'text-mute'}`}>{'ABCDE'[i]}</span>
                   )}

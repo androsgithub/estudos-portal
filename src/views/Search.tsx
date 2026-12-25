@@ -1,7 +1,9 @@
+import { ChevronLeft, Search as SearchIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { findNotes, liveNotes, useNotes } from '@/lib/notes'
 import { search, type Hit } from '@/lib/search'
-import { Icon } from '@/ui/Icon'
+import { NoteRow } from '@/ui/NoteList'
 import { Shell } from '@/ui/Shell'
 
 const MAX = 20
@@ -35,18 +37,26 @@ export function Search() {
     return () => clearTimeout(t)
   }, [q, setParams])
   const found = search(q)
-  const none = q.trim() && !found.videos.length && !found.topics.length && !found.questions.length && !found.cards.length
+  const all = liveNotes(useNotes())
+  const notes = q.trim() ? findNotes(all, q).slice(0, MAX) : []
+  const none = q.trim() && !notes.length && !found.videos.length && !found.topics.length && !found.questions.length && !found.cards.length
   return (
     <Shell top={false}>
       <title>Buscar · Estudos</title>
       <main className="mx-auto flex w-full max-w-190 flex-col gap-6 px-5 pt-2 pb-12 md:gap-7 md:pt-7">
         <div className="-ml-3 flex items-center gap-1 md:ml-0">
-          <Link to="/" aria-label="Voltar ao início" className="flex size-11 flex-none items-center justify-center md:hidden"><Icon name="back" size={22} /></Link>
+          <Link to="/" aria-label="Voltar ao início" className="flex size-11 flex-none items-center justify-center md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
           <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-field px-3.5 text-mute focus-within:border-acc">
-            <Icon name="search" size={18} />
+            <SearchIcon size={18} strokeWidth={1.75} />
             <input autoFocus type="search" aria-label="Buscar" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none" />
           </label>
         </div>
+        {notes.length > 0 && (
+          <section>
+            <h2 className="mb-2 font-semibold">Minhas notas</h2>
+            <div className="-mx-2.5">{notes.map((n) => <NoteRow key={n.id} note={n} detail />)}</div>
+          </section>
+        )}
         <Hits name="Vídeos" list={found.videos} />
         <Hits name="Resumo" list={found.topics} />
         <Hits name="Questões" list={found.questions} />

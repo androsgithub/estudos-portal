@@ -1,9 +1,9 @@
+import { ChevronLeft } from 'lucide-react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import type { Module, Question } from '@/lib/content'
 import { gradeText, saveQuiz, useProgress, type Answer } from '@/lib/progress'
 import { rightAnswers, startQuiz } from '@/lib/quiz'
 import { Button, ButtonLink } from '@/ui/bits'
-import { Icon } from '@/ui/Icon'
 import { Line, Rich } from '@/ui/Rich'
 import { Origin } from '@/ui/Source'
 import { Visual } from '@/ui/Visual'
@@ -48,7 +48,7 @@ export function Result({ module: m }: { module: Module }) {
     <>
       <title>{`Nota ${gradeText(attempt.score_pct)} · ${m.title}`}</title>
       <header className="flex min-h-15 items-center px-3 md:px-8">
-        <Link to={`/${m.key}`} className="flex min-h-11 items-center gap-2 rounded-md pr-3 text-ink2 hover:bg-panel"><Icon name="back" size={18} />{m.title}</Link>
+        <Link to={`/${m.key}`} className="flex min-h-11 items-center gap-2 rounded-md pr-3 text-ink2 hover:bg-panel"><ChevronLeft size={18} strokeWidth={1.75} />{m.title}</Link>
       </header>
       <main className="mx-auto flex max-w-190 flex-col gap-6 px-5 pt-3 pb-12 md:gap-8 md:px-6 md:pt-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">

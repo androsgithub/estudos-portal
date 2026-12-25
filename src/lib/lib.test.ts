@@ -2,13 +2,18 @@ import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { modules, passage, seconds, subjects, type Question, type Visual } from './content'
 import { intervalText, newCard, review } from './fsrs'
-import { merge, pending, TWO_DEVICES } from './merge'
-import type { Attempt, Note, Progress } from './progress'
+import { publicDoc } from './cloud'
+import type { DocNode } from './doc'
+import { merge, pending } from './merge'
+import { addOld, citing, findNotes, mergeNotes, OTHER_DEVICE, pendingNotes, refTarget, saveNotes, type Note } from './notes'
+import type { Attempt, Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
 import { blocks, inline, plain } from './text'
 import { search } from './search'
 import { oldLink } from './oldLinks'
+import type { Drawings } from '../drawings/kit'
 import { PRESETS } from '../ui/presets'
+import { TOPIC_ICONS } from '../ui/topicIcons'
 
 const questions = modules.flatMap((m) => m.questions)
 const cards = modules.flatMap((m) => m.cards)
@@ -67,7 +72,19 @@ describe('aulas, resumo e exemplos', () => {
         expect(plain(t.text).length, t.title).toBeLessThan(260)
         expect(t.examples.length, t.title).toBeGreaterThanOrEqual(4)
       }
+    expect(modules.flatMap((m) => m.topics).filter((t) => !TOPIC_ICONS[t.icon])).toEqual([])
     expect(modules.flatMap((m) => m.lessons)).toEqual(subjects[0].course.lessons.map((l) => l.n))
+  })
+})
+
+describe('desenhos dos exemplos', () => {
+  const files = import.meta.glob<Drawings>('../drawings/*/*.tsx', { import: 'default', eager: true })
+  it('todo exemplo tem desenho com descrição, e nenhum desenho sobra', () => {
+    for (const m of modules) {
+      const drawings = files[`../drawings/${m.key}.tsx`] ?? {}
+      expect(Object.keys(drawings).sort(), m.key).toEqual(m.topics.flatMap((t) => t.examples.map((e) => e.title)).sort())
+      for (const [title, d] of Object.entries(drawings)) expect(d.alt.length, title).toBeGreaterThan(10)
+    }
   })
 })
 
@@ -116,8 +133,8 @@ describe('cartões', () => {
 })
 
 describe('sincronização', () => {
-  const empty: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {}, notes: {} }
-  const cloudEmpty = { modules: [], attempts: [], mastery: [], flashcards: [], notes: [] }
+  const empty: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {} }
+  const cloudEmpty = { modules: [], attempts: [], mastery: [], flashcards: [] }
   const card = (at: string, reps: number) => ({ ...newCard('c', 'm'), reps, last_reviewed_at: at })
   const attempt = (created_at: string, synced: boolean): Attempt => ({ quiz_key: 'm', mode: 'module', total_questions: 1, correct_count: 1, score_pct: 100, duration_sec: 1, answers_json: [], created_at, synced })
 
@@ -135,21 +152,64 @@ describe('sincronização', () => {
     expect(merge(p, cloud).attempts).toHaveLength(1)
     expect(pending(merge(p, cloud), cloud).attempts).toEqual([])
   })
-  it('nota escrita em dois aparelhos guarda os dois textos', () => {
-    const note = (body: string, updated_at: string, base?: string): Note => ({ note_key: 'm', body, updated_at, base })
-    const [d1, d2, d3] = ['2026-12-20T10:00:00.000Z', '2026-12-21T10:00:00+00:00', '2026-12-22T10:00:00.000Z']
-    const run = (local: Note, row: Note) => merge({ ...empty, notes: { m: local } }, { ...cloudEmpty, notes: [row] }).notes.m
-    // Só um lado mudou: vale ele.
-    expect(run(note('a', d1, d1), note('b', d2)).body).toBe('b')
-    expect(run(note('a2', d3, d2), note('a', d2)).body).toBe('a2')
-    // Os dois mudaram: nada se perde, e o resultado sobe para a nuvem.
-    const both = run(note('daqui', d3, d1), note('de lá', d2))
-    expect(both.body).toBe(`daqui\n\n${TWO_DEVICES}\n\nde lá`)
-    const cloud = { ...cloudEmpty, notes: [note('de lá', d2)] }
-    expect(pending({ ...empty, notes: { m: both } }, cloud).notes[0]).not.toHaveProperty('base')
-    // Sincronizar de novo não repete o texto.
-    const again = { ...cloudEmpty, notes: [note(both.body, both.updated_at)] }
-    expect(run(both, again.notes[0]).body).toBe(both.body)
+})
+
+describe('notas', () => {
+  const [d1, d2, d3] = ['2026-12-20T10:00:00.000Z', '2026-12-21T10:00:00+00:00', '2026-12-22T10:00:00.000Z']
+  const doc = (...content: DocNode[]): DocNode => ({ type: 'doc', content: [{ type: 'paragraph', content }] })
+  const text = (t: string, bold = false): DocNode => ({ type: 'text', text: t, ...(bold && { marks: [{ type: 'bold' }] }) })
+  const ref = (to: string, label: string): DocNode => ({ type: 'ref', attrs: { to, label } })
+  const note = (body: string, updated_at: string, more: Partial<Note> = {}): Note => ({ id: 'a', title: 'Fitts', module_key: null, doc: doc(text(body)), created_at: d1, updated_at, deleted: false, ...more })
+  const run = (local: Note, row: Note) => Object.values(mergeNotes({ a: local }, [row]))
+
+  it('só um aparelho mudou: vale ele', () => {
+    expect(run(note('x', d1, { base: d1 }), note('y', d2))).toMatchObject([{ doc: doc(text('y')), base: d2 }])
+    expect(run(note('x2', d3, { base: d2 }), note('x', d2))).toMatchObject([{ doc: doc(text('x2')) }])
+  })
+  it('os dois mudaram: ficam as duas, e sincronizar de novo não cria outra', () => {
+    const row = note('de lá', d2)
+    const both = mergeNotes({ a: note('daqui', d3, { base: d1 }) }, [row])
+    expect(Object.values(both).map((n) => n.title).sort()).toEqual(['Fitts', 'Fitts' + OTHER_DEVICE])
+    const up = pendingNotes(both, [row])
+    expect(up).toHaveLength(2)
+    expect(up[0]).not.toHaveProperty('base')
+    expect(Object.keys(mergeNotes(both, up))).toHaveLength(2)
+    expect(pendingNotes(mergeNotes(both, up), up)).toEqual([])
+  })
+  it('percebe quando só o negrito mudou, e não quando só mudou a ordem dos campos', () => {
+    expect(run(note('x', d3, { base: d1, doc: doc(text('x', true)) }), note('x', d2))).toHaveLength(2)
+    expect(run(note('x', d3, { base: d1 }), note('x', d2, { doc: { content: doc(text('x')).content, type: 'doc' } }))).toHaveLength(1)
+  })
+  it('apagar aqui apaga lá, e nota apagada antes de subir nem sobe', () => {
+    const gone = note('', d3, { base: d2, deleted: true, doc: null })
+    expect(pendingNotes({ a: gone }, [note('x', d2)])).toMatchObject([{ deleted: true, doc: null }])
+    expect(pendingNotes({ a: gone }, [])).toEqual([])
+  })
+  it('a nota antiga vira nota nova uma vez só', () => {
+    const old = { note_key: 'ihc/01-fundamentos', body: 'linha 1\n\nlinha 2', updated_at: d1 }
+    const once = addOld({}, [old, { ...old, body: '  ' }])
+    expect(Object.values(once)).toMatchObject([{ title: modules[0].title, module_key: old.note_key }])
+    expect(addOld(once, [old])).toEqual(once)
+  })
+  it('acha por texto sem acento, mostra quem cita e não leva a nota apagada', () => {
+    const b = note('', d2, { id: 'b', title: 'Heurísticas', doc: doc(text('ver '), ref('a', 'Fitts')) })
+    const s = { notes: { a: note('mão', d1), b, c: note('', d1, { id: 'c', deleted: true }) }, published: {} }
+    expect(findNotes([s.notes.a, b], 'HEURISTICAS fitts')).toEqual([b])
+    expect(citing(s, 'a')).toEqual([b])
+    expect(refTarget(s, 'a')).toEqual({ path: '/notas/a', label: 'Fitts' })
+    expect(refTarget(s, 'c')).toBeNull()
+    expect(refTarget(s, 'ihc/01-fundamentos#1')?.path).toBe('/ihc/01-fundamentos/resumo?assunto=1')
+    expect(refTarget(s, 'ihc/01-fundamentos#99')).toBeNull()
+  })
+  it('a cópia publicada não aponta para nota particular', () => {
+    saveNotes({ notes: { a: note('x', d1, { title: 'Nome novo' }), b: note('x', d1, { id: 'b' }) }, published: { a: { note_id: 'a', slug: 'abc', note_updated_at: d1 } } }, true)
+    const out = publicDoc(doc(ref('a', 'Nome velho'), ref('b', 'Fitts'), ref('ihc/01-fundamentos#1', 'x'), { type: 'image', attrs: { src: 'notas:u/b/1.webp' } }), () => 'publicas:1.webp')
+    const got = out.content![0].content!.map((n) => n.attrs)
+    expect(got[0]).toEqual({ label: 'Nome novo', to: 'n/abc' })
+    expect(got[1]).toEqual({ label: 'Fitts', to: '' })
+    expect(got[2]?.to).toBe('ihc/01-fundamentos#1')
+    expect(got[3]?.src).toBe('publicas:1.webp')
+    saveNotes({ notes: {}, published: {} }, true)
   })
 })
 

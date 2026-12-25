@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
 import { findModule, findSubject, subjects } from './lib/content'
+import { Broken } from './ui/Broken'
 import { Cards } from './views/Cards'
 import { Home } from './views/Home'
 import { Examples } from './views/Examples'
 import { Materials } from './views/Materials'
 import { ModuleView } from './views/ModuleView'
-import { Notes } from './views/Notes'
+import { ModuleNotes, Notes } from './views/Notes'
+import { PublicNote } from './views/PublicNote'
 import { Quiz } from './views/Quiz'
 import { Result } from './views/Result'
 import { Search } from './views/Search'
@@ -31,9 +33,9 @@ function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' 
   if (view === 'result') return <Result module={m} />
   if (view === 'cards') return <Cards key={m.key} mods={[m]} exit={`/${m.key}`} />
   if (view === 'summary') return <Summary module={m} />
-  if (view === 'examples') return <Examples module={m} />
+  if (view === 'examples') return <Examples key={m.key} module={m} />
   if (view === 'materials') return <Materials key={m.key} module={m} />
-  if (view === 'notes') return <Notes key={m.key} module={m} />
+  if (view === 'notes') return <ModuleNotes module={m} />
   return <ModuleView key={m.key} module={m} />
 }
 
@@ -48,15 +50,19 @@ export function App() {
     page.current = pathname
   }, [pathname, search, key])
   return (
+    <Broken path={pathname}>
     <Routes>
       <Route index element={<Home subject={subjects[0]} />} />
       <Route path="busca" element={<Search />} />
       <Route path="entrar" element={<SignIn />} />
+      <Route path="notas" element={<Notes />} />
+      <Route path="notas/:note" element={<Notes />} />
+      <Route path="n/:slug" element={<PublicNote />} />
       <Route path=":subject" element={<SubjectRoute />} />
       <Route path=":subject/cartoes" element={<SubjectRoute cards />} />
       <Route path=":subject/:module" element={<ModuleRoute />} />
       <Route path=":subject/:module/resumo" element={<ModuleRoute view="summary" />} />
-      <Route path=":subject/:module/exemplos" element={<ModuleRoute view="examples" />} />
+      <Route path=":subject/:module/exemplos/:example?" element={<ModuleRoute view="examples" />} />
       <Route path=":subject/:module/materiais" element={<ModuleRoute view="materials" />} />
       <Route path=":subject/:module/notas" element={<ModuleRoute view="notes" />} />
       <Route path=":subject/:module/questoes" element={<ModuleRoute view="quiz" />} />
@@ -64,5 +70,6 @@ export function App() {
       <Route path=":subject/:module/cartoes" element={<ModuleRoute view="cards" />} />
       <Route path="*" element={<Lost />} />
     </Routes>
+    </Broken>
   )
 }

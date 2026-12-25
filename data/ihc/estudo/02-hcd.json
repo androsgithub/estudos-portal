@@ -2,6 +2,7 @@
   "topics": [
     {
       "title": "Dados de uso",
+      "icon": "chart-column",
       "text": "O analytics mostra **onde** as pessoas param. Não mostra **por quê**. Para saber o motivo, observe alguém usando.",
       "from": "6@2:06",
       "examples": [
@@ -28,6 +29,7 @@
     },
     {
       "title": "Consentimento e LGPD",
+      "icon": "shield-check",
       "text": "A pessoa precisa **dizer sim** com uma ação dela, para um **fim específico**, e poder dizer não.",
       "from": "6@17:40",
       "examples": [
@@ -51,6 +53,7 @@
     },
     {
       "title": "Modelos de processo",
+      "icon": "route",
       "text": "**Cascata**: uma etapa por vez, e o erro aparece no fim. **Espiral**: um protótipo a cada volta, para reduzir o risco. **Estrela**: a avaliação fica no centro e dá para começar por qualquer etapa.",
       "from": "7@5:51",
       "examples": [
@@ -76,6 +79,7 @@
     },
     {
       "title": "Design centrado no humano",
+      "icon": "users",
       "text": "Comece pela **necessidade de quem usa** e volte a ela o tempo todo: descobrir, analisar, projetar, prototipar, avaliar.",
       "from": "7@15:57",
       "examples": [
@@ -99,6 +103,7 @@
     },
     {
       "title": "Personas e cenários",
+      "icon": "id-card",
       "text": "**Persona** é uma pessoa inventada a partir de gente real, com nome, metas e limites. **Cenário** é a história dela usando o sistema.",
       "from": "8@3:16",
       "examples": [
@@ -123,6 +128,7 @@
     },
     {
       "title": "Perguntar e observar",
+      "icon": "messages-square",
       "text": "**Entrevista** aprofunda e se adapta. **Questionário** alcança muita gente e custa pouco. **Observação** mostra o que a pessoa faz de verdade.",
       "from": "8@6:22",
       "examples": [
@@ -149,6 +155,7 @@
     },
     {
       "title": "Protótipos e fidelidade",
+      "icon": "pencil-ruler",
       "text": "**Baixa fidelidade** é rápida e barata: testa o fluxo. **Alta fidelidade** parece o produto: testa o visual e os detalhes.",
       "from": "8@11:47",
       "examples": [
@@ -176,6 +183,7 @@
     },
     {
       "title": "Design conceitual e design físico",
+      "icon": "layers",
       "text": "O **conceitual** decide o que existe e com que nome. O **físico** decide como fica na tela.",
       "from": "8@13:50",
       "examples": [

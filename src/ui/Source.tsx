@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react'
 import { passage, type Module, type Ref } from '@/lib/content'
 
 /** Link para a aula, já no minuto certo. */
@@ -5,7 +6,7 @@ export function LessonLink({ module, from }: { module: Module; from: Ref }) {
   const { lesson, at, name, url } = passage(module, from)
   return (
     <a href={url} target="_blank" rel="noreferrer" title={name} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-acc hover:underline md:min-h-8">
-      <svg aria-hidden="true" width="9" height="10" viewBox="0 0 9 10" fill="currentColor"><path d="M0 0v10l9-5z" /></svg>
+      <Play size={14} strokeWidth={1.75} />
       Aula {lesson.n}, {at}
     </a>
   )

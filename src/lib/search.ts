@@ -1,7 +1,5 @@
 import { modules, type Module } from './content'
-import { plain } from './text'
-
-const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+import { fold, plain } from './text'
 
 export interface Hit {
   text: string

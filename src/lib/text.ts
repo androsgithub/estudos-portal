@@ -58,3 +58,6 @@ export function blocks(source: string): Block[] {
 
 /** Sem marcação: para a busca e para textos alternativos. */
 export const plain = (s: string): string => inline(s).map((x) => x.text).join('')
+
+/** Para comparar: sem acento e em minúsculas. */
+export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()

@@ -2,7 +2,7 @@
 
 Site de estudos: vídeos curtos, questões e cartões de revisão. No ar em https://androsgithub.github.io/estudos-portal/
 
-React 19, TypeScript, Vite e Tailwind 4. O progresso fica no navegador e, para quem entra com a conta, também no Supabase. As telas e regras estão em [`design.md`](design.md).
+React 19, TypeScript, Vite, Tailwind 4, shadcn e TipTap (editor das notas). O progresso e as notas ficam no navegador e, para quem entra com a conta, também no Supabase. As telas e regras estão em [`design.md`](design.md).
 
 ```powershell
 npm install
@@ -19,11 +19,19 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 - `data/catalog.json`: matérias, módulos, capas e vídeos.
 - `data/<materia>/<modulo>.json`: questões e cartões. **Não mude os `id`:** o progresso salvo depende deles.
 - `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome).
-- `data/<materia>/estudo/<modulo>.json`: `topics` (resumo e exemplos), `readings` (leitura indicada) e `sources` (de qual trecho saiu cada questão e cartão).
+- `data/<materia>/estudo/<modulo>.json`: `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada) e `sources` (de qual trecho saiu cada questão e cartão).
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.
 - `public/capas/`: capas em voxel (SVG, 360 × 640) e quadros dos vídeos.
+- `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.
 - `src/ui/presets.tsx`: desenhos citados por `"type": "svg", "preset": "…"`.
 
-Um trecho se escreve `"5@8:25"`: aula 5, aos 8:25. Em `sources`, `[]` quer dizer que o ponto não está nas aulas, e o site avisa isso. Se a aula cobre só uma parte, `extras` guarda a frase que diz o que é complemento. Os testes falham se uma questão ficar sem origem ou se o minuto passar do fim da aula.
+Um trecho se escreve `"5@8:25"`: aula 5, aos 8:25. Em `sources`, `[]` quer dizer que o ponto não está nas aulas, e o site avisa isso. Se a aula cobre só uma parte, `extras` guarda a frase que diz o que é complemento. Os testes falham se uma questão ficar sem origem, se o minuto passar do fim da aula ou se um exemplo ficar sem desenho.
 
 **Para um vídeo aparecer,** ponha o id do YouTube no campo `youtube` do catálogo (em `https://youtu.be/AbC123`, é `AbC123`). Com o campo vazio, o vídeo não aparece.
+
+## Banco (Supabase)
+
+- `notes`: as notas, só da própria pessoa.
+- `published_notes`: a cópia publicada de cada nota. Quem não é dono só lê pela função `read_published_note`, com o código do link; não dá para listar.
+- Imagens: `notas` é particular; `notas-publicas` guarda só as imagens das notas publicadas.
+- `study_notes`: notas da primeira versão do site. São convertidas ao entrar na conta.

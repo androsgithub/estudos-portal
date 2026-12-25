@@ -1,7 +1,7 @@
+import { X } from 'lucide-react'
 import { useRef } from 'react'
 import type { Visual as V } from '@/lib/content'
 import { plain } from '@/lib/text'
-import { Icon } from './Icon'
 import { PRESETS } from './presets'
 
 type Chart = Extract<V, { type: 'chart' }>
@@ -67,7 +67,7 @@ function Zoom({ src, alt }: { src: string; alt: string }) {
       </button>
       <dialog ref={dialog} aria-label={alt} onClick={() => dialog.current?.close()} className="m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 p-4 open:flex">
         <img src={src} alt={alt} className="m-auto max-h-full max-w-full" />
-        <button type="button" aria-label="Fechar imagem" className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white text-black"><Icon name="close" /></button>
+        <button type="button" aria-label="Fechar imagem" className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white text-black"><X size={20} strokeWidth={1.75} /></button>
       </dialog>
     </>
   )

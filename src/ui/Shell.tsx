@@ -1,67 +1,87 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { BookMarked, LogIn, LogOut, Menu, NotebookPen, Search, Star, type LucideIcon } from 'lucide-react'
+import { createContext, use, useState, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { signOut, useAccount } from '@/lib/cloud'
 import { modules, subjects } from '@/lib/content'
 import { useProgress } from '@/lib/progress'
-import { Icon } from './Icon'
 
-const item = 'flex min-h-11 items-center rounded-md px-2.5 py-1 leading-snug text-ink hover:bg-line md:min-h-9'
+const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 py-1 text-left leading-snug text-ink hover:bg-line md:min-h-9.5'
+const Item = ({ to, icon: Icon, here, children }: { to: string; icon: LucideIcon; here?: boolean; children: ReactNode }) => (
+  <Link to={to} aria-current={here || undefined} className={`${row} ${here ? 'bg-line font-semibold' : ''}`}>
+    <Icon size={18} strokeWidth={1.75} className={`flex-none ${here ? '' : 'text-mute'}`} />
+    {children}
+  </Link>
+)
+const Group = ({ name, children }: { name: string; children: ReactNode }) => (
+  <section>
+    <h2 className="px-2.5 pt-5 pb-1.5 text-[13px] text-mute">{name}</h2>
+    {children}
+  </section>
+)
 
 function Nav() {
   const { pathname } = useLocation()
   const progress = useProgress()
   const account = useAccount()
   const starred = modules.filter((m) => progress.modules[m.key]?.starred)
-  const Group = ({ name, children }: { name: string; children: ReactNode }) => (
-    <section>
-      <h2 className="px-2.5 pt-5 pb-1.5 text-[13px] text-mute">{name}</h2>
-      {children}
-    </section>
-  )
   return (
     <nav aria-label="Principal" className="flex h-full flex-col overflow-y-auto bg-panel px-3 py-4 text-[15px] md:text-sm">
-      <Link to="/" className="px-2.5 pt-1 pb-4 font-serif text-[19px] font-bold">Estudos</Link>
-      <Link to="/busca" className="flex min-h-11 items-center gap-2 rounded-md border border-strong bg-bg px-2.5 text-mute md:min-h-9"><Icon name="search" size={16} />Buscar</Link>
-      {starred.length > 0 && <Group name="Favoritos">{starred.map((m) => <NavLink key={m.key} to={`/${m.key}`} className={({ isActive }) => `${item} ${isActive ? 'bg-line font-medium' : ''}`}>{m.title}</NavLink>)}</Group>}
+      <Link to="/" className="px-2.5 pt-1 pb-3.5 font-serif text-[19px] font-bold">Estudos</Link>
+      <Link to="/busca" className="mb-2.5 flex min-h-11 items-center gap-2.5 rounded-md border border-strong bg-bg px-2.5 text-mute md:min-h-9.5"><Search size={18} strokeWidth={1.75} />Buscar</Link>
+      <Item to="/notas" icon={NotebookPen} here={pathname.startsWith('/notas')}>Minhas notas</Item>
+      {starred.length > 0 && <Group name="Favoritos">{starred.map((m) => <Item key={m.key} to={`/${m.key}`} icon={Star} here={pathname === `/${m.key}`}>{m.title}</Item>)}</Group>}
       <Group name="Matérias">
-        {subjects.map((s) => {
-          const here = pathname === '/' || pathname === `/${s.id}` || (pathname.startsWith(`/${s.id}/`) && !starred.some((m) => pathname === `/${m.key}`))
-          return <Link key={s.id} to={`/${s.id}`} aria-current={here ? 'true' : undefined} className={`${item} ${here ? 'bg-line font-medium' : ''}`}>{s.title}</Link>
-        })}
+        {subjects.map((s) => (
+          <Item key={s.id} to={`/${s.id}`} icon={BookMarked} here={pathname === '/' || pathname === `/${s.id}` || (pathname.startsWith(`/${s.id}/`) && !starred.some((m) => pathname === `/${m.key}`))}>{s.title}</Item>
+        ))}
       </Group>
       <div className="mt-auto pt-5">
         {account ? (
-          <div className="px-2.5">
-            <p className="truncate text-ink2" title={account.email}>{account.email}</p>
-            {account.failed && <p className="mt-0.5 text-[13px] leading-snug text-mute">Sem sincronizar agora. Tudo salvo neste aparelho.</p>}
-            <button type="button" onClick={signOut} className="-ml-2.5 flex min-h-11 items-center rounded-md px-2.5 text-ink2 hover:bg-line md:min-h-9">Sair</button>
-          </div>
+          <>
+            <p className="truncate px-2.5 pb-1 text-ink2" title={account.email}>{account.email}</p>
+            {account.failed && <p className="px-2.5 pb-1 text-[13px] leading-snug text-mute">Sem sincronizar agora. Tudo salvo neste aparelho.</p>}
+            <button type="button" onClick={signOut} className={row}><LogOut size={18} strokeWidth={1.75} className="text-mute" />Sair</button>
+          </>
         ) : (
-          <Link to="/entrar" className={item}>Entrar</Link>
+          <Item to="/entrar" icon={LogIn}>Entrar</Item>
         )}
       </div>
     </nav>
   )
 }
 
-/** Moldura do início, do módulo e da busca. No celular a barra lateral vira menu. */
+const MenuContext = createContext(() => {})
+/** Botão que abre o menu no celular. */
+export const OpenMenu = ({ children }: { children: ReactNode }) => (
+  <button type="button" aria-label="Abrir menu" onClick={use(MenuContext)} className="-ml-2 flex size-11 flex-none items-center justify-center md:hidden">{children}</button>
+)
+
+/** Moldura do início, do módulo, das notas e da busca. No celular a barra lateral vira menu. */
 export function Shell({ children, top = true }: { children: ReactNode; top?: boolean }) {
-  const menu = useRef<HTMLDialogElement>(null)
   const { key } = useLocation()
-  useEffect(() => menu.current?.close(), [key])
+  // Aberto só nesta tela: trocar de tela fecha o menu.
+  const [openAt, setOpenAt] = useState<string | null>(null)
   return (
     <div className="flex min-h-dvh">
-      <div className="sticky top-0 hidden h-dvh w-58 flex-none md:block"><Nav /></div>
+      <div className="sticky top-0 hidden h-dvh w-60 flex-none md:block"><Nav /></div>
+      <MenuContext value={() => setOpenAt(key)}>
       <div className="flex min-w-0 flex-1 flex-col">
         {top && (
           <header className="flex min-h-15 items-center justify-between px-2 md:hidden">
-            <button type="button" aria-label="Abrir menu" onClick={() => menu.current?.showModal()} className="flex size-11 items-center justify-center"><Icon name="menu" size={22} /></button>
-            <Link to="/busca" aria-label="Buscar" className="flex size-11 items-center justify-center"><Icon name="search" size={22} /></Link>
+            <div className="pl-2"><OpenMenu><Menu size={22} strokeWidth={1.75} /></OpenMenu></div>
+            <Link to="/busca" aria-label="Buscar" className="flex size-11 items-center justify-center"><Search size={22} strokeWidth={1.75} /></Link>
           </header>
         )}
         {children}
       </div>
-      <dialog ref={menu} aria-label="Menu" onClick={(e) => e.target === menu.current && menu.current.close()} className="menu m-0 h-dvh max-h-none w-75 max-w-[85vw] text-ink md:hidden"><Nav /></dialog>
+      </MenuContext>
+      <Sheet open={openAt === key} onOpenChange={(open) => !open && setOpenAt(null)}>
+        <SheetContent side="left" showCloseButton={false} aria-describedby={undefined} className="w-75 max-w-[85vw] gap-0 border-0 data-[state=closed]:duration-150 data-[state=open]:duration-200 md:hidden">
+          <SheetTitle className="sr-only">Menu</SheetTitle>
+          <Nav />
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

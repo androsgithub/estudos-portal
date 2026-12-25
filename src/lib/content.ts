@@ -43,6 +43,8 @@ export interface Video {
 export type Ref = string
 
 export interface Topic {
+  /** Nome em src/ui/topicIcons.ts. */
+  icon: string
   title: string
   text: string
   from: Ref

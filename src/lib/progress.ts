@@ -46,21 +46,11 @@ export interface Attempt {
   synced?: boolean
 }
 
-export interface Note {
-  /** Módulo ("ihc/01-fundamentos") ou matéria ("ihc"). */
-  note_key: string
-  body: string
-  updated_at: string
-  /** Versão da nuvem de onde este texto partiu. Só no aparelho: serve para notar edição em dois lugares. */
-  base?: string
-}
-
 export interface Progress {
   modules: Record<string, ModuleProgress>
   attempts: Attempt[]
   mastery: Record<string, Mastery>
   flashcards: Record<string, CardState>
-  notes: Record<string, Note>
 }
 
 export const KEY = 'estudos_hub_state_v1'
@@ -74,7 +64,7 @@ function read<T extends object>(key: string, empty: T): T {
   }
 }
 
-let progress: Progress = read(KEY, { modules: {}, attempts: [], mastery: {}, flashcards: {}, notes: {} })
+let progress: Progress = read(KEY, { modules: {}, attempts: [], mastery: {}, flashcards: {} })
 let quizzes: Record<string, QuizSession> = read(QUIZ_KEY, {})
 
 const listeners = new Set<() => void>()
@@ -128,11 +118,6 @@ const blankModule = (module_key: string): ModuleProgress => ({
 export function toggleStar(key: string) {
   const m = progress.modules[key] ?? blankModule(key)
   saveProgress({ ...progress, modules: { ...progress.modules, [key]: { ...m, starred: !m.starred, updated_at: new Date().toISOString() } } })
-}
-
-export function writeNote(key: string, body: string) {
-  const note: Note = { ...progress.notes[key], note_key: key, body, updated_at: new Date().toISOString() }
-  saveProgress({ ...progress, notes: { ...progress.notes, [key]: note } })
 }
 
 /** Vencidos primeiro, do mais atrasado ao mais recente; depois os que nunca foram vistos. */

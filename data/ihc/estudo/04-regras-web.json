@@ -2,6 +2,7 @@
   "topics": [
     {
       "title": "Modelos mentais",
+      "icon": "brain",
       "text": "É a ideia que a pessoa tem na cabeça sobre o sistema. **Estrutural**: como funciona por dentro. **Funcional**: como eu uso.",
       "from": "13@4:17",
       "examples": [
@@ -27,6 +28,7 @@
     },
     {
       "title": "Imagem do sistema",
+      "icon": "eye",
       "text": "Quem projetou não está ao lado para explicar. A pessoa só tem **o que a tela mostra**.",
       "from": "13@9:32",
       "examples": [
@@ -50,6 +52,7 @@
     },
     {
       "title": "Metáforas",
+      "icon": "trash-2",
       "text": "Usar algo **conhecido** para explicar algo **novo**. Ajuda a começar e atrapalha quando promete o que não existe.",
       "from": "13@10:52",
       "examples": [
@@ -75,6 +78,7 @@
     },
     {
       "title": "Princípios, diretrizes e padrões",
+      "icon": "scale",
       "text": "**Princípio** é amplo e vale para tudo. **Diretriz** orienta um caso. **Padrão** é regra específica e com autoridade.",
       "from": "14@1:40",
       "examples": [
@@ -99,6 +103,7 @@
     },
     {
       "title": "Regras de ouro de Shneiderman",
+      "icon": "list-ordered",
       "text": "Responda a cada ação, fale a língua da pessoa, **evite o erro**, deixe **desfazer** e não peça para decorar.",
       "from": "14@8:55",
       "examples": [
@@ -125,6 +130,7 @@
     },
     {
       "title": "Design para celular",
+      "icon": "smartphone",
       "text": "Alvos de **7 a 10 mm**, ações comuns **perto do polegar**, as perigosas longe, e contraste para ler no sol.",
       "from": "15@12:38",
       "examples": [
@@ -150,6 +156,7 @@
     },
     {
       "title": "Botão Voltar e aplicações web",
+      "icon": "undo-2",
       "text": "Na web, **Voltar** leva à tela anterior. Quando a página muda sem trocar de endereço, ele **joga fora** o que a pessoa fez.",
       "from": "16@10:30",
       "examples": [
@@ -175,6 +182,7 @@
     },
     {
       "title": "Interfaces indutivas",
+      "icon": "footprints",
       "text": "Uma tarefa por tela, com um **título que diz qual é** e o **próximo passo** à vista. Ninguém precisa de manual.",
       "from": "17@17:10",
       "examples": [
@@ -200,6 +208,7 @@
     },
     {
       "title": "Análise de tarefas",
+      "icon": "list-tree",
       "text": "Quebre o objetivo em **passos menores** antes de desenhar telas. Os **planos** dizem a ordem e quando repetir.",
       "from": "17@20:30",
       "examples": [
