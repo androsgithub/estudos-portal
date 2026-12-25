@@ -77,7 +77,7 @@ export function Cards({ mods, exit }: { mods: Module[]; exit: string }) {
               {card.visualPosition === 'front' && visual}
               {open && (
                 <div className="reveal flex flex-col gap-4">
-                  <Rich text={card.back} className="md:text-lg" />
+                  <Rich text={card.back} className="md:text-lg big:text-[22px]" />
                   {card.visualPosition !== 'front' && visual}
                   <Origin module={current.module} id={card.id} />
                 </div>

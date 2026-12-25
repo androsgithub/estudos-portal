@@ -43,6 +43,9 @@
   --ring: var(--acc);
 }
 
+/* Tela grande nas duas medidas: a tarefa do momento (questão, cartão, treino) cresce para ocupar o espaço. */
+@custom-variant big (@media (width >= 100rem) and (height >= 56rem));
+
 @theme inline {
   --font-sans: "Geist Variable", Geist, system-ui, sans-serif;
   --font-serif: Lora, Georgia, serif;

@@ -9,10 +9,10 @@ import { Player } from '@/ui/Player'
 
 /** Uma linha com o botão ao lado. `block` vira um bloco no PC. */
 const Step = ({ name, detail, block, children }: { name: string; detail: string; block?: boolean; children?: ReactNode }) => (
-  <div className={`flex min-h-20 items-center justify-between gap-4 border-line py-4 not-first:border-t md:py-5 ${block ? 'md:min-h-56 md:flex-col md:items-start md:rounded-[16px] md:bg-panel md:not-first:border-0 md:p-8' : ''}`}>
+  <div className={`flex min-h-20 items-center justify-between gap-4 border-line py-4 not-first:border-t md:py-5 ${block ? 'md:min-h-56 md:flex-col md:items-start md:rounded-[16px] md:bg-panel md:not-first:border-0 md:p-8 big:min-h-72 big:p-10' : ''}`}>
     <div>
-      <h2 className={`font-semibold ${block ? 'md:text-2xl' : 'md:text-lg'}`}>{name}</h2>
-      <p className={`text-sm text-mute ${block ? 'md:mt-1 md:text-base' : 'md:text-[15px]'}`}>{detail}</p>
+      <h2 className={`font-semibold ${block ? 'md:text-2xl big:text-[28px]' : 'md:text-lg'}`}>{name}</h2>
+      <p className={`text-sm text-mute ${block ? 'md:mt-1 md:text-base big:mt-2 big:text-lg' : 'md:text-[15px]'}`}>{detail}</p>
     </div>
     {children}
   </div>
@@ -46,8 +46,8 @@ export function ModuleView({ module: m }: { module: Module }) {
   const [playing, setPlaying] = useState('')
   const due = dueCards([m], progress).length
   const stopped = quiz && stillValid(quiz, m.questions) ? quiz : null
-  // Sem vídeo nem treino, só há duas coisas a fazer: elas ocupam a largura.
-  const block = !m.videos.length && !m.training
+  // Sem vídeo ao lado, o que há para fazer vira blocos na largura toda.
+  const block = !m.videos.length
   const last = progress.modules[m.key]?.last_score_pct
 
   return (
@@ -58,9 +58,9 @@ export function ModuleView({ module: m }: { module: Module }) {
             {m.videos.map((v) => <VideoTile key={v.youtube} video={v} playing={playing === v.youtube} onPlay={() => setPlaying(v.youtube)} />)}
           </ul>
         )}
-        <div className={`border-line max-md:border-b md:min-w-90 md:flex-1 ${block ? 'md:grid md:max-w-300 md:grid-cols-2 md:gap-5' : 'md:max-w-205'}`}>
+        <div className={`border-line max-md:border-b md:min-w-90 md:flex-1 ${block ? 'md:grid md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] md:gap-5' : ''}`}>
           {m.training?.parts.map((p, i) => (
-            <Step key={p.title} name={p.title} detail={p.detail}>
+            <Step key={p.title} block={block} name={p.title} detail={p.detail}>
               <ButtonLink main={i === currentPart(m.key)} aria-label={`${p.steps ? 'Fazer' : 'Treinar'}: ${p.title}`} to={`/${m.key}/treino/${i}`}>{p.steps ? 'Fazer' : 'Treinar'}</ButtonLink>
             </Step>
           ))}

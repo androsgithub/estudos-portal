@@ -48,17 +48,18 @@ export function Quiz({ module: m }: { module: Module }) {
     return () => removeEventListener('keydown', onKey)
   })
 
+  const width = q.visual ? 'max-w-310 big:max-w-400' : 'max-w-225 big:max-w-320'
   return (
     <div className="flex min-h-dvh flex-col">
       <title>{`Questão ${s.at + 1} · ${m.title}`}</title>
       <main className="flex flex-1 flex-col">
         <div className="tint" style={{ backgroundColor: m.color }}>
           <Steps exit={`/${m.key}`} label="Sair das questões" n={s.at + 1} of={questions.length} />
-          <div key={q.id} className={`mx-auto flex flex-col gap-3 px-5 pt-1 pb-6 md:px-6 md:pt-5 md:pb-11 ${q.visual ? 'max-w-310' : 'max-w-225'}`}>
-            {q.scenario && <Rich text={q.scenario} className="text-[15px] text-ink2 md:text-[17px]" />}
-            <h1 className={`font-serif text-[20px] leading-[1.35] font-bold text-pretty ${q.scenario || q.assertions || q.visual ? 'md:text-[26px]' : 'md:text-[30px]'}`}><Line text={q.question} /></h1>
+          <div key={q.id} className={`mx-auto flex flex-col gap-3 px-5 pt-1 pb-6 md:px-6 md:pt-5 md:pb-11 big:gap-4 big:pt-9 big:pb-15 ${width}`}>
+            {q.scenario && <Rich text={q.scenario} className="text-[15px] text-ink2 md:text-[17px] big:text-xl" />}
+            <h1 className={`font-serif text-[20px] leading-[1.35] font-bold text-pretty ${q.scenario || q.assertions || q.visual ? 'md:text-[26px] big:text-[34px]' : 'md:text-[30px] big:text-[42px]'}`}><Line text={q.question} /></h1>
             {q.assertions && (
-              <div className="flex flex-col gap-2 text-[15px] md:text-[17px]">
+              <div className="flex flex-col gap-2 text-[15px] md:text-[17px] big:gap-3 big:text-xl">
                 <p><strong className="font-semibold">I.</strong> <Line text={q.assertions.first} /></p>
                 <p><strong className="font-semibold">II.</strong> <Line text={q.assertions.second} /></p>
               </div>
@@ -66,13 +67,13 @@ export function Quiz({ module: m }: { module: Module }) {
             {q.answerIndices && !/marque todas/i.test(q.question) && <p className="text-ink2">Marque todas as certas.</p>}
           </div>
         </div>
-        <div key={q.id} className={`mx-auto grid w-full flex-1 content-start items-start gap-5 px-5 pt-4.5 pb-3 md:gap-10 md:px-6 md:pt-8 ${q.visual ? 'max-w-310 md:grid-cols-2' : 'max-w-225'}`}>
+        <div key={q.id} className={`mx-auto grid w-full flex-1 content-start items-start gap-5 px-5 pt-4.5 pb-3 md:gap-10 md:px-6 md:pt-8 big:gap-14 big:pt-12 ${width} ${q.visual ? 'md:grid-cols-2' : ''}`}>
           {q.visual && <div className="min-w-0"><Visual v={q.visual} /></div>}
-          <div role="group" aria-label="Alternativas" className="flex flex-col gap-2 md:gap-2.5">
+          <div role="group" aria-label="Alternativas" className="flex flex-col gap-2 md:gap-2.5 big:gap-4">
             {s.order[q.id].map((option, i) => {
               const on = chosen.includes(option)
               return (
-                <button key={option} type="button" aria-pressed={on} onClick={() => pick(option)} className={`flex min-h-11 w-full items-start gap-3 rounded-[10px] border p-3 text-left text-[15px] leading-snug transition-colors duration-150 md:gap-4 ${on ? 'border-acc bg-sel' : 'border-strong hover:bg-panel'} ${q.visual ? '' : 'md:p-4 md:text-[17px]'}`}>
+                <button key={option} type="button" aria-pressed={on} onClick={() => pick(option)} className={`flex min-h-11 w-full items-start gap-3 rounded-[10px] border p-3 text-left text-[15px] leading-snug transition-colors duration-150 md:items-center md:gap-4 big:min-h-24 big:gap-5 big:px-6 ${on ? 'border-acc bg-sel' : 'border-strong hover:bg-panel'} ${q.visual ? 'big:text-lg' : 'md:min-h-18 md:p-4 md:text-[17px] big:text-xl'}`}>
                   {q.answerIndices ? (
                     <span className={`flex size-7 flex-none items-center justify-center rounded-sm border ${on ? 'border-acc bg-acc text-acc-ink' : 'border-field'}`}>{on && <Check size={18} strokeWidth={2.5} />}</span>
                   ) : (
@@ -85,7 +86,7 @@ export function Quiz({ module: m }: { module: Module }) {
           </div>
         </div>
       </main>
-      <footer className={`sticky bottom-0 mx-auto flex w-full items-center justify-between gap-3 bg-bg px-5 pt-3 pb-5 md:static md:px-6 md:pb-8 ${q.visual ? 'max-w-310' : 'max-w-225'}`}>
+      <footer className={`sticky bottom-0 mx-auto flex w-full items-center justify-between gap-3 bg-bg px-5 pt-3 pb-5 md:static md:px-6 md:pb-8 ${width}`}>
         <button type="button" onClick={() => go(s.at - 1)} className={`-ml-3 min-h-11 rounded-md px-3 text-ink2 hover:bg-panel ${s.at === 0 ? 'invisible' : ''}`}>Voltar</button>
         <div className="flex items-center gap-4">
           {last && blank > 0 && <span className="text-sm text-mute">{blank} sem resposta</span>}

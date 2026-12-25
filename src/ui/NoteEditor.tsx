@@ -94,7 +94,7 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
   return (
     <section aria-label="Nota aberta" className="flex min-h-dvh min-w-0 flex-1 flex-col md:px-10 md:pt-4.5 md:pb-10">
       <div className="sticky top-0 z-10 flex min-h-14 items-center gap-1 bg-bg px-2 md:static md:mb-7 md:flex-wrap md:gap-3 md:px-0">
-        <Link to="/notas" aria-label="Voltar às notas" className="flex size-11 flex-none items-center justify-center text-ink2 md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
+        <Link to="/notas" aria-label="Voltar às notas" className="flex size-11 flex-none items-center justify-center text-ink2 md:-ml-3 lg:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
         {/* No celular a barra fica embaixo, perto do teclado. */}
         <div ref={setBar} className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-bg px-2.5 py-1.5 md:static md:border-0 md:p-0" />
         <div className="flex min-w-0 flex-1 items-center justify-end gap-1.5 md:gap-2.5">

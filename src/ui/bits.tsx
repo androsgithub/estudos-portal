@@ -22,16 +22,16 @@ export const Scene = ({ module: m, className = '' }: { module: Module; className
 /** Pergunta na cor do módulo; embaixo, o que vier com ela. Usado nos cartões e no treino. */
 export const Flashcard = ({ color, label, front, children }: { color: string; label?: string; front: ReactNode; children?: ReactNode }) => (
   <article className="overflow-hidden rounded-[16px]">
-    <div className={`tint px-6 md:px-14 ${children ? 'py-10 md:py-14' : 'py-20 md:py-28'}`} style={{ backgroundColor: color }}>
-      {label && <p className="mb-2 text-mute">{label}</p>}
-      <h1 className="font-serif text-[24px] leading-[1.3] font-bold text-balance md:text-[34px]">{front}</h1>
+    <div className={`tint px-6 md:px-14 big:px-18 ${children ? 'py-10 md:py-14 big:py-18' : 'py-20 md:py-28 big:py-40'}`} style={{ backgroundColor: color }}>
+      {label && <p className="mb-2 text-mute big:mb-3 big:text-xl">{label}</p>}
+      <h1 className="font-serif text-[24px] leading-[1.3] font-bold text-balance md:text-[34px] big:text-[46px]">{front}</h1>
     </div>
-    {children && <div className="flex flex-col gap-5 bg-panel px-6 py-6 md:px-14 md:py-9">{children}</div>}
+    {children && <div className="flex flex-col gap-5 bg-panel px-6 py-6 md:px-14 md:py-9 big:px-18 big:py-12">{children}</div>}
   </article>
 )
 /** Um cartão por vez: no PC os botões ficam logo abaixo dele; no celular ou com cartão comprido, no pé da tela. */
 export const CardStage = ({ children, actions }: { children: ReactNode; actions: ReactNode }) => (
-  <div className="mx-auto flex w-full max-w-215 flex-1 flex-col md:justify-center md:pb-15">
+  <div className="mx-auto flex w-full max-w-215 flex-1 flex-col big:max-w-280 md:justify-center md:pb-15">
     <main className="flex flex-1 flex-col justify-center px-5 py-4 md:flex-none md:py-3">{children}</main>
     <footer className="sticky bottom-0 bg-bg px-5 pt-3 pb-5">{actions}</footer>
   </div>

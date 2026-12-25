@@ -50,17 +50,24 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Tema:** segue o sistema.
 - **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança. Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota.
 
-## Tela larga
+## Tela larga e tela pequena
 
-Medido pela área da página, não pela janela. Texto corrido nunca passa de uns 750px por linha.
+Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que é uma coisa só cresce. Nada fica espremido à esquerda. Texto corrido nunca passa de uns 750px por linha. Medido pela área da página, não pela janela, menos onde diz "janela".
 
 | Tela | A partir de | O que muda |
 |---|---|---|
-| Resumo | 1500px | Assuntos em duas colunas |
-| Exemplos | 1790px | Desenho maior |
-| Materiais | 1300px | Aulas e leitura lado a lado |
-| Nota aberta | 1600px | Resumo do módulo ao lado |
 | Início | 1500px | Destaque e capas lado a lado |
+| Estudar | janela de 768px | Questões, cartões e cada parte do treino viram blocos na largura toda |
+| Resumo | 1500px e 2016px | Assuntos em duas e em três colunas |
+| Exemplos | sempre | O desenho cresce até onde a altura da tela deixa, sem empurrar o "Próximo" para fora |
+| Materiais | 990px | Aulas e leitura lado a lado |
+| Minhas notas | janela de 1024px | Lista de um lado; do outro, a nota aberta ou as mais recentes em cartões. Abaixo disso, uma tela de cada vez |
+| Nota aberta | 1600px | Resumo do módulo ao lado |
+| Busca | 900px | Cada tipo de resultado numa coluna |
+| Resultado | janela de 1280px | Pergunta e respostas de um lado, explicação do outro |
+| Questões, cartões e treino | janela de 1600 × 900px | Letra, alternativas e cartão maiores (variante `big:`) |
+
+Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 × 1300, 820 × 1180 e 375 × 812, e não só a que mudou.
 
 ## Visual
 

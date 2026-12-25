@@ -18,16 +18,21 @@ const Options = ({ label, q, list, className }: { label: string; q: Question; li
     <p className={className}>{label}: <Line text={q.options[list[0]]} /></p>
   )
 
+/** Em tela larga: de um lado a pergunta e as respostas, do outro a explicação. */
 function Wrong({ q, a, module }: { q: Question; a: Answer; module: Module }) {
   const visual = q.explanationVisual ?? q.visual
   return (
-    <li className="flex flex-col gap-2.5 border-line py-5 not-first:border-t md:py-7">
-      <h2 className="leading-snug font-semibold md:text-lg"><Line text={q.question} /></h2>
-      {a.chosen && (a.chosen.length ? <Options label="Você marcou" q={q} list={a.chosen} className="text-bad" /> : <p className="text-bad">Você não respondeu.</p>)}
-      <Options label={rightAnswers(q).length > 1 ? 'Certas' : 'Certa'} q={q} list={rightAnswers(q)} className="text-ok" />
-      <Rich text={q.explanation} className="text-ink2" />
-      {visual && <div className="mt-1.5 max-w-130"><Visual v={visual} /></div>}
-      <Origin module={module} id={q.id} />
+    <li className="flex flex-col gap-2.5 border-line py-5 not-first:border-t md:py-7 xl:grid xl:grid-cols-2 xl:gap-16 xl:py-9">
+      <div className="flex flex-col gap-2.5 xl:gap-3.5">
+        <h2 className="leading-snug font-semibold md:text-lg xl:text-xl"><Line text={q.question} /></h2>
+        {a.chosen && (a.chosen.length ? <Options label="Você marcou" q={q} list={a.chosen} className="text-bad" /> : <p className="text-bad">Você não respondeu.</p>)}
+        <Options label={rightAnswers(q).length > 1 ? 'Certas' : 'Certa'} q={q} list={rightAnswers(q)} className="text-ok" />
+      </div>
+      <div className="flex min-w-0 flex-col gap-2.5 xl:gap-3.5">
+        <Rich text={q.explanation} className="text-ink2" />
+        {visual && <div className="mt-1.5 max-w-130 xl:max-w-none"><Visual v={visual} /></div>}
+        <Origin module={module} id={q.id} />
+      </div>
     </li>
   )
 }
@@ -52,7 +57,7 @@ export function Result({ module: m }: { module: Module }) {
           <div className="flex min-h-15 items-center px-3 md:px-8">
             <Link to={`/${m.key}`} className="flex min-h-11 items-center gap-2 rounded-md pr-3 hover:bg-panel"><ChevronLeft size={18} strokeWidth={1.75} />{m.title}</Link>
           </div>
-          <div className="mx-auto flex max-w-225 items-center justify-between gap-4 px-5 pt-1 pb-6 md:px-6 md:pb-9">
+          <div className="mx-auto flex max-w-225 items-center xl:max-w-350 justify-between gap-4 px-5 pt-1 pb-6 md:px-6 md:pb-9">
             <div className="flex flex-col items-start">
               <h1 className="font-serif text-[72px] leading-none font-bold md:text-[104px]"><span className="sr-only">Nota </span>{gradeText(attempt.score_pct)}</h1>
               <p className="mt-2 mb-4 md:mb-5 md:text-lg">{attempt.correct_count} de {attempt.total_questions} {attempt.total_questions === 1 ? 'certa' : 'certas'}</p>
@@ -61,7 +66,7 @@ export function Result({ module: m }: { module: Module }) {
             <Scene module={m} className="w-36 md:w-58" />
           </div>
         </div>
-        <div className="mx-auto max-w-225 px-5 pt-2 pb-12 md:px-6 md:pt-3">
+        <div className="mx-auto max-w-225 px-5 pt-2 xl:max-w-350 pb-12 md:px-6 md:pt-3">
           {wrong.length > 0 && <ul>{wrong.map((w) => <Wrong key={w.q.id} module={m} {...w} />)}</ul>}
         </div>
       </main>

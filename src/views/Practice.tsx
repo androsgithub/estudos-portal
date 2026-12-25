@@ -42,7 +42,7 @@ export function Practice({ module: m, training, part: n }: { module: Module; tra
       <Steps exit={exit} label="Sair do treino" n={at + 1} of={steps.length} />
       <CardStage actions={<Button main autoFocus onClick={next} className="min-h-15 w-full">{hidden ? (part.steps ? 'Ver exemplos' : 'Conferir') : at === steps.length - 1 ? 'Terminar' : 'Próxima'}</Button>}>
         <Flashcard color={m.color} label={step.label} front={step.text}>
-          {step.answer && open && <div className="reveal"><Rich text={step.answer} className="text-[17px] md:text-lg" /></div>}
+          {step.answer && open && <div className="reveal"><Rich text={step.answer} className="text-[17px] md:text-lg big:text-[24px]" /></div>}
         </Flashcard>
       </CardStage>
     </div>

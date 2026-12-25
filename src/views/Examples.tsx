@@ -40,7 +40,7 @@ export function Examples({ module: m }: { module: Module }) {
           ))}
         </nav>
 
-        <article className="flex min-w-0 max-w-215 flex-1 flex-col gap-3.5 @2xl:gap-4.5 @min-[112rem]:max-w-300 @min-[170rem]:max-w-400">
+        <article className="flex min-w-0 flex-1 flex-col gap-3.5 @2xl:gap-4.5">
           <Select value={String(e.topic)} onValueChange={(v) => navigate(first(Number(v)))}>
             <SelectTrigger aria-label="Assunto" className="w-full @2xl:hidden"><SelectValue /></SelectTrigger>
             <SelectContent position="popper">

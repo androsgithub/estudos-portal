@@ -35,7 +35,7 @@ const Lesson = ({ module: m }: { module: Module }) => (
   </aside>
 )
 
-/** Todas as notas: a lista de um lado, a nota aberta do outro. No celular, uma tela de cada vez. */
+/** Todas as notas: a lista de um lado, a nota aberta do outro. No celular e no tablet em pé, uma tela de cada vez. */
 export function Notes() {
   const { note: id } = useParams()
   const s = useNotes()
@@ -45,27 +45,33 @@ export function Notes() {
   const note = stored && !stored.deleted ? stored : id && !stored && state?.draft ? draft(id, state.module ?? null) : undefined
   if (id && !note) return <Navigate to="/notas" replace />
   const lesson = note?.module_key ? findModule(note.module_key) : undefined
-  const none = !liveNotes(s).length
+  const recent = liveNotes(s).toSorted((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)).slice(0, 24)
+  const none = !recent.length
   return (
     <Shell top={false} tools={false}>
       <title>{`${note ? titleOf(note) : 'Minhas notas'} · Estudos`}</title>
       <main className="@container flex min-w-0 flex-1">
-        <div className={`w-full flex-col gap-2.5 border-line px-4 pt-2 pb-10 md:sticky md:top-0 md:flex md:h-dvh md:w-75 md:flex-none md:overflow-y-auto md:border-r md:px-3.5 md:pt-4.5 ${note ? 'hidden' : 'flex'}`}>
+        <div className={`w-full flex-col gap-2.5 border-line px-4 pt-2 pb-10 md:px-7.5 md:pt-4.5 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-75 lg:flex-none lg:overflow-y-auto lg:border-r lg:px-3.5 ${note ? 'hidden' : 'flex'}`}>
           <div className="flex min-h-12 items-center gap-1 md:min-h-10 md:pl-2.5">
             <OpenMenu><Menu size={22} strokeWidth={1.75} /></OpenMenu>
             <Title className="flex-1 text-[20px] md:text-[22px]">Minhas notas</Title>
             <New module={note?.module_key ?? null} />
           </div>
           <NoteList open={id} />
-          {none && !note && <p className="px-2.5 text-ink2 md:hidden">Nenhuma nota ainda. Toque em Nova para escrever a primeira.</p>}
+          {none && !note && <p className="px-2.5 text-ink2 lg:hidden">Nenhuma nota ainda. Toque em Nova para escrever a primeira.</p>}
         </div>
         {note ? (
           <NoteEditor key={note.id} note={note} />
-        ) : (
-          <div className="hidden flex-1 flex-col items-center justify-center gap-4 text-ink2 md:flex">
-            {none ? 'Nenhuma nota ainda.' : 'Escolha uma nota na lista.'}
-            {none && <Button onClick={() => create(null)}><Plus />Escrever a primeira</Button>}
+        ) : none ? (
+          <div className="hidden flex-1 flex-col items-center justify-center gap-4 text-ink2 lg:flex">
+            Nenhuma nota ainda.
+            <Button onClick={() => create(null)}><Plus />Escrever a primeira</Button>
           </div>
+        ) : (
+          <section aria-label="Notas mais recentes" className="hidden min-w-0 flex-1 px-10 pt-4.5 pb-10 lg:block">
+            <h2 className="flex min-h-10 items-center text-lg font-semibold">Mais recentes</h2>
+            <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">{recent.map((n) => <NoteCard key={n.id} note={n} />)}</div>
+          </section>
         )}
         {lesson && <Lesson module={lesson} />}
       </main>

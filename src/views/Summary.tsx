@@ -11,7 +11,7 @@ export function Summary({ module: m }: { module: Module }) {
     <ModulePage module={m} tab="Resumo">
       <div className="flex gap-9">
         <Contents module={m} />
-        <div className="-mt-5 min-w-0 flex-1 @2xl:max-w-190 @min-[94rem]:mt-0 @min-[94rem]:grid @min-[94rem]:max-w-390 @min-[94rem]:grid-cols-2 @min-[94rem]:gap-x-12 @min-[94rem]:self-start">
+        <div className="-mt-5 min-w-0 flex-1 @2xl:max-w-190 @min-[94rem]:mt-0 @min-[94rem]:grid @min-[94rem]:max-w-390 @min-[94rem]:grid-cols-2 @min-[94rem]:gap-x-12 @min-[94rem]:self-start @min-[126rem]:max-w-none @min-[126rem]:grid-cols-3">
           {m.topics.map((t, i) => (
             <section key={t.title} id={`assunto-${i + 1}`} className="scroll-mt-2 border-line py-4 not-first:border-t md:py-5 @min-[94rem]:border-t">
               <h2 className="text-[17px] leading-snug font-semibold md:text-lg">{t.title}</h2>

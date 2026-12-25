@@ -27,7 +27,7 @@ export function Materials({ module: m }: { module: Module }) {
   const outside = Object.values(m.sources).filter((refs) => !refs.length).length
   return (
     <ModulePage module={m} tab="Materiais">
-      <div className="flex w-full max-w-190 flex-col gap-8 @min-[81rem]:grid @min-[81rem]:max-w-400 @min-[81rem]:grid-cols-2 @min-[81rem]:items-start @min-[81rem]:gap-16">
+      <div className="flex w-full max-w-190 flex-col gap-8 @min-[62rem]:grid @min-[62rem]:max-w-400 @min-[62rem]:grid-cols-2 @min-[62rem]:items-start @min-[62rem]:gap-12 @min-[81rem]:gap-16">
         <section>
           <div className="flex items-end justify-between gap-4 pb-3">
             <div>

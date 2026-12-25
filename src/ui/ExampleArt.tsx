@@ -16,7 +16,10 @@ const Label = ({ panel: { label, good } }: { panel: Panel }) => {
   return <p className={`mb-1.5 flex items-start justify-center gap-1 text-center text-sm leading-tight font-semibold @lg:mb-3 @lg:text-lg ${good === undefined ? 'text-ink2' : good ? 'text-ok' : 'text-bad'}`}>{Icon && <Icon aria-label={good ? 'Certo:' : 'Errado:'} strokeWidth={2.5} className="mt-px size-4 flex-none @lg:size-5.5" />}{label}</p>
 }
 
-/** O desenho do exemplo: uma cena só, ou duas lado a lado para comparar. */
+/**
+ * O desenho do exemplo: uma cena só, ou duas lado a lado para comparar.
+ * Cresce até onde a altura da tela deixa: 35rem é o que o resto da página ocupa.
+ */
 export function ExampleArt({ module, title }: { module: string; title: string }) {
   const drawing = use(drawingsOf(module))[title]
   if (!drawing) return null
@@ -24,7 +27,7 @@ export function ExampleArt({ module, title }: { module: string; title: string })
   return (
     <figure role="img" aria-label={drawing.alt} className="@container rounded-lg border border-line bg-[light-dark(#fafafa,#161618)] px-2 py-3.5 @lg:px-5 @lg:py-6">
       {b ? (
-        <div className="mx-auto grid max-w-200 grid-cols-2 items-end gap-3 @lg:gap-0 @lg:divide-x @lg:divide-line @min-[62rem]:max-w-250 @min-[90rem]:max-w-330">
+        <div className="mx-auto grid max-w-[max(44rem,calc((100dvh-35rem)*2.1))] grid-cols-2 items-end gap-3 @lg:gap-0 @lg:divide-x @lg:divide-line">
           {[a, b].map((panel, i) => (
             <div key={i} className="flex h-full flex-col justify-between @lg:px-[8%]">
               {panel.label && <Label panel={panel} />}
@@ -33,7 +36,7 @@ export function ExampleArt({ module, title }: { module: string; title: string })
           ))}
         </div>
       ) : (
-        <div className="mx-auto max-w-170 @min-[62rem]:max-w-220 @min-[90rem]:max-w-300">
+        <div className="mx-auto max-w-[max(42rem,calc((100dvh-35rem)*1.85))]">
           {a.label && <Label panel={a} />}
           <svg aria-hidden="true" viewBox="0 0 620 330" className="block w-full">{a.art}</svg>
         </div>
