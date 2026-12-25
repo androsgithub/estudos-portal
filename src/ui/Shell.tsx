@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { signOut, useAccount } from '@/lib/cloud'
 import { modules, subjects } from '@/lib/content'
 import { useProgress } from '@/lib/progress'
+import { Tools } from './Tools'
 
 const row = 'flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 py-1 text-left leading-snug text-ink hover:bg-line md:min-h-9.5'
 const Item = ({ to, icon: Icon, here, children }: { to: string; icon: LucideIcon; here?: boolean; children: ReactNode }) => (
@@ -57,8 +58,8 @@ export const OpenMenu = ({ children }: { children: ReactNode }) => (
   <button type="button" aria-label="Abrir menu" onClick={use(MenuContext)} className="-ml-2 flex size-11 flex-none items-center justify-center md:hidden">{children}</button>
 )
 
-/** Moldura do início, do módulo, das notas e da busca. No celular a barra lateral vira menu. */
-export function Shell({ children, top = true }: { children: ReactNode; top?: boolean }) {
+/** Moldura do início, do módulo, das notas e da busca. No celular a barra lateral vira menu. `tools`: o botão flutuante. */
+export function Shell({ children, top = true, tools = true }: { children: ReactNode; top?: boolean; tools?: boolean }) {
   const { key } = useLocation()
   // Aberto só nesta tela: trocar de tela fecha o menu.
   const [openAt, setOpenAt] = useState<string | null>(null)
@@ -76,6 +77,7 @@ export function Shell({ children, top = true }: { children: ReactNode; top?: boo
         {children}
       </div>
       </MenuContext>
+      {tools && <Tools />}
       <Sheet open={openAt === key} onOpenChange={(open) => !open && setOpenAt(null)}>
         <SheetContent side="left" showCloseButton={false} aria-describedby={undefined} className="w-75 max-w-[85vw] gap-0 border-0 data-[state=closed]:duration-150 data-[state=open]:duration-200 md:hidden">
           <SheetTitle className="sr-only">Menu</SheetTitle>

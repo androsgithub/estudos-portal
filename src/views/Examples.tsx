@@ -6,7 +6,6 @@ import type { Module } from '@/lib/content'
 import { ButtonLink } from '@/ui/bits'
 import { ExampleArt } from '@/ui/ExampleArt'
 import { ModulePage, TopicIcon } from '@/ui/ModulePage'
-import { NotePanel } from '@/ui/NotePanel'
 import { LessonLink } from '@/ui/Source'
 
 /** Um exemplo por página. No endereço, "6-2" é o segundo exemplo do assunto 6. */
@@ -24,7 +23,8 @@ export function Examples({ module: m }: { module: Module }) {
 
   return (
     <ModulePage module={m} tab="Exemplos">
-      <div className="flex flex-1 gap-9 @min-[1800px]:gap-14">
+      {/* A folga à direita deixa "Próximo" longe do botão flutuante. */}
+      <div className="flex flex-1 gap-9 md:pr-10 @min-[1800px]:gap-14">
         <nav aria-label="Exemplos por assunto" className="sticky top-6 -ml-2.5 hidden w-68 flex-none flex-col gap-0.5 self-start text-[15px] @2xl:flex">
           {m.topics.map((t, k) => (
             <div key={t.title}>
@@ -50,7 +50,7 @@ export function Examples({ module: m }: { module: Module }) {
           <div>
             <h2 className="text-[20px] leading-tight font-semibold md:text-2xl">{e.title}</h2>
             <p className="mt-1 text-ink2 md:mt-1.5 md:text-[17px]">{e.text}</p>
-            {e.from && <div className="text-sm md:mt-0.5"><LessonLink module={m} from={e.from} /></div>}
+            {e.from && <div className="mt-3"><LessonLink module={m} from={e.from} name={e.title} /></div>}
           </div>
           <Suspense fallback={<div className="aspect-3/2 rounded-lg border border-line" />}>
             <ExampleArt module={m.key} title={e.title} />
@@ -61,8 +61,6 @@ export function Examples({ module: m }: { module: Module }) {
             {after ? <ButtonLink main to={after.path} className="pr-3 pl-4.5">Próximo<ChevronRight strokeWidth={1.75} /></ButtonLink> : <ButtonLink main to={`/${m.key}/questoes`}>Ir às questões</ButtonLink>}
           </div>
         </article>
-
-        <NotePanel module={m.key} className="ml-auto hidden @min-[1560px]:flex @min-[1560px]:w-100 @min-[2000px]:w-130" />
       </div>
     </ModulePage>
   )

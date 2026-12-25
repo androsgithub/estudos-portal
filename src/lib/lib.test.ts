@@ -1,10 +1,11 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { modules, passage, seconds, subjects, type Question, type Visual } from './content'
 import { intervalText, newCard, review } from './fsrs'
 import { publicDoc } from './cloud'
 import type { DocNode } from './doc'
 import { merge, pending } from './merge'
+import { nextModule } from './next'
 import { addOld, citing, findNotes, mergeNotes, OTHER_DEVICE, pendingNotes, refTarget, saveNotes, type Note } from './notes'
 import type { Attempt, Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
@@ -38,6 +39,9 @@ describe('conteúdo', () => {
       if (v.type === 'image') expect(files.has(v.src), v.src).toBe(true)
       if (v.type === 'svg') expect(PRESETS[v.preset], v.preset).toBeTruthy()
     }
+  })
+  it('a cor do módulo é o fundo da capa, para a cena não ter borda', () => {
+    for (const m of modules) expect(readFileSync(m.cover.replace('./', 'public/'), 'utf8'), m.key).toContain(`<rect width="360" height="640" fill="${m.color}"/>`)
   })
   it('nenhuma marcação sobra no texto', () => {
     const texts = [
@@ -114,6 +118,30 @@ describe('texto', () => {
   it('não confunde dinheiro com fórmula', () => {
     expect(inline('de R$ 10,00 até R$ 20,00')).toEqual([{ kind: 'text', text: 'de R$ 10,00 até R$ 20,00' }])
     expect(plain('$MT = a + b \\log_2\\left(1 + \\frac{D}{W}\\right)$')).toBe('MT = a + b log₂(1 + D/W)')
+  })
+})
+
+describe('destaque do início', () => {
+  const mods = subjects[0].modules
+  const none: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {} }
+  const graded = (scores: number[]): Progress => ({ ...none, modules: Object.fromEntries(scores.map((s, i) => [mods[i].key, { module_key: mods[i].key, status: '', starred: false, last_score_pct: s, best_score_pct: s, attempts_count: 1, updated_at: '' }])) })
+  const pick = (p: Progress, quizzes = {}) => {
+    const { module, detail, resume } = nextModule(mods, p, quizzes, () => 0)
+    return [mods.indexOf(module), detail, resume]
+  }
+  it('sem nada feito, o primeiro; depois, o primeiro sem nota', () => {
+    expect(pick(none)).toEqual([0, '13 questões e 18 cartões', false])
+    expect(pick(graded([90, 40]))).toEqual([2, '13 questões e 18 cartões', false])
+  })
+  it('questões paradas vêm antes de tudo, e valem as mais recentes', () => {
+    const at = (i: number, startedAt: number) => ({ [mods[i].key]: { ...startQuiz(mods[i].questions, 'module'), at: 3, startedAt } })
+    expect(pick(graded([90]), { ...at(1, 10), ...at(3, 20) })).toEqual([3, 'Você parou na questão 4 de 13', true])
+  })
+  it('com todos feitos, o de nota mais baixa', () => {
+    expect(pick(graded([90, 40, 69.2, 100, 80]))).toEqual([1, 'Sua nota mais baixa: 4', false])
+  })
+  it('em matéria de treino, diz a parte da vez', () => {
+    expect(nextModule(subjects[1].modules, none, {}, () => 1).detail).toBe('Semana 1: concordância')
   })
 })
 

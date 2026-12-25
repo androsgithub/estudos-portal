@@ -1,14 +1,59 @@
-import { Play } from 'lucide-react'
-import { passage, type Module, type Ref } from '@/lib/content'
+import { ExternalLink, Play } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { lessonUrl, passage, seconds, type Lesson, type Module, type Ref } from '@/lib/content'
+import { Player } from './Player'
 
-/** Link para a aula, já no minuto certo. */
-export function LessonLink({ module, from }: { module: Module; from: Ref }) {
-  const { lesson, at, name, url } = passage(module, from)
+/** Botão pequeno que leva a algo ligado ao texto: a aula, os exemplos. */
+export const chip = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-strong px-3 text-sm whitespace-nowrap text-ink transition-colors duration-150 hover:bg-accent md:min-h-9'
+
+/** Abre a aula numa janela, já no minuto certo. Com Ctrl ou o botão do meio, abre no YouTube. */
+export function Watch({ lesson, at, name, className, children }: { lesson: Lesson; at?: string; name: string; className?: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false)
+  const url = lessonUrl(lesson, at)
   return (
-    <a href={url} target="_blank" rel="noreferrer" title={name} className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-acc hover:underline md:min-h-8">
-      <Play size={14} strokeWidth={1.75} />
-      Aula {lesson.n}, {at}
-    </a>
+    <>
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        title={name}
+        aria-haspopup="dialog"
+        className={className}
+        onClick={(e) => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return
+          e.preventDefault()
+          setOpen(true)
+        }}
+      >
+        {children}
+      </a>
+      <Dialog open={open} onOpenChange={setOpen}>
+        {/* A largura também respeita a altura da tela, para o vídeo caber inteiro. */}
+        <DialogContent className="w-[min(64rem,calc(100vw-2rem),calc((100dvh-11rem)*16/9))] min-w-70">
+          <div className="py-3 pr-14 pl-4 md:pl-5">
+            <DialogTitle className="leading-snug font-semibold md:text-lg">{name}</DialogTitle>
+            <DialogDescription className="text-sm text-mute">Aula {lesson.n}{at ? `, a partir de ${at}` : ''}</DialogDescription>
+          </div>
+          <div className="aspect-video bg-black"><Player id={lesson.youtube} start={at ? seconds(at) : 0} title={`Aula ${lesson.n}: ${name}`} /></div>
+          <div className="px-4 py-1.5 md:px-5">
+            <a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-ink2 hover:text-ink hover:underline"><ExternalLink size={16} strokeWidth={1.75} />Abrir no YouTube</a>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}
+
+/** Botão que abre o trecho da aula. Nem todo minuto tem nome em aulas.json: `name` dá o da janela. */
+export function LessonLink({ module, from, name }: { module: Module; from: Ref; name?: string }) {
+  const { lesson, at, name: known } = passage(module, from)
+  return (
+    <Watch lesson={lesson} at={at} name={name ?? known ?? lesson.title} className={chip}>
+      <Play size={14} fill="currentColor" strokeWidth={0} className="text-acc" />
+      Aula {lesson.n}
+      <span className="text-mute tabular-nums">{at}</span>
+    </Watch>
   )
 }
 
@@ -17,10 +62,10 @@ export function Origin({ module, id }: { module: Module; id: string }) {
   const refs = module.sources[id]
   if (!refs.length) return <p className="text-sm text-mute">Não está nas aulas: é um complemento.</p>
   return (
-    <p className="flex flex-wrap items-center gap-x-4 text-sm text-mute">
+    <div className="flex flex-wrap items-center gap-2.5 text-sm text-mute">
       De onde veio:
       {refs.map((r) => <LessonLink key={r} module={module} from={r} />)}
       {module.extras?.[id] && <span className="w-full">{module.extras[id]}</span>}
-    </p>
+    </div>
   )
 }

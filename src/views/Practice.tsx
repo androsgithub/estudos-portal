@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Module } from '@/lib/content'
 import { session, setCurrentPart, type Training } from '@/lib/training'
-import { Button, ButtonLink, Steps, Title } from '@/ui/bits'
+import { Button, ButtonLink, CardStage, Flashcard, Steps, Title } from '@/ui/bits'
 import { Rich } from '@/ui/Rich'
 
 /** Treino em voz alta: uma tarefa por vez. */
@@ -40,20 +40,11 @@ export function Practice({ module: m, training, part: n }: { module: Module; tra
     <div className="flex min-h-dvh flex-col">
       <title>{`${part.title} · Estudos`}</title>
       <Steps exit={exit} label="Sair do treino" n={at + 1} of={steps.length} />
-      <main className="mx-auto flex w-full max-w-150 flex-1 flex-col justify-center gap-5 px-5 py-4">
-        <div>
-          <p className="mb-2 text-mute">{step.label}</p>
-          <h1 className="font-serif text-[23px] leading-snug font-bold text-pretty md:text-[28px]">{step.text}</h1>
-        </div>
-        {step.answer && open && (
-          <div className="reveal border-t border-line pt-5">
-            <Rich text={step.answer} className="text-[17px] text-ink2 md:text-lg" />
-          </div>
-        )}
-      </main>
-      <footer className="sticky bottom-0 mx-auto w-full max-w-150 bg-bg px-5 pt-3 pb-5 md:pb-10">
-        <Button main autoFocus onClick={next} className="min-h-15 w-full">{hidden ? (part.steps ? 'Ver exemplos' : 'Conferir') : at === steps.length - 1 ? 'Terminar' : 'Próxima'}</Button>
-      </footer>
+      <CardStage actions={<Button main autoFocus onClick={next} className="min-h-15 w-full">{hidden ? (part.steps ? 'Ver exemplos' : 'Conferir') : at === steps.length - 1 ? 'Terminar' : 'Próxima'}</Button>}>
+        <Flashcard color={m.color} label={step.label} front={step.text}>
+          {step.answer && open && <div className="reveal"><Rich text={step.answer} className="text-[17px] md:text-lg" /></div>}
+        </Flashcard>
+      </CardStage>
     </div>
   )
 }

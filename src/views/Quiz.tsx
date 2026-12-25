@@ -51,39 +51,41 @@ export function Quiz({ module: m }: { module: Module }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <title>{`Questão ${s.at + 1} · ${m.title}`}</title>
-      <Steps exit={`/${m.key}`} label="Sair das questões" n={s.at + 1} of={questions.length} />
-      <main key={q.id} className={`mx-auto grid w-full flex-1 content-start gap-4 px-5 pt-2 pb-5 md:content-center md:gap-x-10 md:gap-y-5 md:px-6 md:py-5 ${q.visual ? 'max-w-275 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'max-w-190'}`}>
-        <div className={`flex flex-col gap-3 ${q.visual ? 'md:col-start-2' : ''}`}>
-          {q.scenario && <Rich text={q.scenario} className="text-[15px] text-ink2" />}
-          <h1 className={`text-[17px] leading-snug font-semibold text-pretty ${q.visual ? 'md:text-xl' : 'md:text-[22px]'}`}><Line text={q.question} /></h1>
-          {q.answerIndices && !/marque todas/i.test(q.question) && <p className="text-ink2">Marque todas as certas.</p>}
+      <main className="flex flex-1 flex-col">
+        <div className="tint" style={{ backgroundColor: m.color }}>
+          <Steps exit={`/${m.key}`} label="Sair das questões" n={s.at + 1} of={questions.length} />
+          <div key={q.id} className={`mx-auto flex flex-col gap-3 px-5 pt-1 pb-6 md:px-6 md:pt-5 md:pb-11 ${q.visual ? 'max-w-310' : 'max-w-225'}`}>
+            {q.scenario && <Rich text={q.scenario} className="text-[15px] text-ink2 md:text-[17px]" />}
+            <h1 className={`font-serif text-[20px] leading-[1.35] font-bold text-pretty ${q.scenario || q.assertions || q.visual ? 'md:text-[26px]' : 'md:text-[30px]'}`}><Line text={q.question} /></h1>
+            {q.assertions && (
+              <div className="flex flex-col gap-2 text-[15px] md:text-[17px]">
+                <p><strong className="font-semibold">I.</strong> <Line text={q.assertions.first} /></p>
+                <p><strong className="font-semibold">II.</strong> <Line text={q.assertions.second} /></p>
+              </div>
+            )}
+            {q.answerIndices && !/marque todas/i.test(q.question) && <p className="text-ink2">Marque todas as certas.</p>}
+          </div>
         </div>
-        {q.visual && <div className="min-w-0 md:col-start-1 md:row-span-2 md:row-start-1 md:self-center"><Visual v={q.visual} /></div>}
-        <div className={`flex flex-col gap-4 ${q.visual ? 'md:col-start-2' : ''}`}>
-          {q.assertions && (
-            <div className="flex flex-col gap-2 text-[15px] text-ink2">
-              <p><strong className="font-semibold text-ink">I.</strong> <Line text={q.assertions.first} /></p>
-              <p><strong className="font-semibold text-ink">II.</strong> <Line text={q.assertions.second} /></p>
-            </div>
-          )}
+        <div key={q.id} className={`mx-auto grid w-full flex-1 content-start items-start gap-5 px-5 pt-4.5 pb-3 md:gap-10 md:px-6 md:pt-8 ${q.visual ? 'max-w-310 md:grid-cols-2' : 'max-w-225'}`}>
+          {q.visual && <div className="min-w-0"><Visual v={q.visual} /></div>}
           <div role="group" aria-label="Alternativas" className="flex flex-col gap-2 md:gap-2.5">
             {s.order[q.id].map((option, i) => {
               const on = chosen.includes(option)
               return (
-                <button key={option} type="button" aria-pressed={on} onClick={() => pick(option)} className={`flex min-h-11 w-full gap-3 rounded-md border px-3.5 py-2.5 text-left leading-snug transition-colors duration-150 ${on ? 'border-acc bg-sel' : 'border-line bg-bg hover:border-strong'} ${q.visual ? 'text-[15px]' : 'md:px-4 md:py-3.5'}`}>
+                <button key={option} type="button" aria-pressed={on} onClick={() => pick(option)} className={`flex min-h-11 w-full items-start gap-3 rounded-[10px] border p-3 text-left text-[15px] leading-snug transition-colors duration-150 md:gap-4 ${on ? 'border-acc bg-sel' : 'border-strong hover:bg-panel'} ${q.visual ? '' : 'md:p-4 md:text-[17px]'}`}>
                   {q.answerIndices ? (
-                    <span className={`mt-px flex size-5 flex-none items-center justify-center rounded-sm border ${on ? 'border-acc bg-acc text-acc-ink' : 'border-field'}`}>{on && <Check size={14} strokeWidth={2.5} />}</span>
+                    <span className={`flex size-7 flex-none items-center justify-center rounded-sm border ${on ? 'border-acc bg-acc text-acc-ink' : 'border-field'}`}>{on && <Check size={18} strokeWidth={2.5} />}</span>
                   ) : (
-                    <span className={`flex-none font-semibold ${on ? 'text-acc' : 'text-mute'}`}>{'ABCDE'[i]}</span>
+                    <span className={`flex size-7 flex-none items-center justify-center rounded-sm text-sm font-semibold ${on ? 'bg-acc text-acc-ink' : 'bg-line text-ink2'}`}>{'ABCDE'[i]}</span>
                   )}
-                  <span><Line text={q.options[option]} /></span>
+                  <span className="py-0.75"><Line text={q.options[option]} /></span>
                 </button>
               )
             })}
           </div>
         </div>
       </main>
-      <footer className={`sticky bottom-0 mx-auto flex w-full items-center justify-between gap-3 bg-bg px-5 pt-3 pb-5 md:static md:px-6 md:pb-8 ${q.visual ? 'max-w-275' : 'max-w-190'}`}>
+      <footer className={`sticky bottom-0 mx-auto flex w-full items-center justify-between gap-3 bg-bg px-5 pt-3 pb-5 md:static md:px-6 md:pb-8 ${q.visual ? 'max-w-310' : 'max-w-225'}`}>
         <button type="button" onClick={() => go(s.at - 1)} className={`-ml-3 min-h-11 rounded-md px-3 text-ink2 hover:bg-panel ${s.at === 0 ? 'invisible' : ''}`}>Voltar</button>
         <div className="flex items-center gap-4">
           {last && blank > 0 && <span className="text-sm text-mute">{blank} sem resposta</span>}

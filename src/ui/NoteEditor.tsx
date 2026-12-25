@@ -2,11 +2,12 @@ import { ChevronLeft, FileText, Folder, Trash2 } from 'lucide-react'
 import { lazy, Suspense, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
+import { DialogClose } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { useAccount } from '@/lib/cloud'
 import { modules } from '@/lib/content'
 import { citing, deleteNote, NO_TITLE, titleOf, useNotes, useNotesFull, writeNote, type Note } from '@/lib/notes'
-import { IconButton } from './bits'
+import { Button, ButtonLink, IconButton } from './bits'
 import { Publish } from './Publish'
 
 const RichEditor = lazy(() => import('./RichEditor'))
@@ -17,7 +18,7 @@ export const draft = (id: string, module_key: string | null): Note => ({ id, tit
 
 /**
  * Uma nota aberta. Use com key={note.id}.
- * `compact`: ao lado do resumo ou do exemplo, só com o título, o texto e a formatação.
+ * `compact`: na janela "Nova nota", sem publicar, apagar nem "Citada em".
  */
 export function NoteEditor({ note, compact }: { note: Note; compact?: boolean }) {
   const navigate = useNavigate()
@@ -30,7 +31,9 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
   const [bar, setBar] = useState<HTMLElement | null>(null)
   const focus = useRef<(() => void) | null>(null)
   const cited = compact ? [] : citing(all, note.id)
-  const write = (change: Parameters<typeof writeNote>[1]) => writeNote(note.id, saved ? change : { module_key: note.module_key, ...change })
+  // Escolher o módulo antes de escrever ainda não cria a nota.
+  const [home, setHome] = useState(note.module_key)
+  const write = (change: Parameters<typeof writeNote>[1]) => writeNote(note.id, saved ? change : { module_key: home, ...change })
   const state = notice || (full ? 'Sem espaço no navegador: apague algo' : dirty ? 'Salvando…' : !saved ? '' : failed ? 'Salvo neste aparelho' : 'Salvo')
 
   const title = (
@@ -40,7 +43,7 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
       value={note.title}
       maxLength={300}
       rows={1}
-      autoFocus={!saved && !compact}
+      autoFocus={!saved}
       onChange={(e) => write({ title: e.target.value.replace(/\n/g, ' ') })}
       onKeyDown={(e) => {
         if (e.key !== 'Enter') return
@@ -49,6 +52,22 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
       }}
       className={`field-sizing-content w-full resize-none bg-transparent font-serif leading-tight font-bold outline-none placeholder:text-mute ${compact ? 'text-[22px]' : 'text-[26px] md:text-[32px]'}`}
     />
+  )
+  const place = (
+    <Select
+      value={(saved ? note.module_key : home) ?? NONE}
+      onValueChange={(v) => {
+        const module_key = v === NONE ? null : v
+        if (saved) write({ module_key })
+        else setHome(module_key)
+      }}
+    >
+      <SelectTrigger aria-label="Módulo da nota" className="mt-1 mb-3 -ml-2.5 max-w-full justify-start border-0 px-2.5 text-mute hover:bg-accent"><Folder strokeWidth={1.75} /><SelectValue /></SelectTrigger>
+      <SelectContent position="popper" align="start">
+        {modules.map((m) => <SelectItem key={m.key} value={m.key}>{m.title}</SelectItem>)}
+        <SelectItem value={NONE}>Sem módulo</SelectItem>
+      </SelectContent>
+    </Select>
   )
   const text = (
     <Suspense fallback={<div className="min-h-50 flex-1" />}>
@@ -59,11 +78,16 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
 
   if (compact)
     return (
-      <div className="flex flex-col gap-3 rounded-lg border border-line px-5 pt-2.5 pb-5">
-        <div ref={setBar} className="-mx-2.5 min-h-9.5" />
+      <div className="flex flex-col">
+        <div ref={setBar} className="-mx-2.5 mb-3 min-h-10 md:min-h-9" />
         {title}
+        {place}
         {text}
-        {status}
+        <div className="mt-4 flex min-h-11 items-center gap-2.5">
+          <span className="flex-1">{status}</span>
+          {saved && <ButtonLink to={`/notas/${note.id}`}>Abrir inteira</ButtonLink>}
+          <DialogClose asChild><Button main>Pronto</Button></DialogClose>
+        </div>
       </div>
     )
 
@@ -97,13 +121,7 @@ export function NoteEditor({ note, compact }: { note: Note; compact?: boolean })
       </div>
       <div className="mx-auto flex w-full max-w-180 flex-1 flex-col px-5 pt-2 pb-20 md:px-0 md:pb-0">
         {title}
-        <Select value={note.module_key ?? NONE} onValueChange={(v) => write({ module_key: v === NONE ? null : v })}>
-          <SelectTrigger aria-label="Módulo da nota" className="mt-1 mb-3 -ml-2.5 max-w-full justify-start border-0 px-2.5 text-mute hover:bg-accent"><Folder strokeWidth={1.75} /><SelectValue /></SelectTrigger>
-          <SelectContent position="popper" align="start">
-            {modules.map((m) => <SelectItem key={m.key} value={m.key}>{m.title}</SelectItem>)}
-            <SelectItem value={NONE}>Sem módulo</SelectItem>
-          </SelectContent>
-        </Select>
+        {place}
         {text}
         {cited.length > 0 && (
           <aside aria-label="Citada em" className="mt-10 border-t border-line pt-4 text-[15px]">

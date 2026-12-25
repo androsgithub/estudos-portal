@@ -86,6 +86,8 @@ export interface Module {
   extras?: Record<string, string>
   title: string
   cover: string
+  /** Cor de fundo da capa. Acompanha o módulo na faixa, nas perguntas e nos cartões. */
+  color: string
   coverAlt: string
   videos: Video[]
   questions: Question[]
@@ -127,11 +129,12 @@ export const findModule = (key: string) => modules.find((m) => m.key === key)
 export const hasExamples = (m: Module) => m.topics.some((t) => t.examples.length > 0)
 export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
 
-/** Abre o trecho: "5@8:25" → aula 5, "8:25", endereço no YouTube já nesse ponto. */
+/** Abre o trecho: "5@8:25" → aula 5, "8:25" e o nome dele. */
 export function passage(m: Module, ref: Ref) {
   const [n, at] = ref.split('@')
   const lesson = subjectOf(m).course?.lessons.find((l) => l.n === Number(n))
   if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)
-  return { lesson, at, name: lesson.passages[at], url: `https://www.youtube.com/watch?v=${lesson.youtube}&t=${seconds(at)}s` }
+  return { lesson, at, name: lesson.passages[at] }
 }
+export const lessonUrl = (l: Lesson, at?: string) => `https://www.youtube.com/watch?v=${l.youtube}${at ? `&t=${seconds(at)}s` : ''}`
 export const seconds = (at: string) => at.split(':').reduce((total, x) => total * 60 + Number(x), 0)

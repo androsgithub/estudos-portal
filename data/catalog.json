@@ -9,9 +9,11 @@
           "lessons": [1, 2, 3, 4, 5],
           "title": "Fundamentos e fatores humanos",
           "cover": "./capas/fundamentos.svg",
+          "color": "#9fd3e6",
           "coverAlt": "uma pessoa diante de uma porta azul",
           "videos": [
-            { "title": "Affordance e significante", "duration": "0:51", "youtube": "", "cover": "./capas/video-affordance.webp" }
+            { "title": "Affordance e significante", "duration": "0:51", "youtube": "", "cover": "./capas/video-affordance.webp" },
+            { "title": "Golfos de Norman", "duration": "0:42", "youtube": "", "cover": "./capas/video-golfos.webp" }
           ]
         },
         {
@@ -19,6 +21,7 @@
           "lessons": [6, 7, 8, 9],
           "title": "Design centrado no humano e prototipação",
           "cover": "./capas/hcd.svg",
+          "color": "#f7c9b6",
           "coverAlt": "uma pessoa diante do rascunho de uma tela",
           "videos": []
         },
@@ -27,6 +30,7 @@
           "lessons": [10, 11, 12],
           "title": "Qualidade, acessibilidade e usabilidade",
           "cover": "./capas/usabilidade.svg",
+          "color": "#cfe3c4",
           "coverAlt": "uma escada ao lado de uma rampa azul",
           "videos": []
         },
@@ -35,6 +39,7 @@
           "lessons": [13, 14, 15, 16, 17, 18],
           "title": "Modelos, regras, mobile e web",
           "cover": "./capas/regras-web.svg",
+          "color": "#ffe08a",
           "coverAlt": "um dedo tocando um celular",
           "videos": []
         },
@@ -43,6 +48,7 @@
           "lessons": [19, 20, 21],
           "title": "Avaliação heurística e testes",
           "cover": "./capas/avaliacao.svg",
+          "color": "#d9cdf2",
           "coverAlt": "uma pessoa diante de uma lista de verificação",
           "videos": []
         }
@@ -56,6 +62,7 @@
           "key": "eloquencia/01-registro-formal",
           "title": "Registro formal na fala",
           "cover": "./capas/registro-formal.svg",
+          "color": "#bfe3dc",
           "coverAlt": "uma pessoa diante de um microfone azul em um palco",
           "videos": []
         }

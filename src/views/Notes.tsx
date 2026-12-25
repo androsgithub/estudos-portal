@@ -6,7 +6,7 @@ import { liveNotes, titleOf, useNotes } from '@/lib/notes'
 import { Title } from '@/ui/bits'
 import { ModulePage } from '@/ui/ModulePage'
 import { draft, NoteEditor } from '@/ui/NoteEditor'
-import { NoteList, NoteRow } from '@/ui/NoteList'
+import { NoteCard, NoteList } from '@/ui/NoteList'
 import { Line } from '@/ui/Rich'
 import { OpenMenu, Shell } from '@/ui/Shell'
 import { LessonLink } from '@/ui/Source'
@@ -29,7 +29,7 @@ const Lesson = ({ module: m }: { module: Module }) => (
       <section key={t.title} className="border-t border-line py-4">
         <h3 className="text-[17px] leading-snug font-semibold">{t.title}</h3>
         <p className="mt-1 text-ink2"><Line text={t.text} /></p>
-        {t.from && <div className="mt-0.5 text-[15px]"><LessonLink module={m} from={t.from} /></div>}
+        {t.from && <div className="mt-3"><LessonLink module={m} from={t.from} /></div>}
       </section>
     ))}
   </aside>
@@ -47,7 +47,7 @@ export function Notes() {
   const lesson = note?.module_key ? findModule(note.module_key) : undefined
   const none = !liveNotes(s).length
   return (
-    <Shell top={false}>
+    <Shell top={false} tools={false}>
       <title>{`${note ? titleOf(note) : 'Minhas notas'} · Estudos`}</title>
       <main className="@container flex min-w-0 flex-1">
         <div className={`w-full flex-col gap-2.5 border-line px-4 pt-2 pb-10 md:sticky md:top-0 md:flex md:h-dvh md:w-75 md:flex-none md:overflow-y-auto md:border-r md:px-3.5 md:pt-4.5 ${note ? 'hidden' : 'flex'}`}>
@@ -73,18 +73,23 @@ export function Notes() {
   )
 }
 
-/** Aba Notas: as notas deste módulo. */
+/** Aba Notas: as notas deste módulo, em cartões que ocupam a largura toda. */
 export function ModuleNotes({ module: m }: { module: Module }) {
   const notes = liveNotes(useNotes()).filter((n) => n.module_key === m.key)
+  const create = useNewNote()
   return (
     <ModulePage module={m} tab="Notas">
-      <div className="flex w-full max-w-190 flex-col gap-3">
-        <div className="flex items-center justify-between gap-4">
-          <p className="text-ink2">{notes.length ? 'Suas notas deste módulo.' : 'Nenhuma nota deste módulo ainda.'}</p>
-          <New module={m.key} />
+      {notes.length ? (
+        <div className="grid gap-3 md:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] md:gap-4">
+          <button type="button" onClick={() => create(m.key)} className="flex min-h-14 items-center justify-center gap-2 rounded-lg border border-dashed border-strong font-medium text-ink2 transition-colors duration-150 hover:bg-panel hover:text-ink md:min-h-48"><Plus size={20} strokeWidth={1.75} />Nova nota</button>
+          {notes.map((n) => <NoteCard key={n.id} note={n} />)}
         </div>
-        <div className="-mx-2.5 flex flex-col gap-0.5">{notes.map((n) => <NoteRow key={n.id} note={n} detail />)}</div>
-      </div>
+      ) : (
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 py-16 text-center text-ink2">
+          Nenhuma nota deste módulo ainda.
+          <Button onClick={() => create(m.key)}><Plus />Escrever a primeira</Button>
+        </div>
+      )}
     </ModulePage>
   )
 }

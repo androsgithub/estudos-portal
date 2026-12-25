@@ -20,6 +20,23 @@ export function NoteRow({ note, here, detail }: { note: Note; here?: boolean; de
   )
 }
 
+const day = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
+
+/** Nota em cartão: título, começo do texto e o dia da última mudança. */
+export function NoteCard({ note }: { note: Note }) {
+  const live = useNotes().published[note.id]
+  return (
+    <Link to={`/notas/${note.id}`} className="flex flex-col gap-1.5 rounded-lg border bg-panel p-4 transition-colors duration-150 hover:border-strong md:min-h-48 md:p-5">
+      <span className="line-clamp-2 font-semibold wrap-anywhere md:text-lg md:leading-snug">{titleOf(note)}</span>
+      <span className="line-clamp-2 text-[15px] whitespace-pre-line text-ink2 wrap-anywhere md:line-clamp-4">{docText(note.doc).trim()}</span>
+      <span className="mt-auto flex items-center justify-between pt-1.5 text-sm text-mute">
+        {day.format(new Date(note.updated_at))}
+        {live && <Globe role="img" aria-label="Publicada" size={16} strokeWidth={1.75} className="text-ok" />}
+      </span>
+    </Link>
+  )
+}
+
 /** As notas por módulo, com busca. */
 export function NoteList({ open }: { open?: string }) {
   const [query, setQuery] = useState('')

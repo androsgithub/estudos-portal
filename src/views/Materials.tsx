@@ -2,6 +2,7 @@ import { passage, subjectOf, type Lesson, type Module, type Ref } from '@/lib/co
 import { plural } from '@/ui/bits'
 import { ChevronDown } from 'lucide-react'
 import { ModulePage } from '@/ui/ModulePage'
+import { LessonLink, Watch } from '@/ui/Source'
 
 /** Quantas questões e cartões do módulo saíram de cada trecho ou aula. */
 function counter(m: Module) {
@@ -45,7 +46,7 @@ export function Materials({ module: m }: { module: Module }) {
               </span>
             )
             const row = 'flex min-h-16 items-center gap-3 border-t border-line py-2.5'
-            if (!refs.length) return <a key={l.n} href={`https://www.youtube.com/watch?v=${l.youtube}`} target="_blank" rel="noreferrer" className={`${row} hover:text-acc`}>{name}</a>
+            if (!refs.length) return <Watch key={l.n} lesson={l} name={l.title} className={`${row} hover:text-acc`}>{name}</Watch>
             return (
               <details key={l.n} className="group">
                 <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
@@ -57,11 +58,11 @@ export function Materials({ module: m }: { module: Module }) {
                     const p = passage(m, r)
                     return (
                       <li key={r}>
-                        <a href={p.url} target="_blank" rel="noreferrer" className="group/p -mx-2 flex min-h-11 items-center gap-4 rounded-md px-2 py-1.5 leading-snug hover:bg-panel">
+                        <Watch lesson={l} at={p.at} name={p.name} className="-mx-2 flex min-h-11 items-center gap-4 rounded-md px-2 py-1.5 leading-snug hover:bg-panel">
                           <span className="w-11 flex-none text-acc tabular-nums">{p.at}</span>
                           <span className="flex-1">{p.name}</span>
                           <span className="max-w-[40%] text-right text-sm text-mute">{count((x) => x === r)}</span>
-                        </a>
+                        </Watch>
                       </li>
                     )
                   })}
@@ -80,15 +81,12 @@ export function Materials({ module: m }: { module: Module }) {
                 <h3 className="leading-snug font-semibold">{r.title}</h3>
                 <p className="mt-0.5 text-sm text-mute">{r.by}</p>
                 <ul className="mt-1">
-                  {r.parts.map((p) => {
-                    const from = passage(m, p.from)
-                    return (
-                      <li key={p.text} className="flex flex-wrap items-center gap-x-4">
-                        <span>{p.text}</span>
-                        <a href={from.url} target="_blank" rel="noreferrer" className={`${link} text-sm`}>Indicada na aula {from.lesson.n}, {from.at}</a>
-                      </li>
-                    )
-                  })}
+                  {r.parts.map((p) => (
+                    <li key={p.text} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 py-1">
+                      <span>{p.text}</span>
+                      <span className="flex items-center gap-2.5 text-sm text-mute">Indicada em <LessonLink module={m} from={p.from} /></span>
+                    </li>
+                  ))}
                 </ul>
                 {r.url && <a href={r.url} target="_blank" rel="noreferrer" className={link}>Abrir o texto</a>}
               </li>

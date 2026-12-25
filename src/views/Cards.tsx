@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Module } from '@/lib/content'
 import { intervalText, newCard, review, type Grade } from '@/lib/fsrs'
 import { dueCards, getProgress, gradeCard, useProgress } from '@/lib/progress'
-import { ButtonLink, Button, plural, Steps, Title } from '@/ui/bits'
+import { Button, ButtonLink, CardStage, Flashcard, plural, Steps, Title } from '@/ui/bits'
 import { Line, Rich } from '@/ui/Rich'
 import { Origin } from '@/ui/Source'
 import { Visual } from '@/ui/Visual'
@@ -29,7 +29,7 @@ export function Cards({ mods, exit }: { mods: Module[]; exit: string }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!current || e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return
+      if (!current || e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open], [role=dialog]')) return
       if (!open && (e.key === ' ' || e.key === 'Enter') && !(e.target as HTMLElement).closest('a, button')) {
         e.preventDefault()
         setOpen(true)
@@ -57,20 +57,9 @@ export function Cards({ mods, exit }: { mods: Module[]; exit: string }) {
     <div className="flex min-h-dvh flex-col">
       <title>Cartões · Estudos</title>
       <Steps exit={exit} label="Sair da revisão" n={total - queue.length + 1} of={total} />
-      <main className="mx-auto flex w-full max-w-150 flex-1 flex-col justify-center gap-5 px-5 py-4">
-        <h1 className="font-serif text-[23px] leading-snug font-bold text-pretty md:text-[28px]"><Line text={card.front} /></h1>
-        {card.visualPosition === 'front' && visual}
-        {open && (
-          <div className="reveal flex flex-col gap-5 border-t border-line pt-5">
-            <Rich text={card.back} className="text-ink2" />
-            {card.visualPosition !== 'front' && visual}
-            <Origin module={current.module} id={card.id} />
-          </div>
-        )}
-      </main>
-      <footer className="sticky bottom-0 mx-auto w-full max-w-150 bg-bg px-5 pt-3 pb-5 md:pb-10">
-        {open ? (
-          <div className="grid grid-cols-4 gap-2">
+      <CardStage
+        actions={open ? (
+          <div className="grid grid-cols-4 gap-2 md:gap-2.5">
             {GRADES.map(([g, name]) => (
               <button key={g} type="button" onClick={() => answer(g)} className={`flex min-h-15 flex-col items-center justify-center rounded-md border leading-snug transition-colors duration-150 ${g === 3 ? 'border-acc bg-acc text-acc-ink hover:bg-acc-hover' : 'border-strong hover:bg-panel'}`}>
                 <span className="font-medium">{name}</span>
@@ -81,7 +70,22 @@ export function Cards({ mods, exit }: { mods: Module[]; exit: string }) {
         ) : (
           <Button main onClick={() => setOpen(true)} className="min-h-15 w-full">Mostrar resposta</Button>
         )}
-      </footer>
+      >
+        <Flashcard color={current.module.color} front={<Line text={card.front} />}>
+          {(open || (visual && card.visualPosition === 'front')) && (
+            <>
+              {card.visualPosition === 'front' && visual}
+              {open && (
+                <div className="reveal flex flex-col gap-4">
+                  <Rich text={card.back} className="md:text-lg" />
+                  {card.visualPosition !== 'front' && visual}
+                  <Origin module={current.module} id={card.id} />
+                </div>
+              )}
+            </>
+          )}
+        </Flashcard>
+      </CardStage>
     </div>
   )
 }

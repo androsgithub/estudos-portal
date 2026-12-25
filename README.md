@@ -16,7 +16,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 
 ## Conteúdo
 
-- `data/catalog.json`: matérias, módulos, capas e vídeos.
+- `data/catalog.json`: matérias, módulos, capas, cor de cada módulo (o fundo da capa) e vídeos.
 - `data/<materia>/<modulo>.json`: questões e cartões. **Não mude os `id`:** o progresso salvo depende deles.
 - `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome).
 - `data/<materia>/estudo/<modulo>.json`: `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada) e `sources` (de qual trecho saiu cada questão e cartão).

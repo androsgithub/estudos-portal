@@ -6,7 +6,7 @@ import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { Placeholder } from '@tiptap/extensions'
 import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
-import Suggestion, { type SuggestionProps } from '@tiptap/suggestion'
+import Suggestion, { exitSuggestion, type SuggestionProps } from '@tiptap/suggestion'
 import { Bold, FileText, Heading, Highlighter, ImagePlus, Link as LinkIcon, List, ListTodo, Plus, Quote, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
@@ -102,6 +102,8 @@ function buildExtensions(noteId: string, popup: RefObject<Popup | null>, show: (
             onStart: (props) => {
               const box = document.createElement('div')
               box.style.zIndex = '60'
+              // Dentro de uma janela, o resto da página não recebe cliques; esta lista recebe.
+              box.style.pointerEvents = 'auto'
               set({ props, at: 0, box, close: props.mount(box) })
             },
             onUpdate: (props) => popup.current && set({ ...popup.current, props, at: 0 }),
@@ -201,6 +203,19 @@ export default function RichEditor({ id, doc, onSave, onDirty, onNotice, focus, 
   const navigate = useNavigate()
   const popup = useRef<Popup | null>(null)
   const [shown, setShown] = useState<Popup | null>(null)
+  // Esc fecha só a lista. Vem antes da janela em volta, que também fecharia.
+  const listing = !!shown
+  useEffect(() => {
+    if (!listing) return
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.isComposing || !current.current) return
+      e.preventDefault()
+      e.stopPropagation()
+      exitSuggestion(current.current.view)
+    }
+    addEventListener('keydown', onEsc, true)
+    return () => removeEventListener('keydown', onEsc, true)
+  }, [listing])
   const callbacks = useRef({ onSave, onDirty, onNotice })
   useEffect(() => void (callbacks.current = { onSave, onDirty, onNotice }))
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)

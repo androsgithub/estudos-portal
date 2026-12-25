@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import { hasExamples, type Module } from '@/lib/content'
 import { toggleStar, useProgress } from '@/lib/progress'
-import { IconButton, Title } from './bits'
+import { IconButton, Scene, Title } from './bits'
 import { Shell } from './Shell'
 import { TOPIC_ICONS } from './topicIcons'
 
@@ -15,7 +15,7 @@ const TABS = [
   ['/notas', 'Notas', NotebookPen],
 ] as const
 
-/** Título, estrela e as partes do módulo. Exemplos e Materiais só aparecem quando existem. */
+/** A faixa na cor do módulo, com título e estrela, e as partes dele. A altura é a mesma em todas, para as abas não mudarem de lugar. Exemplos e Materiais só aparecem quando existem. */
 export function ModulePage({ module: m, tab, children }: { module: Module; tab?: string; children: ReactNode }) {
   const starred = !!useProgress().modules[m.key]?.starred
   const { pathname } = useLocation()
@@ -23,15 +23,16 @@ export function ModulePage({ module: m, tab, children }: { module: Module; tab?:
   return (
     <Shell top={false}>
       <title>{`${tab ? `${tab} · ` : ''}${m.title} · Estudos`}</title>
-      <header className="px-5 md:px-10 md:pt-7">
-        <div className="flex min-h-14 items-center gap-1 md:min-h-11 md:gap-3">
-          <Link to={`/${m.key.split('/')[0]}`} aria-label="Voltar ao início" className="-ml-3 flex size-11 flex-none items-center justify-center text-ink2 md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
-          <Title className="flex-1 py-1.5 text-[20px] md:py-0 md:text-[30px]">{m.title}</Title>
-          <IconButton name="Favorito" aria-pressed={starred} onClick={() => toggleStar(m.key)} className={`-mr-3 aria-pressed:bg-transparent md:mr-0 ${starred ? 'text-acc' : 'text-mute'}`}>
+      <header>
+        <div className="tint relative flex min-h-37 items-end gap-3 pr-14 pl-5 md:min-h-51 md:items-center md:gap-8 md:pr-[12%] md:pl-10 [@media(max-height:820px)]:md:min-h-37" style={{ backgroundColor: m.color }}>
+          <Link to={`/${m.key.split('/')[0]}`} aria-label="Voltar ao início" className="absolute top-1 left-2 flex size-11 items-center justify-center rounded-md md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
+          <Title className="min-w-0 flex-1 pt-13 pb-4.5 text-[22px] md:py-5 md:text-[40px] [@media(max-height:820px)]:md:text-[34px]">{m.title}</Title>
+          <Scene module={m} className="w-28 self-center md:w-46 [@media(max-height:820px)]:md:w-33" />
+          <IconButton name="Favorito" aria-pressed={starred} onClick={() => toggleStar(m.key)} className="absolute top-1 right-2 aria-pressed:bg-transparent md:top-4 md:right-7">
             <Star className="size-5" strokeWidth={1.75} fill={starred ? 'currentColor' : 'none'} />
           </IconButton>
         </div>
-        <nav aria-label="Partes do módulo" className="flex justify-between border-b border-line text-[13px] md:mt-2 md:justify-start md:gap-6.5 md:text-base">
+        <nav aria-label="Partes do módulo" className="mx-5 flex justify-between border-b border-line text-[13px] md:mx-10 md:justify-start md:gap-4 md:text-base lg:gap-6.5">
           {tabs.map(([path, name, Icon]) => {
             const on = path ? pathname.startsWith(`/${m.key}${path}`) : pathname === `/${m.key}`
             return (
@@ -43,7 +44,7 @@ export function ModulePage({ module: m, tab, children }: { module: Module; tab?:
           })}
         </nav>
       </header>
-      <main className="@container flex flex-1 flex-col px-5 pt-5 pb-12 md:px-10 md:pt-7">{children}</main>
+      <main className="@container flex flex-1 flex-col px-5 pt-5 pb-24 md:px-10 md:pt-7">{children}</main>
     </Shell>
   )
 }

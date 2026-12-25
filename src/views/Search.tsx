@@ -43,7 +43,7 @@ export function Search() {
   return (
     <Shell top={false}>
       <title>Buscar · Estudos</title>
-      <main className="mx-auto flex w-full max-w-190 flex-col gap-6 px-5 pt-2 pb-12 md:gap-7 md:pt-7">
+      <main className="mx-auto flex w-full max-w-190 flex-col gap-6 px-5 pt-2 pb-24 md:gap-7 md:pt-7">
         <div className="-ml-3 flex items-center gap-1 md:ml-0">
           <Link to="/" aria-label="Voltar ao início" className="flex size-11 flex-none items-center justify-center md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
           <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-field px-3.5 text-mute focus-within:border-acc">

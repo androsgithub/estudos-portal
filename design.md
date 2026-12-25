@@ -7,18 +7,18 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 1. **O mais simples possível.** Cada tela tem um botão principal. Se a posição ou o contexto já dizem algo, a tela não repete.
 2. **O gabarito só aparece no final.** Durante as questões não há certo nem errado, nem pista na imagem, na busca ou no endereço.
 3. **Nada do que você faz se perde.** Tudo é salvo no aparelho na hora. A conta serve para levar o progresso e as notas a outro aparelho, guardar imagens e publicar notas.
-4. **Cor só com significado:** azul para ação, vermelho e verde só no resultado.
+4. **Cor só com significado:** azul para ação, vermelho e verde só no resultado, e a cor da capa para dizer em que módulo você está.
 
 ## Telas
 
 | Tela | Endereço | O que tem |
 |---|---|---|
-| Início | `#/ihc` | Capas dos módulos e "Revisar N cartões", se houver algum |
-| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeo ou capa, lista de vídeos, questões e cartões |
-| Módulo: Resumo | `…/resumo` | Sumário, o essencial de cada assunto com o minuto da aula, e "Minhas notas" ao lado (só no PC) |
+| Início | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
+| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões |
+| Módulo: Resumo | `…/resumo` | Sumário e o essencial de cada assunto, com o trecho da aula e os exemplos |
 | Módulo: Exemplos | `…/exemplos/6-2` | Um exemplo por página, com desenho, assuntos ao lado e Anterior, "2 de 4", Próximo. "6-2" é o segundo exemplo do assunto 6 |
 | Módulo: Materiais | `…/materiais` | Aulas e trechos usados, quantas questões e cartões saíram de cada um, e a leitura indicada |
-| Módulo: Notas | `…/notas` | As notas do módulo |
+| Módulo: Notas | `…/notas` | As notas do módulo em cartões, na largura toda, com "Nova nota" primeiro |
 | Minhas notas | `#/notas/<id>` | Todas as notas por módulo, com busca, e a nota aberta |
 | Nota publicada | `#/n/<código>` | Leitura, sem precisar de conta |
 | Questões | `…/questoes` | Uma por vez. "Ver nota" só na última |
@@ -38,12 +38,15 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo.
 - **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema para gravar no celular. O site não grava nem ouve a voz. O botão azul fica na última parte treinada, guardada só no aparelho. Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
+- **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
+- **Botão flutuante:** fica no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. "Nova nota" abre numa janela, já no módulo em que você está.
 - **Exemplos:** todos têm desenho, que se entende sem ler o texto. Quando dá, compara o errado (✗ vermelho) com o certo (✓ verde). Com minuto, vieram da aula; sem minuto, foram criados para o site.
 - **Notas:** salvas sozinhas enquanto se escreve. A nota nova só existe depois da primeira letra. `[[` liga a outra nota ou a um assunto do resumo, e cria a nota se ela não existir. Embaixo, "Citada em" mostra quem liga para ela. Se dois aparelhos mudaram a mesma nota sem sincronizar, ficam as duas: a outra ganha "(outro aparelho)" no título.
 - **Publicar:** toda nota nasce particular. Publicar é por nota, abre só para quem tem o link e pode ser desfeito a qualquer hora. O que se escreve depois só vai ao ar com "Publicar mudanças". Ligação para nota particular vira texto comum na página publicada. Apagar a nota também a tira do ar.
 - **Se um pedaço do site não baixar,** a tela avisa e oferece "Tentar de novo".
 - **Favoritos** são módulos. Aparecem na barra lateral só quando existe algum.
-- **Vídeo sem link do YouTube não aparece.** O módulo mostra a capa no lugar.
+- **Vídeo sem link do YouTube não aparece.** Sem nenhum vídeo, Questões e Cartões viram dois blocos no PC. O vídeo toca no próprio lugar.
+- **Módulo da vez, no Início:** o das questões paradas no meio, com "Continuar"; senão, o primeiro ainda sem nota; com todos feitos, o de nota mais baixa.
 - **Tema:** segue o sistema.
 - **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança. Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota.
 
@@ -53,22 +56,25 @@ Medido pela área da página, não pela janela. Texto corrido nunca passa de uns
 
 | Tela | A partir de | O que muda |
 |---|---|---|
-| Resumo | 1080px | Minhas notas ao lado |
-| Resumo | 1790px | Assuntos em duas colunas |
-| Exemplos | 1560px | Minhas notas ao lado, desenho maior |
+| Resumo | 1500px | Assuntos em duas colunas |
+| Exemplos | 1790px | Desenho maior |
 | Materiais | 1300px | Aulas e leitura lado a lado |
 | Nota aberta | 1600px | Resumo do módulo ao lado |
-| Início | 1790px (janela) | Capas maiores |
+| Início | 1500px | Destaque e capas lado a lado |
 
 ## Visual
 
 - **Componentes:** shadcn (`src/components/ui`), nas cores deste documento. **Ícones:** Lucide, traço 1.75, 18px. Cada assunto tem o seu (`icon` no JSON e `src/ui/topicIcons.ts`).
 
 - **Fontes:** Lora 700 nos títulos, Geist 400/500/600 no resto. Base de 16px no PC e 15px no celular; campos sempre com 16px.
-- **Raio:** 6px em marcas pequenas, 8px em botões, campos e alternativas, 12px em capas, desenhos e janelas.
+- **Raio:** 6px em marcas pequenas, 8px em botões e campos, 10px em alternativas, 12px em capas, desenhos e janelas, 16px no destaque e nos cartões.
 - **Alvo de toque:** 44px no mínimo.
 - **Bordas, sem sombra,** menos no que flutua (menus, sugestões e avisos). Foco com contorno de 2px em azul, afastado 2px.
 - **Movimento:** 150 a 220ms, só em mudança de estado. Desligado com "reduzir movimento".
+
+- **Cor do módulo:** é o fundo da capa (`color` em `data/catalog.json`; um teste confere que são iguais). Aparece no destaque do Início, na faixa do módulo, na área da pergunta, na frente do cartão e do treino e no resultado. Fica igual nos dois temas, com texto e botão escuros (classe `.tint`).
+- **Faixa do módulo:** mesma altura em todas as partes, para as abas não mudarem de lugar. Mais baixa em tela de até 820px de altura.
+- **Cena da capa:** só no Início, na faixa e no resultado. Nas questões entra só a cor, para a imagem não dar pista.
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|

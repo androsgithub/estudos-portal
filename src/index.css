@@ -85,13 +85,28 @@
 
 @layer base {
   * { border-color: var(--line); }
-  html { scrollbar-gutter: stable; }
   body { background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
   @media (width >= 48rem) { body { font-size: 16px; } }
   button { cursor: pointer; }
   button:disabled { cursor: default; }
   :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
   svg text { font-family: var(--font-sans); }
+}
+
+/* Área na cor do módulo, sempre clara: aqui os textos, botões e linhas usam tinta escura nos dois temas.
+   Valores fixos: no pacote final, light-dark() já vem resolvido da raiz e não muda aqui dentro. */
+.tint {
+  color-scheme: light;
+  --ink: #18181b;
+  --ink2: #3f3f46;
+  --acc: #18181b;
+  --acc-hover: #3f3f46;
+  --acc-ink: #ffffff;
+  --mute: #3f3f46;
+  --line: rgb(24 24 27 / .2);
+  --panel: rgb(24 24 27 / .08);
+  --accent: rgb(24 24 27 / .08);
+  color: var(--ink);
 }
 
 /* O texto da nota: igual no editor e na página publicada. */

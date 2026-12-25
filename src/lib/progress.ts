@@ -96,6 +96,7 @@ export const getProgress = () => progress
 export const useProgress = () => useSyncExternalStore(subscribe, getProgress)
 
 export const getQuiz = (key: string): QuizSession | undefined => quizzes[key]
+export const useQuizzes = () => useSyncExternalStore(subscribe, () => quizzes)
 export const useQuiz = (key: string) => useSyncExternalStore(subscribe, () => quizzes[key])
 export function saveQuiz(key: string, session: QuizSession | null) {
   quizzes = { ...quizzes }
