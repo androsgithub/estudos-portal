@@ -20,6 +20,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 - `data/<materia>/<modulo>.json`: questões e cartões. **Não mude os `id`:** o progresso salvo depende deles.
 - `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome).
 - `data/<materia>/estudo/<modulo>.json`: `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada) e `sources` (de qual trecho saiu cada questão e cartão).
+- `data/<materia>/treino/<modulo>.json`: treino em voz alta, para módulo sem questões e cartões. Cada parte tem frases `[informal, formal]`, ou `steps` com tarefas fixas. Matéria sem aulas não tem `aulas.json`, e os módulos dela não têm `lessons` no catálogo.
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.
 - `public/capas/`: capas em voxel (SVG, 360 × 640) e quadros dos vídeos.
 - `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import type { Module } from '@/lib/content'
 import { dueCards, gradeText, useProgress, useQuiz } from '@/lib/progress'
 import { stillValid } from '@/lib/quiz'
+import { currentPart } from '@/lib/training'
 import { ButtonLink, plural } from '@/ui/bits'
 import { ModulePage } from '@/ui/ModulePage'
 
@@ -67,7 +68,16 @@ export function ModuleView({ module: m }: { module: Module }) {
               </ul>
             </section>
           )}
-          <div className="border-b border-line">
+          {m.training && (
+            <div className="border-b border-line">
+              {m.training.parts.map((p, i) => (
+                <Step key={p.title} name={p.title} detail={p.detail}>
+                  <ButtonLink main={i === currentPart(m.key)} aria-label={`${p.steps ? 'Fazer' : 'Treinar'}: ${p.title}`} to={`/${m.key}/treino/${i}`}>{p.steps ? 'Fazer' : 'Treinar'}</ButtonLink>
+                </Step>
+              ))}
+            </div>
+          )}
+          {m.questions.length > 0 && <div className="border-b border-line">
             <Step
               name="Questões"
               detail={stopped ? `Parou na ${stopped.at + 1} de ${stopped.ids.length}` : last != null ? `${plural(m.questions.length, 'questão', 'questões')}, última nota ${gradeText(last)}` : `${plural(m.questions.length, 'questão', 'questões')}, nota no final`}
@@ -77,7 +87,7 @@ export function ModuleView({ module: m }: { module: Module }) {
             <Step name="Cartões" detail={due ? `${due} para revisar hoje` : 'Nenhum para revisar hoje'}>
               {due > 0 && <ButtonLink to={`/${m.key}/cartoes`}>Revisar</ButtonLink>}
             </Step>
-          </div>
+          </div>}
         </div>
       </div>
     </ModulePage>

@@ -17,8 +17,8 @@ export function Summary({ module: m }: { module: Module }) {
               <h2 className="text-[17px] leading-snug font-semibold md:text-lg">{t.title}</h2>
               <p className="mt-1.5 text-ink2"><Line text={t.text} /></p>
               <div className="mt-1 flex flex-wrap gap-x-6 text-sm">
-                <LessonLink module={m} from={t.from} />
-                <Link to={`/${m.key}/exemplos?assunto=${i + 1}`} className="inline-flex min-h-11 items-center text-acc hover:underline md:min-h-8">{plural(t.examples.length, 'exemplo', 'exemplos')}</Link>
+                {t.from && <LessonLink module={m} from={t.from} />}
+                {t.examples.length > 0 && <Link to={`/${m.key}/exemplos?assunto=${i + 1}`} className="inline-flex min-h-11 items-center text-acc hover:underline md:min-h-8">{plural(t.examples.length, 'exemplo', 'exemplos')}</Link>}
               </div>
             </section>
           ))}

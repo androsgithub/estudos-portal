@@ -1,0 +1,13 @@
+{
+  "topics": [
+    { "icon": "messages-square", "title": "Registro é o jeito de falar de cada situação", "text": "“Nóis” e “tamo” são fala informal, não burrice. O problema é só ter esse jeito quando a situação pede outro. A meta é ganhar uma segunda opção, não apagar a primeira.", "examples": [] },
+    { "icon": "list-ordered", "title": "O que corrigir primeiro", "text": "Comece pelo que mais chama atenção: **nóis vai** e **os menino saiu**. Depois vêm **tamo** e **vamo**, e o som de **nóis** no lugar de **nós**.", "examples": [] },
+    { "icon": "route", "title": "O atalho: “a gente”", "text": "Troque só o começo e mantenha o verbo: **nóis vai** vira **a gente vai**. É aceito na fala, até em reunião. Só não diga “a gente vamos”. Em texto e situação muito formal, use “nós”.", "examples": [] },
+    { "icon": "thumbs-up", "title": "O que deixar em paz", "text": "**Tá**, **tô**, **pra** e **cê** aparecem na conversa de quase todo mundo, inclusive de quem fala muito bem. Só evite em discurso ou entrevista bem formal.", "examples": [] },
+    { "icon": "brain", "title": "Por que saber a regra não basta", "text": "Na conversa, a atenção está na ideia, e a boca usa o caminho mais treinado. Por isso o treino é curto, frequente e com um foco por semana. Falar mais devagar ajuda na hora.", "examples": [] },
+    { "icon": "undo-2", "title": "Quando escapar", "text": "Em conversa, siga em frente: voltar para corrigir chama mais atenção. No treino, pare e repita a frase inteira. Com amigos e família, fale como quiser.", "examples": [] },
+    { "icon": "mic", "title": "Conte de ouvido", "text": "A transcrição automática costuma “consertar” a fala e escrever “estamos” onde você disse “tamo”. Para contar os desvios, ouça a gravação.", "examples": [] }
+  ],
+  "readings": [],
+  "sources": {}
+}

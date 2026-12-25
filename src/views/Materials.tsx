@@ -17,7 +17,7 @@ function counter(m: Module) {
 const link = 'inline-flex min-h-11 items-center text-acc hover:underline md:min-h-8'
 
 export function Materials({ module: m }: { module: Module }) {
-  const { course } = subjectOf(m)
+  const course = subjectOf(m).course!
   const count = counter(m)
   const used = [...new Set(Object.values(m.sources).flat())]
   // As aulas do módulo primeiro; depois as de outros módulos que alguma questão também usa.

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
-import { findModule, findSubject, subjects } from './lib/content'
+import { findModule, findSubject, hasExamples, subjects } from './lib/content'
 import { Broken } from './ui/Broken'
 import { Cards } from './views/Cards'
 import { Home } from './views/Home'
@@ -8,6 +8,7 @@ import { Examples } from './views/Examples'
 import { Materials } from './views/Materials'
 import { ModuleView } from './views/ModuleView'
 import { ModuleNotes, Notes } from './views/Notes'
+import { Practice } from './views/Practice'
 import { PublicNote } from './views/PublicNote'
 import { Quiz } from './views/Quiz'
 import { Result } from './views/Result'
@@ -26,9 +27,18 @@ function SubjectRoute({ cards }: { cards?: boolean }) {
   if (!s) return <Lost />
   return cards ? <Cards mods={s.modules} exit={`/${s.id}`} /> : <Home subject={s} />
 }
+function PracticeRoute() {
+  const m = useModule()
+  const part = Number(useParams().part)
+  if (!m?.training?.parts[part]) return <Lost />
+  return <Practice key={`${m.key}/${part}`} module={m} training={m.training} part={part} />
+}
 function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' | 'examples' | 'materials' | 'notes' }) {
   const m = useModule()
   if (!m) return <Lost />
+  // Nem todo módulo tem todas as partes: treino não tem questões, cartões, exemplos nem aulas.
+  const missing = { quiz: !m.questions.length, result: !m.questions.length, cards: !m.cards.length, examples: !hasExamples(m), materials: !m.lessons.length, summary: false, notes: false }
+  if (view && missing[view]) return <Navigate to={`/${m.key}`} replace />
   if (view === 'quiz') return <Quiz key={m.key} module={m} />
   if (view === 'result') return <Result module={m} />
   if (view === 'cards') return <Cards key={m.key} mods={[m]} exit={`/${m.key}`} />
@@ -68,6 +78,7 @@ export function App() {
       <Route path=":subject/:module/questoes" element={<ModuleRoute view="quiz" />} />
       <Route path=":subject/:module/resultado" element={<ModuleRoute view="result" />} />
       <Route path=":subject/:module/cartoes" element={<ModuleRoute view="cards" />} />
+      <Route path=":subject/:module/treino/:part" element={<PracticeRoute />} />
       <Route path="*" element={<Lost />} />
     </Routes>
     </Broken>

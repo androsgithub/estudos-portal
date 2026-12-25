@@ -33,7 +33,7 @@ function Nav() {
       {starred.length > 0 && <Group name="Favoritos">{starred.map((m) => <Item key={m.key} to={`/${m.key}`} icon={Star} here={pathname === `/${m.key}`}>{m.title}</Item>)}</Group>}
       <Group name="Matérias">
         {subjects.map((s) => (
-          <Item key={s.id} to={`/${s.id}`} icon={BookMarked} here={pathname === '/' || pathname === `/${s.id}` || (pathname.startsWith(`/${s.id}/`) && !starred.some((m) => pathname === `/${m.key}`))}>{s.title}</Item>
+          <Item key={s.id} to={`/${s.id}`} icon={BookMarked} here={(pathname === '/' && s === subjects[0]) || pathname === `/${s.id}` || (pathname.startsWith(`/${s.id}/`) && !starred.some((m) => pathname === `/${m.key}`))}>{s.title}</Item>
         ))}
       </Group>
       <div className="mt-auto pt-5">

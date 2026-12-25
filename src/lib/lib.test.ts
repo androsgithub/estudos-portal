@@ -10,6 +10,7 @@ import type { Attempt, Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
 import { blocks, inline, plain } from './text'
 import { search } from './search'
+import { session } from './training'
 import { oldLink } from './oldLinks'
 import type { Drawings } from '../drawings/kit'
 import { PRESETS } from '../ui/presets'
@@ -62,7 +63,7 @@ describe('aulas, resumo e exemplos', () => {
   it('todo trecho citado tem nome e cabe na duração da aula', () => {
     for (const m of modules) {
       for (const r of Object.values(m.sources).flat()) expect(passage(m, r).name, r).toBeTruthy()
-      const cited = [...Object.values(m.sources).flat(), ...m.topics.flatMap((t) => [t.from, ...t.examples.flatMap((e) => e.from ?? [])]), ...m.readings.flatMap((r) => r.parts.map((p) => p.from))]
+      const cited = [...Object.values(m.sources).flat(), ...m.topics.flatMap((t) => [...(t.from ? [t.from] : []), ...t.examples.flatMap((e) => e.from ?? [])]), ...m.readings.flatMap((r) => r.parts.map((p) => p.from))]
       for (const r of cited) expect(seconds(passage(m, r).at), r).toBeLessThan(seconds(passage(m, r).lesson.length))
     }
   })
@@ -70,10 +71,10 @@ describe('aulas, resumo e exemplos', () => {
     for (const m of modules)
       for (const t of m.topics) {
         expect(plain(t.text).length, t.title).toBeLessThan(260)
-        expect(t.examples.length, t.title).toBeGreaterThanOrEqual(4)
+        if (m.lessons.length) expect(t.from && t.examples.length, t.title).toBeGreaterThanOrEqual(4)
       }
     expect(modules.flatMap((m) => m.topics).filter((t) => !TOPIC_ICONS[t.icon])).toEqual([])
-    expect(modules.flatMap((m) => m.lessons)).toEqual(subjects[0].course.lessons.map((l) => l.n))
+    expect(modules.flatMap((m) => m.lessons)).toEqual(subjects.flatMap((s) => s.course?.lessons.map((l) => l.n) ?? []))
   })
 })
 
@@ -84,6 +85,27 @@ describe('desenhos dos exemplos', () => {
       const drawings = files[`../drawings/${m.key}.tsx`] ?? {}
       expect(Object.keys(drawings).sort(), m.key).toEqual(m.topics.flatMap((t) => t.examples.map((e) => e.title)).sort())
       for (const [title, d] of Object.entries(drawings)) expect(d.alt.length, title).toBeGreaterThan(10)
+    }
+  })
+})
+
+describe('treino em voz alta', () => {
+  const trainings = modules.flatMap((m) => m.training ?? [])
+  it('toda parte vira um treino completo, sem tarefa repetida', () => {
+    expect(trainings).toHaveLength(1)
+    for (const t of trainings)
+      for (const p of t.parts) {
+        const steps = session(t, p)
+        expect(steps.every((s) => s.label && s.text), p.title).toBe(true)
+        expect(new Set(steps.map((s) => s.text)).size, p.title).toBe(steps.length)
+        if (!p.steps) expect([steps.length, steps.filter((s) => s.answer).length, !!p.count, !!p.minutes], p.title).toEqual([11, 5, true, true])
+      }
+  })
+  it('toda frase tem a versão formal, diferente da informal', () => {
+    for (const [informal, formal] of trainings.flatMap((t) => t.parts.flatMap((p) => p.phrases ?? []))) {
+      expect(formal, informal).toBeTruthy()
+      expect(formal).not.toBe(informal)
+      expect(formal).not.toMatch(/nóis|a gente \w+mos\b/i)
     }
   })
 })

@@ -1,7 +1,7 @@
 import { BookOpen, ChevronLeft, GraduationCap, Library, Lightbulb, NotebookPen, Star } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
-import type { Module } from '@/lib/content'
+import { hasExamples, type Module } from '@/lib/content'
 import { toggleStar, useProgress } from '@/lib/progress'
 import { IconButton, Title } from './bits'
 import { Shell } from './Shell'
@@ -15,10 +15,11 @@ const TABS = [
   ['/notas', 'Notas', NotebookPen],
 ] as const
 
-/** Título, estrela e as cinco partes do módulo. */
+/** Título, estrela e as partes do módulo. Exemplos e Materiais só aparecem quando existem. */
 export function ModulePage({ module: m, tab, children }: { module: Module; tab?: string; children: ReactNode }) {
   const starred = !!useProgress().modules[m.key]?.starred
   const { pathname } = useLocation()
+  const tabs = TABS.filter(([path]) => (path === '/exemplos' ? hasExamples(m) : path === '/materiais' ? m.lessons.length > 0 : true))
   return (
     <Shell top={false}>
       <title>{`${tab ? `${tab} · ` : ''}${m.title} · Estudos`}</title>
@@ -31,7 +32,7 @@ export function ModulePage({ module: m, tab, children }: { module: Module; tab?:
           </IconButton>
         </div>
         <nav aria-label="Partes do módulo" className="flex justify-between border-b border-line text-[13px] md:mt-2 md:justify-start md:gap-6.5 md:text-base">
-          {TABS.map(([path, name, Icon]) => {
+          {tabs.map(([path, name, Icon]) => {
             const on = path ? pathname.startsWith(`/${m.key}${path}`) : pathname === `/${m.key}`
             return (
               <Link key={path} to={`/${m.key}${path}`} aria-current={on ? 'page' : undefined} className={`-mb-px flex min-h-13 flex-col items-center justify-center gap-0.5 border-b-2 transition-colors duration-150 md:min-h-11.5 md:flex-row md:gap-2 ${on ? 'border-acc font-semibold' : 'border-transparent text-mute hover:text-ink'}`}>

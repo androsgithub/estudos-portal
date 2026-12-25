@@ -1,4 +1,5 @@
 import catalog from '../../data/catalog.json'
+import type { Training } from './training'
 
 export type Visual =
   | { type: 'image'; title?: string; src: string; alt?: string; caption?: string }
@@ -47,7 +48,8 @@ export interface Topic {
   icon: string
   title: string
   text: string
-  from: Ref
+  /** Vazio em matéria sem aulas. */
+  from?: Ref
   image?: string
   imageAlt?: string
   /** Exemplo com `from` veio da aula; sem ele, foi criado para o site. */
@@ -72,8 +74,10 @@ export interface Lesson {
 
 export interface Module {
   key: string
-  /** Aulas que pertencem ao módulo. */
+  /** Aulas que pertencem ao módulo. Vazio em matéria sem aulas. */
   lessons: number[]
+  /** Treino em voz alta, no lugar das questões e dos cartões. */
+  training?: Training
   topics: Topic[]
   readings: Reading[]
   /** Id da questão ou do cartão → trechos de aula. Lista vazia: não está nas aulas. */
@@ -91,13 +95,14 @@ export interface Module {
 export interface Subject {
   id: string
   title: string
-  /** Aulas de onde o conteúdo saiu. */
-  course: { origin: string; playlist: string; lessons: Lesson[] }
+  /** Aulas de onde o conteúdo saiu, quando há. */
+  course?: { origin: string; playlist: string; lessons: Lesson[] }
   modules: Module[]
 }
 
 const banks = import.meta.glob<{ questions: Question[]; flashcards: Card[] }>(['../../data/*/*.json', '!**/aulas.json'], { eager: true, import: 'default' })
-const courses = import.meta.glob<Subject['course']>('../../data/*/aulas.json', { eager: true, import: 'default' })
+const courses = import.meta.glob<NonNullable<Subject['course']>>('../../data/*/aulas.json', { eager: true, import: 'default' })
+const trainings = import.meta.glob<Training>('../../data/*/treino/*.json', { eager: true, import: 'default' })
 const studies = import.meta.glob<Pick<Module, 'topics' | 'readings' | 'sources' | 'extras'>>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
 
 function file<T>(list: Record<string, T>, name: string): T {
@@ -108,22 +113,24 @@ function file<T>(list: Record<string, T>, name: string): T {
 
 export const subjects: Subject[] = catalog.subjects.map((s) => ({
   ...s,
-  course: file(courses, `${s.id}/aulas`),
+  course: s.modules.some((m) => 'lessons' in m) ? file(courses, `${s.id}/aulas`) : undefined,
   modules: s.modules.map((m) => {
-    const bank = file(banks, m.key)
-    return { ...m, ...file(studies, m.key.replace('/', '/estudo/')), videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
+    const training = trainings[`../../data/${m.key.replace('/', '/treino/')}.json`]
+    const bank = training ? { questions: [], flashcards: [] } : file(banks, m.key)
+    return { ...m, lessons: ('lessons' in m && m.lessons) || [], training, ...file(studies, m.key.replace('/', '/estudo/')), videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
   }),
 }))
 
 export const modules = subjects.flatMap((s) => s.modules)
 export const findSubject = (id?: string) => subjects.find((s) => s.id === id)
 export const findModule = (key: string) => modules.find((m) => m.key === key)
+export const hasExamples = (m: Module) => m.topics.some((t) => t.examples.length > 0)
 export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
 
 /** Abre o trecho: "5@8:25" → aula 5, "8:25", endereço no YouTube já nesse ponto. */
 export function passage(m: Module, ref: Ref) {
   const [n, at] = ref.split('@')
-  const lesson = subjectOf(m).course.lessons.find((l) => l.n === Number(n))
+  const lesson = subjectOf(m).course?.lessons.find((l) => l.n === Number(n))
   if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)
   return { lesson, at, name: lesson.passages[at], url: `https://www.youtube.com/watch?v=${lesson.youtube}&t=${seconds(at)}s` }
 }

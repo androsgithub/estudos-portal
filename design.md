@@ -24,6 +24,7 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Questões | `…/questoes` | Uma por vez. "Ver nota" só na última |
 | Resultado | `…/resultado` | Nota de 0 a 10, as erradas com explicação e "Refazer as N erradas" |
 | Cartões | `…/cartoes` ou `#/ihc/cartoes` | Pergunta, resposta e as 4 notas: Errei, Difícil, Bom, Fácil |
+| Treino | `…/treino/1` | Só em módulo de fala: uma tarefa em voz alta por vez, com "Conferir" nas frases. 0 é o diagnóstico; de 1 em diante, as semanas |
 | Busca | `#/busca?q=` | Notas, vídeos, assuntos do resumo, questões e cartões. Leva ao módulo, sem mostrar respostas |
 | Entrar | `#/entrar` | E-mail, senha e "Usar sem conta" |
 
@@ -35,6 +36,7 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 
 - **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta. Sair no meio guarda o ponto.
 - **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo.
+- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema para gravar no celular. O site não grava nem ouve a voz. O botão azul fica na última parte treinada, guardada só no aparelho. Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
 - **Exemplos:** todos têm desenho, que se entende sem ler o texto. Quando dá, compara o errado (✗ vermelho) com o certo (✓ verde). Com minuto, vieram da aula; sem minuto, foram criados para o site.
 - **Notas:** salvas sozinhas enquanto se escreve. A nota nova só existe depois da primeira letra. `[[` liga a outra nota ou a um assunto do resumo, e cria a nota se ela não existir. Embaixo, "Citada em" mostra quem liga para ela. Se dois aparelhos mudaram a mesma nota sem sincronizar, ficam as duas: a outra ganha "(outro aparelho)" no título.

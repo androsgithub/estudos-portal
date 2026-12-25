@@ -1,0 +1,96 @@
+{
+  "parts": [
+    {
+      "title": "Diagnóstico",
+      "detail": "Uma vez só, antes de começar. 15 minutos",
+      "end": "Anote as contagens nas notas do módulo e comece pela semana do que mais apareceu.",
+      "steps": [
+        { "label": "Grave 2 minutos no celular, sem se corrigir", "text": "Conte para um amigo como foi sua semana." },
+        { "label": "Grave mais 2 minutos, sem se corrigir", "text": "Explique para um recrutador um projeto que você fez." },
+        { "label": "Ouça as duas gravações e conte", "text": "Quantas vezes o verbo ficou no singular depois de “nós” ou “nóis”?", "answer": "Exemplos: “nóis vai”, “nóis foi”, “nóis tá”. É o foco da semana 1." },
+        { "label": "Ouça de novo e conte", "text": "Quantas vezes o verbo perdeu o “s” do final?", "answer": "Exemplos: “tamo”, “vamo”, “fizemo”. É o foco da semana 2." },
+        { "label": "Ouça mais uma vez e conte", "text": "Quantas vezes o plural ficou pela metade?", "answer": "Exemplos: “os cara chegou”, “as coisa tá cara”. É o foco da semana 3." }
+      ]
+    },
+    {
+      "title": "Semana 1: concordância",
+      "detail": "“Nóis vai” vira “nós vamos”",
+      "minutes": 1,
+      "count": "Quantas vezes o verbo ficou no singular depois de “nós” ou “nóis”?",
+      "phrases": [
+        ["Nóis vai sair mais cedo hoje.", "Nós vamos sair mais cedo hoje.\n\nA gente vai sair mais cedo hoje."],
+        ["Nóis tá precisando de ajuda.", "Nós estamos precisando de ajuda.\n\nA gente está precisando de ajuda."],
+        ["Nóis foi lá ontem.", "Nós fomos lá ontem.\n\nA gente foi lá ontem."],
+        ["Nóis não sabia disso.", "Nós não sabíamos disso.\n\nA gente não sabia disso."],
+        ["Nóis tinha combinado outra coisa.", "Nós tínhamos combinado outra coisa.\n\nA gente tinha combinado outra coisa."],
+        ["Nóis fez tudo no prazo.", "Nós fizemos tudo no prazo.\n\nA gente fez tudo no prazo."],
+        ["Nóis pode conversar amanhã?", "Nós podemos conversar amanhã?\n\nA gente pode conversar amanhã?"],
+        ["Nóis é amigo faz tempo.", "Nós somos amigos faz tempo.\n\nA gente é amigo faz tempo."],
+        ["Nóis quer mudar o horário.", "Nós queremos mudar o horário.\n\nA gente quer mudar o horário."],
+        ["Nóis viu o erro e avisou.", "Nós vimos o erro e avisamos.\n\nA gente viu o erro e avisou."]
+      ]
+    },
+    {
+      "title": "Semana 2: final dos verbos",
+      "detail": "“Tamo” vira “estamos”",
+      "minutes": 1,
+      "count": "Quantas vezes o verbo perdeu o “s” do final?",
+      "phrases": [
+        ["Tamo quase terminando.", "Estamos quase terminando."],
+        ["Vamo começar a reunião?", "Vamos começar a reunião?"],
+        ["Já fizemo essa parte.", "Já fizemos essa parte."],
+        ["Precisamo conversar.", "Precisamos conversar."],
+        ["Ficamo esperando uma hora.", "Ficamos esperando uma hora."],
+        ["Tivemo um problema na entrega.", "Tivemos um problema na entrega."],
+        ["Podemo marcar para sexta?", "Podemos marcar para sexta?"],
+        ["Tamo junto nesse projeto.", "Estamos juntos nesse projeto."],
+        ["Chegamo atrasado por causa da chuva.", "Chegamos atrasados por causa da chuva."],
+        ["Falamo com o cliente ontem.", "Falamos com o cliente ontem."]
+      ]
+    },
+    {
+      "title": "Semana 3: plural",
+      "detail": "“Os cara chegou” vira “os caras chegaram”",
+      "minutes": 1,
+      "count": "Quantas vezes o plural ficou pela metade?",
+      "phrases": [
+        ["Os cara já chegou.", "Os caras já chegaram."],
+        ["As pessoa não entende.", "As pessoas não entendem."],
+        ["Eles falou que vinha.", "Eles falaram que vinham."],
+        ["Meus amigo mora longe.", "Meus amigos moram longe."],
+        ["As coisa tá cara.", "As coisas estão caras."],
+        ["Os documento tá na mesa.", "Os documentos estão na mesa."],
+        ["Faltou duas pessoa hoje.", "Faltaram duas pessoas hoje."],
+        ["Elas foi embora cedo.", "Elas foram embora cedo."],
+        ["Os dois trabalha comigo.", "Os dois trabalham comigo."],
+        ["Aquelas ideia era boa.", "Aquelas ideias eram boas."]
+      ]
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior",
+      "minutes": 2,
+      "count": "Quantos desvios apareceram, somando os três tipos?",
+      "end": "Quando ficar fácil, refaça o diagnóstico e compare com a primeira gravação."
+    }
+  ],
+  "questions": [
+    "O que você e seus amigos fazem no fim de semana?",
+    "Como vocês resolveram o último problema no trabalho ou na faculdade?",
+    "O que sua família fazia nas férias quando você era criança?",
+    "O que vocês vão fazer no próximo feriado?",
+    "Se você montasse uma equipe, como vocês trabalhariam?",
+    "Como você e seu melhor amigo se conheceram?",
+    "O que você e sua família costumam comer no domingo?",
+    "O que vocês fariam com um mês de folga?"
+  ],
+  "topics": [
+    "Um projeto que você fez com outras pessoas",
+    "Um passeio ou uma viagem em grupo",
+    "Uma discussão que vocês tiveram e como terminou",
+    "Um filme ou jogo que você recomenda, e por quê",
+    "O que mudou na sua turma de amigos nos últimos anos",
+    "De IHC: o que é affordance, para quem nunca ouviu falar",
+    "De IHC: por que um site confunde as pessoas"
+  ]
+}

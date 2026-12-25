@@ -29,7 +29,7 @@ const Lesson = ({ module: m }: { module: Module }) => (
       <section key={t.title} className="border-t border-line py-4">
         <h3 className="text-[17px] leading-snug font-semibold">{t.title}</h3>
         <p className="mt-1 text-ink2"><Line text={t.text} /></p>
-        <div className="mt-0.5 text-[15px]"><LessonLink module={m} from={t.from} /></div>
+        {t.from && <div className="mt-0.5 text-[15px]"><LessonLink module={m} from={t.from} /></div>}
       </section>
     ))}
   </aside>

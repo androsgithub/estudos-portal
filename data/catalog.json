@@ -47,6 +47,19 @@
           "videos": []
         }
       ]
+    },
+    {
+      "id": "eloquencia",
+      "title": "Eloquência",
+      "modules": [
+        {
+          "key": "eloquencia/01-registro-formal",
+          "title": "Registro formal na fala",
+          "cover": "./capas/registro-formal.svg",
+          "coverAlt": "uma pessoa diante de um microfone azul em um palco",
+          "videos": []
+        }
+      ]
     }
   ]
 }
