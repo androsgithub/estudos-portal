@@ -1,0 +1,68 @@
+import { useEffect, useRef } from 'react'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
+import { findModule, findSubject, subjects } from './lib/content'
+import { Cards } from './views/Cards'
+import { Home } from './views/Home'
+import { Examples } from './views/Examples'
+import { Materials } from './views/Materials'
+import { ModuleView } from './views/ModuleView'
+import { Notes } from './views/Notes'
+import { Quiz } from './views/Quiz'
+import { Result } from './views/Result'
+import { Search } from './views/Search'
+import { SignIn } from './views/SignIn'
+import { Summary } from './views/Summary'
+
+const useModule = () => {
+  const { subject, module } = useParams()
+  return findModule(`${subject}/${module}`)
+}
+const Lost = () => <Navigate to="/" replace />
+
+function SubjectRoute({ cards }: { cards?: boolean }) {
+  const s = findSubject(useParams().subject)
+  if (!s) return <Lost />
+  return cards ? <Cards mods={s.modules} exit={`/${s.id}`} /> : <Home subject={s} />
+}
+function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' | 'examples' | 'materials' | 'notes' }) {
+  const m = useModule()
+  if (!m) return <Lost />
+  if (view === 'quiz') return <Quiz key={m.key} module={m} />
+  if (view === 'result') return <Result module={m} />
+  if (view === 'cards') return <Cards key={m.key} mods={[m]} exit={`/${m.key}`} />
+  if (view === 'summary') return <Summary module={m} />
+  if (view === 'examples') return <Examples module={m} />
+  if (view === 'materials') return <Materials key={m.key} module={m} />
+  if (view === 'notes') return <Notes key={m.key} module={m} />
+  return <ModuleView key={m.key} module={m} />
+}
+
+export function App() {
+  const { pathname, search, key } = useLocation()
+  const page = useRef('')
+  // Tela nova começa no topo; `?assunto=3` leva ao assunto, também quando se clica nele de novo.
+  useEffect(() => {
+    const topic = document.getElementById(`assunto-${new URLSearchParams(search).get('assunto')}`)
+    if (topic) topic.scrollIntoView()
+    else if (page.current !== pathname) scrollTo(0, 0)
+    page.current = pathname
+  }, [pathname, search, key])
+  return (
+    <Routes>
+      <Route index element={<Home subject={subjects[0]} />} />
+      <Route path="busca" element={<Search />} />
+      <Route path="entrar" element={<SignIn />} />
+      <Route path=":subject" element={<SubjectRoute />} />
+      <Route path=":subject/cartoes" element={<SubjectRoute cards />} />
+      <Route path=":subject/:module" element={<ModuleRoute />} />
+      <Route path=":subject/:module/resumo" element={<ModuleRoute view="summary" />} />
+      <Route path=":subject/:module/exemplos" element={<ModuleRoute view="examples" />} />
+      <Route path=":subject/:module/materiais" element={<ModuleRoute view="materials" />} />
+      <Route path=":subject/:module/notas" element={<ModuleRoute view="notes" />} />
+      <Route path=":subject/:module/questoes" element={<ModuleRoute view="quiz" />} />
+      <Route path=":subject/:module/resultado" element={<ModuleRoute view="result" />} />
+      <Route path=":subject/:module/cartoes" element={<ModuleRoute view="cards" />} />
+      <Route path="*" element={<Lost />} />
+    </Routes>
+  )
+}

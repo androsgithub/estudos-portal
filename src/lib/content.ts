@@ -1,0 +1,128 @@
+import catalog from '../../data/catalog.json'
+
+export type Visual =
+  | { type: 'image'; title?: string; src: string; alt?: string; caption?: string }
+  | { type: 'svg'; preset: string; title?: string; caption?: string }
+  | { type: 'code'; code: string; title?: string; lang?: string }
+  | { type: 'chart'; chartType: 'bar'; title?: string; subtitle?: string; unit?: string; targetLine?: number | null; items: { label: string; sub?: string; value: number }[] }
+  | { type: 'chart'; chartType: 'line'; title?: string; subtitle?: string; xLabel?: string; yUnit?: string; yMax?: number; points: { x: string; y: number }[] }
+
+export interface Question {
+  id: string
+  concept: string
+  question: string
+  scenario?: string
+  assertions?: { first: string; second: string }
+  options: string[]
+  answerIndex?: number
+  answerIndices?: number[]
+  keepOptionOrder?: boolean
+  explanation: string
+  visual?: Visual
+  explanationVisual?: Visual
+}
+
+export interface Card {
+  id: string
+  front: string
+  back: string
+  tag: string
+  visual?: Visual
+  visualPosition?: 'front' | 'back'
+}
+
+export interface Video {
+  title: string
+  duration: string
+  /** Id do YouTube. Vazio = ainda não enviado: o vídeo não aparece no site. */
+  youtube: string
+  cover?: string
+}
+
+/** "5@8:25" é a aula 5 aos 8 minutos e 25 segundos. */
+export type Ref = string
+
+export interface Topic {
+  title: string
+  text: string
+  from: Ref
+  image?: string
+  imageAlt?: string
+  /** Exemplo com `from` veio da aula; sem ele, foi criado para o site. */
+  examples: { title: string; text: string; from?: Ref }[]
+}
+
+export interface Reading {
+  title: string
+  by: string
+  url?: string
+  parts: { text: string; from: Ref }[]
+}
+
+export interface Lesson {
+  n: number
+  title: string
+  youtube: string
+  length: string
+  /** Minuto → do que a aula trata ali. */
+  passages: Record<string, string>
+}
+
+export interface Module {
+  key: string
+  /** Aulas que pertencem ao módulo. */
+  lessons: number[]
+  topics: Topic[]
+  readings: Reading[]
+  /** Id da questão ou do cartão → trechos de aula. Lista vazia: não está nas aulas. */
+  sources: Record<string, Ref[]>
+  /** O que a questão ou o cartão diz além da aula citada. */
+  extras?: Record<string, string>
+  title: string
+  cover: string
+  coverAlt: string
+  videos: Video[]
+  questions: Question[]
+  cards: Card[]
+}
+
+export interface Subject {
+  id: string
+  title: string
+  /** Aulas de onde o conteúdo saiu. */
+  course: { origin: string; playlist: string; lessons: Lesson[] }
+  modules: Module[]
+}
+
+const banks = import.meta.glob<{ questions: Question[]; flashcards: Card[] }>(['../../data/*/*.json', '!**/aulas.json'], { eager: true, import: 'default' })
+const courses = import.meta.glob<Subject['course']>('../../data/*/aulas.json', { eager: true, import: 'default' })
+const studies = import.meta.glob<Pick<Module, 'topics' | 'readings' | 'sources' | 'extras'>>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
+
+function file<T>(list: Record<string, T>, name: string): T {
+  const found = list[`../../data/${name}.json`]
+  if (!found) throw new Error(`Falta o arquivo data/${name}.json`)
+  return found
+}
+
+export const subjects: Subject[] = catalog.subjects.map((s) => ({
+  ...s,
+  course: file(courses, `${s.id}/aulas`),
+  modules: s.modules.map((m) => {
+    const bank = file(banks, m.key)
+    return { ...m, ...file(studies, m.key.replace('/', '/estudo/')), videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
+  }),
+}))
+
+export const modules = subjects.flatMap((s) => s.modules)
+export const findSubject = (id?: string) => subjects.find((s) => s.id === id)
+export const findModule = (key: string) => modules.find((m) => m.key === key)
+export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
+
+/** Abre o trecho: "5@8:25" → aula 5, "8:25", endereço no YouTube já nesse ponto. */
+export function passage(m: Module, ref: Ref) {
+  const [n, at] = ref.split('@')
+  const lesson = subjectOf(m).course.lessons.find((l) => l.n === Number(n))
+  if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)
+  return { lesson, at, name: lesson.passages[at], url: `https://www.youtube.com/watch?v=${lesson.youtube}&t=${seconds(at)}s` }
+}
+export const seconds = (at: string) => at.split(':').reduce((total, x) => total * 60 + Number(x), 0)

@@ -1,0 +1,317 @@
+{
+  "topics": [
+    {
+      "title": "Interface e interação",
+      "text": "**Interface** é o que a pessoa vê, toca e ouve. **Interação** é a conversa que acontece por ela: agir, receber a resposta e interpretar.",
+      "from": "1@5:56",
+      "examples": [
+        {
+          "title": "Caixa eletrônico",
+          "text": "A tela e o teclado são a interface. Escolher o valor, ler o aviso e pegar o dinheiro é a interação."
+        },
+        {
+          "title": "Assistente de voz",
+          "text": "Não tem tela e tem interface: a fala e os sons de resposta."
+        },
+        {
+          "title": "Botão do elevador",
+          "text": "Você aperta e ele acende. É o sistema respondendo."
+        },
+        {
+          "title": "Sistema na sala de cirurgia",
+          "text": "O mesmo programa precisa de outro desenho quando quem usa está de luvas e com pressa.",
+          "from": "1@7:36"
+        }
+      ]
+    },
+    {
+      "title": "Do cartão perfurado ao toque",
+      "text": "As interfaces trocaram **lembrar** por **reconhecer**: saíram o cartão perfurado e os comandos decorados, entraram menus, toque e voz.",
+      "from": "2@7:24",
+      "examples": [
+        {
+          "title": "Cartão perfurado",
+          "text": "O programa entrava furado em papel. Só especialistas usavam.",
+          "from": "2@3:53"
+        },
+        {
+          "title": "Linha de comando",
+          "text": "Para copiar um arquivo, você precisa saber o comando de cor.",
+          "from": "2@5:08"
+        },
+        {
+          "title": "Janelas e ícones",
+          "text": "Você vê a pasta, arrasta o arquivo e pronto. Nada para decorar.",
+          "from": "2@7:24"
+        },
+        {
+          "title": "Atalho Ctrl+P",
+          "text": "Quem já decorou o comando vai mais rápido por ele que pelo menu. Os dois jeitos convivem."
+        }
+      ]
+    },
+    {
+      "title": "Affordance e significante",
+      "text": "**Affordance** é o que o objeto permite fazer. **Significante** é o sinal que mostra isso. Sem o sinal, a ação existe e ninguém descobre.",
+      "from": "4@15:05",
+      "image": "./capas/video-affordance.webp",
+      "imageAlt": "Mão em voxels numa porta azul com barra amarela",
+      "examples": [
+        {
+          "title": "Porta com barra, de empurrar",
+          "text": "A barra pede para puxar. A placa \"empurre\" tenta consertar o sinal errado."
+        },
+        {
+          "title": "Texto que é botão",
+          "text": "Dá para clicar, mas ele é igual ao resto da tela. Falta o sinal."
+        },
+        {
+          "title": "Link sublinhado",
+          "text": "A linha embaixo mostra que dá para clicar."
+        },
+        {
+          "title": "Tesoura",
+          "text": "Os buracos têm o tamanho dos dedos. Ela mesma mostra por onde pegar.",
+          "from": "14@15:22"
+        },
+        {
+          "title": "Geladeira com puxador dos dois lados",
+          "text": "Não dá para saber qual lado abre. Você acaba tentando os dois.",
+          "from": "3@10:30"
+        }
+      ]
+    },
+    {
+      "title": "Percepção e agrupamento",
+      "text": "O cérebro **agrupa** sozinho o que está perto ou é parecido. Num formulário, o rótulo fica junto do campo dele.",
+      "from": "4@23:29",
+      "examples": [
+        {
+          "title": "Rótulo no meio do caminho",
+          "text": "Se \"Senha\" fica à mesma distância de dois campos, a pessoa preenche o errado."
+        },
+        {
+          "title": "Preço embaixo da foto",
+          "text": "Numa loja, o preço colado na foto certa dispensa linhas e caixas."
+        },
+        {
+          "title": "Aviso longe do olhar",
+          "text": "Só o centro da visão lê texto. Um aviso parado no outro canto da tela passa despercebido.",
+          "from": "4@12:50"
+        },
+        {
+          "title": "Semáforo para quem é daltônico",
+          "text": "O vermelho e o verde se confundem. A posição da luz é que avisa.",
+          "from": "1@11:14"
+        },
+        {
+          "title": "Xampu e condicionador iguais",
+          "text": "Só o nome no rótulo muda, e no banho ninguém lê. Um em pé e outro com a tampa para baixo resolve.",
+          "from": "3@11:14"
+        }
+      ]
+    },
+    {
+      "title": "Memória e carga cognitiva",
+      "text": "A **memória de trabalho** guarda pouca coisa, por pouco tempo. Mostre as opções na tela em vez de pedir que a pessoa lembre.",
+      "from": "5@4:03",
+      "examples": [
+        {
+          "title": "Código por SMS",
+          "text": "Se o celular preenche o código sozinho, ninguém precisa decorar seis números."
+        },
+        {
+          "title": "Telefone em blocos",
+          "text": "11 98765-4321 é mais fácil que 11987654321. São três blocos, não onze números."
+        },
+        {
+          "title": "Resumo do pedido",
+          "text": "Endereço e total ficam na tela de pagamento. Ninguém volta para conferir."
+        },
+        {
+          "title": "Texto sobre foto",
+          "text": "Ler letra em cima de imagem cansa. O esforço não ajuda em nada.",
+          "from": "4@30:30"
+        },
+        {
+          "title": "Página lotada",
+          "text": "Informação e cor demais, sem foco. O olho não sabe por onde começar.",
+          "from": "3@12:01"
+        }
+      ]
+    },
+    {
+      "title": "Lei de Fitts e Lei de Hick",
+      "text": "**Fitts**: alvo grande e perto é mais rápido de acertar. **Hick**: quanto mais opções, mais demora a escolha.",
+      "from": "5@8:25",
+      "examples": [
+        {
+          "title": "Botão Pagar largo, embaixo",
+          "text": "Grande e perto do polegar. Fitts a favor."
+        },
+        {
+          "title": "X minúsculo do anúncio",
+          "text": "Pequeno e longe. Você erra e abre o anúncio. Fitts contra."
+        },
+        {
+          "title": "Excluir longe de Salvar",
+          "text": "A distância atrapalha de propósito. Assim ninguém apaga sem querer."
+        },
+        {
+          "title": "Cardápio com 80 pratos",
+          "text": "Escolher demora. Separar em entradas, pratos e sobremesas ajuda. Hick."
+        }
+      ]
+    },
+    {
+      "title": "Golfos de Norman",
+      "text": "**Execução**: sei o que quero, não sei como fazer. **Avaliação**: fiz, não sei se funcionou.",
+      "from": "5@22:52",
+      "examples": [
+        {
+          "title": "Controle com 40 botões",
+          "text": "Você sabe o que quer ver e não sabe onde apertar. Execução."
+        },
+        {
+          "title": "Fogão com botões em fila",
+          "text": "Qual deles acende a boca do fundo? Execução."
+        },
+        {
+          "title": "Enviar sem resposta",
+          "text": "Você tocou em Enviar e nada mudou na tela. Avaliação."
+        },
+        {
+          "title": "Barra de progresso",
+          "text": "Mostra quanto falta. Fecha o golfo da avaliação."
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "title": "Design e avaliação de interfaces humano-computador",
+      "by": "Baranauskas e Rocha, 2003",
+      "url": "https://www.nied.unicamp.br/biblioteca/design-e-avaliacao-de-interfaces-humano-computador/",
+      "parts": [
+        {
+          "text": "Capítulo 1, páginas 7 a 13",
+          "from": "2@15:43"
+        }
+      ]
+    },
+    {
+      "title": "Interface humano-computador",
+      "by": "B. J. D. Santos, 2019",
+      "parts": [
+        {
+          "text": "Capítulo 1, páginas 13 a 17",
+          "from": "2@15:43"
+        }
+      ]
+    },
+    {
+      "title": "The design of everyday things",
+      "by": "Donald Norman",
+      "parts": [
+        {
+          "text": "Livro inteiro",
+          "from": "5@23:48"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ihc-m1-q01": [
+      "1@5:56"
+    ],
+    "ihc-m1-q02": [
+      "1@8:18"
+    ],
+    "ihc-m1-q03": [
+      "4@15:05"
+    ],
+    "ihc-m1-q04": [
+      "4@12:50"
+    ],
+    "ihc-m1-q05": [
+      "1@10:48",
+      "1@13:03"
+    ],
+    "ihc-m1-q06": [
+      "5@22:52"
+    ],
+    "ihc-m1-q07": [
+      "5@8:25"
+    ],
+    "ihc-m1-q08": [],
+    "ihc-m1-q09": [
+      "5@3:00"
+    ],
+    "ihc-m1-q10": [
+      "2@7:24"
+    ],
+    "ihc-m1-q11": [
+      "4@23:29",
+      "1@10:48"
+    ],
+    "ihc-m1-q12": [
+      "4@23:29"
+    ],
+    "ihc-m1-q13": [
+      "5@8:25"
+    ],
+    "ihc-m1-fc01": [
+      "1@5:56"
+    ],
+    "ihc-m1-fc02": [
+      "1@8:18"
+    ],
+    "ihc-m1-fc03": [
+      "1@7:13"
+    ],
+    "ihc-m1-fc04": [
+      "1@12:00"
+    ],
+    "ihc-m1-fc05": [
+      "1@13:03"
+    ],
+    "ihc-m1-fc06": [
+      "1@15:41"
+    ],
+    "ihc-m1-fc07": [
+      "4@15:05"
+    ],
+    "ihc-m1-fc08": [
+      "5@22:52"
+    ],
+    "ihc-m1-fc09": [
+      "5@22:52"
+    ],
+    "ihc-m1-fc10": [
+      "13@9:32"
+    ],
+    "ihc-m1-fc11": [
+      "2@7:24"
+    ],
+    "ihc-m1-fc12": [
+      "5@4:03"
+    ],
+    "ihc-m1-fc13": [],
+    "ihc-m1-fc14": [
+      "4@12:50"
+    ],
+    "ihc-m1-fc15": [
+      "1@10:48"
+    ],
+    "ihc-m1-fc16": [
+      "5@8:25"
+    ],
+    "ihc-m1-fc17": [],
+    "ihc-m1-fc18": [
+      "12@17:09"
+    ]
+  },
+  "extras": {
+    "ihc-m1-fc12": "A aula diz que a capacidade é bem limitada. O número 4 é um complemento."
+  }
+}

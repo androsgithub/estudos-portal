@@ -1,0 +1,278 @@
+{
+  "origin": "UNIVESP, 2020",
+  "playlist": "https://www.youtube.com/playlist?list=PLxI8Can9yAHczJzQgf21ypX10GVTGXzM4",
+  "lessons": [
+    {
+      "n": 1,
+      "title": "Fundamentos de IHC",
+      "youtube": "cMdbD7PKCqc",
+      "length": "17:14",
+      "passages": {
+        "5:56": "Interface e interação",
+        "7:13": "Contexto de uso",
+        "8:18": "Contato físico e contato conceitual",
+        "10:48": "Daltonismo e interpretação",
+        "12:00": "Por que tanta gente se frustra",
+        "13:03": "Acessibilidade na lei",
+        "15:41": "As áreas da experiência do usuário"
+      }
+    },
+    {
+      "n": 2,
+      "title": "História da IHC",
+      "youtube": "FQymNVFnx6w",
+      "length": "16:13",
+      "passages": {
+        "7:24": "Janelas, ícones e menus"
+      }
+    },
+    {
+      "n": 3,
+      "title": "Bons e maus exemplos",
+      "youtube": "OdhH0jW-_VI",
+      "length": "17:22",
+      "passages": {}
+    },
+    {
+      "n": 4,
+      "title": "Fatores humanos, parte 1",
+      "youtube": "TjHbnkA7_oA",
+      "length": "32:27",
+      "passages": {
+        "12:50": "Visão central e periférica",
+        "15:05": "Affordance",
+        "23:29": "Como a visão agrupa",
+        "30:30": "Sobrecarga cognitiva"
+      }
+    },
+    {
+      "n": 5,
+      "title": "Fatores humanos, parte 2",
+      "youtube": "uFp2hkiFA-E",
+      "length": "24:56",
+      "passages": {
+        "3:00": "Os tipos de memória",
+        "4:03": "Memória de trabalho",
+        "8:25": "Lei de Fitts",
+        "22:52": "Golfos de execução e de avaliação"
+      }
+    },
+    {
+      "n": 6,
+      "title": "Uso de informações do usuário",
+      "youtube": "EHm_C-zZo_M",
+      "length": "19:21",
+      "passages": {
+        "2:06": "Para que serve o analytics",
+        "4:35": "Análise descritiva e preditiva",
+        "5:13": "Coleta por log, por tag e híbrida",
+        "7:35": "CAC e LTV",
+        "17:40": "Consentimento na LGPD"
+      }
+    },
+    {
+      "n": 7,
+      "title": "Processos e modelos de design",
+      "youtube": "Rzlx9WQ98c8",
+      "length": "23:36",
+      "passages": {
+        "5:51": "Modelo cascata",
+        "7:57": "Modelo espiral",
+        "15:57": "Atividades do design centrado no humano",
+        "19:57": "Modelo estrela",
+        "21:15": "Os três pilares de Shneiderman",
+        "22:15": "Protótipo confundido com produto pronto"
+      }
+    },
+    {
+      "n": 8,
+      "title": "Concepção e prototipação",
+      "youtube": "Go7-wtGCFbE",
+      "length": "17:34",
+      "passages": {
+        "3:16": "Personas e cenários",
+        "6:22": "Entrevista com quem usa",
+        "7:14": "Questionário",
+        "9:00": "Observação e think aloud",
+        "11:47": "Baixa e alta fidelidade",
+        "13:50": "Protótipo conceitual e design físico",
+        "15:52": "Storyboard"
+      }
+    },
+    {
+      "n": 9,
+      "title": "Prototipagem",
+      "youtube": "MBIm1UNFVwc",
+      "length": "33:30",
+      "passages": {
+        "5:16": "Wireframe de um site",
+        "20:05": "Bootstrap: CSS e script"
+      }
+    },
+    {
+      "n": 10,
+      "title": "Qualidade",
+      "youtube": "no5v7odffic",
+      "length": "17:53",
+      "passages": {
+        "5:01": "ISO 25010 no lugar da 9126",
+        "6:49": "Os dois modelos de qualidade",
+        "10:16": "Qualidade em uso",
+        "11:44": "As cinco características",
+        "13:26": "Frequência de erros",
+        "15:04": "Medir a satisfação",
+        "16:24": "Usabilidade dentro da qualidade em uso"
+      }
+    },
+    {
+      "n": 11,
+      "title": "Acessibilidade",
+      "youtube": "dYym2_dPgUg",
+      "length": "15:16",
+      "passages": {
+        "1:28": "O que a pessoa usa na interação",
+        "4:11": "Leitores de tela",
+        "6:27": "WCAG: princípios e níveis",
+        "11:07": "Ferramentas de verificação",
+        "12:27": "Limites do scanner do Google"
+      }
+    },
+    {
+      "n": 12,
+      "title": "Aceitabilidade e usabilidade",
+      "youtube": "3VDx5UBQoQA",
+      "length": "20:23",
+      "passages": {
+        "0:52": "Aceitabilidade social e prática",
+        "2:32": "Utilidade e usabilidade",
+        "3:52": "O cartão que entra de quatro jeitos",
+        "5:12": "Mensagens que ninguém entende",
+        "5:52": "Os cinco atributos de Nielsen",
+        "7:30": "Fácil de relembrar",
+        "10:32": "Slogans da usabilidade",
+        "17:09": "Definição da ISO",
+        "19:09": "Novatos ou experientes"
+      }
+    },
+    {
+      "n": 13,
+      "title": "Modelos e paradigmas",
+      "youtube": "CtsXslWEyB0",
+      "length": "19:08",
+      "passages": {
+        "4:17": "Modelo mental estrutural",
+        "5:16": "Modelo mental funcional",
+        "9:32": "Projeto, imagem do sistema e usuário",
+        "10:52": "Metáforas",
+        "12:35": "Cuidados com metáforas"
+      }
+    },
+    {
+      "n": 14,
+      "title": "Regras de design",
+      "youtube": "n06vdWNHWgI",
+      "length": "23:23",
+      "passages": {
+        "1:40": "Princípios, padrões e diretrizes",
+        "8:55": "Feedback informativo",
+        "9:35": "Diálogos com começo, meio e fim",
+        "10:20": "Prevenção e correção de erros",
+        "11:52": "Controle na mão do usuário",
+        "12:45": "Memória de curto prazo",
+        "21:41": "De onde vieram as heurísticas"
+      }
+    },
+    {
+      "n": 15,
+      "title": "Regras para mobile",
+      "youtube": "sJ7CFmcc9m0",
+      "length": "19:33",
+      "passages": {
+        "2:00": "Elimine a desordem",
+        "7:29": "Alvos fáceis de tocar",
+        "8:52": "Texto legível",
+        "10:38": "Contraste",
+        "12:38": "A zona do polegar",
+        "15:10": "Formulários mais leves"
+      }
+    },
+    {
+      "n": 16,
+      "title": "Aplicações web e RIA",
+      "youtube": "yc_xPsViBYE",
+      "length": "27:45",
+      "passages": {
+        "5:27": "Como se espera navegar na web",
+        "10:30": "O problema do botão Voltar",
+        "12:12": "Soluções para o botão Voltar",
+        "24:20": "Acessibilidade em aplicações ricas"
+      }
+    },
+    {
+      "n": 17,
+      "title": "Projetando interação para RIA",
+      "youtube": "ni3GBruiI1U",
+      "length": "28:59",
+      "passages": {
+        "5:38": "Centro e eixos, guia passo a passo",
+        "11:10": "Três níveis de persistência",
+        "17:10": "Interfaces indutivas",
+        "20:30": "Análise de tarefas"
+      }
+    },
+    {
+      "n": 18,
+      "title": "Aplicações ricas, demonstração",
+      "youtube": "eOq8OYPreps",
+      "length": "15:54",
+      "passages": {}
+    },
+    {
+      "n": 19,
+      "title": "Avaliação de IHC",
+      "youtube": "06zOoBS3HLY",
+      "length": "22:17",
+      "passages": {
+        "0:40": "Avaliar durante todo o projeto",
+        "8:59": "Inspeção e teste",
+        "14:03": "Percurso cognitivo",
+        "16:03": "As quatro perguntas do percurso"
+      }
+    },
+    {
+      "n": 20,
+      "title": "Avaliação heurística",
+      "youtube": "I2qzdRpBEc4",
+      "length": "23:34",
+      "passages": {
+        "2:35": "De três a cinco avaliadores",
+        "6:46": "Visibilidade do estado do sistema",
+        "7:02": "Compatibilidade com o mundo real",
+        "9:18": "Controle e liberdade",
+        "9:35": "Consistência e padrões",
+        "10:58": "Prevenção de erros",
+        "11:15": "Reconhecer em vez de lembrar",
+        "12:20": "Flexibilidade e eficiência",
+        "12:36": "Design minimalista",
+        "13:20": "Ajudar a reconhecer e corrigir erros",
+        "13:27": "Ajuda e documentação",
+        "15:16": "Avaliar sozinho, mais de uma vez",
+        "17:45": "Grau de severidade"
+      }
+    },
+    {
+      "n": 21,
+      "title": "Testes de usabilidade",
+      "youtube": "Gx7bmh6OIE4",
+      "length": "23:59",
+      "passages": {
+        "6:47": "Confiabilidade e validade",
+        "8:46": "Quem participa do teste",
+        "11:15": "Teste-piloto",
+        "13:30": "O que dizer ao participante",
+        "16:44": "Pensar em voz alta",
+        "19:25": "Medidas de desempenho"
+      }
+    }
+  ]
+}

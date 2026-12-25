@@ -1,0 +1,58 @@
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { search, type Hit } from '@/lib/search'
+import { Icon } from '@/ui/Icon'
+import { Shell } from '@/ui/Shell'
+
+const MAX = 20
+
+function Hits({ name, list }: { name: string; list: Hit[] }) {
+  if (!list.length) return null
+  return (
+    <section>
+      <h2 className="mb-3 font-semibold">{name}</h2>
+      <ul>
+        {list.slice(0, MAX).map((h, i) => (
+          <li key={i} className="border-t border-line">
+            <Link to={`/${h.module.key}${h.path ?? ''}`} className="-mx-2 block rounded-md px-2 py-3.5 leading-snug hover:bg-panel">
+              {h.text}
+              <span className="mt-0.5 block text-sm text-mute">{h.module.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {list.length > MAX && <p className="border-t border-line pt-3 text-sm text-mute">Mais {list.length - MAX}. Escreva mais uma palavra para achar o certo.</p>}
+    </section>
+  )
+}
+
+export function Search() {
+  const [params, setParams] = useSearchParams()
+  const [q, setQ] = useState(params.get('q') ?? '')
+  // O termo fica no endereço: voltar de um resultado mantém a busca.
+  useEffect(() => {
+    const t = setTimeout(() => setParams(q ? { q } : {}, { replace: true }), 250)
+    return () => clearTimeout(t)
+  }, [q, setParams])
+  const found = search(q)
+  const none = q.trim() && !found.videos.length && !found.topics.length && !found.questions.length && !found.cards.length
+  return (
+    <Shell top={false}>
+      <title>Buscar · Estudos</title>
+      <main className="mx-auto flex w-full max-w-190 flex-col gap-6 px-5 pt-2 pb-12 md:gap-7 md:pt-7">
+        <div className="-ml-3 flex items-center gap-1 md:ml-0">
+          <Link to="/" aria-label="Voltar ao início" className="flex size-11 flex-none items-center justify-center md:hidden"><Icon name="back" size={22} /></Link>
+          <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-field px-3.5 text-mute focus-within:border-acc">
+            <Icon name="search" size={18} />
+            <input autoFocus type="search" aria-label="Buscar" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none" />
+          </label>
+        </div>
+        <Hits name="Vídeos" list={found.videos} />
+        <Hits name="Resumo" list={found.topics} />
+        <Hits name="Questões" list={found.questions} />
+        <Hits name="Cartões" list={found.cards} />
+        {none && <p role="status" className="text-ink2">Nada com “{q.trim()}”.</p>}
+      </main>
+    </Shell>
+  )
+}

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource/lora/latin-700.css";
+
+/* Cores do design.md. light-dark() segue o tema do sistema. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #101012);
+  --panel: light-dark(#f4f4f5, #1c1c1f);
+  --line: light-dark(#e4e4e7, #26262a);
+  --strong: light-dark(#d4d4d8, #3a3a40);
+  --field: light-dark(#8a8a93, #71717a);
+  --ink: light-dark(#18181b, #ececee);
+  --ink2: light-dark(#3f3f46, #d4d4d8);
+  --mute: light-dark(#696971, #9a9aa3);
+  --acc: light-dark(#2563eb, #5b93f7);
+  --acc-hover: light-dark(#1d4ed8, #7aa8f9);
+  --acc-ink: light-dark(#ffffff, #0b0b0c);
+  --sel: light-dark(#eff4ff, #16233f);
+  --bad: light-dark(#b42318, #f87171);
+  --ok: light-dark(#1a7348, #4cb782);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", Geist, system-ui, sans-serif;
+  --font-serif: Lora, Georgia, serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mute: var(--mute);
+  --color-acc: var(--acc);
+  --color-acc-hover: var(--acc-hover);
+  --color-acc-ink: var(--acc-ink);
+  --color-sel: var(--sel);
+  --color-bad: var(--bad);
+  --color-ok: var(--ok);
+  --radius-lg: 10px;
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  body { background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  @media (width >= 48rem) { body { font-size: 16px; } }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  svg text { font-family: var(--font-sans); }
+}
+
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+.menu[open] { animation: menu 200ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes menu { from { transform: translateX(-100%); } }
+.reveal { animation: reveal 200ms ease-out; }
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

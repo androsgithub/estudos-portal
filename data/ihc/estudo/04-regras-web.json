@@ -1,0 +1,378 @@
+{
+  "topics": [
+    {
+      "title": "Modelos mentais",
+      "text": "É a ideia que a pessoa tem na cabeça sobre o sistema. **Estrutural**: como funciona por dentro. **Funcional**: como eu uso.",
+      "from": "13@4:17",
+      "examples": [
+        {
+          "title": "Dirigir",
+          "text": "Você dirige sem pensar porque já guardou como o carro responde.",
+          "from": "13@4:30"
+        },
+        {
+          "title": "Termostato no máximo",
+          "text": "Muita gente acha que esquenta mais rápido. O modelo está errado, e o aparelho não ajuda."
+        },
+        {
+          "title": "Arquivo na nuvem",
+          "text": "Apagou no celular e sumiu do computador. A pessoa achava que eram cópias."
+        },
+        {
+          "title": "Iniciante e experiente",
+          "text": "Um procura no menu, o outro quer o atalho. Cada um tem o seu modelo.",
+          "from": "14@7:51"
+        }
+      ]
+    },
+    {
+      "title": "Imagem do sistema",
+      "text": "Quem projetou não está ao lado para explicar. A pessoa só tem **o que a tela mostra**.",
+      "from": "13@9:32",
+      "examples": [
+        {
+          "title": "Relógio igual para agendado e feito",
+          "text": "Parece que o dinheiro já saiu. O desenho contou a história errada."
+        },
+        {
+          "title": "Explicação no FAQ",
+          "text": "Ninguém lê durante o uso. A tela precisa dizer sozinha."
+        },
+        {
+          "title": "\"Enviado às 14:02\"",
+          "text": "Uma linha e não sobra dúvida."
+        },
+        {
+          "title": "Botão apagado sem motivo",
+          "text": "A pessoa clica de novo e de novo. Faltou dizer o que está faltando."
+        }
+      ]
+    },
+    {
+      "title": "Metáforas",
+      "text": "Usar algo **conhecido** para explicar algo **novo**. Ajuda a começar e atrapalha quando promete o que não existe.",
+      "from": "13@10:52",
+      "examples": [
+        {
+          "title": "Lixeira",
+          "text": "Jogou fora, mas dá para pegar de volta. Igual à de casa."
+        },
+        {
+          "title": "Estante de livros",
+          "text": "Você já sabe que dá para pegar um livro e abrir.",
+          "from": "13@11:20"
+        },
+        {
+          "title": "Disquete para salvar",
+          "text": "Quem nunca viu um disquete aprendeu só o desenho."
+        },
+        {
+          "title": "Levar a metáfora ao pé da letra",
+          "text": "A pessoa tenta fazer no app o que faria com o objeto, e não funciona.",
+          "from": "13@12:35"
+        }
+      ]
+    },
+    {
+      "title": "Princípios, diretrizes e padrões",
+      "text": "**Princípio** é amplo e vale para tudo. **Diretriz** orienta um caso. **Padrão** é regra específica e com autoridade.",
+      "from": "14@1:40",
+      "examples": [
+        {
+          "title": "\"Seja consistente\"",
+          "text": "Vale para site, carro e micro-ondas. Princípio."
+        },
+        {
+          "title": "\"Alvos de toque com 48 dp\"",
+          "text": "Orientação do Material Design para Android. Diretriz."
+        },
+        {
+          "title": "Norma ISO",
+          "text": "Regra específica, publicada por um órgão oficial. Padrão.",
+          "from": "14@2:21"
+        },
+        {
+          "title": "\"Contraste mínimo de 4,5 para 1\"",
+          "text": "Está na WCAG e dá para medir. Padrão."
+        }
+      ]
+    },
+    {
+      "title": "Regras de ouro de Shneiderman",
+      "text": "Responda a cada ação, fale a língua da pessoa, **evite o erro**, deixe **desfazer** e não peça para decorar.",
+      "from": "14@8:55",
+      "examples": [
+        {
+          "title": "Contador no Gmail",
+          "text": "Mostra quantos e-mails faltam ler, separados por tipo.",
+          "from": "14@9:22"
+        },
+        {
+          "title": "\"Digite uma quantidade maior que 10\"",
+          "text": "Diz o que fazer, não só que deu errado.",
+          "from": "14@11:00"
+        },
+        {
+          "title": "Ctrl+Z",
+          "text": "O mesmo atalho desfaz em quase todo programa.",
+          "from": "14@11:23"
+        },
+        {
+          "title": "\"Erro 422\"",
+          "text": "É linguagem de máquina. A pessoa fica sem saber o que corrigir."
+        }
+      ]
+    },
+    {
+      "title": "Design para celular",
+      "text": "Alvos de **7 a 10 mm**, ações comuns **perto do polegar**, as perigosas longe, e contraste para ler no sol.",
+      "from": "15@12:38",
+      "examples": [
+        {
+          "title": "Uber",
+          "text": "Já sabe onde você está e pergunta só para onde vai. Tela limpa.",
+          "from": "15@3:12"
+        },
+        {
+          "title": "Botão principal embaixo",
+          "text": "O polegar chega sem esticar a mão."
+        },
+        {
+          "title": "Apagar no canto de cima",
+          "text": "Difícil de alcançar, e é de propósito."
+        },
+        {
+          "title": "Cinza-claro na rua",
+          "text": "Em casa dá para ler. No sol, some.",
+          "from": "15@10:56"
+        }
+      ]
+    },
+    {
+      "title": "Botão Voltar e aplicações web",
+      "text": "Na web, **Voltar** leva à tela anterior. Quando a página muda sem trocar de endereço, ele **joga fora** o que a pessoa fez.",
+      "from": "16@10:30",
+      "examples": [
+        {
+          "title": "Filtros perdidos",
+          "text": "Escolheu quatro filtros, abriu um produto, voltou e começou do zero."
+        },
+        {
+          "title": "Filtros no endereço",
+          "text": "O link guarda a busca. Voltar funciona e dá até para mandar a um amigo.",
+          "from": "16@12:12"
+        },
+        {
+          "title": "\"Sair sem salvar?\"",
+          "text": "Avisa antes de perder um formulário grande."
+        },
+        {
+          "title": "Google Maps",
+          "text": "Carrega o mapa aos poucos, sem trocar de página.",
+          "from": "16@8:55"
+        }
+      ]
+    },
+    {
+      "title": "Interfaces indutivas",
+      "text": "Uma tarefa por tela, com um **título que diz qual é** e o **próximo passo** à vista. Ninguém precisa de manual.",
+      "from": "17@17:10",
+      "examples": [
+        {
+          "title": "Compra em etapas",
+          "text": "Endereço, entrega, pagamento. Uma decisão de cada vez."
+        },
+        {
+          "title": "\"Para onde enviamos?\"",
+          "text": "O título já é a tarefa."
+        },
+        {
+          "title": "Passo a passo de instalação",
+          "text": "Bom para o que se faz raramente.",
+          "from": "17@5:59"
+        },
+        {
+          "title": "Caixa de entrada do e-mail",
+          "text": "O contrário do passo a passo: você sai do centro, faz algo e volta.",
+          "from": "17@7:00"
+        }
+      ]
+    },
+    {
+      "title": "Análise de tarefas",
+      "text": "Quebre o objetivo em **passos menores** antes de desenhar telas. Os **planos** dizem a ordem e quando repetir.",
+      "from": "17@20:30",
+      "examples": [
+        {
+          "title": "Trocar o pneu",
+          "text": "Pegar as ferramentas, levantar o carro, trocar, guardar. Cada passo se divide de novo."
+        },
+        {
+          "title": "Fazer café",
+          "text": "\"Se quiser, adoce\" é um plano: o passo é opcional."
+        },
+        {
+          "title": "Tela igual ao banco de dados",
+          "text": "Vinte campos em ordem técnica. Ninguém pensou na tarefa."
+        },
+        {
+          "title": "Pagar uma conta",
+          "text": "Ler o código, conferir, confirmar. Três passos, três telas curtas."
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "title": "Design de interfaces: introdução",
+      "by": "W. S. Sobral, 2019",
+      "parts": [
+        {
+          "text": "Capítulo 5, páginas 64 a 70",
+          "from": "13@18:24"
+        }
+      ]
+    },
+    {
+      "title": "Design e avaliação de interfaces humano-computador",
+      "by": "Baranauskas e Rocha, 2003",
+      "url": "https://www.nied.unicamp.br/biblioteca/design-e-avaliacao-de-interfaces-humano-computador/",
+      "parts": [
+        {
+          "text": "Capítulo 1, páginas 27 a 39",
+          "from": "13@18:24"
+        }
+      ]
+    },
+    {
+      "title": "Mobile UX design: key principles",
+      "by": "Nick Babich, em inglês",
+      "url": "https://uxplanet.org/mobile-ux-design-key-principles-dee1a632f9e6",
+      "parts": [
+        {
+          "text": "Artigo",
+          "from": "15@18:51"
+        }
+      ]
+    },
+    {
+      "title": "Design de navegação web",
+      "by": "James Kalbach, 2009",
+      "parts": [
+        {
+          "text": "Capítulo 13, páginas 371 a 404",
+          "from": "17@28:21"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ihc-m4-q01": [
+      "13@9:32"
+    ],
+    "ihc-m4-q02": [
+      "14@1:40"
+    ],
+    "ihc-m4-q03": [
+      "14@9:35",
+      "14@10:20"
+    ],
+    "ihc-m4-q04": [
+      "15@12:38"
+    ],
+    "ihc-m4-q05": [
+      "15@7:29",
+      "15@10:38"
+    ],
+    "ihc-m4-q06": [
+      "16@10:30",
+      "16@12:12"
+    ],
+    "ihc-m4-q07": [],
+    "ihc-m4-q08": [
+      "17@17:10",
+      "17@5:38"
+    ],
+    "ihc-m4-q09": [
+      "15@7:29",
+      "16@24:20"
+    ],
+    "ihc-m4-q10": [
+      "17@20:30",
+      "8@11:47"
+    ],
+    "ihc-m4-q11": [
+      "15@12:38",
+      "15@7:29"
+    ],
+    "ihc-m4-q12": [
+      "16@24:20"
+    ],
+    "ihc-m4-q13": [
+      "13@9:32",
+      "13@10:52"
+    ],
+    "ihc-m4-fc01": [
+      "13@4:17"
+    ],
+    "ihc-m4-fc02": [
+      "13@5:16"
+    ],
+    "ihc-m4-fc03": [
+      "13@9:32"
+    ],
+    "ihc-m4-fc04": [
+      "13@12:35"
+    ],
+    "ihc-m4-fc05": [
+      "14@1:40"
+    ],
+    "ihc-m4-fc06": [
+      "14@12:45"
+    ],
+    "ihc-m4-fc07": [
+      "14@9:35",
+      "14@10:20"
+    ],
+    "ihc-m4-fc08": [
+      "14@11:52"
+    ],
+    "ihc-m4-fc09": [
+      "14@21:41"
+    ],
+    "ihc-m4-fc10": [
+      "15@7:29"
+    ],
+    "ihc-m4-fc11": [
+      "15@8:52"
+    ],
+    "ihc-m4-fc12": [
+      "15@10:38"
+    ],
+    "ihc-m4-fc13": [
+      "15@12:38"
+    ],
+    "ihc-m4-fc14": [
+      "15@2:00",
+      "15@15:10"
+    ],
+    "ihc-m4-fc15": [
+      "16@10:30"
+    ],
+    "ihc-m4-fc16": [
+      "16@12:12"
+    ],
+    "ihc-m4-fc17": [
+      "16@24:20"
+    ],
+    "ihc-m4-fc18": [
+      "17@11:10"
+    ],
+    "ihc-m4-fc19": [
+      "17@17:10"
+    ],
+    "ihc-m4-fc20": [
+      "17@20:30"
+    ]
+  }
+}

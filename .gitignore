@@ -1,0 +1,5 @@
+node_modules
+dist
+.publicar
+*.local
+.DS_Store

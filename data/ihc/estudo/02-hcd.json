@@ -1,0 +1,347 @@
+{
+  "topics": [
+    {
+      "title": "Dados de uso",
+      "text": "O analytics mostra **onde** as pessoas param. Não mostra **por quê**. Para saber o motivo, observe alguém usando.",
+      "from": "6@2:06",
+      "examples": [
+        {
+          "title": "Site que não cabe no celular",
+          "text": "A maioria sai de sites que não se ajustam à tela. O número avisa, a tela explica.",
+          "from": "6@1:03"
+        },
+        {
+          "title": "Cadastro com queda no passo 2",
+          "text": "O gráfico aponta o passo. Uma conversa com três pessoas mostra o motivo."
+        },
+        {
+          "title": "Visitas de robôs",
+          "text": "O log do servidor conta robôs como gente. Sem filtrar, o número engana.",
+          "from": "6@5:24"
+        },
+        {
+          "title": "Clique que não recarrega a página",
+          "text": "O servidor não fica sabendo. Uma tag na página registra.",
+          "from": "6@5:13"
+        }
+      ]
+    },
+    {
+      "title": "Consentimento e LGPD",
+      "text": "A pessoa precisa **dizer sim** com uma ação dela, para um **fim específico**, e poder dizer não.",
+      "from": "6@17:40",
+      "examples": [
+        {
+          "title": "Caixa já marcada",
+          "text": "Não vale. Quem não mexeu em nada não disse sim."
+        },
+        {
+          "title": "Aceitar e Recusar lado a lado",
+          "text": "Os dois botões com o mesmo destaque. A escolha é livre."
+        },
+        {
+          "title": "Aceito tudo, sem opção",
+          "text": "Junta o necessário com a propaganda. O certo é perguntar cada fim."
+        },
+        {
+          "title": "Sair da lista de e-mails",
+          "text": "Deixar de aceitar precisa ser fácil também."
+        }
+      ]
+    },
+    {
+      "title": "Modelos de processo",
+      "text": "**Cascata**: uma etapa por vez, e o erro aparece no fim. **Espiral**: um protótipo a cada volta, para reduzir o risco. **Estrela**: a avaliação fica no centro e dá para começar por qualquer etapa.",
+      "from": "7@5:51",
+      "examples": [
+        {
+          "title": "Sistema entregue um ano depois",
+          "text": "Ninguém viu antes. No dia da entrega, o fluxo não serve. Cascata."
+        },
+        {
+          "title": "Protótipo antes do contrato grande",
+          "text": "Testa a parte mais arriscada primeiro. Espiral.",
+          "from": "7@8:28"
+        },
+        {
+          "title": "Começar pelo sistema antigo",
+          "text": "Avalia o que já existe e só depois escreve os requisitos. Estrela."
+        },
+        {
+          "title": "Sair programando",
+          "text": "Sem processo e sem documentação, ninguém consegue dar manutenção.",
+          "from": "7@5:22"
+        }
+      ]
+    },
+    {
+      "title": "Design centrado no humano",
+      "text": "Comece pela **necessidade de quem usa** e volte a ela o tempo todo: descobrir, analisar, projetar, prototipar, avaliar.",
+      "from": "7@15:57",
+      "examples": [
+        {
+          "title": "Recepção da clínica",
+          "text": "A direção comprou, a recepção usa. Quem precisa ser ouvida é a recepção."
+        },
+        {
+          "title": "Um dia no caixa do mercado",
+          "text": "Olhar o trabalho real mostra o que ninguém conta em reunião."
+        },
+        {
+          "title": "Função que ninguém pediu",
+          "text": "Parecia boa ideia para a equipe. Uma conversa antes teria poupado o mês."
+        },
+        {
+          "title": "Testar, ajustar, testar",
+          "text": "Cada rodada pequena sai mais barata que uma reforma no final."
+        }
+      ]
+    },
+    {
+      "title": "Personas e cenários",
+      "text": "**Persona** é uma pessoa inventada a partir de gente real, com nome, metas e limites. **Cenário** é a história dela usando o sistema.",
+      "from": "8@3:16",
+      "examples": [
+        {
+          "title": "Contador e primeira declaração",
+          "text": "No Imposto de Renda, os dois usam o mesmo sistema e precisam de ajudas diferentes.",
+          "from": "8@4:08"
+        },
+        {
+          "title": "Declaração no último dia",
+          "text": "Casa barulhenta e muita interrupção. O sistema precisa salvar o rascunho sozinho."
+        },
+        {
+          "title": "\"Usuário médio de 18 a 60 anos\"",
+          "text": "Não é persona. Serve para todo mundo e não ajuda a decidir nada."
+        },
+        {
+          "title": "Dona Lúcia, 67 anos",
+          "text": "Usa óculos e tem medo de apagar tudo. Já dá para decidir letra maior e botão Desfazer."
+        }
+      ]
+    },
+    {
+      "title": "Perguntar e observar",
+      "text": "**Entrevista** aprofunda e se adapta. **Questionário** alcança muita gente e custa pouco. **Observação** mostra o que a pessoa faz de verdade.",
+      "from": "8@6:22",
+      "examples": [
+        {
+          "title": "Vinte perguntas para mil alunos",
+          "text": "Muita gente, pouco tempo. Questionário.",
+          "from": "8@7:14"
+        },
+        {
+          "title": "Conversa com cinco enfermeiras",
+          "text": "Uma resposta puxa a próxima pergunta. Entrevista.",
+          "from": "8@6:22"
+        },
+        {
+          "title": "\"Agora eu procuraria o carrinho aqui\"",
+          "text": "A pessoa usa e fala o que pensa. É o think aloud.",
+          "from": "8@9:00"
+        },
+        {
+          "title": "\"Eu sempre leio tudo\"",
+          "text": "É o que ela diz. Observando, você vê que ela pula o texto."
+        }
+      ]
+    },
+    {
+      "title": "Protótipos e fidelidade",
+      "text": "**Baixa fidelidade** é rápida e barata: testa o fluxo. **Alta fidelidade** parece o produto: testa o visual e os detalhes.",
+      "from": "8@11:47",
+      "examples": [
+        {
+          "title": "Papel e lápis",
+          "text": "Três caminhos de compra desenhados em uma tarde. Jogar dois fora não dói.",
+          "from": "8@10:44"
+        },
+        {
+          "title": "Wireframe cinza",
+          "text": "Sem cor, a conversa fica na ordem das coisas, não no tom do azul.",
+          "from": "9@5:16"
+        },
+        {
+          "title": "Tela pronta cedo demais",
+          "text": "O cliente acha que o sistema já está feito.",
+          "from": "7@22:15"
+        },
+        {
+          "title": "Storyboard",
+          "text": "Quadros em sequência mostram a tarefa do começo ao fim.",
+          "from": "8@15:52"
+        }
+      ]
+    },
+    {
+      "title": "Design conceitual e design físico",
+      "text": "O **conceitual** decide o que existe e com que nome. O **físico** decide como fica na tela.",
+      "from": "8@13:50",
+      "examples": [
+        {
+          "title": "\"Pasta\" ou \"etiqueta\"?",
+          "text": "Decidir como o e-mail é guardado é conceitual."
+        },
+        {
+          "title": "Botão à direita, com 48 px",
+          "text": "Tamanho e posição são físicos."
+        },
+        {
+          "title": "Carrinho de compras",
+          "text": "A ideia de juntar e pagar depois é conceitual. O desenho do carrinho é físico."
+        },
+        {
+          "title": "Tela bonita, fluxo errado",
+          "text": "Acontece quando se começa pelo físico."
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "title": "Design de interfaces: introdução",
+      "by": "W. S. Sobral, 2019",
+      "parts": [
+        {
+          "text": "Capítulo 5, páginas 55 a 63",
+          "from": "7@22:56"
+        },
+        {
+          "text": "Capítulo 6, páginas 71 a 77",
+          "from": "8@17:00"
+        }
+      ]
+    },
+    {
+      "title": "Interação humano-computador, 2ª edição",
+      "by": "David Benyon",
+      "parts": [
+        {
+          "text": "Capítulo 3, páginas 28 a 46",
+          "from": "8@17:00"
+        },
+        {
+          "text": "Capítulo 8, páginas 115 a 127",
+          "from": "8@17:00"
+        }
+      ]
+    },
+    {
+      "title": "Lei Geral de Proteção de Dados",
+      "by": "Lei 13.709, de 2018",
+      "url": "http://www.planalto.gov.br/ccivil_03/_Ato2015-2018/2018/Lei/L13709compilado.htm",
+      "parts": [
+        {
+          "text": "Texto da lei",
+          "from": "6@18:54"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ihc-m2-q01": [
+      "6@5:13"
+    ],
+    "ihc-m2-q02": [
+      "6@17:40"
+    ],
+    "ihc-m2-q03": [
+      "7@19:57",
+      "7@5:51"
+    ],
+    "ihc-m2-q04": [
+      "7@22:15",
+      "8@11:47"
+    ],
+    "ihc-m2-q05": [
+      "8@6:22"
+    ],
+    "ihc-m2-q06": [
+      "8@9:00"
+    ],
+    "ihc-m2-q07": [
+      "8@11:47",
+      "9@5:16"
+    ],
+    "ihc-m2-q08": [
+      "8@13:50"
+    ],
+    "ihc-m2-q09": [
+      "9@20:05",
+      "5@22:52"
+    ],
+    "ihc-m2-q10": [
+      "8@3:16",
+      "5@3:00"
+    ],
+    "ihc-m2-q11": [
+      "8@9:00",
+      "6@2:06"
+    ],
+    "ihc-m2-q12": [
+      "6@17:40"
+    ],
+    "ihc-m2-q13": [
+      "7@19:57",
+      "8@11:47"
+    ],
+    "ihc-m2-fc01": [
+      "6@4:35"
+    ],
+    "ihc-m2-fc02": [
+      "6@5:13"
+    ],
+    "ihc-m2-fc03": [
+      "6@5:13"
+    ],
+    "ihc-m2-fc04": [
+      "6@7:35"
+    ],
+    "ihc-m2-fc05": [
+      "6@7:35"
+    ],
+    "ihc-m2-fc06": [
+      "6@17:40"
+    ],
+    "ihc-m2-fc07": [
+      "7@5:51"
+    ],
+    "ihc-m2-fc08": [
+      "7@7:57"
+    ],
+    "ihc-m2-fc09": [
+      "7@7:57"
+    ],
+    "ihc-m2-fc10": [
+      "7@19:57"
+    ],
+    "ihc-m2-fc11": [
+      "7@21:15"
+    ],
+    "ihc-m2-fc12": [
+      "7@22:15"
+    ],
+    "ihc-m2-fc13": [
+      "8@3:16"
+    ],
+    "ihc-m2-fc14": [
+      "8@3:16"
+    ],
+    "ihc-m2-fc15": [
+      "8@6:22"
+    ],
+    "ihc-m2-fc16": [
+      "8@7:14"
+    ],
+    "ihc-m2-fc17": [
+      "8@9:00"
+    ],
+    "ihc-m2-fc18": [
+      "8@15:52"
+    ],
+    "ihc-m2-fc19": [
+      "8@11:47"
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "topics": [
+    {
+      "title": "Qualidade em uso",
+      "text": "Um sistema sem defeitos ainda pode falhar com quem usa. Conta se a pessoa **consegue**, **sem desperdício** e **satisfeita**, no contexto dela.",
+      "from": "10@10:16",
+      "examples": [
+        {
+          "title": "Pix que ninguém termina",
+          "text": "O servidor não cai e o código está certo. As pessoas desistem no meio. Falhou no uso."
+        },
+        {
+          "title": "Rápido e errado",
+          "text": "Terminar em 40 segundos com o valor errado não é eficiência. Primeiro acertar, depois acelerar."
+        },
+        {
+          "title": "Aplicativo de ônibus sem internet",
+          "text": "Funciona em casa e falha no ponto. O contexto faz parte da qualidade."
+        },
+        {
+          "title": "GPS que avisa tarde",
+          "text": "Leva ao lugar certo e quase causa um acidente. Reduzir risco também conta."
+        }
+      ]
+    },
+    {
+      "title": "Como medir",
+      "text": "**Eficácia**: conseguiu? **Eficiência**: com quanto esforço? **Satisfação**: gostou? Cada uma vira um número.",
+      "from": "10@13:26",
+      "examples": [
+        {
+          "title": "Frequência de erros",
+          "text": "15 erros em 50 minutos dão 0,3 erro por minuto. Quanto mais perto de zero, melhor.",
+          "from": "10@13:44"
+        },
+        {
+          "title": "Tarefas terminadas",
+          "text": "9 de 10 pessoas compraram a passagem. Eficácia de 90%."
+        },
+        {
+          "title": "Tempo até concluir",
+          "text": "Dois minutos numa versão, cinco na outra. Eficiência."
+        },
+        {
+          "title": "Notas de 1 a 5",
+          "text": "\"Foi fácil usar?\" respondido por muita gente mede a satisfação.",
+          "from": "10@15:04"
+        }
+      ]
+    },
+    {
+      "title": "Acessibilidade e barreiras",
+      "text": "Para usar, a pessoa **age**, **percebe** e **entende**. Uma barreira em qualquer um dos três a deixa de fora.",
+      "from": "11@1:28",
+      "examples": [
+        {
+          "title": "Vídeo sem legenda",
+          "text": "Quem não ouve perde tudo. Quem está no ônibus sem fone também."
+        },
+        {
+          "title": "Site da Caixa",
+          "text": "Traz atalhos para leitor de tela e tradutor de Libras.",
+          "from": "11@4:11"
+        },
+        {
+          "title": "Menu que só abre com o mouse",
+          "text": "Quem usa só o teclado não entra."
+        },
+        {
+          "title": "Contrato em juridiquês",
+          "text": "A pessoa enxerga, clica e não entende. Também é barreira."
+        }
+      ]
+    },
+    {
+      "title": "Os quatro princípios da WCAG",
+      "text": "O conteúdo precisa ser **perceptível**, **operável**, **compreensível** e **robusto**. Os níveis vão de A, o mínimo, a AAA.",
+      "from": "11@6:27",
+      "examples": [
+        {
+          "title": "Cinza-claro no branco",
+          "text": "O contraste é baixo demais. Falha em perceptível."
+        },
+        {
+          "title": "Botão que ignora a tecla Tab",
+          "text": "Sem mouse, não dá para chegar nele. Falha em operável."
+        },
+        {
+          "title": "\"Campo inválido\" e só",
+          "text": "Qual campo? O que há de errado? Falha em compreensível."
+        },
+        {
+          "title": "Botão feito de caixa comum",
+          "text": "O leitor de tela não sabe que é botão. Falha em robusto."
+        }
+      ]
+    },
+    {
+      "title": "Verificação automática e humana",
+      "text": "O verificador acha rápido o que é **regra medível**. O **sentido** só uma pessoa julga.",
+      "from": "11@11:07",
+      "examples": [
+        {
+          "title": "Foto descrita como \"imagem123\"",
+          "text": "O verificador passa, porque existe texto. Para quem ouve, não diz nada."
+        },
+        {
+          "title": "Contraste de 2,8 para 1",
+          "text": "O verificador calcula e aponta na hora."
+        },
+        {
+          "title": "Ordem do Tab embaralhada",
+          "text": "Cada item funciona. A sequência só se percebe usando o teclado."
+        },
+        {
+          "title": "Scanner do Google",
+          "text": "Olha rótulos, área de toque e contraste em aplicativos de celular. É um começo.",
+          "from": "11@12:27"
+        }
+      ]
+    },
+    {
+      "title": "Aceitabilidade",
+      "text": "As pessoas adotam o que é **aceito socialmente** e **serve na prática**. Falhar em um já basta para rejeitarem.",
+      "from": "12@0:52",
+      "examples": [
+        {
+          "title": "Porta giratória do banco",
+          "text": "Protege, mas constrange quem fica preso nela. Falha social.",
+          "from": "12@1:10"
+        },
+        {
+          "title": "Reconhecimento facial na entrada",
+          "text": "Rápido e preciso. Muita gente não quer dar o rosto. Falha social."
+        },
+        {
+          "title": "Aplicativo que pede celular novo",
+          "text": "Todo mundo gostou, metade não consegue instalar. Falha prática."
+        },
+        {
+          "title": "Sistema caro demais",
+          "text": "Resolve o problema e não cabe no orçamento. Falha prática."
+        }
+      ]
+    },
+    {
+      "title": "Utilidade e usabilidade",
+      "text": "**Utilidade**: tem a função de que eu preciso? **Usabilidade**: consigo usar bem essa função?",
+      "from": "12@2:32",
+      "examples": [
+        {
+          "title": "Editor sem opção de salvar",
+          "text": "Lindo e simples. Não serve. Falta utilidade."
+        },
+        {
+          "title": "Função escondida em seis menus",
+          "text": "Existe e ninguém acha. Falta usabilidade."
+        },
+        {
+          "title": "Jogo que não diverte",
+          "text": "Todos os botões funcionam. Falhou no que devia fazer.",
+          "from": "12@2:53"
+        },
+        {
+          "title": "Máquina de cartão",
+          "text": "Faz o pagamento, e você nunca sabe de que lado o cartão entra. Falta usabilidade.",
+          "from": "12@3:52"
+        }
+      ]
+    },
+    {
+      "title": "Os cinco atributos de usabilidade",
+      "text": "Fácil de **aprender**, **eficiente**, fácil de **relembrar**, com **poucos erros** e **agradável**. Melhorar um pode piorar outro.",
+      "from": "12@5:52",
+      "examples": [
+        {
+          "title": "Imposto de Renda",
+          "text": "Usado uma vez por ano. O que importa é relembrar.",
+          "from": "12@8:01"
+        },
+        {
+          "title": "Caixa de supermercado",
+          "text": "Usado o dia inteiro. O que importa é eficiência."
+        },
+        {
+          "title": "Totem do aeroporto",
+          "text": "Uso único e com pressa. O que importa é aprender na hora."
+        },
+        {
+          "title": "Tutorial que não dá para pular",
+          "text": "Ajuda quem chega e atrasa quem já sabe.",
+          "from": "12@19:09"
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "title": "Interação humano-computador, 2ª edição",
+      "by": "David Benyon",
+      "parts": [
+        {
+          "text": "Seção 4.2, acessibilidade",
+          "from": "11@14:27"
+        },
+        {
+          "text": "Seções 4.3 e 4.4, usabilidade e aceitabilidade",
+          "from": "12@19:49"
+        }
+      ]
+    },
+    {
+      "title": "Design e avaliação de interfaces humano-computador",
+      "by": "Baranauskas e Rocha, 2003",
+      "url": "https://www.nied.unicamp.br/biblioteca/design-e-avaliacao-de-interfaces-humano-computador/",
+      "parts": [
+        {
+          "text": "Capítulo 1, páginas 27 a 39",
+          "from": "12@19:49"
+        }
+      ]
+    },
+    {
+      "title": "Diretrizes de acessibilidade para o conteúdo da web (WCAG)",
+      "by": "W3C, em inglês",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "parts": [
+        {
+          "text": "Visão geral",
+          "from": "11@14:27"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "ihc-m3-q01": [
+      "10@10:16"
+    ],
+    "ihc-m3-q02": [
+      "12@0:52"
+    ],
+    "ihc-m3-q03": [
+      "12@2:32"
+    ],
+    "ihc-m3-q04": [
+      "11@6:27"
+    ],
+    "ihc-m3-q05": [
+      "10@13:26"
+    ],
+    "ihc-m3-q06": [
+      "12@19:09"
+    ],
+    "ihc-m3-q07": [
+      "12@10:32"
+    ],
+    "ihc-m3-q08": [
+      "11@11:07"
+    ],
+    "ihc-m3-q09": [
+      "12@3:52",
+      "12@5:12",
+      "5@22:52"
+    ],
+    "ihc-m3-q10": [
+      "8@11:47"
+    ],
+    "ihc-m3-q11": [
+      "11@6:27"
+    ],
+    "ihc-m3-q12": [
+      "11@11:07"
+    ],
+    "ihc-m3-q13": [
+      "10@11:44"
+    ],
+    "ihc-m3-fc01": [
+      "10@5:01"
+    ],
+    "ihc-m3-fc02": [
+      "10@6:49"
+    ],
+    "ihc-m3-fc03": [
+      "10@11:44"
+    ],
+    "ihc-m3-fc04": [
+      "10@16:24"
+    ],
+    "ihc-m3-fc05": [
+      "10@13:26"
+    ],
+    "ihc-m3-fc06": [
+      "11@1:28"
+    ],
+    "ihc-m3-fc07": [
+      "11@6:27"
+    ],
+    "ihc-m3-fc08": [
+      "11@6:27"
+    ],
+    "ihc-m3-fc09": [
+      "15@10:38"
+    ],
+    "ihc-m3-fc10": [],
+    "ihc-m3-fc11": [
+      "11@12:27"
+    ],
+    "ihc-m3-fc12": [
+      "11@4:11"
+    ],
+    "ihc-m3-fc13": [
+      "12@0:52"
+    ],
+    "ihc-m3-fc14": [
+      "12@2:32"
+    ],
+    "ihc-m3-fc15": [
+      "12@5:52"
+    ],
+    "ihc-m3-fc16": [
+      "12@7:30"
+    ],
+    "ihc-m3-fc17": [
+      "12@17:09"
+    ],
+    "ihc-m3-fc18": [
+      "12@19:09"
+    ]
+  }
+}

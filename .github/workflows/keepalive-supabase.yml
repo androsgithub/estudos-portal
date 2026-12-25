@@ -1,21 +1,21 @@
 name: Supabase Keep-Alive Ping
 
+# O plano gratuito pausa o projeto com pouco uso em 7 dias, e a documentação pede algumas consultas por dia.
+# Uma a cada 4 dias não bastou: o banco pausou em dezembro de 2026.
 on:
   schedule:
-    # Roda a cada 4 dias às 09:00 UTC para impedir pausa por inatividade de 7 dias no plano Free
-    - cron: "0 9 */4 * *"
+    - cron: "17 9,15,21 * * *"
   workflow_dispatch:
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Ping Supabase REST Health
+      - name: Consulta as quatro tabelas
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-            -H "apikey: sb_publishable_Py2YGT_z4HQNEsH2gSw8Rw_bMUf1_3t" \
-            "https://tpfaqyydsckvxmmlhfrc.supabase.co/rest/v1/study_module_progress?select=id&limit=1")
-          echo "Supabase HTTP status: $STATUS"
-          if [ "$STATUS" != "200" ] && [ "$STATUS" != "401" ]; then
-            exit 1
-          fi
+          for t in study_module_progress quiz_attempts question_mastery flashcard_fsrs_state; do
+            curl -sS --fail --retry 3 --retry-delay 10 --max-time 20 -o /dev/null -w "$t: %{http_code}\n" \
+              -H "apikey: sb_publishable_Py2YGT_z4HQNEsH2gSw8Rw_bMUf1_3t" \
+              "https://tpfaqyydsckvxmmlhfrc.supabase.co/rest/v1/$t?select=user_id&limit=1"
+          done
