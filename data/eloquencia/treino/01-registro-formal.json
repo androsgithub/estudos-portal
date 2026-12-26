@@ -1,22 +1,24 @@
 {
+  "kinds": [
+    { "name": "Concordância", "examples": "“nóis vai”, “nóis tá”" },
+    { "name": "Final dos verbos", "examples": "“tamo”, “vamo”, “fizemo”" },
+    { "name": "Plural", "examples": "“os cara chegou”, “as coisa tá cara”" }
+  ],
   "parts": [
     {
       "title": "Diagnóstico",
-      "detail": "Uma vez só, antes de começar. 15 minutos",
-      "end": "Anote as contagens nas notas do módulo e comece pela semana do que mais apareceu.",
-      "steps": [
-        { "label": "Grave 2 minutos no celular, sem se corrigir", "text": "Conte para um amigo como foi sua semana." },
-        { "label": "Grave mais 2 minutos, sem se corrigir", "text": "Explique para um recrutador um projeto que você fez." },
-        { "label": "Ouça as duas gravações e conte", "text": "Quantas vezes o verbo ficou no singular depois de “nós” ou “nóis”?", "answer": "Exemplos: “nóis vai”, “nóis foi”, “nóis tá”. É o foco da semana 1." },
-        { "label": "Ouça de novo e conte", "text": "Quantas vezes o verbo perdeu o “s” do final?", "answer": "Exemplos: “tamo”, “vamo”, “fizemo”. É o foco da semana 2." },
-        { "label": "Ouça mais uma vez e conte", "text": "Quantas vezes o plural ficou pela metade?", "answer": "Exemplos: “os cara chegou”, “as coisa tá cara”. É o foco da semana 3." }
+      "detail": "Para saber por qual semana começar. 10 minutos",
+      "minutes": 2,
+      "talks": [
+        { "name": "A conversa com o amigo", "text": "Conte para um amigo como foi sua semana." },
+        { "name": "A explicação para o recrutador", "text": "Explique para um recrutador um projeto que você fez." }
       ]
     },
     {
       "title": "Semana 1: concordância",
       "detail": "“Nóis vai” vira “nós vamos”",
       "minutes": 1,
-      "count": "Quantas vezes o verbo ficou no singular depois de “nós” ou “nóis”?",
+      "kind": 0,
       "phrases": [
         ["Nóis vai sair mais cedo hoje.", "Nós vamos sair mais cedo hoje.\n\nA gente vai sair mais cedo hoje."],
         ["Nóis tá precisando de ajuda.", "Nós estamos precisando de ajuda.\n\nA gente está precisando de ajuda."],
@@ -34,7 +36,7 @@
       "title": "Semana 2: final dos verbos",
       "detail": "“Tamo” vira “estamos”",
       "minutes": 1,
-      "count": "Quantas vezes o verbo perdeu o “s” do final?",
+      "kind": 1,
       "phrases": [
         ["Tamo quase terminando.", "Estamos quase terminando."],
         ["Vamo começar a reunião?", "Vamos começar a reunião?"],
@@ -52,7 +54,7 @@
       "title": "Semana 3: plural",
       "detail": "“Os cara chegou” vira “os caras chegaram”",
       "minutes": 1,
-      "count": "Quantas vezes o plural ficou pela metade?",
+      "kind": 2,
       "phrases": [
         ["Os cara já chegou.", "Os caras já chegaram."],
         ["As pessoa não entende.", "As pessoas não entendem."],
@@ -70,8 +72,7 @@
       "title": "Semana 4: tudo junto",
       "detail": "Frases das três semanas e gravação maior",
       "minutes": 2,
-      "count": "Quantos desvios apareceram, somando os três tipos?",
-      "end": "Quando ficar fácil, refaça o diagnóstico e compare com a primeira gravação."
+      "end": "Refaça o diagnóstico e ouça a diferença para a primeira gravação."
     }
   ],
   "questions": [

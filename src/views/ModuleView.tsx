@@ -4,8 +4,9 @@ import { Link } from 'react-router'
 import type { Module, Video } from '@/lib/content'
 import { dueCards, gradeText, useProgress, useQuiz } from '@/lib/progress'
 import { stillValid } from '@/lib/quiz'
-import { currentPart, openTraining } from '@/lib/training'
+import { currentPart, getTallies, openTraining } from '@/lib/training'
 import { plural } from '@/ui/bits'
+import { Evolution } from '@/ui/Evolution'
 import { ModulePage } from '@/ui/ModulePage'
 import { Player } from '@/ui/Player'
 
@@ -63,6 +64,7 @@ export function ModuleView({ module: m }: { module: Module }) {
   const stopped = quiz && stillValid(quiz, m.questions) ? quiz : null
   // Sem vídeo ao lado, o que há para fazer vira blocos na largura toda.
   const block = !m.videos.length
+  const measured = getTallies(m.key).some((t) => t.part === 0)
   const last = progress.modules[m.key]?.last_score_pct
 
   return (
@@ -75,7 +77,7 @@ export function ModuleView({ module: m }: { module: Module }) {
         )}
         <div className={`border-line max-md:border-b md:min-w-90 md:flex-1 ${block ? 'md:grid huge:[zoom:1.35] md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))] md:gap-5' : ''}`}>
           {m.training?.parts.map((p, i) => (
-            <Step key={p.title} block={block} name={p.title} detail={p.detail} to={`/${m.key}/treino/${i}`} action={openTraining(m.key, i) ? 'Continuar' : p.steps ? 'Fazer' : 'Treinar'} main={i === currentPart(m.key)} />
+            <Step key={p.title} block={block} name={p.title} detail={p.detail} to={`/${m.key}/treino/${i}`} action={openTraining(m.key, i) ? 'Continuar' : p.talks ? (measured ? 'Refazer' : 'Fazer') : 'Treinar'} main={i === currentPart(m.key)} />
           ))}
           {m.questions.length > 0 && (
             <>
@@ -92,6 +94,7 @@ export function ModuleView({ module: m }: { module: Module }) {
           )}
         </div>
       </div>
+      {m.training && <Evolution module={m.key} training={m.training} />}
     </ModulePage>
   )
 }

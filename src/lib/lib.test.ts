@@ -11,7 +11,7 @@ import type { Attempt, Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
 import { blocks, inline, plain } from './text'
 import { search } from './search'
-import { session } from './training'
+import { days, mostCommon, passed, session, type Tally } from './training'
 import { oldLink } from './oldLinks'
 import type { Drawings } from '../drawings/kit'
 import { PRESETS } from '../ui/presets'
@@ -101,9 +101,37 @@ describe('treino em voz alta', () => {
       for (const p of t.parts) {
         const steps = session(t, p)
         expect(steps.every((s) => s.label && s.text), p.title).toBe(true)
-        expect(new Set(steps.map((s) => s.text)).size, p.title).toBe(steps.length)
-        if (!p.steps) expect([steps.length, steps.filter((s) => s.answer).length, !!p.count, !!p.minutes], p.title).toEqual([11, 5, true, true])
+        expect(new Set(steps.map((s) => s.label + s.text)).size, p.title).toBe(steps.length)
+        expect([steps.length, steps.filter((s) => s.answer).length, steps.filter((s) => s.record).length], p.title).toEqual(p.talks ? [4, 0, 2] : [11, 5, 2])
+        // Só se conta o que já foi gravado, e nenhuma gravação apaga outra do mesmo treino.
+        const recorded = steps.flatMap((s) => s.record?.audio ?? [])
+        expect(new Set(recorded).size).toBe(recorded.length)
+        steps.forEach((s, i) => s.count && expect(steps.slice(0, i).some((x) => x.record?.audio === s.count!.audio), p.title).toBe(true))
       }
+  })
+  it('refazer o diagnóstico não apaga as gravações do primeiro', () => {
+    const audios = (again: boolean) => session(trainings[0], trainings[0].parts[0], again).flatMap((s) => s.record?.audio ?? [])
+    expect(audios(true).filter((a) => audios(false).includes(a))).toEqual([])
+  })
+  const tally = (day: number, counts: Record<number, number>, seconds = 60, part = 1): Tally => ({ at: new Date(2026, 11, day, 23, 30).toISOString(), part, seconds, counts })
+  it('junta as contagens do dia e compara por minuto', () => {
+    expect(days([tally(2, { 0: 1 }), tally(1, { 0: 6, 1: 2 }, 120, 0), tally(1, { 0: 2, 1: 0 }, 120, 0)], 0)).toEqual([
+      { day: '2026-12-01', count: 8, rate: 2 },
+      { day: '2026-12-02', count: 1, rate: 1 },
+    ])
+    expect(days([tally(1, { 0: 6, 1: 2 })])[0].count).toBe(8)
+  })
+  it('só passa de semana com dois dias bons, em gravação quase inteira', () => {
+    expect(passed([tally(1, { 0: 1 }), tally(1, { 0: 0 })], 1, 1)).toBe(false)
+    expect(passed([tally(1, { 0: 1 }), tally(3, { 0: 0 })], 1, 1)).toBe(true)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 2 })], 1, 1)).toBe(false)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 }, 10)], 1, 1)).toBe(false)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 })], 2, 1)).toBe(false)
+  })
+  it('o diagnóstico aponta o desvio que mais apareceu', () => {
+    const { kinds } = trainings[0]
+    expect(mostCommon([tally(1, { 0: 2, 1: 0, 2: 3 }), tally(1, { 0: 1, 1: 0, 2: 4 })], kinds)).toEqual({ kind: 2, count: 7 })
+    expect(mostCommon([tally(1, { 0: 0, 1: 0, 2: 0 })], kinds)).toBeUndefined()
   })
   it('toda frase tem a versão formal, diferente da informal', () => {
     for (const [informal, formal] of trainings.flatMap((t) => t.parts.flatMap((p) => p.phrases ?? []))) {

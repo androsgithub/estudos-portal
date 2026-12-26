@@ -14,7 +14,7 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Tela | Endereço | O que tem |
 |---|---|---|
 | Início | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
-| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões |
+| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões. Em módulo de fala, as partes do treino e, embaixo, os desvios por minuto |
 | Módulo: Resumo | `…/resumo` | Sumário e o essencial de cada assunto, com o trecho da aula e os exemplos |
 | Módulo: Exemplos | `…/exemplos/6-2` | Um exemplo por página, com desenho, assuntos ao lado e Anterior, "2 de 4", Próximo. "6-2" é o segundo exemplo do assunto 6 |
 | Módulo: Materiais | `…/materiais` | Aulas e trechos usados, quantas questões e cartões saíram de cada um, e a leitura indicada |
@@ -24,19 +24,23 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Questões | `…/questoes` | Uma por vez. "Ver nota" só na última |
 | Resultado | `…/resultado` | Nota de 0 a 10, as erradas com explicação e "Refazer as N erradas" |
 | Cartões | `…/cartoes` ou `#/ihc/cartoes` | Pergunta, resposta e as 4 notas: Errei, Difícil, Bom, Fácil |
-| Treino | `…/treino/1` | Só em módulo de fala: uma tarefa em voz alta por vez, com "Conferir" nas frases. 0 é o diagnóstico; de 1 em diante, as semanas |
+| Treino | `…/treino/1` | Só em módulo de fala: uma tarefa em voz alta por vez: dizer, gravar, ouvir e contar. 0 é o diagnóstico; de 1 em diante, as semanas |
 | Busca | `#/busca?q=` | Notas, vídeos, assuntos do resumo, questões e cartões. Leva ao módulo, sem mostrar respostas |
 | Entrar | `#/entrar` | E-mail, senha e "Usar sem conta" |
 
 Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam funcionando.
 
-**Ficou de fora, por decisão:** painel com gráficos, status estilo Jira, mapa de questões, simulado misto e caderno de erros como telas.
+**Ficou de fora, por decisão:** painel com gráficos (a exceção são os desvios por minuto do treino de fala), status estilo Jira, mapa de questões, simulado misto e caderno de erros como telas.
 
 ## Regras
 
 - **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta; um toque no aviso leva à primeira delas. Sair no meio guarda o ponto.
 - **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo.
-- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema para gravar no celular. O site não grava nem ouve a voz. O botão azul fica na última parte treinada, guardada só no aparelho. Sair no meio guarda as frases e o ponto, também só no aparelho; o botão vira "Continuar". Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
+- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema, que se grava duas vezes. O botão azul fica na parte da vez, guardada só no aparelho. Sair no meio guarda as frases e o ponto, também só no aparelho; o botão vira "Continuar". Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
+- **Gravação:** para sozinha no limite (1 ou 2 minutos). O áudio fica só no aparelho, no IndexedDB, um por lugar: o novo toma o lugar do anterior. O primeiro diagnóstico nunca é trocado, para comparar quando ele for refeito. Sem microfone, dá para gravar em outro lugar e só contar aqui.
+- **Contagem:** um toque a cada desvio, com um botão por tipo. Só dá para guardar depois de ouvir até o fim; antes disso, o botão é "Pular sem contar". O site não corrige sozinho, porque a transcrição automática conserta "tamo" para "estamos" e esconde o desvio.
+- **Passar de semana:** no máximo 1 desvio por minuto nos dois últimos dias de treino daquela semana, em gravação de pelo menos três quartos do tempo. O diagnóstico manda para a semana do desvio que mais apareceu.
+- **Desvios por minuto:** um quadro por tipo, na mesma escala, uma barra por dia, só os últimos 14 dias de treino. As contagens ficam só no aparelho.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
 - **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
 - **Botão flutuante:** fica no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. "Nova nota" abre numa janela, já no módulo em que você está.
