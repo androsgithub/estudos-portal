@@ -57,3 +57,30 @@ export function setCurrentPart(module: string, part: number) {
     // Sem espaço ou sem permissão: o treino funciona igual, só não lembra a semana.
   }
 }
+
+const OPEN = 'estudos_treino_aberto_v1'
+interface Open {
+  steps: Step[]
+  at: number
+}
+const opened = (): Record<string, Open> => {
+  try {
+    return JSON.parse(localStorage.getItem(OPEN) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+/** O treino deixado no meio, com as mesmas frases. Fica só neste aparelho. */
+export function openTraining(module: string, part: number): Open | undefined {
+  const o = opened()[`${module}/${part}`]
+  return o && o.at > 0 && o.at < o.steps.length ? o : undefined
+}
+export function saveTraining(module: string, part: number, open: Open | null) {
+  const others = opened()
+  delete others[`${module}/${part}`]
+  try {
+    localStorage.setItem(OPEN, JSON.stringify(open ? { ...others, [`${module}/${part}`]: open } : others))
+  } catch {
+    // Sem espaço ou sem permissão: o treino recomeça do início.
+  }
+}

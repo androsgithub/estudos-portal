@@ -19,7 +19,7 @@ export function PublicNote() {
   return (
     <div className="flex min-h-dvh flex-col">
       <title>{`${note && typeof note === 'object' ? `${note.title} · ` : ''}Estudos`}</title>
-      <header className="border-b border-line px-5 py-4 md:px-10"><Link to="/" className="font-serif text-[19px] font-bold">Estudos</Link></header>
+      <header className="sticky top-0 z-20 border-b bg-bg border-line px-5 py-4 md:px-10"><Link to="/" className="font-serif text-[1.1875rem] font-bold">Estudos</Link></header>
       <main className="mx-auto w-full max-w-190 flex-1 px-5 py-9 md:py-12">
         {note === 'loading' ? null : note === 'error' ? (
           <div className="flex flex-col items-start gap-4"><p>Sem conexão. A nota não abriu.</p><Button onClick={() => { setNote('loading'); setTurn(turn + 1) }}>Tentar de novo</Button></div>
@@ -27,8 +27,8 @@ export function PublicNote() {
           <p>Esta nota não está publicada. Confira o link com quem o enviou.</p>
         ) : (
           <article>
-            <Title className="text-[30px] md:text-[38px]">{note.title}</Title>
-            <p className="mt-2.5 mb-7 text-[15px] text-mute">{[module, new Date(note.published_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).join(', ')}</p>
+            <Title className="text-[1.875rem] md:text-[2.375rem]">{note.title}</Title>
+            <p className="mt-2.5 mb-7 text-[0.9375rem] text-mute">{[module, new Date(note.published_at).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).join(', ')}</p>
             <DocView doc={note.doc} />
           </article>
         )}

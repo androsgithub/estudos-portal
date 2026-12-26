@@ -25,14 +25,14 @@ export function Examples({ module: m }: { module: Module }) {
     <ModulePage module={m} tab="Exemplos">
       {/* A folga à direita deixa "Próximo" longe do botão flutuante. */}
       <div className="flex flex-1 gap-9 md:pr-10 @min-[1800px]:gap-14">
-        <nav aria-label="Exemplos por assunto" className="sticky top-6 -ml-2.5 hidden w-68 flex-none flex-col gap-0.5 self-start text-[15px] @2xl:flex">
+        <nav aria-label="Exemplos por assunto" className="sticky top-18 -ml-2.5 hidden w-68 flex-none flex-col gap-0.5 self-start overflow-y-auto text-[0.9375rem] @2xl:flex max-h-[calc(100dvh-6rem)]">
           {m.topics.map((t, k) => (
             <div key={t.title}>
-              <Link to={first(k)} aria-expanded={k === e.topic} className={`flex min-h-10 items-center gap-2.5 rounded-md px-2.5 py-1 leading-tight hover:bg-panel ${k === e.topic ? 'font-semibold' : 'text-mute'}`}><TopicIcon name={t.icon} className="" />{t.title}</Link>
+              <Link to={first(k)} aria-expanded={k === e.topic} className={`flex min-h-11 items-center gap-2.5 rounded-md pointer-fine:min-h-10 px-2.5 py-1 leading-tight hover:bg-panel ${k === e.topic ? 'font-semibold' : 'text-mute'}`}><TopicIcon name={t.icon} className="" />{t.title}</Link>
               {k === e.topic && (
                 <div className="mt-0.5 mb-1.5 ml-4.75 flex flex-col gap-0.5 border-l border-line pl-3">
                   {t.examples.map((x, j) => (
-                    <Link key={x.title} to={`/${m.key}/exemplos/${k + 1}-${j + 1}`} aria-current={j === e.n ? 'page' : undefined} className={`flex min-h-9 items-center rounded-md px-2.5 py-1 leading-tight ${j === e.n ? 'bg-sel font-semibold text-acc' : 'text-ink2 hover:bg-panel'}`}>{x.title}</Link>
+                    <Link key={x.title} to={`/${m.key}/exemplos/${k + 1}-${j + 1}`} aria-current={j === e.n ? 'page' : undefined} className={`flex min-h-11 items-center rounded-md pointer-fine:min-h-9 px-2.5 py-1 leading-tight ${j === e.n ? 'bg-sel font-semibold text-acc' : 'text-ink2 hover:bg-panel'}`}>{x.title}</Link>
                   ))}
                 </div>
               )}
@@ -48,8 +48,8 @@ export function Examples({ module: m }: { module: Module }) {
             </SelectContent>
           </Select>
           <div>
-            <h2 className="text-[20px] leading-tight font-semibold md:text-2xl">{e.title}</h2>
-            <p className="mt-1 text-ink2 md:mt-1.5 md:text-[17px]">{e.text}</p>
+            <h2 className="text-[1.25rem] leading-tight font-semibold md:text-2xl">{e.title}</h2>
+            <p className="mt-1 text-ink2 md:mt-1.5 md:text-[1.0625rem]">{e.text}</p>
             {e.from && <div className="mt-3"><LessonLink module={m} from={e.from} name={e.title} /></div>}
           </div>
           <Suspense fallback={<div className="aspect-3/2 rounded-lg border border-line" />}>
@@ -57,7 +57,7 @@ export function Examples({ module: m }: { module: Module }) {
           </Suspense>
           <div className="mt-auto flex items-center justify-between gap-4 pt-1 @2xl:mt-0">
             {before ? <ButtonLink to={before.path} aria-label="Exemplo anterior" className="px-3 md:pr-4.5"><ChevronLeft strokeWidth={1.75} /><span className="hidden md:inline">Anterior</span></ButtonLink> : <span className="w-12 md:w-28" />}
-            <span className="text-[15px] text-mute tabular-nums">{e.n + 1} de {topic.examples.length}</span>
+            <span className="text-[0.9375rem] text-mute tabular-nums">{e.n + 1} de {topic.examples.length}</span>
             {after ? <ButtonLink main to={after.path} className="pr-3 pl-4.5">Próximo<ChevronRight strokeWidth={1.75} /></ButtonLink> : <ButtonLink main to={`/${m.key}/questoes`}>Ir às questões</ButtonLink>}
           </div>
         </article>

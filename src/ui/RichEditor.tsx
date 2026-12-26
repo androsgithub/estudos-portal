@@ -138,7 +138,7 @@ function buildExtensions(noteId: string, popup: RefObject<Popup | null>, show: (
 }
 
 const Tool = ({ icon: Icon, name, on, run }: { icon: LucideIcon; name: string; on?: boolean; run: () => void }) => (
-  <button type="button" title={name} aria-label={name} aria-pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={run} className="flex size-10 flex-none items-center justify-center rounded-md text-ink2 transition-colors duration-150 hover:bg-accent aria-pressed:bg-line aria-pressed:text-ink md:size-9">
+  <button type="button" title={name} aria-label={name} aria-pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={run} className="flex h-11 min-w-0 flex-1 items-center justify-center rounded-md text-ink2 transition-colors duration-150 hover:bg-accent aria-pressed:bg-line aria-pressed:text-ink md:size-11 md:flex-none md:pointer-fine:size-9">
     <Icon size={18} strokeWidth={1.75} />
   </button>
 )
@@ -173,12 +173,12 @@ const KIND = { nota: 'nota', resumo: 'resumo', nova: 'criar nota' }
 function Suggestions({ popup: { props, at, box } }: { popup: Popup }) {
   if (!props.items.length) return null
   return createPortal(
-    <div role="listbox" aria-label="Notas e assuntos" className="w-85 max-w-[calc(100vw-24px)] rounded-lg border bg-popover p-1.5 text-[15px] leading-tight shadow-lg">
+    <div role="listbox" aria-label="Notas e assuntos" className="w-85 max-w-[calc(100vw-24px)] rounded-lg border bg-popover p-1.5 text-[0.9375rem] leading-tight shadow-lg">
       {props.items.map((c, i) => (
-        <button key={c.kind + c.to} type="button" role="option" aria-selected={i === at} onMouseDown={(e) => e.preventDefault()} onClick={() => props.command(c)} className={`flex min-h-10.5 w-full items-center gap-2.5 rounded-md px-2.5 text-left hover:bg-accent ${i === at ? 'bg-accent' : ''}`}>
+        <button key={c.kind + c.to} type="button" role="option" aria-selected={i === at} onMouseDown={(e) => e.preventDefault()} onClick={() => props.command(c)} className={`flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-left hover:bg-accent ${i === at ? 'bg-accent' : ''}`}>
           {c.icon ? <TopicIcon name={c.icon} /> : c.kind === 'nova' ? <Plus size={18} strokeWidth={1.75} className="flex-none text-mute" /> : <FileText size={18} strokeWidth={1.75} className="flex-none text-mute" />}
           <span className="min-w-0 flex-1 truncate">{c.label}</span>
-          <span className="flex-none text-[13px] text-mute">{KIND[c.kind]}</span>
+          <span className="flex-none text-[0.8125rem] text-mute">{KIND[c.kind]}</span>
         </button>
       ))}
     </div>,

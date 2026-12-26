@@ -28,7 +28,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <Link to={`/notas/${note.id}`} className="flex flex-col gap-1.5 rounded-lg border bg-panel p-4 transition-colors duration-150 hover:border-strong md:min-h-48 md:p-5">
       <span className="line-clamp-2 font-semibold wrap-anywhere md:text-lg md:leading-snug">{titleOf(note)}</span>
-      <span className="line-clamp-2 text-[15px] whitespace-pre-line text-ink2 wrap-anywhere md:line-clamp-4">{docText(note.doc).trim()}</span>
+      <span className="line-clamp-2 text-[0.9375rem] whitespace-pre-line text-ink2 wrap-anywhere md:line-clamp-4">{docText(note.doc).trim()}</span>
       <span className="mt-auto flex items-center justify-between pt-1.5 text-sm text-mute">
         {day.format(new Date(note.updated_at))}
         {live && <Globe role="img" aria-label="Publicada" size={16} strokeWidth={1.75} className="text-ok" />}
@@ -47,14 +47,14 @@ export function NoteList({ open }: { open?: string }) {
     .filter((g) => g.notes.length)
   if (!all.length) return null
   return (
-    <div className="flex flex-col gap-2 text-[15px]">
-      <label className="flex h-11 items-center gap-2.5 rounded-md border border-strong px-3 text-mute focus-within:border-acc md:h-10">
+    <div className="flex flex-col gap-2 text-[0.9375rem]">
+      <label className="flex h-11 items-center gap-2.5 rounded-md border border-field px-3 text-mute focus-within:border-acc focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-acc md:pointer-fine:h-10">
         <Search size={18} strokeWidth={1.75} className="flex-none" />
-        <input type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas" value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-mute md:text-[15px]" />
+        <input type="search" placeholder="Buscar nas notas" aria-label="Buscar nas notas" value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-mute md:text-[0.9375rem]" />
       </label>
       {groups.map((g) => (
         <details key={g.key} open className="group">
-          <summary className="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded-md px-2 text-sm text-mute hover:text-ink md:min-h-9 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-md px-2 text-sm text-mute hover:text-ink md:pointer-fine:min-h-9 [&::-webkit-details-marker]:hidden">
             <ChevronDown size={16} strokeWidth={1.75} className="flex-none -rotate-90 transition-transform duration-150 group-open:rotate-0" />{g.name}
           </summary>
           {g.notes.map((n) => <NoteRow key={n.id} note={n} here={n.id === open} />)}

@@ -24,12 +24,12 @@ function Chart({ v }: { v: Chart }) {
   const label = `${v.title ?? 'Gráfico'}: ${data.map((d) => `${d.label}, ${d.value}${unit}`).join('; ')}${target ? `; meta, ${target}${unit}` : ''}`
   return (
     <figure className="flex flex-col gap-3">
-      {v.title && <figcaption className="text-[15px] font-semibold">{v.title}</figcaption>}
+      {v.title && <figcaption className="text-[0.9375rem] font-semibold">{v.title}</figcaption>}
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="w-full">
         {[0, 0.5, 1].map((t) => (
           <g key={t}>
             <line x1={LEFT} x2={W} y1={y(top * t)} y2={y(top * t)} stroke="var(--line)" strokeWidth={1.5} />
-            <text x={LEFT - 8} y={y(top * t) + 5} textAnchor="end" fontSize={13} fill="var(--mute)">{Math.round(top * t)}</text>
+            <text x={LEFT - 8} y={y(top * t) + 5} textAnchor="end" fontSize={15} fill="var(--mute)">{Math.round(top * t)}</text>
           </g>
         ))}
         {line && <polyline points={data.map((d, i) => `${x(i)},${y(d.value)}`).join(' ')} fill="none" stroke="var(--acc)" strokeWidth={2.5} strokeLinejoin="round" />}
@@ -40,19 +40,19 @@ function Chart({ v }: { v: Chart }) {
             {target ? (
               <text x={x(i)} y={BASE - 10} fontSize={15} fontWeight={600} fill="var(--acc-ink)">{d.value}{unit}</text>
             ) : (
-              <text x={x(i)} y={y(d.value) - (line ? 12 : 7)} fontSize={14} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={4} paintOrder="stroke">{d.value}{unit === 'ms' ? '' : unit}</text>
+              <text x={x(i)} y={y(d.value) - (line ? 12 : 7)} fontSize={15} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={4} paintOrder="stroke">{d.value}{unit === 'ms' ? '' : unit}</text>
             )}
-            <text x={x(i)} y={BASE + 21} fontSize={13.5} fill="var(--ink)">{d.label}</text>
-            {d.sub && <text x={x(i)} y={BASE + 39} fontSize={12.5} fill="var(--mute)">{d.sub}</text>}
+            <text x={x(i)} y={BASE + 21} fontSize={15} fill="var(--ink)">{d.label}</text>
+            {d.sub && <text x={x(i)} y={BASE + 39} fontSize={15} fill="var(--mute)">{d.sub}</text>}
           </g>
         ))}
         {target && (
           <g>
             <line x1={LEFT} x2={W} y1={y(target)} y2={y(target)} stroke="var(--ink)" strokeWidth={1.5} strokeDasharray="6 4" />
-            <text x={W} y={y(target) - 6} textAnchor="end" fontSize={13} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={4} paintOrder="stroke">meta {target}{unit}</text>
+            <text x={W} y={y(target) - 6} textAnchor="end" fontSize={15} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={4} paintOrder="stroke">meta {target}{unit}</text>
           </g>
         )}
-        {line && v.xLabel && <text x={(W + LEFT) / 2} y={H - 6} textAnchor="middle" fontSize={13} fill="var(--mute)">{plain(v.xLabel)}</text>}
+        {line && v.xLabel && <text x={(W + LEFT) / 2} y={H - 6} textAnchor="middle" fontSize={15} fill="var(--mute)">{plain(v.xLabel)}</text>}
       </svg>
     </figure>
   )
@@ -62,12 +62,12 @@ function Zoom({ src, alt }: { src: string; alt: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <>
-      <button type="button" aria-label="Ampliar imagem" onClick={() => dialog.current?.showModal()} className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-white">
+      <button type="button" aria-label={`Ampliar: ${alt}`} onClick={() => dialog.current?.showModal()} className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-white">
         <img src={src} alt={alt} className="mx-auto max-h-[52vh] w-auto max-w-full" />
       </button>
-      <dialog ref={dialog} aria-label={alt} onClick={() => dialog.current?.close()} className="m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 p-4 open:flex">
-        <img src={src} alt={alt} className="m-auto max-h-full max-w-full" />
-        <button type="button" aria-label="Fechar imagem" className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white text-black"><X size={20} strokeWidth={1.75} /></button>
+      <dialog ref={dialog} aria-label={alt} onClick={() => dialog.current?.close()} className="m-0 h-dvh max-h-none w-screen max-w-none overflow-auto bg-black/90 p-4 open:flex">
+        <img src={src} alt={alt} className="m-auto max-w-none md:max-h-full md:max-w-full" />
+        <button type="button" aria-label="Fechar imagem" className="fixed top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white text-black"><X size={20} strokeWidth={1.75} /></button>
       </dialog>
     </>
   )
@@ -78,7 +78,7 @@ export function Visual({ v }: { v: V }) {
   if (v.type === 'chart') return <Chart v={v} />
   if (v.type === 'code')
     return (
-      <pre aria-label={v.title ?? 'Código'} className="wrap-anywhere whitespace-pre-wrap rounded-lg border border-line bg-panel p-4 font-mono text-[13px] leading-relaxed text-ink">
+      <pre aria-label={v.title ?? 'Código'} className="wrap-anywhere whitespace-pre-wrap rounded-lg border border-line bg-panel p-4 font-mono text-[0.8125rem] leading-relaxed text-ink">
         <code>{v.code}</code>
       </pre>
     )

@@ -34,9 +34,9 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 
 ## Regras
 
-- **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta. Sair no meio guarda o ponto.
+- **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta; um toque no aviso leva à primeira delas. Sair no meio guarda o ponto.
 - **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo.
-- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema para gravar no celular. O site não grava nem ouve a voz. O botão azul fica na última parte treinada, guardada só no aparelho. Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
+- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema para gravar no celular. O site não grava nem ouve a voz. O botão azul fica na última parte treinada, guardada só no aparelho. Sair no meio guarda as frases e o ponto, também só no aparelho; o botão vira "Continuar". Módulo de treino não tem questões, cartões, Exemplos nem Materiais.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
 - **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
 - **Botão flutuante:** fica no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. "Nova nota" abre numa janela, já no módulo em que você está.
@@ -45,37 +45,62 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Publicar:** toda nota nasce particular. Publicar é por nota, abre só para quem tem o link e pode ser desfeito a qualquer hora. O que se escreve depois só vai ao ar com "Publicar mudanças". Ligação para nota particular vira texto comum na página publicada. Apagar a nota também a tira do ar.
 - **Se um pedaço do site não baixar,** a tela avisa e oferece "Tentar de novo".
 - **Favoritos** são módulos. Aparecem na barra lateral só quando existe algum.
+- **Cartão inteiro clicável:** em Estudar, a área toda de cada bloco (ou linha, no celular) é o link, com a ação e uma seta no lugar do botão; a principal em azul. No Início, o destaque inteiro também leva ao módulo. Alvo maior e mais perto é mais rápido de acertar (lei de Fitts). Sem nada para fazer, o bloco não tem seta nem clique.
+- **Favoritar:** na faixa do módulo, um botão com borda e fundo claro; o nome aparece a partir de 1280px e, abaixo disso, só a estrela. No celular, a estrela fica na barra do alto.
 - **Vídeo sem link do YouTube não aparece.** Sem nenhum vídeo, Questões e Cartões viram dois blocos no PC. O vídeo toca no próprio lugar.
 - **Módulo da vez, no Início:** o das questões paradas no meio, com "Continuar"; senão, o primeiro ainda sem nota; com todos feitos, o de nota mais baixa.
 - **Tema:** segue o sistema.
-- **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança. Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota.
+- **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança, também logo depois de clicar numa delas. Na última, com questão em branco, o Enter não entrega: só o botão "Ver nota". Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota. O foco vai para a resposta e depois para o cartão novo, para o leitor de tela acompanhar. Fechar o menu do celular devolve o foco ao botão que o abriu.
+- **Resultado:** cada errada mostra a questão inteira, com o cenário e as asserções.
+- **Sumário:** clicar num assunto o marca e acende o fundo dele por um instante, mesmo quando a página não rola.
+- **Imagens da aula:** o `alt` no JSON diz o que se vê, sem apontar a resposta.
+- **Entrar a partir de uma nota** volta para ela.
 
 ## Tela larga e tela pequena
 
-Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que é uma coisa só cresce. Nada fica espremido à esquerda. Texto corrido nunca passa de uns 750px por linha. Medido pela área da página, não pela janela, menos onde diz "janela".
+Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que é uma coisa só cresce. Nada fica espremido à esquerda: o que não preenche a largura fica no centro. Texto corrido nunca passa de uns 750px por linha. Medido pela área da página, não pela janela, menos onde diz "janela".
 
 | Tela | A partir de | O que muda |
 |---|---|---|
-| Início | 1500px | Destaque e capas lado a lado |
+| Início | 1500px | Destaque e capas lado a lado, até caberem na altura; daí em diante, no centro |
 | Estudar | janela de 768px | Questões, cartões e cada parte do treino viram blocos na largura toda |
-| Resumo | 1500px e 2016px | Assuntos em duas e em três colunas |
+| Resumo | 1500, 2016 e 2720px | Assuntos em duas, três e quatro colunas |
 | Exemplos | sempre | O desenho cresce até onde a altura da tela deixa, sem empurrar o "Próximo" para fora |
-| Materiais | 990px | Aulas e leitura lado a lado |
+| Materiais | 990 e 2016px | Aulas e leitura lado a lado; depois, as aulas em duas colunas |
+| Notas do módulo | janela de 768px | Cartões que dividem a largura toda |
 | Minhas notas | janela de 1024px | Lista de um lado; do outro, a nota aberta ou as mais recentes em cartões. Abaixo disso, uma tela de cada vez |
 | Nota aberta | 1600px | Resumo do módulo ao lado |
 | Busca | 900px | Cada tipo de resultado numa coluna |
 | Resultado | janela de 1280px | Pergunta e respostas de um lado, explicação do outro |
 | Questões, cartões e treino | janela de 1600 × 900px | Letra, alternativas e cartão maiores (variante `big:`) |
+| Essas três, Estudar, resultado e Entrar | janela de 2560 × 1280px | Tudo 35% maior (variante `huge:`) |
 
-Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 × 1300, 820 × 1180 e 375 × 812, e não só a que mudou.
+Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 × 1300, 3440 × 1440, 3505 × 2336, 820 × 1180 e 375 × 812, e não só a que mudou.
+
+## O que fica preso no alto
+
+Em toda tela que rola, o caminho de volta e os controles continuam à vista.
+
+| Tela | O que fica preso |
+|---|---|
+| Início (celular) | Menu e busca |
+| Módulo | As abas. No celular, também uma barra na cor do módulo, com Voltar, estrela e o título, que aparece quando a faixa sai da tela |
+| Resumo e Exemplos | O sumário ao lado, abaixo das abas |
+| Questões, cartões e treino | Sair, andamento e contagem |
+| Resultado | Voltar, com o nome do módulo |
+| Busca | O campo de busca |
+| Minhas notas | O título e "Nova"; na nota aberta, as ferramentas e "Publicar" (no celular, as ferramentas ficam embaixo) |
+| Nota publicada | O nome do site |
+
+O elemento preso precisa ficar fora da faixa colorida: dentro dela, sai da tela junto.
 
 ## Visual
 
 - **Componentes:** shadcn (`src/components/ui`), nas cores deste documento. **Ícones:** Lucide, traço 1.75, 18px. Cada assunto tem o seu (`icon` no JSON e `src/ui/topicIcons.ts`).
 
-- **Fontes:** Lora 700 nos títulos, Geist 400/500/600 no resto. Base de 16px no PC e 15px no celular; campos sempre com 16px.
+- **Fontes:** Lora 700 nos títulos, Geist 400/500/600 no resto. Base de 16px no PC e 15px no celular; campos sempre com 16px. No código, tamanhos em `rem`, para a letra acompanhar a escolhida no navegador. Nos desenhos de 440 de largura, letra de 15 para cima.
 - **Raio:** 6px em marcas pequenas, 8px em botões e campos, 10px em alternativas, 12px em capas, desenhos e janelas, 16px no destaque e nos cartões.
-- **Alvo de toque:** 44px no mínimo.
+- **Alvo de toque:** 44px no mínimo em tela de toque, também em tablet; com mouse (`pointer-fine:`), pode ser menor.
 - **Bordas, sem sombra,** menos no que flutua (menus, sugestões e avisos). Foco com contorno de 2px em azul, afastado 2px.
 - **Movimento:** 150 a 220ms, só em mudança de estado. Desligado com "reduzir movimento".
 
@@ -88,7 +113,8 @@ Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 
 | `bg` | `#ffffff` | `#101012` | fundo |
 | `panel` | `#f4f4f5` | `#1c1c1f` | barra lateral, item escolhido |
 | `line` | `#e4e4e7` | `#26262a` | divisórias, item atual da barra |
-| `strong` | `#d4d4d8` | `#3a3a40` | borda de botão e campo |
+| `strong` | `#d4d4d8` | `#3a3a40` | borda de botão |
+| `field` | `#8a8a93` | `#71717a` | borda de campo de texto |
 | `ink` | `#18181b` | `#ececee` | texto |
 | `ink2` | `#3f3f46` | `#d4d4d8` | texto secundário |
 | `mute` | `#696971` | `#9a9aa3` | detalhes |
@@ -96,6 +122,7 @@ Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 
 | `sel` | `#eff4ff` | `#16233f` | alternativa marcada |
 | `bad` | `#b42318` | `#f87171` | resposta errada |
 | `ok` | `#1a7348` | `#4cb782` | resposta certa |
+| `ok-bg` | `#e8f5ee` | `#14301f` | fundo do certo nos exemplos |
 | `mark` | `#fef08a` | `#5c4a08` | destaque nas notas |
 
 ## Desenhos dos exemplos

@@ -39,6 +39,7 @@
         "type": "image",
         "title": "Árvore de Aceitabilidade do Sistema — Jakob Nielsen (Aula 12)",
         "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
+        "alt": "Slide: aceitabilidade social e prática. A prática trata de confiabilidade, compatibilidade, utilidade e usabilidade. Ao lado, a foto de uma porta giratória de banco.",
         "caption": "Decomposição entre Aceitabilidade Social e Aceitabilidade Prática (Utilidade + Usabilidade)."
       }
     },
@@ -362,7 +363,8 @@
       "visual": {
         "type": "image",
         "title": "Árvore de Aceitabilidade de Nielsen",
-        "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp"
+        "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
+        "alt": "Slide: aceitabilidade social e prática. A prática trata de confiabilidade, compatibilidade, utilidade e usabilidade. Ao lado, a foto de uma porta giratória de banco."
       },
       "visualPosition": "back"
     },

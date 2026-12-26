@@ -23,6 +23,7 @@
         "type": "image",
         "title": "Tríade de Modelos de Don Norman (Aula 13)",
         "src": "./assets/ihc/aula13-modelos-norman.webp",
+        "alt": "Diagrama com o projetista e o modelo de projeto de um lado, a imagem do sistema no meio, e a percepção e o modelo do usuário do outro, ligados por setas.",
         "caption": "Modelo de Projeto -> Imagem do Sistema -> Modelo Mental do Usuário."
       }
     },
@@ -77,6 +78,7 @@
         "type": "image",
         "title": "Mapa da Zona do Polegar — Thumb Zone (Aula 15)",
         "src": "./assets/ihc/aula15-thumb-zone.webp",
+        "alt": "Dois celulares seguros com uma mão. A área perto do polegar está em verde, a do meio em amarelo e a mais distante em vermelho.",
         "caption": "Região natural de alcance com uma mão vs. áreas de esforço no topo da tela."
       }
     },
@@ -274,7 +276,8 @@
       "visual": {
         "type": "image",
         "title": "Tríade de Norman — Modelo de Projeto, Imagem do Sistema e Modelo Mental",
-        "src": "./assets/ihc/aula13-modelos-norman.webp"
+        "src": "./assets/ihc/aula13-modelos-norman.webp",
+        "alt": "Diagrama com o projetista e o modelo de projeto de um lado, a imagem do sistema no meio, e a percepção e o modelo do usuário do outro, ligados por setas."
       },
       "visualPosition": "back"
     },
@@ -340,7 +343,8 @@
       "visual": {
         "type": "image",
         "title": "Mapa da Zona do Polegar (Thumb Zone)",
-        "src": "./assets/ihc/aula15-thumb-zone.webp"
+        "src": "./assets/ihc/aula15-thumb-zone.webp",
+        "alt": "Dois celulares seguros com uma mão. A área perto do polegar está em verde, a do meio em amarelo e a mais distante em vermelho."
       },
       "visualPosition": "back"
     },

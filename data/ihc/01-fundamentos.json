@@ -23,6 +23,7 @@
         "type": "image",
         "title": "Interseção entre IHC, Fatores Humanos, UI e UX (Dan Saffer — Aula 01)",
         "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp",
+        "alt": "Círculos sobrepostos: o maior é User Experience Design. Dentro dele, Interaction Design toca Human Factors, Human-Computer Interaction, Visual Design, Industrial Design e Sound Design.",
         "caption": "IHC e Fatores Humanos sustentam tecnicamente o Interaction Design e o UX Design."
       }
     },
@@ -105,6 +106,7 @@
         "type": "image",
         "title": "Referência Visual — Semáforo (Aula 01)",
         "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
+        "alt": "Duas fotos do mesmo semáforo. À esquerda, as três luzes aparecem em tons de amarelo; à direita, em vermelho, amarelo e verde.",
         "caption": "Observe os elementos visuais presentes no exemplo discutido em aula."
       }
     },
@@ -242,6 +244,7 @@
         "type": "image",
         "title": "Exemplo de Formulário de Cadastro (Aula 04)",
         "src": "./assets/ihc/aula04-agrupamento-gestalt-formulario.webp",
+        "alt": "O mesmo formulário de cadastro em três versões: campos com espaços iguais, campos dentro de caixas e campos separados por espaços maiores.",
         "caption": "Observe a organização dos campos na tela apresentada."
       },
       "assertions": {
@@ -337,6 +340,7 @@
         "type": "image",
         "title": "Falha de design no encaixe físico (Aula 01)",
         "src": "./assets/ihc/aula01-falha-design-conector.webp",
+        "alt": "Foto de um roteador com o cabo de energia torto, mal encaixado na lateral, ao lado de um texto sobre a dificuldade de usar tecnologia.",
         "caption": "Quando o projeto não impõe restrições claras, o erro é de design, não do usuário."
       },
       "visualPosition": "back"
@@ -355,7 +359,8 @@
       "visual": {
         "type": "image",
         "title": "Diagrama de Dan Saffer — IHC, UI e UX",
-        "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp"
+        "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp",
+        "alt": "Círculos sobrepostos: o maior é User Experience Design. Dentro dele, Interaction Design toca Human Factors, Human-Computer Interaction, Visual Design, Industrial Design e Sound Design."
       },
       "visualPosition": "back"
     },
@@ -373,7 +378,8 @@
       "visual": {
         "type": "image",
         "title": "Golfos da Execução e Avaliação (Aula 05)",
-        "src": "./assets/ihc/aula05-golfos-norman.webp"
+        "src": "./assets/ihc/aula05-golfos-norman.webp",
+        "alt": "Duas setas em ciclo entre sistema e usuário. Execução: definir o objetivo, planejar e executar as ações. Avaliação: perceber o estado do sistema, interpretar o resultado e avaliar o progresso."
       },
       "visualPosition": "back"
     },
@@ -403,7 +409,8 @@
       "visual": {
         "type": "image",
         "title": "Modelo do Processador Humano (Card, Moran & Newell — Aula 04)",
-        "src": "./assets/ihc/aula04-mpih-card-moran-newell.webp"
+        "src": "./assets/ihc/aula04-mpih-card-moran-newell.webp",
+        "alt": "Diagrama: a entrada passa pelos receptores e pelo processador perceptivo até a memória de trabalho, que fica dentro da memória de longo prazo. O processador cognitivo usa essa memória, e o processador motor leva aos atuadores e à saída."
       },
       "visualPosition": "back"
     },
@@ -427,7 +434,8 @@
       "visual": {
         "type": "image",
         "title": "Semáforo com redundância de forma para daltonismo",
-        "src": "./assets/ihc/aula01-semaforo-daltonismo.webp"
+        "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
+        "alt": "Duas fotos do mesmo semáforo. À esquerda, as três luzes aparecem em tons de amarelo; à direita, em vermelho, amarelo e verde."
       },
       "visualPosition": "back"
     },

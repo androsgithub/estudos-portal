@@ -43,16 +43,16 @@ export function Search() {
   return (
     <Shell top={false}>
       <title>Buscar · Estudos</title>
-      <main className="@container flex w-full flex-col gap-6 px-5 pt-2 pb-24 md:gap-8 md:px-10 md:pt-7">
-        <div className="-ml-3 flex items-center gap-1 md:ml-0 md:max-w-190">
+      <main className="@container flex w-full flex-col gap-4 px-5 pb-24 md:gap-6 md:px-10 md:pt-4">
+        <div className="sticky top-0 z-20 -mx-5 flex items-center gap-1 bg-bg py-2 pr-5 pl-2 md:mx-0 md:px-0 md:py-3">
           <Link to="/" aria-label="Voltar ao início" className="flex size-11 flex-none items-center justify-center md:hidden"><ChevronLeft size={22} strokeWidth={1.75} /></Link>
-          <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-field px-3.5 text-mute focus-within:border-acc">
+          <label className="flex h-12 flex-1 items-center gap-2.5 rounded-md border border-field px-3.5 text-mute focus-within:border-acc focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-acc">
             <SearchIcon size={18} strokeWidth={1.75} />
             <input autoFocus type="search" aria-label="Buscar" value={q} onChange={(e) => setQ(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none" />
           </label>
         </div>
         {/* Cada tipo de resultado numa coluna, enquanto couber. */}
-        <div className="grid items-start gap-7 @4xl:grid-cols-[repeat(auto-fill,minmax(24rem,1fr))] @4xl:gap-x-12">
+        <div className="grid items-start gap-7 @4xl:grid-cols-[repeat(auto-fit,minmax(24rem,1fr))] @4xl:gap-x-12">
           {notes.length > 0 && (
             <section>
               <h2 className="mb-2 font-semibold">Minhas notas</h2>

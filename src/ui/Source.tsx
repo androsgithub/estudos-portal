@@ -5,7 +5,7 @@ import { lessonUrl, passage, seconds, type Lesson, type Module, type Ref } from 
 import { Player } from './Player'
 
 /** Botão pequeno que leva a algo ligado ao texto: a aula, os exemplos. */
-export const chip = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-strong px-3 text-sm whitespace-nowrap text-ink transition-colors duration-150 hover:bg-accent md:min-h-9'
+export const chip = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-strong px-3 text-sm whitespace-nowrap text-ink transition-colors duration-150 hover:bg-accent md:pointer-fine:min-h-9'
 
 /** Abre a aula numa janela, já no minuto certo. Com Ctrl ou o botão do meio, abre no YouTube. */
 export function Watch({ lesson, at, name, className, children }: { lesson: Lesson; at?: string; name: string; className?: string; children: ReactNode }) {

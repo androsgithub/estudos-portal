@@ -1,5 +1,6 @@
 import { Check, Copy, ExternalLink, Globe } from 'lucide-react'
 import { useState } from 'react'
+import { useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Switch } from '@/components/ui/switch'
@@ -12,6 +13,7 @@ export const publicUrl = (slug: string) => `${location.origin}${location.pathnam
 /** Publicar: abre a nota para quem tem o link. Cada mudança só vai ao ar quando se clica em "Publicar mudanças". */
 export function Publish({ note }: { note: Note }) {
   const account = useAccount()
+  const { pathname } = useLocation()
   const live = useNotes().published[note.id]
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -40,11 +42,11 @@ export function Publish({ note }: { note: Note }) {
       <PopoverTrigger asChild>
         <Button variant={live ? 'outline' : 'default'}><Globe strokeWidth={1.75} />{live ? 'Publicada' : 'Publicar'}</Button>
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="flex w-95 max-w-[calc(100vw-24px)] flex-col gap-3.5 rounded-lg p-4.5 text-[15px]">
+      <PopoverContent align="end" sideOffset={8} className="flex w-95 max-w-[calc(100vw-24px)] flex-col gap-3.5 rounded-lg p-4.5 text-[0.9375rem]">
         {!account ? (
           <>
             <p>Para publicar, entre na sua conta. Sem ela, a nota fica só neste aparelho.</p>
-            <ButtonLink main to="/entrar">Entrar</ButtonLink>
+            <ButtonLink main to="/entrar" state={{ from: pathname }}>Entrar</ButtonLink>
           </>
         ) : (
           <>
@@ -58,7 +60,7 @@ export function Publish({ note }: { note: Note }) {
             {live && (
               <>
                 <div className="flex gap-2">
-                  <input readOnly aria-label="Link da nota" value={publicUrl(live.slug)} onFocus={(e) => e.target.select()} className="h-11 min-w-0 flex-1 truncate rounded-md border border-strong bg-transparent px-3 text-sm text-ink2 md:h-10" />
+                  <input readOnly aria-label="Link da nota" value={publicUrl(live.slug)} onFocus={(e) => e.target.select()} className="h-11 min-w-0 flex-1 truncate rounded-md border border-strong bg-transparent px-3 text-sm text-ink2 md:pointer-fine:h-10" />
                   <Button variant="outline" onClick={() => void copy()}>{copied ? <Check /> : <Copy strokeWidth={1.75} />}{copied ? 'Copiado' : 'Copiar'}</Button>
                 </div>
                 <div className="flex flex-wrap gap-2">

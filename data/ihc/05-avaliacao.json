@@ -71,6 +71,7 @@
         "type": "image",
         "title": "Slide Original — Curva de Avaliadores de Jakob Nielsen (Aula 20)",
         "src": "./assets/ihc/aula20-curva-avaliadores.webp",
+        "alt": "Gráfico de linha: a porcentagem sobe rápido até uns 75% com 5 avaliadores e depois devagar, até perto de 90% com 15.",
         "caption": "Após 5 avaliadores, o ganho marginal cai drasticamente enquanto o custo continua subindo."
       }
     },
@@ -157,6 +158,7 @@
         "type": "image",
         "title": "Escala de Graus de Severidade 0–4 de Nielsen (Aula 20)",
         "src": "./assets/ihc/aula20-escala-severidade.webp",
+        "alt": "Slide com a escala de 0 a 4: não é problema de usabilidade, problema cosmético, problema menor, problema grave e catástrofe de usabilidade.",
         "caption": "Combinação de Frequência, Impacto e Persistência define a prioridade de correção."
       }
     },
@@ -345,7 +347,8 @@
       "visual": {
         "type": "image",
         "title": "Curva de Avaliadores de Nielsen (Aula 20)",
-        "src": "./assets/ihc/aula20-curva-avaliadores.webp"
+        "src": "./assets/ihc/aula20-curva-avaliadores.webp",
+        "alt": "Gráfico de linha: a porcentagem sobe rápido até uns 75% com 5 avaliadores e depois devagar, até perto de 90% com 15."
       },
       "visualPosition": "back"
     },
@@ -423,7 +426,8 @@
       "visual": {
         "type": "image",
         "title": "Graus de Severidade 0–4 de Nielsen",
-        "src": "./assets/ihc/aula20-escala-severidade.webp"
+        "src": "./assets/ihc/aula20-escala-severidade.webp",
+        "alt": "Slide com a escala de 0 a 4: não é problema de usabilidade, problema cosmético, problema menor, problema grave e catástrofe de usabilidade."
       },
       "visualPosition": "back"
     },

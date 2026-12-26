@@ -9,7 +9,7 @@ import { dueCards, useProgress } from '@/lib/progress'
 import { plural } from './bits'
 import { draft, NoteEditor } from './NoteEditor'
 
-const item = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-[15px] outline-none data-highlighted:bg-accent'
+const item = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-[0.9375rem] outline-none data-highlighted:bg-accent'
 
 /** Botão flutuante com o que se usa de qualquer tela. Dentro de um módulo, vale para ele. */
 export function Tools() {

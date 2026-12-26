@@ -18,16 +18,16 @@ function useNewNote() {
 }
 const New = ({ module }: { module: string | null }) => {
   const create = useNewNote()
-  return <Button onClick={() => create(module)} className="px-3 md:h-9.5"><Plus />Nova</Button>
+  return <Button onClick={() => create(module)} className="px-3 md:pointer-fine:h-9.5"><Plus />Nova</Button>
 }
 
 /** O resumo do módulo ao lado da nota: só em tela bem larga. */
 const Lesson = ({ module: m }: { module: Module }) => (
-  <aside aria-label="Resumo do módulo" className="sticky top-0 hidden h-dvh w-115 flex-none flex-col overflow-y-auto border-l border-line px-8 py-5.5 @min-[1600px]:flex @min-[2000px]:w-140">
-    <h2 className="mb-4 flex items-center gap-2.5 text-lg font-semibold"><BookOpen size={20} strokeWidth={1.75} />Resumo do módulo</h2>
+  <aside aria-label="Resumo do módulo" className="sticky top-0 hidden h-dvh w-115 flex-none flex-col overflow-y-auto border-l border-line px-8 pb-5.5 @min-[1600px]:flex @min-[2000px]:w-140">
+    <h2 className="sticky top-0 z-10 flex items-center gap-2.5 bg-bg pt-5.5 pb-4 text-lg font-semibold"><BookOpen size={20} strokeWidth={1.75} />Resumo do módulo</h2>
     {m.topics.map((t) => (
       <section key={t.title} className="border-t border-line py-4">
-        <h3 className="text-[17px] leading-snug font-semibold">{t.title}</h3>
+        <h3 className="text-[1.0625rem] leading-snug font-semibold">{t.title}</h3>
         <p className="mt-1 text-ink2"><Line text={t.text} /></p>
         {t.from && <div className="mt-3"><LessonLink module={m} from={t.from} /></div>}
       </section>
@@ -51,10 +51,10 @@ export function Notes() {
     <Shell top={false} tools={false}>
       <title>{`${note ? titleOf(note) : 'Minhas notas'} · Estudos`}</title>
       <main className="@container flex min-w-0 flex-1">
-        <div className={`w-full flex-col gap-2.5 border-line px-4 pt-2 pb-10 md:px-7.5 md:pt-4.5 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-75 lg:flex-none lg:overflow-y-auto lg:border-r lg:px-3.5 ${note ? 'hidden' : 'flex'}`}>
-          <div className="flex min-h-12 items-center gap-1 md:min-h-10 md:pl-2.5">
+        <div className={`w-full flex-col gap-1.5 border-line px-4 pb-10 md:px-7.5 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-75 lg:flex-none lg:overflow-y-auto lg:border-r lg:px-3.5 ${note ? 'hidden' : 'flex'}`}>
+          <div className="sticky top-0 z-10 flex flex-none items-center gap-1 bg-bg pt-2 pb-1 md:pt-4.5 md:pb-1.5 md:pl-2.5">
             <OpenMenu><Menu size={22} strokeWidth={1.75} /></OpenMenu>
-            <Title className="flex-1 text-[20px] md:text-[22px]">Minhas notas</Title>
+            <Title className="flex-1 text-[1.25rem] md:text-[1.375rem]">Minhas notas</Title>
             <New module={note?.module_key ?? null} />
           </div>
           <NoteList open={id} />
@@ -70,7 +70,7 @@ export function Notes() {
         ) : (
           <section aria-label="Notas mais recentes" className="hidden min-w-0 flex-1 px-10 pt-4.5 pb-10 lg:block">
             <h2 className="flex min-h-10 items-center text-lg font-semibold">Mais recentes</h2>
-            <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">{recent.map((n) => <NoteCard key={n.id} note={n} />)}</div>
+            <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-4">{recent.map((n) => <NoteCard key={n.id} note={n} />)}</div>
           </section>
         )}
         {lesson && <Lesson module={lesson} />}
@@ -86,7 +86,7 @@ export function ModuleNotes({ module: m }: { module: Module }) {
   return (
     <ModulePage module={m} tab="Notas">
       {notes.length ? (
-        <div className="grid gap-3 md:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] md:gap-4">
+        <div className="grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] md:gap-4">
           <button type="button" onClick={() => create(m.key)} className="flex min-h-14 items-center justify-center gap-2 rounded-lg border border-dashed border-strong font-medium text-ink2 transition-colors duration-150 hover:bg-panel hover:text-ink md:min-h-48"><Plus size={20} strokeWidth={1.75} />Nova nota</button>
           {notes.map((n) => <NoteCard key={n.id} note={n} />)}
         </div>

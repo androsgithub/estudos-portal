@@ -55,6 +55,7 @@
         "type": "image",
         "title": "Modelo Estrela — Hartson & Hix (Aula 07)",
         "src": "./assets/ihc/aula07-modelo-estrela.webp",
+        "alt": "Diagrama com Avaliação no centro, ligada a cinco caixas em volta: implementação, análise de tarefas, especificação de requisitos, projeto conceitual e prototipação.",
         "caption": "A Avaliação ocupa o núcleo central conectando todas as atividades de design."
       }
     },
@@ -77,6 +78,7 @@
         "type": "image",
         "title": "Níveis de Fidelidade de Protótipos (Aula 08)",
         "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
+        "alt": "Linha que vai de baixa a alta fidelidade: esboços e storyboards, depois simulações, até protótipos funcionais. Embaixo, um carro desenhado com detalhes e um rascunho à mão.",
         "caption": "Comparativo visual entre esboços iniciais e protótipos digitais detalhados."
       }
     },
@@ -344,7 +346,8 @@
       "visual": {
         "type": "image",
         "title": "Modelo Estrela — Hartson & Hix",
-        "src": "./assets/ihc/aula07-modelo-estrela.webp"
+        "src": "./assets/ihc/aula07-modelo-estrela.webp",
+        "alt": "Diagrama com Avaliação no centro, ligada a cinco caixas em volta: implementação, análise de tarefas, especificação de requisitos, projeto conceitual e prototipação."
       },
       "visualPosition": "back"
     },
@@ -404,7 +407,8 @@
       "visual": {
         "type": "image",
         "title": "Espectro de Fidelidade de Protótipos",
-        "src": "./assets/ihc/aula08-espectro-fidelidade.webp"
+        "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
+        "alt": "Linha que vai de baixa a alta fidelidade: esboços e storyboards, depois simulações, até protótipos funcionais. Embaixo, um carro desenhado com detalhes e um rascunho à mão."
       },
       "visualPosition": "back"
     }

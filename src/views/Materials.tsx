@@ -15,7 +15,7 @@ function counter(m: Module) {
   }
 }
 
-const link = 'inline-flex min-h-11 items-center text-acc hover:underline md:min-h-8'
+const link = 'inline-flex min-h-11 items-center text-acc hover:underline md:pointer-fine:min-h-8'
 
 export function Materials({ module: m }: { module: Module }) {
   const course = subjectOf(m).course!
@@ -27,8 +27,8 @@ export function Materials({ module: m }: { module: Module }) {
   const outside = Object.values(m.sources).filter((refs) => !refs.length).length
   return (
     <ModulePage module={m} tab="Materiais">
-      <div className="flex w-full max-w-190 flex-col gap-8 @min-[62rem]:grid @min-[62rem]:max-w-400 @min-[62rem]:grid-cols-2 @min-[62rem]:items-start @min-[62rem]:gap-12 @min-[81rem]:gap-16">
-        <section>
+      <div className="flex w-full max-w-190 flex-col gap-8 @min-[62rem]:grid @min-[62rem]:max-w-none @min-[62rem]:grid-cols-2 @min-[62rem]:items-start @min-[62rem]:gap-12 @min-[81rem]:gap-16 @min-[126rem]:grid-cols-3">
+        <section className="@min-[126rem]:col-span-2">
           <div className="flex items-end justify-between gap-4 pb-3">
             <div>
               <h2 className="font-semibold">Aulas em vídeo</h2>
@@ -36,40 +36,43 @@ export function Materials({ module: m }: { module: Module }) {
             </div>
             <a href={course.playlist} target="_blank" rel="noreferrer" className={link}>Abrir a playlist</a>
           </div>
-          {lessons.map((l) => {
-            const refs = used.filter((r) => passage(m, r).lesson === l).sort((a, b) => Object.keys(l.passages).indexOf(passage(m, a).at) - Object.keys(l.passages).indexOf(passage(m, b).at))
-            const uses = count((r) => refs.includes(r))
-            const name = (
-              <span className="min-w-0 flex-1">
-                <span className="block leading-snug font-semibold">Aula {l.n}. {l.title}</span>
-                <span className="mt-0.5 block text-sm text-mute">{l.length}{uses ? `, usada em ${uses}` : ''}</span>
-              </span>
-            )
-            const row = 'flex min-h-16 items-center gap-3 border-t border-line py-2.5'
-            if (!refs.length) return <Watch key={l.n} lesson={l} name={l.title} className={`${row} hover:text-acc`}>{name}</Watch>
-            return (
-              <details key={l.n} className="group">
-                <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-                  {name}
-                  <span className="text-mute transition-transform duration-150 group-open:rotate-180"><ChevronDown size={18} strokeWidth={1.75} /></span>
-                </summary>
-                <ul className="pb-3">
-                  {refs.map((r) => {
-                    const p = passage(m, r)
-                    return (
-                      <li key={r}>
-                        <Watch lesson={l} at={p.at} name={p.name} className="-mx-2 flex min-h-11 items-center gap-4 rounded-md px-2 py-1.5 leading-snug hover:bg-panel">
-                          <span className="w-11 flex-none text-acc tabular-nums">{p.at}</span>
-                          <span className="flex-1">{p.name}</span>
-                          <span className="max-w-[40%] text-right text-sm text-mute">{count((x) => x === r)}</span>
-                        </Watch>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </details>
-            )
-          })}
+          {/* Em ultrawide, as aulas ficam em duas colunas. */}
+          <div className="@min-[126rem]:grid @min-[126rem]:grid-cols-2 @min-[126rem]:items-start @min-[126rem]:gap-x-16">
+            {lessons.map((l) => {
+              const refs = used.filter((r) => passage(m, r).lesson === l).sort((a, b) => Object.keys(l.passages).indexOf(passage(m, a).at) - Object.keys(l.passages).indexOf(passage(m, b).at))
+              const uses = count((r) => refs.includes(r))
+              const name = (
+                <span className="min-w-0 flex-1">
+                  <span className="block leading-snug font-semibold">Aula {l.n}. {l.title}</span>
+                  <span className="mt-0.5 block text-sm text-mute">{l.length}{uses ? `, usada em ${uses}` : ''}</span>
+                </span>
+              )
+              const row = 'flex min-h-16 items-center gap-3 border-t border-line py-2.5'
+              if (!refs.length) return <Watch key={l.n} lesson={l} name={l.title} className={`${row} hover:text-acc`}>{name}</Watch>
+              return (
+                <details key={l.n} className="group">
+                  <summary className={`${row} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
+                    {name}
+                    <span className="text-mute transition-transform duration-150 group-open:rotate-180"><ChevronDown size={18} strokeWidth={1.75} /></span>
+                  </summary>
+                  <ul className="pb-3">
+                    {refs.map((r) => {
+                      const p = passage(m, r)
+                      return (
+                        <li key={r}>
+                          <Watch lesson={l} at={p.at} name={p.name} className="-mx-2 flex min-h-11 items-center gap-4 rounded-md px-2 py-1.5 leading-snug hover:bg-panel">
+                            <span className="w-11 flex-none text-acc tabular-nums">{p.at}</span>
+                            <span className="flex-1">{p.name}</span>
+                            <span className="max-w-[40%] text-right text-sm text-mute">{count((x) => x === r)}</span>
+                          </Watch>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </details>
+              )
+            })}
+          </div>
           {outside > 0 && <p className="border-t border-line pt-3 text-sm text-mute">{plural(outside, 'item não está', 'itens não estão')} nas aulas: {outside === 1 ? 'é complemento' : 'são complementos'}.</p>}
         </section>
         <section>
