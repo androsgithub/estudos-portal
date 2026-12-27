@@ -1,0 +1,13 @@
+{
+  "topics": [
+    { "icon": "gauge", "title": "Ninguém fala sem tropeçar", "text": "Em conversa comum, as pessoas tropeçam cerca de **6 vezes a cada 100 palavras**. A meta não é zero: é tropeçar pouco o bastante para quem ouve prestar atenção na ideia.", "examples": [] },
+    { "icon": "ear", "title": "Primeiro, perceber", "text": "Ouvir a própria gravação e marcar cada “é…” já faz parte do treino. Depois, tente perceber na hora em que fala. Em um estudo pequeno, com 8 universitários, as duas etapas juntas funcionaram melhor.", "examples": [] },
+    { "icon": "pause", "title": "Silêncio no lugar do “é…”", "text": "A muleta aparece enquanto você procura a próxima palavra. Feche a boca e espere. Para você a pausa parece longa; para quem ouve, parece calma.", "examples": [] },
+    { "icon": "mic", "title": "Exagere, depois relaxe", "text": "Diga a frase devagar, mexendo bem a boca em cada sílaba. Depois repita no ritmo normal e guarde só um pouco do exagero. Em um estudo com 12 pessoas, quanto mais elas mudavam a fala, mais eram entendidas.", "examples": [] },
+    { "icon": "route", "title": "Pense na frase, depois fale", "text": "Recomeçar costuma vir de falar antes de saber aonde a frase vai. Use frases curtas: uma ideia, ponto, pausa. Se errar no meio, vá até o fim em vez de voltar.", "examples": [] },
+    { "icon": "trash-2", "title": "O que ficou de fora", "text": "Fazer caretas e girar a língua sem falar não tem prova suficiente de que melhore a fala. Trava-língua pode ser divertido, mas não achamos estudo que comprove. Aqui, o treino é sempre falando.", "examples": [] },
+    { "icon": "triangle-alert", "title": "Quando procurar um fonoaudiólogo", "text": "Se a palavra **trava**, o som estica ou se repete com esforço, ou você evita falar por isso, pode ser gagueira, e este treino não serve para ela. Se começou de repente, procure um médico.", "examples": [] }
+  ],
+  "readings": [],
+  "sources": {}
+}

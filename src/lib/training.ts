@@ -26,8 +26,12 @@ export interface Part {
   talks?: { name: string; text: string }[]
   /** O tipo de desvio da semana. Sem ele, conta todos e sorteia frases das outras partes. */
   kind?: number
-  /** [informal, formal] */
+  /** [o que dizer, o que conferir depois] */
   phrases?: string[][]
+  /** O que fazer com as frases desta parte. */
+  say?: string
+  /** Desvios por minuto que ainda deixam passar de semana. Sem ele, 1. */
+  limit?: number
   minutes: number
 }
 
@@ -50,10 +54,10 @@ export function session(t: Training, part: Part, again = false): Step[] {
       ...part.talks.map(({ text }, i) => ({ label: `Grave ${plural(minutes)}, sem se corrigir`, text, record: { audio: talkAudio(i, again), minutes } })),
       ...part.talks.map(({ name }, i) => ({ label: 'Ouça e toque a cada desvio', text: name, count: { audio: talkAudio(i, again), minutes, kinds } })),
     ]
-  const phrases = part.phrases ?? t.parts.flatMap((p) => p.phrases ?? [])
+  const phrases = (part.phrases ? [part] : t.parts).flatMap((p) => (p.phrases ?? []).map(([text, answer]) => ({ label: p.say ?? 'Diga em voz alta', text, answer })))
   const topic = shuffle(t.topics)[0]
   return [
-    ...shuffle(phrases).slice(0, 5).map(([text, answer]) => ({ label: 'Diga em voz alta, do jeito formal', text, answer })),
+    ...shuffle(phrases).slice(0, 5),
     ...shuffle(t.questions).slice(0, 3).map((text) => ({ label: 'Responda em voz alta, com frases completas', text })),
     { label: `Grave ${plural(minutes)} sobre o tema`, text: topic, record: { audio: 'antes', minutes } },
     { label: 'Ouça e toque a cada desvio', text: topic, count: { audio: 'antes', minutes, kinds } },
@@ -96,10 +100,12 @@ export function days(tallies: Tally[], kind?: number): Day[] {
 }
 export const total = (t: Tally) => Object.values(t.counts).reduce((sum, n) => sum + n, 0)
 
-/** Passa de semana com no máximo 1 desvio por minuto nos dois últimos dias de treino dela. Gravação curta demais não conta. */
-export function passed(tallies: Tally[], n: number, minutes: number) {
-  const last = days(tallies.filter((t) => t.part === n && t.seconds >= minutes * 45)).slice(-2)
-  return last.length === 2 && last.every((d) => d.rate <= 1)
+export const limitOf = (part: Pick<Part, 'limit'>) => part.limit ?? 1
+
+/** Passa de semana sem estourar o limite nos dois últimos dias de treino dela. Gravação curta demais não conta. */
+export function passed(tallies: Tally[], n: number, part: Pick<Part, 'minutes' | 'limit'>) {
+  const last = days(tallies.filter((t) => t.part === n && t.seconds >= part.minutes * 45)).slice(-2)
+  return last.length === 2 && last.every((d) => d.rate <= limitOf(part))
 }
 
 /** O tipo que mais apareceu nas contagens; no empate, o primeiro. Nada, se não apareceu nenhum. */

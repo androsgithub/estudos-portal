@@ -19,6 +19,7 @@
       "detail": "“Nóis vai” vira “nós vamos”",
       "minutes": 1,
       "kind": 0,
+      "say": "Diga em voz alta, do jeito formal",
       "phrases": [
         ["Nóis vai sair mais cedo hoje.", "Nós vamos sair mais cedo hoje.\n\nA gente vai sair mais cedo hoje."],
         ["Nóis tá precisando de ajuda.", "Nós estamos precisando de ajuda.\n\nA gente está precisando de ajuda."],
@@ -37,6 +38,7 @@
       "detail": "“Tamo” vira “estamos”",
       "minutes": 1,
       "kind": 1,
+      "say": "Diga em voz alta, do jeito formal",
       "phrases": [
         ["Tamo quase terminando.", "Estamos quase terminando."],
         ["Vamo começar a reunião?", "Vamos começar a reunião?"],
@@ -55,6 +57,7 @@
       "detail": "“Os cara chegou” vira “os caras chegaram”",
       "minutes": 1,
       "kind": 2,
+      "say": "Diga em voz alta, do jeito formal",
       "phrases": [
         ["Os cara já chegou.", "Os caras já chegaram."],
         ["As pessoa não entende.", "As pessoas não entendem."],

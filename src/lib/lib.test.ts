@@ -96,11 +96,12 @@ describe('desenhos dos exemplos', () => {
 describe('treino em voz alta', () => {
   const trainings = modules.flatMap((m) => m.training ?? [])
   it('toda parte vira um treino completo, sem tarefa repetida', () => {
-    expect(trainings).toHaveLength(1)
+    expect(trainings).toHaveLength(2)
     for (const t of trainings)
       for (const p of t.parts) {
         const steps = session(t, p)
         expect(steps.every((s) => s.label && s.text), p.title).toBe(true)
+        if (p.phrases) expect(steps[0].label, p.title).toBe(p.say)
         expect(new Set(steps.map((s) => s.label + s.text)).size, p.title).toBe(steps.length)
         expect([steps.length, steps.filter((s) => s.answer).length, steps.filter((s) => s.record).length], p.title).toEqual(p.talks ? [4, 0, 2] : [11, 5, 2])
         // Só se conta o que já foi gravado, e nenhuma gravação apaga outra do mesmo treino.
@@ -110,8 +111,10 @@ describe('treino em voz alta', () => {
       }
   })
   it('refazer o diagnóstico não apaga as gravações do primeiro', () => {
-    const audios = (again: boolean) => session(trainings[0], trainings[0].parts[0], again).flatMap((s) => s.record?.audio ?? [])
-    expect(audios(true).filter((a) => audios(false).includes(a))).toEqual([])
+    for (const t of trainings) {
+      const audios = (again: boolean) => session(t, t.parts[0], again).flatMap((s) => s.record?.audio ?? [])
+      expect(audios(true).filter((a) => audios(false).includes(a))).toEqual([])
+    }
   })
   const tally = (day: number, counts: Record<number, number>, seconds = 60, part = 1): Tally => ({ at: new Date(2026, 11, day, 23, 30).toISOString(), part, seconds, counts })
   it('junta as contagens do dia e compara por minuto', () => {
@@ -122,22 +125,31 @@ describe('treino em voz alta', () => {
     expect(days([tally(1, { 0: 6, 1: 2 })])[0].count).toBe(8)
   })
   it('só passa de semana com dois dias bons, em gravação quase inteira', () => {
-    expect(passed([tally(1, { 0: 1 }), tally(1, { 0: 0 })], 1, 1)).toBe(false)
-    expect(passed([tally(1, { 0: 1 }), tally(3, { 0: 0 })], 1, 1)).toBe(true)
-    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 2 })], 1, 1)).toBe(false)
-    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 }, 10)], 1, 1)).toBe(false)
-    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 })], 2, 1)).toBe(false)
+    const week = { minutes: 1 }
+    expect(passed([tally(1, { 0: 1 }), tally(1, { 0: 0 })], 1, week)).toBe(false)
+    expect(passed([tally(1, { 0: 1 }), tally(3, { 0: 0 })], 1, week)).toBe(true)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 2 })], 1, week)).toBe(false)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 }, 10)], 1, week)).toBe(false)
+    expect(passed([tally(1, { 0: 0 }), tally(2, { 0: 0 })], 2, week)).toBe(false)
+  })
+  it('a semana pode aceitar mais desvios, porque ninguém fala sem nenhum', () => {
+    const list = [tally(1, { 0: 3 }), tally(2, { 0: 2 })]
+    expect(passed(list, 1, { minutes: 1, limit: 3 })).toBe(true)
+    expect(passed(list, 1, { minutes: 1, limit: 2 })).toBe(false)
+  })
+  it('todo tipo de desvio tem uma semana só dele', () => {
+    for (const t of trainings) expect(t.parts.flatMap((p) => p.kind ?? []).sort()).toEqual(t.kinds.map((_, i) => i))
   })
   it('o diagnóstico aponta o desvio que mais apareceu', () => {
     const { kinds } = trainings[0]
     expect(mostCommon([tally(1, { 0: 2, 1: 0, 2: 3 }), tally(1, { 0: 1, 1: 0, 2: 4 })], kinds)).toEqual({ kind: 2, count: 7 })
     expect(mostCommon([tally(1, { 0: 0, 1: 0, 2: 0 })], kinds)).toBeUndefined()
   })
-  it('toda frase tem a versão formal, diferente da informal', () => {
-    for (const [informal, formal] of trainings.flatMap((t) => t.parts.flatMap((p) => p.phrases ?? []))) {
-      expect(formal, informal).toBeTruthy()
-      expect(formal).not.toBe(informal)
-      expect(formal).not.toMatch(/nóis|a gente \w+mos\b/i)
+  it('toda frase tem o que conferir, sem o desvio que ela treina', () => {
+    for (const [said, answer] of trainings.flatMap((t) => t.parts.flatMap((p) => p.phrases ?? []))) {
+      expect(answer, said).toBeTruthy()
+      expect(answer).not.toBe(said)
+      expect(answer).not.toMatch(/nóis|a gente \w+mos\b|\btipo\b|\bné\b/i)
     }
   })
 })

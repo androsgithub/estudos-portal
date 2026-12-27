@@ -1,0 +1,105 @@
+{
+  "kinds": [
+    { "name": "Muletas", "examples": "“é…”, “tipo”, “né”, “então”" },
+    { "name": "Palavras emboladas", "examples": "sílaba engolida, som trocado" },
+    { "name": "Repetições e recomeços", "examples": "“eu, eu fui”, “ele foi… a gente foi”" }
+  ],
+  "parts": [
+    {
+      "title": "Diagnóstico",
+      "detail": "Para saber por qual semana começar. 10 minutos",
+      "minutes": 2,
+      "talks": [
+        { "name": "O caminho", "text": "Explique como chegar da sua casa até um lugar que você conhece bem." },
+        { "name": "A história", "text": "Conte um filme, uma série ou um jogo do começo ao fim, para quem não conhece." }
+      ]
+    },
+    {
+      "title": "Semana 1: muletas",
+      "detail": "Troque o “é…” por uma pausa em silêncio",
+      "minutes": 1,
+      "kind": 0,
+      "limit": 3,
+      "say": "Diga sem as muletas, com pausa em silêncio",
+      "phrases": [
+        ["É… então, eu acho que, tipo, dá tempo.", "Eu acho que dá tempo."],
+        ["Tipo, o ônibus atrasou, né, aí eu cheguei agora.", "O ônibus atrasou. *(pausa)* Por isso, cheguei agora."],
+        ["Então, é… a reunião é, tipo, amanhã às dez.", "A reunião é amanhã, *(pausa)* às dez."],
+        ["Eu queria, é… saber, tipo, quanto custa.", "Eu queria saber quanto custa."],
+        ["O projeto é, tipo, um site, né, de estudos.", "O projeto é um site de estudos."],
+        ["É… a gente tem, tipo, dois problemas, né.", "A gente tem dois problemas. *(pausa)* O primeiro é…\n\nE continue a frase."],
+        ["Aí, tipo, eu liguei, né, e aí ninguém atendeu.", "Eu liguei, *(pausa)* e ninguém atendeu."],
+        ["Então, é… eu não sei, tipo, responder isso agora.", "Não sei responder isso agora. *(pausa)* Posso ver e te aviso."],
+        ["É… o melhor horário, né, é, tipo, de manhã.", "O melhor horário é de manhã."],
+        ["Tipo assim, eu gostei, né, mas é… ficou caro.", "Eu gostei, *(pausa)* mas ficou caro."]
+      ]
+    },
+    {
+      "title": "Semana 2: articulação",
+      "detail": "Exagere cada sílaba e depois fale normal",
+      "minutes": 1,
+      "kind": 1,
+      "limit": 2,
+      "say": "Diga devagar, exagerando cada sílaba",
+      "phrases": [
+        ["O problema do projeto apareceu na própria proposta.", "Agora na velocidade normal, sem perder nenhum “r”:\n\n**pro**-ble-ma · **pro**-je-to · **pró**-**pria** · **pro**-pos-ta"],
+        ["A Clara explicou claramente o plano da empresa.", "Agora na velocidade normal, sem trocar o “l” por “r”:\n\n**Cla**-ra · ex-**pli**-cou · **cla**-ra-men-te · **pla**-no"],
+        ["Os três trabalhadores trouxeram tudo na terça.", "Agora na velocidade normal, com o **s** do fim:\n\n**três** · tra-ba-lha-do-**res** · trou-xe-**ram**"],
+        ["Precisamos administrar melhor a quantidade de documentos.", "Agora na velocidade normal, sem pular o meio das palavras:\n\nad-mi-nis-**trar** · quan-ti-**da**-de · do-cu-**men**-tos"],
+        ["A biblioteca publicou um bloco de perguntas frequentes.", "Agora na velocidade normal, sem trocar o “l” por “r”:\n\nbi-**blio**-te-ca · pu-**bli**-cou · **blo**-co · fre-quen-tes"],
+        ["O advogado apresentou os argumentos rapidamente.", "Agora na velocidade normal, até a última sílaba:\n\nad-vo-ga-**do** · a-pre-sen-**tou** · ra-pi-da-men-**te**"],
+        ["Provavelmente vou participar da entrevista de emprego.", "Agora na velocidade normal, sem encurtar:\n\npro-va-**vel**-men-te · par-ti-ci-**par** · en-tre-**vis**-ta · em-**pre**-go"],
+        ["Estou estudando estatística e outras disciplinas.", "Agora na velocidade normal, sem engolir o começo:\n\n**es**-tou · **es**-tu-dan-do · **es**-ta-tís-ti-ca · dis-ci-**pli**-nas"],
+        ["O gráfico mostra o crescimento da produção em fevereiro.", "Agora na velocidade normal, sem perder nenhum “r”:\n\n**grá**-fi-co · **cres**-ci-men-to · **pro**-du-ção · fe-ve-**rei**-ro"],
+        ["Ele estava procurando uma alternativa particularmente simples.", "Agora na velocidade normal, até a última sílaba:\n\npro-cu-ran-**do** · al-ter-na-**ti**-va · par-ti-cu-lar-**men**-te · sim-**ples**"]
+      ]
+    },
+    {
+      "title": "Semana 3: recomeços",
+      "detail": "Pense na frase, fale e vá até o ponto final",
+      "minutes": 1,
+      "kind": 2,
+      "limit": 2,
+      "say": "Pense na frase pronta e diga de uma vez só",
+      "phrases": [
+        ["Eu fui, a gente foi, eu e meu irmão fomos lá ontem.", "Eu e meu irmão fomos lá ontem."],
+        ["O negócio é que, assim, eu tentei, o sistema não abriu.", "Eu tentei entrar, mas o sistema não abriu."],
+        ["Você tem que, você pega, é só pegar a segunda rua à direita.", "Pegue a segunda rua à direita."],
+        ["O filme é de um cara, ele perde, ele esquece tudo todo dia.", "O filme é sobre um homem que esquece tudo todo dia."],
+        ["Eu queria, eu ia pedir, dá para mudar o horário?", "Dá para mudar o horário?"],
+        ["Eu trabalho, eu estudo, na verdade eu faço os dois.", "Eu trabalho e estudo."],
+        ["Porque, porque a gente não, o prazo era curto.", "O prazo era curto."],
+        ["Eu, eu acho, eu prefiro a primeira opção, porque ela, ela é mais simples.", "Prefiro a primeira opção, porque ela é mais simples."],
+        ["Ele falou, quer dizer, ela que falou que não vem.", "Ela falou que não vem."],
+        ["O que aconteceu, foi que eu perdi, a chave, eu esqueci a chave em casa.", "Eu esqueci a chave em casa."]
+      ]
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior",
+      "minutes": 2,
+      "limit": 5,
+      "end": "Refaça o diagnóstico e ouça a diferença para a primeira gravação."
+    }
+  ],
+  "questions": [
+    "O que você fez ontem, do começo ao fim do dia?",
+    "Qual foi a última coisa que você aprendeu e como aprendeu?",
+    "Como se prepara a comida que você mais gosta?",
+    "Por que você escolheu o seu curso ou o seu trabalho?",
+    "O que você faria se tivesse um dia inteiro livre?",
+    "Que conselho você daria para alguém que está começando no seu jogo preferido?",
+    "Qual foi a última vez que algo deu errado, e o que você fez?",
+    "O que você mudaria no lugar onde mora?"
+  ],
+  "topics": [
+    "Como funciona alguma coisa que você usa todo dia",
+    "Um lugar que você conhece bem, para quem nunca foi",
+    "Uma decisão difícil que você tomou",
+    "As regras de um jogo, para quem nunca jogou",
+    "Uma opinião sua, com dois motivos",
+    "Uma notícia ou um vídeo que chamou sua atenção",
+    "De IHC: o que é usabilidade, com um exemplo do dia a dia",
+    "De IHC: por que é ruim esconder um botão importante"
+  ]
+}

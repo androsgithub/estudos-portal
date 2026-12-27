@@ -20,7 +20,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 - `data/<materia>/<modulo>.json`: questões e cartões. **Não mude os `id`:** o progresso salvo depende deles.
 - `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome).
 - `data/<materia>/estudo/<modulo>.json`: `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada) e `sources` (de qual trecho saiu cada questão e cartão).
-- `data/<materia>/treino/<modulo>.json`: treino em voz alta, para módulo sem questões e cartões. `kinds` são os tipos de desvio: **não mude a ordem,** as contagens salvas dependem dela. Cada parte tem os `minutes` da gravação e frases `[informal, formal]` do seu `kind`; o diagnóstico tem `talks`, as falas para gravar. Matéria sem aulas não tem `aulas.json`, e os módulos dela não têm `lessons` no catálogo.
+- `data/<materia>/treino/<modulo>.json`: treino em voz alta, para módulo sem questões e cartões. `kinds` são os tipos de desvio: **não mude a ordem,** as contagens salvas dependem dela. Cada parte tem os `minutes` da gravação, as frases `[o que dizer, o que conferir]` do seu `kind`, a instrução delas em `say` e, se precisar, o `limit` de desvios por minuto para passar (sem ele, 1); o diagnóstico tem `talks`, as falas para gravar. Matéria sem aulas não tem `aulas.json`, e os módulos dela não têm `lessons` no catálogo.
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.
 - `public/capas/`: capas em voxel (SVG, 360 × 640) e quadros dos vídeos.
 - `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.

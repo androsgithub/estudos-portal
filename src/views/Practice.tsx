@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Module } from '@/lib/content'
 import { deleteRecording, loadRecording, saveRecording, type Recording } from '@/lib/recordings'
-import { addTally, getTallies, mostCommon, openTraining, passed, saveTraining, session, setCurrentPart, talkAudio, total, type Kind, type Step, type Training } from '@/lib/training'
+import { addTally, getTallies, limitOf, mostCommon, openTraining, passed, saveTraining, session, setCurrentPart, talkAudio, total, type Kind, type Step, type Training } from '@/lib/training'
 import { Button, ButtonLink, CardStage, Flashcard, plural, Steps, Title } from '@/ui/bits'
 import { RecordingPlayer, RecordingTime, useRecorder } from '@/ui/Recording'
 import { Rich } from '@/ui/Rich'
@@ -155,11 +155,11 @@ function outcome(training: Training, key: string, n: number, since: string) {
   const before = tallies.filter((t) => t.part === n && t.at < since).at(-1)
   const now = mine.at(-1)
   const text = now ? `Desta vez, ${deviations(total(now))}.${before ? ` No treino anterior, ${total(before) === 1 ? 'foi 1' : total(before) ? `foram ${total(before)}` : 'nenhum'}.` : ''}` : ''
-  if (now && passed(tallies, n, part.minutes)) {
+  if (now && passed(tallies, n, part)) {
     const next = training.parts[n + 1]
     return { next: next ? n + 1 : n, text, then: `Você foi bem em dois dias de treino. ${next ? `Agora é a ${next.title.toLowerCase()}.` : part.end}` }
   }
-  return { next: n, text, then: 'Com no máximo 1 desvio por minuto em dois dias de treino seguidos, você passa de semana.' }
+  return { next: n, text, then: `Com no máximo ${deviations(limitOf(part))} por minuto em dois dias de treino seguidos, você passa de semana.` }
 }
 
 /** Treino em voz alta: uma tarefa por vez. */

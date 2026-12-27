@@ -1,4 +1,4 @@
-import { Accessibility, BadgeCheck, Brain, CalendarClock, ChartColumn, ClipboardCheck, Crosshair, Eye, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, MessagesSquare, Mic, Monitor, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Wrench, type LucideIcon } from 'lucide-react'
+import { Accessibility, BadgeCheck, Brain, CalendarClock, ChartColumn, ClipboardCheck, Crosshair, Ear, Eye, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, MessagesSquare, Mic, Monitor, Pause, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Wrench, type LucideIcon } from 'lucide-react'
 
 /** Ícones que um assunto pode usar em data/<matéria>/estudo/*.json. */
 export const TOPIC_ICONS: Record<string, LucideIcon> = {
@@ -9,6 +9,7 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'chart-column': ChartColumn,
   'clipboard-check': ClipboardCheck,
   'crosshair': Crosshair,
+  'ear': Ear,
   'eye': Eye,
   'footprints': Footprints,
   'gauge': Gauge,
@@ -25,6 +26,7 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'messages-square': MessagesSquare,
   'mic': Mic,
   'monitor': Monitor,
+  'pause': Pause,
   'pencil-ruler': PencilRuler,
   'route': Route,
   'ruler': Ruler,

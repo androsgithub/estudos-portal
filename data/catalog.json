@@ -65,6 +65,14 @@
           "color": "#bfe3dc",
           "coverAlt": "uma pessoa diante de um microfone azul em um palco",
           "videos": []
+        },
+        {
+          "key": "eloquencia/02-diccao-e-fluencia",
+          "title": "Dicção e fluência",
+          "cover": "./capas/diccao-e-fluencia.svg",
+          "color": "#f6c9a8",
+          "coverAlt": "uma pessoa falando, com um balão de fala azul ao lado",
+          "videos": []
         }
       ]
     }
