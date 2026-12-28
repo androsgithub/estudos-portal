@@ -1,7 +1,7 @@
 import { BookOpen, ChevronLeft, GraduationCap, Library, Lightbulb, NotebookPen, Star } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
-import { hasExamples, type Module } from '@/lib/content'
+import { hasExamples, hasMaterials, type Module } from '@/lib/content'
 import { toggleStar, useProgress } from '@/lib/progress'
 import { IconButton, Scene, Title } from './bits'
 import { Shell } from './Shell'
@@ -19,7 +19,7 @@ const TABS = [
 export function ModulePage({ module: m, tab, children }: { module: Module; tab?: string; children: ReactNode }) {
   const starred = !!useProgress().modules[m.key]?.starred
   const { pathname } = useLocation()
-  const tabs = TABS.filter(([path]) => (path === '/exemplos' ? hasExamples(m) : path === '/materiais' ? m.lessons.length > 0 : true))
+  const tabs = TABS.filter(([path]) => (path === '/exemplos' ? hasExamples(m) : path === '/materiais' ? hasMaterials(m) : true))
   const star = (className: string) => (
     <IconButton name={starred ? 'Favorito' : 'Favoritar'} onClick={() => toggleStar(m.key)} className={className}>
       <Star className="size-6 xl:size-5" strokeWidth={2} fill={starred ? 'currentColor' : 'none'} />

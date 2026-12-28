@@ -7,10 +7,10 @@ import { Player } from './Player'
 /** Botão pequeno que leva a algo ligado ao texto: a aula, os exemplos. */
 export const chip = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-strong px-3 text-sm whitespace-nowrap text-ink transition-colors duration-150 hover:bg-accent md:pointer-fine:min-h-9'
 
-/** Abre a aula numa janela, já no minuto certo. Com Ctrl ou o botão do meio, abre no YouTube. */
-export function Watch({ lesson, at, name, className, children }: { lesson: Lesson; at?: string; name: string; className?: string; children: ReactNode }) {
+/** Abre um vídeo numa janela, já no minuto certo. Com Ctrl ou o botão do meio, abre no YouTube. */
+export function VideoLink({ youtube, at, name, detail, captions, className, children }: { youtube: string; at?: string; name: string; detail: string; captions?: boolean; className?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false)
-  const url = lessonUrl(lesson, at)
+  const url = lessonUrl({ youtube }, at)
   return (
     <>
       <a
@@ -33,9 +33,9 @@ export function Watch({ lesson, at, name, className, children }: { lesson: Lesso
         <DialogContent className="w-[min(64rem,calc(100vw-2rem),calc((100dvh-11rem)*16/9))] min-w-70">
           <div className="py-3 pr-14 pl-4 md:pl-5">
             <DialogTitle className="leading-snug font-semibold md:text-lg">{name}</DialogTitle>
-            <DialogDescription className="text-sm text-mute">Aula {lesson.n}{at ? `, a partir de ${at}` : ''}</DialogDescription>
+            <DialogDescription className="text-sm text-mute">{detail}{at ? `, a partir de ${at}` : ''}</DialogDescription>
           </div>
-          <div className="aspect-video bg-black"><Player id={lesson.youtube} start={at ? seconds(at) : 0} title={`Aula ${lesson.n}: ${name}`} /></div>
+          <div className="aspect-video bg-black"><Player id={youtube} start={at ? seconds(at) : 0} title={`${detail}: ${name}`} captions={captions} /></div>
           <div className="px-4 py-1.5 md:px-5">
             <a href={url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm text-ink2 hover:text-ink hover:underline"><ExternalLink size={16} strokeWidth={1.75} />Abrir no YouTube</a>
           </div>
@@ -44,6 +44,8 @@ export function Watch({ lesson, at, name, className, children }: { lesson: Lesso
     </>
   )
 }
+
+export const Watch = ({ lesson, ...p }: { lesson: Lesson; at?: string; name: string; className?: string; children: ReactNode }) => <VideoLink youtube={lesson.youtube} detail={`Aula ${lesson.n}`} {...p} />
 
 /** Botão que abre o trecho da aula. Nem todo minuto tem nome em aulas.json: `name` dá o da janela. */
 export function LessonLink({ module, from, name }: { module: Module; from: Ref; name?: string }) {

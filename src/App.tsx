@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
-import { findModule, findSubject, hasExamples, subjects } from './lib/content'
+import { findModule, findSubject, hasExamples, hasMaterials, subjects } from './lib/content'
 import { Broken } from './ui/Broken'
 import { Cards } from './views/Cards'
 import { Home } from './views/Home'
 import { Examples } from './views/Examples'
 import { Materials } from './views/Materials'
+import { Shelf } from './views/Shelf'
 import { ModuleView } from './views/ModuleView'
 import { ModuleNotes, Notes } from './views/Notes'
 import { Practice } from './views/Practice'
@@ -36,15 +37,15 @@ function PracticeRoute() {
 function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' | 'examples' | 'materials' | 'notes' }) {
   const m = useModule()
   if (!m) return <Lost />
-  // Nem todo módulo tem todas as partes: treino não tem questões, cartões, exemplos nem aulas.
-  const missing = { quiz: !m.questions.length, result: !m.questions.length, cards: !m.cards.length, examples: !hasExamples(m), materials: !m.lessons.length, summary: false, notes: false }
+  // Nem todo módulo tem todas as partes: treino não tem questões, cartões nem exemplos.
+  const missing = { quiz: !m.questions.length, result: !m.questions.length, cards: !m.cards.length, examples: !hasExamples(m), materials: !hasMaterials(m), summary: false, notes: false }
   if (view && missing[view]) return <Navigate to={`/${m.key}`} replace />
   if (view === 'quiz') return <Quiz key={m.key} module={m} />
   if (view === 'result') return <Result module={m} />
   if (view === 'cards') return <Cards key={m.key} mods={[m]} exit={`/${m.key}`} />
   if (view === 'summary') return <Summary module={m} />
   if (view === 'examples') return <Examples key={m.key} module={m} />
-  if (view === 'materials') return <Materials key={m.key} module={m} />
+  if (view === 'materials') return m.shelf ? <Shelf key={m.key} module={m} shelf={m.shelf} /> : <Materials key={m.key} module={m} />
   if (view === 'notes') return <ModuleNotes module={m} />
   return <ModuleView key={m.key} module={m} />
 }

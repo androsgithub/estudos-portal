@@ -63,6 +63,20 @@ export interface Reading {
   parts: { text: string; from: Ref }[]
 }
 
+/** Vídeos e livros de outras pessoas, em matéria sem aulas. `why` diz para que serve e em que semana usar. */
+export interface Shelf {
+  /** `at` é o minuto em que começa a parte útil; `captions` liga a legenda em português. */
+  videos: { title: string; by: string; youtube: string; length: string; at?: string; captions?: boolean; why: string }[]
+  /** `pages` só quando o livro permite reproduzir: a página como está, com o crédito, e as frases dela em texto, para o celular. */
+  books: { title: string; by: string; url: string; why: string; pages?: BookPage[] }[]
+}
+export interface BookPage {
+  name: string
+  page: number
+  image: string
+  lines: string[]
+}
+
 export interface Lesson {
   n: number
   title: string
@@ -80,6 +94,7 @@ export interface Module {
   training?: Training
   topics: Topic[]
   readings: Reading[]
+  shelf?: Shelf
   /** Id da questão ou do cartão → trechos de aula. Lista vazia: não está nas aulas. */
   sources: Record<string, Ref[]>
   /** O que a questão ou o cartão diz além da aula citada. */
@@ -105,7 +120,7 @@ export interface Subject {
 const banks = import.meta.glob<{ questions: Question[]; flashcards: Card[] }>(['../../data/*/*.json', '!**/aulas.json'], { eager: true, import: 'default' })
 const courses = import.meta.glob<NonNullable<Subject['course']>>('../../data/*/aulas.json', { eager: true, import: 'default' })
 const trainings = import.meta.glob<Training>('../../data/*/treino/*.json', { eager: true, import: 'default' })
-const studies = import.meta.glob<Pick<Module, 'topics' | 'readings' | 'sources' | 'extras'>>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
+const studies = import.meta.glob<Pick<Module, 'topics' | 'readings' | 'shelf' | 'sources' | 'extras'>>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
 
 function file<T>(list: Record<string, T>, name: string): T {
   const found = list[`../../data/${name}.json`]
@@ -127,6 +142,8 @@ export const modules = subjects.flatMap((s) => s.modules)
 export const findSubject = (id?: string) => subjects.find((s) => s.id === id)
 export const findModule = (key: string) => modules.find((m) => m.key === key)
 export const hasExamples = (m: Module) => m.topics.some((t) => t.examples.length > 0)
+/** Tem a aba Materiais: as aulas da matéria ou, sem elas, vídeos e livros. */
+export const hasMaterials = (m: Module) => m.lessons.length > 0 || !!m.shelf
 export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
 
 /** Abre o trecho: "5@8:25" → aula 5, "8:25" e o nome dele. */
@@ -136,5 +153,5 @@ export function passage(m: Module, ref: Ref) {
   if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)
   return { lesson, at, name: lesson.passages[at] }
 }
-export const lessonUrl = (l: Lesson, at?: string) => `https://www.youtube.com/watch?v=${l.youtube}${at ? `&t=${seconds(at)}s` : ''}`
+export const lessonUrl = (l: Pick<Lesson, 'youtube'>, at?: string) => `https://www.youtube.com/watch?v=${l.youtube}${at ? `&t=${seconds(at)}s` : ''}`
 export const seconds = (at: string) => at.split(':').reduce((total, x) => total * 60 + Number(x), 0)

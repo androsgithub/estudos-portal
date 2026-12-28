@@ -93,6 +93,26 @@ describe('desenhos dos exemplos', () => {
   })
 })
 
+describe('vídeos e livros', () => {
+  const shelves = modules.flatMap((m) => m.shelf ?? [])
+  it('todo vídeo abre dentro da duração, e toda página de livro tem imagem e frases', () => {
+    expect(shelves).toHaveLength(1)
+    for (const { videos, books } of shelves) {
+      for (const v of videos) {
+        expect(v.youtube, v.title).toMatch(/^[\w-]{11}$/)
+        expect(seconds(v.at ?? '0:00'), v.title).toBeLessThan(seconds(v.length))
+      }
+      for (const b of books) {
+        expect(b.url, b.title).toMatch(/^https:/)
+        for (const p of b.pages ?? []) {
+          expect(readFileSync(`public/${p.image}`).length, p.name).toBeGreaterThan(0)
+          expect(p.lines.filter((l) => l.toLowerCase().includes(p.name)), p.name).toHaveLength(30)
+        }
+      }
+    }
+  })
+})
+
 describe('treino em voz alta', () => {
   const trainings = modules.flatMap((m) => m.training ?? [])
   it('toda parte vira um treino completo, sem tarefa repetida', () => {

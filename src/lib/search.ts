@@ -13,7 +13,7 @@ const index = (list: (m: Module) => { text: string; also?: string; path?: string
 
 // Só a pergunta entra na busca: achar uma questão não pode entregar o gabarito.
 const all = {
-  videos: index((m) => m.videos.map((v) => ({ text: v.title }))),
+  videos: index((m) => [...m.videos.map((v) => ({ text: v.title })), ...(m.shelf?.videos.map((v) => ({ text: v.title, also: `${v.by} ${v.why}`, path: '/materiais' })) ?? [])]),
   topics: index((m) => m.topics.map((t, i) => ({ text: t.title, also: `${t.text} ${t.examples.map((e) => e.title).join(' ')}`, path: `/resumo?assunto=${i + 1}` }))),
   questions: index((m) => m.questions.map((q) => ({ text: q.question }))),
   cards: index((m) => m.cards.map((c) => ({ text: c.front, also: c.tag }))),
