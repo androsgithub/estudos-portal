@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { lessonUrl, passage, seconds, type Lesson, type Module, type Ref } from '@/lib/content'
 import { Player } from './Player'
+import { Line } from './Rich'
 
 /** Botão pequeno que leva a algo ligado ao texto: a aula, os exemplos. */
 export const chip = 'inline-flex min-h-11 items-center gap-2 rounded-md border border-strong px-3 text-sm whitespace-nowrap text-ink transition-colors duration-150 hover:bg-accent md:pointer-fine:min-h-9'
@@ -49,13 +50,13 @@ export const Watch = ({ lesson, ...p }: { lesson: Lesson; at?: string; name: str
 
 /** Botão que abre o trecho da aula. Nem todo minuto tem nome em aulas.json: `name` dá o da janela. */
 export function LessonLink({ module, from, name }: { module: Module; from: Ref; name?: string }) {
-  const { lesson, at, name: known } = passage(module, from)
+  const { lesson, label, detail, at, name: known } = passage(module, from)
   return (
-    <Watch lesson={lesson} at={at} name={name ?? known ?? lesson.title} className={chip}>
+    <VideoLink youtube={lesson.youtube} detail={detail} at={at} name={name ?? known ?? lesson.title} className={chip}>
       <Play size={14} fill="currentColor" strokeWidth={0} className="text-acc" />
-      Aula {lesson.n}
+      {label}
       <span className="text-mute tabular-nums">{at}</span>
-    </Watch>
+    </VideoLink>
   )
 }
 
@@ -67,7 +68,7 @@ export function Origin({ module, id }: { module: Module; id: string }) {
     <div className="flex flex-wrap items-center gap-2.5 text-sm text-mute">
       De onde veio:
       {refs.map((r) => <LessonLink key={r} module={module} from={r} />)}
-      {module.extras?.[id] && <span className="w-full">{module.extras[id]}</span>}
+      {module.extras?.[id] && <span className="w-full"><Line text={module.extras[id]} /></span>}
     </div>
   )
 }

@@ -1,0 +1,68 @@
+{
+  "topics": [
+    {"icon": "container", "title": "1. Imagem e container", "text": "**O que some e o que fica quando você apaga um container?** Em cada etapa, responda com as suas palavras antes de estudar e compare depois. Comandos: `run`, `ps`, `stop`, `start`, `exec`, `logs` e `rm`.", "examples": []},
+    {"icon": "layers", "title": "2. Dockerfile", "text": "**Por que copiar a lista de dependências antes do código deixa o próximo build mais rápido?** Para procurar: camadas, cache, contexto e `.dockerignore`.", "examples": []},
+    {"icon": "database", "title": "3. Dados", "text": "**Você apaga o container do banco e cria outro. Do que os dados precisam para continuar lá?** Para procurar: `-v`, `--mount` e `docker volume`.", "examples": []},
+    {"icon": "network", "title": "4. Redes", "text": "**Por que o `localhost` de dentro do container não é o seu PC?** Para procurar: `-p`, `EXPOSE` e `docker network`.", "examples": []},
+    {"icon": "boxes", "title": "5. Compose", "text": "**Depois de `docker compose stop` e de `docker compose down`, o que sobra?** Compare containers, rede e volumes.", "examples": []},
+    {"icon": "shield-check", "title": "6. Imagem para produção", "text": "**O que dá para tirar de uma imagem sem o programa parar de funcionar?** Para procurar: build em várias etapas, `USER`, versões fixas e `HEALTHCHECK`.", "examples": []}
+  ],
+  "readings": [],
+  "sources": {
+    "docker-m1-q01": ["DdoncfOdru8@14:30", "w8xCdFa0VZA@10:01"],
+    "docker-m1-q02": ["w8xCdFa0VZA@3:02"],
+    "docker-m1-q03": ["w8xCdFa0VZA@1:50"],
+    "docker-m1-q04": ["_msjG0Mvzvk@11:02", "w8xCdFa0VZA@14:00"],
+    "docker-m1-q05": ["DdoncfOdru8@12:01"],
+    "docker-m1-q06": ["DdoncfOdru8@10:31"],
+    "docker-m1-q07": ["w8xCdFa0VZA@4:01"],
+    "docker-m1-q08": ["_msjG0Mvzvk@11:02"],
+    "docker-m1-q09": ["kb1hNVv_Inw@6:02"],
+    "docker-m1-q10": ["_msjG0Mvzvk@6:01"],
+    "docker-m1-q11": ["_msjG0Mvzvk@8:32"],
+    "docker-m1-q12": ["_msjG0Mvzvk@8:32"],
+    "docker-m1-fc01": ["DdoncfOdru8@6:00", "w8xCdFa0VZA@3:02"],
+    "docker-m1-fc02": ["DdoncfOdru8@6:30", "w8xCdFa0VZA@3:02"],
+    "docker-m1-fc03": ["DdoncfOdru8@14:30"],
+    "docker-m1-fc04": ["_msjG0Mvzvk@8:32"],
+    "docker-m1-fc05": ["_msjG0Mvzvk@11:02", "w8xCdFa0VZA@14:31"],
+    "docker-m1-fc06": ["DdoncfOdru8@10:31"],
+    "docker-m1-fc07": ["DdoncfOdru8@10:31"],
+    "docker-m1-fc08": ["DdoncfOdru8@12:32"],
+    "docker-m1-fc09": ["DdoncfOdru8@15:00"],
+    "docker-m1-fc10": ["w8xCdFa0VZA@1:50"],
+    "docker-m1-fc11": ["lj1JsxItvjw@5:03"],
+    "docker-m1-fc12": ["_msjG0Mvzvk@5:00"],
+    "docker-m1-fc13": ["kb1hNVv_Inw@6:02"],
+    "docker-m1-fc14": ["w8xCdFa0VZA@11:32"]
+  },
+  "extras": {
+    "docker-m1-q06": "O vídeo mostra o `docker ps -a`. O `docker logs` é complemento, e os golfos de Norman vêm da matéria de IHC.",
+    "docker-m1-q10": "O vídeo mostra a espera de 10 segundos. Os nomes dos sinais são complemento.",
+    "docker-m1-q11": "O vídeo mostra que o `run` cria um container novo. O caso da imagem atualizada é complemento."
+  },
+  "shelf": {
+    "videos": [
+      {"title": "Docker do zero", "by": "Fernanda Kipper", "youtube": "DdoncfOdru8", "length": "44:14", "why": "**Etapa 1.** Comece por este, até 16:00. Antes de cada `Enter`, tente prever o que vai aparecer."},
+      {"title": "Aula 15: imagem e camadas", "by": "TechEduca, Docker Essencial", "youtube": "w8xCdFa0VZA", "length": "18:18", "why": "**Etapa 1.** Pause em 1:50 e responda antes de seguir: a conta que ele faz está certa?"},
+      {"title": "Aula 16: estados do container", "by": "TechEduca, Docker Essencial", "youtube": "_msjG0Mvzvk", "length": "14:32", "why": "**Etapa 1.** O mapa inteiro, com cada comando testado no terminal."},
+      {"title": "Aula 17: pausar ou parar", "by": "TechEduca, Docker Essencial", "youtube": "lj1JsxItvjw", "length": "8:01", "why": "**Etapa 1.** O mesmo processo pesado depois do `pause` e depois do `stop`."},
+      {"title": "Container e máquina virtual", "by": "UNIVESP, Introdução ao Docker, parte 1", "youtube": "kb1hNVv_Inw", "at": "6:02", "length": "19:42", "why": "**Etapa 1.** Os dois desenhos lado a lado. Procure o que falta no do container."},
+      {"title": "Aula 20: o primeiro Dockerfile", "by": "TechEduca, Docker Essencial", "youtube": "iIMJxcBne7E", "length": "28:10", "why": "**Etapa 2.** Cada instrução, uma por uma."},
+      {"title": "Aula 21: cache e tamanho", "by": "TechEduca, Docker Essencial", "youtube": "0RNtiAWkbCg", "length": "19:25", "why": "**Etapa 2.** Em 9:02, ele muda uma linha e refaz o build: diga antes quais passos vêm do cache."},
+      {"title": "Aula 23: onde ficam os dados", "by": "TechEduca, Docker Essencial", "youtube": "EplNhruX7NQ", "length": "5:32", "why": "**Etapa 3.** Curta. Prepara as duas seguintes."},
+      {"title": "Aula 25: pasta do seu PC", "by": "TechEduca, Docker Essencial", "youtube": "q9aQt_E8cro", "length": "7:24", "why": "**Etapa 3.** Aqui quem escolhe a pasta é você."},
+      {"title": "Aula 26: volumes", "by": "TechEduca, Docker Essencial", "youtube": "FUe5v8zxKPw", "length": "8:11", "why": "**Etapa 3.** Aqui quem escolhe a pasta é o Docker."},
+      {"title": "Docker do zero: portas", "by": "Fernanda Kipper", "youtube": "DdoncfOdru8", "at": "25:00", "length": "44:14", "why": "**Etapa 4.** O programa está rodando, e o navegador não abre. Veja até 29:30."},
+      {"title": "Aula 30: achar pelo nome", "by": "TechEduca, Docker Essencial", "youtube": "GqqLgRV52Y0", "length": "10:30", "why": "**Etapa 4.** O mesmo `ping` falha numa rede e funciona em outra."},
+      {"title": "Aula 34: à mão e com Compose", "by": "TechEduca, Docker Essencial", "youtube": "nZXCiDQiMAw", "length": "26:14", "why": "**Etapa 5.** A linha `version` do arquivo dele não é mais usada: não copie."},
+      {"title": "Docker do zero: duas etapas", "by": "Fernanda Kipper", "youtube": "DdoncfOdru8", "at": "17:00", "length": "44:14", "why": "**Etapa 6.** Veja até 23:00. A imagem `openjdk` que ela usa foi abandonada: hoje se escolhe outra."}
+    ],
+    "books": [
+      {"title": "Slides de Docker", "by": "Denis Martins, USP", "url": "https://denmartins.github.io/files/lectures/web/08-WEB-Docker.pdf", "open": "Abrir os slides (PDF)", "why": "**Etapa 1.** Páginas 16 a 27. Um deslize na 20: o `docker ps -a` mostra todos os containers, não só os ligados."},
+      {"title": "Introdução a Docker", "by": "Insight Lab, UFC", "url": "https://insightlab.ufc.br/wp-content/uploads/2020/05/Introdu%C3%A7%C3%A3o-a-Docker-compactado.pdf", "open": "Abrir os slides (PDF)", "why": "**Etapas 1 a 5.** Tem exercícios nas páginas 43, 45, 49 e 50, e um desafio na 103."},
+      {"title": "Docker para desenvolvedores", "by": "Rafael Gomes", "url": "https://github.com/gomex/docker-para-desenvolvedores", "open": "Abrir o livro", "why": "**Etapas 2 a 5.** Para consulta. Pule a parte de Docker Machine, que é antiga."},
+      {"title": "Boas práticas de Dockerfile", "by": "Documentação do Docker, em inglês", "url": "https://docs.docker.com/build/building/best-practices/", "open": "Abrir a página", "why": "**Etapa 6.** Compare cada conselho com o seu Dockerfile da etapa 2."}
+    ]
+  }
+}

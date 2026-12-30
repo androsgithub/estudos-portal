@@ -1,0 +1,247 @@
+{
+  "moduleKey": "devops/01-docker",
+  "subject": "DevOps",
+  "code": "DEVOPS-01",
+  "title": "01 — Docker: imagem e container",
+  "questions": [
+    {
+      "id": "docker-m1-q01",
+      "code": "DOCKER-101",
+      "category": "Aplicacao",
+      "concept": "Imagem vs Container",
+      "interleaving": false,
+      "scenario": "Você roda `docker run -it ubuntu bash`, cria o arquivo `notas.txt` e digita `exit`. Depois roda `docker run -it ubuntu bash` outra vez, e o `ls` não mostra o arquivo.",
+      "question": "O que aconteceu com o `notas.txt`?",
+      "options": [
+        "Foi apagado na hora em que o `exit` encerrou o primeiro container.",
+        "Continua no primeiro container, e este segundo nasceu sem ele.",
+        "Foi gravado na imagem `ubuntu` e só aparece depois de um `pull`.",
+        "Ficou só na memória do terminal e se perdeu quando ele fechou."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `docker run` sempre cria um container **novo**. O primeiro ficou parado, com o arquivo dentro: ache-o com `docker ps -a` e volte a ele com `docker start -ai`. O `exit` não apaga nada."
+    },
+    {
+      "id": "docker-m1-q02",
+      "code": "DOCKER-102",
+      "category": "Conceitual",
+      "concept": "Imagem vs Container",
+      "interleaving": false,
+      "question": "O que todo container tem e a imagem de onde ele veio não tem?",
+      "options": [
+        "Uma cópia completa dos arquivos, feita a cada `docker run`.",
+        "Um kernel próprio, instalado junto com a distribuição.",
+        "Um Dockerfile embutido, lido de novo a cada `docker start`.",
+        "Uma camada de escrita só dele e um estado, como parado."
+      ],
+      "answerIndex": 3,
+      "explanation": "A imagem é só de leitura e serve a todos. Cada container ganha uma **camada de escrita** própria e um estado: criado, rodando, pausado ou parado. Os arquivos da imagem não são copiados."
+    },
+    {
+      "id": "docker-m1-q03",
+      "code": "DOCKER-103",
+      "category": "Aplicacao",
+      "concept": "Camadas",
+      "interleaving": false,
+      "question": "Você lista a imagem e os containers criados dela. Quanto espaço a imagem e os cinco containers ocupam juntos?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ docker images ubuntu\nREPOSITORY  SIZE\nubuntu      80MB\n\n$ docker ps -a -s\nNAMES   SIZE\nsite1   2MB (virtual 82MB)\nsite2   2MB (virtual 82MB)\nsite3   2MB (virtual 82MB)\nsite4   2MB (virtual 82MB)\nsite5   2MB (virtual 82MB)"
+      },
+      "options": [
+        "Cerca de 90 MB",
+        "Cerca de 82 MB",
+        "Cerca de 410 MB",
+        "Cerca de 490 MB"
+      ],
+      "answerIndex": 0,
+      "explanation": "A imagem conta **uma vez só**: 80 MB. Cada container soma apenas o que escreveu: 5 × 2 MB = 10 MB. O valor entre parênteses é a imagem mais a camada de escrita, e por isso repete os mesmos 80 MB em toda linha.",
+      "explanationVisual": {
+        "type": "svg",
+        "preset": "docker-camadas",
+        "title": "Cinco camadas de escrita sobre uma imagem só"
+      }
+    },
+    {
+      "id": "docker-m1-q04",
+      "code": "DOCKER-104",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Ciclo de vida do container",
+      "interleaving": false,
+      "scenario": "O container `teste` está rodando. Ele foi criado sem `--rm` e sem volume. Dentro dele existe o arquivo `/notas.txt`, que não veio da imagem.",
+      "question": "Marque todas as ações que fazem você perder o `/notas.txt`:",
+      "options": [
+        "Rodar `docker stop teste` e depois `docker start teste`.",
+        "Rodar `docker stop teste` e depois `docker rm teste`.",
+        "Rodar `docker kill teste` e depois `docker start teste`.",
+        "Rodar `docker rm -f teste` com o container ainda ligado.",
+        "Rodar `docker restart teste` com o container ainda ligado."
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "Só **apagar** o container leva embora a camada de escrita, e quem apaga é o `rm`. Com `-f`, ele para e apaga de uma vez. O `stop`, o `kill` e o `restart` mexem no processo, não nos arquivos."
+    },
+    {
+      "id": "docker-m1-q05",
+      "code": "DOCKER-105",
+      "category": "Aplicacao",
+      "concept": "Processo principal",
+      "interleaving": false,
+      "question": "Você roda `docker run ubuntu`. Não aparece erro nenhum, o terminal volta na hora e o `docker ps` está vazio. Por quê?",
+      "options": [
+        "A imagem veio incompleta, e o Docker cancelou a execução dela.",
+        "O container está ligado, mas o `ps` só mostra os que abrem porta.",
+        "O processo principal terminou, e o container para junto com ele.",
+        "O Docker apaga todo container criado sem o `-d` no comando."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um container vive enquanto o processo principal roda. O da imagem `ubuntu` é o `bash`, que fecha logo quando não tem um terminal ligado a ele. Com `docker run -it ubuntu`, ele fica aberto. O container parado continua no `docker ps -a`."
+    },
+    {
+      "id": "docker-m1-q06",
+      "code": "DOCKER-106",
+      "category": "Interleaving",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "question": "Você roda `docker run -d minha-api`. O terminal mostra só um código comprido e volta ao normal. Você não sabe se o programa subiu. Qual golfo de Norman é esse, e o que ajuda a atravessá-lo?",
+      "options": [
+        "O da avaliação, com `docker ps -a` e `docker logs`.",
+        "O da execução, com `docker ps -a` e `docker logs`.",
+        "O da avaliação, com `docker pull` e `docker images`.",
+        "O da execução, com `docker pull` e `docker images`."
+      ],
+      "answerIndex": 0,
+      "explanation": "Você já agiu e não sabe o resultado: é o golfo da **avaliação**. O código é só o ID do container. O `docker ps -a` diz se ele está ligado, e o `docker logs` mostra o que o programa escreveu. O `pull` e o `images` tratam de imagens, não do que está rodando."
+    },
+    {
+      "id": "docker-m1-q07",
+      "code": "DOCKER-107",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Camadas",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Apagar um arquivo do Ubuntu dentro de um container faz esse arquivo sumir também dos outros containers criados da mesma imagem.",
+        "second": "Containers criados da mesma imagem usam as mesmas camadas só de leitura."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A II é verdadeira: a imagem é uma só. A I é falsa justamente porque essas camadas são **só de leitura**. O container anota na camada de escrita dele que o arquivo foi apagado, e os outros continuam vendo o original."
+    },
+    {
+      "id": "docker-m1-q08",
+      "code": "DOCKER-108",
+      "category": "Aplicacao",
+      "concept": "Ciclo de vida do container",
+      "interleaving": false,
+      "question": "O mapa mostra a vida de **um** container. Que comandos são o 1, o 2 e o 3?",
+      "visual": {
+        "type": "svg",
+        "preset": "docker-estados",
+        "title": "Três caminhos entre os estados"
+      },
+      "options": [
+        "`stop`, `run` e `rm`",
+        "`pause`, `start` e `rmi`",
+        "`stop`, `start` e `rm`",
+        "`exit`, `run` e `prune`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `stop` para, o `start` liga **o mesmo** container e o `rm` o apaga. O `run` não volta para ele: cria outro. O `rmi` apaga imagem, não container."
+    },
+    {
+      "id": "docker-m1-q09",
+      "code": "DOCKER-109",
+      "category": "Conceitual",
+      "concept": "Container vs Maquina Virtual",
+      "interleaving": false,
+      "question": "Num servidor Ubuntu com Docker, você entra num container `alpine` e pergunta a versão do kernel com `uname -r`. De quem é a versão que aparece?",
+      "options": [
+        "Da imagem `alpine`",
+        "Do servidor Ubuntu",
+        "Do Docker Engine",
+        "Do Alpine no Docker Hub"
+      ],
+      "answerIndex": 1,
+      "explanation": "Container não tem kernel próprio: usa o da máquina onde roda. A imagem `alpine` traz só programas e bibliotecas. Uma máquina virtual, sim, teria o kernel dela."
+    },
+    {
+      "id": "docker-m1-q10",
+      "code": "DOCKER-110",
+      "category": "Interleaving",
+      "concept": "Sinais e processos",
+      "interleaving": true,
+      "question": "No Linux, um processo pode receber um pedido para encerrar ou ser morto à força. O `docker stop` de um container é instantâneo, e o de outro leva sempre 10 segundos. O que explica a demora?",
+      "options": [
+        "O Docker copiou a camada de escrita para a imagem antes de desligar.",
+        "O container guardava muitos arquivos, e o Docker gravou um por um.",
+        "O kernel esperou a memória do processo esvaziar antes de fechá-lo.",
+        "O processo não atendeu ao pedido, e foi morto no fim do prazo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `docker stop` manda um pedido (`SIGTERM`) e espera 10 segundos. Se o processo não encerra, ele é morto (`SIGKILL`). O `docker kill` pula a espera. Demorar sempre 10 segundos é sinal de que o programa ignora o pedido."
+    },
+    {
+      "id": "docker-m1-q11",
+      "code": "DOCKER-111",
+      "category": "Aplicacao",
+      "concept": "Imagem vs Container",
+      "interleaving": false,
+      "question": "Você baixou a versão nova da imagem com `docker pull site:latest`, mas o container que já estava rodando continua com o site antigo. O que fazer para usar a versão nova?",
+      "options": [
+        "Apagar esse container e criar outro da imagem com `docker run`.",
+        "Usar `docker restart` para o container reler a imagem baixada.",
+        "Usar `docker stop` e `docker start` para trocar a imagem dele.",
+        "Usar `docker exec` para baixar a imagem dentro do container."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um container fica preso à imagem de onde nasceu. Parar e ligar não troca nada. Por isso, atualizar é **trocar de container**, e o que não pode se perder vai para um volume, assunto da etapa 3."
+    },
+    {
+      "id": "docker-m1-q12",
+      "code": "DOCKER-112",
+      "category": "Aplicacao",
+      "concept": "Ciclo de vida do container",
+      "interleaving": false,
+      "question": "Num Docker sem nenhum container, você roda estes comandos, na ordem. Quantos containers existem no final, contando os parados?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "docker run --name a ubuntu\ndocker run --name b ubuntu\ndocker start a\ndocker run ubuntu\ndocker rm b"
+      },
+      "options": [
+        "Nenhum",
+        "Um",
+        "Dois",
+        "Três"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada `run` cria um: `a`, `b` e um terceiro, com nome sorteado. O `start a` só liga de novo o que já existia. O `rm b` apaga um. Sobram dois, os dois parados: o `docker ps` fica vazio, e o `docker ps -a` mostra ambos."
+    }
+  ],
+  "flashcards": [
+    { "id": "docker-m1-fc01", "front": "O que é uma **imagem** Docker?", "back": "Um pacote **só de leitura**, feito de camadas, com os arquivos e a configuração de que o programa precisa.", "tag": "Imagem e container" },
+    { "id": "docker-m1-fc02", "front": "O que é um **container**?", "back": "Um processo isolado, criado de uma imagem, com uma **camada de escrita** só dele.", "tag": "Imagem e container" },
+    { "id": "docker-m1-fc03", "front": "Você deu `exit` no container. O arquivo criado lá dentro se perdeu?", "back": "Não. O container só parou. Volte a ele com `docker start -ai`. Quem apaga é o `docker rm`, ou o `--rm` usado ao criar.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc04", "front": "Qual a diferença entre `docker run` e `docker start`?", "back": "- `run` cria um container **novo** e o liga.\n- `start` liga **de novo** um que já existe, com os arquivos dele.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc05", "front": "O que cada um faz: `docker stop`, `docker rm` e `docker rmi`?", "back": "- `stop` para o container.\n- `rm` apaga o container.\n- `rmi` apaga a **imagem**.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc06", "front": "O `docker ps` está vazio. Isso quer dizer que não existe nenhum container?", "back": "Não. Ele só mostra os que estão rodando. Para ver também os parados, use `docker ps -a`.", "tag": "Comandos" },
+    { "id": "docker-m1-fc07", "front": "Quando um container para sozinho?", "back": "Quando o **processo principal** dele termina. Por isso o `hello-world` escreve a mensagem e para.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc08", "front": "Para que serve o `-it` em `docker run -it ubuntu bash`?", "back": "Liga o seu teclado (`-i`) e um terminal (`-t`) ao container. Sem isso, o `bash` fecha na hora.", "tag": "Comandos" },
+    { "id": "docker-m1-fc09", "front": "Como abrir um terminal num container que **já está rodando**?", "back": "`docker exec -it nome bash`. Ele roda mais um processo dentro do mesmo container. O `run` criaria outro.", "tag": "Comandos" },
+    { "id": "docker-m1-fc10", "front": "Dez containers da mesma imagem ocupam dez vezes o tamanho dela?", "back": "Não. As camadas da imagem ficam no disco **uma vez só**. Cada container soma apenas o que escreveu.", "tag": "Camadas" },
+    { "id": "docker-m1-fc11", "front": "O que o `docker pause` guarda e o `docker stop` não?", "back": "Os **processos** e a memória deles, congelados. O `stop` encerra tudo e guarda só os arquivos.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc12", "front": "Qual a diferença entre `docker stop` e `docker kill`?", "back": "- `stop` pede para o programa encerrar, espera 10 segundos e só então o mata.\n- `kill` mata na hora.", "tag": "Ciclo de vida" },
+    { "id": "docker-m1-fc13", "front": "O que um container divide com a máquina onde roda, e uma máquina virtual não divide?", "back": "O **kernel**. Por isso o container é mais leve, e isola menos.", "tag": "Container e máquina virtual" },
+    { "id": "docker-m1-fc14", "front": "O que o `docker container prune` apaga?", "back": "Todos os containers **parados**, com as camadas de escrita deles. As imagens ficam.", "tag": "Comandos" }
+  ]
+}

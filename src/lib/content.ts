@@ -40,7 +40,7 @@ export interface Video {
   cover?: string
 }
 
-/** "5@8:25" é a aula 5 aos 8 minutos e 25 segundos. */
+/** "5@8:25" é a aula 5 aos 8 minutos e 25 segundos. Em matéria sem aulas, o id do vídeo da `shelf` no lugar do número. */
 export type Ref = string
 
 export interface Topic {
@@ -147,12 +147,14 @@ export const hasExamples = (m: Module) => m.topics.some((t) => t.examples.length
 export const hasMaterials = (m: Module) => m.lessons.length > 0 || !!m.shelf
 export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
 
-/** Abre o trecho: "5@8:25" → aula 5, "8:25" e o nome dele. */
+/** Abre o trecho: "5@8:25" → aula 5, "8:25" e o nome dele. `label` e `detail` dizem de que aula ou vídeo ele é. */
 export function passage(m: Module, ref: Ref) {
   const [n, at] = ref.split('@')
+  const video = m.shelf?.videos.find((v) => v.youtube === n)
+  if (video) return { lesson: video, label: video.title, detail: video.by, at, name: video.title }
   const lesson = subjectOf(m).course?.lessons.find((l) => l.n === Number(n))
   if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)
-  return { lesson, at, name: lesson.passages[at] }
+  return { lesson, label: `Aula ${n}`, detail: `Aula ${n}`, at, name: lesson.passages[at] }
 }
 export const lessonUrl = (l: Pick<Lesson, 'youtube'>, at?: string) => `https://www.youtube.com/watch?v=${l.youtube}${at ? `&t=${seconds(at)}s` : ''}`
 export const seconds = (at: string) => at.split(':').reduce((total, x) => total * 60 + Number(x), 0)

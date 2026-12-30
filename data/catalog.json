@@ -91,6 +91,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "devops",
+      "title": "DevOps",
+      "modules": [
+        {
+          "key": "devops/01-docker",
+          "title": "Docker",
+          "cover": "./capas/docker.svg",
+          "color": "#dfe4a6",
+          "coverAlt": "contêineres coloridos empilhados num cais, com uma pessoa ao lado",
+          "videos": [
+            { "title": "Imagem vs Container", "duration": "0:41", "youtube": "PqxK8VI2JC4", "cover": "./capas/video-imagem-vs-container.webp" }
+          ]
+        }
+      ]
     }
   ]
 }

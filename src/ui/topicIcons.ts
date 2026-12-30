@@ -1,15 +1,18 @@
-import { Accessibility, Activity, BadgeCheck, Brain, CalendarClock, ChartColumn, ClipboardCheck, Crosshair, Ear, Eye, Files, FolderTree, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, Lock, MessagesSquare, Mic, Monitor, Package, Pause, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, Terminal, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Workflow, Wrench, type LucideIcon } from 'lucide-react'
+import { Accessibility, Activity, BadgeCheck, Boxes, Brain, CalendarClock, ChartColumn, ClipboardCheck, Container, Crosshair, Database, Ear, Eye, Files, FolderTree, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, Lock, MessagesSquare, Mic, Monitor, Network, Package, Pause, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, Terminal, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Workflow, Wrench, type LucideIcon } from 'lucide-react'
 
 /** Ícones que um assunto pode usar em data/<matéria>/estudo/*.json. */
 export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'accessibility': Accessibility,
   'activity': Activity,
   'badge-check': BadgeCheck,
+  'boxes': Boxes,
   'brain': Brain,
   'calendar-clock': CalendarClock,
   'chart-column': ChartColumn,
   'clipboard-check': ClipboardCheck,
+  'container': Container,
   'crosshair': Crosshair,
+  'database': Database,
   'ear': Ear,
   'eye': Eye,
   'files': Files,
@@ -30,6 +33,7 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'messages-square': MessagesSquare,
   'mic': Mic,
   'monitor': Monitor,
+  'network': Network,
   'package': Package,
   'pause': Pause,
   'pencil-ruler': PencilRuler,

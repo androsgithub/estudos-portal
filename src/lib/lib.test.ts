@@ -21,9 +21,9 @@ const questions = modules.flatMap((m) => m.questions)
 const cards = modules.flatMap((m) => m.cards)
 
 describe('conteúdo', () => {
-  it('tem as 74 questões e os 109 cartões, sem id repetido', () => {
-    expect([questions.length, cards.length]).toEqual([74, 109])
-    expect(new Set([...questions, ...cards].map((x) => x.id)).size).toBe(183)
+  it('tem as 86 questões e os 123 cartões, sem id repetido', () => {
+    expect([questions.length, cards.length]).toEqual([86, 123])
+    expect(new Set([...questions, ...cards].map((x) => x.id)).size).toBe(209)
   })
   it('toda questão tem gabarito dentro das alternativas', () => {
     for (const q of questions) {
@@ -34,7 +34,7 @@ describe('conteúdo', () => {
   it('toda imagem existe e todo desenho tem versão nova', () => {
     const files = new Set(readdirSync('public/assets/ihc').map((f) => `./assets/ihc/${f}`))
     const visuals = [...questions.flatMap((q) => [q.visual, q.explanationVisual]), ...cards.map((c) => c.visual)].filter((v): v is Visual => !!v)
-    expect(visuals.length).toBe(43)
+    expect(visuals.length).toBe(47)
     for (const v of visuals) {
       if (v.type === 'image') expect(files.has(v.src), v.src).toBe(true)
       if (v.type === 'svg') expect(PRESETS[v.preset], v.preset).toBeTruthy()
@@ -96,7 +96,7 @@ describe('desenhos dos exemplos', () => {
 describe('vídeos e livros', () => {
   const shelves = modules.flatMap((m) => m.shelf ?? [])
   it('todo vídeo abre dentro da duração, e toda página de livro tem imagem e frases', () => {
-    expect(shelves).toHaveLength(2)
+    expect(shelves).toHaveLength(3)
     for (const { videos, books } of shelves) {
       for (const v of videos) {
         expect(v.youtube, v.title).toMatch(/^[\w-]{11}$/)

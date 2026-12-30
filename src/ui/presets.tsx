@@ -58,6 +58,42 @@ const Arrow = ({ d, color, id }: { d: string; color: string; id: string }) => (
 )
 
 export const PRESETS: Record<string, { height: number; draw: ReactNode }> = {
+  'docker-camadas': {
+    height: 236,
+    draw: (
+      <>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <g key={n}>
+            <Box x={4 + (n - 1) * 88} y={34} w={80} h={62} fill="var(--sel)" stroke="var(--acc)" />
+            <T x={44 + (n - 1) * 88} y={60}>site{n}</T>
+            <T x={44 + (n - 1) * 88} y={83} bold>2 MB</T>
+          </g>
+        ))}
+        <T x={220} y={18} fill="var(--acc)" bold>Camada de escrita de cada container</T>
+        <Box x={4} y={108} w={432} h={76} fill="var(--panel)" stroke="var(--mute)" />
+        <T x={220} y={140} bold>Imagem ubuntu: 80 MB</T>
+        <T x={220} y={164} fill="var(--ink2)">só de leitura, uma vez no disco</T>
+        <T x={220} y={222} size={17} bold>80 + 5 × 2 = 90 MB</T>
+      </>
+    ),
+  },
+  'docker-estados': {
+    height: 196,
+    draw: (
+      <>
+        {[['Rodando', 4], ['Parado', 164], ['Apagado', 324]].map(([name, x]) => (
+          <g key={name}>
+            <Box x={Number(x)} y={66} w={112} h={64} fill="var(--panel)" stroke="var(--mute)" />
+            <T x={Number(x) + 56} y={104} size={17} bold>{name}</T>
+          </g>
+        ))}
+        <Arrow id="parar" color="var(--ink2)" d="M70 58C100 28 180 28 206 56" />
+        <Arrow id="voltar" color="var(--ink2)" d="M206 138C180 168 100 168 72 140" />
+        <Arrow id="apagar" color="var(--ink2)" d="M282 98H316" />
+        {[[138, 20, 1], [138, 184, 2], [299, 84, 3]].map(([x, y, n]) => <T key={n} x={x} y={y} size={20} bold>{n}</T>)}
+      </>
+    ),
+  },
   'fitts-mobile-compare': {
     height: 372,
     draw: (

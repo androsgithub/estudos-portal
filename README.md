@@ -26,7 +26,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 - `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.
 - `src/ui/presets.tsx`: desenhos citados por `"type": "svg", "preset": "…"`.
 
-Um trecho se escreve `"5@8:25"`: aula 5, aos 8:25. Em `sources`, `[]` quer dizer que o ponto não está nas aulas, e o site avisa isso. Se a aula cobre só uma parte, `extras` guarda a frase que diz o que é complemento. Os testes falham se uma questão ficar sem origem, se o minuto passar do fim da aula ou se um exemplo ficar sem desenho.
+Um trecho se escreve `"5@8:25"`: aula 5, aos 8:25. Em matéria sem aulas, o id do vídeo da `shelf` fica no lugar do número: `"DdoncfOdru8@14:30"`. Em `sources`, `[]` quer dizer que o ponto não está nas aulas, e o site avisa isso. Se a aula cobre só uma parte, `extras` guarda a frase que diz o que é complemento. Os testes falham se uma questão ficar sem origem, se o minuto passar do fim da aula ou se um exemplo ficar sem desenho.
 
 **Para um vídeo aparecer,** ponha o id do YouTube no campo `youtube` do catálogo (em `https://youtu.be/AbC123`, é `AbC123`). Com o campo vazio, o vídeo não aparece.
 
