@@ -1,4 +1,18 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: qualidade em uso",
+      "detail": "O que a norma chama de qualidade e como virar número. Aula 10"
+    },
+    {
+      "title": "Semana 2: acessibilidade",
+      "detail": "Barreiras, os quatro princípios da WCAG e o que só gente confere. Aula 11"
+    },
+    {
+      "title": "Semana 3: usabilidade",
+      "detail": "Aceitação, os cinco atributos e as frases de Nielsen. Aula 12"
+    }
+  ],
   "topics": [
     {
       "title": "Qualidade em uso",
@@ -22,7 +36,8 @@
           "title": "GPS que avisa tarde",
           "text": "Leva ao lugar certo e quase causa um acidente. Reduzir risco também conta."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Como medir",
@@ -48,7 +63,8 @@
           "text": "\"Foi fácil usar?\" respondido por muita gente mede a satisfação.",
           "from": "10@15:04"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Acessibilidade e barreiras",
@@ -73,7 +89,8 @@
           "title": "Contrato em juridiquês",
           "text": "A pessoa enxerga, clica e não entende. Também é barreira."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Os quatro princípios da WCAG",
@@ -97,7 +114,8 @@
           "title": "Botão feito de caixa comum",
           "text": "O leitor de tela não sabe que é botão. Falha em robusto."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Verificação automática e humana",
@@ -122,7 +140,8 @@
           "text": "Olha rótulos, área de toque e contraste em aplicativos de celular. É um começo.",
           "from": "11@12:27"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Aceitabilidade",
@@ -147,7 +166,8 @@
           "title": "Sistema caro demais",
           "text": "Resolve o problema e não cabe no orçamento. Falha prática."
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Utilidade e usabilidade",
@@ -173,7 +193,8 @@
           "text": "Faz o pagamento, e você nunca sabe de que lado o cartão entra. Falta usabilidade.",
           "from": "12@3:52"
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Os cinco atributos de usabilidade",
@@ -199,7 +220,115 @@
           "text": "Ajuda quem chega e atrasa quem já sabe.",
           "from": "12@19:09"
         }
-      ]
+      ],
+      "week": 3
+    },
+    {
+      "title": "Qualidade de quê?",
+      "icon": "layers",
+      "text": "**Processo**: como a equipe trabalha. **Produto**: como o sistema foi feito. **Em uso**: o que acontece quando a pessoa usa. IHC cuida principalmente do último.",
+      "from": "10@6:54",
+      "examples": [
+        {
+          "title": "Bolo com a receita certa",
+          "text": "Seguir a receita é o processo. O bolo assado no ponto é o produto. Alguém comer e gostar é o uso."
+        },
+        {
+          "title": "Todos os testes passaram",
+          "text": "O código não tem defeito, e mesmo assim ninguém acha o botão Enviar. Bom produto, mau uso."
+        },
+        {
+          "title": "Pedido que ninguém falou",
+          "text": "O cliente pediu um relatório. Só não contou que lê no celular, na rua. Isso também conta.",
+          "from": "10@4:26"
+        },
+        {
+          "title": "A mesma régua para dois times",
+          "text": "Os dois dizem que o sistema é fácil. Com a mesma medida, dá para comparar.",
+          "from": "10@5:50"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Risco e contexto",
+      "icon": "triangle-alert",
+      "text": "A norma nova cobra mais duas coisas: **não causar dano** a quem usa e **servir em outras situações**, até nas que ninguém previu.",
+      "from": "10@12:29",
+      "examples": [
+        {
+          "title": "Dose com um zero a mais",
+          "text": "A tela aceita 500 no lugar de 50. A tarefa terminou rápido, e alguém correu perigo."
+        },
+        {
+          "title": "Pix fora do comum",
+          "text": "O valor é dez vezes maior que o normal. Uma pergunta antes de enviar evita o prejuízo."
+        },
+        {
+          "title": "Celular no sol",
+          "text": "No escritório, o cinza-claro dá para ler. Na rua, ao meio-dia, ele some."
+        },
+        {
+          "title": "Só uma mão livre",
+          "text": "Com o bebê no colo, só o polegar alcança a tela. No laboratório ninguém pensou nisso."
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "O que o leitor de tela fala",
+      "icon": "ear",
+      "text": "Ele fala o **texto que está no código**. Imagem sem descrição, botão sem nome e campo sem rótulo não dizem nada a quem ouve.",
+      "from": "11@7:38",
+      "examples": [
+        {
+          "title": "Mapa sem descrição",
+          "text": "\"Imagem 4\" não leva ninguém. \"Entrada pela rua de trás\" leva."
+        },
+        {
+          "title": "Lixeira sem nome",
+          "text": "Quem vê reconhece o desenho. Quem ouve recebe só a palavra \"botão\"."
+        },
+        {
+          "title": "Campo obrigatório",
+          "text": "O asterisco vermelho não tem som. O código avisa: \"CPF, obrigatório\".",
+          "from": "11@9:27"
+        },
+        {
+          "title": "Enfeite que fala",
+          "text": "Uma onda azul de fundo não informa nada. Com a descrição vazia, o leitor passa direto."
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Quem tem razão?",
+      "icon": "messages-square",
+      "text": "**Você não é o usuário**, e a sua melhor ideia ainda precisa de teste. Ele mostra bem o **problema**, mas nem sempre sabe a solução.",
+      "from": "12@10:49",
+      "examples": [
+        {
+          "title": "Aviso claro só para quem fez",
+          "text": "\"Erro 401\" é óbvio para quem programou. Para os outros, \"Entre de novo\".",
+          "from": "12@13:14"
+        },
+        {
+          "title": "Oito de dez erram igual",
+          "text": "Se quase todos tocam no lugar errado, a tela é que está errada.",
+          "from": "12@11:29"
+        },
+        {
+          "title": "Pedido ao pé da letra",
+          "text": "\"Quero o botão maior\" pode ser \"não acho o botão\". Entenda o problema antes de desenhar.",
+          "from": "12@11:49"
+        },
+        {
+          "title": "Tela que cada um monta",
+          "text": "Quarenta opções para configurar passam o seu trabalho para quem só queria usar.",
+          "from": "12@12:32"
+        }
+      ],
+      "week": 3
     }
   ],
   "readings": [
@@ -238,8 +367,206 @@
           "from": "11@14:27"
         }
       ]
+    },
+    {
+      "title": "Lei Brasileira de Inclusão, nº 13.146 de 2015",
+      "by": "Presidência da República",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
+      "parts": [
+        {
+          "text": "Artigo 3º, o que é acessibilidade e o que é barreira",
+          "from": "11@3:29"
+        }
+      ]
     }
   ],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "As características da ISO 25010",
+        "by": "pessonizando",
+        "youtube": "lvqX5DQH3mk",
+        "length": "10:31",
+        "why": "Uma característica de cada vez, com exemplos do dia a dia."
+      },
+      {
+        "week": 1,
+        "title": "O questionário SUS",
+        "by": "Renata Kalina",
+        "youtube": "m4goMHvb2Yw",
+        "length": "9:08",
+        "why": "Como dar a nota de satisfação e fazer a conta."
+      },
+      {
+        "week": 1,
+        "title": "O que significa a nota do SUS",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "UMv_OW9__qY",
+        "at": "3:46",
+        "length": "6:34",
+        "why": "Começa na leitura do resultado. 68 é a média, e não 50."
+      },
+      {
+        "week": 2,
+        "title": "Como cegos usam o computador",
+        "by": "Histórias de Cego",
+        "youtube": "0n3HthRYY4U",
+        "length": "8:27",
+        "why": "Ouça o leitor de tela na velocidade de quem usa todo dia."
+      },
+      {
+        "week": 2,
+        "title": "WCAG em três minutos",
+        "by": "Mergo",
+        "youtube": "pjwkwlKchsU",
+        "length": "2:59",
+        "why": "Os quatro princípios, rápido. Bom antes dos cartões."
+      },
+      {
+        "week": 2,
+        "title": "Testar e corrigir o contraste",
+        "by": "Aylton Inacio",
+        "youtube": "bjn60fJRsI4",
+        "length": "6:26",
+        "why": "Acha uma cor que falha e ajusta até passar."
+      },
+      {
+        "week": 2,
+        "title": "Acessibilidade e o teste do Chrome",
+        "by": "Thiago Jabur",
+        "youtube": "JS13yObcBG8",
+        "at": "12:44",
+        "length": "15:04",
+        "why": "Começa na ferramenta. Em 14:22, ele mostra o que ela não consegue ver."
+      },
+      {
+        "week": 3,
+        "title": "O que é usabilidade na ISO 9241-11",
+        "by": "napead",
+        "youtube": "gZxNc-opji8",
+        "length": "2:41",
+        "why": "Eficácia, eficiência e satisfação. Tente o exercício do final."
+      },
+      {
+        "week": 3,
+        "title": "As metas da usabilidade",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "tHifVREAKyo",
+        "length": "4:37",
+        "why": "Seis metas com um exemplo cada. Compare com os cinco atributos de Nielsen."
+      },
+      {
+        "week": 3,
+        "title": "Usabilidade: o básico",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "st9AEPOjGpU",
+        "length": "3:46",
+        "why": "Os cinco componentes começam em 0:33."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "documentação",
+        "title": "ISO/IEC 25010",
+        "by": "Portal ISO 25000, em inglês",
+        "url": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
+        "open": "Abrir a página",
+        "why": "A lista oficial das características. Repare que \"usabilidade\" mudou de nome na versão nova."
+      },
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Fatores de qualidade: 9126 e 25010",
+        "by": "UFPR, 2019",
+        "url": "https://www.inf.ufpr.br/lmperes/2019_1/ci221/trabalhos/trab3/atividadeA/aula_fatores_qualidade_geral_iso9126_25010.pdf",
+        "open": "Abrir o PDF",
+        "why": "Compara a norma antiga com a de 2011. Qualidade em uso está na página 27."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Medidas de usabilidade",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/usability-metrics/",
+        "open": "Ler o artigo",
+        "why": "Quando vale a pena medir e um exemplo de comparação entre duas versões."
+      },
+      {
+        "week": 2,
+        "kind": "documentação",
+        "title": "Introdução à acessibilidade na web",
+        "by": "W3C",
+        "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/pt-BR",
+        "open": "Abrir a página",
+        "why": "A melhor porta de entrada. É curta e está em português."
+      },
+      {
+        "week": 2,
+        "kind": "documentação",
+        "title": "WCAG 2.2 em português",
+        "by": "W3C, tradução do Ceweb.br",
+        "url": "https://www.w3.org/Translations/WCAG22-pt-BR/",
+        "open": "Abrir a página",
+        "why": "Não leia inteira. Procure \"contraste\" e veja como um critério é escrito."
+      },
+      {
+        "week": 2,
+        "kind": "pdf",
+        "title": "Cartilha de acessibilidade, fascículo II",
+        "by": "W3C Brasil",
+        "url": "https://www.cgi.br/media/docs/publicacoes/13/cartilha-w3cbr-acessibilidade-web-fasciculo-II.pdf",
+        "open": "Abrir o PDF",
+        "why": "Quem ganha com a acessibilidade, na página 9. A lei brasileira, na 21."
+      },
+      {
+        "week": 2,
+        "kind": "pdf",
+        "title": "Cartilha de acessibilidade, fascículo VI",
+        "by": "W3C São Paulo",
+        "url": "https://www.cgi.br/media/docs/publicacoes/13/20231201123735/cartilha-acessibilidade-web-fasciculo-VI.pdf",
+        "open": "Abrir o PDF",
+        "why": "Como avaliar: o que a ferramenta faz e o que só gente faz, da página 21 à 33."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Cor e contraste",
+        "by": "web.dev, Google",
+        "url": "https://web.dev/articles/color-and-contrast-accessibility?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "Por que não dizer nada só com cor. Traz telas de exemplo."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Introdução à usabilidade",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/",
+        "open": "Ler o artigo",
+        "why": "O texto de onde vêm os cinco atributos."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Qualidade em IHC",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_02_qualidade_em_IHC.pdf",
+        "open": "Abrir o PDF",
+        "why": "Nas páginas 14 a 17, escolha o que priorizar em cada sistema antes de ver a próxima."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "O que é experiência do usuário",
+        "by": "Norman e Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/definition-user-experience/",
+        "open": "Ler o artigo",
+        "why": "Uma página. Separa usabilidade de experiência com um exemplo de cinema."
+      }
+    ]
+  },
   "sources": {
     "ihc-m3-q01": [
       "10@10:16"
@@ -333,6 +660,122 @@
     ],
     "ihc-m3-fc18": [
       "12@19:09"
+    ],
+    "ihc-m3-q14": [
+      "10@2:14"
+    ],
+    "ihc-m3-q15": [
+      "10@13:26"
+    ],
+    "ihc-m3-q16": [
+      "10@12:09"
+    ],
+    "ihc-m3-q17": [
+      "10@11:44",
+      "10@12:29"
+    ],
+    "ihc-m3-q18": [
+      "10@4:26"
+    ],
+    "ihc-m3-q19": [
+      "10@6:54"
+    ],
+    "ihc-m3-q20": [
+      "10@15:04",
+      "10@15:17",
+      "8@7:32"
+    ],
+    "ihc-m3-q21": [
+      "11@6:57"
+    ],
+    "ihc-m3-q22": [
+      "11@3:29"
+    ],
+    "ihc-m3-q23": [
+      "11@9:06"
+    ],
+    "ihc-m3-q24": [
+      "11@11:57",
+      "11@12:27"
+    ],
+    "ihc-m3-q25": [
+      "11@8:24"
+    ],
+    "ihc-m3-q26": [
+      "12@7:16"
+    ],
+    "ihc-m3-q27": [
+      "12@9:47"
+    ],
+    "ihc-m3-q28": [
+      "12@11:29",
+      "12@11:49"
+    ],
+    "ihc-m3-q29": [
+      "12@16:03"
+    ],
+    "ihc-m3-q30": [
+      "12@18:30",
+      "12@19:14"
+    ],
+    "ihc-m3-fc19": [
+      "10@11:44",
+      "10@12:09"
+    ],
+    "ihc-m3-fc20": [
+      "10@4:26"
+    ],
+    "ihc-m3-fc21": [
+      "10@6:54"
+    ],
+    "ihc-m3-fc22": [
+      "10@12:29"
+    ],
+    "ihc-m3-fc23": [
+      "10@2:14"
+    ],
+    "ihc-m3-fc24": [
+      "10@15:04",
+      "12@9:47"
+    ],
+    "ihc-m3-fc25": [
+      "11@0:43"
+    ],
+    "ihc-m3-fc26": [
+      "11@7:38"
+    ],
+    "ihc-m3-fc27": [
+      "11@9:27"
+    ],
+    "ihc-m3-fc28": [
+      "11@8:24"
+    ],
+    "ihc-m3-fc29": [
+      "12@13:14"
+    ],
+    "ihc-m3-fc30": [
+      "12@14:19"
+    ],
+    "ihc-m3-fc31": [
+      "12@0:52",
+      "12@9:47"
+    ],
+    "ihc-m3-fc32": [
+      "12@15:41"
+    ],
+    "ihc-m3-fc33": [
+      "12@12:32"
     ]
+  },
+  "extras": {
+    "ihc-m3-q17": "As situações são exemplos criados. A aula explica as características.",
+    "ihc-m3-q19": "A parte do Docker é complemento.",
+    "ihc-m3-q22": "A lei é a Lei Brasileira de Inclusão, de 2015. As situações são exemplos criados.",
+    "ihc-m3-q23": "A aula mostra os três níveis. Que um inclui o outro é complemento, da própria WCAG.",
+    "ihc-m3-q25": "O script é um exemplo criado. Na WCAG, a regra é a 1.4.1, uso da cor.",
+    "ihc-m3-q30": "O comando do Linux é complemento.",
+    "ihc-m3-fc19": "A ordem entre as duas é complemento.",
+    "ihc-m3-fc25": "\"Sem uma versão separada\" é complemento.",
+    "ihc-m3-fc33": "A frase sobre o padrão é complemento."
   }
 }

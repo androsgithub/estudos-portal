@@ -1,0 +1,1648 @@
+{
+  "moduleKey": "ihc/06-ui-na-pratica",
+  "subject": "IHC",
+  "code": "IHC-06",
+  "title": "06 — UI na prática",
+  "questions": [
+    {
+      "id": "ihc-m6-q01",
+      "code": "IHC-601",
+      "category": "Prática",
+      "concept": "Hierarquia visual",
+      "interleaving": false,
+      "question": "Nesta página de produto, o olho não sabe por onde começar. Qual mudança resolve?",
+      "visual": {
+        "type": "image",
+        "title": "Página de produto",
+        "src": "./assets/ihc/ui-produto-sem-ordem.webp",
+        "alt": "Página de uma mochila: nome, preço, descrição e prazo de entrega com letras de tamanho quase igual"
+      },
+      "options": [
+        "Pôr cada texto numa cor forte, para que todos chamem a atenção por igual.",
+        "Aumentar todos os textos na mesma proporção, para a página ficar maior.",
+        "Dobrar o nome, pôr o preço em negrito e manter a descrição pequena.",
+        "Usar uma fonte diferente para o nome, para o preço e para a descrição."
+      ],
+      "answerIndex": 2,
+      "explanation": "Nome, preço e descrição estão quase do mesmo tamanho. **Dobrar um**, dar **peso** a outro e deixar o resto quieto cria três níveis. Aumentar tudo junto mantém o empate.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q02",
+      "code": "IHC-602",
+      "category": "Prática",
+      "concept": "Hierarquia visual",
+      "interleaving": false,
+      "question": "O cartão inteiro está em negrito. Sem mexer nos tamanhos, como fazer a data, a autora e o tempo de leitura recuarem?",
+      "visual": {
+        "type": "image",
+        "title": "Cartão de um texto",
+        "src": "./assets/ihc/ui-cartao-negrito.webp",
+        "alt": "Cartão com quatro linhas em negrito: título, data, autora e tempo de leitura"
+      },
+      "options": [
+        "Tirar o negrito dos três e usar um cinza que ainda passe no contraste.",
+        "Pôr os três em maiúsculas e manter o negrito só no título do cartão.",
+        "Sublinhar o título e manter o negrito em todas as linhas do cartão.",
+        "Pôr uma cor viva nos três e deixar o título em preto, como já está."
+      ],
+      "answerIndex": 0,
+      "explanation": "Para recuar, **tire peso** ou clareie a cor. Maiúsculas e cor viva fazem o contrário: chamam. E o cinza tem limite: precisa passar no contraste.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q03",
+      "code": "IHC-603",
+      "category": "Prática",
+      "concept": "Escala de espaço",
+      "interleaving": false,
+      "question": "Na tela, o rótulo \"Senha\" parece solto entre o campo de e-mail e o campo de senha. Qual troca prende cada rótulo ao campo dele?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": ".rotulo { margin-bottom: 24px; }\n.campo  { margin-bottom: 24px; }"
+      },
+      "options": [
+        "`.campo { margin-bottom: 8px }`, deixando os 24px depois do rótulo.",
+        "`.rotulo, .campo { margin-bottom: 40px }`, com mais ar em tudo.",
+        "`.rotulo, .campo { margin-bottom: 8px }`, com uma medida só.",
+        "`.rotulo { margin-bottom: 8px }`, deixando os 24px depois do campo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O rótulo vem **antes** do campo dele. Com 8 entre os dois e 24 até o próximo rótulo, cada par vira um grupo. Com a mesma medida em tudo, seja 8 ou 40, a dúvida continua.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q04",
+      "code": "IHC-604",
+      "category": "Prática",
+      "concept": "Escala de espaço",
+      "interleaving": false,
+      "question": "A equipe adotou a escala de 4. Qual é a revisão certa para este cartão?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": ".cartao {\n  gap: 17px;\n  padding: 23px;\n  margin: 9px;\n}"
+      },
+      "options": [
+        "`gap: 18px; padding: 22px; margin: 10px`",
+        "`gap: 16px; padding: 24px; margin: 8px`",
+        "`gap: 17px; padding: 17px; margin: 17px`",
+        "`gap: 15px; padding: 25px; margin: 10px`"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada medida vai para o **múltiplo de 4 mais perto**: 17 vira 16, 23 vira 24 e 9 vira 8. Número redondo não basta: 10, 18 e 22 estão fora da escala.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q05",
+      "code": "IHC-605",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Hierarquia visual",
+      "interleaving": false,
+      "question": "Quais mudanças dão mais destaque ao botão Comprar **sem mexer no tamanho dele**? Marque todas.",
+      "options": [
+        "Deixar mais espaço vazio em volta do botão.",
+        "Deixar só nele a cor mais forte da página.",
+        "Dar essa mesma cor a todos os botões da página.",
+        "Preencher o fundo e deixar os outros só com contorno.",
+        "Encostar nele o frete, os selos e o cupom."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Espaço, cor e peso também destacam. Os três funcionam por **diferença**: se todos os botões têm a mesma cor, ou se tudo encosta no botão, a diferença some.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q06",
+      "code": "IHC-606",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Hierarquia visual",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre uma loja virtual.",
+      "assertions": {
+        "first": "Uma página com três banners e dez botões coloridos guia menos o olho do que uma página com um só botão de destaque.",
+        "second": "Quando muitos elementos disputam a atenção, nenhum deles se destaca."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a segunda **explica** a primeira. O destaque depende do que está quieto em volta.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q07",
+      "code": "IHC-607",
+      "category": "Prática",
+      "concept": "Escala de espaço",
+      "interleaving": false,
+      "question": "Alimentos e limpeza são dois grupos, mas os seis cartões parecem um só. O que mudar no espaço?",
+      "visual": {
+        "type": "image",
+        "title": "Lista de compras",
+        "src": "./assets/ihc/ui-seis-cartoes.webp",
+        "alt": "Seis cartões em duas linhas de três, todos com o mesmo espaço entre si: arroz, feijão, macarrão, sabão, esponja e vassoura"
+      },
+      "options": [
+        "Pôr 40 entre os cartões do mesmo grupo e 16 entre um grupo e o outro.",
+        "Pôr 16 entre os cartões do mesmo grupo e 40 entre um grupo e o outro.",
+        "Pôr 24 entre todos os cartões, tanto dentro quanto fora do grupo.",
+        "Manter os 40 em todos e engrossar a borda de cada um dos cartões."
+      ],
+      "answerIndex": 1,
+      "explanation": "O espaço **dentro** do grupo tem de ser menor que o espaço **entre** os grupos. Invertido, o olho junta os cartões errados. Igual em tudo, ele não junta nada.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q08",
+      "code": "IHC-608",
+      "category": "Interleaving",
+      "concept": "Escala de espaço",
+      "interleaving": true,
+      "question": "Com um `Dockerfile`, todos da equipe chegam ao mesmo ambiente. O que faz esse papel para as medidas de uma tela?",
+      "options": [
+        "Uma lista de medidas em variáveis, que todos usam no código.",
+        "Uma foto da tela pronta, que cada pessoa copia no olho.",
+        "Uma reunião por semana para comparar as telas de cada um.",
+        "Um monitor do mesmo tamanho para cada pessoa da equipe."
+      ],
+      "answerIndex": 0,
+      "explanation": "Os dois são um **combinado escrito**: a receita fica num arquivo, e ninguém precisa lembrar nem adivinhar. Copiar no olho traz de volta o 15 numa tela e o 20 na outra.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q09",
+      "code": "IHC-609",
+      "category": "Interleaving",
+      "concept": "Hierarquia visual",
+      "interleaving": true,
+      "question": "Em Eloquência, você diz primeiro a resposta e depois os detalhes. Qual tela de banco segue a mesma ideia?",
+      "options": [
+        "Histórico em 14 no topo e saldo em 16 no fim da página.",
+        "Saldo, histórico e anúncio em 18, todos na mesma cor.",
+        "Anúncio em 40 no topo e saldo em 14 perto do rodapé.",
+        "Saldo em 40 no topo e histórico em 14 logo embaixo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O saldo é a **resposta** que a pessoa veio buscar. Ele vem primeiro e maior, e o histórico apoia. É a voz principal e a voz de apoio, agora na tela.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m6-q10",
+      "code": "IHC-610",
+      "category": "Prática",
+      "concept": "Largura da linha",
+      "interleaving": false,
+      "question": "No monitor, cada linha deste artigo tem umas 160 letras. O que corrige isso sem mexer no tamanho da letra?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": "main { padding: 0 24px; }\np    { font-size: 16px; line-height: 1.5; }"
+      },
+      "options": [
+        "`p { width: 100%; }`",
+        "`p { max-width: 65ch; }`",
+        "`p { font-weight: 600; }`",
+        "`p { text-align: justify; }`"
+      ],
+      "answerIndex": 1,
+      "explanation": "A faixa boa vai de **45 a 75** letras, e `65ch` fica no meio dela. Justificar só ajeita a borda da direita: a linha continua longa.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q11",
+      "code": "IHC-611",
+      "category": "Prática",
+      "concept": "Largura da linha",
+      "interleaving": false,
+      "question": "Neste título, sobrou uma palavra sozinha na segunda linha. Qual é um bom conserto?",
+      "visual": {
+        "type": "image",
+        "title": "Título de um artigo",
+        "src": "./assets/ihc/ui-titulo-palavra-so.webp",
+        "alt": "Título de artigo em duas linhas; a segunda linha tem só a última palavra"
+      },
+      "options": [
+        "Pôr a palavra em outra cor, para ela parecer de propósito ali.",
+        "Aumentar a letra do título até a palavra ocupar a linha toda.",
+        "Juntar o texto de baixo com o título, para completar a linha.",
+        "Levar mais palavras para a segunda linha, ou caber tudo em uma."
+      ],
+      "answerIndex": 3,
+      "explanation": "A palavra sozinha quebra o ritmo do título. **Duas linhas parecidas** ou uma linha só resolvem. No CSS, `text-wrap: balance` divide as linhas por você.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q12",
+      "code": "IHC-612",
+      "category": "Prática",
+      "concept": "Altura da linha",
+      "interleaving": false,
+      "question": "O título está solto demais e o texto está apertado. Qual dupla conserta os dois?",
+      "visual": {
+        "type": "image",
+        "title": "Página de ajuda",
+        "src": "./assets/ihc/ui-texto-apertado.webp",
+        "alt": "Página com um título em duas linhas muito afastadas e um parágrafo com linhas quase encostadas"
+      },
+      "options": [
+        "`h1 { line-height: 1.1 }` e `p { line-height: 1.5 }`",
+        "`h1 { line-height: 1.5 }` e `p { line-height: 1.1 }`",
+        "`h1 { line-height: 1 }` e `p { line-height: 1 }`",
+        "`h1 { line-height: 2 }` e `p { line-height: 2 }`"
+      ],
+      "answerIndex": 0,
+      "explanation": "A altura é um **multiplicador** do tamanho. No texto pequeno, 1,5 separa as linhas. No título grande, o mesmo número vira um buraco, então ele pede menos.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q13",
+      "code": "IHC-613",
+      "category": "Prática",
+      "concept": "Escala tipográfica",
+      "interleaving": false,
+      "question": "Uma página usa oito tamanhos de letra. Qual limpeza deixa a tela mais fácil de manter?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": ".a{font-size:13px} .b{font-size:14px}\n.c{font-size:15px} .d{font-size:16px}\n.e{font-size:17px} .f{font-size:19px}\n.g{font-size:22px} .h{font-size:23px}"
+      },
+      "options": [
+        "Manter os oito, com uma variável de CSS para cada um deles.",
+        "Usar só o 16 em tudo e separar os textos apenas pela cor.",
+        "Ficar com 14, 16, 24 e 32, cada um com um uso definido.",
+        "Arredondar para 14, 16, 18, 20 e 22, conforme o lugar."
+      ],
+      "answerIndex": 2,
+      "explanation": "A escala é uma lista **curta**, com **uso definido**. Dar nome aos oito não ajuda a escolher. E tamanhos vizinhos, como 18 e 20, quase não se distinguem.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q14",
+      "code": "IHC-614",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Escala tipográfica",
+      "interleaving": false,
+      "question": "O título e a legenda estão iguais, e o projeto só pode usar **uma fonte**. Quais mudanças separam os dois? Marque todas.",
+      "options": [
+        "Título em 24 e legenda em 14.",
+        "Título em uma fonte com serifa.",
+        "Título em peso 700 e legenda em 400.",
+        "Título e legenda em 18, na mesma linha.",
+        "Legenda em maiúsculas, mais espaçada."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Com uma fonte só, dá para variar **tamanho, peso, espaçamento e maiúsculas**. A fonte com serifa seria a segunda fonte do projeto.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q15",
+      "code": "IHC-615",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Largura da linha",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre a largura da linha.",
+      "assertions": {
+        "first": "Um texto com menos de 45 letras por linha está errado e precisa ser alargado.",
+        "second": "Em textos longos, como artigos e notícias, vale manter de 45 a 75 letras por linha."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A primeira é **falsa**: linha curta não é erro, e no celular ela é comum. A segunda é verdadeira: a faixa importa mais quando a leitura é longa.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q16",
+      "code": "IHC-616",
+      "category": "Prática",
+      "concept": "Legibilidade",
+      "interleaving": false,
+      "question": "As duas legendas têm o mesmo `font-size` e o mesmo peso. Por que a B é mais fácil de ler?",
+      "visual": {
+        "type": "image",
+        "title": "Legendas de um gráfico",
+        "src": "./assets/ihc/ui-duas-legendas.webp",
+        "alt": "A mesma legenda escrita em duas fontes, A e B"
+      },
+      "options": [
+        "A linha dela é mais baixa, e o olho anda menos.",
+        "A fonte dela é de código, com largura fixa.",
+        "O x dela é mais alto, e a letra parece maior.",
+        "O texto dela é mais curto, e a leitura acaba antes."
+      ],
+      "answerIndex": 2,
+      "explanation": "O tamanho em pixels não diz a **altura do x**. Numa letra pequena, o x alto deixa o miolo do \"e\" e do \"a\" mais aberto. Se a legenda está difícil, trocar de fonte pode bastar.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q17",
+      "code": "IHC-617",
+      "category": "Interleaving",
+      "concept": "Tipos de fonte",
+      "interleaving": true,
+      "question": "No terminal, a saída de `ls -l` sai em colunas alinhadas. Colada num site, ela desalinha. O que mudar no CSS?",
+      "visual": {
+        "type": "code",
+        "title": "Saída do ls -l",
+        "lang": "bash",
+        "code": "-rw-r--r-- 1 ana ana   120 notas.txt\n-rwxr-xr-x 1 ana ana 48210 backup.sh"
+      },
+      "options": [
+        "`font-weight: 700`, que engrossa as letras",
+        "`font-family: monospace`, de largura fixa",
+        "`letter-spacing: 2px`, que afasta as letras",
+        "`text-align: justify`, que estica as linhas"
+      ],
+      "answerIndex": 1,
+      "explanation": "O terminal usa fonte **monoespaçada**: toda letra, número e espaço ocupa a mesma largura. Por isso as colunas batem. Afastar as letras não muda a largura de cada uma.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q18",
+      "code": "IHC-618",
+      "category": "Interleaving",
+      "concept": "Legibilidade",
+      "interleaving": true,
+      "question": "Na fala, a **pausa** mostra onde uma ideia acaba. Numa página de ajuda com um bloco de 20 linhas, o que faz esse papel?",
+      "options": [
+        "Parágrafos curtos, com espaço entre um e outro.",
+        "Um bloco só em itálico, com a letra maior.",
+        "Frases ligadas por vírgula, sem interrupção.",
+        "Letra menor, para o bloco ocupar menos tela."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **espaço entre parágrafos** é a pausa da leitura: avisa que uma ideia terminou e outra vai começar. Sem ele, o olho não tem onde parar.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m6-q19",
+      "code": "IHC-619",
+      "category": "Prática",
+      "concept": "Papéis da cor",
+      "interleaving": false,
+      "question": "Este painel tem cinco cores fortes, e o botão Registrar pedido passa despercebido. Qual é o primeiro passo?",
+      "visual": {
+        "type": "image",
+        "title": "Painel de pedidos",
+        "src": "./assets/ihc/ui-cinco-cores.webp",
+        "alt": "Painel com quatro cartões coloridos, em rosa, amarelo, verde e roxo, e um botão azul Registrar pedido"
+      },
+      "options": [
+        "Trocar as cinco cores por cinco tons pastel, todos diferentes.",
+        "Pôr um contorno preto nos cartões, para separar as cores.",
+        "Escurecer as cinco cores, para o texto branco aparecer mais.",
+        "Deixar os cartões neutros e guardar a cor forte para o botão."
+      ],
+      "answerIndex": 3,
+      "explanation": "Com cinco cores de destaque, **nenhuma destaca**. Os cartões são informação e podem ficar neutros. A cor forte vai para a ação.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q20",
+      "code": "IHC-620",
+      "category": "Prática",
+      "concept": "Papéis da cor",
+      "interleaving": false,
+      "question": "Na página do produto, o botão Comprar não chama atenção. O que mudar neste CSS?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": ":root    { --destaque: #ea580c; }\n.menu a  { color: var(--destaque); }\n.nome    { color: var(--destaque); }\n.preco   { color: var(--destaque); }\n.comprar { background: var(--destaque); }"
+      },
+      "options": [
+        "Tirar `--destaque` do menu, do nome e do preço, e deixar só no botão.",
+        "Criar `--destaque-2`, com outra cor forte, para o menu e para o nome.",
+        "Pôr `--destaque` também no fundo, para a página combinar com o botão.",
+        "Deixar `--destaque` mais saturado, para os quatro ficarem mais vivos."
+      ],
+      "answerIndex": 0,
+      "explanation": "O destaque funciona porque é **raro**: uns 10% da tela. Se o menu, o nome e o preço usam a mesma cor do botão, ele vira só mais um.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q21",
+      "code": "IHC-621",
+      "category": "Prática",
+      "concept": "Modo escuro",
+      "interleaving": false,
+      "question": "O modo escuro foi feito assim, e as fotos ficaram em negativo. Qual é o melhor conserto?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": "@media (prefers-color-scheme: dark) {\n  html { filter: invert(1); }\n}"
+      },
+      "options": [
+        "Trocar por `filter: brightness(.3)`, que só escurece tudo.",
+        "Dar outros valores às variáveis de fundo, texto e borda.",
+        "Usar `#000` no fundo e `#fff` em todos os textos e bordas.",
+        "Manter o `invert` e avisar que as fotos mudam de cor."
+      ],
+      "answerIndex": 1,
+      "explanation": "Modo escuro **não é o inverso** do claro. Com variáveis, você escolhe de novo cada papel: fundo cinza bem escuro, texto cinza-claro, borda mais visível. As fotos ficam como estão.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q22",
+      "code": "IHC-622",
+      "category": "Prática",
+      "concept": "Contraste",
+      "interleaving": false,
+      "question": "O cinza `#8a8a8a` tem 3,5 para 1 de contraste no fundo branco. O que precisa mudar?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": ".titulo  { font-size: 32px; color: #8a8a8a; }\n.legenda { font-size: 13px; color: #8a8a8a; }"
+      },
+      "options": [
+        "O título: por ser grande, ele precisa de mais contraste.",
+        "Os dois: abaixo de 7 para 1, nenhum texto é aprovado.",
+        "A legenda: por ser pequena, ela precisa de 4,5 para 1.",
+        "Nenhum: acima de 3 para 1, qualquer texto é aprovado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O mínimo depende do **tamanho**. Texto grande passa com 3 para 1. Texto normal precisa de 4,5. O mesmo cinza serve para um e não serve para o outro.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q23",
+      "code": "IHC-623",
+      "category": "Prática",
+      "concept": "Não depender da cor",
+      "interleaving": false,
+      "question": "Uma pessoa daltônica não distingue as duas linhas. Qual mudança resolve?",
+      "visual": {
+        "type": "image",
+        "title": "Vendas de duas lojas",
+        "src": "./assets/ihc/ui-linhas-por-cor.webp",
+        "alt": "Gráfico com duas linhas, uma avermelhada e uma esverdeada, e uma legenda com dois quadradinhos: Centro e Praia"
+      },
+      "options": [
+        "Usar um vermelho e um verde mais vivos nas linhas.",
+        "Escrever o nome da loja no fim de cada linha.",
+        "Levar a legenda colorida para cima do gráfico.",
+        "Deixar as duas linhas com o dobro da grossura."
+      ],
+      "answerIndex": 1,
+      "explanation": "O **rótulo direto** funciona sem cor nenhuma. As outras três ainda pedem que a pessoa compare o vermelho com o verde.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q24",
+      "code": "IHC-624",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Papéis da cor",
+      "interleaving": false,
+      "question": "Num site de receitas, onde faz sentido usar a **cor de destaque**? Marque todas.",
+      "options": [
+        "Em todos os ícones do menu.",
+        "No botão Salvar receita.",
+        "Na aba que está aberta.",
+        "No fundo da página inteira.",
+        "No link para o próximo passo."
+      ],
+      "answerIndices": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "O destaque marca a **ação** e o **estado**. Ícone se reconhece pela forma, sem cor. E o fundo precisa ficar quieto, para o resto aparecer.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q25",
+      "code": "IHC-625",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Papéis da cor",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre a divisão 60, 30 e 10.",
+      "assertions": {
+        "first": "Pensar em cor de base, de apoio e de destaque ajuda a começar uma paleta.",
+        "second": "As três cores precisam ocupar exatamente 60%, 30% e 10% da tela."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A primeira é verdadeira. A segunda é **falsa**: os números são uma média, e ninguém mede. O que importa é o papel de cada cor.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q26",
+      "code": "IHC-626",
+      "category": "Interleaving",
+      "concept": "Não depender da cor",
+      "interleaving": true,
+      "question": "No Linux, o `ls` pinta as pastas de azul, e o `ls -F` põe uma barra no fim do nome delas. Qual dos dois serve a quem não distingue o azul?",
+      "visual": {
+        "type": "code",
+        "title": "Saída do ls -F",
+        "lang": "bash",
+        "code": "$ ls -F\nbackup.sh*  docs/  fotos/  notas.txt"
+      },
+      "options": [
+        "O `ls`: o terminal troca o azul por negrito para essas pessoas.",
+        "O `ls`: o azul é uma cor que todas as pessoas distinguem bem.",
+        "Nenhum: sem a cor, só entrando em cada item para saber o que é.",
+        "O `ls -F`: a barra diz que é pasta, com ou sem a cor do terminal."
+      ],
+      "answerIndex": 3,
+      "explanation": "A barra é um **segundo sinal**, que não depende da cor. É a mesma regra do xis e do visto nos botões da tela.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q27",
+      "code": "IHC-627",
+      "category": "Interleaving",
+      "concept": "Papéis da cor",
+      "interleaving": true,
+      "question": "No site, tudo o que é azul se clica. Numa página nova, os títulos comuns também são azuis, e as pessoas clicam neles à toa. Qual heurística de Nielsen isso quebra, e o que mudar?",
+      "options": [
+        "Consistência e padrões: guardar o azul só para o que se clica.",
+        "Ajuda e documentação: explicar no rodapé o que cada cor quer dizer.",
+        "Visibilidade do estado: avisar que o título azul não abre nada.",
+        "Controle e liberdade: pôr um botão Voltar embaixo do título."
+      ],
+      "answerIndex": 0,
+      "explanation": "A mesma cor precisa querer dizer a **mesma coisa** no site todo. Aqui, azul já significa \"dá para clicar\". Explicar no rodapé só empurra o problema para a pessoa.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m6-q28",
+      "code": "IHC-628",
+      "category": "Prática",
+      "concept": "Hierarquia de botões",
+      "interleaving": false,
+      "question": "Os três botões têm a mesma força. Qual versão mostra o caminho principal?",
+      "visual": {
+        "type": "image",
+        "title": "Tela de anúncio",
+        "src": "./assets/ihc/ui-tres-botoes.webp",
+        "alt": "Tela Novo anúncio com um texto e três botões azuis iguais: Publicar, Ver antes e Descartar"
+      },
+      "options": [
+        "Publicar cheio, Ver antes com contorno e Descartar como link.",
+        "Os três cheios, cada um com uma cor forte diferente das outras.",
+        "Os três só com contorno, todos do mesmo tamanho e da mesma cor.",
+        "Descartar cheio em vermelho, Publicar e Ver antes como links."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um **principal**, um **secundário** e um **link**: três pesos para três importâncias. Trocar as cores ou igualar tudo mantém a disputa, e o Descartar em destaque chama para a ação errada.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q29",
+      "code": "IHC-629",
+      "category": "Prática",
+      "concept": "Estados do botão",
+      "interleaving": false,
+      "question": "Quem navega com a tecla Tab não sabe em que botão está. O que pôr no lugar desta regra?",
+      "visual": {
+        "type": "code",
+        "title": "CSS da tela",
+        "lang": "css",
+        "code": "button:focus {\n  outline: none;\n}"
+      },
+      "options": [
+        "`button:hover { outline: 3px solid #1d4ed8 }`",
+        "`button:active { outline: 3px solid #1d4ed8 }`",
+        "`button:focus-visible { outline: 3px solid }`",
+        "`button:disabled { outline: 3px solid #1d4ed8 }`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O contorno é o sinal do **foco**. Apagar com `outline: none` deixa a pessoa perdida. O `:focus-visible` mostra o contorno para quem usa o teclado, sem aparecer a cada clique do mouse.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q30",
+      "code": "IHC-630",
+      "category": "Prática",
+      "concept": "Estados do botão",
+      "interleaving": false,
+      "question": "A pessoa clica em Enviar pedido, nada muda por quatro segundos, e ela clica mais duas vezes. Chegam três pedidos. Que estado falta?",
+      "options": [
+        "Foco: um contorno mostra que o botão foi escolhido com a tecla Tab.",
+        "Carregando: o botão mostra o giro e não aceita um novo clique.",
+        "Mouse em cima: o botão escurece um pouco antes de a pessoa clicar.",
+        "Apertado: o botão afunda enquanto o dedo da pessoa está em cima."
+      ],
+      "answerIndex": 1,
+      "explanation": "O **carregando** responde ao clique: avisa que o pedido está a caminho e segura o segundo. Os outros três acontecem antes ou durante o clique, e não depois.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q31",
+      "code": "IHC-631",
+      "category": "Prática",
+      "concept": "Campos do formulário",
+      "interleaving": false,
+      "question": "No meio do cadastro, a pessoa olha para o campo preenchido e não lembra o que ele pedia. O que mudar?",
+      "visual": {
+        "type": "code",
+        "title": "HTML do cadastro",
+        "lang": "html",
+        "code": "<input placeholder=\"Andar\">\n<input placeholder=\"Apartamento\">\n<button>Continuar</button>"
+      },
+      "options": [
+        "Pôr o rótulo em cima do campo e deixar dentro só um exemplo.",
+        "Escrever o texto de dentro em maiúsculas, para chamar atenção.",
+        "Escurecer o texto de dentro, para ele ficar parecido com rótulo.",
+        "Repetir o nome do campo no título da página, em letra maior."
+      ],
+      "answerIndex": 0,
+      "explanation": "O placeholder **some** quando a pessoa digita. O rótulo de fora fica. Escurecer piora: o exemplo passa a parecer um campo já preenchido.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q32",
+      "code": "IHC-632",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Campos do formulário",
+      "interleaving": false,
+      "question": "O site só vai mandar um boletim por e-mail. Quais campos podem sair do formulário? Marque todos.",
+      "options": [
+        "E-mail de quem vai receber",
+        "CPF de quem vai receber",
+        "Telefone fixo ou celular",
+        "Escolha: diário ou semanal",
+        "Endereço completo com CEP"
+      ],
+      "answerIndices": [
+        1,
+        2,
+        4
+      ],
+      "explanation": "Para mandar um e-mail, bastam o **e-mail** e a frequência. O resto faz a pessoa desistir, e você ainda passa a guardar dados que não usa.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q33",
+      "code": "IHC-633",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Estados do botão",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre botões.",
+      "assertions": {
+        "first": "Quem desenha o botão deve desenhar também os outros estados dele.",
+        "second": "O botão em forma de link mantém o tamanho e a área de clique de um botão."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas uma **não explica** a outra. Desenham-se os estados para não deixar a decisão com quem programa. O tamanho do botão de link é outro assunto.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q34",
+      "code": "IHC-634",
+      "category": "Prática",
+      "concept": "Hierarquia de botões",
+      "interleaving": false,
+      "question": "Quase ninguém clica em Ver detalhes, porque o botão parece desligado. Qual ajuste mantém Pagar fatura como o principal?",
+      "visual": {
+        "type": "image",
+        "title": "Tela da fatura",
+        "src": "./assets/ihc/ui-secundario-cinza.webp",
+        "alt": "Tela Sua fatura fechou, com o botão azul Pagar fatura e o botão cinza-claro Ver detalhes"
+      },
+      "options": [
+        "Manter o cinza e trocar o cursor pela mãozinha ao passar o mouse.",
+        "Pintar Ver detalhes de azul, com a mesma força de Pagar fatura.",
+        "Clarear mais um pouco o cinza, para diferenciar do desligado.",
+        "Trocar o cinza por fundo branco, com contorno e texto escuros."
+      ],
+      "answerIndex": 3,
+      "explanation": "Cinza-claro já é a cara do **desligado**. O secundário se resolve com **contorno e texto escuro**: parece ligado e não disputa com o principal. No celular, nem existe mouse para passar.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q35",
+      "code": "IHC-635",
+      "category": "Interleaving",
+      "concept": "Estados do botão",
+      "interleaving": true,
+      "question": "No Docker, o `HEALTHCHECK` faz o `docker ps` mostrar `starting`, `healthy` ou `unhealthy`. Sem ele, aparece só `Up`. Que falha de interface é parecida com ver só `Up`?",
+      "options": [
+        "Um botão com o rótulo comprido, que quebra em duas linhas.",
+        "Um botão com contorno, usado para a ação menos importante.",
+        "Um botão com a mesma cara pronto, enviando ou com falha.",
+        "Um botão perto demais do outro, que leva ao clique errado."
+      ],
+      "answerIndex": 2,
+      "explanation": "Nos dois casos, falta **mostrar o estado**. O container pode estar de pé e não responder. O botão pode estar esperando o servidor e parecer parado.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q36",
+      "code": "IHC-636",
+      "category": "Interleaving",
+      "concept": "Estados do botão",
+      "interleaving": true,
+      "question": "O texto \"Continuar\" abre o pagamento, mas não tem fundo, contorno nem reação ao mouse. As pessoas não clicam. Nos termos de Norman, o que falta?",
+      "options": [
+        "Uma restrição: impedir o avanço até a pessoa ler a página toda.",
+        "Um significante: dar forma de botão e reação ao mouse e ao foco.",
+        "Um mapeamento: levar o texto para o canto de cima da janela.",
+        "Um modelo mental: explicar numa página de ajuda para que serve."
+      ],
+      "answerIndex": 1,
+      "explanation": "A ação existe, mas **nada avisa** que ela existe. A forma de botão e a mudança ao passar o mouse são esse aviso, o significante.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m6-q37",
+      "code": "IHC-637",
+      "category": "Prática",
+      "concept": "Mensagem de erro",
+      "interleaving": false,
+      "question": "Uma pessoa vê esta janela ao entrar no aplicativo, com a internet caindo. Qual texto deve ficar no lugar?",
+      "visual": {
+        "type": "image",
+        "title": "Janela de erro",
+        "src": "./assets/ihc/ui-erro-fatal.webp",
+        "alt": "Janela com o título Erro fatal no servidor, o texto NullPointerException, linha 241, e um botão OK"
+      },
+      "options": [
+        "Erro 241. Anote este número e informe ao falar com alguém.",
+        "Ops! Algo deu errado por aqui. Já estamos de olho nisso.",
+        "Sua conta não abriu. Confira a internet e tente de novo.",
+        "Falha na requisição. O servidor interrompeu a comunicação."
+      ],
+      "answerIndex": 2,
+      "explanation": "A boa mensagem tem duas partes: **o que houve**, na língua da pessoa, e **o que fazer** agora. \"Algo deu errado\" não diz nem uma coisa nem outra.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q38",
+      "code": "IHC-638",
+      "category": "Prática",
+      "concept": "Texto do botão",
+      "interleaving": false,
+      "question": "Nesta janela, \"Cancelar\" pode querer dizer cancelar a assinatura ou desistir da ideia. Quais rótulos acabam com a dúvida?",
+      "visual": {
+        "type": "image",
+        "title": "Janela de confirmação",
+        "src": "./assets/ihc/ui-cancelar-assinatura.webp",
+        "alt": "Janela que pergunta Deseja cancelar a assinatura?, com os botões Cancelar e OK"
+      },
+      "options": [
+        "`Cancelar assinatura` e `Manter assinatura`",
+        "`Cancelar agora` e `Não cancelar por agora`",
+        "`Sim, cancelar tudo` e `Cancelar a operação`",
+        "`OK, estou de acordo` e `Voltar e cancelar`"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada botão diz **o resultado do clique**, e um não se confunde com o outro. Quem lê só os botões já sabe o que vai acontecer.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q39",
+      "code": "IHC-639",
+      "category": "Prática",
+      "concept": "Texto do botão",
+      "interleaving": false,
+      "question": "Qual ajuste deixa esta janela mais fácil de entender?",
+      "visual": {
+        "type": "code",
+        "title": "Janela de confirmação",
+        "lang": "html",
+        "code": "<h2>Excluir o álbum?</h2>\n<p>As fotos também saem.</p>\n<button>Voltar</button>\n<button>Deletar</button>"
+      },
+      "options": [
+        "Trocar `Excluir` por `Apagar`, para não repetir palavras.",
+        "Trocar `Voltar` por `Deletar`, para os botões combinarem.",
+        "Trocar `Deletar` por `OK`, que serve em qualquer janela.",
+        "Trocar `Deletar` por `Excluir`, a palavra já usada no título."
+      ],
+      "answerIndex": 3,
+      "explanation": "Numa redação, você evita repetir. Na tela, **repetir ajuda**: a mesma palavra confirma que é a mesma ação.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q40",
+      "code": "IHC-640",
+      "category": "Prática",
+      "concept": "Tela vazia",
+      "interleaving": false,
+      "question": "Ana criou a conta agora e abriu esta tela. Qual texto ajuda mais?",
+      "visual": {
+        "type": "image",
+        "title": "Página de projetos",
+        "src": "./assets/ihc/ui-projetos-vazio.webp",
+        "alt": "Página Projetos da pessoa Ana, com o texto Nenhum registro encontrado no meio"
+      },
+      "options": [
+        "Nenhum registro na tabela de projetos. `Atualizar a página`",
+        "Você ainda não tem projetos. Crie o primeiro. `Criar projeto`",
+        "Bem-vinda! Aqui, suas ideias não têm limite. `Saiba mais`",
+        "Esta página está vazia. Volte quando houver algo. `Voltar`"
+      ],
+      "answerIndex": 1,
+      "explanation": "Diz **o que está acontecendo** e abre o caminho para a **ação**. \"Nenhum registro\" parece defeito, e a frase bonita não diz o que fazer.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q41",
+      "code": "IHC-641",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Mensagem de erro",
+      "interleaving": false,
+      "question": "Um arquivo não foi enviado. O que a mensagem precisa dizer? Marque todas.",
+      "options": [
+        "Que o arquivo não foi enviado.",
+        "O nome interno da falha no sistema.",
+        "O motivo, como o tamanho acima de 10 MB.",
+        "O que fazer para o envio dar certo.",
+        "Um pedido de desculpas com uma piada."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "**O que houve**, **por quê** e **como resolver**. O nome interno serve para a equipe, e a piada irrita quem está com pressa.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q42",
+      "code": "IHC-642",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Mensagem de erro",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre mensagens de erro.",
+      "assertions": {
+        "first": "No login, a mensagem deve dizer que o e-mail existe e que só a senha está errada.",
+        "second": "O código interno do erro ajuda a pessoa a entender o que ela deve corrigir."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 4,
+      "explanation": "As duas são **falsas**. No login, dizer qual dos dois errou ajuda quem tenta invadir. E o código só ajuda quem programou.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q43",
+      "code": "IHC-643",
+      "category": "Prática",
+      "concept": "Tom da mensagem",
+      "interleaving": false,
+      "question": "São 23h50 do último dia, e o pagamento do boleto falhou. Qual mensagem combina com o momento?",
+      "options": [
+        "Ups! O boleto fugiu da gente. Que tal tentar amanhã cedo?",
+        "Você digitou algo errado, e o pagamento não foi aceito.",
+        "Pagamento recusado. Motivo 05. Consulte a área responsável.",
+        "O boleto não foi pago. Tente de novo ou pague pelo Pix."
+      ],
+      "answerIndex": 3,
+      "explanation": "Na hora do problema, o tom é **direto**: o que aconteceu e as saídas. A piada, a culpa e o código deixam a pessoa sem resposta a dez minutos do prazo.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q44",
+      "code": "IHC-644",
+      "category": "Interleaving",
+      "concept": "Mensagem de erro",
+      "interleaving": true,
+      "question": "A mensagem do Linux diz o que houve. Pela regra desta semana, o que ainda falta para quem está começando?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "lang": "bash",
+        "code": "$ cp foto.jpg /srv/backup/\ncp: cannot create regular file '/srv/backup/foto.jpg': Permission denied"
+      },
+      "options": [
+        "O número do erro, para procurar depois no manual do sistema.",
+        "Um pedido de desculpas, para a pessoa não se sentir culpada.",
+        "Um caminho de saída, como usar outra pasta ou pedir com `sudo`.",
+        "O nome do programa, para saber qual deles deu a resposta."
+      ],
+      "answerIndex": 2,
+      "explanation": "Ela traz a **primeira parte** (sem permissão), mas não a segunda: **como sair dali**. O nome do programa, `cp`, já aparece no começo da linha.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q45",
+      "code": "IHC-645",
+      "category": "Interleaving",
+      "concept": "Tom da mensagem",
+      "interleaving": true,
+      "question": "Em Eloquência, você viu que o registro muda com a situação. Um banco quer trocar \"Não foi possível concluir a transferência\". O que fazer?",
+      "options": [
+        "Usar \"A operação restou infrutífera\", que soa mais educado.",
+        "Usar \"Deu ruim na transferência\", que é como o povo fala.",
+        "Manter a frase e acrescentar o que a pessoa pode fazer agora.",
+        "Alternar as três versões, para o aplicativo não se repetir."
+      ],
+      "answerIndex": 2,
+      "explanation": "A frase já é **simples e neutra**, e serve em qualquer região e idade. A gíria não cabe na hora do erro, e a palavra rara obriga a adivinhar. Falta só a saída.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m6-q46",
+      "code": "IHC-646",
+      "type": "multi",
+      "category": "Prática",
+      "concept": "Redesenho",
+      "interleaving": false,
+      "question": "Esta tela junta problemas das cinco semanas. Quais consertos estão certos? Marque todos.",
+      "visual": {
+        "type": "image",
+        "title": "Tela de cadastro",
+        "src": "./assets/ihc/ui-cadastro-antes.webp",
+        "alt": "Tela Cadastro de clientes: título pequeno, aviso em cinza-claro, campos Nome e E-mail e os botões Submeter e Limpar"
+      },
+      "options": [
+        "Aumentar o título e aproximar rótulo e campo.",
+        "Pôr uma cor de destaque diferente em cada campo.",
+        "Escurecer o aviso, que está em cinza-claro no branco.",
+        "Usar uma segunda fonte no aviso e nos dois rótulos.",
+        "Deixar cheio só um botão, com Criar cadastro."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Hierarquia, espaço, contraste, botão e texto: cada conserto vem de uma semana. A cor em cada campo e a segunda fonte só criam **mais disputa**.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q47",
+      "code": "IHC-647",
+      "category": "Prática",
+      "concept": "Redesenho",
+      "interleaving": false,
+      "question": "Você trocou a cor, o texto, o espaço e a ordem dos campos de uma vez. No teste seguinte, todos terminaram o cadastro. O que dá para concluir?",
+      "options": [
+        "A nova cor resolveu, porque é o que as pessoas veem primeiro.",
+        "A tela melhorou, mas não dá para saber qual mudança ajudou.",
+        "A tela ficou pronta, e já dá para parar de testar com pessoas.",
+        "A ordem dos campos era o problema, porque estava no formulário."
+      ],
+      "answerIndex": 1,
+      "explanation": "Com quatro mudanças juntas, o resultado é das quatro. Se você precisa saber **o que** ajudou, mude uma coisa por vez, ou pergunte e observe onde a pessoa travava.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q48",
+      "code": "IHC-648",
+      "category": "Prática",
+      "concept": "Roteiro de tarefas",
+      "interleaving": false,
+      "question": "Você quer saber se as pessoas acham produtos na loja. Qual tarefa testa isso?",
+      "options": [
+        "Você quer começar a correr. Ache um tênis 40 por até R$ 300.",
+        "Clique na lupa, digite tênis e marque o filtro de tamanho 40.",
+        "Entre em Esportes, depois em Corrida, e escolha um tênis 40.",
+        "Olhe o filtro de tamanho e diga se ele é fácil de encontrar."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ela dá uma **situação** e um fim claro, e deixa o caminho com a pessoa. As que começam com Clique e Entre ensinam o caminho. A do filtro pede opinião e já conta que ele existe.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q49",
+      "code": "IHC-649",
+      "category": "Prática",
+      "concept": "Moderação",
+      "interleaving": false,
+      "question": "Neste trecho do teste, a resposta não ajuda em nada. O que perguntar no lugar?",
+      "visual": {
+        "type": "code",
+        "title": "Trecho da gravação",
+        "lang": "text",
+        "code": "Você:   Esse botão de pagar ficou fácil de achar, né?\nPessoa: É... ficou."
+      },
+      "options": [
+        "Você não achou esse botão difícil, achou?",
+        "Você prefere este botão ou o da tela antiga?",
+        "De 0 a 10, quanto este botão está bonito?",
+        "Me conta como foi chegar até o pagamento?"
+      ],
+      "answerIndex": 3,
+      "explanation": "O \"né?\" pede um **sim**, e a pessoa concorda por educação. A pergunta aberta traz uma história, com o ponto em que ela travou.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q50",
+      "code": "IHC-650",
+      "category": "Prática",
+      "concept": "Resultado do teste",
+      "interleaving": false,
+      "question": "Estas são as anotações do teste com três pessoas. O que consertar primeiro?",
+      "visual": {
+        "type": "code",
+        "title": "Anotações do teste",
+        "lang": "text",
+        "code": "              Ana     Beto    Cida\nachar tênis   ok      ok      ok\npôr carrinho  travou  ok      travou\npagar         ok      caiu*   ok\n\n* a internet caiu"
+      },
+      "options": [
+        "O pagamento, porque é a tarefa que mais importa numa loja.",
+        "A busca, porque foi a primeira tarefa que elas fizeram.",
+        "O carrinho, porque duas travaram no mesmo lugar da tela.",
+        "Nada por enquanto, porque três pessoas não provam nada."
+      ],
+      "answerIndex": 2,
+      "explanation": "O mesmo tropeço em **duas de três** já é um padrão. No pagamento, a falha foi da internet, e não da tela. Conserte o carrinho e teste de novo.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q51",
+      "code": "IHC-651",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Prática",
+      "concept": "Rodadas de teste",
+      "interleaving": false,
+      "question": "Avalie as duas frases sobre testar com pessoas.",
+      "assertions": {
+        "first": "Um teste com 15 pessoas ensina mais do que cinco testes com 3, com conserto entre eles.",
+        "second": "O teste é bom para achar problemas, mas não garante que o seu conserto funciona."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A primeira é **falsa**: nos testes pequenos, você conserta e confere a cada volta. A segunda é verdadeira, e é por isso que se testa de novo depois do conserto.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q52",
+      "code": "IHC-652",
+      "category": "Prática",
+      "concept": "Moderação",
+      "interleaving": false,
+      "question": "A pessoa para no meio da tarefa e fica em silêncio, olhando a tela. O que fazer?",
+      "options": [
+        "Mostrar o botão certo, para ela não ficar constrangida.",
+        "Esperar um pouco e perguntar o que ela está procurando.",
+        "Explicar como a tela funciona e passar para a próxima.",
+        "Contar que as outras pessoas também pararam nesse ponto."
+      ],
+      "answerIndex": 1,
+      "explanation": "O silêncio dá tempo para ela **pensar e falar**. Se não vier nada, pergunte o que ela procura. Explicar a tela apaga o problema que você veio ver: em casa, você não vai estar ao lado.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q53",
+      "code": "IHC-653",
+      "category": "Interleaving",
+      "concept": "Redesenho",
+      "interleaving": true,
+      "question": "No Linux, antes de editar um arquivo importante, você faz `cp nginx.conf nginx.conf.bak`. O que faz esse papel no redesenho?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "lang": "bash",
+        "code": "$ cp nginx.conf nginx.conf.bak\n$ nano nginx.conf"
+      },
+      "options": [
+        "Publicar logo a tela nova, para ver se alguém reclama.",
+        "Apagar a tela antiga, para ninguém da equipe se confundir.",
+        "Mostrar só a tela nova no teste, sem falar da antiga.",
+        "Guardar a tela antiga, para comparar e poder voltar atrás."
+      ],
+      "answerIndex": 3,
+      "explanation": "A cópia serve para duas coisas: **voltar**, se a mudança piorar, e **comparar** o antes com o depois. Sem o antes, sobra a impressão de que melhorou.",
+      "week": 6
+    },
+    {
+      "id": "ihc-m6-q54",
+      "code": "IHC-654",
+      "category": "Interleaving",
+      "concept": "Protótipo",
+      "interleaving": true,
+      "question": "Você ainda não programou a tela nova e tem uma tarde para testar com três pessoas. Pelo que viu no módulo 2, o que levar?",
+      "options": [
+        "Um protótipo simples, no papel ou de clicar, que cubra as três tarefas.",
+        "A lista das mudanças, para cada pessoa ler e dizer se concorda com elas.",
+        "A tela programada só pela metade, com um aviso nas partes que faltam.",
+        "Um protótipo com todas as telas do site e a cor final de cada detalhe."
+      ],
+      "answerIndex": 0,
+      "explanation": "Para achar problemas cedo, basta o protótipo **barato** que deixa a pessoa fazer as tarefas. A lista colhe opinião, e não uso. E o protótipo completo gasta a tarde antes do teste.",
+      "week": 6
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "O que é **hierarquia visual**?",
+      "back": "A ordem em que os olhos percorrem a tela: primeiro o principal, depois o apoio e o detalhe.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc01",
+      "week": 1
+    },
+    {
+      "front": "Quais são as quatro formas de dar destaque?",
+      "back": "**Tamanho**, **peso**, **cor** e **espaço em volta**.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc02",
+      "week": 1
+    },
+    {
+      "front": "Quantos níveis de hierarquia bastam numa tela?",
+      "back": "**Três**: principal, apoio e detalhe. Com muito mais que isso, o olho se perde.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc03",
+      "week": 1
+    },
+    {
+      "front": "Título em 20 e texto em 16. Qual é o problema?",
+      "back": "A diferença é pequena demais e parece engano. Aumente bem o título, ou mude também o **peso**.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc04",
+      "week": 1
+    },
+    {
+      "front": "Como fazer um texto **recuar** sem diminuir a letra?",
+      "back": "Tire o **peso** (de negrito para normal) ou clareie a cor, sem perder o contraste.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc05",
+      "week": 1
+    },
+    {
+      "front": "Como fazer o **teste do olho apertado**?",
+      "back": "Aperte os olhos até a tela borrar. Se o que sobra não é o mais importante, a hierarquia está errada.",
+      "tag": "Hierarquia visual",
+      "id": "ihc-m6-fc06",
+      "week": 1
+    },
+    {
+      "front": "O que é uma **escala de espaço**?",
+      "back": "Uma lista curta de medidas permitidas, como 4, 8, 12, 16, 24 e 40. Toda margem sai dela.",
+      "tag": "Espaço na tela",
+      "id": "ihc-m6-fc07",
+      "week": 1
+    },
+    {
+      "front": "Base **4** ou base **8**: qual é a certa?",
+      "back": "As duas. A de 4 dá mais opções, porque inclui o 4 e o 12.",
+      "tag": "Espaço na tela",
+      "id": "ihc-m6-fc08",
+      "week": 1
+    },
+    {
+      "front": "Qual espaço é maior: dentro do grupo ou entre os grupos?",
+      "back": "**Entre** os grupos. Se os dois forem iguais, a pessoa não vê grupo nenhum.",
+      "tag": "Espaço na tela",
+      "id": "ihc-m6-fc09",
+      "week": 1
+    },
+    {
+      "front": "Você achou `margin: 17px` no código. O que fazer?",
+      "back": "Trocar pelo valor vizinho da escala: **16**.",
+      "tag": "Espaço na tela",
+      "id": "ihc-m6-fc10",
+      "week": 1
+    },
+    {
+      "front": "Três ícones de ação estão colados. Qual é o risco?",
+      "back": "A pessoa clica no **errado**. Deixe uns 12 entre eles.",
+      "tag": "Espaço na tela",
+      "id": "ihc-m6-fc11",
+      "week": 1
+    },
+    {
+      "front": "O que é uma **escala tipográfica**?",
+      "back": "Um conjunto de estilos com **uso definido**: título, subtítulo, texto e legenda.",
+      "tag": "Escala de letra",
+      "id": "ihc-m6-fc12",
+      "week": 2
+    },
+    {
+      "front": "Com uma fonte só, o que variar para separar os textos?",
+      "back": "**Tamanho**, **peso**, **espaçamento** e **maiúsculas**.",
+      "tag": "Escala de letra",
+      "id": "ihc-m6-fc13",
+      "week": 2
+    },
+    {
+      "front": "Escala somada e escala multiplicada: qual é a diferença?",
+      "back": "Na somada, você soma 4 ou 8: 16, 24, 32. Na multiplicada, multiplica: 40, 60, 90.",
+      "tag": "Escala de letra",
+      "id": "ihc-m6-fc14",
+      "week": 2
+    },
+    {
+      "front": "Qual é o risco da escala **multiplicada** num site?",
+      "back": "Os títulos crescem rápido e ficam grandes demais perto do texto.",
+      "tag": "Escala de letra",
+      "id": "ihc-m6-fc15",
+      "week": 2
+    },
+    {
+      "front": "O que fazer com a escala no **celular**?",
+      "back": "Encolher junto: base menor ou multiplicador menor. O título do monitor não cabe.",
+      "tag": "Escala de letra",
+      "id": "ihc-m6-fc16",
+      "week": 2
+    },
+    {
+      "front": "Quantas letras por linha num texto longo?",
+      "back": "De **45 a 75**, contando os espaços.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc17",
+      "week": 2
+    },
+    {
+      "front": "O que quer dizer `max-width: 65ch`?",
+      "back": "A coluna para de crescer em cerca de **65 letras**. O `ch` é a largura do zero naquela fonte.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc18",
+      "week": 2
+    },
+    {
+      "front": "Por que a linha longa cansa?",
+      "back": "No fim dela, o olho não acha o começo da **linha de baixo**.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc19",
+      "week": 2
+    },
+    {
+      "front": "Linha mais larga pede altura de linha maior ou menor?",
+      "back": "**Maior**. O espaço ajuda o olho a voltar para a linha certa.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc20",
+      "week": 2
+    },
+    {
+      "front": "O que é a **altura do x**?",
+      "back": "A altura das letras minúsculas sem haste, como o x. Se ela é maior, a letra pequena fica mais fácil de ler.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc21",
+      "week": 2
+    },
+    {
+      "front": "Quando usar fonte **monoespaçada**?",
+      "back": "Em código e em colunas que precisam alinhar. Toda letra ocupa a mesma largura.",
+      "tag": "Leitura",
+      "id": "ihc-m6-fc22",
+      "week": 2
+    },
+    {
+      "front": "O que quer dizer **60, 30 e 10**?",
+      "back": "Base, apoio e destaque: três papéis de cor. São proporções de partida, e não uma conta exata.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc23",
+      "week": 3
+    },
+    {
+      "front": "Onde vai a cor de **destaque**?",
+      "back": "Na **ação** principal e no **estado**, como a aba aberta. Quanto mais rara, mais ela chama.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc24",
+      "week": 3
+    },
+    {
+      "front": "Todo ícone precisa de cor?",
+      "back": "Não. O ícone se reconhece pela **forma**. A cor fica para dizer um estado.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc25",
+      "week": 3
+    },
+    {
+      "front": "Que cor usar no **fundo** da página?",
+      "back": "Um cinza bem claro ou branco. Cor viva no fundo briga com o conteúdo.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc26",
+      "week": 3
+    },
+    {
+      "front": "Como deixar o cinza com a cara da marca?",
+      "back": "Misture nele uma **gota** da cor da marca.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc27",
+      "week": 3
+    },
+    {
+      "front": "Duas caixas, uma dentro da outra, cada uma com um fundo. O que tentar?",
+      "back": "Tirar o fundo e usar só uma **borda** fina.",
+      "tag": "Papéis da cor",
+      "id": "ihc-m6-fc28",
+      "week": 3
+    },
+    {
+      "front": "Por que o modo escuro **não é** o claro invertido?",
+      "back": "Porque as cores mudam de papel: borda e texto precisam ser escolhidos de novo. Texto em cinza-claro cansa menos que branco puro.",
+      "tag": "Contraste e estado",
+      "id": "ihc-m6-fc29",
+      "week": 3
+    },
+    {
+      "front": "Contraste mínimo: texto normal e texto grande",
+      "back": "**4,5 para 1** no texto normal e **3 para 1** no texto grande.",
+      "tag": "Contraste e estado",
+      "id": "ihc-m6-fc30",
+      "week": 3
+    },
+    {
+      "front": "O que é a regra \"nunca só a cor\"?",
+      "back": "Toda informação dada pela cor precisa de um **segundo sinal**: ícone, palavra, textura ou rótulo.",
+      "tag": "Contraste e estado",
+      "id": "ihc-m6-fc31",
+      "week": 3
+    },
+    {
+      "front": "Como fazer um gráfico que o daltônico entende?",
+      "back": "Escreva o nome **junto** da barra ou da linha, ou use texturas diferentes.",
+      "tag": "Contraste e estado",
+      "id": "ihc-m6-fc32",
+      "week": 3
+    },
+    {
+      "front": "A marca é roxa. De que cor é o botão que apaga?",
+      "back": "**Vermelho**, com a palavra Excluir. O roxo não avisa que a ação é perigosa.",
+      "tag": "Contraste e estado",
+      "id": "ihc-m6-fc33",
+      "week": 3
+    },
+    {
+      "front": "Botão **principal**, **secundário** e **link**: como cada um aparece?",
+      "back": "Principal: fundo cheio. Secundário: só contorno. Link: só o texto, com área de botão.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc34",
+      "week": 4
+    },
+    {
+      "front": "Quantos botões cheios por tela?",
+      "back": "**Um**, o da ação principal. Com dois, a pessoa precisa parar para escolher.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc35",
+      "week": 4
+    },
+    {
+      "front": "Quais são os **seis estados** de um botão?",
+      "back": "Normal, mouse em cima, **foco**, apertado, **carregando** e desligado.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc36",
+      "week": 4
+    },
+    {
+      "front": "Para que serve o estado de **foco**?",
+      "back": "Mostra onde está quem navega pelo **teclado**.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc37",
+      "week": 4
+    },
+    {
+      "front": "Por que o foco precisa de contorno, e não só de outra cor?",
+      "back": "Porque a mudança de cor passa despercebida para parte das pessoas.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc38",
+      "week": 4
+    },
+    {
+      "front": "A pessoa clicou três vezes e mandou três pedidos. O que faltou?",
+      "back": "O estado **carregando**, com o botão travado até a resposta chegar.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc39",
+      "week": 4
+    },
+    {
+      "front": "Por que não usar cinza-claro num botão ligado?",
+      "back": "Porque cinza-claro é a cara do **desligado**. A pessoa nem tenta.",
+      "tag": "Botões",
+      "id": "ihc-m6-fc40",
+      "week": 4
+    },
+    {
+      "front": "Qual é a diferença entre **rótulo** e **placeholder**?",
+      "back": "O rótulo fica em cima do campo e não some. O placeholder é o exemplo de dentro, e some ao digitar.",
+      "tag": "Formulários",
+      "id": "ihc-m6-fc41",
+      "week": 4
+    },
+    {
+      "front": "Para que serve a **máscara** de um campo?",
+      "back": "Mostra o formato certo enquanto a pessoa digita, como `(11) 91234-5678`.",
+      "tag": "Formulários",
+      "id": "ihc-m6-fc42",
+      "week": 4
+    },
+    {
+      "front": "Como decidir se um campo fica no formulário?",
+      "back": "Pergunte: preciso disso **agora**? Se dá para pedir depois, tire.",
+      "tag": "Formulários",
+      "id": "ihc-m6-fc43",
+      "week": 4
+    },
+    {
+      "front": "Em que ordem pôr os campos?",
+      "back": "O que combina fica junto: nome e sobrenome, e-mail e telefone.",
+      "tag": "Formulários",
+      "id": "ihc-m6-fc44",
+      "week": 4
+    },
+    {
+      "front": "Quais são as **duas partes** de uma mensagem de erro?",
+      "back": "**O que houve** e **como resolver**.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc45",
+      "week": 5
+    },
+    {
+      "front": "Por que não mostrar \"Erro 102\" para a pessoa?",
+      "back": "Porque o código não diz o que ela deve fazer. Ele serve para a equipe.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc46",
+      "week": 5
+    },
+    {
+      "front": "Se \"tente de novo\" não resolver, o que a mensagem deve ter?",
+      "back": "Um **segundo caminho**, como o contato do suporte.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc47",
+      "week": 5
+    },
+    {
+      "front": "No login, por que dizer só \"e-mail ou senha incorretos\"?",
+      "back": "Por **segurança**: dizer qual errou confirma que a conta existe.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc48",
+      "week": 5
+    },
+    {
+      "front": "Reescreva: \"Você esqueceu de preencher isto.\"",
+      "back": "\"Preencha este campo para continuar.\" Diz o **passo**, sem culpar.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc49",
+      "week": 5
+    },
+    {
+      "front": "Onde a brincadeira **não** cabe?",
+      "back": "Na hora do erro ou do prazo, como num pagamento que falhou.",
+      "tag": "Mensagens de erro",
+      "id": "ihc-m6-fc50",
+      "week": 5
+    },
+    {
+      "front": "Que palavra vai no botão?",
+      "back": "O **verbo** da ação, igual ao do título. Se a pergunta é \"Excluir?\", o botão é Excluir.",
+      "tag": "Botões e telas vazias",
+      "id": "ihc-m6-fc51",
+      "week": 5
+    },
+    {
+      "front": "Qual é o problema dos botões \"Fechar\" e \"OK\" juntos?",
+      "back": "Os dois fazem a **mesma coisa**. Troque o OK pela ação que resolve, como Tentar de novo.",
+      "tag": "Botões e telas vazias",
+      "id": "ihc-m6-fc52",
+      "week": 5
+    },
+    {
+      "front": "O que uma **tela vazia** precisa dizer?",
+      "back": "O que está acontecendo, por que e **o que fazer**.",
+      "tag": "Botões e telas vazias",
+      "id": "ihc-m6-fc53",
+      "week": 5
+    },
+    {
+      "front": "Cite três momentos em que a tela fica vazia.",
+      "back": "**Primeiro acesso**, **busca sem resultado** e **falta de internet**. Terminar tudo também esvazia a tela.",
+      "tag": "Botões e telas vazias",
+      "id": "ihc-m6-fc54",
+      "week": 5
+    },
+    {
+      "front": "Como achar as telas vazias do seu projeto?",
+      "back": "Siga o **caminho da pessoa** e pergunte em cada tela: e se ainda não houver nada aqui?",
+      "tag": "Botões e telas vazias",
+      "id": "ihc-m6-fc55",
+      "week": 5
+    },
+    {
+      "front": "Em que ordem mexer numa tela?",
+      "back": "Hierarquia, espaço, letra, cor, botões e texto. **Uma mudança por vez**.",
+      "tag": "Redesenho",
+      "id": "ihc-m6-fc56",
+      "week": 6
+    },
+    {
+      "front": "O que fazer **antes** de mudar a primeira coisa?",
+      "back": "Guardar uma **foto da tela antiga**, para comparar e poder voltar.",
+      "tag": "Redesenho",
+      "id": "ihc-m6-fc57",
+      "week": 6
+    },
+    {
+      "front": "Um título mistura três estilos. Como refazer?",
+      "back": "Um **título** e um **subtítulo**, cada um com um estilo só.",
+      "tag": "Redesenho",
+      "id": "ihc-m6-fc58",
+      "week": 6
+    },
+    {
+      "front": "Os itens estão espalhados pela tela. Qual é o conserto mais simples?",
+      "back": "**Alinhar** todos em uma coluna.",
+      "tag": "Redesenho",
+      "id": "ihc-m6-fc59",
+      "week": 6
+    },
+    {
+      "front": "O que entra no **roteiro** do teste?",
+      "back": "O objetivo, **três tarefas** e as perguntas do fim.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc60",
+      "week": 6
+    },
+    {
+      "front": "O que torna uma tarefa boa?",
+      "back": "Dá uma **situação** e um fim claro, sem dizer onde clicar.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc61",
+      "week": 6
+    },
+    {
+      "front": "Para que serve o **piloto**?",
+      "back": "Para achar os erros do **próprio teste**: tarefa confusa, protótipo quebrado, tempo curto.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc62",
+      "week": 6
+    },
+    {
+      "front": "A pessoa travou. Qual é a primeira coisa a fazer?",
+      "back": "**Nada**: fique quieto uns segundos. Depois pergunte o que ela procura.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc63",
+      "week": 6
+    },
+    {
+      "front": "Troque a pergunta: \"Esse botão é fácil?\"",
+      "back": "\"Me conta como foi essa parte.\" A pergunta aberta traz **história**, e não um sim.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc64",
+      "week": 6
+    },
+    {
+      "front": "Por que cinco testes de 3 valem mais que um de 15?",
+      "back": "Porque você **conserta e confere** entre um teste e outro.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc65",
+      "week": 6
+    },
+    {
+      "front": "Qual anotação fazer logo que a pessoa vai embora?",
+      "back": "Um resumo com quem assistiu: o que ela disse e onde travou. No dia seguinte, a memória já **falha**.",
+      "tag": "Teste com três pessoas",
+      "id": "ihc-m6-fc66",
+      "week": 6
+    }
+  ]
+}

@@ -18,7 +18,8 @@
         "O modelo de compatibilidade funcional, voltado à padronização de fluxos entre diferentes sistemas operacionais móveis."
       ],
       "answerIndex": 2,
-      "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha."
+      "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha.",
+      "week": 1
     },
     {
       "id": "ihc-m3-q02",
@@ -41,7 +42,8 @@
         "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
         "alt": "Slide: aceitabilidade social e prática. A prática trata de confiabilidade, compatibilidade, utilidade e usabilidade. Ao lado, a foto de uma porta giratória de banco.",
         "caption": "Decomposição entre Aceitabilidade Social e Aceitabilidade Prática (Utilidade + Usabilidade)."
-      }
+      },
+      "week": 3
     },
     {
       "id": "ihc-m3-q03",
@@ -57,7 +59,8 @@
         "Utilidade abrange os requisitos não funcionais de desempenho; usabilidade restringe-se à prevenção de erros de digitação."
       ],
       "answerIndex": 1,
-      "explanation": "Não adianta uma interface fácil de clicar se falta a função que resolve o problema (baixa Utilidade), nem ter todas as funções se ninguém consegue operá-las (baixa Usabilidade)."
+      "explanation": "Não adianta uma interface fácil de clicar se falta a função que resolve o problema (baixa Utilidade), nem ter todas as funções se ninguém consegue operá-las (baixa Usabilidade).",
+      "week": 3
     },
     {
       "id": "ihc-m3-q04",
@@ -79,7 +82,8 @@
         "preset": "wcag-contrast-audit",
         "title": "Auditoria Visual de Razão de Contraste WCAG (AA vs. AAA)",
         "caption": "Compare a legibilidade e aprovação de #999, #767676 e #595959 sobre fundo branco."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m3-q05",
@@ -95,7 +99,8 @@
         "Resulta em 0,15 erros por minuto; validadores de contraste exigem logs de servidor acoplados para aferir essa proporção."
       ],
       "answerIndex": 0,
-      "explanation": "X = 15 / 50 = 0,3 erros por minuto. Métricas de Qualidade em Uso exigem observar execução real de tarefas, algo fora do alcance de analisadores estáticos de DOM."
+      "explanation": "X = 15 / 50 = 0,3 erros por minuto. Métricas de Qualidade em Uso exigem observar execução real de tarefas, algo fora do alcance de analisadores estáticos de DOM.",
+      "week": 1
     },
     {
       "id": "ihc-m3-q06",
@@ -111,7 +116,8 @@
         "Priorizando exclusivamente a facilidade de aprendizado inicial, já que a eficiência converge naturalmente com a prática."
       ],
       "answerIndex": 2,
-      "explanation": "Progressive Disclosure protege o novato da sobrecarga inicial, enquanto atalhos e paletas de comando entregam velocidade máxima ao especialista."
+      "explanation": "Progressive Disclosure protege o novato da sobrecarga inicial, enquanto atalhos e paletas de comando entregam velocidade máxima ao especialista.",
+      "week": 3
     },
     {
       "id": "ihc-m3-q07",
@@ -127,7 +133,8 @@
         "Sua melhor tentativa inicial raramente basta e interfaces densas favorecem a memorização espacial em usos esporádicos."
       ],
       "answerIndex": 1,
-      "explanation": "Cada item extra compete pela atenção visual de todos os elementos importantes ('Menos é mais'), e usuários querem concluir sua tarefa, não estudar manuais ('Help não ajuda')."
+      "explanation": "Cada item extra compete pela atenção visual de todos os elementos importantes ('Menos é mais'), e usuários querem concluir sua tarefa, não estudar manuais ('Help não ajuda').",
+      "week": 3
     },
     {
       "id": "ihc-m3-q08",
@@ -143,7 +150,8 @@
         "A conformidade legal exige exclusivamente testes presenciais em laboratório homologado, descartando varreduras de código."
       ],
       "answerIndex": 0,
-      "explanation": "Presença de atributo não significa qualidade semântica: validar navegação real por teclado e compreensão com leitor de tela (NVDA/VoiceOver) exige inspeção humana."
+      "explanation": "Presença de atributo não significa qualidade semântica: validar navegação real por teclado e compreensão com leitor de tela (NVDA/VoiceOver) exige inspeção humana.",
+      "week": 2
     },
     {
       "id": "ihc-m3-q09",
@@ -159,7 +167,8 @@
         "O primeiro abre o golfo da execução por falta de significante; o segundo abre o da avaliação por diagnóstico indecifrável."
       ],
       "answerIndex": 3,
-      "explanation": "Sem pista visual na fenda, o usuário não sabe como agir (Execução); com código hexadecimal críptico, não consegue interpretar o que ocorreu nem como recuperar (Avaliação)."
+      "explanation": "Sem pista visual na fenda, o usuário não sabe como agir (Execução); com código hexadecimal críptico, não consegue interpretar o que ocorreu nem como recuperar (Avaliação).",
+      "week": 3
     },
     {
       "id": "ihc-m3-q10",
@@ -175,7 +184,8 @@
         "Testes preliminares focam na velocidade motora fina, antecipando gargalos de renderização gráfica das folhas de estilo."
       ],
       "answerIndex": 2,
-      "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia."
+      "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia.",
+      "week": 2
     },
     {
       "id": "ihc-m3-q11",
@@ -204,7 +214,8 @@
         1,
         2
       ],
-      "explanation": "O trecho quebra 3 pilares **POUR** simultaneamente:\n- **Operável / Robusto:** `<div onclick>` não recebe foco via `Tab`, não dispara com `Enter`/`Espaço` e não anuncia `role=\"button\"` (use `<button type=\"submit\">`).\n- **Perceptível:** `#999` em `#FFF` dá **2.85:1** (< 4.5:1 AA) e erro apenas por borda vermelha viola WCAG 1.4.1.\n- **Compreensível / Robusto:** `<input>` sem `<label for>` vinculado deixa o usuário de leitor de tela sem contexto ao focar o campo."
+      "explanation": "O trecho quebra 3 pilares **POUR** simultaneamente:\n- **Operável / Robusto:** `<div onclick>` não recebe foco via `Tab`, não dispara com `Enter`/`Espaço` e não anuncia `role=\"button\"` (use `<button type=\"submit\">`).\n- **Perceptível:** `#999` em `#FFF` dá **2.85:1** (< 4.5:1 AA) e erro apenas por borda vermelha viola WCAG 1.4.1.\n- **Compreensível / Robusto:** `<input>` sem `<label for>` vinculado deixa o usuário de leitor de tela sem contexto ao focar o campo.",
+      "week": 2
     },
     {
       "id": "ihc-m3-q12",
@@ -227,7 +238,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "Ambas são verdadeiras e a II justifica perfeitamente a I: testes automáticos são indispensáveis como filtro rápido, mas precisam ser complementados por inspeção manual por teclado e leitores de tela reais (NVDA/VoiceOver)."
+      "explanation": "Ambas são verdadeiras e a II justifica perfeitamente a I: testes automáticos são indispensáveis como filtro rápido, mas precisam ser complementados por inspeção manual por teclado e leitores de tela reais (NVDA/VoiceOver).",
+      "week": 2
     },
     {
       "id": "ihc-m3-q13",
@@ -273,7 +285,328 @@
         "Nenhuma conclusão é válida, visto que eficácia e taxa de erros não fazem parte das dimensões previstas na ISO 9241-11."
       ],
       "answerIndex": 0,
-      "explanation": "Não existe eficiência real sem eficácia: concluir errado em 42 segundos (58% de sucesso na Versão A) fracassa no objetivo do usuário. A **Versão B (92% de conclusão e apenas 2 erros)** atinge a meta com folga."
+      "explanation": "Não existe eficiência real sem eficácia: concluir errado em 42 segundos (58% de sucesso na Versão A) fracassa no objetivo do usuário. A **Versão B (92% de conclusão e apenas 2 erros)** atinge a meta com folga.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q14",
+      "code": "IHC-314",
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Qual critério de qualidade fala de passar ao usuário a **lógica que o projetista pensou**?",
+      "options": [
+        "A acessibilidade, que permite o acesso de todas as pessoas.",
+        "A comunicabilidade, que mostra como o sistema foi pensado.",
+        "A experiência do usuário, que envolve emoção e sentimento.",
+        "A usabilidade, que trata do aprendizado e do uso sem peso."
+      ],
+      "answerIndex": 1,
+      "explanation": "A **comunicabilidade** trata a tela como uma mensagem de quem projetou para quem usa. Se a mensagem chega, a pessoa entende para que serve cada parte.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q15",
+      "code": "IHC-315",
+      "category": "Aplicacao",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "scenario": "Versão 1: 12 erros em 60 tarefas. Versão 2: 9 erros em 30 tarefas.",
+      "question": "Qual versão tem a **menor** frequência de erros?",
+      "options": [
+        "A versão 2, porque teve 9 erros, e 9 é menor do que 12.",
+        "As duas empatam, porque os erros caíram junto com as tarefas.",
+        "A versão 1, porque dá 0,2 erro por tarefa, contra 0,3 da outra.",
+        "Não dá para saber, porque falta medir quanto cada pessoa gostou."
+      ],
+      "answerIndex": 2,
+      "explanation": "A conta é **erros divididos por tarefas**: 12 ÷ 60 = 0,2 e 9 ÷ 30 = 0,3. Comparar só o total de erros engana, porque a versão 2 foi usada metade das vezes.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q16",
+      "code": "IHC-316",
+      "category": "Aplicacao",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Nas duas versões, todas as pessoas terminam a compra sem erro. Na antiga, levam 6 minutos. Na nova, 2. O que melhorou?",
+      "options": [
+        "A eficiência, porque o mesmo resultado custa menos tempo.",
+        "A eficácia, porque agora mais pessoas terminam a compra.",
+        "A satisfação, porque fazer depressa é sempre mais gostoso.",
+        "A liberdade de risco, porque errar ficou menos perigoso."
+      ],
+      "answerIndex": 0,
+      "explanation": "**Eficácia** é conseguir, e isso já era igual. **Eficiência** é quanto se gasta para conseguir. A satisfação só se sabe perguntando.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q17",
+      "code": "IHC-317",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Quais destas situações falam de **qualidade em uso**? Marque todas.",
+      "options": [
+        "A enfermeira registra a dose certa logo na primeira vez.",
+        "O código está dividido em partes que são fáceis de mudar.",
+        "O aplicativo pede confirmação antes de um Pix muito alto.",
+        "O mapa continua servindo quando a internet do celular cai."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "A primeira é **eficácia**, a terceira é **liberdade de risco** e a quarta é **cobertura de contexto**. Código bem dividido é qualidade do **produto**: quem usa nem percebe.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q18",
+      "code": "IHC-318",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre qualidade de software:",
+      "assertions": {
+        "first": "Um sistema pode fazer **tudo o que foi pedido** no documento e ainda ter pouca qualidade.",
+        "second": "A definição de qualidade inclui também as necessidades **implícitas**, que ninguém chegou a dizer."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a segunda explica a primeira. O que não foi dito, como \"eu leio isso no celular, na rua\", também conta. Por isso a equipe observa e entrevista.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q19",
+      "code": "IHC-319",
+      "category": "Interleaving",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": true,
+      "question": "Uma imagem Docker faz o site rodar igual no notebook e no servidor. O que isso garante para quem usa o site?",
+      "options": [
+        "Garante a qualidade em uso, porque o contexto passa a ser sempre o mesmo.",
+        "Garante a satisfação, porque todas as pessoas passam a ver a mesma tela.",
+        "Garante a eficácia, porque um programa que roda sempre termina a tarefa.",
+        "Garante só que o sistema rode. Se a pessoa consegue usar, é outra medida."
+      ],
+      "answerIndex": 3,
+      "explanation": "Rodar igual em qualquer máquina é qualidade do **produto**. O contexto da norma é outro: a pessoa, a tarefa e o lugar dela. Isso nenhum contêiner resolve, é preciso medir com gente.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q20",
+      "code": "IHC-320",
+      "category": "Interleaving",
+      "concept": "Pesquisa com Usuarios",
+      "interleaving": true,
+      "question": "No módulo 2, o questionário ajudou a descobrir do que as pessoas precisavam. Com o sistema pronto, para que mais ele serve?",
+      "options": [
+        "Para trocar o teste com pessoas, já que as respostas dizem onde elas erram.",
+        "Para medir a satisfação, com perguntas que pedem nota numa mesma escala.",
+        "Para medir a eficácia, já que cada pessoa conta quantas tarefas terminou.",
+        "Para cumprir a LGPD, já que responder vale como aceite do uso dos dados."
+      ],
+      "answerIndex": 1,
+      "explanation": "A mesma ferramenta volta em outra hora. Perguntas com **escala** viram uma média de satisfação. Mas o que a pessoa conta não é o que ela faz: erro e tempo se medem **olhando**.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m3-q21",
+      "code": "IHC-321",
+      "category": "Conceitual",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "A WCAG é organizada em camadas. Qual ordem vai do mais geral ao mais concreto?",
+      "options": [
+        "Diretrizes, princípios, técnicas, critérios de sucesso.",
+        "Princípios, critérios de sucesso, técnicas, diretrizes.",
+        "Critérios de sucesso, diretrizes, princípios, técnicas.",
+        "Princípios, diretrizes, critérios de sucesso, técnicas."
+      ],
+      "answerIndex": 3,
+      "explanation": "O **princípio** é a ideia (perceptível). A **diretriz** dá o objetivo (texto alternativo). O **critério** é o que se testa. A **técnica** diz como fazer no código.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m3-q22",
+      "code": "IHC-322",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Quais destas situações são barreiras, no sentido da lei que a aula mostra? Marque todas.",
+      "options": [
+        "Um formulário que só aceita ser preenchido com o mouse.",
+        "Um atendente que se nega a escrever para quem não ouve.",
+        "Um site que deixa a pessoa aumentar o tamanho da letra.",
+        "Um vídeo de instruções que só explica as coisas falando."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Barreira é tudo que **limita ou impede a participação** da pessoa, e a lei inclui a **atitude** de quem atende. Aumentar a letra faz o contrário: abre a porta.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m3-q23",
+      "code": "IHC-323",
+      "category": "Aplicacao",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Um órgão pede que o site atenda ao nível **AA** da WCAG. O que a equipe precisa cumprir?",
+      "options": [
+        "Só os critérios AA, porque os do nível A valem para sites simples.",
+        "Os critérios A e AA, porque cada nível também cobra o anterior.",
+        "Os critérios A, AA e AAA, porque a WCAG não aceita nota parcial.",
+        "Dois critérios à escolha da equipe, porque são duas letras A."
+      ],
+      "answerIndex": 1,
+      "explanation": "Os níveis se somam: **A** é o mínimo, **AA** é o intermediário e **AAA** é o maior. Quem promete AA cumpre o A junto.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m3-q24",
+      "code": "IHC-324",
+      "category": "Aplicacao",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "Você fez um aplicativo de Android e quer uma primeira checagem automática. Qual ferramenta da aula combina, e o que ela olha?",
+      "options": [
+        "O scanner do Google: rótulos, área de toque e contraste do texto.",
+        "O AccessMonitor: rótulos, área de toque e contraste do aplicativo.",
+        "O scanner do Google: todos os critérios da WCAG, do A até o AAA.",
+        "O AccessMonitor: a ordem do teclado e o sentido de cada descrição."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **AccessMonitor** avalia páginas da web pela WCAG. O **scanner do Google** avalia aplicativos. A aula avisa que ele cobre mais a visão e o movimento, então é só o começo.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m3-q25",
+      "code": "IHC-325",
+      "category": "Interleaving",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": true,
+      "question": "Um script do Linux escreve \"backup terminado\" em verde quando dá certo e em vermelho quando falha, com o **mesmo texto**. Qual é o problema?",
+      "options": [
+        "Nenhum, porque verde e vermelho são cores que todo mundo já conhece.",
+        "O terminal não mostra cores, então as duas mensagens saem em branco.",
+        "Só a cor diz o que houve, e parte das pessoas não separa verde de vermelho.",
+        "O texto é curto demais, e a WCAG pede uma frase completa em cada aviso."
+      ],
+      "answerIndex": 2,
+      "explanation": "É o caso do **semáforo**, do módulo 1: quem é daltônico se guia pela posição da luz. No texto não há posição, então é preciso escrever: \"Falhou: disco cheio\". A cor ajuda, mas não pode ser a única pista.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m3-q26",
+      "code": "IHC-326",
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Para medir a **eficiência** de um sistema, Nielsen manda observar qual grupo?",
+      "options": [
+        "Quem nunca viu o sistema, na primeira meia hora de uso.",
+        "Quem já aprendeu a usar, em tarefas do seu dia a dia.",
+        "Quem projetou o sistema, porque conhece todas as telas.",
+        "Quem parou de usar há meses e agora precisa voltar a ele."
+      ],
+      "answerIndex": 1,
+      "explanation": "Eficiência é o ritmo **depois de aprender**. Com quem nunca viu, você mede a **aprendizagem**. Com quem volta depois de meses, mede se é fácil **relembrar**.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m3-q27",
+      "code": "IHC-327",
+      "category": "Aplicacao",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "scenario": "Um prédio instalou uma entrada por reconhecimento facial. Quem usa acha fácil e agradável. Mesmo assim, os moradores fazem um abaixo-assinado contra guardar o rosto das visitas.",
+      "question": "O que essa situação mostra?",
+      "options": [
+        "Eficiência alta e utilidade baixa, porque a porta já abria com a chave.",
+        "Utilidade alta e satisfação baixa, porque os moradores reclamam dela.",
+        "Satisfação baixa e eficácia alta, porque o rosto é sempre reconhecido.",
+        "Satisfação alta e aceitação social baixa, porque são coisas diferentes."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quem usa gosta: isso é **satisfação**, a opinião de cada um. O grupo não quer conviver com aquilo: isso é **aceitabilidade social**. A aula pede para não confundir as duas.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m3-q28",
+      "code": "IHC-328",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre ouvir quem usa:",
+      "assertions": {
+        "first": "Como o usuário está sempre certo, a equipe deve construir **exatamente o que ele pedir**.",
+        "second": "As pessoas **nem sempre sabem do que precisam**, principalmente quando o produto é novo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A primeira é falsa. Quando a pessoa tem dificuldade, ela está certa: o problema existe. Mas o **pedido** pode não ser a melhor solução. Ouça o problema e teste a ideia.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m3-q29",
+      "code": "IHC-329",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Quais destes são **aceleradores**, feitos para quem repete a tarefa todo dia? Marque todos.",
+      "options": [
+        "Uma tecla de função que abre a tela de vendas.",
+        "Uma abreviação que se expande no texto inteiro.",
+        "Um passeio guiado que explica cada parte da tela.",
+        "Um atalho de teclado para salvar o documento."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Acelerador **encurta o caminho** de quem já sabe. O passeio guiado serve para aprender. Se aparecer toda vez, ainda atrasa quem tem experiência.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m3-q30",
+      "code": "IHC-330",
+      "category": "Interleaving",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": true,
+      "question": "No terminal, `du -sh * | sort -h` mostra num instante o que ocupa mais espaço. Quem usa uma vez por ano nunca lembra o comando. O que a aula 12 diz desse caso?",
+      "options": [
+        "O comando tem pouca utilidade, porque quase ninguém lembra como se escreve.",
+        "O comando tem boa usabilidade, porque eficiência vale mais que os outros quatro.",
+        "Ganhou em eficiência e perdeu em memorização. Decide-se por quem usa mais.",
+        "Falta um botão de ajuda, porque a ajuda resolve o que é difícil de lembrar."
+      ],
+      "answerIndex": 2,
+      "explanation": "É difícil ser bom em **todos os atributos** ao mesmo tempo. O caminho é saber quem é o usuário principal: quem cuida de servidor quer velocidade, quem entra uma vez por ano quer um menu.",
+      "week": 3
     }
   ],
   "flashcards": [
@@ -281,49 +614,57 @@
       "front": "Qual norma internacional substituiu a ISO/IEC 9126 para modelos de qualidade de software?",
       "back": "ISO/IEC 25010 (série SQuaRE).",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
-      "id": "ihc-m3-fc01"
+      "id": "ihc-m3-fc01",
+      "week": 1
     },
     {
       "front": "Quais são os dois modelos principais definidos pela família ISO/IEC 25000 (SQuaRE) para qualidade de produto?",
       "back": "Modelo de Qualidade do Produto e Modelo de Qualidade em Uso.",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
-      "id": "ihc-m3-fc02"
+      "id": "ihc-m3-fc02",
+      "week": 1
     },
     {
       "front": "Quais são as 5 características do Modelo de Qualidade em Uso na ISO/IEC 25010?",
-      "back": "1. Eficácia (*Effectiveness*)\n2. Eficiência (*Efficiency*)\n3. Satisfação (*Satisfaction*: Usefulness, Trust, Pleasure, Comfort)\n4. Mitigação / Liberdade de risco (*Freedom from risk*)\n5. Cobertura de contexto (*Context coverage*: Context completeness, Flexibility)",
+      "back": "1. **Eficácia**: consegue terminar\n2. **Eficiência**: gasta pouco para isso\n3. **Satisfação**: gosta de usar\n4. **Liberdade de risco**: não causa prejuízo\n5. **Cobertura de contexto**: serve em lugares e situações diferentes",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
-      "id": "ihc-m3-fc03"
+      "id": "ihc-m3-fc03",
+      "week": 1
     },
     {
-      "front": "Na ISO/IEC 25010, a Usabilidade é definida como um subconjunto da [ ... ] composto por [ ... ].",
-      "back": "Na ISO/IEC 25010, a Usabilidade é definida como um subconjunto da Qualidade em Uso composto por eficácia, eficiência e satisfação.  (Chave: Qualidade em Uso, eficácia, eficiência e satisfação)",
+      "front": "Quais três características da qualidade em uso formam a **usabilidade**, na ISO/IEC 25010?",
+      "back": "**Eficácia, eficiência e satisfação.** Risco e contexto fazem parte da qualidade em uso, mas ficam fora desse trio.",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
-      "id": "ihc-m3-fc04"
+      "id": "ihc-m3-fc04",
+      "week": 1
     },
     {
       "front": "Na divisão de medição ISO 2502n, como é calculada e interpretada a métrica de Frequência de Erros?",
       "back": "$$X = \\frac{A}{T}$$\nOnde $A$ = número de erros feitos pelo usuário e $T$ = tempo ou número de tarefas executadas ($X \\ge 0$, quanto mais próximo de $0$, melhor).",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
-      "id": "ihc-m3-fc05"
+      "id": "ihc-m3-fc05",
+      "week": 1
     },
     {
       "front": "Durante a interação, quais são as 3 capacidades humanas que ficam comprometidas quando há uma barreira na interface?",
       "back": "Habilidade motora (entrada), sentidos e percepção (saída) e capacidade cognitiva (interpretação/raciocínio).",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc06"
+      "id": "ihc-m3-fc06",
+      "week": 2
     },
     {
       "front": "Quais são os 4 princípios fundamentais (POUR) da WCAG?",
       "back": "Perceptível, Operável, Compreensível e Robusto.",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc07"
+      "id": "ihc-m3-fc07",
+      "week": 2
     },
     {
       "front": "Quais são os 3 níveis de conformidade testáveis dos critérios de sucesso da WCAG?",
       "back": "Nível A (mínimo), Nível AA (padrão de mercado/legal) e Nível AAA (máximo).",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc08"
+      "id": "ihc-m3-fc08",
+      "week": 2
     },
     {
       "front": "Razão de contraste mínima na WCAG Nível AA para texto normal vs. texto grande",
@@ -335,29 +676,33 @@
         "preset": "wcag-contrast-audit",
         "title": "Referência Visual de Contraste WCAG"
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 2
     },
     {
       "front": "Razão de contraste mínima na WCAG Nível AAA para texto normal vs. texto grande",
       "back": "Texto normal: **7.0:1** · Texto grande: **4.5:1**.",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc10"
+      "id": "ihc-m3-fc10",
+      "week": 2
     },
     {
       "front": "Qual a principal limitação apontada na Aula 11 para o Google Accessibility Scanner em aplicativos móveis?",
       "back": "Foca principalmente deficiências visuais e motoras (rótulos, área de toque, itens clicáveis e contraste), não cobrindo adequadamente perfis cognitivos/auditivos nem validação semântica humana.",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc11"
+      "id": "ihc-m3-fc11",
+      "week": 2
     },
     {
       "front": "Cite 3 leitores de tela apresentados na Aula 11 para usuários com deficiência visual.",
       "back": "NVDA, JAWS, Virtual Vision, Orca ou DosVox.",
       "tag": "Acessibilidade & WCAG POUR (Aula 11)",
-      "id": "ihc-m3-fc12"
+      "id": "ihc-m3-fc12",
+      "week": 2
     },
     {
-      "front": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina [ ... ] e [ ... ].",
-      "back": "Na Árvore de Aceitabilidade de Jakob Nielsen, a Aceitabilidade Geral do Sistema combina Aceitabilidade Social e Aceitabilidade Prática.  (Chave: Aceitabilidade Social, Aceitabilidade Prática)",
+      "front": "Quais são os dois lados da **aceitabilidade** de um sistema, para Nielsen?",
+      "back": "**Social**: as pessoas aceitam conviver com ele.\n**Prática**: custa pouco, é confiável, é compatível, é útil e dá para usar.",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
       "id": "ihc-m3-fc13",
       "visual": {
@@ -366,37 +711,148 @@
         "src": "./assets/ihc/aula12-aceitabilidade-nielsen.webp",
         "alt": "Slide: aceitabilidade social e prática. A prática trata de confiabilidade, compatibilidade, utilidade e usabilidade. Ao lado, a foto de uma porta giratória de banco."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 3
     },
     {
       "front": "Utilidade (*Utility*) vs. Usabilidade (*Usability*)",
       "back": "Utilidade verifica se o sistema possui as funções necessárias (requisitos funcionais); Usabilidade verifica quão bem o usuário consegue operar essas funções. Juntas formam *Usefulness*.",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc14"
+      "id": "ihc-m3-fc14",
+      "week": 3
     },
     {
       "front": "Quais são os 5 atributos de Usabilidade definidos por Jakob Nielsen?",
       "back": "1. Facilidade de aprendizagem (*Learnability*)\n2. Eficiência (*Efficiency*)\n3. Facilidade de relembrar (*Memorability*)\n4. Baixa taxa de erros (*Low error rate* + fácil recuperação)\n5. Satisfação subjetiva (*Subjective satisfaction*)",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc15"
+      "id": "ihc-m3-fc15",
+      "week": 3
     },
     {
       "front": "Qual atributo de usabilidade de Nielsen é especialmente crítico para usuários casuais (ex.: sistema de Imposto de Renda usado uma vez por ano)?",
       "back": "Facilidade de relembrar (*Memorability*) — o usuário precisa retomar o uso sem reaprender tudo do zero.",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc16"
+      "id": "ihc-m3-fc16",
+      "week": 3
     },
     {
-      "front": "Na definição da ISO 9241-11, Usabilidade é o grau em que um produto pode ser usado por [ ... ] para atingir [ ... ] com eficácia, eficiência e satisfação em um [ ... ].",
-      "back": "Na definição da ISO 9241-11, Usabilidade é o grau em que um produto pode ser usado por usuários específicos para atingir objetivos específicos com eficácia, eficiência e satisfação em um contexto de uso específico.  (Chave: usuários específicos, objetivos específicos, contexto de uso específico)",
+      "front": "Na definição da ISO, o que precisa estar **especificado** antes de medir a usabilidade?",
+      "back": "**Quem** usa, **para que** usa e **em que contexto**. Um sistema não é fácil no geral: é fácil para alguém, numa tarefa, num lugar.",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc17"
+      "id": "ihc-m3-fc17",
+      "week": 3
     },
     {
       "front": "Qual é o trade-off clássico entre novatos e usuários experientes citado na Aula 12?",
       "back": "Tutoriais e guias aumentam a *Learnability* para novatos, mas reduzem a *Eficiência* de experientes; muitos atalhos aceleram experientes, mas prejudicam a *Memorability* de usuários ocasionais.",
       "tag": "Aceitabilidade & Usabilidade (Aula 12)",
-      "id": "ihc-m3-fc18"
+      "id": "ihc-m3-fc18",
+      "week": 3
+    },
+    {
+      "front": "Eficácia ou eficiência: qual vem primeiro, e por quê?",
+      "back": "**Eficácia**: conseguir. **Eficiência**: conseguir gastando pouco. Terminar rápido com o resultado errado não vale nada, então a eficácia vem primeiro.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc19",
+      "week": 1
+    },
+    {
+      "front": "O que são necessidades **implícitas** na definição de qualidade?",
+      "back": "As que a pessoa **não disse**, mas espera. Ninguém pede \"que não perca o que eu digitei\", e todo mundo reclama quando perde.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc20",
+      "week": 1
+    },
+    {
+      "front": "Qualidade do **produto** × qualidade **em uso**",
+      "back": "**Produto**: como o sistema foi feito, com ou sem alguém usando.\n**Em uso**: o que acontece quando uma pessoa tenta cumprir a tarefa dela.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc21",
+      "week": 1
+    },
+    {
+      "front": "O que a **cobertura de contexto** pergunta?",
+      "back": "Se o sistema continua bom em **outras situações**: na rua, com pressa, com uma mão só. Vale para os contextos previstos e para os que ninguém previu.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc22",
+      "week": 1
+    },
+    {
+      "front": "O que é **comunicabilidade**?",
+      "back": "A capacidade de a interface **contar ao usuário a lógica** que o projetista pensou.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc23",
+      "week": 1
+    },
+    {
+      "front": "Como transformar **satisfação** em número?",
+      "back": "Com um questionário em que a pessoa dá **nota numa escala**, por exemplo de 1 a 5. Junte as respostas de muita gente e tire a média.",
+      "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
+      "id": "ihc-m3-fc24",
+      "week": 1
+    },
+    {
+      "front": "O que é **design universal**?",
+      "back": "Projetar para que **todos** possam usar, na maior extensão possível, sem precisar de uma versão separada.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc25",
+      "week": 2
+    },
+    {
+      "front": "Para que serve o **texto alternativo** de uma imagem?",
+      "back": "Para o conteúdo virar **fala ou braille**. Ele diz o que a imagem informa, e não o nome do arquivo.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc26",
+      "week": 2
+    },
+    {
+      "front": "Técnica **suficiente** × técnica **consultiva** na WCAG",
+      "back": "**Suficiente**: basta para cumprir um critério, como marcar no código que o campo é obrigatório.\n**Consultiva**: vai além do que o critério exige.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc27",
+      "week": 2
+    },
+    {
+      "front": "Que diretriz da WCAG falha quando uma função só existe no mouse?",
+      "back": "A **2.1, teclado acessível**. Tudo o que o sistema faz precisa funcionar também pelo teclado.",
+      "tag": "Acessibilidade & WCAG POUR (Aula 11)",
+      "id": "ihc-m3-fc28",
+      "week": 2
+    },
+    {
+      "front": "Por que o designer não pode testar a tela só com ele mesmo?",
+      "back": "Porque **designer não é usuário**. Ele já sabe onde tudo está, e a mensagem que parece clara para ele pode não ser para mais ninguém.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc29",
+      "week": 3
+    },
+    {
+      "front": "O que fazer quando um botão de **ajuda** parece a solução?",
+      "back": "Consertar a tela primeiro. A ajuda **não desculpa um design ruim**: o melhor é a pessoa conseguir sem abrir a ajuda.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc30",
+      "week": 3
+    },
+    {
+      "front": "**Satisfação** × **aceitabilidade social**",
+      "back": "**Satisfação**: a pessoa gosta de usar.\n**Aceitabilidade social**: o grupo aceita que aquilo exista. A porta giratória do banco protege, e pouca gente a aceita bem.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc31",
+      "week": 3
+    },
+    {
+      "front": "Que três experiências do usuário ajudam a projetar a tela?",
+      "back": "1. Com **este sistema**\n2. Com **computadores** em geral\n3. Com o **assunto**, que traz os termos da área",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc32",
+      "week": 3
+    },
+    {
+      "front": "Deixar cada um **configurar tudo** resolve a diferença entre as pessoas?",
+      "back": "Não. Configurar dá trabalho e pode deixar a tela **sem coerência**. Escolher bem o padrão continua sendo tarefa de quem projeta.",
+      "tag": "Aceitabilidade & Usabilidade (Aula 12)",
+      "id": "ihc-m3-fc33",
+      "week": 3
     }
   ]
 }

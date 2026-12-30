@@ -1,4 +1,18 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: interface e história",
+      "detail": "O que é interface, o que é interação e como as telas mudaram. Aulas 1 e 2"
+    },
+    {
+      "title": "Semana 2: o que a pessoa vê",
+      "detail": "Qualidade, sinais do que dá para fazer e como o olho agrupa. Aulas 3 e 4"
+    },
+    {
+      "title": "Semana 3: memória, movimento e golfos",
+      "detail": "O que cabe na cabeça, o clique e os passos de uma ação. Aula 5"
+    }
+  ],
   "topics": [
     {
       "title": "Interface e interação",
@@ -23,7 +37,8 @@
           "text": "O mesmo programa precisa de outro desenho quando quem usa está de luvas e com pressa.",
           "from": "1@7:36"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Do cartão perfurado ao toque",
@@ -50,7 +65,8 @@
           "title": "Atalho Ctrl+P",
           "text": "Quem já decorou o comando vai mais rápido por ele que pelo menu. Os dois jeitos convivem."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Affordance e significante",
@@ -82,7 +98,8 @@
           "text": "Não dá para saber qual lado abre. Você acaba tentando os dois.",
           "from": "3@10:30"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Percepção e agrupamento",
@@ -113,7 +130,8 @@
           "text": "Só o nome no rótulo muda, e no banho ninguém lê. Um em pé e outro com a tampa para baixo resolve.",
           "from": "3@11:14"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Memória e carga cognitiva",
@@ -143,7 +161,8 @@
           "text": "Informação e cor demais, sem foco. O olho não sabe por onde começar.",
           "from": "3@12:01"
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Lei de Fitts e Lei de Hick",
@@ -167,7 +186,8 @@
           "title": "Cardápio com 80 pratos",
           "text": "Escolher demora. Separar em entradas, pratos e sobremesas ajuda. Hick."
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Golfos de Norman",
@@ -191,7 +211,91 @@
           "title": "Barra de progresso",
           "text": "Mostra quanto falta. Fecha o golfo da avaliação."
         }
-      ]
+      ],
+      "week": 3
+    },
+    {
+      "title": "Contato físico e contato conceitual",
+      "icon": "users",
+      "text": "A interface toca a pessoa de dois jeitos. **Físico**: o que a mão alcança e o olho vê. **Conceitual**: o que a cabeça entende. Os dois precisam funcionar.",
+      "from": "1@8:18",
+      "examples": [
+        {
+          "title": "Mouse que dói no pulso",
+          "text": "O contato físico falhou: horas de trabalho com a mão torta machucam.",
+          "from": "1@9:19"
+        },
+        {
+          "title": "Totem alto demais",
+          "text": "Quem está numa cadeira de rodas não alcança o botão. É contato físico."
+        },
+        {
+          "title": "Palavra que ninguém entende",
+          "text": "O botão está à mão, mas \"Adimplir\" não diz nada. É contato conceitual."
+        },
+        {
+          "title": "Site público sem leitura em voz alta",
+          "text": "A lei manda os sites do governo atenderem pessoas com deficiência. Imagem sem descrição deixa quem não vê de fora.",
+          "from": "1@13:03"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Qualidade depende do uso",
+      "icon": "scale",
+      "text": "Não existe uma qualidade só. **O que mais importa muda** com a tarefa, o lugar e a pessoa. E quem faz o sistema não é um bom exemplo de quem usa.",
+      "from": "3@3:47",
+      "examples": [
+        {
+          "title": "Robô que opera",
+          "text": "O que mais conta é a precisão do corte.",
+          "from": "3@4:08"
+        },
+        {
+          "title": "App para aprender a ler",
+          "text": "O que mais conta é ser fácil. A dificuldade deve ficar na lição.",
+          "from": "3@4:29"
+        },
+        {
+          "title": "Portal de notícias",
+          "text": "O que mais conta é mudar rápido: sai uma manchete, entra outra.",
+          "from": "3@4:50"
+        },
+        {
+          "title": "Fácil para quem fez",
+          "text": "Quem programou acha tudo óbvio. Quem chega agora não acha nem o menu.",
+          "from": "3@3:04"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Os passos de uma ação",
+      "icon": "footprints",
+      "text": "Norman divide o uso em passos: ter um **objetivo**, planejar, agir, **perceber** o que mudou, interpretar e avaliar. A tela pode falhar em qualquer um deles.",
+      "from": "5@21:33",
+      "examples": [
+        {
+          "title": "Acender a luz",
+          "text": "Quero claro, aperto, vejo a luz e pronto. Quatro passos num segundo."
+        },
+        {
+          "title": "A criança que sorri para você",
+          "text": "Ela age, olha a sua cara e entende se deu certo. É o mesmo ciclo.",
+          "from": "5@22:16"
+        },
+        {
+          "title": "Dois jeitos de apagar a frase",
+          "text": "Selecionar tudo ou apagar letra por letra. A meta é igual, e os passos não.",
+          "from": "5@20:04"
+        },
+        {
+          "title": "Erro com código",
+          "text": "A pessoa percebe o aviso e para ali, porque não dá para interpretar \"Erro 0x5\"."
+        }
+      ],
+      "week": 3
     }
   ],
   "readings": [
@@ -225,8 +329,224 @@
           "from": "5@23:48"
         }
       ]
+    },
+    {
+      "title": "Human information processing",
+      "by": "Lindsay e Norman, 2ª edição",
+      "parts": [
+        {
+          "text": "De onde vêm as figuras de percepção da aula 4",
+          "from": "5@23:48"
+        }
+      ]
+    },
+    {
+      "title": "User centered system design",
+      "by": "Organização de Norman e Draper",
+      "parts": [
+        {
+          "text": "Livro inteiro",
+          "from": "5@23:48"
+        }
+      ]
     }
   ],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Introdução à IHC",
+        "by": "Gustavo Caetano",
+        "youtube": "R1GmMLTkI8o",
+        "length": "6:12",
+        "why": "Comece por este. Diz o que a área estuda e por que ela importa."
+      },
+      {
+        "week": 1,
+        "title": "Conceitos iniciais de IHC",
+        "by": "Thiago Jabur",
+        "youtube": "_hiSGiaeWJc",
+        "at": "9:40",
+        "length": "18:33",
+        "why": "Começa no trecho que separa interface de interação. Compare com a sua definição."
+      },
+      {
+        "week": 1,
+        "title": "A demonstração de 1968",
+        "by": "SRI, em inglês",
+        "youtube": "B6rKUf9DWRI",
+        "length": "5:35",
+        "why": "Doug Engelbart mostra o mouse, os links e a chamada de vídeo. O mouse aparece em 0:43."
+      },
+      {
+        "week": 1,
+        "title": "A história do Xerox PARC",
+        "by": "Tech History Channel, em inglês",
+        "youtube": "lFBBuhnBiAs",
+        "at": "0:56",
+        "length": "6:07",
+        "why": "De onde vieram as janelas e os ícones. Começa na parte da interface gráfica."
+      },
+      {
+        "week": 2,
+        "title": "O que é affordance",
+        "by": "Interaction Design Foundation, em inglês",
+        "youtube": "MNqTmuCOC6I",
+        "length": "4:05",
+        "why": "Mostra que o mesmo objeto serve para uma pessoa e não serve para outra."
+      },
+      {
+        "week": 2,
+        "title": "As leis da Gestalt",
+        "by": "Chief of Design",
+        "youtube": "yMwXvCFGCgM",
+        "at": "3:53",
+        "length": "17:37",
+        "why": "Começa na lista das leis. Pause em cada desenho e diga o grupo antes da resposta."
+      },
+      {
+        "week": 2,
+        "title": "Gestalt em telas de verdade",
+        "by": "Roger Bif",
+        "youtube": "t1COjaGzsm4",
+        "length": "15:43",
+        "why": "As mesmas leis, agora em sites. Bom para fazer depois do vídeo anterior."
+      },
+      {
+        "week": 3,
+        "title": "Memória de trabalho e sobrecarga",
+        "by": "Sociedade Brasileira de Neuropsicologia",
+        "youtube": "aG3xBR2YFZ0",
+        "length": "9:45",
+        "why": "Por que a cabeça enche quando o problema é novo. Olhe o desenho da mente em 0:36."
+      },
+      {
+        "week": 3,
+        "title": "Lei de Hick",
+        "by": "DevHome",
+        "youtube": "O-bWS0qps44",
+        "length": "8:25",
+        "why": "Muita opção, muita demora. Usa o cardápio de uma pizzaria."
+      },
+      {
+        "week": 3,
+        "title": "Lei de Fitts",
+        "by": "Explained Hub, em inglês",
+        "youtube": "F4PYLtJQfKc",
+        "length": "4:31",
+        "why": "Alvo grande e perto é mais rápido. Desenha cada caso."
+      },
+      {
+        "week": 3,
+        "title": "Golfos de execução e de avaliação",
+        "by": "Andre Constantino da Silva, IFSP",
+        "youtube": "0E38HtTuV6A",
+        "length": "10:02",
+        "why": "Segue uma compra na internet e mostra cada golfo no caminho."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Conceitos básicos de IHC",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_01_conceitos.pdf",
+        "open": "Abrir o PDF",
+        "why": "Vá às páginas 17 a 36: um professor tenta lançar notas e perde tempo a cada tela."
+      },
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Fundamentos de interação humano-computador",
+        "by": "Joyce Marins, UFMT, 2021",
+        "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf",
+        "open": "Abrir o PDF",
+        "why": "Apostila aberta e curta. A Unidade 1 cobre esta semana, e a Unidade 2 já prepara o módulo seguinte."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Como a interface gráfica foi inventada",
+        "by": "IEEE Spectrum, em inglês",
+        "url": "https://spectrum.ieee.org/graphical-user-interface",
+        "open": "Ler o artigo",
+        "why": "A linha do tempo completa: do mouse às janelas, aos menus e aos ícones."
+      },
+      {
+        "week": 1,
+        "kind": "livro",
+        "title": "Interação humano-computador e experiência do usuário",
+        "by": "Barbosa, Silva e outros",
+        "url": "https://leanpub.com/ihc-ux",
+        "open": "Ver o livro",
+        "why": "O livro brasileiro mais usado na área. É pago, e você escolhe quanto quer pagar."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Affordances e design",
+        "by": "Don Norman, em inglês",
+        "url": "https://jnd.org/affordances-and-design/",
+        "open": "Ler o artigo",
+        "why": "O próprio autor explica o que ele quis dizer e o que as pessoas entenderam errado."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "O que é Gestalt",
+        "by": "Alura",
+        "url": "https://www.alura.com.br/artigos/voce-conhece-o-principio-de-gestalt",
+        "open": "Ler o artigo",
+        "why": "Um desenho para cada lei. Use para revisar antes dos cartões."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Princípios da Gestalt em aplicativos",
+        "by": "UXCam",
+        "url": "https://uxcam.com/br/blog/principios-de-gestalt/",
+        "open": "Ler o artigo",
+        "why": "Veja o erro mais comum: pôr perto o que não tem relação."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Engenharia cognitiva",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_03_EngCog.pdf",
+        "open": "Abrir o PDF",
+        "why": "Atenção e memória nas páginas 6 a 31. Os sete passos e os golfos, da 49 à 58."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Os dois golfos",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/",
+        "open": "Ler o artigo",
+        "why": "Exemplos de tela para cada golfo e como encurtar a distância."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "A Lei de Fitts na prática",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/fitts-law/",
+        "open": "Ler o artigo",
+        "why": "Mostra por que menus e botões têm o tamanho e o lugar que têm."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Diminuir a carga mental",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/minimize-cognitive-load/",
+        "open": "Ler o artigo",
+        "why": "Três ações simples para a tela pedir menos da memória."
+      }
+    ]
+  },
   "sources": {
     "ihc-m1-q01": [
       "1@5:56"
@@ -316,9 +636,121 @@
     "ihc-m1-fc17": [],
     "ihc-m1-fc18": [
       "12@17:09"
+    ],
+    "ihc-m1-q14": [
+      "1@7:13"
+    ],
+    "ihc-m1-q15": [
+      "2@10:28"
+    ],
+    "ihc-m1-q16": [
+      "2@5:04"
+    ],
+    "ihc-m1-q17": [
+      "1@11:32",
+      "1@12:00",
+      "1@13:03"
+    ],
+    "ihc-m1-q18": [
+      "1@8:18",
+      "1@9:19"
+    ],
+    "ihc-m1-q19": [
+      "1@8:18"
+    ],
+    "ihc-m1-q20": [
+      "3@3:47"
+    ],
+    "ihc-m1-q21": [
+      "3@3:04"
+    ],
+    "ihc-m1-q22": [
+      "4@18:54"
+    ],
+    "ihc-m1-q23": [
+      "4@28:32"
+    ],
+    "ihc-m1-q24": [
+      "4@23:29"
+    ],
+    "ihc-m1-q25": [
+      "3@11:14",
+      "1@7:13"
+    ],
+    "ihc-m1-q26": [
+      "5@4:03"
+    ],
+    "ihc-m1-q27": [
+      "5@19:42",
+      "5@17:09"
+    ],
+    "ihc-m1-q28": [
+      "5@5:21",
+      "5@4:03"
+    ],
+    "ihc-m1-q29": [
+      "5@21:33",
+      "5@22:52"
+    ],
+    "ihc-m1-q30": [
+      "5@22:52"
+    ],
+    "ihc-m1-fc19": [
+      "1@6:05"
+    ],
+    "ihc-m1-fc20": [
+      "2@7:24"
+    ],
+    "ihc-m1-fc21": [
+      "2@2:14"
+    ],
+    "ihc-m1-fc22": [
+      "3@3:04"
+    ],
+    "ihc-m1-fc23": [
+      "3@3:47"
+    ],
+    "ihc-m1-fc24": [
+      "3@7:18"
+    ],
+    "ihc-m1-fc25": [
+      "3@12:01"
+    ],
+    "ihc-m1-fc26": [
+      "4@6:26"
+    ],
+    "ihc-m1-fc27": [
+      "4@28:32"
+    ],
+    "ihc-m1-fc28": [
+      "4@1:06"
+    ],
+    "ihc-m1-fc29": [
+      "4@31:07"
+    ],
+    "ihc-m1-fc30": [
+      "5@3:00"
+    ],
+    "ihc-m1-fc31": [
+      "5@5:21"
+    ],
+    "ihc-m1-fc32": [
+      "5@17:09"
+    ],
+    "ihc-m1-fc33": [
+      "5@21:33"
+    ],
+    "ihc-m1-fc34": [
+      "5@13:13"
     ]
   },
   "extras": {
-    "ihc-m1-fc12": "A aula diz que a capacidade é bem limitada. O número 4 é um complemento."
+    "ihc-m1-fc12": "A aula diz que a capacidade é bem limitada. O número 4 é um complemento.",
+    "ihc-m1-q16": "O comando `rm` e a comparação com o Linux são complemento.",
+    "ihc-m1-q19": "O exemplo e a ligação com Eloquência são complemento.",
+    "ihc-m1-q23": "A aula fala do relógio, do anel e do perfume. O aviso no site é complemento.",
+    "ihc-m1-q24": "A aula mostra o agrupamento num formulário. O exemplo do Docker é complemento.",
+    "ihc-m1-q30": "Os comandos do Linux são complemento.",
+    "ihc-m1-fc27": "A aula fala do relógio e do perfume. O aviso na tela é complemento."
   }
 }

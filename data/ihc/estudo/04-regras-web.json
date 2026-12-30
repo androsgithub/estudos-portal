@@ -1,4 +1,26 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: modelos e metáforas",
+      "detail": "O que a pessoa imagina e o que a tela conta. Aula 13"
+    },
+    {
+      "title": "Semana 2: regras de design",
+      "detail": "Princípios, padrões, Shneiderman e Norman. Aula 14"
+    },
+    {
+      "title": "Semana 3: celular",
+      "detail": "Polegar, letra, contraste e pouca digitação. Aula 15"
+    },
+    {
+      "title": "Semana 4: web que não recarrega",
+      "detail": "Botão Voltar, resposta ao clique e novos gestos. Aula 16"
+    },
+    {
+      "title": "Semana 5: tarefas e estados",
+      "detail": "Passo a passo, o que guardar e como dividir a tarefa. Aulas 17 e 18"
+    }
+  ],
   "topics": [
     {
       "title": "Modelos mentais",
@@ -24,7 +46,8 @@
           "text": "Um procura no menu, o outro quer o atalho. Cada um tem o seu modelo.",
           "from": "14@7:51"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Imagem do sistema",
@@ -48,7 +71,8 @@
           "title": "Botão apagado sem motivo",
           "text": "A pessoa clica de novo e de novo. Faltou dizer o que está faltando."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Metáforas",
@@ -74,7 +98,8 @@
           "text": "A pessoa tenta fazer no app o que faria com o objeto, e não funciona.",
           "from": "13@12:35"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Princípios, diretrizes e padrões",
@@ -99,7 +124,8 @@
           "title": "\"Contraste mínimo de 4,5 para 1\"",
           "text": "Está na WCAG e dá para medir. Padrão."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Regras de ouro de Shneiderman",
@@ -126,7 +152,8 @@
           "title": "\"Erro 422\"",
           "text": "É linguagem de máquina. A pessoa fica sem saber o que corrigir."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Design para celular",
@@ -152,7 +179,8 @@
           "text": "Em casa dá para ler. No sol, some.",
           "from": "15@10:56"
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Botão Voltar e aplicações web",
@@ -178,7 +206,8 @@
           "text": "Carrega o mapa aos poucos, sem trocar de página.",
           "from": "16@8:55"
         }
-      ]
+      ],
+      "week": 4
     },
     {
       "title": "Interfaces indutivas",
@@ -204,7 +233,8 @@
           "text": "O contrário do passo a passo: você sai do centro, faz algo e volta.",
           "from": "17@7:00"
         }
-      ]
+      ],
+      "week": 5
     },
     {
       "title": "Análise de tarefas",
@@ -228,7 +258,204 @@
           "title": "Pagar uma conta",
           "text": "Ler o código, conferir, confirmar. Três passos, três telas curtas."
         }
-      ]
+      ],
+      "week": 5
+    },
+    {
+      "title": "Paradigmas de interação",
+      "icon": "history",
+      "text": "Alguns jeitos de interagir deram certo e viraram modelo: **digitar comandos**, **mesa com pastas**, **mexer direto no objeto** e **ambiente que percebe você**.",
+      "from": "13@13:39",
+      "examples": [
+        {
+          "title": "Digitar o comando",
+          "text": "Você escreve e a máquina obedece. Rápido para quem decorou.",
+          "from": "13@14:20"
+        },
+        {
+          "title": "Mesa com pastas",
+          "text": "Papel, pasta e lixeira. A tela imita a mesa do escritório.",
+          "from": "13@14:20"
+        },
+        {
+          "title": "Gatinho que come da sua mão",
+          "text": "Arraste a comida até ele. Nem precisa saber ler.",
+          "from": "13@15:26"
+        },
+        {
+          "title": "Banheiro que cuida",
+          "text": "Os sensores acompanham o idoso, que segue morando sozinho. Não há tela para tocar.",
+          "from": "13@16:50"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Princípios de Norman",
+      "icon": "hand",
+      "text": "Mostre **o que dá para fazer**, faça o comando **combinar com o efeito**, **responda** a cada ação e **impeça** o que não pode.",
+      "from": "14@13:16",
+      "examples": [
+        {
+          "title": "Tesoura",
+          "text": "Dois furos, dois dedos. A forma já ensina.",
+          "from": "14@15:01"
+        },
+        {
+          "title": "Volante do carro",
+          "text": "Gira para um lado, vai para esse lado. O comando combina com o efeito.",
+          "from": "14@15:42"
+        },
+        {
+          "title": "Bocas do fogão",
+          "text": "Botões em fila e bocas em quadrado: qual acende qual? Falta mapeamento."
+        },
+        {
+          "title": "Colar apagado",
+          "text": "Nada foi copiado, então não há o que colar. A restrição evita o erro.",
+          "from": "14@20:23"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Onde eu estou?",
+      "icon": "route",
+      "text": "A boa navegação usa **sinais conhecidos**, fica **sempre no mesmo lugar** e mostra **em que parte** a pessoa está.",
+      "from": "15@4:17",
+      "examples": [
+        {
+          "title": "Aba acesa",
+          "text": "Um ícone colorido entre os cinzas responde sem texto.",
+          "from": "15@5:01"
+        },
+        {
+          "title": "Menu que muda de lugar",
+          "text": "Embaixo numa tela, em cima na outra. O dedo erra.",
+          "from": "15@4:17"
+        },
+        {
+          "title": "Ícone que só o autor entende",
+          "text": "Três formas soltas não dizem nada. Uma casinha todo mundo conhece."
+        },
+        {
+          "title": "Lista feita no computador",
+          "text": "As músicas já estão no celular quando você sai de casa.",
+          "from": "15@6:06"
+        }
+      ],
+      "week": 3
+    },
+    {
+      "title": "Rápido e com pouca digitação",
+      "icon": "calendar-clock",
+      "text": "No celular, digitar é **lento e dá erro**, e a pessoa quer terminar logo. Peça só o necessário e **complete o resto**.",
+      "from": "15@14:11",
+      "examples": [
+        {
+          "title": "CEP que preenche a rua",
+          "text": "Oito números, e quatro campos aparecem prontos."
+        },
+        {
+          "title": "Teclado certo para o campo",
+          "text": "Pediu telefone, abre o teclado de números."
+        },
+        {
+          "title": "Alarme em dois toques",
+          "text": "Escolhe a hora e salva. É para isso que a pessoa abriu.",
+          "from": "15@16:01"
+        },
+        {
+          "title": "Cadastro de doze campos",
+          "text": "Muita gente desiste antes da metade. Oito deles podiam esperar."
+        }
+      ],
+      "week": 3
+    },
+    {
+      "title": "O clique precisa de resposta",
+      "icon": "activity",
+      "text": "A página já não troca inteira. Se nada avisa que algo está acontecendo, a pessoa acha que o clique **falhou** e clica de novo.",
+      "from": "16@9:31",
+      "examples": [
+        {
+          "title": "Botão mudo",
+          "text": "Tocou, e nada. Tocou de novo, e a compra foi feita duas vezes."
+        },
+        {
+          "title": "Mapa aos pedaços",
+          "text": "Primeiro o que está no meio, depois as bordas. Dá para usar antes do fim.",
+          "from": "16@8:29"
+        },
+        {
+          "title": "Tudo de uma vez",
+          "text": "Espera um pouco no começo. Depois, filtrar é na hora.",
+          "from": "16@7:25"
+        },
+        {
+          "title": "Aviso que ninguém ouviu",
+          "text": "\"3 resultados\" apareceu na tela. O leitor já tinha passado por ali e não contou.",
+          "from": "16@25:06"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "Arrastar, rolar e filtrar",
+      "icon": "crosshair",
+      "text": "A web ganhou gestos de programa de computador. Eles precisam de uma **pista** e não podem **brigar** com o que o navegador já faz.",
+      "from": "16@17:40",
+      "examples": [
+        {
+          "title": "Filtro de preço",
+          "text": "Move a bolinha, e a lista muda junto. Sem botão de buscar.",
+          "from": "16@15:10"
+        },
+        {
+          "title": "Peça que se arrasta",
+          "text": "Pontinhos na borda e um espaço \"solte aqui\" contam o que dá para fazer.",
+          "from": "16@17:40"
+        },
+        {
+          "title": "Mapa que rouba a rolagem",
+          "text": "Você queria descer a página. O mapa aproximou.",
+          "from": "16@21:15"
+        },
+        {
+          "title": "Duas barras de rolagem",
+          "text": "A de dentro passa despercebida, e metade da lista fica escondida.",
+          "from": "16@23:41"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "O que o sistema deve lembrar",
+      "icon": "database",
+      "text": "**Só nesta tarefa**, **enquanto está conectado** ou **sempre**. Lembrar de menos faz repetir. Lembrar demais incomoda.",
+      "from": "17@11:10",
+      "examples": [
+        {
+          "title": "Linha de cópia do e-mail",
+          "text": "Abre para esta mensagem. Na próxima, volta escondida. Só na tarefa.",
+          "from": "17@13:16"
+        },
+        {
+          "title": "Filtro da loja",
+          "text": "Vale enquanto você está comprando. Amanhã, pode querer outra coisa."
+        },
+        {
+          "title": "Ordem da caixa de entrada",
+          "text": "Escolheu uma vez, ficou. Nem desligar o computador muda.",
+          "from": "17@11:10"
+        },
+        {
+          "title": "Sempre pela mesma porta",
+          "text": "O e-mail abre na caixa de entrada, e não onde você parou.",
+          "from": "17@12:32"
+        }
+      ],
+      "week": 5
     }
   ],
   "readings": [
@@ -275,6 +502,305 @@
       ]
     }
   ],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Modelo mental e modelo conceitual",
+        "by": "Thiago Esser, uMov.me",
+        "youtube": "cAcc9zq3aw0",
+        "length": "8:31",
+        "why": "Compara o que a tela diz com o que a pessoa imagina."
+      },
+      {
+        "week": 1,
+        "title": "Do objeto imitado ao desenho plano",
+        "by": "Prof. Tiago Segato",
+        "youtube": "m73sSMxK-sw",
+        "length": "9:55",
+        "why": "Os mesmos ícones em estilos diferentes, no Windows e no iPhone, a partir de 2:07."
+      },
+      {
+        "week": 2,
+        "title": "As oito regras de ouro",
+        "by": "Thiago Jabur",
+        "youtube": "dn5wsRRMz7M",
+        "length": "12:34",
+        "why": "Uma tela para cada regra. Pause e ache o problema antes dele."
+      },
+      {
+        "week": 2,
+        "title": "O que é um design system",
+        "by": "Design Circuit",
+        "youtube": "gFTMitjgB3I",
+        "length": "12:43",
+        "why": "Como as empresas guardam as regras para todas as telas ficarem iguais."
+      },
+      {
+        "week": 3,
+        "title": "Boas práticas para aplicativos",
+        "by": "Cleuton Sampaio",
+        "youtube": "TrqP6W381Ok",
+        "length": "7:44",
+        "why": "Menos passos e o mesmo padrão. Simplificar começa em 3:27."
+      },
+      {
+        "week": 3,
+        "title": "A área mínima de toque",
+        "by": "Accessibility 4DEVS",
+        "youtube": "-jLBEOtIdoA",
+        "length": "2:42",
+        "why": "O desenho pode ser pequeno, mas a área que responde ao dedo não."
+      },
+      {
+        "week": 3,
+        "title": "A barra de baixo do aplicativo",
+        "by": "uxpeak, em inglês",
+        "youtube": "wLJ40GV2XEc",
+        "at": "8:54",
+        "length": "23:46",
+        "why": "Começa na parte do polegar. A aba ativa vem em 10:52."
+      },
+      {
+        "week": 4,
+        "title": "O que é uma SPA",
+        "by": "Alura",
+        "youtube": "opxYpCKzlLk",
+        "length": "9:27",
+        "why": "A página que não recarrega e o que ela ganha e perde."
+      },
+      {
+        "week": 4,
+        "title": "Ajax explicado",
+        "by": "Canal TI",
+        "youtube": "DAVOAzTX21U",
+        "length": "4:07",
+        "why": "O caminho do pedido no site clássico e no site com Ajax."
+      },
+      {
+        "week": 4,
+        "title": "Os três limites de tempo de resposta",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "rDOVYO5aMSg",
+        "length": "3:46",
+        "why": "Sinta na tela a diferença entre 0,1 segundo, 1 segundo e 10."
+      },
+      {
+        "week": 4,
+        "title": "Avisar o leitor de tela",
+        "by": "Continue Desenvolvendo",
+        "youtube": "w9gfdMNKChY",
+        "length": "12:39",
+        "why": "Uma busca muda a página sem avisar. Ele conserta com ARIA."
+      },
+      {
+        "week": 5,
+        "title": "User flow: o caminho da pessoa",
+        "by": "Alvaro Souza",
+        "youtube": "NXm7Ms_1Qjk",
+        "length": "9:53",
+        "why": "Desenhe junto o caminho de uma tarefa do seu aplicativo."
+      },
+      {
+        "week": 5,
+        "title": "Personas, cenários e tarefas",
+        "by": "Juvenal Neto, Unemat",
+        "youtube": "fh0WfXQIe0c",
+        "length": "10:39",
+        "why": "A divisão da tarefa em passos aparece perto de 6:00."
+      },
+      {
+        "week": 5,
+        "title": "Cookie, sessão e memória local",
+        "by": "freeCodeCamp, em inglês",
+        "youtube": "AwicscsvGLg",
+        "length": "9:04",
+        "why": "Quando usar cada um, em 2:06."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Modelos mentais",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/mental-models/",
+        "open": "Ler o artigo",
+        "why": "O que fazer quando a pessoa imagina uma coisa e o sistema faz outra."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "O problema do desenho plano",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/flat-design/",
+        "open": "Ler o artigo",
+        "why": "Por que o botão que não parece botão faz a pessoa errar."
+      },
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Metáforas de interface e paradigmas",
+        "by": "Gildásio Guedes, UFPI, 2005",
+        "url": "https://repositorio.ufc.br/bitstream/riufc/38856/1/2005_eve_ggfernandes.pdf",
+        "open": "Abrir o PDF",
+        "why": "Conta como era programar em folha de papel, antes de existir mesa na tela."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "As oito regras de ouro",
+        "by": "Ben Shneiderman, em inglês",
+        "url": "https://www.cs.umd.edu/users/ben/goldenrules.html",
+        "open": "Ler o artigo",
+        "why": "As regras escritas por quem as criou. Cabe em uma página."
+      },
+      {
+        "week": 2,
+        "kind": "pdf",
+        "title": "Princípios, diretrizes e padrões",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_16_principios_padroes.pdf",
+        "open": "Abrir o PDF",
+        "why": "A diferença entre os três, a partir da página 10. Um padrão completo, da 34 à 38."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Design system: o básico",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/design-systems-101/",
+        "open": "Ler o artigo",
+        "why": "As partes de um design system e quando ele vale o esforço."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Áreas de toque",
+        "by": "web.dev, Google",
+        "url": "https://web.dev/articles/accessible-tap-targets?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "O tamanho e o espaço entre os alvos, com o jeito de testar."
+      },
+      {
+        "week": 3,
+        "kind": "documentação",
+        "title": "Tamanho da área de toque",
+        "by": "Ajuda do Android",
+        "url": "https://support.google.com/accessibility/android/answer/7101858?hl=pt-BR",
+        "open": "Abrir a página",
+        "why": "A medida que o Android recomenda e como conferir com o Scanner."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Formulários de login",
+        "by": "web.dev, Google",
+        "url": "https://web.dev/articles/sign-in-form-best-practices?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "Procure a parte do teclado certo no celular e a de não redigitar dados."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Como as pessoas seguram o celular",
+        "by": "Steven Hoober, em inglês",
+        "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php",
+        "open": "Ler o artigo",
+        "why": "A pesquisa por trás da zona do polegar. Veja que a mesma pessoa muda de mão."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "Histórico do navegador",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/History_API",
+        "open": "Abrir a página",
+        "why": "Como fazer o botão Voltar funcionar sem recarregar. Veja o exemplo do pushState."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "ARIA",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/Accessibility/ARIA",
+        "open": "Abrir a página",
+        "why": "O índice para quando você precisar avisar o leitor de tela."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "Arrastar e soltar",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/HTML_Drag_and_Drop_API",
+        "open": "Abrir a página",
+        "why": "O código por trás de \"pegar e soltar\", passo a passo."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "Tempos de resposta",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+        "open": "Ler o artigo",
+        "why": "Os três limites por escrito e quando mostrar uma barra de progresso."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "Telas esqueleto",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/skeleton-screens/",
+        "open": "Ler o artigo",
+        "why": "Quando usar o desenho cinza no lugar da rodinha."
+      },
+      {
+        "week": 5,
+        "kind": "pdf",
+        "title": "Análise e modelos de tarefas",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_13_tarefas.pdf",
+        "open": "Abrir o PDF",
+        "why": "Pegar um livro emprestado, dividido em metas, nas páginas 18 a 20."
+      },
+      {
+        "week": 5,
+        "kind": "artigo",
+        "title": "Análise de tarefas",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/task-analysis/",
+        "open": "Ler o artigo",
+        "why": "Do objetivo aos passos, com um desenho pronto para copiar."
+      },
+      {
+        "week": 5,
+        "kind": "artigo",
+        "title": "Passo a passo na tela",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/wizards/",
+        "open": "Ler o artigo",
+        "why": "Quando dividir em etapas ajuda e quando atrapalha."
+      },
+      {
+        "week": 5,
+        "kind": "documentação",
+        "title": "Guardar dados no navegador",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Web_Storage_API",
+        "open": "Abrir a página",
+        "why": "A diferença entre guardar na sessão e guardar para sempre."
+      },
+      {
+        "week": 5,
+        "kind": "documentação",
+        "title": "Cookies",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Cookies",
+        "open": "Abrir a página",
+        "why": "Leia a parte da duração: por sessão ou com data para vencer."
+      }
+    ]
+  },
   "sources": {
     "ihc-m4-q01": [
       "13@9:32"
@@ -382,6 +908,230 @@
     ],
     "ihc-m4-fc20": [
       "17@20:30"
+    ],
+    "ihc-m4-q14": [
+      "13@4:17",
+      "13@5:16"
+    ],
+    "ihc-m4-q15": [
+      "13@9:32"
+    ],
+    "ihc-m4-q16": [
+      "13@12:35",
+      "13@12:56"
+    ],
+    "ihc-m4-q17": [
+      "13@5:44",
+      "13@2:30"
+    ],
+    "ihc-m4-q18": [
+      "13@14:20"
+    ],
+    "ihc-m4-q19": [
+      "13@10:52",
+      "13@9:32"
+    ],
+    "ihc-m4-q20": [
+      "13@12:35"
+    ],
+    "ihc-m4-q21": [
+      "14@6:00"
+    ],
+    "ihc-m4-q22": [
+      "14@15:42",
+      "14@15:01",
+      "14@20:23"
+    ],
+    "ihc-m4-q23": [
+      "14@14:41"
+    ],
+    "ihc-m4-q24": [
+      "14@11:06",
+      "14@10:20"
+    ],
+    "ihc-m4-q25": [
+      "14@8:55",
+      "14@10:20"
+    ],
+    "ihc-m4-q26": [
+      "14@7:46"
+    ],
+    "ihc-m4-q27": [
+      "14@12:45"
+    ],
+    "ihc-m4-q28": [
+      "15@14:11"
+    ],
+    "ihc-m4-q29": [
+      "15@5:01",
+      "15@4:17"
+    ],
+    "ihc-m4-q30": [
+      "15@8:52",
+      "15@9:55",
+      "15@10:38"
+    ],
+    "ihc-m4-q31": [
+      "15@16:43"
+    ],
+    "ihc-m4-q32": [
+      "15@6:06"
+    ],
+    "ihc-m4-q33": [
+      "15@3:11"
+    ],
+    "ihc-m4-q34": [
+      "16@1:46",
+      "16@8:29"
+    ],
+    "ihc-m4-q35": [
+      "16@9:31"
+    ],
+    "ihc-m4-q36": [
+      "16@17:40"
+    ],
+    "ihc-m4-q37": [
+      "16@21:15"
+    ],
+    "ihc-m4-q38": [
+      "16@26:55",
+      "16@5:27"
+    ],
+    "ihc-m4-q39": [
+      "17@7:10",
+      "17@5:38"
+    ],
+    "ihc-m4-q40": [
+      "17@11:10"
+    ],
+    "ihc-m4-q41": [
+      "17@16:07",
+      "17@15:45"
+    ],
+    "ihc-m4-q42": [
+      "17@25:49"
+    ],
+    "ihc-m4-q43": [
+      "17@17:10",
+      "17@19:00"
+    ],
+    "ihc-m4-q44": [
+      "17@25:49",
+      "17@21:30"
+    ],
+    "ihc-m4-q45": [
+      "18@7:16",
+      "9@18:11"
+    ],
+    "ihc-m4-fc21": [
+      "13@2:30"
+    ],
+    "ihc-m4-fc22": [
+      "13@7:30"
+    ],
+    "ihc-m4-fc23": [
+      "13@13:39"
+    ],
+    "ihc-m4-fc24": [
+      "13@15:26"
+    ],
+    "ihc-m4-fc25": [
+      "13@12:35",
+      "13@12:56"
+    ],
+    "ihc-m4-fc26": [
+      "13@16:50"
+    ],
+    "ihc-m4-fc27": [
+      "14@6:00"
+    ],
+    "ihc-m4-fc28": [
+      "14@15:42"
+    ],
+    "ihc-m4-fc29": [
+      "14@20:23"
+    ],
+    "ihc-m4-fc30": [
+      "14@11:06"
+    ],
+    "ihc-m4-fc31": [
+      "14@3:30"
+    ],
+    "ihc-m4-fc32": [
+      "15@4:17",
+      "15@5:01"
+    ],
+    "ihc-m4-fc33": [
+      "15@14:11"
+    ],
+    "ihc-m4-fc34": [
+      "15@16:01"
+    ],
+    "ihc-m4-fc35": [
+      "15@16:43"
+    ],
+    "ihc-m4-fc36": [
+      "15@3:11"
+    ],
+    "ihc-m4-fc37": [
+      "16@3:14",
+      "16@1:46"
+    ],
+    "ihc-m4-fc38": [
+      "16@7:25",
+      "16@8:29"
+    ],
+    "ihc-m4-fc39": [
+      "16@5:27"
+    ],
+    "ihc-m4-fc40": [
+      "16@9:31"
+    ],
+    "ihc-m4-fc41": [
+      "16@17:40"
+    ],
+    "ihc-m4-fc42": [
+      "16@23:41"
+    ],
+    "ihc-m4-fc43": [
+      "16@22:39"
+    ],
+    "ihc-m4-fc44": [
+      "17@5:38",
+      "17@6:07"
+    ],
+    "ihc-m4-fc45": [
+      "17@13:59"
+    ],
+    "ihc-m4-fc46": [
+      "17@15:45",
+      "17@16:07"
+    ],
+    "ihc-m4-fc47": [
+      "17@8:59"
+    ],
+    "ihc-m4-fc48": [
+      "17@21:30"
+    ],
+    "ihc-m4-fc49": [
+      "17@0:43"
+    ],
+    "ihc-m4-fc50": [
+      "18@12:18"
     ]
+  },
+  "extras": {
+    "ihc-m4-q19": "A parte do Linux é complemento.",
+    "ihc-m4-q20": "A parte do Docker é complemento.",
+    "ihc-m4-q23": "A porta de correr é uma variação do exemplo da aula.",
+    "ihc-m4-q26": "A parte do Linux é complemento.",
+    "ihc-m4-q27": "A ligação com Eloquência é complemento.",
+    "ihc-m4-q28": "O preenchimento pelo CEP é um exemplo criado.",
+    "ihc-m4-q31": "O motivo dado na explicação é complemento.",
+    "ihc-m4-q33": "A lei de Hick aqui é complemento. A aula fala em eliminar a desordem.",
+    "ihc-m4-q37": "A saída com a tecla Ctrl é complemento.",
+    "ihc-m4-q42": "A conta é um exemplo criado. A aula usa outros diagramas.",
+    "ihc-m4-q44": "A parte do Linux é complemento.",
+    "ihc-m4-fc26": "A aula fala em computação pervasiva e onipresente, que é a mesma ideia."
   }
 }

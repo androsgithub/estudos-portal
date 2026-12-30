@@ -25,7 +25,8 @@
         "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp",
         "alt": "Círculos sobrepostos: o maior é User Experience Design. Dentro dele, Interaction Design toca Human Factors, Human-Computer Interaction, Visual Design, Industrial Design e Sound Design.",
         "caption": "IHC e Fatores Humanos sustentam tecnicamente o Interaction Design e o UX Design."
-      }
+      },
+      "week": 1
     },
     {
       "id": "ihc-m1-q02",
@@ -41,7 +42,8 @@
         "O primeiro representa erro de mapeamento semântico na interface, enquanto o segundo indica ausência de feedback sensorial."
       ],
       "answerIndex": 2,
-      "explanation": "A altura física viola os limites antropométricos e motores (Contato Físico / Ergonomia), enquanto o termo técnico 'Nosológica' falha na interpretação cognitiva da Imagem do Sistema (Contato Conceitual)."
+      "explanation": "A altura física viola os limites antropométricos e motores (Contato Físico / Ergonomia), enquanto o termo técnico 'Nosológica' falha na interpretação cognitiva da Imagem do Sistema (Contato Conceitual).",
+      "week": 1
     },
     {
       "id": "ihc-m1-q03",
@@ -57,7 +59,8 @@
         "Ausência de significante perceptível na interface, pois a possibilidade de ação existe no código, mas não é comunicada."
       ],
       "answerIndex": 3,
-      "explanation": "A possibilidade de ação (Affordance) já foi programada, mas está invisível. O designer de UI precisa projetar Significantes claros para fechar o Golfo da Execução."
+      "explanation": "A possibilidade de ação (Affordance) já foi programada, mas está invisível. O designer de UI precisa projetar Significantes claros para fechar o Golfo da Execução.",
+      "week": 2
     },
     {
       "id": "ihc-m1-q04",
@@ -85,7 +88,8 @@
         "preset": "foveal-vision-explained",
         "title": "Diagnóstico de Campo Visual: Fóvea (~2°) vs. Visão Periférica",
         "caption": "A alta acuidade visual cobre apenas ~2° sobre o ponto de foco; alertas estáticos distantes caem na periferia."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m1-q05",
@@ -108,7 +112,8 @@
         "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
         "alt": "Duas fotos do mesmo semáforo. À esquerda, as três luzes aparecem em tons de amarelo; à direita, em vermelho, amarelo e verde.",
         "caption": "Observe os elementos visuais presentes no exemplo discutido em aula."
-      }
+      },
+      "week": 1
     },
     {
       "id": "ihc-m1-q06",
@@ -130,7 +135,8 @@
         "preset": "norman-gulfs-diagram",
         "title": "Os Dois Abismos da Interação de Don Norman",
         "caption": "O Golfo da Execução conecta Intenção -> Ação; o Golfo da Avaliação conecta Estado -> Interpretação."
-      }
+      },
+      "week": 3
     },
     {
       "id": "ihc-m1-q07",
@@ -152,7 +158,8 @@
         "preset": "fitts-mobile-compare",
         "title": "Comparativo de Disposição de Controles — Layout A vs. Layout B",
         "caption": "Compare o posicionamento e a dimensão dos alvos nas duas propostas."
-      }
+      },
+      "week": 3
     },
     {
       "id": "ihc-m1-q08",
@@ -168,7 +175,8 @@
         "Porque a lei de Hick aplica-se apenas a dispositivos apontadores físicos, perdendo validade em telas sensíveis ao toque."
       ],
       "answerIndex": 2,
-      "explanation": "Listas ordenadas cujo alvo já é conhecido pelo usuário (UF, mês de nascimento) são escaneadas/filtradas rapidamente; fragmentá-las em múltiplas etapas adiciona custo motor desnecessário."
+      "explanation": "Listas ordenadas cujo alvo já é conhecido pelo usuário (UF, mês de nascimento) são escaneadas/filtradas rapidamente; fragmentá-las em múltiplas etapas adiciona custo motor desnecessário.",
+      "week": 3
     },
     {
       "id": "ihc-m1-q09",
@@ -184,7 +192,8 @@
         "A integração verbal e visual distribui os dados em dois canais paralelos, condensando múltiplas séries em um único chunk."
       ],
       "answerIndex": 3,
-      "explanation": "Dual Coding aproveita os canais verbal e visual-espacial em paralelo, poupando os ~4 chunks da memória de trabalho e reduzindo a Carga Cognitiva Extrínseca."
+      "explanation": "Dual Coding aproveita os canais verbal e visual-espacial em paralelo, poupando os ~4 chunks da memória de trabalho e reduzindo a Carga Cognitiva Extrínseca.",
+      "week": 3
     },
     {
       "id": "ihc-m1-q10",
@@ -200,7 +209,8 @@
         "Menus hierárquicos violam o princípio de consistência interna quando utilizados repetidamente em sessões prolongadas."
       ],
       "answerIndex": 0,
-      "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes)."
+      "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes).",
+      "week": 1
     },
     {
       "id": "ihc-m1-q11",
@@ -229,7 +239,8 @@
         1,
         2
       ],
-      "explanation": "O mockup reúne **3 violações clássicas**:\n- **Gestalt (Proximidade):** 'Montante Fiduciário' está colado no input superior, gerando associação errada.\n- **Acessibilidade (Cor isolada + Contraste 2.1:1):** erro/sucesso só por borda colorida e texto cinza ilegível.\n- **Significantes & Atrito:** 'efetivar pacs.008' parece texto morto, enquanto 'ENCERRAR MINHA CONTA' é um botão verde gigante chamativo."
+      "explanation": "O mockup reúne **3 violações clássicas**:\n- **Gestalt (Proximidade):** 'Montante Fiduciário' está colado no input superior, gerando associação errada.\n- **Acessibilidade (Cor isolada + Contraste 2.1:1):** erro/sucesso só por borda colorida e texto cinza ilegível.\n- **Significantes & Atrito:** 'efetivar pacs.008' parece texto morto, enquanto 'ENCERRAR MINHA CONTA' é um botão verde gigante chamativo.",
+      "week": 2
     },
     {
       "id": "ihc-m1-q12",
@@ -259,7 +270,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "Ambas as asserções são verdadeiras e a II justifica diretamente a I: o princípio da **Proximidade da Gestalt** transforma uma lista dispersa de campos em poucos *chunks* organizados, poupando a memória de trabalho."
+      "explanation": "Ambas as asserções são verdadeiras e a II justifica diretamente a I: o princípio da **Proximidade da Gestalt** transforma uma lista dispersa de campos em poucos *chunks* organizados, poupando a memória de trabalho.",
+      "week": 2
     },
     {
       "id": "ihc-m1-q13",
@@ -309,7 +321,319 @@
         "Diminuir a área clicável em metade do tamanho atual para evitar que o cursor ultrapasse o centro geométrico do botão."
       ],
       "answerIndex": 0,
-      "explanation": "Como a relação entre **MT** e **ID** é linear ($MT = a + b \\cdot \\log_2(1 + D/W)$), reduzir a distância $D$ e aumentar a largura $W$ derruba o índice de dificuldade de 5 bits para ~2–3 bits, economizando centenas de milissegundos por ação."
+      "explanation": "Como a relação entre **MT** e **ID** é linear ($MT = a + b \\cdot \\log_2(1 + D/W)$), reduzir a distância $D$ e aumentar a largura $W$ derruba o índice de dificuldade de 5 bits para ~2–3 bits, economizando centenas de milissegundos por ação.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m1-q14",
+      "code": "IHC-114",
+      "category": "Aplicacao",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "scenario": "Um app de entregas foi aprovado nos testes do escritório. Na rua, com sol forte e uma mão ocupada, os entregadores erram toques e não conseguem ler a tela.",
+      "question": "O que o projeto deixou de considerar?",
+      "options": [
+        "O contato conceitual, porque os textos do app usam termos técnicos demais.",
+        "O contexto de uso, porque a rua muda o que dá para ver, tocar e perceber.",
+        "O golfo da avaliação, porque o app não avisa quando o pedido é entregue.",
+        "O hardware de saída, porque a tela do celular tem menos cores que a do PC."
+      ],
+      "answerIndex": 1,
+      "explanation": "O app é o mesmo e a pessoa também. O que mudou foi o **contexto de uso**: sol, movimento e uma mão ocupada. A aula compara uma sala de cirurgia com um escritório: o mesmo sistema pede telas diferentes.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q15",
+      "code": "IHC-115",
+      "category": "Conceitual",
+      "concept": "Historia da IHC",
+      "interleaving": false,
+      "question": "Qual sequência mostra a ordem em que as formas de usar o computador apareceram?",
+      "options": [
+        "Cabos e cartões, janelas e ícones, menus de texto, linha de comando, gestos e voz.",
+        "Linha de comando, cabos e cartões, janelas e ícones, menus de texto, gestos e voz.",
+        "Cabos e cartões, linha de comando, menus de texto, janelas e ícones, gestos e voz.",
+        "Linha de comando, menus de texto, cabos e cartões, gestos e voz, janelas e ícones."
+      ],
+      "answerIndex": 2,
+      "explanation": "Primeiro se trocavam cabos e se furavam cartões. Depois vieram os comandos escritos, os menus de texto, as janelas com mouse e, hoje, toque, gestos e voz. A cada passo, mais gente conseguiu usar.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q16",
+      "code": "IHC-116",
+      "category": "Interleaving",
+      "concept": "Historia da IHC",
+      "interleaving": true,
+      "scenario": "No terminal do Linux, a pessoa queria apagar a pasta `fotos-velhas`. Digitou `rm -r fotos` e perdeu a pasta errada, sem lixeira para buscar de volta.",
+      "question": "Que crítica da aula 2 à linha de comando esse caso ilustra?",
+      "options": [
+        "Um comando curto só funciona em computadores que ainda trabalham em lote.",
+        "Um comando curto obriga a pessoa a ler o resultado em luzes que piscam.",
+        "Um comando curto depende de menus para mostrar tudo o que ele pode fazer.",
+        "Um comando curto é fácil de errar, e o erro pode estragar muita coisa."
+      ],
+      "answerIndex": 3,
+      "explanation": "A aula diz que os comandos eram curtos, técnicos e **fáceis de errar**, e que o erro podia danificar o sistema todo. No Linux isso continua: `rm -r` não passa pela lixeira. Por isso vale conferir com `pwd` e `ls` antes.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q17",
+      "code": "IHC-117",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "Quais destes motivos a aula 1 dá para estudar interfaces? Marque todos.",
+      "options": [
+        "Os computadores estão em quase todo lugar, do relógio ao banco.",
+        "Muita gente tem dificuldade, se frustra e pensa em desistir.",
+        "O usuário precisa de treino para parar de errar nos sistemas.",
+        "O acesso de pessoas com deficiência é um direito garantido em lei."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A aula fala de computadores em todo lugar, da frustração de quem não consegue usar e do direito garantido em lei. O treino não entra: para a professora, **a culpa não é de quem usa**.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q18",
+      "code": "IHC-118",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre os tipos de contato:",
+      "assertions": {
+        "first": "Um teclado que causa dor no pulso é um problema de **contato conceitual**.",
+        "second": "O **contato conceitual** depende de raciocínio, interpretação e memória."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A primeira é falsa: dor no pulso é **contato físico**, assunto da ergonomia. A segunda é verdadeira: entender o que a tela quer dizer é o contato conceitual.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q19",
+      "code": "IHC-119",
+      "category": "Interleaving",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": true,
+      "scenario": "O site da prefeitura quer parecer sério e mostra: \"Proceda ao adimplemento do débito até o termo final do vencimento\".",
+      "question": "Em Eloquência, registro é o jeito de falar de cada situação. O que esse aviso mostra?",
+      "options": [
+        "O registro não combina com quem lê, e a falha está no contato conceitual.",
+        "O registro está certo, e a falha está no contato físico com o formulário.",
+        "O registro é informal demais, e isso tira a confiança de quem vai pagar.",
+        "O registro não importa na tela, porque lá só contam as cores e os botões."
+      ],
+      "answerIndex": 0,
+      "explanation": "As palavras são corretas, mas quem lê não entende o que fazer. A tela falha no **contato conceitual**, que é a parte de interpretar. \"Pague a conta até sexta\" diz o mesmo para todo mundo.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m1-q20",
+      "code": "IHC-120",
+      "category": "Conceitual",
+      "concept": "Qualidade de Uso",
+      "interleaving": false,
+      "question": "Pelos exemplos da aula 3, qual lista liga cada sistema ao que mais importa nele?",
+      "options": [
+        "Robô que opera: fácil de mudar. App para ensinar: preciso. Portal de notícias: fácil de usar.",
+        "Robô que opera: fácil de usar. App para ensinar: fácil de mudar. Portal de notícias: preciso.",
+        "Robô que opera: preciso. App para ensinar: fácil de mudar. Portal de notícias: fácil de usar.",
+        "Robô que opera: preciso. App para ensinar: fácil de usar. Portal de notícias: fácil de mudar."
+      ],
+      "answerIndex": 3,
+      "explanation": "O corte do robô precisa ser exato. Quem está aprendendo precisa de uma tela fácil. E o portal muda o dia todo, então precisa ser simples de alterar. **O que conta como qualidade depende do uso.**",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q21",
+      "code": "IHC-121",
+      "category": "Aplicacao",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "\"Uso esse sistema todo dia e nunca me perdi\", diz quem o programou. Por que isso prova pouco?",
+      "options": [
+        "Porque quem programa costuma preferir a linha de comando às telas com menus.",
+        "Porque quem programa já conhece o sistema e não representa quem vai usá-lo.",
+        "Porque quem programa olha só o centro da tela e não percebe o que há em volta.",
+        "Porque quem programa avalia a qualidade do código, que não muda a interação."
+      ],
+      "answerIndex": 1,
+      "explanation": "A aula é direta: quem desenvolve **não é o usuário** do próprio sistema. É uma parte muito pequena das pessoas, e já sabe onde tudo fica. Só dá para saber olhando quem usa.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q22",
+      "code": "IHC-122",
+      "category": "Conceitual",
+      "concept": "Percepcao Visual",
+      "interleaving": false,
+      "question": "Numa foto cheia de manchas, alguém diz \"tem um cachorro aí\". Você acha o cachorro e não deixa mais de vê-lo. O que isso mostra?",
+      "options": [
+        "A percepção junta o que o olho recebe com o que a pessoa já sabe.",
+        "A percepção depende só do que chega ao olho, sem usar a memória.",
+        "A percepção trava quando falta informação e só volta com mais cor.",
+        "A percepção guarda duas leituras da mesma imagem ao mesmo tempo."
+      ],
+      "answerIndex": 0,
+      "explanation": "Faltava informação na foto, e a dica completou. Ver não é só receber luz: o cérebro usa o que tem guardado. Por isso um ícone \"óbvio\" para você pode ser um borrão para quem nunca o viu.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q23",
+      "code": "IHC-123",
+      "category": "Aplicacao",
+      "concept": "Percepcao Visual",
+      "interleaving": false,
+      "question": "Um aviso amarelo fica meses parado no alto do site, e ninguém mais repara nele. Que fato sobre os sentidos ajuda a explicar isso?",
+      "options": [
+        "Os sentidos funcionam um de cada vez, primeiro a visão e depois o tato.",
+        "Os sentidos gravam na memória longa tudo o que aparece mais de uma vez.",
+        "Os sentidos precisam de mudança e param de notar o que fica sempre igual.",
+        "Os sentidos dão mais atenção ao que está parado e perto da borda da tela."
+      ],
+      "answerIndex": 2,
+      "explanation": "É o que acontece com o relógio no pulso e com o perfume: depois de um tempo, você não sente mais. **Sem mudança, a percepção some.** Aviso importante precisa aparecer na hora em que importa, não o tempo todo.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q24",
+      "code": "IHC-124",
+      "category": "Interleaving",
+      "concept": "Percepcao Visual",
+      "interleaving": true,
+      "question": "O comando `docker ps` mostra os containers em colunas alinhadas, cada uma com o título em cima. O que faz essa lista ser fácil de ler, mesmo sem cor nem linhas?",
+      "options": [
+        "O olho lê cada letra por comparação com um modelo guardado na memória.",
+        "O olho junta o que está perto e alinhado, e cada coluna vira um grupo.",
+        "O olho percebe melhor o texto claro que aparece sobre um fundo escuro.",
+        "O olho vê a tela inteira com a mesma nitidez, sem precisar se mover."
+      ],
+      "answerIndex": 1,
+      "explanation": "É o mesmo efeito do formulário da aula: o que está **perto e alinhado** é visto como grupo. Funciona até no terminal, só com espaços.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q25",
+      "code": "IHC-125",
+      "category": "Interleaving",
+      "concept": "Affordance e Significantes",
+      "interleaving": true,
+      "question": "Por que virar a tampa do condicionador para baixo funciona melhor do que aumentar o nome no rótulo?",
+      "options": [
+        "Porque o rótulo maior muda a função do frasco e confunde quem compra.",
+        "Porque a tampa para baixo deixa o frasco mais bonito ao lado do xampu.",
+        "Porque a letra grande cansa a vista e aumenta a carga de quem já sabe ler.",
+        "Porque a diferença é sentida na mão, mesmo com sabão e de olho fechado."
+      ],
+      "answerIndex": 3,
+      "explanation": "Junta duas semanas. O **contexto de uso** (semana 1) é o banho: olho fechado e água no rosto. O **sinal** (semana 2) só serve se der para perceber ali. Letra maior continua pedindo leitura.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m1-q26",
+      "code": "IHC-126",
+      "category": "Conceitual",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "O painel chama a senha 47. Você repete \"47, 47\" até o guichê e, dez minutos depois, já esqueceu. Onde esse número estava?",
+      "options": [
+        "Na memória sensorial, que guarda o som exato por vários minutos.",
+        "Na memória de longo prazo, que demora mais para ser encontrada.",
+        "Na memória de trabalho, que guarda pouca coisa por pouco tempo.",
+        "Na memória procedural, que guarda o jeito de fazer cada tarefa."
+      ],
+      "answerIndex": 2,
+      "explanation": "A **memória de trabalho** é rápida, pequena e provisória. Por isso a tela não deve pedir que a pessoa carregue um número de uma página para outra.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m1-q27",
+      "code": "IHC-127",
+      "category": "Aplicacao",
+      "concept": "Modelo GOMS",
+      "interleaving": false,
+      "question": "Para apagar uma frase, Ana seleciona tudo com o mouse e aperta Del. Beto põe o cursor no início e aperta Del vinte vezes. No modelo GOMS, o que muda entre os dois?",
+      "options": [
+        "O método, porque os passos são outros para a mesma meta.",
+        "A meta, porque cada um quer deixar o texto de um jeito.",
+        "O operador, porque só um deles usa ações elementares.",
+        "O golfo, porque só um deles recebe resposta do sistema."
+      ],
+      "answerIndex": 0,
+      "explanation": "A **meta** é a mesma: tirar a frase. Cada um usa um **método**, que é uma sequência de passos já aprendida. Mover o mouse e apertar uma tecla são os **operadores**.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m1-q28",
+      "code": "IHC-128",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre memória:",
+      "assertions": {
+        "first": "Emoção e prática ajudam uma informação a chegar à **memória de longo prazo**.",
+        "second": "A **memória de trabalho** tem capacidade ilimitada, mas demora para ser acessada."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A primeira é verdadeira: a aula cita a emoção e a prática. A segunda é falsa e troca as características: a memória de trabalho é **rápida e bem limitada**. A de longo prazo é que é mais lenta.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m1-q29",
+      "code": "IHC-129",
+      "category": "Norman",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": false,
+      "question": "Nos passos de Norman, você definiu o objetivo, planejou e apertou o botão. O que vem logo depois?",
+      "options": [
+        "Escolher outro botão parecido, para comparar os dois resultados.",
+        "Perceber o que mudou, para então interpretar e avaliar o resultado.",
+        "Formular a intenção, para então montar um novo plano de ações.",
+        "Guardar os passos na memória, para repetir a ação mais depressa."
+      ],
+      "answerIndex": 1,
+      "explanation": "Agir fecha o lado da **execução**. A avaliação tem três passos: **perceber** o que mudou, **interpretar** e **avaliar** se era o que você queria. Se a tela não muda, a pessoa para no primeiro.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m1-q30",
+      "code": "IHC-130",
+      "category": "Interleaving",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "question": "No terminal, `cp a.txt b.txt` termina sem escrever nada, e quem está começando não sabe se deu certo. Qual golfo ficou largo, e o que ajuda?",
+      "options": [
+        "O da execução. Ajuda decorar mais comandos antes de abrir o terminal.",
+        "O da execução. Ajuda trocar o nome dos arquivos por nomes mais curtos.",
+        "O da avaliação. Ajuda digitar o comando mais devagar e com mais atenção.",
+        "O da avaliação. Ajuda usar `cp -v`, que avisa, ou conferir com o `ls`."
+      ],
+      "answerIndex": 3,
+      "explanation": "A pessoa soube agir. O que falta é o retorno: **golfo da avaliação**. `cp -v` escreve o que copiou, e `ls` mostra o arquivo novo. No Linux, o silêncio costuma querer dizer que deu certo, mas isso precisa ser aprendido.",
+      "week": 3
     }
   ],
   "flashcards": [
@@ -317,23 +641,26 @@
       "front": "Qual a diferença fundamental entre **Interface** e **Interação** em IHC?",
       "back": "- **Interface:** o meio/superfície de contato (físico e conceitual) entre humano e sistema.\n- **Interação:** o processo dinâmico de comunicação/troca (ação e interpretação) que acontece *através* da interface em um determinado contexto de uso.",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc01"
+      "id": "ihc-m1-fc01",
+      "week": 1
     },
     {
       "front": "Na Aula 01 de IHC, quais são os dois tipos de **contato** que compõem uma interface?",
       "back": "**Contato Físico** (dispositivos motores/perceptivos, ergonomia) e **Contato Conceitual** (interpretação, raciocínio e modelo mental).",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc02"
+      "id": "ihc-m1-fc02",
+      "week": 1
     },
     {
       "front": "Por que o **Contexto de Uso** altera completamente o projeto de uma interface para a mesma funcionalidade?",
       "back": "Porque o ambiente físico, social e psicológico (ex.: sala de cirurgia com luvas e urgência vs. mesa de escritório silenciosa) muda os limites perceptivos, motores e de atenção do usuário.",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc03"
+      "id": "ihc-m1-fc03",
+      "week": 1
     },
     {
-      "front": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, [ ... ] — é [ ... ].",
-      "back": "Lema central de Don Norman e da Aula 01 sobre erro humano em sistemas mal projetados: quando o usuário não consegue usar ou interpretar a interface, NÃO é culpa do usuário — é falha de design/projeto.  (Chave: NÃO é culpa do usuário, falha de design/projeto)",
+      "front": "A pessoa não consegue usar a tela. Segundo a aula 1 e Don Norman, de quem é a culpa?",
+      "back": "**Do projeto, não da pessoa.** Se ela erra ou não entende, a interface deixou de mostrar o que precisava.",
       "tag": "Conceitos Base (Aula 01)",
       "id": "ihc-m1-fc04",
       "visual": {
@@ -343,13 +670,15 @@
         "alt": "Foto de um roteador com o cabo de energia torto, mal encaixado na lateral, ao lado de um texto sobre a dificuldade de usar tecnologia.",
         "caption": "Quando o projeto não impõe restrições claras, o erro é de design, não do usuário."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 1
     },
     {
       "front": "Qual decreto brasileiro citado na Aula 01 tornou obrigatória por lei a acessibilidade em portais públicos na internet (complementado depois pela LBI Lei 13.146/2015)?",
       "back": "**Decreto Presidencial nº 5.296 de 2004 (art. 47)**.",
       "tag": "Conceitos Base (Aula 01)",
-      "id": "ihc-m1-fc05"
+      "id": "ihc-m1-fc05",
+      "week": 1
     },
     {
       "front": "No diagrama de Dan Saffer visto no fim da Aula 01, qual campo amplo engloba *Interaction Design*, *Visual Design (UI)*, *Information Architecture* e *parte de HCI + Human Factors*?",
@@ -362,13 +691,15 @@
         "src": "./assets/ihc/aula01-venn-ihc-ui-ux.webp",
         "alt": "Círculos sobrepostos: o maior é User Experience Design. Dentro dele, Interaction Design toca Human Factors, Human-Computer Interaction, Visual Design, Industrial Design e Sound Design."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 1
     },
     {
       "front": "Affordance vs. Significante (Don Norman)",
       "back": "- **Affordance:** possibilidade real de ação entre usuário e objeto (ex.: um painel permite ser arrastado).\n- **Significante (*Signifier*):** pista perceptível (borda, sombra, ícone, cursor) que sinaliza *onde* e *como* executar a ação.",
       "tag": "Princípios de Design e Golfos de Norman",
-      "id": "ihc-m1-fc07"
+      "id": "ihc-m1-fc07",
+      "week": 2
     },
     {
       "front": "Golfo da Execução",
@@ -381,25 +712,29 @@
         "src": "./assets/ihc/aula05-golfos-norman.webp",
         "alt": "Duas setas em ciclo entre sistema e usuário. Execução: definir o objetivo, planejar e executar as ações. Avaliação: perceber o estado do sistema, interpretar o resultado e avaliar o progresso."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 3
     },
     {
       "front": "Golfo da Avaliação",
       "back": "Esforço do usuário para **perceber e interpretar o estado do sistema** após uma ação e saber se sua meta foi atingida.",
       "tag": "Princípios de Design e Golfos de Norman",
-      "id": "ihc-m1-fc09"
+      "id": "ihc-m1-fc09",
+      "week": 3
     },
     {
       "front": "Como o designer que criou o sistema se comunica com o Modelo Mental do usuário se ele não está presente ao lado do usuário?",
       "back": "Exclusivamente através da **Imagem do Sistema** (a interface visível, microcopy, feedbacks e comportamento).",
       "tag": "Princípios de Design e Golfos de Norman",
-      "id": "ihc-m1-fc10"
+      "id": "ihc-m1-fc10",
+      "week": 3
     },
     {
       "front": "Por que interfaces Gráficas (WIMP/GUI) democratizaram os computadores pessoais frente ao terminal CLI?",
       "back": "Porque substituíram a exigência de **memorização pura (recall)** de comandos exatos pelo **reconhecimento visual (recognition)** e manipulação direta.",
       "tag": "Princípios de Design e Golfos de Norman",
-      "id": "ihc-m1-fc11"
+      "id": "ihc-m1-fc11",
+      "week": 1
     },
     {
       "front": "Qual o limite aproximado da **Memória de Trabalho** humana ativa segundo a psicologia cognitiva moderna (Cowan)?",
@@ -412,19 +747,22 @@
         "src": "./assets/ihc/aula04-mpih-card-moran-newell.webp",
         "alt": "Diagrama: a entrada passa pelos receptores e pelo processador perceptivo até a memória de trabalho, que fica dentro da memória de longo prazo. O processador cognitivo usa essa memória, e o processador motor leva aos atuadores e à saída."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 3
     },
     {
-      "front": "Na Teoria da Carga Cognitiva, a carga [ ... ] vem da dificuldade natural do domínio, enquanto a carga [ ... ] é o desperdício mental causado por uma interface confusa ou mal estruturada.",
-      "back": "Na Teoria da Carga Cognitiva, a carga intrínseca vem da dificuldade natural do domínio, enquanto a carga extrínseca é o desperdício mental causado por uma interface confusa ou mal estruturada.  (Chave: intrínseca, extrínseca)",
+      "front": "Qual a diferença entre carga cognitiva **intrínseca** e **extrínseca**?",
+      "back": "- **Intrínseca:** a dificuldade do próprio assunto.\n- **Extrínseca:** o esforço a mais que uma tela confusa causa. É essa que o design consegue cortar.",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc13"
+      "id": "ihc-m1-fc13",
+      "week": 3
     },
     {
       "front": "Por que um alerta de erro estático num canto distante de um monitor grande passa batido pelo usuário?",
       "back": "Porque a **visão foveal** (alta acuidade para leitura) cobre apenas ~2° do campo visual sobre o ponto de foco atual, enquanto a **visão periférica** não lê texto fino estático.",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc14"
+      "id": "ihc-m1-fc14",
+      "week": 2
     },
     {
       "front": "Por que nunca devemos sinalizar erro ou status em UI usando **apenas cor** (ex.: borda vermelha vs. verde)?",
@@ -437,25 +775,141 @@
         "src": "./assets/ihc/aula01-semaforo-daltonismo.webp",
         "alt": "Duas fotos do mesmo semáforo. À esquerda, as três luzes aparecem em tons de amarelo; à direita, em vermelho, amarelo e verde."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 1
     },
     {
       "front": "Qual é a equação de Shannon para a **Lei de Fitts** e o que significam $D$ e $W$?",
       "back": "$$MT = a + b \\log_2\\left(1 + \\frac{D}{W}\\right)$$\nOnde $MT$ é o tempo de movimento, $D$ é a distância até o centro do alvo e $W$ é a largura/tamanho do alvo na direção do movimento.",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc16"
+      "id": "ihc-m1-fc16",
+      "week": 3
     },
     {
       "front": "Por que cantos e bordas externas da tela num PC desktop têm altíssima velocidade de clique pela Lei de Fitts?",
       "back": "Porque o cursor trava na borda física do monitor, tornando a largura efetiva do alvo $W$ **virtualmente infinita** (\"borda infinita\").",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc17"
+      "id": "ihc-m1-fc17",
+      "week": 3
     },
     {
       "front": "Usabilidade (ISO 9241-11)",
       "back": "Grau em que um sistema pode ser usado por usuários específicos para atingir objetivos com **eficácia, eficiência e satisfação** em um contexto específico de uso.",
       "tag": "Fatores Humanos, Cognição e Leis Quantitativas",
-      "id": "ihc-m1-fc18"
+      "id": "ihc-m1-fc18",
+      "week": 2
+    },
+    {
+      "front": "Quais são os dois lados da troca entre a pessoa e o sistema?",
+      "back": "- **Ação da pessoa:** clica, digita, manda um áudio.\n- **Ação do sistema:** mostra, avisa ou lembra, e a pessoa precisa interpretar.",
+      "tag": "Interface e história",
+      "id": "ihc-m1-fc19",
+      "week": 1
+    },
+    {
+      "front": "O que quer dizer **WIMP**?",
+      "back": "*Windows, icons, menus, pointing devices*: janelas, ícones, menus e apontador (o mouse). É o jeito de usar que se espalhou entre 1980 e 1995.",
+      "tag": "Interface e história",
+      "id": "ihc-m1-fc20",
+      "week": 1
+    },
+    {
+      "front": "Como se programavam os primeiros computadores, até 1945?",
+      "back": "Trocando **cabos e chaves** à mão. A resposta vinha em **luzes que piscavam**.",
+      "tag": "Interface e história",
+      "id": "ihc-m1-fc21",
+      "week": 1
+    },
+    {
+      "front": "Por que quem faz o sistema não deve se usar como exemplo de usuário?",
+      "back": "Porque já sabe onde tudo fica e é uma parte muito pequena das pessoas. O que é óbvio para quem fez pode não ser para mais ninguém.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc22",
+      "week": 2
+    },
+    {
+      "front": "O que mais importa num robô que opera, num app de ensino e num portal de notícias?",
+      "back": "- **Robô:** precisão.\n- **App de ensino:** ser fácil de usar.\n- **Portal:** ser fácil de alterar.\n\nA qualidade depende do contexto.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc23",
+      "week": 2
+    },
+    {
+      "front": "O que é **comunicabilidade**?",
+      "back": "É quando o design deixa clara a lógica do sistema e ajuda a pessoa a raciocinar e a decidir.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc24",
+      "week": 2
+    },
+    {
+      "front": "O que a frase \"menos é mais\" pede para uma tela?",
+      "back": "Pouca informação, poucas cores e **um foco**. Com tudo gritando, o olho não sabe por onde começar.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc25",
+      "week": 2
+    },
+    {
+      "front": "Quais são os três subsistemas do **Modelo do Processador Humano**?",
+      "back": "- **Perceptual:** ver, ouvir, sentir.\n- **Cognitivo:** pensar, lembrar, decidir.\n- **Motor:** mover e agir.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc26",
+      "week": 2
+    },
+    {
+      "front": "Por que você deixa de sentir o relógio no pulso?",
+      "back": "Porque os sentidos precisam de **mudança**. O que fica sempre igual some da percepção, inclusive um aviso fixo na tela.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc27",
+      "week": 2
+    },
+    {
+      "front": "Quais são os quatro fatores do design de um sistema interativo?",
+      "back": "**Pessoas**, **atividades**, **contexto** e **tecnologias**.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc28",
+      "week": 2
+    },
+    {
+      "front": "Por que evitar um parágrafo inteiro em LETRAS MAIÚSCULAS?",
+      "back": "Porque dificulta a leitura e cansa. O esforço vai para decifrar a letra, não para entender o texto.",
+      "tag": "Percepção e qualidade",
+      "id": "ihc-m1-fc29",
+      "week": 2
+    },
+    {
+      "front": "Qual caminho a informação faz na memória, do sentido até ficar guardada?",
+      "back": "1. **Memória sensorial** (visual, sonora, tátil)\n2. **Memória de trabalho**\n3. **Memória de longo prazo**",
+      "tag": "Memória, movimento e ação",
+      "id": "ihc-m1-fc30",
+      "week": 3
+    },
+    {
+      "front": "O que ajuda uma informação a ir para a memória de longo prazo?",
+      "back": "**Emoção** e **prática**.",
+      "tag": "Memória, movimento e ação",
+      "id": "ihc-m1-fc31",
+      "week": 3
+    },
+    {
+      "front": "O que querem dizer as quatro letras de **GOMS**?",
+      "back": "*Goals, operators, methods, selection rules*: **metas**, **operadores** (ações mínimas), **métodos** (passos já aprendidos) e **regras de seleção** (como a pessoa escolhe o método).",
+      "tag": "Memória, movimento e ação",
+      "id": "ihc-m1-fc32",
+      "week": 3
+    },
+    {
+      "front": "Depois de agir, quais são os três passos da **avaliação** para Norman?",
+      "back": "**Perceber** o que mudou, **interpretar** e **avaliar** se era o que você queria.",
+      "tag": "Memória, movimento e ação",
+      "id": "ihc-m1-fc33",
+      "week": 3
+    },
+    {
+      "front": "O que a **computação afetiva** tenta fazer?",
+      "back": "Criar sistemas que reconheçam emoções ou influam nelas. O exemplo da aula é uma pulseira que mede o suor da pele e ajuda a notar o estresse.",
+      "tag": "Memória, movimento e ação",
+      "id": "ihc-m1-fc34",
+      "week": 3
     }
   ]
 }

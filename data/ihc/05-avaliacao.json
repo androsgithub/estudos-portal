@@ -18,7 +18,8 @@
         "Inspeções formativas substituem integralmente a validação com usuários reais quando aplicadas no início do projeto."
       ],
       "answerIndex": 1,
-      "explanation": "Avaliação Formativa diagnostica e guia o design *durante* a construção com baixo custo; Avaliação Somativa mede o desempenho consolidado."
+      "explanation": "Avaliação Formativa diagnostica e guia o design *durante* a construção com baixo custo; Avaliação Somativa mede o desempenho consolidado.",
+      "week": 1
     },
     {
       "id": "ihc-m5-q02",
@@ -73,7 +74,8 @@
         "src": "./assets/ihc/aula20-curva-avaliadores.webp",
         "alt": "Gráfico de linha: a porcentagem sobe rápido até uns 75% com 5 avaliadores e depois devagar, até perto de 90% com 15.",
         "caption": "Após 5 avaliadores, o ganho marginal cai drasticamente enquanto o custo continua subindo."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m5-q03",
@@ -89,7 +91,8 @@
         "Alta confiabilidade pela padronização repetível do protocolo, mas baixa validade por não representar o público real."
       ],
       "answerIndex": 3,
-      "explanation": "Confiabilidade mede consistência/repetibilidade do método; Validade mede se estamos de fato avaliando o uso real pelo público-alvo correto."
+      "explanation": "Confiabilidade mede consistência/repetibilidade do método; Validade mede se estamos de fato avaliando o uso real pelo público-alvo correto.",
+      "week": 3
     },
     {
       "id": "ihc-m5-q04",
@@ -105,7 +108,8 @@
         "Em interfaces mobile com gestos contínuos; resolve-se substituindo usuários reais por percurso cognitivo automatizado."
       ],
       "answerIndex": 1,
-      "explanation": "Verbalizar pensamentos altera a velocidade motora/cognitiva natural. Para métricas puras de tempo, mede-se em silêncio e comenta-se assistindo ao vídeo depois."
+      "explanation": "Verbalizar pensamentos altera a velocidade motora/cognitiva natural. Para métricas puras de tempo, mede-se em silêncio e comenta-se assistindo ao vídeo depois.",
+      "week": 3
     },
     {
       "id": "ihc-m5-q05",
@@ -121,7 +125,8 @@
         "Liberdade de navegação global, padronização cromática de alertas e alinhamento geométrico dos componentes modais."
       ],
       "answerIndex": 2,
-      "explanation": "O sistema expôs jargão interno do SGBD (ferindo H2 e H9), não explicou que era preciso encerrar a assinatura ativa antes (H9) nem preveniu o estado inválido (H5)."
+      "explanation": "O sistema expôs jargão interno do SGBD (ferindo H2 e H9), não explicou que era preciso encerrar a assinatura ativa antes (H9) nem preveniu o estado inválido (H5).",
+      "week": 2
     },
     {
       "id": "ihc-m5-q06",
@@ -137,7 +142,8 @@
         "Análise de logs de sessão, contabilizando requisições ao servidor durante a primeira semana de operação hospitalar."
       ],
       "answerIndex": 0,
-      "explanation": "Enquanto a Avaliação Heurística é ampla por princípios gerais, o Percurso Cognitivo foca especificamente na aprendibilidade exploratória passo a passo."
+      "explanation": "Enquanto a Avaliação Heurística é ampla por princípios gerais, o Percurso Cognitivo foca especificamente na aprendibilidade exploratória passo a passo.",
+      "week": 1
     },
     {
       "id": "ihc-m5-q07",
@@ -160,7 +166,8 @@
         "src": "./assets/ihc/aula20-escala-severidade.webp",
         "alt": "Slide com a escala de 0 a 4: não é problema de usabilidade, problema cosmético, problema menor, problema grave e catástrofe de usabilidade.",
         "caption": "Combinação de Frequência, Impacto e Persistência define a prioridade de correção."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m5-q08",
@@ -176,7 +183,8 @@
         "Roteiros de teste devem indicar explicitamente o nome exato de cada menu para isolar fatores de percepção visual."
       ],
       "answerIndex": 1,
-      "explanation": "Na condução ética e válida, testamos a interface (nunca o participante), mantemos neutralidade sem guiar cliques e sempre rodamos 1–3 testes-piloto descartáveis antes."
+      "explanation": "Na condução ética e válida, testamos a interface (nunca o participante), mantemos neutralidade sem guiar cliques e sempre rodamos 1–3 testes-piloto descartáveis antes.",
+      "week": 3
     },
     {
       "id": "ihc-m5-q09",
@@ -192,7 +200,8 @@
         "Sobrecarga da memória semântica, ausência de protótipo conceitual e falha na heurística de compatibilidade metafórica."
       ],
       "answerIndex": 2,
-      "explanation": "Une a psicofísica motora (Fitts), ergonomia de alcance de uma mão no celular (Thumb Zone + Touch Target) e inspeção de prevenção/reversão de erros críticos (Nielsen)."
+      "explanation": "Une a psicofísica motora (Fitts), ergonomia de alcance de uma mão no celular (Thumb Zone + Touch Target) e inspeção de prevenção/reversão de erros críticos (Nielsen).",
+      "week": 2
     },
     {
       "id": "ihc-m5-q10",
@@ -208,7 +217,8 @@
         "Erros de validação em formulários devem ser exibidos exclusivamente em caixas modais bloqueantes no topo da janela."
       ],
       "answerIndex": 0,
-      "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes."
+      "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes.",
+      "week": 1
     },
     {
       "id": "ihc-m5-q11",
@@ -237,7 +247,8 @@
         1,
         2
       ],
-      "explanation": "O mockup exemplifica violações severas de **H2** (jargão ISO-20022/pacs.008), **H4** (quebra total do padrão cromático e de botões) e **H5** (convite visual a um erro catastrófico de encerramento de conta)."
+      "explanation": "O mockup exemplifica violações severas de **H2** (jargão ISO-20022/pacs.008), **H4** (quebra total do padrão cromático e de botões) e **H5** (convite visual a um erro catastrófico de encerramento de conta).",
+      "week": 2
     },
     {
       "id": "ihc-m5-q12",
@@ -282,7 +293,8 @@
         "Reunir os 15 avaliadores na mesma sala desde o minuto zero para que votem coletivamente cada defeito encontrado."
       ],
       "answerIndex": 0,
-      "explanation": "Como os avaliadores 6 a 15 na mesma versão rendem apenas +15% adicionais (com muita duplicação), dividir o orçamento em **3 ciclos iterativos de 5** permite corrigir os 77% iniciais e validar se as correções introduziram novos problemas."
+      "explanation": "Como os avaliadores 6 a 15 na mesma versão rendem apenas +15% adicionais (com muita duplicação), dividir o orçamento em **3 ciclos iterativos de 5** permite corrigir os 77% iniciais e validar se as correções introduziram novos problemas.",
+      "week": 2
     },
     {
       "id": "ihc-m5-q13",
@@ -305,7 +317,295 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 3,
-      "explanation": "A **Asserção I é FALSA** (o simultâneo distorce métricas puras de tempo justamente pela sobrecarga da fala); a **Asserção II é VERDADEIRA** (no modo retrospectivo, o participante executa em ritmo natural e comenta assistindo à gravação depois)."
+      "explanation": "A **Asserção I é FALSA** (o simultâneo distorce métricas puras de tempo justamente pela sobrecarga da fala); a **Asserção II é VERDADEIRA** (no modo retrospectivo, o participante executa em ritmo natural e comenta assistindo à gravação depois).",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q14",
+      "code": "IHC-514",
+      "category": "Aplicacao",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "scenario": "O paciente quer marcar uma consulta. Na tela há um botão grande, bem à vista: \"Processar solicitação\". Ele olha e continua procurando.",
+      "question": "Qual pergunta do percurso cognitivo recebe um \"não\" aqui?",
+      "options": [
+        "A pessoa vai querer marcar uma consulta?",
+        "A pessoa vai ver que o botão está na tela?",
+        "A pessoa vai saber que a consulta deu certo?",
+        "A pessoa vai ligar esse botão ao que ela quer?"
+      ],
+      "answerIndex": 3,
+      "explanation": "Ela quer marcar e vê o botão. O que falta é **associar** \"Processar solicitação\" a \"marcar consulta\". Trocar o texto do botão resolve.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q15",
+      "code": "IHC-515",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "O que um plano de avaliação precisa responder? Marque todas.",
+      "options": [
+        "Em que etapa o projeto está agora.",
+        "Que defeitos ficam fora do relatório.",
+        "Quantas pessoas dá para chamar.",
+        "Quão grave seria um erro nessa tela."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Etapa, pessoas, **risco**, custo e tempo definem o método. Esconder defeito não faz parte: a avaliação existe para **achar** problemas.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q16",
+      "code": "IHC-516",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre o percurso cognitivo:",
+      "assertions": {
+        "first": "Ele pode ser feito com um protótipo **no papel**, que ainda não funciona.",
+        "second": "Os avaliadores respondem às mesmas quatro perguntas **para cada ação** da tarefa."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas uma não explica a outra. Dá para usar papel porque o avaliador **imagina** a pessoa fazendo a tarefa. Nada precisa rodar.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q17",
+      "code": "IHC-517",
+      "category": "Aplicacao",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "Uma empresa tem cinco aplicativos e quer saber se todos usam os mesmos nomes, cores e lugares. Qual método combina?",
+      "options": [
+        "O percurso cognitivo, com uma tarefa em cada aplicativo.",
+        "O teste de usabilidade, com cinco pessoas por aplicativo.",
+        "A inspeção de consistência, na família toda de telas.",
+        "A entrevista, perguntando que aplicativo é o mais bonito."
+      ],
+      "answerIndex": 2,
+      "explanation": "A **inspeção de consistência** compara termos, cores, posição e formato dentro de uma **família** de telas. O percurso olha a tarefa, e não o conjunto.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q18",
+      "code": "IHC-518",
+      "category": "Interleaving",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": true,
+      "question": "Antes de rodar um script no Linux, você lê linha por linha e imagina o que cada uma faz. O percurso cognitivo nasceu dessa ideia. O que ele troca?",
+      "options": [
+        "Troca as linhas do código pelos passos de uma tarefa, na cabeça de quem nunca usou.",
+        "Troca a leitura do código por um programa que clica sozinho em todos os botões.",
+        "Troca o script por uma lista de heurísticas, conferida por três a cinco avaliadores.",
+        "Troca quem programou por um usuário de verdade, que lê as linhas em voz alta."
+      ],
+      "answerIndex": 0,
+      "explanation": "A leitura passo a passo do código procura **defeito no programa**. O percurso segue os passos da pessoa e procura o ponto em que ela **não saberia continuar**.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q19",
+      "code": "IHC-519",
+      "category": "Aplicacao",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "A equipe tem um protótipo, dois dias e nenhum dinheiro para chamar usuários. O que faz mais sentido, pela aula?",
+      "options": [
+        "Esperar a verba, porque avaliação sem usuário não vale nada.",
+        "Fazer uma inspeção agora e um teste com pessoas quando der.",
+        "Lançar assim mesmo e usar as reclamações como avaliação.",
+        "Trocar o teste com pessoas pela inspeção até o fim do projeto."
+      ],
+      "answerIndex": 1,
+      "explanation": "A inspeção é **rápida e barata** e já tira os problemas mais visíveis. Mas ela funciona melhor **combinada** com o teste. O pior caminho é não avaliar.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m5-q20",
+      "code": "IHC-520",
+      "category": "Aplicacao",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Um avaliador anotou: \"não gosto de verde\". Os outros quatro não veem problema: o contraste é bom e a cor segue o padrão do sistema. Que grau de severidade o grupo dá?",
+      "options": [
+        "Grau 2, porque é um problema menor e pode esperar.",
+        "Grau 1, porque toda questão de cor é só cosmética.",
+        "Grau 0, porque é gosto, e não problema de uso.",
+        "Grau 4, porque a tela inteira usa a mesma cor."
+      ],
+      "answerIndex": 2,
+      "explanation": "O **0** existe para isso: \"não concordo que seja um problema de usabilidade\". O achado precisa apontar uma **heurística quebrada**, e gosto não é heurística.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m5-q21",
+      "code": "IHC-521",
+      "category": "Conceitual",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Na avaliação mostrada em aula, cinco avaliadores anotaram 82 achados, e a lista final ficou com 51. O que aconteceu com os outros?",
+      "options": [
+        "Alguns estavam repetidos, e outros não eram problemas de verdade.",
+        "Foram corrigidos pela equipe antes de a reunião final começar.",
+        "Eram leves demais, e só os de grau 3 e 4 entraram na lista.",
+        "Vieram do avaliador com menos experiência e foram descartados."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada um avalia **sozinho**, então o mesmo problema aparece em várias listas. A reunião junta os iguais e tira o que não se sustenta.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m5-q22",
+      "code": "IHC-522",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre quem faz a avaliação heurística:",
+      "assertions": {
+        "first": "Os avaliadores devem **conversar desde o começo**, para chegar todos à mesma lista.",
+        "second": "Um avaliador bem experiente consegue achar, **sozinho**, todos os problemas da tela."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 4,
+      "explanation": "As duas são falsas. Primeiro cada um avalia **sozinho**, para não copiar o olhar do outro. E pessoas diferentes acham problemas diferentes: por isso são de **3 a 5**.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m5-q23",
+      "code": "IHC-523",
+      "category": "Aplicacao",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Você vai testar um app de banco com quatro tarefas. Por qual delas o participante deve começar?",
+      "options": [
+        "Contratar um empréstimo, porque é a mais importante para o banco.",
+        "Contestar uma compra, porque mostra logo até onde ele consegue ir.",
+        "Mudar o limite do Pix, porque passa por várias telas do aplicativo.",
+        "Ver o saldo, porque é simples e ajuda a pessoa a ganhar confiança."
+      ],
+      "answerIndex": 3,
+      "explanation": "A dificuldade deve ser **gradativa**. Se a primeira tarefa trava, a pessoa fica nervosa, e o nervosismo atrapalha todas as outras.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q24",
+      "code": "IHC-524",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre receber o participante:",
+      "assertions": {
+        "first": "Quando a pessoa erra durante o teste, quem está sendo avaliado é o **sistema**, e não ela.",
+        "second": "Como ela aceitou participar, a equipe já pode **mostrar a gravação** em público."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A primeira é verdadeira, e é bom dizer isso logo na chegada. A segunda é falsa: a equipe garante o **anonimato** e avisa que ela pode parar quando quiser.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q25",
+      "code": "IHC-525",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Quais destas são **medidas de desempenho** num teste? Marque todas.",
+      "options": [
+        "Quantos minutos a tarefa levou.",
+        "Quantas vezes a ajuda foi aberta.",
+        "Qual frase a pessoa usou no elogio.",
+        "Quantos erros houve no caminho."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Medida de desempenho é o que se **conta** enquanto a pessoa usa. O elogio é opinião: também interessa, mas entra na satisfação.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q26",
+      "code": "IHC-526",
+      "category": "Aplicacao",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Quem projetou o menu não acredita que ele confunde. Segundo a aula, o que convence mais depressa?",
+      "options": [
+        "Mandar um relatório com a lista completa das heurísticas quebradas.",
+        "Mostrar o vídeo de várias pessoas abrindo o menu errado.",
+        "Pedir que ele mesmo use o menu até concordar com a equipe.",
+        "Fazer uma votação entre os colegas que ajudaram a projetar."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ver **gente de verdade** errando no mesmo lugar, uma vez atrás da outra, é difícil de contestar. A professora diz que isso convence e motiva.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q27",
+      "code": "IHC-527",
+      "category": "Interleaving",
+      "concept": "Teste de Usabilidade",
+      "interleaving": true,
+      "question": "Além do vídeo de duas horas, o sistema grava um log com o horário de cada mensagem de erro. Como esse arquivo ajuda na análise?",
+      "options": [
+        "Ele troca o vídeo, porque mostra o que a pessoa estava pensando.",
+        "Ele garante que o teste é válido, porque todo log tem um horário.",
+        "Com um `grep`, você acha os horários e vai direto a esses trechos.",
+        "Com um `rm`, você apaga os erros e deixa só as tarefas concluídas."
+      ],
+      "answerIndex": 2,
+      "explanation": "Rever vídeo é **lento e cansativo**. O log diz **quando** algo aconteceu, e o vídeo mostra **como**. Anotar durante o teste ajuda do mesmo jeito.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m5-q28",
+      "code": "IHC-528",
+      "category": "Interleaving",
+      "concept": "Teste de Usabilidade",
+      "interleaving": true,
+      "question": "No treino de Eloquência, você fala de improviso e só depois ouve a gravação para contar os tropeços. Que técnica de teste usa a mesma ideia?",
+      "options": [
+        "Usar a tela primeiro e comentar depois, vendo o próprio vídeo.",
+        "Falar em voz alta tudo o que pensa enquanto usa a tela.",
+        "Fazer um teste-piloto com uma pessoa e jogar fora o resultado.",
+        "Colocar duas pessoas para usar juntas e conversar entre si."
+      ],
+      "answerIndex": 0,
+      "explanation": "Fazer e comentar **ao mesmo tempo** divide a atenção: a pessoa fica mais lenta e erra mais. Separar as duas coisas deixa o desempenho natural e ainda traz a explicação.",
+      "week": 3
     }
   ],
   "flashcards": [
@@ -313,31 +613,36 @@
       "front": "Avaliação Formativa",
       "back": "Avaliação realizada **durante** a construção (protótipos/wireframes) para diagnosticar falhas e guiar redesign rápido.",
       "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
-      "id": "ihc-m5-fc01"
+      "id": "ihc-m5-fc01",
+      "week": 1
     },
     {
       "front": "Avaliação Somativa",
       "back": "Avaliação realizada ao **final** de uma etapa/release para medir qualidade global, benchmark ou validar metas de desempenho.",
       "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
-      "id": "ihc-m5-fc02"
+      "id": "ihc-m5-fc02",
+      "week": 1
     },
     {
       "front": "Qual é a diferença central entre **Inspeção de Usabilidade** e **Teste de Usabilidade**?",
       "back": "A Inspeção é **preditiva** e feita por avaliadores/especialistas **sem usuários finais**; o Teste de Usabilidade é **empírico** e observa **usuários representativos** executando tarefas reais.",
       "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
-      "id": "ihc-m5-fc03"
+      "id": "ihc-m5-fc03",
+      "week": 1
     },
     {
       "front": "Qual é o foco específico do **Percurso Cognitivo** (*Cognitive Walkthrough*)?",
       "back": "Avaliar a **facilidade de aprendizagem por exploração** (*learnability*) de uma interface por **usuários novatos**, passo a passo.",
       "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
-      "id": "ihc-m5-fc04"
+      "id": "ihc-m5-fc04",
+      "week": 1
     },
     {
       "front": "Quais são as **4 perguntas** da Fase de Análise do Percurso Cognitivo para cada ação?",
       "back": "1. O usuário tentará fazer a **ação correta**?\n2. Perceberá que a ação correta **está disponível**?\n3. **Associará** a ação ao efeito desejado?\n4. Perceberá **progresso** após executar a ação?",
       "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
-      "id": "ihc-m5-fc05"
+      "id": "ihc-m5-fc05",
+      "week": 1
     },
     {
       "front": "Na Avaliação Heurística, qual é a **faixa ideal de avaliadores** independentes e quanto ela descobre aproximadamente?",
@@ -350,73 +655,85 @@
         "src": "./assets/ihc/aula20-curva-avaliadores.webp",
         "alt": "Gráfico de linha: a porcentagem sobe rápido até uns 75% com 5 avaliadores e depois devagar, até perto de 90% com 15."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 2
     },
     {
       "front": "**H1 — Visibilidade do status do sistema**",
       "back": "Manter o usuário informado sobre o que está acontecendo por meio de **feedback adequado em tempo razoável** (ex.: barra de progresso, *loading*).",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc07"
+      "id": "ihc-m5-fc07",
+      "week": 2
     },
     {
       "front": "**H2 — Compatibilidade do sistema com o mundo real**",
       "back": "Falar a **linguagem do usuário** (sem jargões técnicos) e seguir convenções e metáforas naturais do domínio.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc08"
+      "id": "ihc-m5-fc08",
+      "week": 2
     },
     {
       "front": "**H3 — Controle do usuário e liberdade**",
       "back": "Oferecer **\"saídas de emergência\"** claras para desfazer ou cancelar ações acidentais (ex.: *Undo/Redo*, restaurar da lixeira).",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc09"
+      "id": "ihc-m5-fc09",
+      "week": 2
     },
     {
       "front": "**H4 — Consistência e padrões**",
       "back": "Garantir que palavras, ícones, cores e ações idênticas signifiquem a **mesma coisa** em toda a interface e sigam convenções da plataforma.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc10"
+      "id": "ihc-m5-fc10",
+      "week": 2
     },
     {
       "front": "**H5 — Prevenção de erros**",
       "back": "Projetar a interface para **impedir que o erro ocorra** antes mesmo de precisar exibir uma mensagem de erro (ex.: desabilitar datas inválidas, confirmação destrutiva).",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc11"
+      "id": "ihc-m5-fc11",
+      "week": 2
     },
     {
       "front": "**H6 — Reconhecimento em vez de lembrança**",
       "back": "Minimizar carga de memória do usuário tornando **objetos, ações e opções visíveis** ou recuperáveis (ex.: autocomplete, histórico recente).",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc12"
+      "id": "ihc-m5-fc12",
+      "week": 2
     },
     {
       "front": "**H7 — Flexibilidade e eficiência de uso**",
       "back": "Oferecer **aceleradores** invisíveis ao novato (atalhos de teclado, macros, login social) para acelerar usuários experientes.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc13"
+      "id": "ihc-m5-fc13",
+      "week": 2
     },
     {
       "front": "**H8 — Estética e design minimalista**",
       "back": "Evitar informações irrelevantes ou raramente necessárias nos diálogos, pois cada elemento extra **compete com os dados relevantes**.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc14"
+      "id": "ihc-m5-fc14",
+      "week": 2
     },
     {
       "front": "**H9 — Ajudar a reconhecer, diagnosticar e recuperar erros**",
       "back": "Exibir mensagens de erro em **linguagem clara (sem códigos crípticos)**, explicando o problema e sugerindo solução construtiva.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc15"
+      "id": "ihc-m5-fc15",
+      "week": 2
     },
     {
       "front": "**H10 — Ajuda e documentação**",
       "back": "Quando necessária, a documentação deve ser **fácil de buscar**, focada na tarefa do usuário, concisa e com passos objetivos.",
       "tag": "As 10 Heurísticas de Nielsen",
-      "id": "ihc-m5-fc16"
+      "id": "ihc-m5-fc16",
+      "week": 2
     },
     {
       "front": "Quais são os **3 fatores** combinados para atribuir o **Grau de Severidade (0–4)** de Nielsen?",
       "back": "**Frequência** (comum vs. raro), **Impacto** (fácil vs. difícil de contornar) e **Persistência** (esporádica vs. repetitiva).",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc17"
+      "id": "ihc-m5-fc17",
+      "week": 2
     },
     {
       "front": "Na escala de severidade de Nielsen, o que diferencia o nível **3** do nível **4**?",
@@ -429,31 +746,127 @@
         "src": "./assets/ihc/aula20-escala-severidade.webp",
         "alt": "Slide com a escala de 0 a 4: não é problema de usabilidade, problema cosmético, problema menor, problema grave e catástrofe de usabilidade."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 2
     },
     {
       "front": "Confiabilidade vs. Validade em Testes de Usabilidade?",
       "back": "- **Confiabilidade:** Grau de certeza de que o mesmo resultado será obtido ao **repetir** o teste (padronização).\n- **Validade:** Grau em que o teste reflete **de fato** os aspectos da interface para o **público-alvo real**.",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc19"
+      "id": "ihc-m5-fc19",
+      "week": 3
     },
     {
-      "front": "Por que o protocolo ==Think Aloud simultâneo== é inadequado para ==métricas quantitativas de desempenho (tempo/erros)==?",
-      "back": "Porque verbalizar o pensamento enquanto opera cria carga extra, deixando o usuário **mais lento e propenso a erros** (use *Think Aloud* retrospectivo nesse caso).",
+      "front": "Por que não usar o **pensar em voz alta** quando você quer medir tempo e erros?",
+      "back": "Falar enquanto usa deixa a pessoa **mais lenta** e com **mais erros**. Para medir, peça silêncio e deixe o comentário para depois, com o vídeo.",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc20"
+      "id": "ihc-m5-fc20",
+      "week": 3
     },
     {
       "front": "Para que serve o **Teste-Piloto** (1 a 3 pessoas) antes do Teste de Usabilidade oficial?",
       "back": "Refinar roteiro, enunciados das tarefas, equipamentos e tempo de sessão; os **dados do piloto são descartados**.",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc21"
+      "id": "ihc-m5-fc21",
+      "week": 3
     },
     {
       "front": "Quais garantias éticas (**TCLE**) devem ser comunicadas na **Introdução** de um Teste de Usabilidade?",
       "back": "O **sistema** está sendo avaliado (não o usuário); participação é **voluntária** e pode parar a qualquer momento; resultados são **confidenciais/anônimos**; gravações exigem consentimento.",
       "tag": "Severidade e Testes Empíricos de Usabilidade",
-      "id": "ihc-m5-fc22"
+      "id": "ihc-m5-fc22",
+      "week": 3
+    },
+    {
+      "front": "Que perguntas um **plano de avaliação** responde?",
+      "back": "Em que **etapa** está, quão **novo** e quão **crítico** é o sistema, quantas **pessoas** há, e quanto **custo e tempo** dá para gastar.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc23",
+      "week": 1
+    },
+    {
+      "front": "Avaliar no **laboratório** ou no **lugar de uso**?",
+      "back": "Os dois servem. No laboratório, tudo é controlado. No lugar da pessoa, aparece o **contexto**: barulho, pressa, interrupção.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc24",
+      "week": 1
+    },
+    {
+      "front": "O que faz uma **inspeção de consistência**?",
+      "back": "Compara nomes, cores e posições dentro de uma **família de telas**, para ver se seguem o mesmo padrão.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc25",
+      "week": 1
+    },
+    {
+      "front": "O que preparar **antes** de um percurso cognitivo?",
+      "back": "1. O protótipo\n2. A tarefa\n3. As ações, em ordem\n4. Quem é a pessoa e o que ela já sabe",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc26",
+      "week": 1
+    },
+    {
+      "front": "O que conta como **problema de usabilidade**?",
+      "back": "Qualquer parte da tela em que uma **mudança melhoraria** uma medida de uso, como tempo, erros ou satisfação.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc27",
+      "week": 1
+    },
+    {
+      "front": "Achou o problema. A avaliação **acabou**?",
+      "back": "Não. Falta dizer a **gravidade**, sugerir a **correção** e conversar com quem desenvolve.",
+      "tag": "Avaliação Formativa, Somativa e Percurso Cognitivo",
+      "id": "ihc-m5-fc28",
+      "week": 1
+    },
+    {
+      "front": "Quais são as **quatro etapas** de um teste de usabilidade?",
+      "back": "1. **Preparação**: sala e aparelho prontos\n2. **Introdução**: receber e explicar\n3. **Teste**: observar as tarefas\n4. **Final**: conversar e aplicar o questionário",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc29",
+      "week": 3
+    },
+    {
+      "front": "Quantas pessoas da equipe falam com o participante **durante** o teste?",
+      "back": "**Uma só.** E ela não comenta se a pessoa está indo bem ou mal.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc30",
+      "week": 3
+    },
+    {
+      "front": "Não consegui usuários reais. Quem posso chamar?",
+      "back": "Pessoas com **idade, estudo e experiência parecidos** com os do público, e que conheçam o assunto no mesmo nível.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc31",
+      "week": 3
+    },
+    {
+      "front": "Como escolher as **tarefas** do teste?",
+      "back": "Que representem o **uso de verdade**, caibam na sessão e vão da **mais fácil para a mais difícil**.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc32",
+      "week": 3
+    },
+    {
+      "front": "Cite quatro **medidas de desempenho** de um teste",
+      "back": "- Tempo para terminar\n- Tarefas concluídas\n- Número de erros\n- Vezes que abriu a ajuda",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc33",
+      "week": 3
+    },
+    {
+      "front": "Se há gravação, por que ainda **anotar** durante o teste?",
+      "back": "Porque rever vídeo é demorado. A anotação com o horário leva você **direto ao trecho** que importa.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc34",
+      "week": 3
+    },
+    {
+      "front": "A inspeção pode **substituir** o teste com pessoas?",
+      "back": "Não. Ela é mais barata e acha muita coisa, mas **nada substitui o teste** com quem usa. O melhor é combinar os dois.",
+      "tag": "Severidade e Testes Empíricos de Usabilidade",
+      "id": "ihc-m5-fc35",
+      "week": 3
     }
   ]
 }

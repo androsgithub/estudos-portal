@@ -1,5 +1,5 @@
-import { Baby, Bell, Bot, Calculator, ChartColumn, FolderOpen, House, Lightbulb, Mail, Mic, Pencil, Server, ShoppingCart, Stethoscope, Store, Tag, Undo2 } from 'lucide-react'
-import { ACC, arrow, bad, BAD, box, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, LINE, lines, list, MUTE, o, OK, OKBG, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
+import { Baby, Bell, Bot, Calculator, ChartColumn, Cookie, Eye, FolderOpen, Guitar, House, Lightbulb, Lock, Mail, Mic, Pencil, Piano, Server, ShoppingCart, Stethoscope, Store, Tag, Undo2, type LucideIcon } from 'lucide-react'
+import { ACC, arrow, bad, BAD, BG, box, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, LINE, lines, list, MARK, MUTE, o, OK, OKBG, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
 
 const step = (x: number, y: number, w: number, text: string, on = false, h = 52) => <g>{r(x, y, w, h, { r: 10, f: on ? SEL : PANEL, c: on ? ACC : STRONG })}{t(x + w / 2, y + h / 2 + 8, text, { b: on })}</g>
 const cookie = (two: boolean) => win(<>
@@ -122,4 +122,68 @@ export default {
   'Tela bonita, fluxo errado': duo('Tela enfeitada que pede o cartão antes de mostrar o preço, e tela simples na ordem certa',
     bad('Bonita e fora de ordem', <>{r(6, 10, 288, 310, { r: 16, f: '#ede9fe', c: '#7c3aed' })}{['1. Cartão', '2. Cadastro', '3. Ver o preço'].map((x, i) => <g key={x}>{r(28, 40 + i * 92, 244, 66, { r: 33, f: '#7c3aed' })}{t(150, 82 + i * 92, x, { b: true, c: '#fff', s: 26 })}</g>)}</>),
     good('Simples e na ordem', <>{r(6, 10, 288, 310, { r: 12, c: MUTE })}{['1. Ver o preço', '2. Cadastro', '3. Cartão'].map((x, i) => <g key={x}>{r(28, 40 + i * 92, 244, 66, { c: STRONG })}{t(150, 82 + i * 92, x, { s: 26 })}</g>)}</>)),
+  // Assuntos novos das semanas
+  'Ficha de papel na recepção': duo('Ficha com nome e CPF aberta no balcão para outra pessoa ler, e a ficha guardada numa gaveta trancada',
+    bad('À vista de todos', <>{r(20, 210, 260, 22, { r: 5, f: STRONG })}{r(40, 60, 130, 146, { f: BG, c: INK2 })}{t(105, 96, 'Ana Reis', { b: true })}{t(105, 130, 'CPF 123…', { s: 21 })}{lines(56, 150, 96, 2)}{ico(Eye, 232, 110, 72, BAD, 2)}{t(150, 286, 'qualquer um lê', { c: BAD, b: true, s: 24 })}</>),
+    good('Guardada', <>{r(50, 40, 200, 80, { c: INK2 })}{r(50, 128, 200, 100, { c: OK, w: 3 })}{r(120, 74, 60, 10, { r: 5, f: STRONG })}{ico(Lock, 150, 178, 56, OK, 2.2)}{t(150, 286, 'só quem precisa', { c: OK, b: true, s: 24 })}</>)),
+  'Cookie que reconhece você': solo('O mesmo navegador visita o site em dois dias; no segundo, o site o reconhece pelo cookie', <>
+    {win(<>{t(150, 100, 'segunda', { c: INK2, s: 23 })}{ico(Cookie, 150, 176, 92, '#b45309', 1.8)}{t(150, 270, 'guarda o nº 482', { s: 23 })}</>)}
+    {arrow(302, 170, 322, 170, ACC, 4)}
+    <g transform="translate(320 0)">{win(<>{t(150, 100, 'terça', { c: INK2, s: 23 })}{ico(Cookie, 74, 176, 60, '#b45309', 1.8)}{t(184, 168, 'Nº 482,', { s: 25, b: true, c: ACC })}{t(184, 200, 'é você!', { s: 25, b: true, c: ACC })}{t(150, 270, 'identifica alguém', { s: 23 })}</>)}</g>
+  </>),
+  'Total de visitas do mês': duo('Lista com o nome e o horário de cada pessoa, e um número só com o total de visitas',
+    side('Dado pessoal', win(<>{['Ana 8h12', 'Beto 8h15', 'Caio 8h31', 'Duda 9h04'].map((x, i) => <g key={x}>{o(44, 88 + i * 56, 16, { f: '#f2c79b', c: INK2 })}{t(76, 96 + i * 56, x, { a: 'start', s: 24 })}</g>)}</>)),
+    side('Só um número', win(<>{t(150, 180, '12 mil', { b: true, s: 56 })}{t(150, 226, 'visitas em março', { c: INK2, s: 24 })}</>))),
+  'CPF que ninguém precisava pedir': duo('Cadastro de boletim que pede nome, CPF e celular, e cadastro que pede só o e-mail',
+    bad('Pede demais', win(<>{t(150, 74, 'Boletim', { b: true, s: 24 })}{field(28, 116, 244, 'E-mail')}{field(28, 192, 244, 'CPF', '', { bad: true })}{field(28, 268, 244, 'Celular', '', { bad: true })}</>)),
+    good('Só o que usa', win(<>{t(150, 74, 'Boletim', { b: true, s: 24 })}{field(28, 126, 244, 'E-mail', '', { on: true })}{btn(28, 200, 244, 'Quero receber')}</>))),
+
+  'Guia de cores e palavras': duo('Três botões da mesma ação com cores e nomes diferentes, e três botões iguais',
+    bad('Cada um de um jeito', <>{btn(50, 30, 200, 'Gravar', { h: 62, s: 25, f: '#7c3aed', c: '#fff' })}{btn(50, 126, 200, 'Salvar', { h: 62, s: 25 })}{btn(50, 222, 200, 'Guardar', { h: 62, s: 25, f: '#15803d', c: '#fff' })}</>),
+    good('Um guia só', <>{btn(50, 30, 200, 'Salvar', { h: 62, s: 25 })}{btn(50, 126, 200, 'Salvar', { h: 62, s: 25 })}{btn(50, 222, 200, 'Salvar', { h: 62, s: 25 })}</>)),
+  'Protótipo para mostrar': duo('Documento cheio de texto que ninguém entende, e um celular com a ideia para tocar',
+    bad('Explicar por escrito', <>{r(60, 10, 180, 210, { c: MUTE })}{lines(78, 34, 146, 10)}{person(150, 256, 'neutra', 0.8)}{t(214, 262, '?', { s: 44, b: true, c: BAD })}</>),
+    good('Mostrar', phone(<>{t(150, 72, 'Marcar', { b: true, s: 25 })}{btn(70, 100, 160, 'Seg, 9h', { line: true })}{btn(70, 160, 160, 'Ter, 14h', { line: true })}{btn(70, 236, 160, 'Confirmar')}{hand(222, 272, 1.2)}</>))),
+  'Teste com quem usa': solo('Uma pessoa usa o celular enquanto outra observa e anota', <>
+    {person(170, 150, 'neutra', 1.4)}{r(226, 176, 62, 104, { r: 10, c: INK2, w: 3 })}{btn(234, 236, 46, 'Ok', { h: 30, s: 21 })}{hand(274, 262, 1.1)}
+    {person(470, 150, 'feliz', 1.4)}{r(360, 196, 74, 92, { r: 6, c: INK2 })}{lines(370, 212, 56, 4, 17)}{ico(Pencil, 432, 268, 36, ACC, 2)}
+    {t(170, 312, 'usa sem ajuda', { s: 24, b: true })}{t(470, 312, 'olha e anota', { s: 24, b: true })}
+  </>),
+  'Banco com dois pés': duo('Banco com dois pés caindo e banco com três pés firme',
+    bad('Falta o teste', <>{t(150, 34, 'interface', { b: true, s: 24 })}<g transform="rotate(14 150 120)">{r(50, 90, 200, 24, { r: 8, f: '#d6a76c', c: '#8a5a24' })}{p('M84 116l-14 130M150 116v132', { c: '#8a5a24', w: 13 })}</g>{p('M216 146l14 120', { c: BAD, d: '8 9', w: 4 })}{t(150, 312, 'guia + protótipo', { s: 23, c: BAD, b: true })}</>),
+    good('Os três', <>{t(150, 34, 'interface', { b: true, s: 24 })}{r(50, 74, 200, 24, { r: 8, f: '#d6a76c', c: '#8a5a24' })}{p('M84 100l-22 172M150 100v176M216 100l22 172', { c: '#8a5a24', w: 13 })}{t(150, 312, 'guia + protótipo + teste', { s: 23, c: OK, b: true })}</>)),
+
+  'Comentário no lugar do desenho': duo('Menu desenhado em todos os detalhes e uma caixa simples com um comentário ao lado',
+    bad('Horas no detalhe', win(<>{r(30, 60, 150, 44, { f: SEL, c: ACC })}{t(44, 90, 'Mais ▾', { a: 'start', b: true })}{['Preços', 'Ajuda', 'Conta', 'Sair'].map((x, i) => <g key={x}>{r(30, 106 + i * 46, 150, 46, { r: 2, c: STRONG })}{t(44, 136 + i * 46, x, { a: 'start' })}</g>)}{clock(234, 190, 38, 50, BAD)}</>)),
+    good('Uma caixa e a nota', win(<>{r(30, 60, 110, 44, { r: 2, f: STRONG })}{r(84, 134, 190, 78, { r: 12, f: MARK })}{t(179, 166, 'menu que', { b: true, c: INK })}{t(179, 194, 'abre', { b: true, c: INK })}{p('M112 106v44', { c: '#d97706', w: 3 })}{clock(150, 262, 34, 5, OK)}</>))),
+  'Botão que leva à outra tela': solo('Uma linha sai do terceiro botão da primeira tela e chega na tela Área restrita', <>
+    {r(14, 30, 270, 220, { r: 4, c: MUTE, w: 2.5 })}{[0, 1, 2].map((i) => <g key={i}>{r(30 + i * 82, 50, 72, 34, { r: 2, f: i === 2 ? SEL : STRONG, c: i === 2 ? ACC : undefined })}</g>)}{r(30, 104, 236, 70, { r: 2, f: LINE })}{lines(30, 194, 220, 2)}
+    {r(400, 66, 206, 190, { r: 4, c: MUTE, w: 2.5 })}{t(503, 104, 'Área restrita', { b: true, s: 24 })}{r(424, 126, 158, 30, { r: 2, c: STRONG })}{r(424, 168, 158, 30, { r: 2, c: STRONG })}{r(454, 210, 98, 30, { r: 2, f: STRONG })}
+    {o(266, 67, 8, { f: ACC })}{p('M274 67c70 0 50 94 118 94', { c: ACC, w: 4 })}{arrow(380, 161, 398, 161, ACC, 4)}{hand(236, 74, 1.1)}
+    {t(150, 296, 'clicou aqui', { s: 25, c: INK2 })}{t(503, 296, 'vai para cá', { s: 25, c: INK2 })}
+  </>),
+  'Quadro do tamanho da tela': duo('Desenho maior que o monitor, com a borda cortada, e desenho que cabe certinho no monitor',
+    bad('Sobra', <>{r(50, 50, 200, 130, { r: 6, c: INK2, w: 6 })}{p('M130 186h40v34h-40zM100 224h100', { c: INK2, w: 6 })}{r(34, 34, 232, 176, { r: 2, f: 'none', c: BAD, d: '9 7', w: 3 })}{t(150, 286, 'parte fica de fora', { s: 24, c: BAD, b: true })}</>),
+    good('Cabe', <>{r(50, 50, 200, 130, { r: 6, c: INK2, w: 6 })}{p('M130 186h40v34h-40zM100 224h100', { c: INK2, w: 6 })}{r(60, 60, 180, 110, { r: 2, f: SEL, c: OK, w: 3 })}{t(150, 286, 'medida do aparelho', { s: 24, c: OK, b: true })}</>)),
+  'Beco sem saída': duo('Tela de Ajuda sem nenhum botão de voltar e a mesma tela com a seta Voltar',
+    bad('E agora?', phone(<>{t(150, 84, 'Ajuda', { b: true, s: 28 })}{lines(74, 116, 150, 7)}{o(150, 276, 18, { c: BAD, d: '5 5', w: 3 })}{t(150, 285, '?', { b: true, c: BAD, s: 25 })}</>)),
+    good('Dá para voltar', phone(<>{r(66, 32, 106, 40, { f: SEL, c: ACC })}{t(119, 60, '← Voltar', { b: true, c: ACC, s: 22 })}{t(150, 142, 'Ajuda', { b: true, s: 28 })}{lines(74, 168, 150, 6)}{hand(156, 64, 1.1)}</>))),
+
+  'Página crua e página com estilo': duo('Página só com texto preto sem espaço e a mesma página com título grande, espaço e botão azul',
+    side('Sem o CSS', win(<><text x={20} y={70} fontSize={22} fontFamily="Times New Roman, serif" fontWeight={700} fill={INK}>Meu site</text><text x={20} y={94} fontSize={21} fontFamily="Times New Roman, serif" fill={INK}>Aulas de violão para</text><text x={20} y={116} fontSize={21} fontFamily="Times New Roman, serif" fill={INK}>quem está começando.</text>{r(20, 124, 76, 26, { r: 0, f: '#e4e4e7', c: '#71717a', w: 1.5 })}<text x={58} y={143} fontSize={21} fontFamily="Times New Roman, serif" textAnchor="middle" fill="#18181b">Entrar</text></>)),
+    side('Com o CSS', win(<>{t(28, 96, 'Meu site', { a: 'start', b: true, s: 36 })}{t(28, 146, 'Aulas de violão para', { a: 'start', s: 23 })}{t(28, 178, 'quem está começando.', { a: 'start', s: 23 })}{btn(28, 212, 130, 'Entrar', { h: 54 })}</>))),
+  'Menu que não abre': duo('Clique num menu que não abre porque falta o JavaScript, e o mesmo menu aberto',
+    bad('Só o CSS', win(<>{btn(40, 70, 160, 'Aulas ▾', { h: 52, s: 24 })}{hand(156, 104, 1.3)}{t(150, 220, 'nada acontece', { s: 24, b: true, c: BAD })}</>)),
+    good('CSS e JavaScript', win(<>{btn(40, 70, 160, 'Aulas ▴', { h: 52, s: 24 })}{['Violão', 'Piano', 'Canto'].map((x, i) => <g key={x}>{r(40, 126 + i * 50, 160, 50, { r: 4, c: STRONG })}{t(58, 159 + i * 50, x, { a: 'start', s: 24 })}</g>)}{hand(176, 160, 1.3)}</>))),
+  'Cartão copiado e adaptado': solo('Peça pronta com foto, texto e botão genéricos vira um cartão de aula de violão e outro de piano', <>
+    {r(20, 40, 160, 230, { r: 10, c: MUTE, d: '8 6' })}{r(34, 54, 132, 84, { r: 6, f: STRONG })}{lines(34, 156, 130, 3)}{r(34, 222, 90, 32, { r: 6, f: STRONG })}{t(100, 306, 'peça pronta', { s: 24, c: INK2 })}
+    {arrow(194, 150, 224, 150, ACC, 4)}
+    {[['Violão', '#fcd34d', Guitar], ['Piano', '#93c5fd', Piano]].map(([name, color, Icon], i) => <g key={i}>{r(240 + i * 188, 40, 170, 230, { r: 10, c: ACC })}{r(254 + i * 188, 54, 142, 84, { r: 6, f: color as string })}{ico(Icon as LucideIcon, 325 + i * 188, 96, 58, '#18181b')}{t(254 + i * 188, 176, name as string, { a: 'start', b: true, s: 27 })}{btn(254 + i * 188, 208, 124, 'Ver aula', { h: 46 })}</g>)}
+    {t(419, 306, 'troque a foto e o texto', { s: 24, c: INK2 })}
+  </>),
+  'Mesma página no celular': solo('No monitor, dois cartões lado a lado; no celular, os mesmos cartões um embaixo do outro', <>
+    {r(20, 50, 340, 210, { r: 10, c: INK2, w: 5 })}{p('M160 262v30h60v-30M130 296h120', { c: INK2, w: 5 })}{r(44, 76, 138, 158, { f: '#fcd34d' })}{r(198, 76, 138, 158, { f: '#93c5fd' })}{t(113, 166, '1', { b: true, s: 40, c: '#18181b' })}{t(267, 166, '2', { b: true, s: 40, c: '#18181b' })}
+    {arrow(380, 160, 416, 160, ACC, 4)}
+    {r(440, 14, 150, 304, { r: 22, c: INK2, w: 5 })}{r(456, 44, 118, 116, { f: '#fcd34d' })}{r(456, 172, 118, 116, { f: '#93c5fd' })}{t(515, 116, '1', { b: true, s: 40, c: '#18181b' })}{t(515, 244, '2', { b: true, s: 40, c: '#18181b' })}
+  </>),
 } satisfies Drawings

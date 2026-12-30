@@ -25,7 +25,8 @@
         "src": "./assets/ihc/aula13-modelos-norman.webp",
         "alt": "Diagrama com o projetista e o modelo de projeto de um lado, a imagem do sistema no meio, e a percepção e o modelo do usuário do outro, ligados por setas.",
         "caption": "Modelo de Projeto -> Imagem do Sistema -> Modelo Mental do Usuário."
-      }
+      },
+      "week": 1
     },
     {
       "id": "ihc-m4-q02",
@@ -41,7 +42,8 @@
         "Os três níveis compartilham idêntica força mandatória, variando apenas conforme o porte da equipe de desenvolvimento."
       ],
       "answerIndex": 0,
-      "explanation": "Quanto mais descemos de Princípios abstratos para Padrões formais/Design Tokens, menor a generalidade aberta à interpretação e maior a autoridade normativa."
+      "explanation": "Quanto mais descemos de Princípios abstratos para Padrões formais/Design Tokens, menor a generalidade aberta à interpretação e maior a autoridade normativa.",
+      "week": 2
     },
     {
       "id": "ihc-m4-q03",
@@ -57,7 +59,8 @@
         "Compromete a consistência interna da plataforma ao misturar termos em inglês com campos monetários no padrão nacional."
       ],
       "answerIndex": 2,
-      "explanation": "Mensagens de erro devem falar a língua da tarefa humana ('O valor mínimo é R$ 10,00. Digite um valor a partir de R$ 10,00') em vez de despejar exceções internas da API."
+      "explanation": "Mensagens de erro devem falar a língua da tarefa humana ('O valor mínimo é R$ 10,00. Digite um valor a partir de R$ 10,00') em vez de despejar exceções internas da API.",
+      "week": 2
     },
     {
       "id": "ihc-m4-q04",
@@ -80,7 +83,8 @@
         "src": "./assets/ihc/aula15-thumb-zone.webp",
         "alt": "Dois celulares seguros com uma mão. A área perto do polegar está em verde, a do meio em amarelo e a mais distante em vermelho.",
         "caption": "Região natural de alcance com uma mão vs. áreas de esforço no topo da tela."
-      }
+      },
+      "week": 3
     },
     {
       "id": "ihc-m4-q05",
@@ -96,7 +100,8 @@
         "Alvos proporcionais apenas à resolução em DPI do aparelho, mantendo contraste idêntico ao exigido em monitores de estúdio."
       ],
       "answerIndex": 0,
-      "explanation": "O contexto móvel envolve movimento (caminhando/transporte) e iluminação adversa (luz solar direta reduzindo a razão de contraste efetiva da tela)."
+      "explanation": "O contexto móvel envolve movimento (caminhando/transporte) e iluminação adversa (luz solar direta reduzindo a razão de contraste efetiva da tela).",
+      "week": 3
     },
     {
       "id": "ihc-m4-q06",
@@ -112,7 +117,8 @@
         "Substituir listagens filtráveis por páginas estáticas independentes abertas sempre em novas janelas do navegador."
       ],
       "answerIndex": 2,
-      "explanation": "Quebrar a expectativa do botão Voltar viola o modelo mental consolidado da Web e o Locus de Controle Interno de Shneiderman."
+      "explanation": "Quebrar a expectativa do botão Voltar viola o modelo mental consolidado da Web e o Locus de Controle Interno de Shneiderman.",
+      "week": 4
     },
     {
       "id": "ihc-m4-q07",
@@ -128,7 +134,8 @@
         "Optimistic UI pré-carrega imagens pesadas em segundo plano, dispensando tratamento de erro quando há cache local ativo."
       ],
       "answerIndex": 1,
-      "explanation": "Atualizar a tela otimistamente fecha o Golfo da Avaliação em <100ms, mas se o servidor recusar a operação é obrigatório reverter o estado visual e informar o usuário."
+      "explanation": "Atualizar a tela otimistamente fecha o Golfo da Avaliação em <100ms, mas se o servidor recusar a operação é obrigatório reverter o estado visual e informar o usuário.",
+      "week": 4
     },
     {
       "id": "ihc-m4-q08",
@@ -144,7 +151,8 @@
         "Em tarefas sequenciais complexas ou pouco frequentes, isolando uma decisão clara por etapa para reduzir carga mental."
       ],
       "answerIndex": 3,
-      "explanation": "Interfaces indutivas deixam óbvio 'qual é o objetivo desta tela' e 'qual o próximo passo', sendo ideais em processos lineares dependentes."
+      "explanation": "Interfaces indutivas deixam óbvio 'qual é o objetivo desta tela' e 'qual o próximo passo', sendo ideais em processos lineares dependentes.",
+      "week": 5
     },
     {
       "id": "ihc-m4-q09",
@@ -160,7 +168,8 @@
         "Falta de persistência entre sessões somada ao uso indevido de elementos nativos de botão em dispositivos hospitalares."
       ],
       "answerIndex": 0,
-      "explanation": "Conecta diretamente Fatores Humanos/Mobile (Lei de Fitts em toque em movimento) com Acessibilidade em RIAs dinâmicas (regiões vivas WAI-ARIA)."
+      "explanation": "Conecta diretamente Fatores Humanos/Mobile (Lei de Fitts em toque em movimento) com Acessibilidade em RIAs dinâmicas (regiões vivas WAI-ARIA).",
+      "week": 4
     },
     {
       "id": "ihc-m4-q10",
@@ -176,7 +185,8 @@
         "Protótipos de baixa fidelidade servem unicamente para estimar prazos de engenharia, sem impacto na clareza do fluxo."
       ],
       "answerIndex": 2,
-      "explanation": "A HTA decompõe objetivos humanos em subtarefas e planos; combinada a testes rápidos em baixa fidelidade, evita codificar fluxos desalinhados da tarefa real."
+      "explanation": "A HTA decompõe objetivos humanos em subtarefas e planos; combinada a testes rápidos em baixa fidelidade, evita codificar fluxos desalinhados da tarefa real.",
+      "week": 5
     },
     {
       "id": "ihc-m4-q11",
@@ -205,7 +215,8 @@
         1,
         2
       ],
-      "explanation": "O **Layout B** aplica 3 fundamentos em conjunto: **Thumb Zone** (ação frequente na base), **Alvo Tátil >= 44–48px** (Lei de Fitts para a polpa do dedo) e **Prevenção de Erros** (retirando 'APAGAR TUDO' do caminho do polegar)."
+      "explanation": "O **Layout B** aplica 3 fundamentos em conjunto: **Thumb Zone** (ação frequente na base), **Alvo Tátil >= 44–48px** (Lei de Fitts para a polpa do dedo) e **Prevenção de Erros** (retirando 'APAGAR TUDO' do caminho do polegar).",
+      "week": 3
     },
     {
       "id": "ihc-m4-q12",
@@ -229,7 +240,8 @@
         "Bloquear o botão Voltar do navegador durante a chamada assíncrona e desabilitar todos os atalhos de teclado da página."
       ],
       "answerIndex": 0,
-      "explanation": "Em RIAs acessíveis, atualizações parciais no DOM exigem **WAI-ARIA (`aria-live`)** para serem anunciadas a usuários cegos; e toda **Optimistic UI** exige **rollback visual + mensagem de erro acionável** caso o servidor rejeite a mutação (evitando falso estado positivo no Golfo da Avaliação)."
+      "explanation": "Em RIAs acessíveis, atualizações parciais no DOM exigem **WAI-ARIA (`aria-live`)** para serem anunciadas a usuários cegos; e toda **Optimistic UI** exige **rollback visual + mensagem de erro acionável** caso o servidor rejeite a mutação (evitando falso estado positivo no Golfo da Avaliação).",
+      "week": 4
     },
     {
       "id": "ihc-m4-q13",
@@ -252,7 +264,602 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 3,
-      "explanation": "A **Asserção I é FALSA** (usuários raramente leem manuais longos e o designer não está presente para explicar a tela); a **Asserção II é VERDADEIRA** (toda comunicação real ocorre via Imagem do Sistema)."
+      "explanation": "A **Asserção I é FALSA** (usuários raramente leem manuais longos e o designer não está presente para explicar a tela); a **Asserção II é VERDADEIRA** (toda comunicação real ocorre via Imagem do Sistema).",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q14",
+      "code": "IHC-414",
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Qual destas frases mostra um modelo mental **funcional**?",
+      "options": [
+        "O freio aperta um disco e segura a roda.",
+        "O motor queima combustível e gira o eixo.",
+        "Para parar o carro, eu piso neste pedal.",
+        "A bateria guarda energia para a partida."
+      ],
+      "answerIndex": 2,
+      "explanation": "O **funcional** diz como **eu uso**. As outras frases contam como o carro funciona **por dentro**: são do modelo estrutural.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q15",
+      "code": "IHC-415",
+      "category": "Aplicacao",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "scenario": "Para liberar espaço, a pessoa apaga uma foto do celular. À noite, descobre que ela sumiu também do computador.",
+      "question": "Onde está o problema?",
+      "options": [
+        "No celular, que devia ter mais espaço e não precisar apagar nada.",
+        "Na ideia de que eram duas cópias, que a tela não ajudou a corrigir.",
+        "No computador, que demorou demais para receber a foto de volta.",
+        "Na pessoa, que devia ter lido o manual antes de apagar a foto."
+      ],
+      "answerIndex": 1,
+      "explanation": "O **modelo mental** dela era de duas cópias. O do sistema é de uma foto só, vista de dois lugares. A tela precisava dizer: \"Apagar de todos os seus aparelhos?\".",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q16",
+      "code": "IHC-416",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Que cuidados a aula pede ao escolher uma metáfora? Marque todos.",
+      "options": [
+        "Usar algo que o público daquele sistema já conheça.",
+        "Ver se ela ainda serve quando o sistema crescer.",
+        "Copiar o objeto real em todos os seus detalhes.",
+        "Evitar que prometa o que o sistema não vai fazer."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A metáfora pode ser **parcial**: a lixeira do computador não precisa ter cheiro. O que ela não pode é criar **falsa expectativa**.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q17",
+      "code": "IHC-417",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre modelos mentais:",
+      "assertions": {
+        "first": "O mesmo sistema pode ter um modelo mental **diferente** para quem projeta, para quem começa e para quem usa há anos.",
+        "second": "Cada uma dessas pessoas tem **objetivos e experiência** diferentes."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a segunda explica a primeira. O modelo nasce do que a pessoa **viveu e aprendeu**. Por isso quem projetou não pode julgar a tela só pela própria cabeça.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q18",
+      "code": "IHC-418",
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Em que ordem estes estilos de interação apareceram, segundo a aula?",
+      "options": [
+        "Menus, linha de comando, mesa de trabalho com ícones.",
+        "Mesa de trabalho com ícones, menus, linha de comando.",
+        "Linha de comando, mesa de trabalho com ícones, menus.",
+        "Linha de comando, menus, mesa de trabalho com ícones."
+      ],
+      "answerIndex": 3,
+      "explanation": "Primeiro a pessoa **digitava**. Depois passou a **escolher** numa lista. Nos anos 80, a tela virou uma **mesa**, com pastas, papéis e lixeira.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q19",
+      "code": "IHC-419",
+      "category": "Interleaving",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": true,
+      "question": "Quem veio do Windows usa `rm foto.jpg` no Linux e vai procurar a foto na lixeira. O que aconteceu?",
+      "options": [
+        "Trouxe a metáfora da lixeira, mas o `rm` apaga de vez e não avisa.",
+        "Usou o comando errado, porque o `rm` só serve para apagar as pastas.",
+        "A foto está na lixeira, mas o Linux só a mostra depois de reiniciar.",
+        "O modelo mental estava certo, e o terminal é que falhou ao apagar."
+      ],
+      "answerIndex": 0,
+      "explanation": "A **metáfora** da lixeira ensinou que apagar tem volta. O terminal não usa essa metáfora, e nada na tela conta isso. É a **imagem do sistema** calada na hora errada.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q20",
+      "code": "IHC-420",
+      "category": "Interleaving",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": true,
+      "question": "O nome \"contêiner\", do Docker, é uma metáfora do contêiner de navio. Em que ponto ela **deixa de servir**?",
+      "options": [
+        "Na caixa fechada, porque o contêiner do Docker deixa tudo solto na máquina.",
+        "No transporte, porque o contêiner do Docker só funciona onde foi criado.",
+        "Na carga guardada, porque apagar o contêiner apaga o que foi salvo nele.",
+        "No tamanho padrão, porque cada contêiner do Docker precisa de um navio."
+      ],
+      "answerIndex": 2,
+      "explanation": "A metáfora ajuda a entender que a caixa vai **fechada e igual** para qualquer lugar. Mas ninguém espera que a carga suma com a caixa. No Docker, o que precisa durar fica num **volume**.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m4-q21",
+      "code": "IHC-421",
+      "category": "Aplicacao",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "Em quatro telas de um cadastro, \"Continuar\" fica à direita. Na quinta, fica à esquerda, e muita gente aperta \"Cancelar\". Qual regra de ouro foi quebrada?",
+      "options": [
+        "Permitir atalhos para as pessoas mais experientes.",
+        "Oferecer resposta informativa depois de cada ação.",
+        "Permitir que a pessoa desfaça uma ação com facilidade.",
+        "Manter a consistência entre telas que são parecidas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A pessoa aprendeu o lugar do botão nas quatro primeiras telas. **Consistência** é a primeira regra de Shneiderman, e a aula diz que é uma das mais quebradas.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q22",
+      "code": "IHC-422",
+      "category": "Conceitual",
+      "concept": "Affordance e Significantes",
+      "interleaving": false,
+      "question": "Qual destes casos é um exemplo de bom **mapeamento**?",
+      "options": [
+        "Girar o volante para a direita leva o carro para a direita.",
+        "A tesoura tem dois furos no lugar em que entram os dedos.",
+        "Depois de salvar, a tela mostra um aviso de \"Foto salva\".",
+        "O comando Colar fica apagado enquanto nada foi copiado."
+      ],
+      "answerIndex": 0,
+      "explanation": "**Mapeamento** é o comando combinar com o efeito. A tesoura mostra como se usa (affordance). O aviso é **feedback**. O Colar apagado é uma **restrição**.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q23",
+      "code": "IHC-423",
+      "category": "Aplicacao",
+      "concept": "Affordance e Significantes",
+      "interleaving": false,
+      "question": "Uma porta de correr tem uma maçaneta que não faz nada. Todo mundo tenta girar. O que o princípio da visibilidade diz?",
+      "options": [
+        "Falta um cartaz ao lado explicando que a porta é de correr.",
+        "As pessoas vão acertar depois de usar a porta algumas vezes.",
+        "O que não serve para abrir a porta não deveria estar à vista.",
+        "A maçaneta devia ser maior, para chamar mais a atenção delas."
+      ],
+      "answerIndex": 2,
+      "explanation": "Só o que é **necessário e permitido** deve aparecer. A maçaneta convida a girar, e a porta não gira. Tirar a peça resolve melhor do que explicar.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q24",
+      "code": "IHC-424",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre a opção de **desfazer**:",
+      "assertions": {
+        "first": "Saber que dá para desfazer **diminui a ansiedade** e incentiva a pessoa a explorar o sistema.",
+        "second": "Com um bom desfazer, o sistema já **não precisa se preocupar em evitar** que os erros aconteçam."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A primeira é verdadeira. A segunda é falsa: prevenir e desfazer são **duas regras**. A aula diz que o mais importante é evitar o erro, e o desfazer fica para quando ele escapa.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q25",
+      "code": "IHC-425",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "Quais destas mensagens dão uma resposta **informativa**? Marque todas.",
+      "options": [
+        "Foto enviada para 3 pessoas.",
+        "Digite um valor maior que 10.",
+        "Operação encerrada: código 0.",
+        "Faltam dois campos: CEP e rua."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A boa mensagem diz **o que aconteceu** ou **o que fazer agora**, na língua da pessoa. \"Código 0\" quer dizer que deu certo, mas só quem programou sabe.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q26",
+      "code": "IHC-426",
+      "category": "Interleaving",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": true,
+      "question": "No terminal, a tecla Tab completa o nome do arquivo e a seta para cima repete o último comando. Que regra de ouro é essa, e quem ganha com ela?",
+      "options": [
+        "Consistência. Ganha quem usa o terminal pela primeira vez.",
+        "Atalhos. Ganha quem já sabe e quer digitar cada vez menos.",
+        "Prevenção de erros. Ganha quem quer desfazer um comando.",
+        "Controle na mão de quem usa. Ganha quem prefere os menus."
+      ],
+      "answerIndex": 1,
+      "explanation": "Atalhos servem a quem **já tem confiança** e quer chegar ao mesmo resultado com menos passos. Quem começa nem sabe que eles existem, porque nada na tela conta.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q27",
+      "code": "IHC-427",
+      "category": "Interleaving",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": true,
+      "question": "Numa apresentação, você diz: \"São três pontos: custo, prazo e risco\", e mostra os três na tela enquanto fala. Que regra de ouro é essa?",
+      "options": [
+        "Oferecer atalhos, porque três pontos passam mais depressa que dez.",
+        "Permitir desfazer, porque quem ouve pode voltar ao ponto anterior.",
+        "Manter a consistência, porque os três pontos têm o mesmo tamanho.",
+        "Aliviar a memória de curto prazo, porque ninguém precisa decorar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quem ouve guarda **poucos blocos** de cada vez. Dizer quantos são e deixar à vista alivia a memória. Vale para a tela e para a fala, que também ganha um caminho claro.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m4-q28",
+      "code": "IHC-428",
+      "category": "Aplicacao",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "Um aplicativo de entrega pede rua, número, bairro, cidade, estado e CEP. Qual mudança mais ajuda quem usa o celular?",
+      "options": [
+        "Pedir só o CEP e o número, e completar o resto sozinho.",
+        "Dividir os seis campos em seis telas, com uma barra em cima.",
+        "Deixar os seis campos menores, para caberem numa tela só.",
+        "Pôr uma explicação embaixo de cada um dos seis campos."
+      ],
+      "answerIndex": 0,
+      "explanation": "Digitar no celular é **lento e dá erro**. A melhor saída é digitar menos: tirar campo e **completar** o que o sistema já consegue descobrir.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q29",
+      "code": "IHC-429",
+      "category": "Conceitual",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": false,
+      "question": "Segundo a aula 15, qual é provavelmente o problema mais comum na navegação dos aplicativos?",
+      "options": [
+        "Colocar os botões do menu na parte de baixo da tela.",
+        "Usar ícones que a pessoa já viu em outros aplicativos.",
+        "Deixar de mostrar em que parte a pessoa está agora.",
+        "Repetir o mesmo menu em todas as partes do aplicativo."
+      ],
+      "answerIndex": 2,
+      "explanation": "A pessoa precisa responder \"**onde estou?**\" sem pensar. As outras opções são boas práticas: menu perto do polegar, ícone conhecido e sempre no mesmo lugar.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q30",
+      "code": "IHC-430",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Acessibilidade WCAG POUR",
+      "interleaving": false,
+      "question": "O que ajuda a ler um texto no celular, na rua? Marque todas.",
+      "options": [
+        "Letra com pelo menos 11 pontos de tamanho.",
+        "Mais espaço entre uma linha e a outra.",
+        "Mais texto por tela, para rolar menos.",
+        "Contraste de pelo menos 4,5 para 1."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Tamanho, espaço e contraste somam. **Encher a tela** faz o contrário: a aula chama isso de tentação e pede para resistir.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q31",
+      "code": "IHC-431",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Teste de Usabilidade",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre testar o design de um aplicativo:",
+      "assertions": {
+        "first": "Um desenho pode parecer ótimo no monitor de quem projetou e **funcionar mal no celular**.",
+        "second": "A aula recomenda testar com **usuários reais** e em **aparelhos diferentes**."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas a segunda não explica a primeira: é a **consequência** dela. O desenho falha porque no celular a tela é menor, o dedo cobre parte dela e a luz muda.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q32",
+      "code": "IHC-432",
+      "category": "Aplicacao",
+      "concept": "Usabilidade vs Experiencia do Usuario UX",
+      "interleaving": false,
+      "question": "A pessoa monta uma lista de músicas no computador e quer ouvi-la no celular, a caminho do trabalho. O que a aula recomenda a quem projeta?",
+      "options": [
+        "Fazer o celular idêntico ao computador, com os mesmos botões e colunas.",
+        "Pensar nos aparelhos juntos, para a lista já estar pronta no outro.",
+        "Pedir que ela mande a lista para si mesma, por e-mail ou mensagem.",
+        "Cuidar só do celular, porque quase ninguém monta lista no computador."
+      ],
+      "answerIndex": 1,
+      "explanation": "O exemplo da aula é o Apple Music: a lista feita num aparelho aparece nos outros. O serviço é **um só**, e cada tela mostra o que cabe nela.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q33",
+      "code": "IHC-433",
+      "category": "Interleaving",
+      "concept": "Lei de Fitts e Lei de Hick",
+      "interleaving": true,
+      "question": "O Uber abre com uma única pergunta: para onde? Que ideia do módulo 1 explica por que isso é rápido?",
+      "options": [
+        "A lei de Fitts: a pergunta fica no alto, longe do polegar da pessoa.",
+        "A proximidade: a pergunta fica colada no mapa e vira parte dele.",
+        "O golfo da avaliação: a pessoa entende o que o motorista já fez.",
+        "A lei de Hick: com menos opções na tela, decide-se mais depressa."
+      ],
+      "answerIndex": 3,
+      "explanation": "Cada opção a mais aumenta o **tempo para escolher**. O aplicativo já descobre onde você está, então só sobra uma decisão.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m4-q34",
+      "code": "IHC-434",
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "O que muda quando um site deixa de recarregar e vira uma aplicação de **página única**?",
+      "options": [
+        "Cada clique abre uma janela nova, e a pessoa fecha as antigas.",
+        "Todas as informações do site passam a caber na primeira tela.",
+        "O navegador perde os botões, e a página cria os seus próprios.",
+        "Só a parte que mudou é atualizada, e o resto da tela continua ali."
+      ],
+      "answerIndex": 3,
+      "explanation": "As informações novas são **trazidas para a mesma página**. Fica mais fluido, mas o navegador já não sabe sozinho o que é \"voltar\".",
+      "week": 4
+    },
+    {
+      "id": "ihc-m4-q35",
+      "code": "IHC-435",
+      "category": "Aplicacao",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": false,
+      "question": "Numa loja, a pessoa toca em \"Ver mais\". Nada pisca, nada se mexe. Quatro segundos depois, aparecem mais produtos. Nesse meio tempo, ela tocou mais três vezes. O que faltou?",
+      "options": [
+        "Mostrar logo depois do toque que os produtos estão sendo carregados.",
+        "Recarregar a página inteira, para a pessoa ver que algo aconteceu.",
+        "Impedir o segundo toque, sem explicar por que o botão não responde.",
+        "Trocar o botão por um link sublinhado, que todo mundo já conhece."
+      ],
+      "answerIndex": 0,
+      "explanation": "Na web antiga, a troca de página já servia de resposta. Sem ela, o sistema precisa **avisar**. Se nada aparece, parece que o clique **não funcionou**.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m4-q36",
+      "code": "IHC-436",
+      "category": "Aplicacao",
+      "concept": "Affordance e Significantes",
+      "interleaving": false,
+      "question": "Num editor de diagramas, as peças da esquerda podem ser arrastadas para o meio da tela, mas ninguém descobre isso. Qual é a melhor correção?",
+      "options": [
+        "Tirar a função, porque arrastar não combina com páginas da web.",
+        "Esperar que as pessoas descubram sozinhas, na tentativa e erro.",
+        "Dar uma pista na tela, como um espaço escrito \"arraste para cá\".",
+        "Pintar as peças de azul, que é a cor dos links em toda página."
+      ],
+      "answerIndex": 2,
+      "explanation": "Botão parece clicável e link é sublinhado, mas **nada tem cara de arrastável**. Sem um sinal combinado, é preciso dizer na própria tela.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m4-q37",
+      "code": "IHC-437",
+      "category": "Aplicacao",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Você rola uma página longa com a roda do mouse. Quando o cursor passa sobre um mapa, a página para e o mapa começa a aproximar. Por que isso irrita?",
+      "options": [
+        "Porque mapa é pesado, e a página fica lenta enquanto ele carrega.",
+        "Porque a roda já tem uma função na web, e o mapa tomou o lugar dela.",
+        "Porque aproximar um mapa só devia ser possível em um celular.",
+        "Porque a página devia ser curta, sem precisar de rolagem alguma."
+      ],
+      "answerIndex": 1,
+      "explanation": "A pessoa espera que a roda **role a página**. O gesto novo briga com o antigo. Uma saída comum é só aproximar com a tecla Ctrl apertada.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m4-q38",
+      "code": "IHC-438",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Modelo Mental vs Modelo Conceitual",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre aplicações ricas na web:",
+      "assertions": {
+        "first": "O que a pessoa montou na tela pode ser **difícil de compartilhar** com outra pessoa.",
+        "second": "Nem toda tela dessas aplicações tem um **endereço próprio**."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a segunda explica a primeira. Se o endereço não muda quando você filtra, o link enviado abre a página **do começo**.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m4-q39",
+      "code": "IHC-439",
+      "category": "Conceitual",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "Qual destes tem a estrutura de **centro com eixos**?",
+      "options": [
+        "O e-mail: sai da caixa de entrada, faz algo e volta para ela.",
+        "A compra: vai do endereço para a entrega e daí para o cartão.",
+        "O portal: abre no tema geral e desce até chegar ao assunto.",
+        "O cadastro: pede uma informação em cada tela, até terminar."
+      ],
+      "answerIndex": 0,
+      "explanation": "No e-mail, a **caixa de entrada** é o centro. Compra e cadastro são **passo a passo**. O portal tem a **hierarquia** dos sites antigos.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q40",
+      "code": "IHC-440",
+      "category": "Aplicacao",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "A pessoa ordena os e-mails por remetente e desliga o computador. No dia seguinte, a lista abre na mesma ordem. Que nível de persistência é esse?",
+      "options": [
+        "De fluxo de trabalho, porque ordenar faz parte da tarefa dela.",
+        "De sessão, porque ela entrou com a mesma conta nos dois dias.",
+        "Entre sessões, porque a escolha durou mesmo depois de desligar.",
+        "Nenhum, porque a lista só voltou para a ordem em que já vinha."
+      ],
+      "answerIndex": 2,
+      "explanation": "O teste é **até quando dura**. Só na tarefa: fluxo. Enquanto está conectada: sessão. Depois de fechar tudo: **entre sessões**.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q41",
+      "code": "IHC-441",
+      "category": "Conceitual",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": false,
+      "question": "No editor de apresentações do Google, algumas opções do menu ficam apagadas. Para que serve isso?",
+      "options": [
+        "Para mostrar que aquelas funções só existem na versão paga.",
+        "Para evitar o erro antes que a pessoa consiga cometê-lo.",
+        "Para ensinar que a pessoa já usou essas opções hoje cedo.",
+        "Para economizar a memória do computador durante a edição."
+      ],
+      "answerIndex": 1,
+      "explanation": "A opção que **não faz sentido agora** fica apagada, e o erro nem chega a acontecer. É melhor do que aceitar o clique e depois reclamar.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q42",
+      "code": "IHC-442",
+      "category": "Aplicacao",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "scenario": "Pagar uma conta. 1: ler o código. 2: conferir o valor. 3: pedir um código novo. 4: confirmar.\n\nPlano 0: faça 1 e 2. Se a conta estiver vencida, faça 3. Depois, faça 4.",
+      "question": "Pela análise de tarefas abaixo, o que a pessoa faz quando a conta está **em dia**?",
+      "options": [
+        "As tarefas 1, 2, 3 e 4, nessa ordem.",
+        "As tarefas 1 e 4, sem conferir nada.",
+        "As tarefas 3 e 4, porque já conferiu.",
+        "As tarefas 1, 2 e 4, e pula a tarefa 3."
+      ],
+      "answerIndex": 3,
+      "explanation": "As caixas dizem **o que** existe para fazer. O **plano** diz a ordem e as condições. A tarefa 3 só entra quando a conta venceu.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q43",
+      "code": "IHC-443",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": false,
+      "question": "Quais destas escolhas seguem as práticas da **interface indutiva**? Marque todas.",
+      "options": [
+        "Uma tela só para escolher o endereço da entrega.",
+        "O título \"Escolha como pagar\", grande e no alto.",
+        "Uma tela que reúne endereço, cupom e pagamento.",
+        "Um botão com o texto \"Continuar para a entrega\"."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "São três práticas: **uma tarefa por tela**, **nome claro** para ela e **próximo passo óbvio**. Juntar tudo numa tela só deixa a pessoa procurar por onde começar.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q44",
+      "code": "IHC-444",
+      "category": "Interleaving",
+      "concept": "Design Centrado no Humano",
+      "interleaving": true,
+      "question": "Um script do Linux diz: \"para cada pasta, copie os arquivos; se faltar espaço, avise e pare\". Na análise de tarefas, isso corresponde a quê?",
+      "options": [
+        "Aos planos, que dizem a ordem, a condição e a repetição.",
+        "À taxonomia, que separa objetos e ações por semelhança.",
+        "Ao centro com eixos, porque o script volta para a pasta.",
+        "Aos cartões, que cada pessoa arruma na ordem que quiser."
+      ],
+      "answerIndex": 0,
+      "explanation": "\"Para cada\" é **repetição** e \"se\" é **condição**. O plano da análise de tarefas guarda isso para as pessoas, como o script guarda para o computador.",
+      "week": 5
+    },
+    {
+      "id": "ihc-m4-q45",
+      "code": "IHC-445",
+      "category": "Interleaving",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": true,
+      "question": "Na demonstração da aula 18, o servidor descobre qual aparelho pediu a página. Em que isso difere do Bootstrap, do módulo 2?",
+      "options": [
+        "No Bootstrap, o servidor também descobre o aparelho, só que mais depressa.",
+        "No Bootstrap, a pessoa escolhe num menu a versão que ela prefere abrir.",
+        "No Bootstrap, a mesma página se rearruma. Aqui, o servidor manda outra página.",
+        "No Bootstrap, a página do celular precisa ser desenhada e enviada à parte."
+      ],
+      "answerIndex": 2,
+      "explanation": "Na demonstração, Android e iPhone são **levados a outra página**. No design responsivo, a página é uma só, e as colunas descem quando falta largura.",
+      "week": 5
     }
   ],
   "flashcards": [
@@ -260,13 +867,15 @@
       "front": "Modelo Mental Estrutural",
       "back": "Internalização da mecânica interna e dos componentes de como um sistema funciona (base para atalhos avançados).",
       "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
-      "id": "ihc-m4-fc01"
+      "id": "ihc-m4-fc01",
+      "week": 1
     },
     {
       "front": "Modelo Mental Funcional",
       "back": "Modelo de *como operar/interagir* com o sistema para realizar tarefas, apoiado no modelo estrutural e no raciocínio.",
       "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
-      "id": "ihc-m4-fc02"
+      "id": "ihc-m4-fc02",
+      "week": 1
     },
     {
       "front": "Qual é a única ponte de contato entre o Modelo de Projeto (do designer) e o Modelo Mental do Usuário na tríade de Norman?",
@@ -279,61 +888,71 @@
         "src": "./assets/ihc/aula13-modelos-norman.webp",
         "alt": "Diagrama com o projetista e o modelo de projeto de um lado, a imagem do sistema no meio, e a percepção e o modelo do usuário do outro, ligados por setas."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 1
     },
     {
       "front": "Qual o principal risco ao usar uma metáfora de interface de forma literal demais?",
       "back": "Criar **falsas expectativas** no usuário ou levá-lo a tentar ações que não existem/não funcionam no meio digital.",
       "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
-      "id": "ihc-m4-fc04"
+      "id": "ihc-m4-fc04",
+      "week": 1
     },
     {
       "front": "No espectro Autoridade × Generalidade, qual a diferença entre Padrões (*Standards*) e Diretrizes (*Guidelines*)?",
       "back": "- **Padrões (*Standards*):** **alta autoridade** e uso específico/limitado (ex.: ISO, WCAG).\n- **Diretrizes (*Guidelines*):** **baixa autoridade**, mais concretas que princípios e de aplicação mais geral.",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
-      "id": "ihc-m4-fc05"
+      "id": "ihc-m4-fc05",
+      "week": 2
     },
     {
-      "front": "Na 8ª Regra de Ouro de Shneiderman (\"Reduza a carga na memória de curto prazo\"), qual limite cognitivo clássico (regra de Miller) fundamenta a simplicidade das telas?",
-      "back": "A memória de curto prazo retém cerca de **==7 ± 2 blocos (chunks)==** de informação simultaneamente.",
+      "front": "Que limite da memória está por trás da regra \"reduza a carga na memória de curto prazo\"?",
+      "back": "A memória de curto prazo guarda cerca de **7 blocos, 2 a mais ou a menos**, de cada vez. Por isso a tela não deve pedir para decorar.",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
-      "id": "ihc-m4-fc06"
+      "id": "ihc-m4-fc06",
+      "week": 2
     },
     {
       "front": "Qual a diferença entre a Regra 4 (*Diálogos autocontidos*) e a Regra 5 (*Prevenção/simplificação de erros*) de Shneiderman?",
       "back": "- **Regra 4:** sequências de ação devem ter começo, meio e fim claros, em linguagem do usuário (sem jargão técnico).\n- **Regra 5:** evitar que erros ocorram e, quando ocorrerem, exibir mensagens específicas, positivas e construtivas indicando como sair.",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
-      "id": "ihc-m4-fc07"
+      "id": "ihc-m4-fc07",
+      "week": 2
     },
     {
       "front": "O que significa apoiar o **Locus Interno de Controle** (Regra 7 de Shneiderman)?",
       "back": "Fazer o usuário sentir que **ele está no comando** e que o sistema responde de forma previsível às suas ações (sem surpresas ou bloqueios arbitrários).",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
-      "id": "ihc-m4-fc08"
+      "id": "ihc-m4-fc08",
+      "week": 2
     },
     {
-      "front": "As 10 Heurísticas de Usabilidade de Nielsen foram derivadas da análise empírica de quantos problemas reais de usabilidade?",
-      "back": "**==249==** problemas reais de usabilidade.",
+      "front": "As 10 heurísticas de Nielsen saíram da análise de quantos problemas reais?",
+      "back": "**249 problemas** de usabilidade. Elas resumem o que mais dava errado.",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
-      "id": "ihc-m4-fc09"
+      "id": "ihc-m4-fc09",
+      "week": 2
     },
     {
       "front": "Qual é o tamanho físico recomendado na Aula 15 para alvos de toque (*touch targets*) em dispositivos móveis?",
-      "back": "**==7 a 10 mm==** (equivalente a `44×44 pt` na Apple HIG e `48×48 dp` no Material Design).",
+      "back": "**7 a 10 mm**, o tamanho da ponta do dedo. Equivale a uns 44 pontos no iPhone e 48 dp no Android.",
       "tag": "Regras de Design Mobile (Aula 15)",
-      "id": "ihc-m4-fc10"
+      "id": "ihc-m4-fc10",
+      "week": 3
     },
     {
       "front": "Qual é o tamanho mínimo de fonte recomendado na Aula 15 para leitura confortável no celular sem precisar dar zoom?",
-      "back": "Pelo menos **==11 pontos==**, combinado com boa altura de linha (*line-height*) e espaço em branco.",
+      "back": "Pelo menos **11 pontos**, com bom espaço entre as linhas.",
       "tag": "Regras de Design Mobile (Aula 15)",
-      "id": "ihc-m4-fc11"
+      "id": "ihc-m4-fc11",
+      "week": 3
     },
     {
       "front": "Quais são as taxas mínimas de contraste recomendadas pelo W3C (WCAG) para texto pequeno e texto grande em telas móveis?",
       "back": "- **Texto pequeno:** mínimo **4,5:1** em relação ao fundo.\n- **Texto grande** (negrito ≥ 14 pt ou regular ≥ 18 pt): mínimo **3:1**.",
       "tag": "Regras de Design Mobile (Aula 15)",
-      "id": "ihc-m4-fc12"
+      "id": "ihc-m4-fc12",
+      "week": 3
     },
     {
       "front": "Na **Zona do Polegar (*Thumb Zone*)**, onde devem ficar as ações frequentes e onde devem ficar as ações destrutivas (ex.: excluir)?",
@@ -346,49 +965,267 @@
         "src": "./assets/ihc/aula15-thumb-zone.webp",
         "alt": "Dois celulares seguros com uma mão. A área perto do polegar está em verde, a do meio em amarelo e a mais distante em vermelho."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 3
     },
     {
-      "front": "Como os princípios gráficos recomendam agrupar campos de formulário em telas pequenas sem causar poluição visual?",
-      "back": "Substituir bordas, caixas e linhas pesadas por **==espaço em branco==** (Gestalt de proximidade).",
+      "front": "Como agrupar campos numa tela pequena sem encher de linhas?",
+      "back": "Com **espaço em branco**: perto o que é do mesmo grupo, longe o que não é. É a proximidade da Gestalt.",
       "tag": "Regras de Design Mobile (Aula 15)",
-      "id": "ihc-m4-fc14"
+      "id": "ihc-m4-fc14",
+      "week": 3
     },
     {
       "front": "Por que o botão **Voltar** do navegador costuma quebrar o modelo mental do usuário em uma RIA/SPA?",
       "back": "Porque ações dinâmicas atualizam a tela sem recarregar nem gerar nova URL; clicar em Voltar pode sair da aplicação ou apagar dados de um formulário não submetido.",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc15"
+      "id": "ihc-m4-fc15",
+      "week": 4
     },
     {
       "front": "Quais são as 3 soluções da Aula 16 para lidar com o botão Voltar em aplicações RIA?",
       "back": "1. **Preservar dados e seleções** via histórico de sessão (`History API` / storage).\n2. Incluir **controles explícitos de navegação** na própria interface.\n3. **Avisar o usuário** antes que ele perca configurações ou dados não salvos.",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc16"
+      "id": "ihc-m4-fc16",
+      "week": 4
     },
     {
       "front": "Por que leitores de tela falham em RIAs sem **WAI-ARIA**?",
       "back": "Porque leitores de tela leem o HTML estático linearmente e não detectam atualizações parciais no DOM, a menos que a mudança seja anunciada (ex.: `aria-live=\"polite\"`).",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc17"
+      "id": "ihc-m4-fc17",
+      "week": 4
     },
     {
       "front": "Diferencie os 3 níveis de persistência de estado em RIAs (Aula 17):",
       "back": "1. **Fluxo de trabalho:** retido apenas durante a tarefa atual (ex.: campo CC/CCO ao escrever um e-mail).\n2. **Sessão:** mantido enquanto o usuário está conectado ao serviço.\n3. **Entre sessões:** salvo mesmo após fechar o navegador ou reiniciar (ex.: ordenação da Inbox).",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc18"
+      "id": "ihc-m4-fc18",
+      "week": 5
     },
     {
       "front": "Quais são as 3 práticas-chave das **Interfaces Indutivas** para curvas de aprendizagem rápidas na Web (Aula 17)?",
       "back": "1. Limite cada tela a **uma tarefa primária**.\n2. Identifique cada tarefa **clara e explicitamente** (rótulos grandes e diretos).\n3. Torne o **próximo passo sempre óbvio**.",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc19"
+      "id": "ihc-m4-fc19",
+      "week": 5
     },
     {
       "front": "Na **Análise Hierárquica de Tarefas (HTA)**, qual é a função dos **Planos** (ex.: `Plano 0`, `Plano 1.2.1`)?",
       "back": "Descrever a ordem, condições e repetições (*se desejar*, *repita até*) em que as subtarefas devem ser executadas.",
       "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
-      "id": "ihc-m4-fc20"
+      "id": "ihc-m4-fc20",
+      "week": 5
+    },
+    {
+      "front": "De onde vêm os nossos **modelos mentais**?",
+      "back": "Da **experiência** que tivemos e da **instrução** que recebemos. Por isso cada pessoa chega à tela com um modelo diferente.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc21",
+      "week": 1
+    },
+    {
+      "front": "O que é uma **rede semântica**?",
+      "back": "Um desenho com **conceitos ligados por setas**, como \"planta é um ser vivo\". Serve para pôr no papel o que cada pessoa entende do assunto.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc22",
+      "week": 1
+    },
+    {
+      "front": "O que é um **paradigma** de interação?",
+      "back": "Um jeito de interagir que **deu certo e virou modelo** para outros sistemas, como a mesa de trabalho com ícones.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc23",
+      "week": 1
+    },
+    {
+      "front": "O que é **manipulação direta**?",
+      "back": "Mexer **no próprio objeto** da tela, como arrastar a comida até o gatinho do jogo, em vez de escrever um comando.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc24",
+      "week": 1
+    },
+    {
+      "front": "Uma metáfora precisa copiar o objeto **inteiro**?",
+      "back": "Não. Pode ser **parcial**. O que importa é a pessoa entender o que dá para fazer, sem esperar o que o sistema não faz.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc25",
+      "week": 1
+    },
+    {
+      "front": "O que é **computação ubíqua**? Dê um exemplo.",
+      "back": "O computador **espalhado pelo ambiente**, sem uma tela central. Na casa da Georgia Tech, o banheiro tem sensores para ajudar idosos a viver sozinhos.",
+      "tag": "Modelos Mentais e Tríade de Norman (Aula 13)",
+      "id": "ihc-m4-fc26",
+      "week": 1
+    },
+    {
+      "front": "Regra 1 de Shneiderman: o que precisa ser **consistente**?",
+      "back": "Ações parecidas pedem **passos parecidos**, com o mesmo nome, no mesmo lugar e com a mesma cor.",
+      "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
+      "id": "ihc-m4-fc27",
+      "week": 2
+    },
+    {
+      "front": "O que é **mapeamento**, para Norman?",
+      "back": "O comando **combinar com o efeito**. Vira o volante para a direita, e o carro vai para a direita.",
+      "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
+      "id": "ihc-m4-fc28",
+      "week": 2
+    },
+    {
+      "front": "Para que serve uma **restrição** na interface?",
+      "back": "Para impedir o que **não faz sentido agora**. Exemplo: Colar só acende depois que você copia algo.",
+      "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
+      "id": "ihc-m4-fc29",
+      "week": 2
+    },
+    {
+      "front": "Por que oferecer **desfazer** faz a pessoa aprender mais?",
+      "back": "Porque ela perde o medo. Sabendo que dá para voltar, **experimenta** opções que não conhecia.",
+      "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
+      "id": "ihc-m4-fc30",
+      "week": 2
+    },
+    {
+      "front": "Se as regras de design parecem óbvias, por que estudá-las?",
+      "back": "Porque são **quebradas o tempo todo**. Elas também não são receita: dizem o rumo, e a solução depende de cada caso.",
+      "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
+      "id": "ihc-m4-fc31",
+      "week": 2
+    },
+    {
+      "front": "Quais são os três princípios de uma boa **navegação** no celular?",
+      "back": "**Clareza**: sinais que a pessoa já conhece.\n**Consistência**: sempre no mesmo lugar.\n**Visibilidade**: mostrar onde ela está.",
+      "tag": "Regras de Design Mobile (Aula 15)",
+      "id": "ihc-m4-fc32",
+      "week": 3
+    },
+    {
+      "front": "Três jeitos de fazer a pessoa **digitar menos** no celular",
+      "back": "1. Tirar campos que não são necessários\n2. Completar sozinho\n3. Usar os dados que o sistema já tem",
+      "tag": "Regras de Design Mobile (Aula 15)",
+      "id": "ihc-m4-fc33",
+      "week": 3
+    },
+    {
+      "front": "O que é projetar para **sessões rápidas**?",
+      "back": "Deixar a pessoa **terminar em poucos toques**. Quem marca um alarme ou responde uma mensagem quer resolver e guardar o celular.",
+      "tag": "Regras de Design Mobile (Aula 15)",
+      "id": "ihc-m4-fc34",
+      "week": 3
+    },
+    {
+      "front": "Por que não basta olhar o design do aplicativo no **computador**?",
+      "back": "Porque na tela grande quase tudo parece bom. Teste **no aparelho**, com pessoas fazendo as tarefas de sempre.",
+      "tag": "Regras de Design Mobile (Aula 15)",
+      "id": "ihc-m4-fc35",
+      "week": 3
+    },
+    {
+      "front": "Como o Uber **elimina a desordem** na primeira tela?",
+      "back": "Ele já descobre onde você está. Só sobra **uma escolha**, e o resto não aparece.",
+      "tag": "Regras de Design Mobile (Aula 15)",
+      "id": "ihc-m4-fc36",
+      "week": 3
+    },
+    {
+      "front": "O que é uma **aplicação rica** para internet (RIA)?",
+      "back": "Um site que se comporta como **programa de computador**: filtra, arrasta e atualiza sem trocar de página.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc37",
+      "week": 4
+    },
+    {
+      "front": "De que **duas maneiras** a aplicação rica evita recarregar a página?",
+      "back": "1. **Traz tudo** no começo e trabalha no navegador\n2. **Traz aos pedaços**, só o que mudou",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc38",
+      "week": 4
+    },
+    {
+      "front": "O que a maioria das pessoas espera ao navegar na web?",
+      "back": "Que o link abra uma **página nova**, que **Voltar** leve à anterior e que cada página tenha o seu **endereço**.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc39",
+      "week": 4
+    },
+    {
+      "front": "Por que uma página que não pisca precisa **avisar** que está carregando?",
+      "back": "Porque a troca de página era a resposta que a pessoa conhecia. Sem ela e sem aviso, parece que o clique **falhou**.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc40",
+      "week": 4
+    },
+    {
+      "front": "Qual é o problema de **arrastar e soltar** na web?",
+      "back": "Não existe um sinal combinado de que algo **pode ser arrastado**. É preciso dizer na tela.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc41",
+      "week": 4
+    },
+    {
+      "front": "Por que uma **segunda barra de rolagem** dentro da página é arriscada?",
+      "back": "Porque a pessoa pode **não notar** que ela existe e perder o que está escondido.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc42",
+      "week": 4
+    },
+    {
+      "front": "Como mostrar muitos filtros sem encher a tela?",
+      "back": "Com partes que **abrem e fecham**. Quem quer filtrar abre, e os outros veem os resultados.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc43",
+      "week": 4
+    },
+    {
+      "front": "**Centro com eixos** × **passo a passo**",
+      "back": "**Centro**: sai de uma página principal e volta, como no e-mail.\n**Passo a passo**: uma tela depois da outra, como na compra.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc44",
+      "week": 5
+    },
+    {
+      "front": "Qual nível de persistência é o melhor?",
+      "back": "**Nenhum.** Depende do caso. Lembrar de menos faz a pessoa repetir, e lembrar demais incomoda.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc45",
+      "week": 5
+    },
+    {
+      "front": "Como a tela pode evitar um erro **antes** do clique?",
+      "back": "**Destacando** o campo que falta e **apagando** a opção que não vale agora.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc46",
+      "week": 5
+    },
+    {
+      "front": "O que o **título** de cada tela deve dizer?",
+      "back": "O **propósito** dela: \"Escolha o endereço\", \"Confira o pedido\". Um por tela, grande e sem confundir com o de outra.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc47",
+      "week": 5
+    },
+    {
+      "front": "Para que servem **cartões** na análise de tarefas?",
+      "back": "Cada cartão é um passo. As pessoas **mudam a ordem** até a sequência ficar como elas fazem de verdade.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc48",
+      "week": 5
+    },
+    {
+      "front": "O processo de design vai de onde para onde?",
+      "back": "Do **abstrato** (quem é a pessoa, do que precisa) para o **concreto** (telas, cores, texto).",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc49",
+      "week": 5
+    },
+    {
+      "front": "Na aplicação de tomografias, por que inverter as cores é instantâneo?",
+      "back": "Porque a conta é feita **no navegador**. Nada precisa ir ao servidor e voltar.",
+      "tag": "Aplicações Web Ricas / RIAs e SPAs (Aulas 16, 17 e 18)",
+      "id": "ihc-m4-fc50",
+      "week": 5
     }
   ]
 }

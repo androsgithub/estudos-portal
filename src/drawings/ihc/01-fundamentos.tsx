@@ -1,5 +1,5 @@
-import { AudioLines, File, Folder, Hand, MessageSquareText, Mic, Printer, Stethoscope, Volume2 } from 'lucide-react'
-import { ACC, arrow, bad, BAD, bar, BG, btn, duo, field, good, hand, ico, INK, INK2, key, LINE, lines, list, MARK, MUTE, o, OK, OKBG, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
+import { Accessibility, AudioLines, File, Folder, Hand, Lightbulb, MessageSquareText, Mic, Printer, Stethoscope, TriangleAlert, Volume2 } from 'lucide-react'
+import { ACC, AMBER, arrow, bad, BAD, bar, BG, btn, cross, duo, field, good, hand, ico, INK, INK2, key, LINE, lines, list, MARK, MUTE, o, OK, OKBG, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
 
 const door = (plate: boolean) => (
   <g>
@@ -146,4 +146,46 @@ export default {
     bad('Qual é qual?', <>{stove(false)}{t(150, 128, '?', { s: 50, b: true, c: BAD })}</>), good('Na posição da boca', stove(true))),
   'Enviar sem resposta': duo('Formulário que não muda depois de Enviar, ao lado do mesmo formulário com o aviso Enviado às 14:02', bad('Nada muda', message(false)), good('A tela responde', message(true))),
   'Barra de progresso': duo('Envio sem nenhuma informação e envio com barra em 70 por cento', bad('Sem sinal', upload()), good('Mostra quanto falta', upload(0.7))),
+  // Assuntos novos das semanas
+  'Mouse que dói no pulso': duo('Mão torta em cima de um mouse baixo, com o pulso marcado em vermelho, e mão alinhada com um mouse vertical',
+    bad('Pulso torto', <>{r(20, 236, 260, 14, { r: 5, f: STRONG })}{r(150, 190, 96, 46, { r: 22, f: PANEL, c: INK2 })}{p('M34 210q50 24 96-26 40-28 84 10', { c: '#f2c79b', w: 34 })}{o(118, 192, 34, { c: BAD, d: '6 5', w: 4 })}{t(150, 300, 'dói no fim do dia', { c: BAD, b: true, s: 24 })}</>),
+    good('Pulso reto', <>{r(20, 236, 260, 14, { r: 5, f: STRONG })}{p('M160 236q-4-96 44-100 50 4 46 100z', { f: PANEL, c: INK2 })}{p('M30 176h150q22-2 34 16', { c: '#f2c79b', w: 34 })}{tick(104, 126, 1.4)}{t(150, 300, 'a mão descansa', { c: OK, b: true, s: 24 })}</>)),
+  'Totem alto demais': duo('Pessoa em cadeira de rodas sem alcançar a tela de um totem alto, e a mesma pessoa diante de um totem na altura dela',
+    bad('Não alcança', <>{r(196, 20, 84, 74, { f: SEL, c: ACC, w: 3 })}{r(230, 94, 16, 214, { r: 3, f: STRONG })}{ico(Accessibility, 88, 236, 150, INK)}{p('M136 190L186 110', { c: BAD, d: '6 7', w: 4 })}{cross(160, 148, 1.2)}</>),
+    good('Na altura dela', <>{r(196, 150, 84, 74, { f: SEL, c: ACC, w: 3 })}{r(230, 224, 16, 84, { r: 3, f: STRONG })}{ico(Accessibility, 88, 236, 150, INK)}{arrow(140, 196, 186, 190, OK, 4)}</>)),
+  'Palavra que ninguém entende': duo('Botão com a palavra Adimplir e uma pessoa confusa, e botão com a palavra Pagar e uma pessoa contente',
+    bad('Como assim?', <>{btn(50, 40, 200, 'Adimplir', { h: 64, s: 28 })}{person(150, 210, 'triste', 1.2)}{t(228, 190, '?', { s: 54, b: true, c: BAD })}</>),
+    good('Entendi', <>{btn(50, 40, 200, 'Pagar', { h: 64, s: 28 })}{person(150, 210, 'feliz', 1.2)}</>)),
+  'Site público sem leitura em voz alta': duo('Leitor de tela que só diz imagem, e leitor que diz o que a imagem mostra',
+    bad('Imagem sem descrição', <>{r(60, 20, 180, 104, { f: '#fde68a' })}{t(150, 82, 'Vacina: dia 5', { b: true, c: '#18181b', s: 24 })}{ico(Volume2, 50, 236, 52, INK2)}{say(92, 196, 190, ['“Imagem.”'], 110, { s: 25, c: BAD })}</>),
+    good('Com descrição', <>{r(60, 20, 180, 104, { f: '#fde68a' })}{t(150, 82, 'Vacina: dia 5', { b: true, c: '#18181b', s: 24 })}{ico(Volume2, 50, 236, 52, INK2)}{say(92, 182, 190, ['“Vacinação', 'no dia 5.”'], 110, { s: 25, c: OK })}</>)),
+  'Robô que opera': duo('Corte de um robô fora da linha marcada e corte exato em cima da linha',
+    bad('Quase no lugar', <>{r(110, 14, 80, 60, { r: 10, f: STRONG })}{p('M150 74v60l22 46', { c: INK2, w: 9 })}{p('M40 230h220', { c: MUTE, d: '10 9', w: 4 })}{p('M60 246q80-70 180-22', { c: BAD, w: 5 })}</>),
+    good('No lugar exato', <>{r(110, 14, 80, 60, { r: 10, f: STRONG })}{p('M150 74v60l0 88', { c: INK2, w: 9 })}{p('M40 230h220', { c: MUTE, d: '10 9', w: 4 })}{p('M60 230h180', { c: OK, w: 5 })}</>)),
+  'App para aprender a ler': duo('Tela de lição cheia de menus e tela de lição só com a palavra e duas respostas',
+    bad('Difícil de usar', phone(<>{list(6, (i) => btn(68 + (i % 2) * 84, 32 + Math.floor(i / 2) * 42, 78, ['Conta', 'Nível', 'Loja', 'Modo', 'Som', 'Liga'][i], { h: 34, s: 21, line: true }))}{t(150, 206, 'BO_A', { s: 34, b: true })}{lines(74, 236, 150, 4)}</>)),
+    good('Só a lição', phone(<>{t(150, 120, 'BO_A', { s: 54, b: true })}{btn(70, 206, 74, 'L', { h: 72, s: 34 })}{btn(156, 206, 74, 'T', { h: 72, s: 34 })}{hand(122, 268, 1.2)}</>))),
+  'Portal de notícias': solo('Página de notícias às 8, às 9 e às 10 horas, com uma manchete diferente em cada hora', <>
+    {[['8h', 'Chuva forte'], ['9h', 'Rua fechada'], ['10h', 'Rua aberta']].map(([hour, title], i) => <g key={hour}>
+      {r(14 + i * 204, 60, 184, 220, { r: 12, c: i === 2 ? ACC : MUTE, w: 2.5 })}{t(106 + i * 204, 40, hour, { b: true, s: 26, c: INK2 })}{t(106 + i * 204, 100, title, { b: true, s: 24 })}{r(30 + i * 204, 118, 152, 76, { f: ['#93c5fd', '#fca5a5', '#86efac'][i] })}{lines(30 + i * 204, 214, 150, 3)}
+    </g>)}
+    {arrow(196, 308, 220, 308)}{arrow(400, 308, 424, 308)}{t(106, 314, 'muda', { c: INK2 })}{t(310, 314, 'muda', { c: INK2 })}
+  </>),
+  'Fácil para quem fez': duo('Quem programou diz que é óbvio, e quem chega agora pergunta onde fica o menu',
+    side('Quem fez', <>{person(150, 210, 'feliz', 1.3)}{say(60, 40, 180, ['É óbvio!'], 130, { s: 26 })}</>),
+    side('Quem chega', <>{person(150, 210, 'triste', 1.3)}{say(40, 24, 220, ['Onde fica', 'o menu?'], 130, { s: 26, c: BAD })}</>)),
+  'Acender a luz': solo('Quatro passos: querer claro, apertar o interruptor, ver a luz acesa e concluir que deu certo', <>
+    {[['quero claro', 0], ['aperto', 1], ['vejo a luz', 2], ['deu certo', 3]].map(([label, i]) => { const x = 78 + Number(i) * 155; return <g key={label}>{o(x, 130, 60, { f: Number(i) < 2 ? SEL : OKBG, c: Number(i) < 2 ? ACC : OK, w: 3 })}{t(x, 232, label, { s: 24, b: true })}{Number(i) < 3 && arrow(x + 66, 130, x + 88, 130)}</g> })}
+    {ico(Lightbulb, 78, 130, 62, MUTE)}{r(212, 96, 42, 68, { r: 8, c: INK2, w: 3 })}{r(222, 106, 22, 24, { r: 4, f: INK2 })}{ico(Lightbulb, 388, 130, 62, '#d97706', 2.2)}{tick(543, 132, 2)}
+    {t(156, 296, 'execução', { s: 24, c: ACC, b: true })}{t(466, 296, 'avaliação', { s: 24, c: OK, b: true })}{p('M20 262h270M330 262h270', { c: LINE, w: 4 })}
+  </>),
+  'A criança que sorri para você': solo('Criança sorri, olha para o adulto e vê que ele sorriu de volta', <>
+    {person(130, 190, 'feliz', 1)}{person(470, 160, 'feliz', 1.5)}{arrow(210, 150, 370, 130, ACC)}{t(290, 112, 'sorri', { s: 25, c: ACC, b: true })}{arrow(370, 220, 210, 224, OK)}{t(290, 262, 'olha a sua cara', { s: 25, c: OK, b: true })}{t(130, 304, 'criança', { c: INK2 })}{t(470, 312, 'você', { c: INK2 })}
+  </>),
+  'Dois jeitos de apagar a frase': duo('Frase inteira selecionada e apagada com uma tecla, e a mesma frase apagada letra por letra',
+    side('Selecionar tudo', <>{r(20, 40, 260, 60, { r: 6, c: STRONG })}{r(32, 50, 206, 40, { r: 3, f: '#93c5fd' })}{t(38, 79, 'Oi, tudo bem?', { a: 'start', s: 27, c: '#18181b' })}{key(100, 150, 100, 'Del', 70)}{t(150, 286, '1 toque', { b: true, s: 27 })}</>),
+    side('Letra por letra', <>{r(20, 40, 260, 60, { r: 6, c: STRONG })}{t(38, 79, 'Oi, tudo bem?', { a: 'start', s: 27 })}{p('M34 50v40', { c: ACC, w: 3 })}{list(3, (i) => key(24 + i * 88, 150, 78, 'Del', 70))}{t(150, 286, '13 toques', { b: true, s: 27 })}</>)),
+  'Erro com código': duo('Aviso que só mostra Erro 0x5 e aviso que diz senha errada e oferece tentar de novo',
+    bad('Não dá para interpretar', win(<>{ico(TriangleAlert, 150, 106, 66, BAD)}{t(150, 186, 'Erro 0x5', { b: true, s: 30 })}{btn(90, 232, 120, 'OK', { line: true })}</>)),
+    good('Dá para agir', win(<>{ico(TriangleAlert, 150, 106, 66, AMBER)}{t(150, 186, 'Senha errada', { b: true, s: 28 })}{btn(50, 232, 200, 'Tentar de novo')}</>))),
 } satisfies Drawings

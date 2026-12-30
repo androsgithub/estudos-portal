@@ -1,5 +1,5 @@
-import { Apple, Bold, Bus, Car, Dog, Gamepad2, GraduationCap, HandMetal, Headphones, Heart, Milk, Palette, Sandwich, ScanSearch, Server, Smile, VolumeX, Wifi, WifiOff } from 'lucide-react'
-import { ACC, arrow, bad, BAD, BG, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, key, lines, list, MUTE, o, OK, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
+import { Apple, Bold, Bus, CakeSlice, Car, Dog, Gamepad2, GraduationCap, HandMetal, Headphones, Heart, MapPin, Milk, Palette, Sandwich, ScanSearch, Server, Smile, Sun, Trash2, Volume2, VolumeX, Wifi, WifiOff } from 'lucide-react'
+import { ACC, arrow, bad, BAD, bar, BG, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, key, lines, list, MUTE, o, OK, ON, p, PANEL, person, phone, r, say, seal, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
 
 const pt = (x: number, y: number, name: string, value: string, c = INK) => <g>{t(x, y, value, { b: true, s: 44, c })}{t(x, y + 32, name, { s: 23, c: INK2 })}</g>
 const formBad = (yes: boolean) => win(<>{field(28, 92, 244, 'Nome', 'Ana')}{field(28, 172, 244, 'CPF', '123', { bad: yes })}{yes ? t(28, 244, 'O CPF tem 11 números.', { a: 'start', s: 21, c: BAD }) : <>{r(28, 236, 244, 48, { f: BAD })}{t(150, 268, 'Campo inválido', { b: true, c: BG })}</>}</>)
@@ -104,4 +104,63 @@ export default {
   'Tutorial que não dá para pular': duo('Tutorial de 12 telas sem saída e o mesmo tutorial com o botão Pular',
     bad('Preso em 12 telas', phone(<>{ico(GraduationCap, 150, 104, 80, ACC)}{t(150, 178, 'Passo 1 de 12', { b: true, s: 23 })}{btn(72, 236, 156, 'Próximo')}</>)),
     good('Quem sabe, pula', phone(<>{t(226, 56, 'Pular', { a: 'end', b: true, c: ACC, s: 25 })}{ico(GraduationCap, 150, 114, 80, ACC)}{t(150, 184, 'Passo 1 de 12', { b: true, s: 23 })}{btn(72, 236, 156, 'Próximo')}{hand(208, 58, 1.2)}</>))),
+  // Assuntos novos das semanas
+  'Bolo com a receita certa': solo('Três quadros: a receita na mão de quem cozinha, o bolo pronto e uma pessoa contente comendo', <>
+    {[['Processo', 'a receita'], ['Produto', 'o bolo'], ['Em uso', 'comer e gostar']].map(([a, b], i) => <g key={i}>{r(12 + i * 204, 20, 188, 250, { c: i === 2 ? ACC : STRONG, w: i === 2 ? 4 : 2 })}{t(106 + i * 204, 58, a, { b: true, s: 27, c: i === 2 ? ACC : INK })}{t(106 + i * 204, 304, b, { s: 24, c: INK2 })}</g>)}
+    {r(54, 84, 104, 152, { c: INK2 })}{lines(70, 108, 72, 6, 20)}
+    {ico(CakeSlice, 310, 160, 120, '#b45309')}
+    {person(514, 146, 'feliz', 1.3)}
+  </>),
+  'Todos os testes passaram': duo('Lista de testes todos certos e uma pessoa perdida na frente da tela sem achar o botão Enviar',
+    good('O produto', win(<>{['Salvar', 'Calcular', 'Enviar', 'Imprimir'].map((x, i) => <g key={x}>{seal(52, 90 + i * 58, true, 0.8)}{t(86, 98 + i * 58, x, { a: 'start', s: 25 })}</g>)}</>)),
+    bad('O uso', win(<>{lines(30, 72, 190, 3)}{r(30, 136, 110, 20, { r: 3, f: STRONG })}{person(206, 206, 'triste', 1.1)}{say(24, 170, 126, ['Cadê o', 'Enviar?'], 120)}</>))),
+  'Pedido que ninguém falou': duo('O papel do pedido só diz relatório de vendas; na vida real a pessoa lê no celular, na rua, com sol',
+    side('O que pediu', <>{r(50, 30, 200, 236, { c: MUTE })}{t(150, 78, 'Pedido', { b: true, s: 27 })}{t(150, 128, 'Relatório', { s: 26 })}{t(150, 160, 'de vendas', { s: 26 })}{lines(80, 190, 140, 3)}</>),
+    side('O que não contou', <>{ico(Sun, 244, 54, 74, '#d97706', 2)}{person(104, 128, 'neutra', 1.3)}{r(168, 142, 76, 118, { r: 12, c: INK2, w: 3 })}{list(4, (i) => r(180 + i * 14, 236 - 16 - i * 14, 10, 16 + i * 14, { r: 2, f: ACC }))}{t(150, 304, 'lê na rua, no celular', { s: 24, b: true })}</>)),
+  'A mesma régua para dois times': duo('Dois times dizem que o próprio sistema é fácil; com a mesma medida, um tem 0,1 erro por tarefa e o outro 0,4',
+    bad('Só opinião', <>{say(20, 6, 220, ['O nosso é fácil!'], 70)}{person(74, 98, 'feliz', 0.75)}{say(60, 178, 220, ['O nosso também!'], 230)}{person(232, 268, 'feliz', 0.75)}</>),
+    good('Mesma medida', <>{t(150, 44, 'erros por tarefa', { c: INK2, s: 24 })}{t(30, 110, 'Time A', { a: 'start', b: true, s: 25 })}{bar(30, 126, 240, 0.2, OK, 26)}{t(250, 110, '0,1', { b: true, s: 27, c: OK })}{t(30, 212, 'Time B', { a: 'start', b: true, s: 25 })}{bar(30, 228, 240, 0.8, BAD, 26)}{t(250, 212, '0,4', { b: true, s: 27, c: BAD })}</>)),
+
+  'Dose com um zero a mais': duo('Campo de dose aceita 500 miligramas sem avisar, e o mesmo campo avisa que o máximo é 50',
+    bad('Aceita tudo', phone(<>{t(150, 72, 'Remédio', { b: true, s: 26 })}{field(76, 124, 148, 'Dose (mg)', '500')}{btn(76, 196, 148, 'Aplicar')}{hand(190, 232, 1.2)}</>)),
+    good('Protege', phone(<>{t(150, 72, 'Remédio', { b: true, s: 26 })}{field(76, 124, 148, 'Dose (mg)', '500', { bad: true })}{t(150, 198, 'O máximo é 50', { s: 21, c: BAD, b: true })}{t(150, 226, 'por aplicação', { s: 21, c: BAD, b: true })}{btn(76, 250, 148, 'Corrigir', { line: true })}</>))),
+  'Pix fora do comum': solo('Celular pergunta se o valor de cinco mil reais está certo, porque o normal é quinhentos', <>
+    {phone(<>{t(150, 80, 'Enviar Pix', { b: true, s: 26 })}{t(150, 148, 'R$ 5.000', { b: true, s: 38 })}{btn(76, 200, 148, 'Enviar')}{hand(192, 238, 1.2)}</>, 0)}
+    {arrow(268, 160, 330, 160, ACC, 4)}
+    {r(352, 50, 254, 220, { r: 16, c: ACC, w: 3 })}{t(479, 96, 'É isso mesmo?', { b: true, s: 27 })}{t(479, 138, 'Você costuma', { s: 24, c: INK2 })}{t(479, 168, 'enviar R$ 500.', { s: 24, c: INK2 })}{btn(368, 200, 104, 'Corrigir', { h: 50, s: 21 })}{btn(484, 200, 106, 'É isso', { line: true, h: 50, s: 21 })}
+  </>),
+  'Celular no sol': duo('Texto cinza-claro legível no escritório e apagado sob o sol forte, na rua',
+    side('No escritório', <>{r(60, 10, 180, 308, { r: 24, f: '#ffffff', c: MUTE, w: 2.5 })}{t(150, 84, 'Ônibus 42', { b: true, s: 27, c: '#8a8a92' })}{t(150, 128, 'passa em', { s: 24, c: '#8a8a92' })}{t(150, 180, '5 min', { b: true, s: 42, c: '#8a8a92' })}</>),
+    bad('Na rua, ao sol', <>{r(60, 10, 180, 308, { r: 24, f: '#fffbeb', c: MUTE, w: 2.5 })}{t(150, 84, 'Ônibus 42', { b: true, s: 27, c: '#efe6cf' })}{t(150, 128, 'passa em', { s: 24, c: '#efe6cf' })}{t(150, 180, '5 min', { b: true, s: 42, c: '#efe6cf' })}{ico(Sun, 248, 36, 72, '#d97706', 2)}{t(150, 270, '?', { b: true, s: 54, c: '#b91c1c' })}</>)),
+  'Só uma mão livre': duo('Botão no alto da tela, longe do polegar, e botão embaixo, onde o polegar alcança',
+    bad('Longe do polegar', phone(<>{btn(168, 34, 62, 'Ok', { h: 42 })}{lines(76, 100, 146, 5)}{p('M236 300C214 268 206 236 204 204', { c: BAD, d: '8 8', w: 4 })}{cross(203, 182, 1.2)}</>)),
+    good('Ao alcance', phone(<>{lines(76, 44, 146, 7)}{btn(72, 226, 156, 'Ok', { h: 56, s: 25 })}{hand(186, 262, 1.4)}</>))),
+
+  'Mapa sem descrição': duo('Leitor de tela fala imagem quatro, e com descrição fala entrada pela rua de trás',
+    bad('Não ajuda', <>{r(40, 20, 220, 130, { c: STRONG })}{p('M40 104h220M126 20v130', { c: STRONG, w: 14 })}{ico(MapPin, 196, 66, 52, BAD, 2.2)}{say(40, 196, 220, ['"Imagem 4"'], 90, { c: BAD, s: 26 })}{ico(Volume2, 76, 288, 48, INK2, 2)}</>),
+    good('Leva ao lugar', <>{r(40, 20, 220, 130, { c: STRONG })}{p('M40 104h220M126 20v130', { c: STRONG, w: 14 })}{ico(MapPin, 196, 66, 52, OK, 2.2)}{say(24, 176, 252, ['"Mapa: entrada pela', 'rua de trás"'], 90, { c: OK, s: 25 })}{ico(Volume2, 76, 292, 48, INK2, 2)}</>)),
+  'Lixeira sem nome': duo('Botão de lixeira que o leitor fala só como botão, e o mesmo botão que ele fala como excluir foto',
+    bad('Sem nome', <>{r(100, 24, 100, 100, { r: 18, c: ACC, w: 3 })}{ico(Trash2, 150, 74, 56)}{say(50, 176, 200, ['"Botão"'], 90, { c: BAD, s: 28 })}{ico(Volume2, 76, 268, 48, INK2, 2)}</>),
+    good('Com nome', <>{r(100, 24, 100, 100, { r: 18, c: ACC, w: 3 })}{ico(Trash2, 150, 74, 56)}{say(24, 176, 252, ['"Excluir foto, botão"'], 90, { c: OK, s: 25 })}{ico(Volume2, 76, 268, 48, INK2, 2)}</>)),
+  'Campo obrigatório': duo('Campo CPF com asterisco vermelho que o leitor não explica, e o mesmo campo anunciado como obrigatório',
+    bad('Só o asterisco', <>{t(40, 48, 'CPF', { a: 'start', s: 26 })}{t(96, 50, '*', { b: true, s: 34, c: BAD })}{r(40, 62, 220, 54, { c: STRONG })}{say(24, 170, 252, ['"CPF, editar texto"'], 90, { c: BAD, s: 25 })}{ico(Volume2, 76, 264, 48, INK2, 2)}</>),
+    good('No código também', <>{t(40, 48, 'CPF', { a: 'start', s: 26 })}{t(100, 48, '(obrigatório)', { a: 'start', s: 24, c: INK2 })}{r(40, 62, 220, 54, { c: STRONG })}{say(24, 170, 252, ['"CPF, editar texto,', 'obrigatório"'], 90, { c: OK, s: 25 })}{ico(Volume2, 76, 286, 48, INK2, 2)}</>)),
+  'Enfeite que fala': duo('Leitor de tela anuncia o enfeite de ondas antes do título, e com a descrição vazia vai direto ao título',
+    bad('Fala o enfeite', <>{r(30, 16, 240, 130, { c: STRONG })}{p('M44 52q26-26 53 0t53 0 53 0 53 0', { c: '#3b82f6', w: 7 })}{t(150, 116, 'Matrículas', { b: true, s: 30 })}{say(20, 176, 260, ['"Imagem, onda azul,', 'Matrículas"'], 90, { c: BAD, s: 24 })}{ico(Volume2, 76, 292, 48, INK2, 2)}</>),
+    good('Pula o enfeite', <>{r(30, 16, 240, 130, { c: STRONG })}{p('M44 52q26-26 53 0t53 0 53 0 53 0', { c: '#3b82f6', w: 7 })}{t(150, 116, 'Matrículas', { b: true, s: 30 })}{say(40, 176, 220, ['"Matrículas"'], 90, { c: OK, s: 26 })}{ico(Volume2, 76, 268, 48, INK2, 2)}</>)),
+
+  'Aviso claro só para quem fez': duo('Aviso Erro 401 que ninguém entende e aviso Entre de novo, com botão',
+    bad('Só o time entende', phone(<>{r(74, 70, 152, 150, { c: BAD, w: 3 })}{t(150, 124, 'Erro 401', { b: true, s: 27, c: BAD })}{btn(100, 156, 100, 'Ok', { line: true })}{t(150, 276, '?', { b: true, s: 48, c: BAD })}</>)),
+    good('Todos entendem', phone(<>{r(74, 60, 152, 200, { c: OK, w: 3 })}{t(150, 104, 'Você ficou', { s: 23 })}{t(150, 134, 'fora por 1 h', { s: 23 })}{btn(84, 176, 132, 'Entrar', { h: 56, s: 24 })}</>))),
+  'Oito de dez erram igual': solo('Oito de dez pessoas tocam no título colorido, que não é botão; a tela é que precisa mudar', <>
+    {phone(<>{r(74, 46, 152, 66, { f: ACC })}{t(150, 88, 'Ofertas', { b: true, s: 27, c: ON })}{lines(76, 136, 146, 3)}{t(76, 236, 'ver todas', { a: 'start', s: 22, c: INK2 })}{hand(194, 92, 1.2)}</>, -20)}
+    {list(10, (i) => o(300 + (i % 5) * 62, 86 + Math.floor(i / 5) * 72, 24, { f: i < 8 ? BAD : OK }))}
+    {t(424, 232, '8 tocam no título', { s: 27, b: true, c: BAD })}{t(424, 270, '2 acham o "ver todas"', { s: 25, c: OK, b: true })}
+  </>),
+  'Pedido ao pé da letra': duo('Pessoa pede botão maior; no primeiro caso o botão só cresce no mesmo canto, no segundo ele vai para junto do formulário',
+    bad('Só aumentou', win(<>{field(28, 96, 180, 'Nome')}{field(28, 172, 180, 'E-mail')}{btn(168, 252, 116, 'Enviar', { h: 58, s: 27, line: true })}{t(28, 290, 'ainda longe', { a: 'start', s: 22, c: BAD, b: true })}</>)),
+    good('Entendeu o motivo', win(<>{field(28, 96, 180, 'Nome')}{field(28, 172, 180, 'E-mail')}{btn(28, 230, 180, 'Enviar', { h: 50 })}{t(118, 306, 'fácil de achar', { s: 22, c: OK, b: true })}</>))),
+  'Tela que cada um monta': duo('Tela cheia de opções para configurar e uma tela já pronta para usar',
+    bad('Configure primeiro', win(<>{list(6, (i) => <>{r(24, 60 + i * 40, 130 + ((i * 41) % 60), 12, { r: 6, f: STRONG })}{r(226, 54 + i * 40, 46, 24, { r: 12, f: i % 2 ? ACC : STRONG })}{o(i % 2 ? 260 : 238, 66 + i * 40, 9, { f: BG })}</>)}{t(150, 312, '', {})}</>)),
+    good('Já dá para usar', win(<>{t(150, 100, 'Boa tarde!', { b: true, s: 28 })}{btn(40, 132, 220, 'Nova consulta', { h: 58, s: 25 })}{btn(40, 206, 220, 'Meus exames', { h: 58, s: 25, line: true })}</>))),
 } satisfies Drawings

@@ -9,11 +9,15 @@
       "length": "17:14",
       "passages": {
         "5:56": "Interface e interação",
+        "6:05": "Ação do usuário e ação do sistema",
         "7:13": "Contexto de uso",
         "8:18": "Contato físico e contato conceitual",
+        "9:19": "Ergonomia do hardware",
         "10:48": "Daltonismo e interpretação",
+        "11:32": "Por que estudar IHC",
         "12:00": "Por que tanta gente se frustra",
         "13:03": "Acessibilidade na lei",
+        "15:01": "O que a ergonomia estuda",
         "15:41": "As áreas da experiência do usuário"
       }
     },
@@ -23,7 +27,11 @@
       "youtube": "FQymNVFnx6w",
       "length": "16:13",
       "passages": {
-        "7:24": "Janelas, ícones e menus"
+        "2:14": "Os primeiros computadores",
+        "5:04": "Linha de comando e erros",
+        "6:50": "Menus e formulários",
+        "7:24": "Janelas, ícones e menus",
+        "10:28": "Dos cabos aos gestos"
       }
     },
     {
@@ -31,7 +39,13 @@
       "title": "Bons e maus exemplos",
       "youtube": "OdhH0jW-_VI",
       "length": "17:22",
-      "passages": {}
+      "passages": {
+        "3:04": "Quem faz não é quem usa",
+        "3:47": "Qualidade depende do contexto",
+        "7:18": "Comunicabilidade",
+        "11:14": "Xampu e condicionador iguais",
+        "12:01": "Menos é mais"
+      }
     },
     {
       "n": 4,
@@ -39,10 +53,15 @@
       "youtube": "TjHbnkA7_oA",
       "length": "32:27",
       "passages": {
+        "1:06": "Pessoas, atividades, contexto e tecnologias",
+        "6:26": "Os três subsistemas",
         "12:50": "Visão central e periférica",
         "15:05": "Affordance",
+        "18:54": "O cachorro na foto manchada",
         "23:29": "Como a visão agrupa",
-        "30:30": "Sobrecarga cognitiva"
+        "28:32": "Os sentidos se acostumam",
+        "30:30": "Sobrecarga cognitiva",
+        "31:07": "Letra ilegível e caixa alta"
       }
     },
     {
@@ -53,7 +72,12 @@
       "passages": {
         "3:00": "Os tipos de memória",
         "4:03": "Memória de trabalho",
+        "5:21": "Emoção e prática ajudam a lembrar",
         "8:25": "Lei de Fitts",
+        "13:13": "Computação afetiva",
+        "17:09": "Modelo GOMS",
+        "19:42": "Método: passos já aprendidos",
+        "21:33": "Os sete estágios da ação",
         "22:52": "Golfos de execução e de avaliação"
       }
     },
@@ -66,7 +90,12 @@
         "2:06": "Para que serve o analytics",
         "4:35": "Análise descritiva e preditiva",
         "5:13": "Coleta por log, por tag e híbrida",
+        "7:00": "Log e tag juntos",
         "7:35": "CAC e LTV",
+        "15:08": "A lei vale dentro e fora da internet",
+        "15:28": "O que a lei não alcança",
+        "16:10": "O que é dado pessoal",
+        "17:13": "Termo de consentimento",
         "17:40": "Consentimento na LGPD"
       }
     },
@@ -76,9 +105,17 @@
       "youtube": "Rzlx9WQ98c8",
       "length": "23:36",
       "passages": {
+        "2:31": "O que é um processo de software",
+        "3:16": "As quatro atividades clássicas",
+        "3:58": "Modelos centrados no produto",
+        "5:03": "Desenvolver sem processo",
         "5:51": "Modelo cascata",
         "7:57": "Modelo espiral",
+        "12:37": "Modelo iterativo",
+        "15:06": "Custa tempo, mas vale a pena",
         "15:57": "Atividades do design centrado no humano",
+        "16:11": "Necessidade, análise, projeto e protótipo",
+        "16:31": "Como descobrir a necessidade",
         "19:57": "Modelo estrela",
         "21:15": "Os três pilares de Shneiderman",
         "22:15": "Protótipo confundido com produto pronto"
@@ -90,11 +127,15 @@
       "youtube": "Go7-wtGCFbE",
       "length": "17:34",
       "passages": {
+        "2:12": "O que sei, o que imagino e o que não sei",
         "3:16": "Personas e cenários",
         "6:22": "Entrevista com quem usa",
+        "6:50": "Do geral ao específico",
         "7:14": "Questionário",
+        "7:32": "Perguntas que dão resposta útil",
         "9:00": "Observação e think aloud",
         "11:47": "Baixa e alta fidelidade",
+        "13:11": "Protótipo não é o produto final",
         "13:50": "Protótipo conceitual e design físico",
         "15:52": "Storyboard"
       }
@@ -105,8 +146,23 @@
       "youtube": "MBIm1UNFVwc",
       "length": "33:30",
       "passages": {
+        "0:23": "As ferramentas da aula",
+        "3:59": "Quadros do tamanho da tela",
+        "4:42": "Grade de alinhamento",
         "5:16": "Wireframe de um site",
-        "20:05": "Bootstrap: CSS e script"
+        "5:45": "O que não importa na baixa fidelidade",
+        "7:10": "Comentário no lugar do desenho",
+        "8:15": "Carrossel de três imagens",
+        "11:30": "Ligar o botão à outra página",
+        "15:00": "Apresentar o protótipo",
+        "16:03": "Ver o site no próprio computador",
+        "16:46": "O que é o Bootstrap",
+        "17:27": "On-line ou baixado",
+        "18:11": "Site responsivo",
+        "20:05": "Bootstrap: CSS e script",
+        "20:20": "O estilo muda sozinho",
+        "26:05": "Falta o JavaScript",
+        "28:44": "Cartões prontos"
       }
     },
     {
@@ -115,12 +171,19 @@
       "youtube": "no5v7odffic",
       "length": "17:53",
       "passages": {
+        "2:14": "Critérios de qualidade em uso",
+        "4:26": "O que é qualidade de software",
         "5:01": "ISO 25010 no lugar da 9126",
+        "5:50": "Especificar, medir e avaliar",
         "6:49": "Os dois modelos de qualidade",
+        "6:54": "Qualidade do produto e em uso",
         "10:16": "Qualidade em uso",
         "11:44": "As cinco características",
+        "12:09": "Eficiência",
+        "12:29": "Risco e contexto",
         "13:26": "Frequência de erros",
         "15:04": "Medir a satisfação",
+        "15:17": "O questionário também avalia",
         "16:24": "Usabilidade dentro da qualidade em uso"
       }
     },
@@ -130,11 +193,20 @@
       "youtube": "dYym2_dPgUg",
       "length": "15:16",
       "passages": {
+        "0:43": "Design para todos",
         "1:28": "O que a pessoa usa na interação",
+        "3:29": "O que é barreira",
         "4:11": "Leitores de tela",
         "6:27": "WCAG: princípios e níveis",
+        "6:57": "Do princípio à técnica",
+        "7:38": "Texto para o que não é texto",
+        "8:24": "Separar o conteúdo do fundo",
+        "9:06": "Os três níveis",
+        "9:27": "Técnicas suficientes e consultivas",
         "11:07": "Ferramentas de verificação",
-        "12:27": "Limites do scanner do Google"
+        "11:57": "Uma ferramenta para site, outra para aplicativo",
+        "12:27": "Limites do scanner do Google",
+        "13:23": "O poder da web"
       }
     },
     {
@@ -148,10 +220,22 @@
         "3:52": "O cartão que entra de quatro jeitos",
         "5:12": "Mensagens que ninguém entende",
         "5:52": "Os cinco atributos de Nielsen",
+        "7:16": "Eficiência se mede com quem já sabe",
         "7:30": "Fácil de relembrar",
+        "9:47": "Satisfação não é aceitação social",
         "10:32": "Slogans da usabilidade",
+        "10:49": "Sua melhor tentativa não basta",
+        "11:29": "A culpa não é do usuário",
+        "11:49": "O usuário nem sempre sabe a solução",
+        "12:32": "Deixar cada um configurar",
+        "13:14": "Quem projeta não é quem usa",
+        "14:19": "A ajuda não conserta",
+        "15:41": "Três tipos de experiência",
+        "16:03": "Atalhos para tarefas frequentes",
         "17:09": "Definição da ISO",
-        "19:09": "Novatos ou experientes"
+        "18:30": "Um critério atrapalha o outro",
+        "19:09": "Novatos ou experientes",
+        "19:14": "Escolher quem vem primeiro"
       }
     },
     {
@@ -160,11 +244,20 @@
       "youtube": "CtsXslWEyB0",
       "length": "19:08",
       "passages": {
+        "2:30": "De onde vêm os modelos mentais",
         "4:17": "Modelo mental estrutural",
         "5:16": "Modelo mental funcional",
+        "5:44": "O modelo muda de pessoa para pessoa",
+        "7:30": "Rede semântica",
         "9:32": "Projeto, imagem do sistema e usuário",
         "10:52": "Metáforas",
-        "12:35": "Cuidados com metáforas"
+        "11:10": "A estante de livros",
+        "12:35": "Cuidados com metáforas",
+        "12:56": "Como escolher a metáfora",
+        "13:39": "O que é um paradigma",
+        "14:20": "Do comando aos ícones",
+        "15:26": "Manipulação direta",
+        "16:50": "O banheiro que cuida"
       }
     },
     {
@@ -174,11 +267,21 @@
       "length": "23:23",
       "passages": {
         "1:40": "Princípios, padrões e diretrizes",
+        "3:30": "Regras óbvias e esquecidas",
+        "6:00": "Consistência",
+        "7:46": "Atalhos para quem já sabe",
         "8:55": "Feedback informativo",
+        "9:16": "Contador de e-mails",
         "9:35": "Diálogos com começo, meio e fim",
         "10:20": "Prevenção e correção de erros",
+        "11:06": "Desfazer",
         "11:52": "Controle na mão do usuário",
         "12:45": "Memória de curto prazo",
+        "13:16": "Os princípios de Norman",
+        "14:41": "Visibilidade",
+        "15:01": "A tesoura",
+        "15:42": "Mapeamento",
+        "20:23": "Só dá para colar depois de copiar",
         "21:41": "De onde vieram as heurísticas"
       }
     },
@@ -189,11 +292,19 @@
       "length": "19:33",
       "passages": {
         "2:00": "Elimine a desordem",
+        "3:11": "A tela do Uber",
+        "4:17": "Navegação que guia",
+        "5:01": "Onde estou?",
+        "6:06": "O mesmo serviço em vários aparelhos",
         "7:29": "Alvos fáceis de tocar",
         "8:52": "Texto legível",
+        "9:55": "Espaço entre as linhas",
         "10:38": "Contraste",
         "12:38": "A zona do polegar",
-        "15:10": "Formulários mais leves"
+        "14:11": "Digitar o mínimo",
+        "15:10": "Formulários mais leves",
+        "16:01": "Sessões rápidas",
+        "16:43": "Testar no aparelho de verdade"
       }
     },
     {
@@ -202,10 +313,23 @@
       "youtube": "yc_xPsViBYE",
       "length": "27:45",
       "passages": {
+        "1:46": "Uma página só",
+        "3:14": "O que é uma aplicação rica",
         "5:27": "Como se espera navegar na web",
+        "7:03": "Parte do trabalho vai para o navegador",
+        "7:25": "Carregar tudo de uma vez",
+        "8:29": "Carregar aos pedaços",
+        "9:31": "Avisar que está carregando",
         "10:30": "O problema do botão Voltar",
         "12:12": "Soluções para o botão Voltar",
-        "24:20": "Acessibilidade em aplicações ricas"
+        "15:10": "Filtro em tempo real",
+        "17:40": "Arrastar e soltar precisa de pista",
+        "21:15": "A roda do mouse em conflito",
+        "22:39": "Esconder o que não está em uso",
+        "23:41": "Duas barras de rolagem",
+        "24:20": "Acessibilidade em aplicações ricas",
+        "25:06": "O leitor de tela não fica sabendo",
+        "26:55": "Difícil de salvar e compartilhar"
       }
     },
     {
@@ -214,10 +338,23 @@
       "youtube": "ni3GBruiI1U",
       "length": "28:59",
       "passages": {
+        "0:43": "Do abstrato ao concreto",
         "5:38": "Centro e eixos, guia passo a passo",
+        "6:07": "Passo a passo",
+        "7:10": "O e-mail e a caixa de entrada",
+        "8:59": "Título que diz o propósito",
         "11:10": "Três níveis de persistência",
+        "12:32": "Sempre começa na página principal",
+        "13:16": "A linha de cópia do e-mail",
+        "13:59": "Nem de mais, nem de menos",
+        "15:45": "Evitar o erro antes",
+        "16:07": "Opção apagada",
         "17:10": "Interfaces indutivas",
-        "20:30": "Análise de tarefas"
+        "19:00": "Próximo passo óbvio",
+        "20:30": "Análise de tarefas",
+        "21:30": "Ordenar cartões",
+        "25:08": "Trocar o pneu",
+        "25:49": "Os planos"
       }
     },
     {
@@ -225,7 +362,10 @@
       "title": "Aplicações ricas, demonstração",
       "youtube": "eOq8OYPreps",
       "length": "15:54",
-      "passages": {}
+      "passages": {
+        "7:16": "O sistema descobre o aparelho",
+        "12:18": "A imagem é tratada no navegador"
+      }
     },
     {
       "n": 19,
@@ -234,9 +374,21 @@
       "length": "22:17",
       "passages": {
         "0:40": "Avaliar durante todo o projeto",
+        "3:48": "Onde e com quem avaliar",
+        "4:30": "Do informal ao formal",
+        "6:55": "O plano de avaliação",
+        "7:39": "O risco muda o cuidado",
+        "8:20": "Custo e tempo",
         "8:59": "Inspeção e teste",
+        "12:35": "Revisão por diretrizes",
+        "12:55": "Inspeção de consistência",
+        "13:37": "A ideia veio da leitura de código",
         "14:03": "Percurso cognitivo",
-        "16:03": "As quatro perguntas do percurso"
+        "14:40": "O que preparar antes do percurso",
+        "16:03": "As quatro perguntas do percurso",
+        "17:11": "Vale até no papel",
+        "19:02": "O que é um problema de usabilidade",
+        "20:28": "Mais rápido e mais barato"
       }
     },
     {
@@ -257,7 +409,12 @@
         "13:20": "Ajudar a reconhecer e corrigir erros",
         "13:27": "Ajuda e documentação",
         "15:16": "Avaliar sozinho, mais de uma vez",
-        "17:45": "Grau de severidade"
+        "16:51": "Juntar as listas",
+        "17:45": "Grau de severidade",
+        "18:18": "A escala de 0 a 4",
+        "19:02": "De 82 achados para 51 problemas",
+        "20:51": "O perfil de quem avalia",
+        "21:32": "As heurísticas mais quebradas"
       }
     },
     {
@@ -268,10 +425,19 @@
       "passages": {
         "6:47": "Confiabilidade e validade",
         "8:46": "Quem participa do teste",
+        "9:53": "Tarefas que representam o uso",
+        "10:15": "Do fácil para o difícil",
         "11:15": "Teste-piloto",
+        "11:40": "As etapas do teste",
+        "13:08": "O sistema é que está em teste",
         "13:30": "O que dizer ao participante",
+        "14:11": "Só um fala com a pessoa",
+        "15:35": "Anotar além de gravar",
+        "15:59": "Mostrar o vídeo a quem projetou",
         "16:44": "Pensar em voz alta",
-        "19:25": "Medidas de desempenho"
+        "18:09": "Comentar depois",
+        "19:25": "Medidas de desempenho",
+        "20:54": "Nada substitui o teste com pessoas"
       }
     }
   ]

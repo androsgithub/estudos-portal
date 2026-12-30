@@ -1,5 +1,5 @@
-import { BookOpen, CalendarCheck, CalendarClock, ClipboardList, FileText, Headphones, Hexagon, Laptop, Mail, Monitor, Package, Pencil, Plane, ScanBarcode, Search, Shirt, Smartphone, Star, Trash2, Video, Wrench } from 'lucide-react'
-import { ACC, AMBER, arrow, bad, BAD, bar, BG, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, LINE, lines, list, MUTE, o, OK, OKBG, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
+import { BookOpen, CalendarCheck, CalendarClock, ClipboardList, FileText, Headphones, Hexagon, Laptop, Mail, Map as MapIcon, Monitor, Package, Pencil, Plane, ScanBarcode, Search, Shirt, Smartphone, Star, Syringe, Trash2, Video, Volume2, Wrench } from 'lucide-react'
+import { ACC, AMBER, arrow, bad, BAD, bar, BG, box, btn, clock, cross, duo, field, good, hand, ico, INK, INK2, LINE, lines, list, MARK, MUTE, o, OK, OKBG, ON, p, PANEL, person, phone, r, say, SEL, side, solo, STRONG, t, tick, win, type Drawings } from '../kit'
 
 const sketch = (x: number, k = 1) => <g transform={`translate(${x} 20) scale(${k})`}>{r(0, 0, 150, 200, { r: 4, f: '#fdfbf0', c: '#a1a1aa' })}{p('M16 34q58-8 116 0M18 60h112v52H20zM18 134h108M18 154h80M30 172h90v18H32z', { c: '#3f3f46' })}</g>
 const steps = (at: number, note: string[]) => <>{list(4, (i) => <>{o(80 + i * 153, 44, 26, { f: i === at ? ACC : PANEL, c: i === at ? undefined : STRONG })}{t(80 + i * 153, 53, i + 1, { b: true, s: 26, c: i === at ? 'var(--acc-ink)' : MUTE })}{i < 3 && p(`M${112 + i * 153} 44h89`, { c: STRONG })}</>)}{note.map((l, i) => <g key={l}>{t(310, 296 + i * 28, l, { s: 24, c: INK2 })}</g>)}</>
@@ -127,4 +127,52 @@ export default {
   'Dupla usando junto': duo('Uma pessoa sozinha sem jeito de falar, e duas conversando naturalmente',
     bad('Sozinha, sem jeito', <>{person(150, 200, 'triste', 1.3)}{say(50, 60, 200, ['Hum… é…'], 146, { s: 27 })}</>),
     good('Em dupla, sai fácil', <>{person(80, 220, 'feliz', 1.05)}{person(220, 220, 'feliz', 1.05, '#0d9488')}{say(6, 14, 196, ['É no menu?'], 76, { s: 26 })}{say(96, 100, 198, ['Não, em cima!'], 216, { s: 26 })}</>)),
+  // Assuntos novos das semanas
+  'Cirurgia e shopping': duo('Robô de cirurgia com o risco no máximo e mapa de shopping com o risco baixo',
+    side('Alguém pode se ferir', <>{ico(Syringe, 150, 100, 130, INK2)}{t(150, 214, 'risco', { s: 24, c: INK2 })}{bar(40, 230, 220, 0.95, BAD, 26)}{t(150, 304, 'muito cuidado', { b: true, s: 26 })}</>),
+    side('Alguém anda mais', <>{ico(MapIcon, 150, 100, 130, INK2)}{t(150, 214, 'risco', { s: 24, c: INK2 })}{bar(40, 230, 220, 0.2, OK, 26)}{t(150, 304, 'teste simples', { b: true, s: 26 })}</>)),
+  'No laboratório ou no balcão': duo('Pessoa sozinha numa sala silenciosa com câmera, e a mesma pessoa num balcão com fila',
+    side('Laboratório', <>{r(20, 20, 260, 240, { r: 6, c: STRONG })}{ico(Video, 240, 56, 44, ACC, 2)}{person(120, 120, 'neutra', 1.3)}{r(186, 150, 62, 88, { r: 8, c: INK2, w: 3 })}{t(150, 306, 'tudo igual para todos', { s: 24, b: true })}</>),
+    side('Balcão', <>{person(84, 120, 'neutra', 1.2)}{r(134, 150, 54, 80, { r: 8, c: INK2, w: 3 })}{person(214, 110, 'triste', 0.8, MUTE)}{person(268, 116, 'triste', 0.8, MUTE)}{r(14, 236, 272, 20, { r: 4, f: STRONG })}{ico(Volume2, 240, 40, 48, BAD, 2)}{t(150, 306, 'fila, pressa, barulho', { s: 24, b: true })}</>)),
+  'Rabisco ou sistema pronto': solo('No começo, um rabisco e uma conversa; no fim, o sistema com relógio e roteiro', <>
+    {r(20, 40, 130, 170, { r: 4, c: INK2 })}{p('M38 70q30-10 60 0t36 0M40 100h90M42 130q40 10 80 0M50 170h60v24h-60z', { c: INK2, w: 3 })}{say(164, 60, 106, ['Que tal?'], 184)}{t(140, 262, 'conversa rápida', { s: 26, b: true })}{t(140, 296, 'no começo', { s: 24, c: INK2 })}
+    {arrow(290, 130, 336, 130, ACC, 4)}
+    {r(356, 40, 130, 170, { r: 12, c: ACC, w: 3 })}{btn(372, 150, 98, 'Pagar', { h: 42 })}{lines(374, 66, 94, 4)}{clock(552, 90, 40, 20)}{box(534, 152, true)}{box(534, 190, true)}{t(480, 262, 'roteiro e números', { s: 26, b: true })}{t(480, 296, 'no fim', { s: 24, c: INK2 })}
+  </>),
+  'Um dia e nenhum dinheiro': solo('Três colegas olham a mesma tela, cada um com a sua lista', <>
+    {r(210, 20, 200, 130, { r: 10, c: INK2, w: 4 })}{lines(230, 44, 160, 3)}{btn(230, 100, 90, 'Ok', { h: 36 })}
+    {list(3, (i) => <>{person(110 + i * 200, 210, 'neutra', 0.95)}{r(148 + i * 200, 218, 50, 64, { r: 4, c: ACC })}{lines(156 + i * 200, 230, 34, 3, 16)}</>)}{t(310, 318, 'três colegas, uma tarde', { s: 26, b: true })}
+  </>),
+
+  'De 82 para 51': solo('Cinco listas com 82 achados passam por uma reunião e viram uma lista com 51 problemas', <>
+    {list(5, (i) => <>{r(20 + i * 42, 50 + i * 14, 92, 124, { r: 4, c: INK2 })}{lines(32 + i * 42, 68 + i * 14, 66, 5)}</>)}{t(146, 276, '82', { b: true, s: 52 })}{t(146, 310, 'achados', { s: 25, c: INK2 })}
+    {arrow(318, 140, 384, 140, ACC, 5)}{t(350, 116, 'juntar', { s: 23, c: ACC, b: true })}
+    {r(420, 40, 150, 180, { r: 6, c: OK, w: 4 })}{lines(440, 64, 110, 8)}{t(495, 276, '51', { b: true, s: 52, c: OK })}{t(495, 310, 'problemas', { s: 25, c: INK2 })}
+  </>),
+  'Mesmo problema, dois nomes': solo('Duas anotações diferentes apontam para o mesmo botão Salvar escondido', <>
+    {r(14, 30, 230, 74, { r: 10, f: MARK })}{t(129, 74, 'botão escondido', { s: 25, b: true })}{r(14, 190, 230, 74, { r: 10, f: MARK })}{t(129, 234, 'não achei Salvar', { s: 25, b: true })}
+    {arrow(256, 70, 330, 128, ACC, 4)}{arrow(256, 226, 330, 170, ACC, 4)}
+    {r(350, 40, 250, 220, { r: 12, c: MUTE, w: 2.5 })}{lines(374, 66, 190, 3)}{r(374, 128, 100, 44, { r: 8, f: 'none', c: BAD, d: '7 6', w: 3 })}{t(424, 158, 'Salvar', { s: 22, c: MUTE })}{t(475, 230, 'é um só', { b: true, s: 27, c: BAD })}
+  </>),
+  'Quem avaliou em 40 minutos': solo('Avaliador com pouca experiência em 40 minutos achou 7 problemas; outro, com mais, achou 23', <>
+    {clock(70, 82, 36, 40)}{t(70, 146, '40 min', { s: 24 })}{bar(140, 66, 440, 0.3, MUTE, 46)}{t(300, 100, '7 problemas', { a: 'start', b: true, s: 28 })}
+    {clock(70, 222, 36, 59.9)}{t(76, 286, 'cerca de 1 h', { s: 24 })}{bar(140, 202, 440, 1, ACC, 46)}{t(360, 235, '23 problemas', { b: true, s: 28, c: ON })}
+  </>),
+  'A heurística mais quebrada': solo('Barras com as heurísticas mais quebradas: consistência em primeiro, mundo real em segundo e atalhos em terceiro', <>
+    {[['Consistência', 1, BAD], ['Mundo real', 0.78, MUTE], ['Flexibilidade', 0.6, MUTE]].map(([name, part, color], i) => <g key={i}>{t(196, 82 + i * 84, name as string, { a: 'end', s: 26, b: i === 0 })}{bar(214, 54 + i * 84, 380, part as number, color as string, 40)}</g>)}{t(404, 82, 'comece por aqui', { b: true, s: 26, c: BG })}
+  </>),
+
+  'Tempo da tarefa': duo('Tela antiga leva seis minutos e a nova, dois',
+    side('Tela antiga', <>{clock(150, 120, 92, 36, BAD)}{t(150, 276, '6 min', { b: true, s: 48, c: BAD })}</>),
+    side('Tela nova', <>{clock(150, 120, 92, 12, OK)}{t(150, 276, '2 min', { b: true, s: 48, c: OK })}</>)),
+  'Quantos terminaram': solo('Oito de dez pessoas chegam ao fim e duas param na mesma tela', <>
+    {list(10, (i) => person(64 + (i % 5) * 84, 70 + Math.floor(i / 5) * 130, i < 8 ? 'feliz' : 'triste', 0.75, i < 8 ? OK : BAD))}{t(534, 130, '8', { b: true, s: 84, c: OK })}{t(534, 176, 'de 10', { s: 30 })}{t(232, 306, 'duas pararam na mesma tela', { s: 25, b: true, c: BAD })}
+  </>),
+  'Quantas vezes abriu a ajuda': solo('Três etapas: a ajuda foi aberta zero vez na primeira, cinco vezes na segunda e uma na terceira', <>
+    {[['Endereço', 0], ['Entrega', 5], ['Pagar', 1]].map(([name, n], i) => <g key={i}>{r(14 + i * 204, 180, 184, 74, { r: 10, c: n === 5 ? BAD : STRONG, w: n === 5 ? 4 : 2 })}{t(106 + i * 204, 226, name as string, { b: true, s: 27 })}{list(n as number, (k) => <>{o(38 + i * 204 + k * 34, 140, 15, { f: BAD })}{t(38 + i * 204 + k * 34, 148, '?', { b: true, s: 23, c: BG })}</>)}</g>)}{arrow(199, 217, 215, 217, INK2)}{arrow(403, 217, 419, 217, INK2)}{t(310, 304, 'a dúvida mora aqui', { s: 26, b: true, c: BAD })}
+  </>),
+  'Caminho torto': solo('O caminho certo passa por três telas e a pessoa passou por sete', <>
+    {t(24, 44, 'O caminho', { a: 'start', s: 25, c: INK2 })}{list(3, (i) => <>{r(24 + i * 84, 60, 56, 72, { r: 8, c: OK, w: 3 })}{i < 2 && arrow(82 + i * 84, 96, 104 + i * 84, 96, OK)}</>)}{t(330, 106, '3 telas', { a: 'start', b: true, s: 28, c: OK })}
+    {t(24, 186, 'O que ela fez', { a: 'start', s: 25, c: INK2 })}{list(7, (i) => <>{r(24 + i * 66, 202 + (i % 2) * 26, 44, 58, { r: 7, c: BAD, w: 3 })}{i < 6 && arrow(70 + i * 66, 232 + (i % 2) * 24, 86 + i * 66, 238 + ((i + 1) % 2) * 12, BAD)}</>)}{t(494, 252, '7 telas', { a: 'start', b: true, s: 28, c: BAD })}
+  </>),
 } satisfies Drawings

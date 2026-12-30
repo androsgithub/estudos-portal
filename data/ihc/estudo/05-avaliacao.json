@@ -1,4 +1,18 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: planejar e inspecionar",
+      "detail": "Quando avaliar, com quem, e o percurso cognitivo. Aula 19"
+    },
+    {
+      "title": "Semana 2: avaliação heurística",
+      "detail": "As dez heurísticas, os avaliadores e a severidade. Aula 20"
+    },
+    {
+      "title": "Semana 3: teste com pessoas",
+      "detail": "Escolher, receber, observar e medir. Aula 21"
+    }
+  ],
   "topics": [
     {
       "title": "Quando avaliar",
@@ -22,7 +36,8 @@
           "title": "Aplicativo já lançado",
           "text": "Também se avalia. O que aprende vai para a próxima versão."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Inspeção e teste",
@@ -47,7 +62,8 @@
           "text": "Um erro custa vidas. Pede muito mais avaliação que um site comum.",
           "from": "19@7:57"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Percurso cognitivo",
@@ -72,7 +88,8 @@
           "title": "Ela vai saber que deu certo?",
           "text": "Sem aviso, ela repete a compra."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Avaliação heurística",
@@ -98,7 +115,8 @@
           "title": "Quinze de uma vez ou três rodadas de cinco",
           "text": "Três rodadas acham mais, porque dá para corrigir entre elas."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Heurísticas 1 a 5",
@@ -130,7 +148,8 @@
           "text": "Não dá para marcar voo para ontem.",
           "from": "20@10:58"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Heurísticas 6 a 10",
@@ -163,7 +182,8 @@
           "text": "\"Onde acho o código?\" aparece onde a dúvida nasce.",
           "from": "20@13:27"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Grau de severidade",
@@ -187,7 +207,8 @@
           "title": "Botão Comprar escondido",
           "text": "Só em alguns celulares, mas ninguém consegue comprar. Grau 4."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Confiabilidade e validade",
@@ -212,7 +233,8 @@
           "title": "Mesmo roteiro, mesmo aparelho",
           "text": "Outra equipe chega ao mesmo resultado. Confiável."
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Conduzir o teste",
@@ -238,7 +260,8 @@
           "text": "Explique para que serve e quem vai ver, antes de ligar a câmera.",
           "from": "21@13:44"
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Pensar em voz alta",
@@ -262,7 +285,93 @@
           "title": "Dupla usando junto",
           "text": "Uma conversa com a outra. Sai mais natural que falar sozinha."
         }
-      ]
+      ],
+      "week": 3
+    },
+    {
+      "title": "Plano de avaliação",
+      "icon": "list-checks",
+      "text": "Antes de avaliar, responda: **o quê**, **com quem**, **onde**, **quando** e **quanto dá para gastar**. Quanto maior o risco, maior o cuidado.",
+      "from": "19@6:55",
+      "examples": [
+        {
+          "title": "Cirurgia e shopping",
+          "text": "Errar no robô da cirurgia fere alguém. Errar no mapa do shopping faz andar mais.",
+          "from": "19@7:39"
+        },
+        {
+          "title": "No laboratório ou no balcão",
+          "text": "Na sala, tudo é igual para todos. No balcão, aparecem a fila e o barulho.",
+          "from": "19@3:48"
+        },
+        {
+          "title": "Rabisco ou sistema pronto",
+          "text": "No começo, uma conversa rápida já ajuda. No fim, é preciso roteiro e números.",
+          "from": "19@4:30"
+        },
+        {
+          "title": "Um dia e nenhum dinheiro",
+          "text": "Dá para inspecionar com três colegas. Não é desculpa para não avaliar.",
+          "from": "19@20:28"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Juntar as listas",
+      "icon": "group",
+      "text": "Depois de avaliar sozinhos, todos se reúnem: **juntam os repetidos**, tiram o que não é problema e dão o **grau de severidade**.",
+      "from": "20@16:51",
+      "examples": [
+        {
+          "title": "De 82 para 51",
+          "text": "Cinco listas somavam 82 achados. Sem os repetidos e os enganos, ficaram 51.",
+          "from": "20@19:02"
+        },
+        {
+          "title": "Mesmo problema, dois nomes",
+          "text": "\"Botão escondido\" e \"não achei Salvar\" são uma linha só."
+        },
+        {
+          "title": "Quem avaliou em 40 minutos",
+          "text": "Achou 7 problemas. Outro, com mais tempo e experiência, achou 23.",
+          "from": "20@20:51"
+        },
+        {
+          "title": "A heurística mais quebrada",
+          "text": "Consistência ficou em primeiro. Já se sabe por onde começar.",
+          "from": "20@21:32"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Contar o que aconteceu",
+      "icon": "chart-column",
+      "text": "Com o mesmo roteiro para todos, dá para **contar**: tempo, tarefas, erros e pedidos de ajuda. O número compara versões. O **porquê** vem da conversa.",
+      "from": "21@19:25",
+      "examples": [
+        {
+          "title": "Tempo da tarefa",
+          "text": "Na tela antiga, 6 minutos. Na nova, 2.",
+          "from": "21@19:25"
+        },
+        {
+          "title": "Quantos terminaram",
+          "text": "Oito de dez chegaram ao fim. Os outros dois pararam na mesma tela."
+        },
+        {
+          "title": "Quantas vezes abriu a ajuda",
+          "text": "Cinco vezes na mesma etapa. A dúvida mora ali.",
+          "from": "21@19:25"
+        },
+        {
+          "title": "Caminho torto",
+          "text": "Três telas bastavam, e a pessoa passou por sete.",
+          "from": "21@19:25"
+        }
+      ],
+      "week": 3
     }
   ],
   "readings": [
@@ -288,6 +397,201 @@
       ]
     }
   ],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Percurso cognitivo com exemplo",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "nb5y1rrCqM8",
+        "length": "9:18",
+        "why": "As quatro perguntas aplicadas ao envio de um arquivo, a partir de 4:27."
+      },
+      {
+        "week": 1,
+        "title": "Percurso cognitivo",
+        "by": "Luciana Nedel",
+        "youtube": "VBDb_mfUIuU",
+        "length": "12:26",
+        "why": "Outro exemplo: ver a nota da prova. No fim, compara com a heurística."
+      },
+      {
+        "week": 1,
+        "title": "Percurso cognitivo: para que serve",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "IQ7WNs6STcQ",
+        "length": "4:44",
+        "why": "Quando o método vale a pena e quando não vale."
+      },
+      {
+        "week": 2,
+        "title": "As dez heurísticas com exemplos",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "1gBV5PmiQz4",
+        "length": "15:42",
+        "why": "Um exemplo de aplicativo conhecido para cada heurística."
+      },
+      {
+        "week": 2,
+        "title": "Avaliação heurística do começo ao fim",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "hoP4ecVVsnc",
+        "length": "10:54",
+        "why": "Avalia um sistema real e junta os resultados, a partir de 9:00."
+      },
+      {
+        "week": 2,
+        "title": "Dar o grau de severidade",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "iyWWe_tZeEY",
+        "length": "3:03",
+        "why": "Como separar o que trava do que só incomoda."
+      },
+      {
+        "week": 3,
+        "title": "Teste de usabilidade na prática",
+        "by": "DesignTeam",
+        "youtube": "HFAmiNVFuj4",
+        "length": "12:31",
+        "why": "As métricas em 1:51 e a fidelidade do protótipo em 4:38."
+      },
+      {
+        "week": 3,
+        "title": "Pensar em voz alta",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "HrS8jlHGlIM",
+        "length": "6:39",
+        "why": "Um teste gravado, com a pessoa falando o que pensa."
+      },
+      {
+        "week": 3,
+        "title": "Receber o participante",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "bcfqmx2hnUQ",
+        "length": "3:34",
+        "why": "O que dizer antes de começar. Ensaie a sua versão em voz alta."
+      },
+      {
+        "week": 3,
+        "title": "Um teste inteiro",
+        "by": "Steve Krug, em inglês",
+        "youtube": "1UCDUOB_aS8",
+        "at": "1:03",
+        "length": "24:26",
+        "why": "Um teste real do começo ao fim. Anote três problemas antes da lista dele, em 20:48."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Percurso cognitivo",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_08_percurso_cognitivo.pdf",
+        "open": "Abrir o PDF",
+        "why": "As perguntas na página 23. Um percurso completo, da 43 à 53."
+      },
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Comparação de métodos de avaliação",
+        "by": "Chan e Rocha, Unicamp, 1996",
+        "url": "https://www.ic.unicamp.br/~reltech/1996/96-05.pdf",
+        "open": "Abrir o PDF",
+        "why": "Vantagens e limites de cada método. O percurso cognitivo começa na página 14."
+      },
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Avaliação de interfaces: conceitos e métodos",
+        "by": "Prates e Barbosa",
+        "url": "https://homepages.dcc.ufmg.br/~rprates/ge_vis/cap6_vfinal.pdf",
+        "open": "Abrir o PDF",
+        "why": "Leia as páginas 1 a 12 agora. O resto serve às outras duas semanas."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Percurso cognitivo",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/cognitive-walkthroughs/",
+        "open": "Ler o artigo",
+        "why": "Quem chamar, como conduzir e um modelo de anotação."
+      },
+      {
+        "week": 2,
+        "kind": "pdf",
+        "title": "Avaliação heurística",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_07_avaliacao_heuristica.pdf",
+        "open": "Abrir o PDF",
+        "why": "A escala na página 29. Da 44 à 56, ache o problema em cada tela antes de ler."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "As dez heurísticas",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+        "open": "Ler o artigo",
+        "why": "A lista do próprio autor, com um exemplo do dia a dia em cada uma."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Como conduzir uma avaliação heurística",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
+        "open": "Ler o artigo",
+        "why": "O passo a passo e um caderno pronto para anotar."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Graus de severidade",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
+        "open": "Ler o artigo",
+        "why": "Uma página: frequência, impacto e persistência viram uma nota."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "O trabalho de campo",
+        "by": "Enap, 2020",
+        "url": "https://repositorio.enap.gov.br/bitstream/1/8035/3/M%c3%b3dulo%203%20-%20O%20trabalho%20de%20campo.pdf",
+        "open": "Abrir o PDF",
+        "why": "O teste de usabilidade em português simples, da página 13 à 18."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Testes de usabilidade",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_06_testes_usabilidade.pdf",
+        "open": "Abrir o PDF",
+        "why": "As seis etapas. Veja a página 31, sobre o cuidado com número pequeno."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Teste de usabilidade: o básico",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/usability-testing-101/",
+        "open": "Ler o artigo",
+        "why": "Quem faz o quê no teste e quantas pessoas chamar."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Pensar em voz alta",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/",
+        "open": "Ler o artigo",
+        "why": "Por que é o método mais barato e onde ele falha."
+      }
+    ]
+  },
   "sources": {
     "ihc-m5-q01": [
       "19@0:40"
@@ -402,6 +706,107 @@
     ],
     "ihc-m5-fc22": [
       "21@13:30"
+    ],
+    "ihc-m5-q14": [
+      "19@16:03"
+    ],
+    "ihc-m5-q15": [
+      "19@6:55",
+      "19@7:39"
+    ],
+    "ihc-m5-q16": [
+      "19@17:11",
+      "19@16:03"
+    ],
+    "ihc-m5-q17": [
+      "19@12:55"
+    ],
+    "ihc-m5-q18": [
+      "19@13:37",
+      "19@14:03"
+    ],
+    "ihc-m5-q19": [
+      "19@20:28",
+      "21@20:54"
+    ],
+    "ihc-m5-q20": [
+      "20@18:18",
+      "20@15:16"
+    ],
+    "ihc-m5-q21": [
+      "20@19:02",
+      "20@16:51"
+    ],
+    "ihc-m5-q22": [
+      "20@2:35",
+      "20@15:16"
+    ],
+    "ihc-m5-q23": [
+      "21@10:15"
+    ],
+    "ihc-m5-q24": [
+      "21@13:08",
+      "21@13:30"
+    ],
+    "ihc-m5-q25": [
+      "21@19:25"
+    ],
+    "ihc-m5-q26": [
+      "21@15:59"
+    ],
+    "ihc-m5-q27": [
+      "21@15:35"
+    ],
+    "ihc-m5-q28": [
+      "21@18:09",
+      "21@16:44"
+    ],
+    "ihc-m5-fc23": [
+      "19@6:55"
+    ],
+    "ihc-m5-fc24": [
+      "19@3:48"
+    ],
+    "ihc-m5-fc25": [
+      "19@12:55"
+    ],
+    "ihc-m5-fc26": [
+      "19@14:40"
+    ],
+    "ihc-m5-fc27": [
+      "19@19:02"
+    ],
+    "ihc-m5-fc28": [
+      "19@19:02"
+    ],
+    "ihc-m5-fc29": [
+      "21@11:40"
+    ],
+    "ihc-m5-fc30": [
+      "21@14:11"
+    ],
+    "ihc-m5-fc31": [
+      "21@8:46"
+    ],
+    "ihc-m5-fc32": [
+      "21@9:53",
+      "21@10:15"
+    ],
+    "ihc-m5-fc33": [
+      "21@19:25"
+    ],
+    "ihc-m5-fc34": [
+      "21@15:35"
+    ],
+    "ihc-m5-fc35": [
+      "21@20:54"
     ]
+  },
+  "extras": {
+    "ihc-m5-q18": "A parte do Linux é complemento.",
+    "ihc-m5-q23": "As tarefas do banco são exemplos criados.",
+    "ihc-m5-q27": "O `grep` é do Linux. É complemento.",
+    "ihc-m5-q28": "A ligação com Eloquência é complemento.",
+    "ihc-m5-fc24": "A comparação entre os dois é complemento."
   }
 }

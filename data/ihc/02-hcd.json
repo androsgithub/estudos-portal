@@ -18,7 +18,8 @@
         "Logs capturam cliques em componentes visuais, mas falham ao registrar códigos de erro retornados pelas camadas de rede."
       ],
       "answerIndex": 1,
-      "explanation": "Na Aula 06 vimos que logs de servidor registram spiders/assets e não enxergam eventos ricos dentro da página no navegador, exigindo tagging ou abordagem híbrida."
+      "explanation": "Na Aula 06 vimos que logs de servidor registram spiders/assets e não enxergam eventos ricos dentro da página no navegador, exigindo tagging ou abordagem híbrida.",
+      "week": 1
     },
     {
       "id": "ihc-m2-q02",
@@ -34,7 +35,8 @@
         "Banners de privacidade devem bloquear integralmente o acesso ao serviço caso o usuário recuse cookies analíticos opcionais."
       ],
       "answerIndex": 2,
-      "explanation": "Caixas pré-marcadas ou ausência de botão claro de rejeição configuram consentimento viciado; a LGPD exige ação afirmativa explícita para finalidade determinada."
+      "explanation": "Caixas pré-marcadas ou ausência de botão claro de rejeição configuram consentimento viciado; a LGPD exige ação afirmativa explícita para finalidade determinada.",
+      "week": 1
     },
     {
       "id": "ihc-m2-q03",
@@ -57,7 +59,8 @@
         "src": "./assets/ihc/aula07-modelo-estrela.webp",
         "alt": "Diagrama com Avaliação no centro, ligada a cinco caixas em volta: implementação, análise de tarefas, especificação de requisitos, projeto conceitual e prototipação.",
         "caption": "A Avaliação ocupa o núcleo central conectando todas as atividades de design."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m2-q04",
@@ -80,7 +83,8 @@
         "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
         "alt": "Linha que vai de baixa a alta fidelidade: esboços e storyboards, depois simulações, até protótipos funcionais. Embaixo, um carro desenhado com detalhes e um rascunho à mão.",
         "caption": "Comparativo visual entre esboços iniciais e protótipos digitais detalhados."
-      }
+      },
+      "week": 2
     },
     {
       "id": "ihc-m2-q05",
@@ -96,7 +100,8 @@
         "Adotou prototipação iterativa em vez de documentar integralmente as regras de negócio junto à diretoria administrativa."
       ],
       "answerIndex": 1,
-      "explanation": "O comprador foca em custo e relatórios executivos; o usuário real enfrenta a rotina operacional minuto a minuto. Confundir os dois destrói a validade dos requisitos."
+      "explanation": "O comprador foca em custo e relatórios executivos; o usuário real enfrenta a rotina operacional minuto a minuto. Confundir os dois destrói a validade dos requisitos.",
+      "week": 3
     },
     {
       "id": "ihc-m2-q06",
@@ -112,7 +117,8 @@
         "Inspeção automatizada de logs de requisição para contabilizar o tempo médio de carregamento dos recursos estáticos."
       ],
       "answerIndex": 0,
-      "explanation": "Analytics diz ONDE abandonam; questionários capturam opinião tardia racionalizada; o Think Aloud revela em tempo real qual expectativa mental quebrou."
+      "explanation": "Analytics diz ONDE abandonam; questionários capturam opinião tardia racionalizada; o Think Aloud revela em tempo real qual expectativa mental quebrou.",
+      "week": 3
     },
     {
       "id": "ihc-m2-q07",
@@ -128,7 +134,8 @@
         "Especificação textual exaustiva dos casos de uso acompanhada do diagrama entidade-relacional do banco de compras."
       ],
       "answerIndex": 2,
-      "explanation": "Baixa fidelidade permite testar e descartar fluxos inteiros em minutos, mantendo o foco dos avaliadores na estrutura da tarefa e não na paleta de cores."
+      "explanation": "Baixa fidelidade permite testar e descartar fluxos inteiros em minutos, mantendo o foco dos avaliadores na estrutura da tarefa e não na paleta de cores.",
+      "week": 4
     },
     {
       "id": "ihc-m2-q08",
@@ -144,7 +151,8 @@
         "Ambos ocorrem simultaneamente na etapa de codificação, diferindo apenas quanto ao nível de detalhamento das animações."
       ],
       "answerIndex": 1,
-      "explanation": "Resolver pixels (Design Físico) antes de alinhar o vocabulário e o modelo de tarefas (Design Conceitual) gera interfaces bonitas para o fluxo errado."
+      "explanation": "Resolver pixels (Design Físico) antes de alinhar o vocabulário e o modelo de tarefas (Design Conceitual) gera interfaces bonitas para o fluxo errado.",
+      "week": 3
     },
     {
       "id": "ihc-m2-q09",
@@ -160,7 +168,8 @@
         "O significante promete ação que falha ao executar e a ausência de resposta visual impede avaliar o estado do sistema."
       ],
       "answerIndex": 3,
-      "explanation": "O botão promete uma ação (significante de dropdown), falha em executar o estado esperado e deixa o usuário no escuro sem feedback para avaliar o que houve."
+      "explanation": "O botão promete uma ação (significante de dropdown), falha em executar o estado esperado e deixa o usuário no escuro sem feedback para avaliar o que houve.",
+      "week": 4
     },
     {
       "id": "ihc-m2-q10",
@@ -176,7 +185,8 @@
         "Confirmação por senha a cada mudança de seção para prevenir alterações acidentais causadas por distrações domésticas."
       ],
       "answerIndex": 0,
-      "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho."
+      "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho.",
+      "week": 3
     },
     {
       "id": "ihc-m2-q11",
@@ -234,7 +244,8 @@
         "Reescrever o back-end de criação de senha no Passo 3 antes de investigar por que metade dos usuários abandona antes dele."
       ],
       "answerIndex": 0,
-      "explanation": "O Analytics aponta **ONDE** ocorre o sangramento (Passo 2 caiu de 84% para 31%), mas não revela **POR QUÊ**. Somente a observação direta/Think Aloud com usuários reais diagnostica se há erro de câmera, jargão confuso ou receio de privacidade."
+      "explanation": "O Analytics aponta **ONDE** ocorre o sangramento (Passo 2 caiu de 84% para 31%), mas não revela **POR QUÊ**. Somente a observação direta/Think Aloud com usuários reais diagnostica se há erro de câmera, jargão confuso ou receio de privacidade.",
+      "week": 3
     },
     {
       "id": "ihc-m2-q12",
@@ -257,7 +268,8 @@
         1,
         2
       ],
-      "explanation": "Pela **LGPD** e ética de pesquisa HCD, são obrigatórios: **consentimento afirmativo e granular**, **direito real de recusa/revogação** e **TCLE transparente**. Gravação oculta e coleta sem finalidade definida violam frontalmente a lei."
+      "explanation": "Pela **LGPD** e ética de pesquisa HCD, são obrigatórios: **consentimento afirmativo e granular**, **direito real de recusa/revogação** e **TCLE transparente**. Gravação oculta e coleta sem finalidade definida violam frontalmente a lei.",
+      "week": 1
     },
     {
       "id": "ihc-m2-q13",
@@ -280,7 +292,432 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 3,
-      "explanation": "A **Asserção I é FALSA** (protótipos muito polidos cedo demais inibem críticas estruturais e desviam a conversa para cores e alinhamentos); a **Asserção II é VERDADEIRA**."
+      "explanation": "A **Asserção I é FALSA** (protótipos muito polidos cedo demais inibem críticas estruturais e desviam a conversa para cores e alinhamentos); a **Asserção II é VERDADEIRA**.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m2-q14",
+      "code": "IHC-214",
+      "category": "Conceitual",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": false,
+      "question": "Qual destes relatórios é uma análise **preditiva**?",
+      "options": [
+        "O número de visitas que cada página do site recebeu no mês passado.",
+        "A lista das cidades de onde vieram os acessos da última semana.",
+        "A estimativa de quais clientes devem cancelar no próximo mês.",
+        "O tempo médio que as pessoas ficaram em cada página do site."
+      ],
+      "answerIndex": 2,
+      "explanation": "Contar visitas, cidades e tempo **descreve** o que já aconteceu. A preditiva procura causas e consequências para **antecipar** o que vem.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q15",
+      "code": "IHC-215",
+      "category": "Aplicacao",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": false,
+      "scenario": "Uma loja gastou R$ 6.000 em anúncios e ganhou 200 clientes novos. Em média, cada um fica 5 meses e gasta R$ 20 por mês.",
+      "question": "Vale a pena continuar com essa campanha?",
+      "options": [
+        "Sim, porque cada cliente custa R$ 30 e rende R$ 100.",
+        "Não, porque cada cliente custa R$ 100 e rende R$ 30.",
+        "Não, porque cada cliente custa R$ 30 e rende só R$ 20.",
+        "Sim, porque cada cliente custa R$ 20 e rende R$ 30."
+      ],
+      "answerIndex": 0,
+      "explanation": "**CAC** é o gasto dividido pelos clientes novos: 6.000 ÷ 200 = R$ 30. **LTV** é o tempo de relação vezes o ticket médio: 5 × 20 = R$ 100. Rende mais do que custa.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q16",
+      "code": "IHC-216",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": false,
+      "question": "Quais destes são dados pessoais para a LGPD? Marque todos.",
+      "options": [
+        "O e-mail que a pessoa usou para criar a conta.",
+        "O total de visitas que o site teve em março.",
+        "O CPF que o cliente digitou no formulário.",
+        "O cookie que reconhece o navegador de alguém."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Dado pessoal é o que **identifica uma pessoa ou permite identificá-la**. A aula cita os cookies. O total de visitas não aponta para ninguém.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q17",
+      "code": "IHC-217",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre a LGPD:",
+      "assertions": {
+        "first": "A lei também protege dados pessoais guardados **fora da internet**, como fichas de papel.",
+        "second": "A lei vale tanto para o **setor público** quanto para o **privado**."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras. Mas uma não explica a outra: valer para governo e empresa não é o motivo de alcançar o papel. A lei protege o **dado da pessoa**, esteja onde estiver.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q18",
+      "code": "IHC-218",
+      "category": "Interleaving",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": true,
+      "scenario": "No servidor Linux, `grep \" 404 \" acessos.log | wc -l` conta quantas vezes alguém pediu uma página que não existe.",
+      "question": "Que método de coleta gerou esse arquivo, e qual é o lado ruim dele?",
+      "options": [
+        "Coleta por tag. Depende de instalar um código em cada página do site.",
+        "Coleta por tag. Só funciona quando a pessoa aceita receber os e-mails.",
+        "Coleta por log. Perde todo acesso feito por quem não tem uma conta.",
+        "Coleta por log. Registra tudo sozinha e traz muito dado que não serve."
+      ],
+      "answerIndex": 3,
+      "explanation": "O servidor grava o **log** sem ninguém pedir, e essa é a vantagem. A desvantagem é o volume: robôs, imagens e acessos que não interessam. Por isso é preciso filtrar, e o `grep` faz isso.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q19",
+      "code": "IHC-219",
+      "category": "Interleaving",
+      "concept": "Dados de Uso e LGPD",
+      "interleaving": true,
+      "question": "Num aviso de cookies, \"Aceitar\" é um botão azul enorme e \"Recusar\" é um texto cinza, pequeno e longe. O que os módulos 1 e 2 dizem disso?",
+      "options": [
+        "O aviso está certo, porque a lei só pede que a opção de recusar exista.",
+        "Recusar ficou mais demorado e escondido, e a escolha deixou de ser livre.",
+        "O botão azul está errado, porque a lei proíbe cor em aviso de cookies.",
+        "Recusar ficou mais rápido, porque texto pequeno exige menos movimento."
+      ],
+      "answerIndex": 1,
+      "explanation": "Pela **lei de Fitts**, alvo pequeno e longe demora mais. E sem cara de botão falta o **significante**. A tela empurra para o sim. O consentimento pede uma escolha da pessoa, com a opção de rejeitar à vista.",
+      "week": 1
+    },
+    {
+      "id": "ihc-m2-q20",
+      "code": "IHC-220",
+      "category": "Interleaving",
+      "concept": "Modelos de Processo",
+      "interleaving": true,
+      "scenario": "Um site foi feito na tentativa e erro, sem anotar nada. Só roda no PC de quem o programou, e essa pessoa saiu da equipe.",
+      "question": "Um **Dockerfile** resolve qual parte desse problema, e o que continua faltando?",
+      "options": [
+        "Resolve o ambiente para rodar. Continua faltando o processo e o registro.",
+        "Resolve os requisitos do cliente. Continua faltando o ambiente para rodar.",
+        "Resolve o teste com quem usa. Continua faltando a escolha das cores.",
+        "Resolve o projeto da interface. Continua faltando um servidor maior."
+      ],
+      "answerIndex": 0,
+      "explanation": "O Dockerfile anota **como montar o ambiente**, e o site roda em outro PC. Mas não diz o que o cliente pediu nem por que a tela é assim. A aula chama isso de estratégia **caótica**: sem documento, quem chega não consegue continuar.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q21",
+      "code": "IHC-221",
+      "category": "Aplicacao",
+      "concept": "Modelos de Processo",
+      "interleaving": false,
+      "scenario": "A equipe quer trocar a senha por um código QR, mas não sabe se os idosos conseguem usar.",
+      "question": "No modelo espiral, o que a equipe faz com essa dúvida?",
+      "options": [
+        "Escreve a dúvida no manual e segue até a etapa de manutenção.",
+        "Espera o sistema ficar pronto e mede quantas pessoas desistem.",
+        "Troca o modelo por um cascata, que não trabalha com dúvidas.",
+        "Faz um protótipo dessa parte e testa o risco antes de programar."
+      ],
+      "answerIndex": 3,
+      "explanation": "No **espiral**, cada volta passa pela análise de risco, e o protótipo serve para **reduzir o risco**. Se os idosos não conseguirem, descobre-se cedo, quando mudar ainda é barato.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q22",
+      "code": "IHC-222",
+      "category": "Conceitual",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Qual ordem segue as atividades do design centrado no humano mostradas na aula 7?",
+      "options": [
+        "Analisar e classificar, criar o protótipo, projetar uma solução, achar a necessidade.",
+        "Achar a necessidade, analisar e classificar, projetar uma solução, criar o protótipo.",
+        "Projetar uma solução, criar o protótipo, achar a necessidade, analisar e classificar.",
+        "Achar a necessidade, criar o protótipo, projetar uma solução, analisar e classificar."
+      ],
+      "answerIndex": 1,
+      "explanation": "Tudo começa pela **necessidade de quem usa**. Depois se organiza o que foi descoberto, se projeta e se cria um protótipo para a pessoa experimentar.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q23",
+      "code": "IHC-223",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre o design centrado no humano:",
+      "assertions": {
+        "first": "Ele costuma **custar mais tempo**, porque pede para observar, entrevistar e criar protótipos.",
+        "second": "Por causa desse custo, a aula conclui que ele **não vale a pena** na maioria dos projetos."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A primeira é verdadeira: ouvir gente leva tempo. A segunda é falsa: a professora diz que as empresas sempre perguntam se vale, e a resposta é **sim**.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q24",
+      "code": "IHC-224",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Segundo a aula 7, como descobrir do que as pessoas precisam? Marque todas.",
+      "options": [
+        "Entrevistar quem vai usar o sistema no dia a dia.",
+        "Observar as pessoas enquanto fazem a tarefa delas.",
+        "Examinar outras soluções que já existem para isso.",
+        "Confiar na opinião de quem vai programar a tela."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "É fácil quem desenvolve achar que já sabe o que o outro quer. A aula pede o contrário: **entreviste, observe e olhe o que já existe**.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q25",
+      "code": "IHC-225",
+      "category": "Interleaving",
+      "concept": "Modelos de Processo",
+      "interleaving": true,
+      "question": "No treino de Eloquência, você grava, ouve, conta os desvios e grava de novo na semana seguinte. Com qual modelo de processo isso se parece?",
+      "options": [
+        "Com o cascata, porque a gravação só é ouvida quando tudo termina.",
+        "Com o caótico, porque cada gravação ignora o que veio antes dela.",
+        "Com o iterativo, porque cada volta parte do resultado da anterior.",
+        "Com nenhum deles, porque processo só existe em equipe de software."
+      ],
+      "answerIndex": 2,
+      "explanation": "No modelo **iterativo**, o trabalho melhora em voltas, e cada uma usa o que a avaliação mostrou. O treino faz o mesmo: a contagem de hoje escolhe o foco da próxima semana.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q26",
+      "code": "IHC-226",
+      "category": "Aplicacao",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "Uma equipe tem um guia de cores, letras e termos e um protótipo que se clica. Qual dos três pilares de Shneiderman ainda falta?",
+      "options": [
+        "O pilar do teste de usabilidade, feito com quem vai usar.",
+        "O pilar da especificação, com o visual e o texto das telas.",
+        "O pilar das ferramentas, para montar um protótipo navegável.",
+        "O pilar da manutenção, para corrigir o sistema já lançado."
+      ],
+      "answerIndex": 0,
+      "explanation": "O guia é a **especificação**. O protótipo vem das **ferramentas**. Falta pôr na frente de gente de verdade: o **teste de usabilidade**. Manutenção é etapa do cascata, não é um dos pilares.",
+      "week": 2
+    },
+    {
+      "id": "ihc-m2-q27",
+      "code": "IHC-227",
+      "category": "Aplicacao",
+      "concept": "Pesquisa com Usuarios",
+      "interleaving": false,
+      "question": "Um questionário pergunta: \"Você usa pouco o aplicativo?\". Qual é o problema dessa pergunta?",
+      "options": [
+        "Ela é aberta demais, e questionário só aceita perguntas com nota.",
+        "\"Pouco\" muda de pessoa para pessoa, e as respostas não se comparam.",
+        "Ela é direta demais, e isso obriga quem responde a dar o nome.",
+        "\"Aplicativo\" é um termo técnico, e quase ninguém vai entender."
+      ],
+      "answerIndex": 1,
+      "explanation": "Para um, pouco é uma vez por dia. Para outro, uma por mês. No questionário **não dá para explicar na hora**, então a pergunta precisa ter um sentido só: \"Quantos dias você abriu o aplicativo na última semana?\".",
+      "week": 3
+    },
+    {
+      "id": "ihc-m2-q28",
+      "code": "IHC-228",
+      "category": "Aplicacao",
+      "concept": "Pesquisa com Usuarios",
+      "interleaving": false,
+      "question": "Você vai entrevistar pacientes para criar um app de consultas. Qual é a melhor pergunta para começar?",
+      "options": [
+        "Você prefere o calendário no alto ou no fim da tela inicial?",
+        "Você pagaria R$ 5 por mês para receber lembretes da consulta?",
+        "Você acha que o botão de marcar deveria ser verde ou azul?",
+        "Como foi a última vez em que você precisou marcar consulta?"
+      ],
+      "answerIndex": 3,
+      "explanation": "A entrevista vai do **geral para o específico**. A primeira pergunta deixa a pessoa contar a história dela. As outras já supõem a tela pronta e fecham a conversa.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m2-q29",
+      "code": "IHC-229",
+      "category": "Aplicacao",
+      "concept": "Design Centrado no Humano",
+      "interleaving": false,
+      "question": "\"Os idosos não usam celular\", diz alguém na reunião, sem nenhum dado. Na hora de separar o que a equipe sabe, onde essa frase entra?",
+      "options": [
+        "No que se imagina e ainda precisa ser descoberto com pesquisa.",
+        "No que já se sabe, porque ninguém da equipe discordou dela.",
+        "No que se deve ignorar, porque fala só de uma parte do público.",
+        "No que é requisito, porque muda o tamanho da letra das telas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Na imersão, a aula separa as informações em três montes: o que você **sabe**, o que **imagina** e o que tem **dúvida**. Sem dado, é suposição, mesmo que todos concordem.",
+      "week": 3
+    },
+    {
+      "id": "ihc-m2-q30",
+      "code": "IHC-230",
+      "category": "Conceitual",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "No wireframe da aula 9, a professora desenha um retângulo e escreve num comentário: \"menu dropdown\". Por que ela não desenha o menu aberto?",
+      "options": [
+        "Porque o Figma gratuito não deixa desenhar menus que se abrem.",
+        "Porque menus desse tipo só podem ser criados com o Bootstrap.",
+        "Porque a ideia já fica clara para a equipe, sem gastar tempo.",
+        "Porque a baixa fidelidade proíbe mostrar partes que se mexem."
+      ],
+      "answerIndex": 2,
+      "explanation": "Na baixa fidelidade, o desenho só precisa **passar a ideia**. O comentário diz o que a caixa vai ser, e quem trabalha junto entende.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q31",
+      "code": "IHC-231",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Quais decisões podem ficar para depois num wireframe de baixa fidelidade? Marque todas.",
+      "options": [
+        "O tipo de letra que vai nos títulos.",
+        "O alinhamento perfeito das caixas.",
+        "O lugar da navegação e do conteúdo.",
+        "As fotos que vão entrar no carrossel."
+      ],
+      "answerIndices": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "A professora não muda a letra, não se preocupa com o alinhamento e escreve \"slide 1\" no lugar da foto. O que ela decide logo é **o que existe na página e onde fica**.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q32",
+      "code": "IHC-232",
+      "category": "Conceitual",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "No Figma, a professora puxa uma linha do terceiro botão até o quadro \"Área restrita\" e aperta o play. O que isso permite testar?",
+      "options": [
+        "Se o código do login confere a senha certa no servidor.",
+        "Se o caminho entre as telas faz sentido para quem clica.",
+        "Se o site abre depressa em um computador mais antigo.",
+        "Se as cores da página têm contraste para ler no celular."
+      ],
+      "answerIndex": 1,
+      "explanation": "O protótipo passa a **simular a navegação**: clicou no botão, foi para a outra tela. Ainda não há código, então não dá para testar senha nem velocidade.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q33",
+      "code": "IHC-233",
+      "category": "Aplicacao",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Na hora de apresentar, uma tela coube certinho no monitor e a outra ficou sobrando. As duas foram feitas no mesmo arquivo. O que explica a diferença?",
+      "options": [
+        "A que coube foi feita com grade, e a outra não.",
+        "A que coube tinha menos texto do que a outra.",
+        "A que coube foi publicada antes de apresentar.",
+        "A que coube usou um quadro do tamanho da tela."
+      ],
+      "answerIndex": 3,
+      "explanation": "Cada quadro (*frame*) tem um tamanho. O da área restrita foi feito nas medidas do MacBook da professora, e o outro era maior. Escolha o quadro pela **tela de quem vai usar**.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q34",
+      "code": "IHC-234",
+      "category": "Conceitual",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": false,
+      "question": "Só de colar o endereço do CSS do Bootstrap, a página da aula muda de letra e ganha espaço entre as linhas. Por quê?",
+      "options": [
+        "Porque o Bootstrap já traz um estilo pronto para as páginas.",
+        "Porque o navegador corrige a página quando acha um erro nela.",
+        "Porque o Figma envia para a página o visual do wireframe.",
+        "Porque o JavaScript do Bootstrap reescreve o texto do site."
+      ],
+      "answerIndex": 0,
+      "explanation": "O Bootstrap é um conjunto de **peças e estilos prontos**, com boas práticas de página web. O CSS cuida da aparência. O JavaScript, que a professora coloca depois, cuida do que se mexe.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q35",
+      "code": "IHC-235",
+      "category": "Interleaving",
+      "concept": "Prototipacao e Fidelidade",
+      "interleaving": true,
+      "question": "Na aula 9, o site abre em `localhost` porque há um Apache instalado no PC. O que muda ao rodar `docker run -d -p 8080:80 httpd`?",
+      "options": [
+        "O Apache fica instalado no PC, e o site abre na porta 80 dele.",
+        "O site vai para a internet, e qualquer pessoa abre pela porta 8080.",
+        "O Apache roda num container, e o PC chega a ele pela porta 8080.",
+        "O wireframe vira código, e o Docker mostra a página já montada."
+      ],
+      "answerIndex": 2,
+      "explanation": "`httpd` é a imagem do Apache. O `-p 8080:80` liga a porta 8080 do PC à porta 80 do container. Você abre `localhost:8080` sem instalar o Apache. O protótipo continua só no seu computador.",
+      "week": 4
+    },
+    {
+      "id": "ihc-m2-q36",
+      "code": "IHC-236",
+      "category": "Interleaving",
+      "concept": "Carga Cognitiva e Memoria de Trabalho",
+      "interleaving": true,
+      "question": "O carrossel do protótipo troca de imagem sozinho a cada três segundos, e o prazo da matrícula só aparece na segunda. Que problema do módulo 1 isso cria?",
+      "options": [
+        "O aviso usa a visão central, que não consegue ler um texto parado.",
+        "O aviso some, e a pessoa precisa guardar o prazo na memória curta.",
+        "O aviso demora a carregar e aumenta a distância até o botão certo.",
+        "O aviso vira uma affordance falsa, porque imagem não é clicável."
+      ],
+      "answerIndex": 1,
+      "explanation": "A **memória de trabalho** guarda pouco e por pouco tempo. Se o prazo some antes de ser lido, a pessoa tem de lembrar ou esperar a volta. O que importa fica parado e à vista.",
+      "week": 4
     }
   ],
   "flashcards": [
@@ -288,55 +725,64 @@
       "front": "Análise descritiva vs. preditiva em Analytics?",
       "back": "**Descritiva** detalha o que já ocorreu (base para ações corretivas); **Preditiva** estuda causas e consequências para antecipar comportamentos futuros.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc01"
+      "id": "ihc-m2-fc01",
+      "week": 1
     },
     {
       "front": "Principal limitação da coleta de dados apenas por **logs de servidor**?",
       "back": "Coleta grande volume de ruído (incluindo *bots/spiders* e requisições de imagens) e não mede interações *client-side* dentro de páginas sem recarregamento.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc02"
+      "id": "ihc-m2-fc02",
+      "week": 1
     },
     {
       "front": "Principal vantagem da coleta por **tags (JavaScript)** sobre logs de servidor?",
       "back": "Permite rastrear visitantes únicos, preenchimentos individuais de formulários e eventos específicos por página controlada.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc03"
+      "id": "ihc-m2-fc03",
+      "week": 1
     },
     {
       "front": "CAC (Custo de Aquisição por Cliente)",
       "back": "Investimento total na aquisição de clientes dividido pela quantidade de novos clientes conquistados.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc04"
+      "id": "ihc-m2-fc04",
+      "week": 1
     },
     {
       "front": "LTV (Lifetime Value)",
       "back": "Tempo médio de relacionamento do cliente com a empresa multiplicado pelo ticket médio do produto.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc05"
+      "id": "ihc-m2-fc05",
+      "week": 1
     },
     {
-      "front": "Na LGPD (Lei nº 13.709/2018), o consentimento do usuário para coleta de dados exige [ ... ] com propósito específico, formalizada por [ ... ] e possibilidade de aceitação/rejeição granular.",
-      "back": "Na LGPD (Lei nº 13.709/2018), o consentimento do usuário para coleta de dados exige ação afirmativa, positiva e explícita com propósito específico, formalizada por TCLE (Termo de Consentimento Livre e Esclarecido) e possibilidade de aceitação/rejeição granular.  (Chave: ação afirmativa, positiva e explícita, TCLE (Termo de Consentimento Livre e Esclarecido))",
+      "front": "Como precisa ser o consentimento para o uso de dados, na LGPD?",
+      "back": "Uma **ação da própria pessoa**, para um **fim descrito**, com a opção de aceitar só uma parte e recusar o resto. Caixa já marcada não vale.",
       "tag": "Analytics, Métricas e LGPD (Aula 06)",
-      "id": "ihc-m2-fc06"
+      "id": "ihc-m2-fc06",
+      "week": 1
     },
     {
       "front": "Qual é a principal desvantagem do **Modelo Cascata** para sistemas interativos?",
       "back": "Assume que todos os requisitos são conhecidos no início e só detecta erros no final do processo, tornando correções tardias muito caras.",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc07"
+      "id": "ihc-m2-fc07",
+      "week": 2
     },
     {
       "front": "No **Modelo Espiral** de Barry Boehm, qual é o papel central da **prototipação**?",
       "back": "Atuar como mecanismo de **redução de risco** a cada volta antes do comprometimento total da engenharia.",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc08"
+      "id": "ihc-m2-fc08",
+      "week": 2
     },
     {
       "front": "Quais são os 4 quadrantes do Modelo Espiral de Boehm?",
       "back": "1. **Planejamento** (objetivos, alternativas, restrições)\n2. **Análise de riscos** (e prototipação para mitigá-los)\n3. **Engenharia** (construção/diagramação)\n4. **Avaliação do cliente** (feedback para a próxima volta)",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc09"
+      "id": "ihc-m2-fc09",
+      "week": 2
     },
     {
       "front": "Modelo Estrela (*Star Model*)",
@@ -349,59 +795,68 @@
         "src": "./assets/ihc/aula07-modelo-estrela.webp",
         "alt": "Diagrama com Avaliação no centro, ligada a cinco caixas em volta: implementação, análise de tarefas, especificação de requisitos, projeto conceitual e prototipação."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 2
     },
     {
       "front": "Quais são os **3 Pilares de Shneiderman** para design de interface?",
       "back": "1. **Especificação de elementos** (cores, fontes, ações, terminologia, layout)\n2. **Prototipagem** clara e cuidadosa (ferramentas/softwares)\n3. **Teste de usabilidade** com usuários (experimentos)",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc11"
+      "id": "ihc-m2-fc11",
+      "week": 2
     },
     {
       "front": "Qual armadilha ocorre ao apresentar um protótipo de alta fidelidade muito polido a clientes/stakeholders?",
       "back": "O usuário pode confundir o protótipo com o **produto final já pronto**, gerando expectativas irreais de prazo e escopo.",
       "tag": "Processos e Modelos de Design (Aula 07)",
-      "id": "ihc-m2-fc12"
+      "id": "ihc-m2-fc12",
+      "week": 2
     },
     {
       "front": "Persona",
       "back": "Representação arquetípica de um grupo de usuários com nome, *background*, expectativas, restrições e metas para desafiar o viés do designer.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc13"
+      "id": "ihc-m2-fc13",
+      "week": 3
     },
     {
       "front": "Cenário (em HCD)",
       "back": "Narrativa de uma **Persona** em um contexto real e específico realizando atividades com o uso da tecnologia.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc14"
+      "id": "ihc-m2-fc14",
+      "week": 3
     },
     {
       "front": "Regra de ouro sobre quem entrevistar na concepção de um sistema?",
       "back": "Entrevistar o **usuário final** (quem opera o sistema), e não apenas o **cliente** (quem compra ou patrocina).",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc15"
+      "id": "ihc-m2-fc15",
+      "week": 3
     },
     {
       "front": "Quando escolher **Questionário** em vez de **Entrevista**?",
       "back": "Quando for preciso alcançar um **público amplo** com baixo custo, proteger privacidade ou corroborar achados — aceitando menor flexibilidade e maior risco de ambiguidade.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc16"
+      "id": "ihc-m2-fc16",
+      "week": 3
     },
     {
       "front": "Think Aloud",
       "back": "Técnica de observação *in situ* em que o usuário executa tarefas no sistema enquanto **verbaliza em voz alta** o que está pensando e sentindo.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc17"
+      "id": "ihc-m2-fc17",
+      "week": 3
     },
     {
       "front": "Storyboard (prototipação)",
       "back": "Sequência de desenhos/diagramas em papel mostrando *snapshots-chave* e o *walkthrough* de aparência e funcionalidade (cliques e transições) nas fases iniciais.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
-      "id": "ihc-m2-fc18"
+      "id": "ihc-m2-fc18",
+      "week": 3
     },
     {
-      "front": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar [ ... ] com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e [ ... ].",
-      "back": "Protótipo de **baixa fidelidade** (esboços, *wireframes* cinza) serve para validar fluxo, arquitetura e conceito com baixo custo; protótipo de **alta fidelidade** envolve ferramentas/código e ainda assim nunca é o produto final.  (Chave: fluxo, arquitetura e conceito, ainda assim nunca é o produto final)",
+      "front": "O que se testa num protótipo de **baixa** e num de **alta** fidelidade?",
+      "back": "- **Baixa** (papel, wireframe cinza): o caminho e a ideia, com pouco custo.\n- **Alta** (parece o produto): o visual e os detalhes. Custa mais e demora mais.",
       "tag": "Concepção e Prototipação (Aulas 08 e 09)",
       "id": "ihc-m2-fc19",
       "visual": {
@@ -410,7 +865,183 @@
         "src": "./assets/ihc/aula08-espectro-fidelidade.webp",
         "alt": "Linha que vai de baixa a alta fidelidade: esboços e storyboards, depois simulações, até protótipos funcionais. Embaixo, um carro desenhado com detalhes e um rascunho à mão."
       },
-      "visualPosition": "back"
+      "visualPosition": "back",
+      "week": 3
+    },
+    {
+      "front": "Cite os quatro motivos da aula 6 para olhar os dados de uso.",
+      "back": "1. Achar **problemas**\n2. Entender **quem usa**\n3. **Prever** o que vem\n4. **Decidir** sem \"eu acho\"",
+      "tag": "Dados de uso e LGPD",
+      "id": "ihc-m2-fc20",
+      "week": 1
+    },
+    {
+      "front": "Por que juntar coleta por **log** e por **tag**?",
+      "back": "Porque uma compensa a outra. O log registra tudo sozinho, mas com muito lixo. A tag escolhe o que medir, mas precisa ser instalada em cada página.",
+      "tag": "Dados de uso e LGPD",
+      "id": "ihc-m2-fc21",
+      "week": 1
+    },
+    {
+      "front": "O que é **dado pessoal** na LGPD?",
+      "back": "Qualquer informação de uma pessoa **identificada ou que dá para identificar**. Um cookie pode ser dado pessoal.",
+      "tag": "Dados de uso e LGPD",
+      "id": "ihc-m2-fc22",
+      "week": 1
+    },
+    {
+      "front": "O que é o **TCLE**, e o que ele precisa dizer?",
+      "back": "É o termo de consentimento livre e esclarecido. Diz **para que** os dados serão usados, e a pessoa concorda ou não.",
+      "tag": "Dados de uso e LGPD",
+      "id": "ihc-m2-fc23",
+      "week": 1
+    },
+    {
+      "front": "Cite três usos de dados que a LGPD não alcança, segundo a aula 6.",
+      "back": "Uso **particular** e sem fim econômico, uso **jornalístico ou artístico** e **segurança pública**.",
+      "tag": "Dados de uso e LGPD",
+      "id": "ihc-m2-fc24",
+      "week": 1
+    },
+    {
+      "front": "Quais são as quatro atividades que aparecem em todo processo de software?",
+      "back": "1. **Requisitos**\n2. **Projeto**\n3. **Implementação**\n4. **Teste**",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc25",
+      "week": 2
+    },
+    {
+      "front": "O que é um **processo** de software?",
+      "back": "Um conjunto de passos em ordem para entregar o sistema de um jeito eficiente, previsível e que atenda à necessidade.",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc26",
+      "week": 2
+    },
+    {
+      "front": "Qual a diferença entre um modelo centrado no **produto** e um centrado no **humano**?",
+      "back": "- **Produto:** as etapas servem para entregar o sistema (cascata, iterativo).\n- **Humano:** as etapas partem da necessidade de quem usa e voltam a ela.",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc27",
+      "week": 2
+    },
+    {
+      "front": "Como funciona o modelo **iterativo**?",
+      "back": "Repete as atividades em voltas. Cada volta termina com uma avaliação, e a seguinte melhora o que ela mostrou.",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc28",
+      "week": 2
+    },
+    {
+      "front": "Quais são as quatro atividades básicas do design centrado no humano?",
+      "back": "1. Achar a **necessidade**\n2. **Analisar** o que descobriu\n3. **Projetar** uma solução\n4. Criar o **protótipo** e mostrar a quem usa",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc29",
+      "week": 2
+    },
+    {
+      "front": "O que acontece com um projeto sem processo quando quem programava sai?",
+      "back": "Ninguém consegue continuar, porque não há documento do que foi pedido nem do que foi feito.",
+      "tag": "Processos de design",
+      "id": "ihc-m2-fc30",
+      "week": 2
+    },
+    {
+      "front": "Na imersão, em quais três montes você separa as informações?",
+      "back": "O que **sei**, o que **imagino** e preciso descobrir, e o que tenho **dúvida**.",
+      "tag": "Conhecer e rascunhar",
+      "id": "ihc-m2-fc31",
+      "week": 3
+    },
+    {
+      "front": "Por que é difícil fazer um bom questionário?",
+      "back": "Porque não dá para explicar a pergunta na hora. Se ela tiver dois sentidos, a resposta não serve.",
+      "tag": "Conhecer e rascunhar",
+      "id": "ihc-m2-fc32",
+      "week": 3
+    },
+    {
+      "front": "Um protótipo de alta fidelidade já é o produto?",
+      "back": "**Não.** Ele parece pronto, mas não tem todas as funções do produto final.",
+      "tag": "Conhecer e rascunhar",
+      "id": "ihc-m2-fc33",
+      "week": 3
+    },
+    {
+      "front": "O que se decide no design **conceitual** e no **físico**?",
+      "back": "- **Conceitual:** o que existe no sistema e com que nome.\n- **Físico:** como isso aparece na tela.",
+      "tag": "Conhecer e rascunhar",
+      "id": "ihc-m2-fc34",
+      "week": 3
+    },
+    {
+      "front": "O que é um **wireframe**?",
+      "back": "O esqueleto da página: caixas e textos simples que mostram **o que existe e onde fica**, sem cor nem foto.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc35",
+      "week": 4
+    },
+    {
+      "front": "No Figma, o que é um **frame**?",
+      "back": "É o quadro onde se desenha a tela, com o tamanho do aparelho escolhido.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc36",
+      "week": 4
+    },
+    {
+      "front": "Para que serve a **grade** (*grid*) dentro do quadro?",
+      "back": "Para alinhar as partes e respeitar as proporções. Na baixa fidelidade, dá para deixar para depois.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc37",
+      "week": 4
+    },
+    {
+      "front": "Para que servem os **comentários** num wireframe?",
+      "back": "Para dizer à equipe o que a caixa vai ser, como \"menu que abre\", sem precisar desenhar.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc38",
+      "week": 4
+    },
+    {
+      "front": "Como um wireframe passa a ser clicável no Figma?",
+      "back": "Na aba *Prototype*, ligando o botão ao quadro de destino. Depois é só apresentar e clicar.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc39",
+      "week": 4
+    },
+    {
+      "front": "O que é o **Bootstrap**?",
+      "back": "Um conjunto de estilos e peças prontas para montar páginas web: botões, menus, cartões, carrossel.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc40",
+      "week": 4
+    },
+    {
+      "front": "No Bootstrap, para que servem o **CSS** e o **JavaScript**?",
+      "back": "- **CSS:** a aparência.\n- **JavaScript:** o que se mexe, como o menu que abre e o carrossel.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc41",
+      "week": 4
+    },
+    {
+      "front": "Qual a diferença entre usar o Bootstrap **on-line** e **baixado**?",
+      "back": "- **On-line:** cola o endereço e pronto, mas depende da internet.\n- **Baixado:** os arquivos ficam com você, sem dependência.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc42",
+      "week": 4
+    },
+    {
+      "front": "O que é um site **responsivo**?",
+      "back": "O que se ajusta ao tamanho da tela, do monitor ao celular, sem precisar de outro site.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc43",
+      "week": 4
+    },
+    {
+      "front": "Miro, Figma e Bootstrap: para que a aula 9 usa cada um?",
+      "back": "- **Miro:** juntar ideias num quadro com a equipe.\n- **Figma:** desenhar o wireframe e ligar as telas.\n- **Bootstrap:** transformar o desenho em página de verdade.",
+      "tag": "Do rascunho à página",
+      "id": "ihc-m2-fc44",
+      "week": 4
     }
   ]
 }

@@ -1,0 +1,1401 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: hierarquia visual e espaço",
+      "detail": "O que o olho vê primeiro e o vazio que separa os grupos"
+    },
+    {
+      "title": "Semana 2: letra e leitura",
+      "detail": "Tamanhos com uso definido e linhas que dão para ler"
+    },
+    {
+      "title": "Semana 3: cor e contraste",
+      "detail": "Um papel para cada cor, e nada que dependa só dela"
+    },
+    {
+      "title": "Semana 4: botões, campos e estados",
+      "detail": "Um botão principal, seis estados e campos que não confundem"
+    },
+    {
+      "title": "Semana 5: texto da tela",
+      "detail": "Erros, botões e telas vazias que dizem o que fazer"
+    },
+    {
+      "title": "Semana 6: redesenhar e testar",
+      "detail": "Refazer uma tela sua e ver três pessoas usando"
+    }
+  ],
+  "topics": [
+    {
+      "title": "O que se vê primeiro",
+      "icon": "eye",
+      "text": "**Hierarquia visual** é a ordem em que o olho percorre a tela. Três níveis costumam bastar: o principal, o apoio e o detalhe. Quando tudo grita, nada se destaca.",
+      "from": "AKMyVYdElwk@0:33",
+      "examples": [
+        {
+          "title": "Cardápio em três níveis",
+          "text": "O olho pula do prato para o preço e só depois lê a descrição. O tamanho e o peso fazem essa ordem.",
+          "from": "AKMyVYdElwk@1:07"
+        },
+        {
+          "title": "Loja com dez botões",
+          "text": "Banner em cima de banner e dez botões. Cada um pede atenção, e a pessoa não sabe onde clicar.",
+          "from": "AKMyVYdElwk@7:22"
+        },
+        {
+          "title": "Título 20 e texto 16",
+          "text": "A diferença existe, mas o olho não percebe. Com 36 e 14, a ordem fica clara.",
+          "from": "AKMyVYdElwk@3:45"
+        },
+        {
+          "title": "O teste do olho apertado",
+          "text": "Aperte os olhos até a tela virar um borrão. O que ainda aparece é o que a pessoa vê primeiro."
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Quatro formas de destacar",
+      "icon": "layers",
+      "text": "Para destacar, use **tamanho**, **peso**, **cor** ou **espaço em volta**. Mude uma ou duas de cada vez. Para um item recuar, faça o contrário: tire o peso ou clareie a cor.",
+      "from": "AKMyVYdElwk@2:49",
+      "examples": [
+        {
+          "title": "Comprar maior que Voltar",
+          "text": "Os dois são botões, mas só um é o motivo da tela. O maior é visto primeiro.",
+          "from": "AKMyVYdElwk@3:21"
+        },
+        {
+          "title": "Negrito só no preço",
+          "text": "O negrito funciona porque o resto não tem. Uma etiqueta toda em negrito volta a ser toda igual.",
+          "from": "AKMyVYdElwk@4:12"
+        },
+        {
+          "title": "Um botão laranja no site azul",
+          "text": "A cor destaca por ser diferente do que está em volta, e não por ser forte.",
+          "from": "AKMyVYdElwk@5:31"
+        },
+        {
+          "title": "Espaço em volta do botão",
+          "text": "O tamanho e a cor são os mesmos. Só o vazio em volta mudou, e o botão ganhou importância.",
+          "from": "AKMyVYdElwk@6:41"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "A escala de espaço",
+      "icon": "ruler",
+      "text": "Escolha as medidas de uma lista curta, com múltiplos de 4: 4, 8, 12, 16, 24, 40. Use pouco espaço **dentro** do grupo e mais espaço **entre** os grupos.",
+      "from": "m8CTT12WcqA@1:43",
+      "examples": [
+        {
+          "title": "17 vira 16",
+          "text": "O 17 não está na lista. Troque pelo vizinho e a conta fecha igual em todas as telas.",
+          "from": "aE-Clak8MMY@1:20"
+        },
+        {
+          "title": "Login com 15, cadastro com 20",
+          "text": "Uma pessoa fez o login e outra fez o cadastro. Sem uma lista combinada, cada tela sai de um jeito.",
+          "from": "m8CTT12WcqA@14:34"
+        },
+        {
+          "title": "Rótulo perto do campo certo",
+          "text": "Com 24 em cima e 24 embaixo, o rótulo não é de ninguém. Com 8 até o campo dele, a dúvida acaba.",
+          "from": "m8CTT12WcqA@6:37"
+        },
+        {
+          "title": "Cartões a 24, seções a 40",
+          "text": "O espaço maior avisa que começou outro assunto. Não precisa de linha nem de caixa.",
+          "from": "m8CTT12WcqA@10:44"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "A escala de letra",
+      "icon": "list-ordered",
+      "text": "Uma **escala de letra** é um conjunto de estilos com uso definido: título, subtítulo, texto e legenda. Uma fonte só basta, se você variar o tamanho e o peso.",
+      "from": "1w2u1qrUR3Y@0:47",
+      "examples": [
+        {
+          "title": "Nove tamanhos numa tela",
+          "text": "Cada texto ganhou um tamanho no olho. Ninguém sabe qual usar na próxima tela."
+        },
+        {
+          "title": "Cada estilo com um uso",
+          "text": "O nome diz onde usar. Assim, o tamanho deixa de ser uma decisão nova a cada texto.",
+          "from": "1w2u1qrUR3Y@0:47"
+        },
+        {
+          "title": "Multiplicar por 1,5",
+          "text": "40 vira 60, e 60 vira 90. É rápido de montar, mas num site os títulos crescem demais.",
+          "from": "XqHahzkTZYg@3:52"
+        },
+        {
+          "title": "Título que encolhe no celular",
+          "text": "O título que fica bonito no monitor toma a tela do celular. A escala muda junto com a tela.",
+          "from": "1w2u1qrUR3Y@3:35"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "O tamanho da linha",
+      "icon": "scan-search",
+      "text": "Em texto corrido, deixe de **45 a 75 letras** por linha. Acima disso, o olho se perde ao procurar a linha de baixo. No CSS, use `max-width: 65ch`.",
+      "from": "GEUqYOZ3aW8@0:14",
+      "examples": [
+        {
+          "title": "Linha de 140 letras",
+          "text": "O problema aparece na volta: o olho chega ao fim e não acha o começo da linha certa.",
+          "from": "GEUqYOZ3aW8@1:15"
+        },
+        {
+          "title": "Contar uma linha",
+          "text": "Copie uma linha do seu texto e conte as letras, com os espaços. É o jeito mais rápido de conferir.",
+          "from": "GEUqYOZ3aW8@0:29"
+        },
+        {
+          "title": "Palavra sozinha no título",
+          "text": "Mande mais uma palavra para a segunda linha, ou faça o título caber em uma.",
+          "from": "GEUqYOZ3aW8@1:54"
+        },
+        {
+          "title": "max-width: 65ch",
+          "text": "O `ch` é a largura do zero na fonte usada. Se a letra aumenta, a coluna aumenta junto."
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Linhas que não se batem",
+      "icon": "search-check",
+      "text": "A **altura da linha** é o espaço entre uma linha e a outra. Linha larga ou letra grande pede ajuste. Em letra pequena, prefira a fonte com o **x** mais alto.",
+      "from": "GEUqYOZ3aW8@2:36",
+      "examples": [
+        {
+          "title": "Letras que se batem",
+          "text": "A perna do g desce e encosta no l da linha de baixo. Aumente a altura da linha.",
+          "from": "dxqmPCHWw4o@3:40"
+        },
+        {
+          "title": "Linha larga, altura maior",
+          "text": "Quanto mais longa a linha, mais espaço ela pede para o olho achar a próxima.",
+          "from": "GEUqYOZ3aW8@2:36"
+        },
+        {
+          "title": "O x mais alto",
+          "text": "As duas têm o mesmo `font-size`. A de x mais alto parece maior e é mais fácil de ler em legenda.",
+          "from": "dxqmPCHWw4o@3:09"
+        },
+        {
+          "title": "Fonte de código",
+          "text": "Na fonte de largura fixa, o 1 ocupa o mesmo espaço que o 8. As colunas ficam alinhadas.",
+          "from": "dxqmPCHWw4o@6:22"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Um papel para cada cor",
+      "icon": "boxes",
+      "text": "Dê um papel a cada cor: **base** (uns 60%), **apoio** (30%) e **destaque** (10%). O destaque fica no que a pessoa deve clicar. Os números são um começo, e não uma conta exata.",
+      "from": "sRUthVPVJ-I@1:08",
+      "examples": [
+        {
+          "title": "Loja branca, preta e laranja",
+          "text": "O branco é a base, o preto apoia e o laranja só aparece na ação. O olho vai direto ao botão.",
+          "from": "sRUthVPVJ-I@2:55"
+        },
+        {
+          "title": "Cinco cores de destaque",
+          "text": "Cada cartão tem uma cor forte. Todas disputam a atenção, e o botão some no meio.",
+          "from": "EOcY3hPMQkk@0:47"
+        },
+        {
+          "title": "Ícone sem cor",
+          "text": "O ícone já se explica pela forma. Guarde a cor para dizer um estado, como a aba aberta.",
+          "from": "EOcY3hPMQkk@1:12"
+        },
+        {
+          "title": "Coração vermelho",
+          "text": "A cor da marca não vale para tudo. A pessoa já espera o coração vermelho.",
+          "from": "sRUthVPVJ-I@6:04"
+        }
+      ],
+      "week": 3
+    },
+    {
+      "title": "Cinzas e fundos",
+      "icon": "files",
+      "text": "Fundo é fundo: claro e quieto. Use **cinzas** para separar o principal do detalhe e guarde a cor para a ação e o estado. Preto e branco puros são permitidos, mas quase sempre há opção melhor.",
+      "from": "EOcY3hPMQkk@1:31",
+      "examples": [
+        {
+          "title": "Cinza com uma gota da marca",
+          "text": "Misture um pouco da cor da marca no cinza do fundo. A tela ganha cor e continua quieta.",
+          "from": "EOcY3hPMQkk@2:01"
+        },
+        {
+          "title": "Detalhe em cinza-escuro",
+          "text": "O tamanho do arquivo importa menos que o nome. O cinza faz ele recuar, e ainda dá para ler.",
+          "from": "EOcY3hPMQkk@4:13"
+        },
+        {
+          "title": "Borda no lugar do fundo",
+          "text": "Uma caixa dentro da outra, cada uma com seu fundo, pesa. Muitas vezes uma borda fina resolve.",
+          "from": "EOcY3hPMQkk@2:33"
+        },
+        {
+          "title": "Modo escuro não é o inverso",
+          "text": "Inverter as cores estraga a foto e a marca. Escolha de novo o fundo, o texto e a borda.",
+          "from": "EOcY3hPMQkk@4:53"
+        }
+      ],
+      "week": 3
+    },
+    {
+      "title": "Nada que dependa só da cor",
+      "icon": "accessibility",
+      "text": "Junte à cor um **ícone** ou uma **palavra**. Texto normal pede contraste de 4,5 para 1, e texto grande aceita 3 para 1. Teste cada par de cores, também no modo escuro.",
+      "from": "wYrSRpy9rEs@10:25",
+      "examples": [
+        {
+          "title": "Confirmar e cancelar para o daltônico",
+          "text": "Para muita gente, o verde e o vermelho têm quase a mesma cor. O ícone e a palavra desfazem a dúvida.",
+          "from": "wYrSRpy9rEs@7:18"
+        },
+        {
+          "title": "Gráfico sem rótulo",
+          "text": "A legenda pede que a pessoa compare cores. O nome embaixo da barra dispensa a comparação.",
+          "from": "wYrSRpy9rEs@8:07"
+        },
+        {
+          "title": "Título passa, legenda não",
+          "text": "O cinza é o mesmo. O título grande passa com 3 para 1, e a legenda precisa de 4,5.",
+          "from": "wYrSRpy9rEs@6:39"
+        },
+        {
+          "title": "Vermelho para apagar",
+          "text": "O roxo é da marca, mas não avisa do perigo. Para apagar, use vermelho e a palavra Excluir.",
+          "from": "EOcY3hPMQkk@5:55"
+        }
+      ],
+      "week": 3
+    },
+    {
+      "title": "Um botão principal por tela",
+      "icon": "target",
+      "text": "O **principal** é cheio e chama. O **secundário** tem só contorno. O **link** e o ícone ficam para o que se usa pouco. Com dois botões cheios, a pessoa precisa parar e escolher.",
+      "from": "72B5msdJv48@3:42",
+      "examples": [
+        {
+          "title": "Comprar, carrinho e favorito",
+          "text": "As três ações existem, mas não têm o mesmo peso. O botão cheio mostra o caminho principal.",
+          "from": "f3IJjC7PXbM@3:33"
+        },
+        {
+          "title": "Cancelar só com contorno",
+          "text": "O Cancelar continua à mão, sem disputar com o Enviar.",
+          "from": "72B5msdJv48@3:50"
+        },
+        {
+          "title": "Link com tamanho de botão",
+          "text": "Ele parece um link, mas a área de clique é a de um botão. Assim, ninguém precisa mirar.",
+          "from": "72B5msdJv48@4:12"
+        },
+        {
+          "title": "Site vermelho, botão verde",
+          "text": "A cor do botão pode sair da cor da marca. É a diferença que faz ele aparecer.",
+          "from": "f3IJjC7PXbM@1:27"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "Os estados do botão",
+      "icon": "hand",
+      "text": "Um botão tem **seis estados**: normal, mouse em cima, foco, apertado, carregando e desligado. Desenhe todos. O estado que você não desenhar fica por conta de quem programa.",
+      "from": "72B5msdJv48@1:50",
+      "examples": [
+        {
+          "title": "Seis caras do mesmo botão",
+          "text": "O botão é o mesmo. O que muda é o que ele conta: dá para clicar, estou aqui, espere, agora não.",
+          "from": "72B5msdJv48@2:07"
+        },
+        {
+          "title": "Foco com contorno grosso",
+          "text": "Quem usa o teclado precisa saber onde está. Uma leve mudança de cor passa despercebida.",
+          "from": "3xfagjg5iRA@1:14"
+        },
+        {
+          "title": "Enviando, com o giro no botão",
+          "text": "A pessoa clica de novo porque nada mudou. Mostre o andamento no próprio botão.",
+          "from": "72B5msdJv48@3:02"
+        },
+        {
+          "title": "Desligado em cinza",
+          "text": "O cinza já quer dizer desligado. Um botão ligado em cinza perde o clique.",
+          "from": "3xfagjg5iRA@0:44"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "Campos que ajudam",
+      "icon": "list-checks",
+      "text": "Deixe o **rótulo** sempre à vista, em cima do campo. Dentro dele vai só um exemplo, que some quando a pessoa digita. Peça o mínimo e confira o formato antes de enviar.",
+      "from": "uSqrTV0TXUQ@1:47",
+      "examples": [
+        {
+          "title": "Rótulo que some",
+          "text": "Quando a pessoa digita, o texto de dentro desaparece. Sem rótulo, sobra um 12 que ninguém sabe o que é.",
+          "from": "3bTkEoILCC0@11:46"
+        },
+        {
+          "title": "Nome longe do sobrenome",
+          "text": "A pessoa espera o sobrenome logo depois do nome. Deixe juntas as informações parecidas.",
+          "from": "uSqrTV0TXUQ@1:22"
+        },
+        {
+          "title": "Telefone com máscara",
+          "text": "A máscara mostra o formato certo enquanto a pessoa digita. O erro nem chega a acontecer.",
+          "from": "uSqrTV0TXUQ@2:43"
+        },
+        {
+          "title": "Sete campos para um contato",
+          "text": "Cada campo a mais é um motivo para desistir. O resto você pergunta depois, na conversa.",
+          "from": "uSqrTV0TXUQ@3:32"
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "O erro que ajuda",
+      "icon": "triangle-alert",
+      "text": "A mensagem de erro diz **o que houve** e **como sair** dali. Sem código e sem culpa. Se o problema pode continuar, dê um segundo caminho, como o suporte.",
+      "from": "A46bHZJj19o@2:03",
+      "examples": [
+        {
+          "title": "Erro 102 no CPF",
+          "text": "O número do erro não ajuda. Diga o que está errado e como digitar.",
+          "from": "A46bHZJj19o@1:42"
+        },
+        {
+          "title": "O código que ninguém entende",
+          "text": "Esse texto é para quem programa. Guarde no registro do sistema e mostre à pessoa o que ela pode fazer.",
+          "from": "A46bHZJj19o@3:33"
+        },
+        {
+          "title": "Dois caminhos de saída",
+          "text": "Se tentar de novo não resolver, a pessoa fica presa. O segundo caminho evita que ela desista.",
+          "from": "A46bHZJj19o@6:26"
+        },
+        {
+          "title": "Senha ou e-mail incorretos",
+          "text": "Aqui, dizer qual dos dois errou é um risco: pode ser alguém tentando entrar na conta de outra pessoa.",
+          "from": "3bTkEoILCC0@7:37"
+        }
+      ],
+      "week": 5
+    },
+    {
+      "title": "O botão diz o que faz",
+      "icon": "messages-square",
+      "text": "O botão leva o **verbo** da ação: Excluir, Enviar, Tentar de novo. Use a mesma palavra no título e no botão. O tom muda com o momento: nada de piada quando algo deu errado.",
+      "from": "3bTkEoILCC0@3:22",
+      "examples": [
+        {
+          "title": "Excluir no texto, deletar no botão",
+          "text": "As duas palavras querem dizer o mesmo, mas a troca faz a pessoa parar e pensar se é a mesma ação.",
+          "from": "3bTkEoILCC0@4:10"
+        },
+        {
+          "title": "Fechar e OK",
+          "text": "Os dois só fecham a janela. Troque um deles pela ação que resolve o problema.",
+          "from": "A46bHZJj19o@4:57"
+        },
+        {
+          "title": "Você esqueceu",
+          "text": "A primeira culpa a pessoa. A segunda diz a mesma coisa como um passo.",
+          "from": "3bTkEoILCC0@12:10"
+        },
+        {
+          "title": "Ups na hora errada",
+          "text": "Quem paga uma conta às 23h50 não quer brincadeira. Diga que não foi pago e mostre outra saída.",
+          "from": "3bTkEoILCC0@9:51"
+        }
+      ],
+      "week": 5
+    },
+    {
+      "title": "A tela vazia",
+      "icon": "list-plus",
+      "text": "Uma tela vazia diz **o que está acontecendo**, **por que** e **o que fazer**. Texto curto, um desenho simples e um botão bastam.",
+      "from": "KIPuLa4wqGY@0:17",
+      "examples": [
+        {
+          "title": "Busca sem resultado",
+          "text": "Diga que não achou e ofereça um clique que resolve, como limpar os filtros.",
+          "from": "KIPuLa4wqGY@2:52"
+        },
+        {
+          "title": "Primeiro acesso",
+          "text": "Quem acabou de entrar ainda não fez nada. A tela vazia é a chance de mostrar o primeiro passo.",
+          "from": "KIPuLa4wqGY@3:25"
+        },
+        {
+          "title": "Sem internet",
+          "text": "O vazio também aparece quando a internet cai. Avise e mostre o que já estava salvo.",
+          "from": "KIPuLa4wqGY@0:32"
+        },
+        {
+          "title": "Tudo feito",
+          "text": "Terminar também esvazia a tela. Diga que acabou e sugira o que vem depois.",
+          "from": "KIPuLa4wqGY@4:19"
+        }
+      ],
+      "week": 5
+    },
+    {
+      "title": "Redesenhar por partes",
+      "icon": "pencil-ruler",
+      "text": "Escolha **uma** tela sua e guarde uma foto dela. Depois, mude nesta ordem: hierarquia, espaço, letra, cor, botões e texto. Com uma mudança por vez, você sabe o que ajudou.",
+      "examples": [
+        {
+          "title": "Formulário de contato refeito",
+          "text": "O título misturava três estilos. Virou um título e um subtítulo.",
+          "from": "bFIIHOI5QoE@0:40"
+        },
+        {
+          "title": "Logos espalhados viram uma coluna",
+          "text": "A ideia era criativa, mas o olho não tinha por onde ir. Alinhar em uma coluna resolveu.",
+          "from": "bFIIHOI5QoE@2:56"
+        },
+        {
+          "title": "Cartões fortes viram brancos",
+          "text": "Cada cartão gritava com uma cor. No fundo azul, os cartões brancos se destacam sem brigar.",
+          "from": "bFIIHOI5QoE@4:24"
+        },
+        {
+          "title": "O título fala primeiro",
+          "text": "O título era curto, fino e laranja. Maior e mais forte, ele recebe a atenção que merece.",
+          "from": "bFIIHOI5QoE@5:17"
+        }
+      ],
+      "week": 6
+    },
+    {
+      "title": "Um roteiro de três tarefas",
+      "icon": "route",
+      "text": "Antes do teste, escreva o objetivo, **três tarefas** e as perguntas do fim. Dê uma situação, e não o caminho. Faça um **piloto** com um amigo: ele mostra o que falha no próprio teste.",
+      "from": "3u-IYL4EoQ4@1:49",
+      "examples": [
+        {
+          "title": "Tarefa que entrega o caminho",
+          "text": "Se você diz onde clicar, só testa se a pessoa obedece. Dê o motivo e deixe ela achar o caminho.",
+          "from": "3u-IYL4EoQ4@12:59"
+        },
+        {
+          "title": "Piloto com um amigo",
+          "text": "A tarefa confusa e o protótipo quebrado aparecem no piloto, e não com quem veio de longe.",
+          "from": "3u-IYL4EoQ4@4:03"
+        },
+        {
+          "title": "Plano B",
+          "text": "Combine antes o que fazer se algo falhar. Na hora, você só segue o combinado.",
+          "from": "3u-IYL4EoQ4@3:01"
+        },
+        {
+          "title": "Um celular basta",
+          "text": "Não precisa de laboratório. O celular grava, e outra pessoa anota para você poder ouvir.",
+          "from": "3u-IYL4EoQ4@6:11"
+        }
+      ],
+      "week": 6
+    },
+    {
+      "title": "Testar, juntar e repetir",
+      "icon": "users",
+      "text": "Com **três pessoas**, os problemas que se repetem já aparecem. Fique quieto, pergunte sem sugerir a resposta e não defenda a tela. Conserte o que mais travou e teste com outras três.",
+      "from": "usCW-o4p86M@5:39",
+      "examples": [
+        {
+          "title": "Três segundos de silêncio",
+          "text": "Espere antes de falar. É nessa hora que a pessoa diz o que estava procurando.",
+          "from": "3u-IYL4EoQ4@11:55"
+        },
+        {
+          "title": "Este botão é fácil?",
+          "text": "A pergunta já traz a resposta, e a pessoa concorda por educação. Peça que ela conte.",
+          "from": "3u-IYL4EoQ4@15:24"
+        },
+        {
+          "title": "Papel por problema",
+          "text": "Junte os papéis do mesmo problema. A pilha mostra o que atrapalhou mais gente.",
+          "from": "3u-IYL4EoQ4@18:20"
+        },
+        {
+          "title": "Um teste de 15 ou cinco de 3",
+          "text": "O número de pessoas é o mesmo. Nos testes pequenos, você conserta e confere quatro vezes.",
+          "from": "usCW-o4p86M@8:04"
+        }
+      ],
+      "week": 6
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "ihc-m6-q01": [
+      "AKMyVYdElwk@10:45",
+      "AKMyVYdElwk@11:05"
+    ],
+    "ihc-m6-q02": [
+      "AKMyVYdElwk@5:07"
+    ],
+    "ihc-m6-q03": [
+      "m8CTT12WcqA@6:37",
+      "m8CTT12WcqA@7:55"
+    ],
+    "ihc-m6-q04": [
+      "m8CTT12WcqA@1:12",
+      "aE-Clak8MMY@1:20"
+    ],
+    "ihc-m6-q05": [
+      "AKMyVYdElwk@6:41",
+      "AKMyVYdElwk@5:31",
+      "AKMyVYdElwk@4:43"
+    ],
+    "ihc-m6-q06": [
+      "AKMyVYdElwk@7:22",
+      "AKMyVYdElwk@10:14"
+    ],
+    "ihc-m6-q07": [
+      "m8CTT12WcqA@10:44",
+      "m8CTT12WcqA@11:20"
+    ],
+    "ihc-m6-q08": [
+      "aE-Clak8MMY@1:04",
+      "m8CTT12WcqA@2:15"
+    ],
+    "ihc-m6-q09": [
+      "AKMyVYdElwk@1:48"
+    ],
+    "ihc-m6-q10": [
+      "GEUqYOZ3aW8@0:14",
+      "GEUqYOZ3aW8@1:15"
+    ],
+    "ihc-m6-q11": [
+      "GEUqYOZ3aW8@1:54",
+      "GEUqYOZ3aW8@2:10",
+      "GEUqYOZ3aW8@2:19"
+    ],
+    "ihc-m6-q12": [
+      "dxqmPCHWw4o@3:40",
+      "GEUqYOZ3aW8@2:36"
+    ],
+    "ihc-m6-q13": [
+      "1w2u1qrUR3Y@0:47",
+      "XqHahzkTZYg@2:32"
+    ],
+    "ihc-m6-q14": [
+      "1w2u1qrUR3Y@1:10"
+    ],
+    "ihc-m6-q15": [
+      "GEUqYOZ3aW8@3:07",
+      "GEUqYOZ3aW8@3:30"
+    ],
+    "ihc-m6-q16": [
+      "dxqmPCHWw4o@2:47",
+      "dxqmPCHWw4o@3:09"
+    ],
+    "ihc-m6-q17": [
+      "dxqmPCHWw4o@5:40",
+      "dxqmPCHWw4o@6:22"
+    ],
+    "ihc-m6-q18": [
+      "AKMyVYdElwk@7:46"
+    ],
+    "ihc-m6-q19": [
+      "EOcY3hPMQkk@0:14",
+      "EOcY3hPMQkk@0:47"
+    ],
+    "ihc-m6-q20": [
+      "sRUthVPVJ-I@3:11",
+      "sRUthVPVJ-I@1:16"
+    ],
+    "ihc-m6-q21": [
+      "EOcY3hPMQkk@4:53",
+      "EOcY3hPMQkk@5:16"
+    ],
+    "ihc-m6-q22": [
+      "wYrSRpy9rEs@4:54",
+      "wYrSRpy9rEs@5:03"
+    ],
+    "ihc-m6-q23": [
+      "wYrSRpy9rEs@7:57",
+      "wYrSRpy9rEs@8:07"
+    ],
+    "ihc-m6-q24": [
+      "sRUthVPVJ-I@3:11",
+      "EOcY3hPMQkk@1:12",
+      "EOcY3hPMQkk@1:38"
+    ],
+    "ihc-m6-q25": [
+      "sRUthVPVJ-I@0:47",
+      "sRUthVPVJ-I@13:46"
+    ],
+    "ihc-m6-q26": [
+      "wYrSRpy9rEs@10:25"
+    ],
+    "ihc-m6-q27": [
+      "sRUthVPVJ-I@12:01"
+    ],
+    "ihc-m6-q28": [
+      "72B5msdJv48@3:42",
+      "72B5msdJv48@3:50",
+      "72B5msdJv48@4:12"
+    ],
+    "ihc-m6-q29": [
+      "72B5msdJv48@2:16",
+      "3xfagjg5iRA@1:14"
+    ],
+    "ihc-m6-q30": [
+      "72B5msdJv48@2:40",
+      "72B5msdJv48@3:02"
+    ],
+    "ihc-m6-q31": [
+      "uSqrTV0TXUQ@1:47",
+      "3bTkEoILCC0@11:46"
+    ],
+    "ihc-m6-q32": [
+      "uSqrTV0TXUQ@3:25",
+      "uSqrTV0TXUQ@3:32"
+    ],
+    "ihc-m6-q33": [
+      "72B5msdJv48@1:50",
+      "72B5msdJv48@4:12"
+    ],
+    "ihc-m6-q34": [
+      "72B5msdJv48@3:27",
+      "72B5msdJv48@3:50",
+      "3xfagjg5iRA@0:44"
+    ],
+    "ihc-m6-q35": [
+      "72B5msdJv48@2:40"
+    ],
+    "ihc-m6-q36": [
+      "3xfagjg5iRA@0:13",
+      "3xfagjg5iRA@1:42"
+    ],
+    "ihc-m6-q37": [
+      "A46bHZJj19o@3:33",
+      "A46bHZJj19o@4:19"
+    ],
+    "ihc-m6-q38": [
+      "3bTkEoILCC0@3:22",
+      "3bTkEoILCC0@3:39"
+    ],
+    "ihc-m6-q39": [
+      "3bTkEoILCC0@4:03",
+      "3bTkEoILCC0@4:10"
+    ],
+    "ihc-m6-q40": [
+      "KIPuLa4wqGY@3:25",
+      "KIPuLa4wqGY@0:17"
+    ],
+    "ihc-m6-q41": [
+      "3bTkEoILCC0@8:10",
+      "3bTkEoILCC0@8:34",
+      "3bTkEoILCC0@8:50"
+    ],
+    "ihc-m6-q42": [
+      "3bTkEoILCC0@7:37",
+      "A46bHZJj19o@1:20"
+    ],
+    "ihc-m6-q43": [
+      "3bTkEoILCC0@9:42",
+      "3bTkEoILCC0@9:51"
+    ],
+    "ihc-m6-q44": [
+      "A46bHZJj19o@2:10"
+    ],
+    "ihc-m6-q45": [
+      "3bTkEoILCC0@10:31",
+      "3bTkEoILCC0@8:50"
+    ],
+    "ihc-m6-q46": [
+      "AKMyVYdElwk@3:45",
+      "m8CTT12WcqA@6:37",
+      "wYrSRpy9rEs@2:28",
+      "72B5msdJv48@3:42",
+      "3bTkEoILCC0@3:22"
+    ],
+    "ihc-m6-q47": [],
+    "ihc-m6-q48": [
+      "3u-IYL4EoQ4@12:59",
+      "3u-IYL4EoQ4@13:35"
+    ],
+    "ihc-m6-q49": [
+      "3u-IYL4EoQ4@15:24",
+      "3u-IYL4EoQ4@15:46"
+    ],
+    "ihc-m6-q50": [
+      "usCW-o4p86M@5:39",
+      "3u-IYL4EoQ4@18:20"
+    ],
+    "ihc-m6-q51": [
+      "usCW-o4p86M@8:04",
+      "usCW-o4p86M@1:28",
+      "usCW-o4p86M@2:25"
+    ],
+    "ihc-m6-q52": [
+      "3u-IYL4EoQ4@9:35",
+      "3u-IYL4EoQ4@10:18",
+      "3u-IYL4EoQ4@13:35"
+    ],
+    "ihc-m6-q53": [],
+    "ihc-m6-q54": [
+      "3u-IYL4EoQ4@2:37"
+    ],
+    "ihc-m6-fc01": [
+      "AKMyVYdElwk@0:33"
+    ],
+    "ihc-m6-fc02": [
+      "AKMyVYdElwk@2:49"
+    ],
+    "ihc-m6-fc03": [
+      "AKMyVYdElwk@9:57"
+    ],
+    "ihc-m6-fc04": [
+      "AKMyVYdElwk@3:45",
+      "AKMyVYdElwk@11:05"
+    ],
+    "ihc-m6-fc05": [
+      "AKMyVYdElwk@5:07"
+    ],
+    "ihc-m6-fc06": [],
+    "ihc-m6-fc07": [
+      "m8CTT12WcqA@1:43"
+    ],
+    "ihc-m6-fc08": [
+      "m8CTT12WcqA@3:33",
+      "m8CTT12WcqA@4:02"
+    ],
+    "ihc-m6-fc09": [
+      "m8CTT12WcqA@7:55",
+      "m8CTT12WcqA@10:44"
+    ],
+    "ihc-m6-fc10": [
+      "aE-Clak8MMY@1:20"
+    ],
+    "ihc-m6-fc11": [
+      "m8CTT12WcqA@7:15"
+    ],
+    "ihc-m6-fc12": [
+      "1w2u1qrUR3Y@0:47"
+    ],
+    "ihc-m6-fc13": [
+      "1w2u1qrUR3Y@1:10"
+    ],
+    "ihc-m6-fc14": [
+      "XqHahzkTZYg@0:46",
+      "XqHahzkTZYg@3:52"
+    ],
+    "ihc-m6-fc15": [
+      "XqHahzkTZYg@5:12",
+      "XqHahzkTZYg@5:36"
+    ],
+    "ihc-m6-fc16": [
+      "1w2u1qrUR3Y@3:35",
+      "1w2u1qrUR3Y@4:00"
+    ],
+    "ihc-m6-fc17": [
+      "GEUqYOZ3aW8@0:14"
+    ],
+    "ihc-m6-fc18": [],
+    "ihc-m6-fc19": [
+      "GEUqYOZ3aW8@1:15"
+    ],
+    "ihc-m6-fc20": [
+      "GEUqYOZ3aW8@2:36"
+    ],
+    "ihc-m6-fc21": [
+      "dxqmPCHWw4o@2:47",
+      "dxqmPCHWw4o@3:09"
+    ],
+    "ihc-m6-fc22": [
+      "dxqmPCHWw4o@6:22"
+    ],
+    "ihc-m6-fc23": [
+      "sRUthVPVJ-I@1:08",
+      "sRUthVPVJ-I@0:47"
+    ],
+    "ihc-m6-fc24": [
+      "sRUthVPVJ-I@3:11",
+      "EOcY3hPMQkk@1:12"
+    ],
+    "ihc-m6-fc25": [
+      "EOcY3hPMQkk@1:03"
+    ],
+    "ihc-m6-fc26": [
+      "EOcY3hPMQkk@1:38"
+    ],
+    "ihc-m6-fc27": [
+      "EOcY3hPMQkk@2:01"
+    ],
+    "ihc-m6-fc28": [
+      "EOcY3hPMQkk@2:33"
+    ],
+    "ihc-m6-fc29": [
+      "EOcY3hPMQkk@4:53",
+      "EOcY3hPMQkk@5:16"
+    ],
+    "ihc-m6-fc30": [
+      "wYrSRpy9rEs@4:54",
+      "wYrSRpy9rEs@5:03"
+    ],
+    "ihc-m6-fc31": [
+      "wYrSRpy9rEs@10:25"
+    ],
+    "ihc-m6-fc32": [
+      "wYrSRpy9rEs@8:07"
+    ],
+    "ihc-m6-fc33": [
+      "EOcY3hPMQkk@5:41",
+      "EOcY3hPMQkk@5:55"
+    ],
+    "ihc-m6-fc34": [
+      "72B5msdJv48@3:42",
+      "72B5msdJv48@3:50",
+      "72B5msdJv48@4:12"
+    ],
+    "ihc-m6-fc35": [
+      "f3IJjC7PXbM@2:26"
+    ],
+    "ihc-m6-fc36": [
+      "72B5msdJv48@2:07",
+      "72B5msdJv48@2:40"
+    ],
+    "ihc-m6-fc37": [
+      "72B5msdJv48@2:16",
+      "3xfagjg5iRA@0:54"
+    ],
+    "ihc-m6-fc38": [
+      "3xfagjg5iRA@1:24",
+      "3xfagjg5iRA@1:33"
+    ],
+    "ihc-m6-fc39": [
+      "72B5msdJv48@2:40"
+    ],
+    "ihc-m6-fc40": [
+      "3xfagjg5iRA@0:44",
+      "72B5msdJv48@3:27"
+    ],
+    "ihc-m6-fc41": [
+      "uSqrTV0TXUQ@1:47",
+      "3bTkEoILCC0@11:46"
+    ],
+    "ihc-m6-fc42": [
+      "uSqrTV0TXUQ@2:43",
+      "uSqrTV0TXUQ@4:07"
+    ],
+    "ihc-m6-fc43": [
+      "uSqrTV0TXUQ@3:25"
+    ],
+    "ihc-m6-fc44": [
+      "uSqrTV0TXUQ@1:06",
+      "uSqrTV0TXUQ@1:22"
+    ],
+    "ihc-m6-fc45": [
+      "A46bHZJj19o@2:03",
+      "A46bHZJj19o@2:10"
+    ],
+    "ihc-m6-fc46": [
+      "A46bHZJj19o@1:20"
+    ],
+    "ihc-m6-fc47": [
+      "A46bHZJj19o@6:26"
+    ],
+    "ihc-m6-fc48": [
+      "3bTkEoILCC0@7:37"
+    ],
+    "ihc-m6-fc49": [
+      "3bTkEoILCC0@12:10"
+    ],
+    "ihc-m6-fc50": [
+      "3bTkEoILCC0@9:42"
+    ],
+    "ihc-m6-fc51": [
+      "3bTkEoILCC0@3:22",
+      "3bTkEoILCC0@4:10"
+    ],
+    "ihc-m6-fc52": [
+      "A46bHZJj19o@4:57",
+      "A46bHZJj19o@5:20"
+    ],
+    "ihc-m6-fc53": [
+      "KIPuLa4wqGY@0:17"
+    ],
+    "ihc-m6-fc54": [
+      "KIPuLa4wqGY@0:32",
+      "KIPuLa4wqGY@0:47",
+      "KIPuLa4wqGY@4:19"
+    ],
+    "ihc-m6-fc55": [
+      "KIPuLa4wqGY@2:38"
+    ],
+    "ihc-m6-fc56": [],
+    "ihc-m6-fc57": [],
+    "ihc-m6-fc58": [
+      "bFIIHOI5QoE@0:40",
+      "bFIIHOI5QoE@0:48"
+    ],
+    "ihc-m6-fc59": [
+      "bFIIHOI5QoE@2:56"
+    ],
+    "ihc-m6-fc60": [
+      "3u-IYL4EoQ4@1:49"
+    ],
+    "ihc-m6-fc61": [
+      "3u-IYL4EoQ4@12:59"
+    ],
+    "ihc-m6-fc62": [
+      "3u-IYL4EoQ4@4:03",
+      "3u-IYL4EoQ4@4:25"
+    ],
+    "ihc-m6-fc63": [
+      "3u-IYL4EoQ4@9:35",
+      "3u-IYL4EoQ4@10:18"
+    ],
+    "ihc-m6-fc64": [
+      "3u-IYL4EoQ4@15:24",
+      "3u-IYL4EoQ4@15:46"
+    ],
+    "ihc-m6-fc65": [
+      "usCW-o4p86M@8:04"
+    ],
+    "ihc-m6-fc66": [
+      "3u-IYL4EoQ4@17:13",
+      "3u-IYL4EoQ4@17:39"
+    ]
+  },
+  "extras": {
+    "ihc-m6-q08": "A comparação com o Dockerfile é do site.",
+    "ihc-m6-q09": "A ligação com a fala é do site.",
+    "ihc-m6-q11": "O `text-wrap: balance` não está no vídeo.",
+    "ihc-m6-q12": "Os números 1,1 e 1,5 são do site.",
+    "ihc-m6-q17": "A ligação com o `ls -l` é do site.",
+    "ihc-m6-q18": "A comparação com a pausa na fala é do site.",
+    "ihc-m6-q21": "As fotos em negativo não aparecem no vídeo.",
+    "ihc-m6-q26": "O `ls -F` não está no vídeo.",
+    "ihc-m6-q27": "A heurística vem do módulo 5.",
+    "ihc-m6-q29": "O `:focus-visible` não está nos vídeos.",
+    "ihc-m6-q35": "A comparação com o Docker é do site.",
+    "ihc-m6-q36": "O significante vem do módulo 1.",
+    "ihc-m6-q38": "O caso da assinatura é do site.",
+    "ihc-m6-q43": "A saída pelo Pix é do site.",
+    "ihc-m6-q44": "O exemplo do terminal é do site.",
+    "ihc-m6-q45": "A ligação com o registro é do site.",
+    "ihc-m6-q48": "Os exemplos de tarefa são do site.",
+    "ihc-m6-q54": "A fidelidade do protótipo vem do módulo 2."
+  },
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Como criar hierarquia visual",
+        "by": "Nadine Fronza",
+        "youtube": "AKMyVYdElwk",
+        "length": "12:02",
+        "why": "Comece por este. Pause em 6:14: quatro níveis só com tons de cinza."
+      },
+      {
+        "week": 1,
+        "title": "Espaçamento em telas",
+        "by": "DH Correa",
+        "youtube": "m8CTT12WcqA",
+        "at": "1:12",
+        "length": "15:40",
+        "why": "Arruma um cadastro na sua frente. Vá a 5:12 e veja os grupos aparecerem."
+      },
+      {
+        "week": 1,
+        "title": "A malha de 8 pontos",
+        "by": "André Saad",
+        "youtube": "aE-Clak8MMY",
+        "length": "6:10",
+        "why": "O mesmo assunto com a base 8. Compare as duas formas de usar a malha."
+      },
+      {
+        "week": 2,
+        "title": "Hierarquia com letras",
+        "by": "Roger Bif",
+        "youtube": "1w2u1qrUR3Y",
+        "length": "7:57",
+        "why": "Comece por este. Mostra a mesma página com três escalas diferentes."
+      },
+      {
+        "week": 2,
+        "title": "Escala tipográfica",
+        "by": "Willian Matiola",
+        "youtube": "XqHahzkTZYg",
+        "length": "7:07",
+        "why": "Somar 8 ou multiplicar por 1,5? Veja em 5:12 onde a multiplicação exagera."
+      },
+      {
+        "week": 2,
+        "title": "Largura da linha",
+        "by": "Willian Matiola",
+        "youtube": "GEUqYOZ3aW8",
+        "length": "4:07",
+        "why": "Curto e direto. Depois, conte as letras de uma linha do seu site."
+      },
+      {
+        "week": 2,
+        "title": "As partes da letra",
+        "by": "Roger Bif",
+        "youtube": "dxqmPCHWw4o",
+        "at": "1:26",
+        "length": "6:51",
+        "why": "Para entender a altura do x e por que as linhas se batem."
+      },
+      {
+        "week": 3,
+        "title": "60, 30 e 10",
+        "by": "Chief of Design",
+        "youtube": "sRUthVPVJ-I",
+        "at": "1:08",
+        "length": "15:15",
+        "why": "Abre várias lojas e acha a cor de base, a de apoio e a de destaque. Tente antes dele."
+      },
+      {
+        "week": 3,
+        "title": "Contraste de cores",
+        "by": "Nadine Fronza",
+        "youtube": "wYrSRpy9rEs",
+        "length": "11:58",
+        "why": "Por que não depender só da cor. A ferramenta de teste aparece em 5:32."
+      },
+      {
+        "week": 3,
+        "title": "Sete erros de cor em telas",
+        "by": "Kole Jain, em inglês",
+        "youtube": "EOcY3hPMQkk",
+        "length": "7:18",
+        "why": "Uma tela ruim vira boa, um erro por vez. O modo escuro começa em 4:53."
+      },
+      {
+        "week": 4,
+        "title": "Botões: partes, estados e tipos",
+        "by": "Willian Matiola",
+        "youtube": "72B5msdJv48",
+        "length": "5:11",
+        "why": "Comece por este. A lista dos estados vai de 1:41 a 3:27."
+      },
+      {
+        "week": 4,
+        "title": "Botão principal e secundário em lojas",
+        "by": "Kacio",
+        "youtube": "f3IJjC7PXbM",
+        "length": "4:06",
+        "why": "Abre duas lojas e mostra qual botão chama e qual fica quieto."
+      },
+      {
+        "week": 4,
+        "title": "Estados do botão",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "3xfagjg5iRA",
+        "length": "3:00",
+        "why": "Curto. Explica por que o foco precisa de contorno, e não só de cor."
+      },
+      {
+        "week": 4,
+        "title": "Cinco regras para formulários",
+        "by": "Jonas Nunes",
+        "youtube": "uSqrTV0TXUQ",
+        "at": "0:58",
+        "length": "4:57",
+        "why": "Depois de ver, abra um formulário que você usa e conte os campos inúteis."
+      },
+      {
+        "week": 5,
+        "title": "Como escrever para telas",
+        "by": "Nadja Caldeira",
+        "youtube": "3bTkEoILCC0",
+        "length": "15:02",
+        "why": "Comece por este. O trecho sobre o texto do botão que apaga está em 3:22."
+      },
+      {
+        "week": 5,
+        "title": "Mensagens de erro na prática",
+        "by": "Planet UX",
+        "youtube": "A46bHZJj19o",
+        "at": "1:05",
+        "length": "7:34",
+        "why": "Quatro mensagens ruins viram boas. Pause antes de cada resposta e escreva a sua."
+      },
+      {
+        "week": 5,
+        "title": "Telas vazias",
+        "by": "Nick Babich, em inglês",
+        "youtube": "KIPuLa4wqGY",
+        "length": "5:04",
+        "why": "As partes de uma boa tela vazia. Os erros mais comuns começam em 2:11."
+      },
+      {
+        "week": 6,
+        "title": "Três telas refeitas",
+        "by": "DesignCourse, em inglês",
+        "youtube": "bFIIHOI5QoE",
+        "length": "6:14",
+        "why": "Pause em cada tela de antes e diga o que você mudaria. Tem pouca fala."
+      },
+      {
+        "week": 6,
+        "title": "Dicas para o teste de usabilidade",
+        "by": "Design Circuit",
+        "youtube": "3u-IYL4EoQ4",
+        "length": "21:31",
+        "why": "O preparo vai até 8:00. As dicas de como conduzir vêm logo depois."
+      },
+      {
+        "week": 6,
+        "title": "Testar pouco e sempre",
+        "by": "Carolina Leslie, iMasters",
+        "youtube": "usCW-o4p86M",
+        "at": "1:19",
+        "length": "8:29",
+        "why": "Por que cinco testes pequenos valem mais que um grande."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Espaçamento no CSS",
+        "by": "web.dev, do Google",
+        "url": "https://web.dev/learn/css/spacing?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "`margin`, `padding` e `gap`: qual usar em cada caso. Tem perguntas no fim."
+      },
+      {
+        "week": 1,
+        "kind": "documentação",
+        "title": "Espaçamento",
+        "by": "Design System do governo federal",
+        "url": "https://www.gov.br/ds/fundamentos-visuais/espacamento",
+        "open": "Abrir a página",
+        "why": "As duas escalas usadas nos sites do governo. Compare com a sua."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Hierarquia visual",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/",
+        "open": "Ler o artigo",
+        "why": "Traz o teste do olho apertado, que você vai usar no lab."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "7 dicas práticas de design",
+        "by": "Refactoring UI, em inglês",
+        "url": "https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886",
+        "open": "Ler o artigo",
+        "why": "Feito para quem programa. A primeira dica é a desta semana: cor e peso antes do tamanho."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Tipografia",
+        "by": "web.dev, do Google",
+        "url": "https://web.dev/learn/design/typography?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "O CSS de tudo o que você viu: tamanho que se adapta, `ch` e altura da linha."
+      },
+      {
+        "week": 2,
+        "kind": "documentação",
+        "title": "Tipografia",
+        "by": "Design System do governo federal",
+        "url": "https://www.gov.br/ds/fundamentos-visuais/tipografia",
+        "open": "Abrir a página",
+        "why": "Uma fonte só, vários pesos e uma escala. Procure a tabela de estilos."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Legibilidade, leitura e compreensão",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/legibility-readability-comprehension/",
+        "open": "Ler o artigo",
+        "why": "Três coisas diferentes: enxergar a letra, ler a frase e entender o texto."
+      },
+      {
+        "week": 2,
+        "kind": "documentação",
+        "title": "Typescale",
+        "by": "Ferramenta gratuita, em inglês",
+        "url": "https://typescale.com/",
+        "open": "Abrir a ferramenta",
+        "why": "Escolha a base e o multiplicador, veja a página mudar e copie o CSS."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Temas e modo escuro",
+        "by": "web.dev, do Google",
+        "url": "https://web.dev/learn/design/theming?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "Como oferecer um modo escuro com variáveis, sem inverter as cores."
+      },
+      {
+        "week": 3,
+        "kind": "documentação",
+        "title": "Variáveis no CSS",
+        "by": "MDN",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties",
+        "open": "Abrir a página",
+        "why": "Para dar nome ao papel da cor: `--fundo`, `--texto`, `--destaque`."
+      },
+      {
+        "week": 3,
+        "kind": "documentação",
+        "title": "Verificador de contraste",
+        "by": "Adobe, ferramenta gratuita",
+        "url": "https://color.adobe.com/br/create/color-contrast-analyzer",
+        "open": "Abrir a ferramenta",
+        "why": "Ponha a cor do texto e a do fundo. Ele diz se passa em letra normal e em letra grande."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Usar a cor para melhorar a tela",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/color-enhance-design/",
+        "open": "Ler o artigo",
+        "why": "Como montar uma paleta do zero, usar e testar."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "Fundamentos de formulários",
+        "by": "web.dev, do Google",
+        "url": "https://web.dev/learn/forms/design-basics?hl=pt-br",
+        "open": "Ler o artigo",
+        "why": "Rótulo, erro e ordem dos campos, com o HTML de cada caso."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "Botão",
+        "by": "Design System do governo federal",
+        "url": "https://www.gov.br/ds/components/button",
+        "open": "Abrir a página",
+        "why": "As partes, os tipos e os estados do botão dos sites do governo."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "Estados do botão",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/button-states-communicate-interaction/",
+        "open": "Ler o artigo",
+        "why": "Uma imagem para cada estado. Compare com os botões do seu projeto."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "O problema do texto dentro do campo",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/form-design-placeholders/",
+        "open": "Ler o artigo",
+        "why": "Sete motivos para não usar o placeholder no lugar do rótulo."
+      },
+      {
+        "week": 5,
+        "kind": "pdf",
+        "title": "Linguagem simples: como usar",
+        "by": "011.lab e Enap, 2020",
+        "url": "https://repositorio.enap.gov.br/handle/1/6181",
+        "open": "Abrir a página da apostila",
+        "why": "Apostila de um curso gratuito. O módulo II ensina a trocar um texto difícil por um claro."
+      },
+      {
+        "week": 5,
+        "kind": "artigo",
+        "title": "Regras para mensagens de erro",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/error-message-guidelines/",
+        "open": "Ler o artigo",
+        "why": "Onde pôr a mensagem, o que dizer e como poupar trabalho. Use como lista de conferência."
+      },
+      {
+        "week": 5,
+        "kind": "artigo",
+        "title": "Janelas de confirmação",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/confirmation-dialog/",
+        "open": "Ler o artigo",
+        "why": "Quando perguntar \"tem certeza?\" e quando não. Olhe os rótulos dos botões."
+      },
+      {
+        "week": 5,
+        "kind": "artigo",
+        "title": "Telas vazias em sistemas",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/empty-state-interface-design/",
+        "open": "Ler o artigo",
+        "why": "Três regras com exemplos de sistemas de trabalho."
+      },
+      {
+        "week": 6,
+        "kind": "documentação",
+        "title": "Modelos para o teste",
+        "by": "Miro",
+        "url": "https://miro.com/pt/modelos/usability-testing/",
+        "open": "Abrir a página",
+        "why": "Leia as três verificações: perguntas, gravidade do erro e o observador que fica quieto."
+      },
+      {
+        "week": 6,
+        "kind": "pdf",
+        "title": "Engenharia de usabilidade",
+        "by": "Clarindo Pádua, UFMG, 2012",
+        "url": "https://homepages.dcc.ufmg.br/~clarindo/arquivos/disciplinas/eu/material/referencias/apostila-usabilidade.pdf",
+        "open": "Abrir o PDF",
+        "why": "Apostila longa. Vá às páginas 141 a 143: roteiro de tarefas e teste-piloto."
+      },
+      {
+        "week": 6,
+        "kind": "artigo",
+        "title": "Como escrever as tarefas",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/task-scenarios-usability-testing/",
+        "open": "Ler o artigo",
+        "why": "Três regras, com exemplos ruins e bons. Use antes de escrever as suas."
+      },
+      {
+        "week": 6,
+        "kind": "artigo",
+        "title": "Perguntas que sugerem a resposta",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/leading-questions/",
+        "open": "Ler o artigo",
+        "why": "Curto. Mostra como trocar cada pergunta por uma aberta."
+      },
+      {
+        "week": 6,
+        "kind": "artigo",
+        "title": "Por que cinco pessoas bastam",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+        "open": "Ler o artigo",
+        "why": "A conta por trás dos testes pequenos. Olhe no gráfico o ponto de três pessoas."
+      }
+    ]
+  }
+}

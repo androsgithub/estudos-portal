@@ -1,4 +1,22 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: dados de quem usa",
+      "detail": "O que os números mostram, o que não mostram e o que a lei permite. Aula 6"
+    },
+    {
+      "title": "Semana 2: processos de design",
+      "detail": "Do sair programando ao design centrado em quem usa. Aula 7"
+    },
+    {
+      "title": "Semana 3: conhecer e rascunhar",
+      "detail": "Personas, entrevista, questionário e os primeiros protótipos. Aula 8"
+    },
+    {
+      "title": "Semana 4: do rascunho à página",
+      "detail": "Wireframe, protótipo que se clica e peças prontas. Aula 9"
+    }
+  ],
   "topics": [
     {
       "title": "Dados de uso",
@@ -25,7 +43,8 @@
           "text": "O servidor não fica sabendo. Uma tag na página registra.",
           "from": "6@5:13"
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Consentimento e LGPD",
@@ -49,7 +68,8 @@
           "title": "Sair da lista de e-mails",
           "text": "Deixar de aceitar precisa ser fácil também."
         }
-      ]
+      ],
+      "week": 1
     },
     {
       "title": "Modelos de processo",
@@ -75,7 +95,8 @@
           "text": "Sem processo e sem documentação, ninguém consegue dar manutenção.",
           "from": "7@5:22"
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Design centrado no humano",
@@ -99,7 +120,8 @@
           "title": "Testar, ajustar, testar",
           "text": "Cada rodada pequena sai mais barata que uma reforma no final."
         }
-      ]
+      ],
+      "week": 2
     },
     {
       "title": "Personas e cenários",
@@ -124,7 +146,8 @@
           "title": "Dona Lúcia, 67 anos",
           "text": "Usa óculos e tem medo de apagar tudo. Já dá para decidir letra maior e botão Desfazer."
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Perguntar e observar",
@@ -151,7 +174,8 @@
           "title": "\"Eu sempre leio tudo\"",
           "text": "É o que ela diz. Observando, você vê que ela pula o texto."
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Protótipos e fidelidade",
@@ -179,7 +203,8 @@
           "text": "Quadros em sequência mostram a tarefa do começo ao fim.",
           "from": "8@15:52"
         }
-      ]
+      ],
+      "week": 3
     },
     {
       "title": "Design conceitual e design físico",
@@ -203,7 +228,120 @@
           "title": "Tela bonita, fluxo errado",
           "text": "Acontece quando se começa pelo físico."
         }
-      ]
+      ],
+      "week": 3
+    },
+    {
+      "title": "Dado pessoal",
+      "icon": "lock",
+      "text": "É tudo o que **identifica uma pessoa** ou ajuda a chegar até ela. Vale na internet e no papel. Um número que não aponta para ninguém não é dado pessoal.",
+      "from": "6@16:10",
+      "examples": [
+        {
+          "title": "Ficha de papel na recepção",
+          "text": "A lei vale fora da internet também. A ficha não pode ficar à vista de todos.",
+          "from": "6@15:08"
+        },
+        {
+          "title": "Cookie que reconhece você",
+          "text": "O site sabe que é o mesmo navegador de ontem. Por isso precisa pedir.",
+          "from": "6@16:32"
+        },
+        {
+          "title": "Total de visitas do mês",
+          "text": "São 12 mil acessos e nenhum nome. Não aponta para ninguém."
+        },
+        {
+          "title": "CPF que ninguém precisava pedir",
+          "text": "Para mandar um boletim, basta o e-mail. O que não é pedido não vaza."
+        }
+      ],
+      "week": 1
+    },
+    {
+      "title": "Os três pilares de Shneiderman",
+      "icon": "layers",
+      "text": "Uma boa interface se apoia em três pilares: a **especificação** do visual e do texto, as **ferramentas** de protótipo e o **teste** com quem usa.",
+      "from": "7@21:15",
+      "examples": [
+        {
+          "title": "Guia de cores e palavras",
+          "text": "Todo mundo da equipe usa o mesmo azul e chama a mesma coisa pelo mesmo nome.",
+          "from": "7@21:31"
+        },
+        {
+          "title": "Protótipo para mostrar",
+          "text": "A pessoa clica e entende a ideia melhor do que lendo um documento.",
+          "from": "7@21:52"
+        },
+        {
+          "title": "Teste com quem usa",
+          "text": "É onde aparece o que o guia e o protótipo não mostram.",
+          "from": "7@22:12"
+        },
+        {
+          "title": "Banco com dois pés",
+          "text": "Guia bonito e protótipo lindo, sem teste. Cai na primeira pessoa que senta."
+        }
+      ],
+      "week": 2
+    },
+    {
+      "title": "Wireframe que se clica",
+      "icon": "workflow",
+      "text": "Ligando as caixas umas às outras, o desenho **simula a navegação**. Dá para ver se o caminho faz sentido **antes de escrever código**.",
+      "from": "9@11:30",
+      "examples": [
+        {
+          "title": "Comentário no lugar do desenho",
+          "text": "Uma caixa e a nota \"menu que abre\" bastam para a equipe entender.",
+          "from": "9@7:10"
+        },
+        {
+          "title": "Botão que leva à outra tela",
+          "text": "No Figma, você puxa uma linha do botão até a tela de destino.",
+          "from": "9@11:52"
+        },
+        {
+          "title": "Quadro do tamanho da tela",
+          "text": "A tela feita nas medidas do aparelho cabe certinho. A outra sobra.",
+          "from": "9@15:22"
+        },
+        {
+          "title": "Beco sem saída",
+          "text": "A pessoa entra em Ajuda e não tem como voltar. No protótipo, isso aparece em um clique."
+        }
+      ],
+      "week": 4
+    },
+    {
+      "title": "Peças prontas",
+      "icon": "boxes",
+      "text": "Um **framework** como o Bootstrap traz botões, menus e cartões prontos. Você copia, troca o conteúdo e a página já se ajusta ao celular.",
+      "from": "9@16:46",
+      "examples": [
+        {
+          "title": "Página crua e página com estilo",
+          "text": "Uma linha no começo do arquivo muda a letra e os espaços.",
+          "from": "9@20:20"
+        },
+        {
+          "title": "Menu que não abre",
+          "text": "Faltou colar o JavaScript. A setinha está lá e nada acontece.",
+          "from": "9@26:27"
+        },
+        {
+          "title": "Cartão copiado e adaptado",
+          "text": "Copie a peça, troque a foto e o texto. O alinhamento já vem certo.",
+          "from": "9@28:44"
+        },
+        {
+          "title": "Mesma página no celular",
+          "text": "Os dois cartões ficam lado a lado no monitor e um embaixo do outro no celular.",
+          "from": "9@18:11"
+        }
+      ],
+      "week": 4
     }
   ],
   "readings": [
@@ -245,8 +383,264 @@
           "from": "6@18:54"
         }
       ]
+    },
+    {
+      "title": "Documentação do Bootstrap",
+      "by": "Equipe do Bootstrap, em inglês",
+      "url": "https://getbootstrap.com/docs/",
+      "parts": [
+        {
+          "text": "Primeiros passos e componentes",
+          "from": "9@20:05"
+        }
+      ]
     }
   ],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "O que é a LGPD",
+        "by": "TecMundo",
+        "youtube": "oFRROvMVUWQ",
+        "length": "8:17",
+        "why": "Os direitos de quem usa e os deveres de quem guarda os dados."
+      },
+      {
+        "week": 1,
+        "title": "CAC e LTV",
+        "by": "Amure Pinho",
+        "youtube": "COyk9LSXk24",
+        "length": "3:05",
+        "why": "A conta feita em três minutos, com exemplo."
+      },
+      {
+        "week": 1,
+        "title": "As nove métricas do Google Analytics 4",
+        "by": "M2up",
+        "youtube": "QUZwnK-rwoc",
+        "length": "13:57",
+        "why": "Para cada métrica, pergunte: ela diz o que aconteceu ou por quê?"
+      },
+      {
+        "week": 2,
+        "title": "O processo centrado no usuário na prática",
+        "by": "Karine Drumond",
+        "youtube": "LckEQGQR-Ts",
+        "length": "9:49",
+        "why": "Mostra as etapas e um projeto real, a partir de 5:00."
+      },
+      {
+        "week": 2,
+        "title": "O modelo em espiral",
+        "by": "Tu quer saber mais?",
+        "youtube": "GCrxnZZCcYU",
+        "length": "8:50",
+        "why": "Dar voltas e olhar o risco em cada uma. Compare com a cascata."
+      },
+      {
+        "week": 2,
+        "title": "Cascata e ágil",
+        "by": "Carol Teixeira",
+        "youtube": "pn4TOy3B7II",
+        "length": "6:38",
+        "why": "Compara os dois com a construção de um carro."
+      },
+      {
+        "week": 3,
+        "title": "O que é uma persona",
+        "by": "UXNOW, Daniel Furtado",
+        "youtube": "kdUk7DZS6aQ",
+        "length": "9:17",
+        "why": "A diferença entre uma persona e \"pessoas de 18 a 35 anos\"."
+      },
+      {
+        "week": 3,
+        "title": "Pesquisa com usuários",
+        "by": "Professor Chico Escobar",
+        "youtube": "ujl3ruPA46s",
+        "length": "8:41",
+        "why": "Os cinco passos para fazer boas perguntas começam em 4:00."
+      },
+      {
+        "week": 3,
+        "title": "Como fazer um storyboard",
+        "by": "Nielsen Norman Group, em inglês",
+        "youtube": "bNh54LNUtv8",
+        "length": "2:30",
+        "why": "As partes de um storyboard. Depois, desenhe um de três quadros."
+      },
+      {
+        "week": 4,
+        "title": "O que é um wireframe",
+        "by": "UXNOW, Daniel Furtado",
+        "youtube": "INPlcg_BsGc",
+        "length": "11:08",
+        "why": "Por que rabiscar no papel é o jeito mais barato de errar cedo."
+      },
+      {
+        "week": 4,
+        "title": "Protótipo que se clica no Figma",
+        "by": "Doug Lazarini",
+        "youtube": "MKDpqjxe1Rw",
+        "length": "29:47",
+        "why": "Faça junto. Os dez primeiros minutos já dão um protótipo com voltar e avançar."
+      },
+      {
+        "week": 4,
+        "title": "O grid do Bootstrap",
+        "by": "Professor Miltin",
+        "youtube": "mc7UK3pW06U",
+        "length": "9:22",
+        "why": "As doze colunas, com tela e código lado a lado."
+      },
+      {
+        "week": 4,
+        "title": "Bootstrap em 24 minutos",
+        "by": "Hashtag Programação",
+        "youtube": "maoHDmRu3z4",
+        "length": "24:27",
+        "why": "Usa peças prontas e fala das desvantagens em 22:10."
+      }
+    ],
+    "books": [
+      {
+        "week": 1,
+        "kind": "pdf",
+        "title": "Fascículo Proteção de Dados",
+        "by": "CERT.br e parceiros",
+        "url": "https://cartilha.cert.br/fasciculos/protecao-de-dados/fasciculo-protecao-de-dados.pdf",
+        "open": "Abrir o PDF",
+        "why": "Desenhos e frases curtas. A parte da lei e dos seus direitos começa na página 18."
+      },
+      {
+        "week": 1,
+        "kind": "documentação",
+        "title": "Taxas de engajamento e de rejeição",
+        "by": "Ajuda do Google Analytics",
+        "url": "https://support.google.com/analytics/answer/12195621?hl=pt-BR",
+        "open": "Abrir a página",
+        "why": "O significado exato de cada número, com um exemplo."
+      },
+      {
+        "week": 1,
+        "kind": "artigo",
+        "title": "Custo de aquisição de clientes",
+        "by": "Analog",
+        "url": "https://analoghq.ai/blog/br/custo-de-aquisicao-de-clientes/",
+        "open": "Ler o artigo",
+        "why": "O que entra na conta do CAC e como comparar com o LTV."
+      },
+      {
+        "week": 2,
+        "kind": "pdf",
+        "title": "O processo de design de IHC",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_11_Design.pdf",
+        "open": "Abrir o PDF",
+        "why": "Os princípios do design centrado no ser humano estão na página 22."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "O duplo diamante",
+        "by": "Design Council, em inglês",
+        "url": "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+        "open": "Ler o artigo",
+        "why": "A explicação de quem criou o desenho. Leia as quatro fases."
+      },
+      {
+        "week": 2,
+        "kind": "artigo",
+        "title": "Design iterativo",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/iterative-design/",
+        "open": "Ler o artigo",
+        "why": "Traz casos com números: quanto cada nova versão melhorou."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "O desenho da pesquisa",
+        "by": "Enap, 2020",
+        "url": "https://repositorio.enap.gov.br/bitstream/1/5325/2/M%c3%b3dulo%202%20-%20O%20Desenho%20da%20Pesquisa.pdf",
+        "open": "Abrir o PDF",
+        "why": "O roteiro de entrevista e o questionário estão nas páginas 24 a 27."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Consolidação dos achados",
+        "by": "Enap, 2020",
+        "url": "https://repositorio.enap.gov.br/bitstream/1/5325/4/M%c3%b3dulo%204%20-%20Consolida%c3%a7%c3%a3o%20dos%20achados.pdf",
+        "open": "Abrir o PDF",
+        "why": "Como juntar o que você ouviu em personas (página 7) e jornada (páginas 8 a 10)."
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Pesquisa com usuários",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_05_pesquisa_usuarios.pdf",
+        "open": "Abrir o PDF",
+        "why": "Compare as perguntas de questionário das páginas 43 a 46. Qual você responderia sem dúvida?"
+      },
+      {
+        "week": 3,
+        "kind": "pdf",
+        "title": "Usuários e personas",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_12_usuarios_personas.pdf",
+        "open": "Abrir o PDF",
+        "why": "Um exemplo completo de persona, na página 9."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "Storyboards ajudam a ver a ideia",
+        "by": "Nielsen Norman Group, em inglês",
+        "url": "https://www.nngroup.com/articles/storyboards-visualize-ideas/",
+        "open": "Ler o artigo",
+        "why": "Exemplos prontos e o que cada quadro precisa ter."
+      },
+      {
+        "week": 4,
+        "kind": "pdf",
+        "title": "Da interação para a interface",
+        "by": "Alberto Raposo, PUC-Rio, 2018",
+        "url": "https://web.tecgraf.puc-rio.br/~abraposo/inf1403/INF1403_15_design_interface.pdf",
+        "open": "Abrir o PDF",
+        "why": "Wireframe, protótipo e mockup na página 23. Como esboçar sem saber desenhar, da 32 à 46."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "Guia de prototipagem",
+        "by": "Figma",
+        "url": "https://help.figma.com/hc/pt-br/articles/360040314193-Guia-de-prototipagem-no-Figma",
+        "open": "Abrir a página",
+        "why": "Para consultar enquanto liga as telas."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "O que é um wireframe",
+        "by": "Balsamiq, em inglês",
+        "url": "https://balsamiq.com/blog/what-are-wireframes/",
+        "open": "Ler o artigo",
+        "why": "Cinco passos e exemplos de cadastro, painel e página inicial."
+      },
+      {
+        "week": 4,
+        "kind": "artigo",
+        "title": "Protótipo de papel",
+        "by": "Jakob Nielsen, em inglês",
+        "url": "https://www.nngroup.com/articles/paper-prototyping/",
+        "open": "Ler o artigo",
+        "why": "Por que testar antes de escrever código custa tão menos."
+      }
+    ]
+  },
   "sources": {
     "ihc-m2-q01": [
       "6@5:13"
@@ -350,6 +744,166 @@
     ],
     "ihc-m2-fc19": [
       "8@11:47"
+    ],
+    "ihc-m2-q14": [
+      "6@4:35"
+    ],
+    "ihc-m2-q15": [
+      "6@7:35"
+    ],
+    "ihc-m2-q16": [
+      "6@16:10"
+    ],
+    "ihc-m2-q17": [
+      "6@15:08"
+    ],
+    "ihc-m2-q18": [
+      "6@5:13"
+    ],
+    "ihc-m2-q19": [
+      "6@17:40",
+      "5@8:25"
+    ],
+    "ihc-m2-q20": [
+      "7@5:03"
+    ],
+    "ihc-m2-q21": [
+      "7@7:57"
+    ],
+    "ihc-m2-q22": [
+      "7@16:11"
+    ],
+    "ihc-m2-q23": [
+      "7@15:06"
+    ],
+    "ihc-m2-q24": [
+      "7@16:31"
+    ],
+    "ihc-m2-q25": [
+      "7@12:37"
+    ],
+    "ihc-m2-q26": [
+      "7@21:15"
+    ],
+    "ihc-m2-q27": [
+      "8@7:32"
+    ],
+    "ihc-m2-q28": [
+      "8@6:50"
+    ],
+    "ihc-m2-q29": [
+      "8@2:12"
+    ],
+    "ihc-m2-q30": [
+      "9@7:10"
+    ],
+    "ihc-m2-q31": [
+      "9@5:45",
+      "9@8:15"
+    ],
+    "ihc-m2-q32": [
+      "9@11:30"
+    ],
+    "ihc-m2-q33": [
+      "9@3:59",
+      "9@15:00"
+    ],
+    "ihc-m2-q34": [
+      "9@20:20"
+    ],
+    "ihc-m2-q35": [
+      "9@16:03"
+    ],
+    "ihc-m2-q36": [
+      "9@8:15",
+      "5@4:03"
+    ],
+    "ihc-m2-fc20": [
+      "6@2:06"
+    ],
+    "ihc-m2-fc21": [
+      "6@7:00"
+    ],
+    "ihc-m2-fc22": [
+      "6@16:10"
+    ],
+    "ihc-m2-fc23": [
+      "6@17:13"
+    ],
+    "ihc-m2-fc24": [
+      "6@15:28"
+    ],
+    "ihc-m2-fc25": [
+      "7@3:16"
+    ],
+    "ihc-m2-fc26": [
+      "7@2:31"
+    ],
+    "ihc-m2-fc27": [
+      "7@3:58",
+      "7@15:57"
+    ],
+    "ihc-m2-fc28": [
+      "7@12:37"
+    ],
+    "ihc-m2-fc29": [
+      "7@16:11"
+    ],
+    "ihc-m2-fc30": [
+      "7@5:03"
+    ],
+    "ihc-m2-fc31": [
+      "8@2:12"
+    ],
+    "ihc-m2-fc32": [
+      "8@7:32"
+    ],
+    "ihc-m2-fc33": [
+      "8@13:11"
+    ],
+    "ihc-m2-fc34": [
+      "8@13:50"
+    ],
+    "ihc-m2-fc35": [
+      "9@5:16"
+    ],
+    "ihc-m2-fc36": [
+      "9@3:59"
+    ],
+    "ihc-m2-fc37": [
+      "9@4:42"
+    ],
+    "ihc-m2-fc38": [
+      "9@7:10"
+    ],
+    "ihc-m2-fc39": [
+      "9@11:30"
+    ],
+    "ihc-m2-fc40": [
+      "9@16:46"
+    ],
+    "ihc-m2-fc41": [
+      "9@20:05",
+      "9@26:05"
+    ],
+    "ihc-m2-fc42": [
+      "9@17:27"
+    ],
+    "ihc-m2-fc43": [
+      "9@18:11"
+    ],
+    "ihc-m2-fc44": [
+      "9@0:23"
     ]
+  },
+  "extras": {
+    "ihc-m2-q18": "Os comandos do Linux são complemento.",
+    "ihc-m2-q19": "A aula 6 pede ação afirmativa e opção de rejeitar. A comparação do tamanho dos botões é complemento.",
+    "ihc-m2-q20": "A parte do Docker é complemento.",
+    "ihc-m2-q25": "A comparação com Eloquência é complemento.",
+    "ihc-m2-q27": "A frase do questionário é um exemplo criado. A aula fala do cuidado com a ambiguidade.",
+    "ihc-m2-q35": "A parte do Docker é complemento.",
+    "ihc-m2-q36": "A aula 9 monta o carrossel. O problema do prazo é complemento.",
+    "ihc-m2-fc43": "A aula diz que o site feito com Bootstrap fica responsivo. A definição é complemento."
   }
 }
