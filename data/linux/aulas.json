@@ -1,0 +1,8 @@
+{
+  "origin": "Daniel Bergholz, Curso de Terminal Linux",
+  "playlist": "https://www.youtube.com/playlist?list=PLbV6TI03ZWYXXwbP2TNTbviUaFh6YqqVt",
+  "lessons": [
+    { "n": 1, "title": "O que é o terminal", "youtube": "BKRi5K4Ouuo", "length": "16:22", "passages": { "2:30": "Terminal e interface gráfica" } },
+    { "n": 3, "title": "Ler o manual", "youtube": "a6FwSg0hVnM", "length": "50:16", "passages": { "3:00": "O comando man", "8:30": "Forma curta e forma completa", "9:30": "Arquivos escondidos", "18:30": "Colchetes no manual", "34:30": "Argumentos obrigatórios" } }
+  ]
+}

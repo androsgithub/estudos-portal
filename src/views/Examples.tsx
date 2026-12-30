@@ -6,6 +6,7 @@ import type { Module } from '@/lib/content'
 import { ButtonLink } from '@/ui/bits'
 import { ExampleArt } from '@/ui/ExampleArt'
 import { ModulePage, TopicIcon } from '@/ui/ModulePage'
+import { Line } from '@/ui/Rich'
 import { LessonLink } from '@/ui/Source'
 
 /** Um exemplo por página. No endereço, "6-2" é o segundo exemplo do assunto 6. */
@@ -26,7 +27,7 @@ export function Examples({ module: m }: { module: Module }) {
       {/* A folga à direita deixa "Próximo" longe do botão flutuante. */}
       <div className="flex flex-1 gap-9 md:pr-10 @min-[1800px]:gap-14">
         <nav aria-label="Exemplos por assunto" className="sticky top-18 -ml-2.5 hidden w-68 flex-none flex-col gap-0.5 self-start overflow-y-auto text-[0.9375rem] @2xl:flex max-h-[calc(100dvh-6rem)]">
-          {m.topics.map((t, k) => (
+          {m.topics.map((t, k) => t.examples.length > 0 && (
             <div key={t.title}>
               <Link to={first(k)} aria-expanded={k === e.topic} className={`flex min-h-11 items-center gap-2.5 rounded-md pointer-fine:min-h-10 px-2.5 py-1 leading-tight hover:bg-panel ${k === e.topic ? 'font-semibold' : 'text-mute'}`}><TopicIcon name={t.icon} className="" />{t.title}</Link>
               {k === e.topic && (
@@ -44,12 +45,12 @@ export function Examples({ module: m }: { module: Module }) {
           <Select value={String(e.topic)} onValueChange={(v) => navigate(first(Number(v)))}>
             <SelectTrigger aria-label="Assunto" className="w-full @2xl:hidden"><SelectValue /></SelectTrigger>
             <SelectContent position="popper">
-              {m.topics.map((t, k) => <SelectItem key={t.title} value={String(k)}><TopicIcon name={t.icon} />{t.title}</SelectItem>)}
+              {m.topics.map((t, k) => t.examples.length > 0 && <SelectItem key={t.title} value={String(k)}><TopicIcon name={t.icon} />{t.title}</SelectItem>)}
             </SelectContent>
           </Select>
           <div>
             <h2 className="text-[1.25rem] leading-tight font-semibold md:text-2xl">{e.title}</h2>
-            <p className="mt-1 text-ink2 md:mt-1.5 md:text-[1.0625rem]">{e.text}</p>
+            <p className="mt-1 text-ink2 md:mt-1.5 md:text-[1.0625rem]"><Line text={e.text} /></p>
             {e.from && <div className="mt-3"><LessonLink module={m} from={e.from} name={e.title} /></div>}
           </div>
           <Suspense fallback={<div className="aspect-3/2 rounded-lg border border-line" />}>

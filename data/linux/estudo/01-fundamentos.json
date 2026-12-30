@@ -1,7 +1,7 @@
 {
   "topics": [
-    {"icon": "terminal", "title": "1. Terminal, shell e ajuda", "text": "**O terminal e o shell são a mesma coisa?** Em cada etapa, responda com as suas palavras antes de estudar e compare depois. Comandos: `whoami`, `echo`, `man` e `--help`.", "examples": []},
-    {"icon": "folder-tree", "title": "2. Pastas e caminhos", "text": "**Por que `cd docs` às vezes funciona e às vezes não?** Comandos: `pwd`, `ls` e `cd`.", "examples": []},
+    {"icon": "terminal", "title": "1. Terminal, shell e ajuda", "text": "O **terminal** mostra o texto e recebe o teclado. O **shell**, como o bash, lê o comando e o executa. O `type` diz se um comando é embutido no shell (ajuda no `help`) ou um programa (ajuda no `man`).", "examples": [{"title": "Uma janela, dois shells", "text": "A janela é a mesma nas duas vezes. O que muda é o programa que lê o comando: primeiro o PowerShell, depois o bash."}, {"title": "Um shell dentro do outro", "text": "O PowerShell iniciou o bash. O `exit` encerra o de dentro, e o de fora volta a responder."}, {"title": "O que o ls não mostra", "text": "Nomes que começam com ponto são ocultos. Eles só aparecem com `ls -a`.", "from": "3@9:30"}, {"title": "Qual ajuda abrir", "text": "Pergunte primeiro ao `type`. Se o comando é embutido no bash, use `help`. Se é um programa, use `man`."}]},
+    {"icon": "folder-tree", "title": "2. Pastas e caminhos", "text": "**Por que `cd docs` às vezes funciona e às vezes não?** Nesta etapa e nas próximas, responda com as suas palavras antes de estudar. Comandos: `pwd`, `ls` e `cd`.", "examples": []},
     {"icon": "files", "title": "3. Arquivos", "text": "**Qual destes comandos renomeia um arquivo, e por que é ele?** Comandos: `mkdir`, `touch`, `cp`, `mv`, `rm`, `cat` e `less`.", "examples": []},
     {"icon": "lock", "title": "4. Usuários e permissões", "text": "**O que muda entre poder ler uma pasta e poder entrar nela?** Comandos: `ls -l`, `chmod`, `chown` e `sudo`. O vídeo da aba Estudar já responde: veja só depois de tentar.", "examples": []},
     {"icon": "workflow", "title": "5. Redirecionamento e pipes", "text": "**O que passa de um comando para o outro dentro do `|`?** Comandos: `>`, `>>`, `|`, `grep`, `sort` e `wc`.", "examples": []},
@@ -9,7 +9,32 @@
     {"icon": "package", "title": "7. Pacotes", "text": "**De onde vem um programa instalado com `apt`, e por que confiar nele?** Comando: `apt`.", "examples": []}
   ],
   "readings": [],
-  "sources": {},
+  "sources": {
+    "linux-m1-q01": [],
+    "linux-m1-q02": [],
+    "linux-m1-q03": ["3@18:30", "3@34:30"],
+    "linux-m1-q04": [],
+    "linux-m1-q05": [],
+    "linux-m1-q06": ["3@9:30"],
+    "linux-m1-q07": [],
+    "linux-m1-q08": [],
+    "linux-m1-q09": ["1@2:30"],
+    "linux-m1-fc01": [],
+    "linux-m1-fc02": [],
+    "linux-m1-fc03": [],
+    "linux-m1-fc04": [],
+    "linux-m1-fc05": [],
+    "linux-m1-fc06": [],
+    "linux-m1-fc07": ["3@3:00"],
+    "linux-m1-fc08": [],
+    "linux-m1-fc09": ["3@18:30"],
+    "linux-m1-fc10": ["3@8:30"],
+    "linux-m1-fc11": ["3@9:30"],
+    "linux-m1-fc12": []
+  },
+  "extras": {
+    "linux-m1-q09": "A aula compara o terminal com a interface gráfica. A heurística vem do módulo de avaliação de IHC."
+  },
   "shelf": {
     "videos": [
       {"title": "Aula 1: o que é o terminal", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "BKRi5K4Ouuo", "length": "16:22", "why": "**Etapa 1.** Comece por esta."},

@@ -18,7 +18,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 
 - `data/catalog.json`: matérias, módulos, capas, cor de cada módulo (o fundo da capa) e vídeos.
 - `data/<materia>/<modulo>.json`: questões e cartões. Sem este arquivo e sem treino, o módulo mostra só a trilha (os `topics`) e os materiais. **Não mude os `id`:** o progresso salvo depende deles.
-- `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome).
+- `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome). Em matéria com `shelf`, só as aulas citadas em `sources` ou nos exemplos, sem `lessons` no catálogo.
 - `data/<materia>/estudo/<modulo>.json`: `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada nas aulas), `shelf` (vídeos e livros de outras pessoas, em matéria sem aulas; página de livro só entra se a licença permitir; `open` troca o texto do link quando a leitura não é um PDF) e `sources` (de qual trecho saiu cada questão e cartão).
 - `data/<materia>/treino/<modulo>.json`: treino em voz alta, para módulo sem questões e cartões. `kinds` são os tipos de desvio: **não mude a ordem,** as contagens salvas dependem dela. Cada parte tem os `minutes` da gravação, as frases `[o que dizer, o que conferir]` do seu `kind`, a instrução delas em `say` e, se precisar, o `limit` de desvios por minuto para passar (sem ele, 1); o diagnóstico tem `talks`, as falas para gravar. Matéria sem aulas não tem `aulas.json`, e os módulos dela não têm `lessons` no catálogo.
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.

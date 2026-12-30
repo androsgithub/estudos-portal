@@ -1,0 +1,269 @@
+{
+  "moduleKey": "linux/01-fundamentos",
+  "subject": "Linux",
+  "code": "LNX-01",
+  "title": "Fundamentos do Linux",
+  "questions": [
+    {
+      "id": "linux-m1-q01",
+      "code": "LNX-101",
+      "category": "Conceitual",
+      "concept": "Terminal e shell",
+      "interleaving": false,
+      "question": "Na mesma janela, você saiu do Ubuntu com `exit` e o PowerShell voltou a responder. O que explica a janela ter continuado aberta?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "PS C:\\> wsl -d Ubuntu\nana@pc:~$ exit\nlogout\nPS C:\\>"
+      },
+      "options": [
+        "O bash e o PowerShell são duas partes de um mesmo shell, e só uma delas foi encerrada ali.",
+        "O `exit` encerra apenas a conexão de rede, e o bash segue aberto no computador remoto.",
+        "O terminal é um programa e o shell é outro, e só o shell de dentro foi encerrado ali.",
+        "O terminal reabre sozinho o shell anterior sempre que o shell atual dele é encerrado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O **terminal** é a janela: mostra o texto e recebe o teclado. O **shell** é o programa que lê os comandos. O `exit` encerrou só o bash, e o PowerShell, que o tinha iniciado, voltou a responder. Não há rede nem SSH no caminho: o WSL roda no próprio PC."
+    },
+    {
+      "id": "linux-m1-q02",
+      "code": "LNX-102",
+      "category": "Aplicacao",
+      "concept": "Ajuda no terminal",
+      "interleaving": false,
+      "question": "Você nunca usou o `pushd` e quer saber o que ele faz. Pela resposta abaixo, qual comando mostra a explicação dele?",
+      "visual": {
+        "type": "code",
+        "title": "Resposta do bash",
+        "lang": "bash",
+        "code": "$ type pushd\npushd is a shell builtin"
+      },
+      "options": [
+        "`help pushd`",
+        "`man pushd`",
+        "`whoami pushd`",
+        "`echo pushd`"
+      ],
+      "answerIndex": 0,
+      "explanation": "*Builtin* quer dizer embutido: o `pushd` faz parte do bash, então a explicação está na ajuda do próprio bash, com `help`. No seu Ubuntu, `man pushd` responde que não há manual com esse nome."
+    },
+    {
+      "id": "linux-m1-q03",
+      "code": "LNX-103",
+      "category": "Aplicacao",
+      "concept": "Leitura do manual",
+      "interleaving": false,
+      "question": "Este é o resumo de uso no manual do `mkdir`, que cria pastas. O que você é obrigado a escrever depois do nome do comando?",
+      "visual": {
+        "type": "code",
+        "title": "Trecho do manual",
+        "lang": "bash",
+        "code": "SYNOPSIS\n       mkdir [OPTION]... DIRECTORY..."
+      },
+      "options": [
+        "Nada; tanto a opção como a pasta são livres.",
+        "Pelo menos uma pasta; a opção é dispensável.",
+        "Pelo menos uma opção; a pasta é dispensável.",
+        "Uma opção e uma pasta, sempre nessa ordem."
+      ],
+      "answerIndex": 1,
+      "explanation": "O que está entre **colchetes** é opcional, e `DIRECTORY` está fora deles. As **reticências** dizem que dá para repetir: `mkdir fotos videos` cria duas pastas de uma vez."
+    },
+    {
+      "id": "linux-m1-q04",
+      "code": "LNX-104",
+      "category": "Conceitual",
+      "concept": "Terminal e shell",
+      "interleaving": false,
+      "question": "Você digita `ls -a` e aperta Enter. Marque **todas** as tarefas que são do shell, e não do terminal.",
+      "type": "multi",
+      "options": [
+        "Separar o nome do comando do que vem depois dele",
+        "Escolher a fonte e as cores das letras na janela",
+        "Iniciar o programa pedido e esperar que ele termine",
+        "Rolar o texto para cima quando a janela fica cheia",
+        "Lembrar em que pasta você está entre dois comandos"
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "O shell **entende e executa**: separa a linha, inicia o `ls`, espera o fim e guarda a pasta atual. Fonte e rolagem são da janela, ou seja, do **terminal**. As cores dos nomes são pedidas pelo `ls`, mas quem desenha é o terminal."
+    },
+    {
+      "id": "linux-m1-q05",
+      "code": "LNX-105",
+      "category": "Conceitual",
+      "concept": "Comando embutido no shell",
+      "interleaving": false,
+      "question": "Imagine que o `cd` fosse um programa separado, como o `ls`. O que aconteceria depois de digitar `cd docs`?",
+      "options": [
+        "Você iria para docs e voltaria ao ponto inicial só depois do `exit`.",
+        "Você iria para docs, mas o shell perderia o histórico de comandos.",
+        "Você receberia um erro, pois programas não podem mudar de pasta.",
+        "Você continuaria na mesma pasta, como se nada tivesse acontecido."
+      ],
+      "answerIndex": 3,
+      "explanation": "Cada programa tem a **sua própria pasta atual**. O `cd` separado mudaria a dele e se encerraria em seguida, sem mexer na do shell. Por isso o `cd` precisa ser embutido: só o próprio shell muda a pasta do shell.",
+      "explanationVisual": {
+        "type": "code",
+        "title": "Imitando um cd separado",
+        "lang": "bash",
+        "code": "$ pwd\n/home/ana\n$ bash -c 'cd / ; pwd'\n/\n$ pwd\n/home/ana"
+      }
+    },
+    {
+      "id": "linux-m1-q06",
+      "code": "LNX-106",
+      "category": "Aplicacao",
+      "concept": "Arquivos ocultos",
+      "interleaving": false,
+      "question": "Você baixou um projeto que tem um arquivo `.env`. O `ls` não mostra esse arquivo, mas `cat .env` mostra o conteúdo dele. Por quê?",
+      "options": [
+        "O arquivo é de outro usuário, e o `ls` só mostra os do usuário atual.",
+        "O arquivo não tem extensão, e o `ls` só mostra os que têm uma.",
+        "O nome começa com ponto, e o `ls` só mostra esses com a opção `-a`.",
+        "O arquivo foi alterado há pouco, e o `ls` só mostra os já salvos."
+      ],
+      "answerIndex": 2,
+      "explanation": "No Linux, um arquivo é oculto quando o **nome começa com ponto**. Ele está lá e funciona normalmente; o `ls` só deixa de listar. Com `ls -a` ou `ls --all`, aparece."
+    },
+    {
+      "id": "linux-m1-q07",
+      "code": "LNX-107",
+      "category": "Conceitual",
+      "concept": "Ajuda no terminal",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre a ajuda no terminal e a relação entre elas:",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "Um comando pode funcionar normalmente no bash e, mesmo assim, o `man` não ter uma página sobre ele.",
+        "second": "Alguns comandos fazem parte do próprio bash, em vez de serem programas separados."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O `man` mostra páginas instaladas no sistema. Os comandos embutidos vêm dentro do bash e, em geral, não têm página própria: a ajuda deles está no `help`. Foi por isso que `man cd` abriu a página de outra linguagem, o Tcl."
+    },
+    {
+      "id": "linux-m1-q08",
+      "code": "LNX-108",
+      "category": "Interleaving",
+      "concept": "Golfos da Execucao e Avaliacao",
+      "interleaving": true,
+      "question": "Uma pessoa iniciante digita o comando abaixo, não vê nenhuma mensagem e repete, achando que falhou. Qual conceito de IHC descreve essa dificuldade?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "ana@pc:~$ cd /\nana@pc:/$ cd /\nana@pc:/$"
+      },
+      "options": [
+        "Golfo da execução: é difícil descobrir qual ação fazer.",
+        "Golfo da avaliação: é difícil perceber o que aconteceu.",
+        "Falta de affordance: a ação desejada não é possível ali.",
+        "Carga extrínseca: há informação demais na tela de uma vez."
+      ],
+      "answerIndex": 1,
+      "explanation": "A ação deu certo, mas o sistema quase não contou: só o `~` virou `/`. Entender o que aconteceu é o **golfo da avaliação**. O da execução vem antes, quando a pessoa não sabe o que digitar."
+    },
+    {
+      "id": "linux-m1-q09",
+      "code": "LNX-109",
+      "category": "Interleaving",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": true,
+      "question": "No gerenciador de arquivos, Copiar e Colar aparecem no menu. No terminal, é preciso saber que o comando se chama `cp`. Qual heurística de Nielsen o terminal atende pior nesse caso?",
+      "options": [
+        "Reconhecer em vez de lembrar",
+        "Prevenir erros do usuário",
+        "Dar controle e liberdade",
+        "Manter consistência e padrões"
+      ],
+      "answerIndex": 0,
+      "explanation": "O menu deixa a opção à vista, e basta **reconhecer**. O terminal pede que você **lembre** o nome. O `man` e o `--help` ajudam, mas só depois que você já sabe qual comando procurar."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "linux-m1-fc01",
+      "front": "O que o **terminal** faz?",
+      "back": "Mostra o texto na tela e recebe o que você digita. É a janela, como o Windows Terminal.",
+      "tag": "Terminal e shell"
+    },
+    {
+      "id": "linux-m1-fc02",
+      "front": "O que o **shell** faz?",
+      "back": "Lê o comando que você digitou e o executa. Exemplos: bash, PowerShell e cmd.",
+      "tag": "Terminal e shell"
+    },
+    {
+      "id": "linux-m1-fc03",
+      "front": "Você digita `bash` dentro do PowerShell. **Quem** inicia o bash?",
+      "back": "O PowerShell. Um shell pode iniciar outro, e o `exit` encerra o de dentro e devolve você ao de fora.",
+      "tag": "Terminal e shell"
+    },
+    {
+      "id": "linux-m1-fc04",
+      "front": "O WSL usa **SSH** para abrir o Ubuntu?",
+      "back": "Não. O Ubuntu roda no seu próprio PC. O SSH conecta a outro computador, pela rede.",
+      "tag": "Terminal e shell"
+    },
+    {
+      "id": "linux-m1-fc05",
+      "front": "Como saber se um comando é embutido no bash ou um programa separado?",
+      "back": "Com `type` e o nome dele. Exemplo: `type cd`.",
+      "tag": "Ajuda"
+    },
+    {
+      "id": "linux-m1-fc06",
+      "front": "Onde ver a ajuda de um comando **embutido** no bash?",
+      "back": "No `help`. Exemplo: `help cd`.",
+      "tag": "Ajuda"
+    },
+    {
+      "id": "linux-m1-fc07",
+      "front": "Onde ver a ajuda de um **programa separado**, como o `ls`?",
+      "back": "No manual, com `man ls`, ou no resumo, com `ls --help`.",
+      "tag": "Ajuda"
+    },
+    {
+      "id": "linux-m1-fc08",
+      "front": "Dentro do `man`, como procurar uma palavra e como sair?",
+      "back": "`/palavra` procura, `n` vai para o próximo resultado e `q` sai.",
+      "tag": "Ajuda"
+    },
+    {
+      "id": "linux-m1-fc09",
+      "front": "No manual, o que querem dizer os **colchetes** em `ls [OPTION]... [FILE]...`?",
+      "back": "Que aquela parte é opcional. Por isso o `ls` funciona sozinho.",
+      "tag": "Ajuda"
+    },
+    {
+      "id": "linux-m1-fc10",
+      "front": "Qual é a diferença entre `ls -a` e `ls --all`?",
+      "back": "Nenhuma no resultado: `-a` é a forma curta e `--all`, a completa.",
+      "tag": "Opções"
+    },
+    {
+      "id": "linux-m1-fc11",
+      "front": "O que torna um arquivo **oculto** no Linux?",
+      "back": "O nome começar com ponto, como `.bashrc`.",
+      "tag": "Arquivos ocultos"
+    },
+    {
+      "id": "linux-m1-fc12",
+      "front": "Por que o `cd` precisa ser **embutido** no shell?",
+      "back": "Porque cada programa só muda a sua própria pasta atual. Um `cd` separado mudaria a dele, se encerraria, e o shell ficaria onde estava.",
+      "tag": "Comando embutido"
+    }
+  ]
+}

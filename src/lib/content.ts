@@ -88,7 +88,7 @@ export interface Lesson {
 
 export interface Module {
   key: string
-  /** Aulas que pertencem ao módulo. Vazio em matéria sem aulas. */
+  /** Aulas que pertencem ao módulo. Vazio em matéria sem aulas próprias: nela, `course` traz só as aulas citadas como origem. */
   lessons: number[]
   /** Treino em voz alta, no lugar das questões e dos cartões. */
   training?: Training
@@ -130,7 +130,7 @@ function file<T>(list: Record<string, T>, name: string): T {
 
 export const subjects: Subject[] = catalog.subjects.map((s) => ({
   ...s,
-  course: s.modules.some((m) => 'lessons' in m) ? file(courses, `${s.id}/aulas`) : undefined,
+  course: s.modules.some((m) => 'lessons' in m) ? file(courses, `${s.id}/aulas`) : courses[`../../data/${s.id}/aulas.json`],
   modules: s.modules.map((m) => {
     const training = trainings[`../../data/${m.key.replace('/', '/treino/')}.json`]
     // Módulo de treino, ou só com a trilha, não tem questões nem cartões.

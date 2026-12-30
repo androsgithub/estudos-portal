@@ -21,9 +21,9 @@ const questions = modules.flatMap((m) => m.questions)
 const cards = modules.flatMap((m) => m.cards)
 
 describe('conteúdo', () => {
-  it('tem as 65 questões e os 97 cartões, sem id repetido', () => {
-    expect([questions.length, cards.length]).toEqual([65, 97])
-    expect(new Set([...questions, ...cards].map((x) => x.id)).size).toBe(162)
+  it('tem as 74 questões e os 109 cartões, sem id repetido', () => {
+    expect([questions.length, cards.length]).toEqual([74, 109])
+    expect(new Set([...questions, ...cards].map((x) => x.id)).size).toBe(183)
   })
   it('toda questão tem gabarito dentro das alternativas', () => {
     for (const q of questions) {
@@ -34,7 +34,7 @@ describe('conteúdo', () => {
   it('toda imagem existe e todo desenho tem versão nova', () => {
     const files = new Set(readdirSync('public/assets/ihc').map((f) => `./assets/ihc/${f}`))
     const visuals = [...questions.flatMap((q) => [q.visual, q.explanationVisual]), ...cards.map((c) => c.visual)].filter((v): v is Visual => !!v)
-    expect(visuals.length).toBe(38)
+    expect(visuals.length).toBe(43)
     for (const v of visuals) {
       if (v.type === 'image') expect(files.has(v.src), v.src).toBe(true)
       if (v.type === 'svg') expect(PRESETS[v.preset], v.preset).toBeTruthy()
@@ -61,8 +61,8 @@ describe('aulas, resumo e exemplos', () => {
   it('toda questão e todo cartão diz de onde veio, ou que não está nas aulas', () => {
     for (const m of modules) expect(Object.keys(m.sources).sort(), m.key).toEqual([...m.questions, ...m.cards].map((x) => x.id).sort())
     for (const m of modules) for (const id of Object.keys(m.extras ?? {})) expect(m.sources[id]?.length, id).toBeGreaterThan(0)
-    // Conferidos um a um nas 21 aulas: nenhuma trata destes pontos.
-    expect(modules.flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length))).toEqual(['ihc-m1-q08', 'ihc-m1-fc13', 'ihc-m1-fc17', 'ihc-m3-fc10', 'ihc-m4-q07'])
+    // Conferidos um a um nas 21 aulas de IHC e nas aulas 1 e 3 de Linux: nenhuma trata destes pontos.
+    expect(modules.flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length))).toEqual(['ihc-m1-q08', 'ihc-m1-fc13', 'ihc-m1-fc17', 'ihc-m3-fc10', 'ihc-m4-q07', 'linux-m1-q01', 'linux-m1-q02', 'linux-m1-q04', 'linux-m1-q05', 'linux-m1-q07', 'linux-m1-q08', 'linux-m1-fc01', 'linux-m1-fc02', 'linux-m1-fc03', 'linux-m1-fc04', 'linux-m1-fc05', 'linux-m1-fc06', 'linux-m1-fc08', 'linux-m1-fc12'])
   })
   it('todo trecho citado tem nome e cabe na duração da aula', () => {
     for (const m of modules) {
@@ -78,7 +78,7 @@ describe('aulas, resumo e exemplos', () => {
         if (m.lessons.length) expect(t.from && t.examples.length, t.title).toBeGreaterThanOrEqual(4)
       }
     expect(modules.flatMap((m) => m.topics).filter((t) => !TOPIC_ICONS[t.icon])).toEqual([])
-    expect(modules.flatMap((m) => m.lessons)).toEqual(subjects.flatMap((s) => s.course?.lessons.map((l) => l.n) ?? []))
+    expect(modules.flatMap((m) => m.lessons)).toEqual(subjects.filter((s) => s.modules.some((m) => m.lessons.length)).flatMap((s) => s.course?.lessons.map((l) => l.n) ?? []))
   })
 })
 
@@ -204,7 +204,7 @@ describe('destaque do início', () => {
     expect(nextModule(subjects[1].modules, none, {}, () => 1).detail).toBe('Semana 1: concordância')
   })
   it('em matéria só com trilha, diz quantas etapas ela tem', () => {
-    expect(nextModule(subjects[2].modules, none, {}, () => 0).detail).toBe('Trilha de 7 etapas')
+    expect(nextModule(subjects[2].modules.map((m) => ({ ...m, questions: [] })), none, {}, () => 0).detail).toBe('Trilha de 7 etapas')
   })
 })
 
