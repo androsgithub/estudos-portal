@@ -32,7 +32,9 @@
           "cover": "./capas/usabilidade.svg",
           "color": "#cfe3c4",
           "coverAlt": "uma escada ao lado de uma rampa azul",
-          "videos": []
+          "videos": [
+            { "title": "Contraste e leitor de tela", "duration": "0:43", "youtube": "1WrMB4vmbVI", "week": 2, "cover": "./capas/video-contraste-e-leitor.webp" }
+          ]
         },
         {
           "key": "ihc/04-regras-web",
