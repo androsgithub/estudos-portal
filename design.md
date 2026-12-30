@@ -14,7 +14,7 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Tela | Endereço | O que tem |
 |---|---|---|
 | Início | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
-| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões. Em módulo de fala, as partes do treino e, embaixo, os desvios por minuto |
+| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões. Em módulo de fala, as partes do treino e, embaixo, os desvios por minuto. Em módulo ainda sem questões, a trilha e os materiais |
 | Módulo: Resumo | `…/resumo` | Sumário e o essencial de cada assunto, com o trecho da aula e os exemplos |
 | Módulo: Exemplos | `…/exemplos/6-2` | Um exemplo por página, com desenho, assuntos ao lado e Anterior, "2 de 4", Próximo. "6-2" é o segundo exemplo do assunto 6 |
 | Módulo: Materiais | `…/materiais` | Aulas e trechos usados, quantas questões e cartões saíram de cada um, e a leitura indicada. Em matéria sem aulas, vídeos e livros de outras pessoas, com a semana em que ajudam |

@@ -41,7 +41,7 @@ export function Shelf({ module: m, shelf }: { module: Module; shelf: Items }) {
           <h2 className="pb-3 font-semibold">Vídeos</h2>
           <ul>
             {shelf.videos.map((v) => (
-              <li key={v.youtube} className="border-t border-line">
+              <li key={v.youtube + v.at} className="border-t border-line">
                 <VideoLink youtube={v.youtube} at={v.at} name={v.title} detail={v.by} captions={v.captions} className="group -mx-2 flex gap-3.5 rounded-md px-2 py-4 hover:bg-panel">
                   <span className="mt-0.5 flex size-9 flex-none items-center justify-center rounded-full bg-panel text-acc group-hover:bg-accent"><Play size={16} fill="currentColor" strokeWidth={0} /></span>
                   <span className="min-w-0 flex-1">
@@ -55,7 +55,7 @@ export function Shelf({ module: m, shelf }: { module: Module; shelf: Items }) {
           </ul>
         </section>
         <section>
-          <h2 className="pb-3 font-semibold">Livros</h2>
+          <h2 className="pb-3 font-semibold">{shelf.books.some((b) => b.open) ? 'Leituras' : 'Livros'}</h2>
           <ul>
             {shelf.books.map((b) => (
               <li key={b.title} className="border-t border-line py-4">
@@ -63,7 +63,7 @@ export function Shelf({ module: m, shelf }: { module: Module; shelf: Items }) {
                 <p className="mt-0.5 text-sm text-mute">{b.by}</p>
                 <p className="mt-1.5 text-ink2"><Line text={b.why} /></p>
                 {b.pages && <div className="mt-3 flex flex-wrap gap-2.5">{b.pages.map((p) => <PageButton key={p.name} page={p} book={b} />)}</div>}
-                <a href={b.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex min-h-11 items-center text-acc hover:underline md:pointer-fine:min-h-8">Abrir o livro (PDF grátis)</a>
+                <a href={b.url} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex min-h-11 items-center text-acc hover:underline md:pointer-fine:min-h-8">{b.open ?? 'Abrir o livro (PDF grátis)'}</a>
               </li>
             ))}
           </ul>

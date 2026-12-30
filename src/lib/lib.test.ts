@@ -96,7 +96,7 @@ describe('desenhos dos exemplos', () => {
 describe('vídeos e livros', () => {
   const shelves = modules.flatMap((m) => m.shelf ?? [])
   it('todo vídeo abre dentro da duração, e toda página de livro tem imagem e frases', () => {
-    expect(shelves).toHaveLength(1)
+    expect(shelves).toHaveLength(2)
     for (const { videos, books } of shelves) {
       for (const v of videos) {
         expect(v.youtube, v.title).toMatch(/^[\w-]{11}$/)
@@ -202,6 +202,9 @@ describe('destaque do início', () => {
   })
   it('em matéria de treino, diz a parte da vez', () => {
     expect(nextModule(subjects[1].modules, none, {}, () => 1).detail).toBe('Semana 1: concordância')
+  })
+  it('em matéria só com trilha, diz quantas etapas ela tem', () => {
+    expect(nextModule(subjects[2].modules, none, {}, () => 0).detail).toBe('Trilha de 7 etapas')
   })
 })
 

@@ -1,0 +1,35 @@
+{
+  "topics": [
+    {"icon": "terminal", "title": "1. Terminal, shell e ajuda", "text": "**O terminal e o shell são a mesma coisa?** Em cada etapa, responda com as suas palavras antes de estudar e compare depois. Comandos: `whoami`, `echo`, `man` e `--help`.", "examples": []},
+    {"icon": "folder-tree", "title": "2. Pastas e caminhos", "text": "**Por que `cd docs` às vezes funciona e às vezes não?** Comandos: `pwd`, `ls` e `cd`.", "examples": []},
+    {"icon": "files", "title": "3. Arquivos", "text": "**Qual destes comandos renomeia um arquivo, e por que é ele?** Comandos: `mkdir`, `touch`, `cp`, `mv`, `rm`, `cat` e `less`.", "examples": []},
+    {"icon": "lock", "title": "4. Usuários e permissões", "text": "**O que muda entre poder ler uma pasta e poder entrar nela?** Comandos: `ls -l`, `chmod`, `chown` e `sudo`. O vídeo da aba Estudar já responde: veja só depois de tentar.", "examples": []},
+    {"icon": "workflow", "title": "5. Redirecionamento e pipes", "text": "**O que passa de um comando para o outro dentro do `|`?** Comandos: `>`, `>>`, `|`, `grep`, `sort` e `wc`.", "examples": []},
+    {"icon": "activity", "title": "6. Processos", "text": "**O que acontece com um programa quando você fecha o terminal?** Comandos: `ps`, `top` e `kill`.", "examples": []},
+    {"icon": "package", "title": "7. Pacotes", "text": "**De onde vem um programa instalado com `apt`, e por que confiar nele?** Comando: `apt`.", "examples": []}
+  ],
+  "readings": [],
+  "sources": {},
+  "shelf": {
+    "videos": [
+      {"title": "Aula 1: o que é o terminal", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "BKRi5K4Ouuo", "length": "16:22", "why": "**Etapa 1.** Comece por esta."},
+      {"title": "Aula 3: ler o manual", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "a6FwSg0hVnM", "at": "3:00", "length": "50:16", "why": "**Etapa 1.** Como descobrir o que um comando faz. Os colchetes do manual aparecem em 18:30."},
+      {"title": "Aula 2: pastas e caminhos", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "uNcSM7-45fY", "length": "42:21", "why": "**Etapa 2.** Veja até 29:30. Caminho absoluto e relativo começam em 8:30."},
+      {"title": "Aula 2: arquivos", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "uNcSM7-45fY", "at": "29:30", "length": "42:21", "why": "**Etapa 3.** A segunda parte da mesma aula."},
+      {"title": "Aula 6: permissões", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "fs49n76pWv8", "at": "35:30", "length": "1:14:12", "why": "**Etapa 4.** O `chmod` começa em 54:30 e a forma com números, em 1:04:00. Antes de 35:30, a aula trata de usuários e grupos."},
+      {"title": "Aula 7: redirecionamento e pipes", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "Ofg2WlrSLfs", "length": "36:55", "why": "**Etapa 5.** O pipe começa em 28:00."},
+      {"title": "Processos no terminal", "by": "Tecnologia WS, Do Zero ao Avançado", "youtube": "0oMBrtGb4Bc", "length": "17:01", "why": "**Etapa 6.** O outro curso não trata deste assunto."},
+      {"title": "Aula 4: instalar programas", "by": "Daniel Bergholz, Curso de Terminal Linux", "youtube": "pV8Yeg9S44I", "length": "57:19", "why": "**Etapa 7.** O `apt update` aparece em 24:30."}
+    ],
+    "books": [
+      {"title": "Noções básicas da linha de comando", "by": "LPI, Linux Essentials, 2.1 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/2/2.1/2.1_01/", "open": "Abrir a lição", "why": "**Etapa 1.** Tente os exercícios antes de rolar: a resposta vem logo embaixo."},
+      {"title": "Obter ajuda na linha de comando", "by": "LPI, Linux Essentials, 2.2 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/2/2.2/2.2_01/", "open": "Abrir a lição", "why": "**Etapa 1.** Leia com o terminal aberto e teste cada forma de pedir ajuda."},
+      {"title": "Diretórios e listas de arquivos", "by": "LPI, Linux Essentials, 2.3 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/2/2.3/2.3_01/", "open": "Abrir a lição", "why": "**Etapa 2.** Antes de cada `cd` do texto, diga em que pasta você vai parar."},
+      {"title": "Criar, mover e excluir arquivos", "by": "LPI, Linux Essentials, 2.4 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/2/2.4/2.4_01/", "open": "Abrir a lição", "why": "**Etapa 3.** Pratique só dentro da sua pasta pessoal (`~`): o `rm` não passa pela lixeira."},
+      {"title": "Permissões e donos de arquivos", "by": "LPI, Linux Essentials, 5.3 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/5/5.3/5.3_01/", "open": "Abrir a lição", "why": "**Etapa 4.** Não pule a parte sobre diretórios."},
+      {"title": "Pesquisar e extrair dados de arquivos", "by": "LPI, Linux Essentials, 3.2 Lição 1", "url": "https://learning.lpi.org/pt/learning-materials/010-160/3/3.2/3.2_01/", "open": "Abrir a lição", "why": "**Etapa 5.** Preveja o que cada linha com `|` vai mostrar antes de rodar."},
+      {"title": "Processos, memória e mensagens do sistema", "by": "LPI, Linux Essentials, 4.3 Lição 2", "url": "https://learning.lpi.org/pt/learning-materials/010-160/4/4.3/4.3_02/", "open": "Abrir a lição", "why": "**Etapa 6.** Compare os processos do texto com os do seu Ubuntu."},
+      {"title": "Gestão de pacotes Debian", "by": "Referência Debian, capítulo 2", "url": "https://www.debian.org/doc/manuals/debian-reference/ch02.pt-br.html", "open": "Abrir o capítulo", "why": "**Etapa 7.** Só as seções 2.1 e 2.2."}
+    ]
+  }
+}

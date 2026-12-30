@@ -67,8 +67,8 @@ export interface Reading {
 export interface Shelf {
   /** `at` é o minuto em que começa a parte útil; `captions` liga a legenda em português. */
   videos: { title: string; by: string; youtube: string; length: string; at?: string; captions?: boolean; why: string }[]
-  /** `pages` só quando o livro permite reproduzir: a página como está, com o crédito, e as frases dela em texto, para o celular. */
-  books: { title: string; by: string; url: string; why: string; pages?: BookPage[] }[]
+  /** `open` é o texto do link, quando não é um livro em PDF. `pages` só quando o livro permite reproduzir: a página como está, com o crédito, e as frases dela em texto, para o celular. */
+  books: { title: string; by: string; url: string; why: string; open?: string; pages?: BookPage[] }[]
 }
 export interface BookPage {
   name: string
@@ -133,7 +133,8 @@ export const subjects: Subject[] = catalog.subjects.map((s) => ({
   course: s.modules.some((m) => 'lessons' in m) ? file(courses, `${s.id}/aulas`) : undefined,
   modules: s.modules.map((m) => {
     const training = trainings[`../../data/${m.key.replace('/', '/treino/')}.json`]
-    const bank = training ? { questions: [], flashcards: [] } : file(banks, m.key)
+    // Módulo de treino, ou só com a trilha, não tem questões nem cartões.
+    const bank = banks[`../../data/${m.key}.json`] ?? { questions: [], flashcards: [] }
     return { ...m, lessons: ('lessons' in m && m.lessons) || [], training, ...file(studies, m.key.replace('/', '/estudo/')), videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
   }),
 }))

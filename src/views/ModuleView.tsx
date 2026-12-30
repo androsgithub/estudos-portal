@@ -79,6 +79,12 @@ export function ModuleView({ module: m }: { module: Module }) {
           {m.training?.parts.map((p, i) => (
             <Step key={p.title} block={block} name={p.title} detail={p.detail} to={`/${m.key}/treino/${i}`} action={openTraining(m.key, i) ? 'Continuar' : p.talks ? (measured ? 'Refazer' : 'Fazer') : 'Treinar'} main={i === currentPart(m.key)} />
           ))}
+          {!m.training && !m.questions.length && (
+            <>
+              <Step block={block} name="Trilha" detail={`${plural(m.topics.length, 'etapa', 'etapas')}, com uma pergunta em cada`} to={`/${m.key}/resumo`} action="Ver" main />
+              {m.shelf && <Step block={block} name="Materiais" detail={`${plural(m.shelf.videos.length, 'vídeo', 'vídeos')} e ${plural(m.shelf.books.length, 'leitura', 'leituras')}, na ordem da trilha`} to={`/${m.key}/materiais`} action="Ver" />}
+            </>
+          )}
           {m.questions.length > 0 && (
             <>
               <Step

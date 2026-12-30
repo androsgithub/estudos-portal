@@ -1,8 +1,9 @@
-import { Accessibility, BadgeCheck, Brain, CalendarClock, ChartColumn, ClipboardCheck, Crosshair, Ear, Eye, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, MessagesSquare, Mic, Monitor, Pause, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Wrench, type LucideIcon } from 'lucide-react'
+import { Accessibility, Activity, BadgeCheck, Brain, CalendarClock, ChartColumn, ClipboardCheck, Crosshair, Ear, Eye, Files, FolderTree, Footprints, Gauge, GitCompareArrows, Group, Hand, History, IdCard, Layers, ListChecks, ListOrdered, ListPlus, ListTree, Lock, MessagesSquare, Mic, Monitor, Package, Pause, PencilRuler, Route, Ruler, Scale, ScanSearch, SearchCheck, ShieldCheck, Smartphone, Target, Terminal, ThumbsUp, Trash2, TriangleAlert, Undo2, Users, Video, Workflow, Wrench, type LucideIcon } from 'lucide-react'
 
 /** Ícones que um assunto pode usar em data/<matéria>/estudo/*.json. */
 export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'accessibility': Accessibility,
+  'activity': Activity,
   'badge-check': BadgeCheck,
   'brain': Brain,
   'calendar-clock': CalendarClock,
@@ -11,6 +12,8 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'crosshair': Crosshair,
   'ear': Ear,
   'eye': Eye,
+  'files': Files,
+  'folder-tree': FolderTree,
   'footprints': Footprints,
   'gauge': Gauge,
   'git-compare-arrows': GitCompareArrows,
@@ -23,9 +26,11 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'list-ordered': ListOrdered,
   'list-plus': ListPlus,
   'list-tree': ListTree,
+  'lock': Lock,
   'messages-square': MessagesSquare,
   'mic': Mic,
   'monitor': Monitor,
+  'package': Package,
   'pause': Pause,
   'pencil-ruler': PencilRuler,
   'route': Route,
@@ -36,11 +41,13 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'shield-check': ShieldCheck,
   'smartphone': Smartphone,
   'target': Target,
+  'terminal': Terminal,
   'thumbs-up': ThumbsUp,
   'trash-2': Trash2,
   'triangle-alert': TriangleAlert,
   'undo-2': Undo2,
   'users': Users,
   'video': Video,
+  'workflow': Workflow,
   'wrench': Wrench,
 }

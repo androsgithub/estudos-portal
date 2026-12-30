@@ -75,6 +75,22 @@
           "videos": []
         }
       ]
+    },
+    {
+      "id": "linux",
+      "title": "Linux",
+      "modules": [
+        {
+          "key": "linux/01-fundamentos",
+          "title": "Fundamentos do Linux",
+          "cover": "./capas/linux-fundamentos.svg",
+          "color": "#f3c6da",
+          "coverAlt": "um pinguim diante de um terminal de borda azul",
+          "videos": [
+            { "title": "Ler e entrar numa pasta", "duration": "0:49", "youtube": "B-zIyoLqcQA", "cover": "./capas/video-ler-e-entrar.webp" }
+          ]
+        }
+      ]
     }
   ]
 }

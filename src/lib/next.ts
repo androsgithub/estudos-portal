@@ -21,7 +21,7 @@ export function nextModule(mods: Module[], p: Progress, quizzes: Record<string, 
 
   const score = (m: Module) => p.modules[m.key]?.last_score_pct ?? null
   const fresh = mods.find((m) => score(m) === null)
-  if (fresh) return { module: fresh, detail: fresh.training?.parts[part(fresh.key)]?.title ?? `${fresh.questions.length} questões e ${fresh.cards.length} cartões`, resume: false }
+  if (fresh) return { module: fresh, detail: fresh.training?.parts[part(fresh.key)]?.title ?? (fresh.questions.length ? `${fresh.questions.length} questões e ${fresh.cards.length} cartões` : `Trilha de ${fresh.topics.length} etapas`), resume: false }
 
   const module = mods.reduce((low, m) => (score(m)! < score(low)! ? m : low))
   return { module, detail: `Sua nota mais baixa: ${gradeText(score(module)!)}`, resume: false }
