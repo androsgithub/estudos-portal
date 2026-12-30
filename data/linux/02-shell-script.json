@@ -1,0 +1,1378 @@
+{
+  "moduleKey": "linux/02-shell-script",
+  "subject": "Linux",
+  "code": "SHL-01",
+  "title": "Shell Script",
+  "questions": [
+    {
+      "id": "linux-m2-q01",
+      "code": "SHL-101",
+      "week": 1,
+      "category": "Aplicacao",
+      "concept": "Permissao de executar",
+      "interleaving": false,
+      "question": "O arquivo está certo, mas o bash se recusa a rodar. Qual comando resolve?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ ./ola.sh\nbash: ./ola.sh: Permission denied"
+      },
+      "options": [
+        "`chmod +x ola.sh`",
+        "`chmod +w ola.sh`",
+        "`chown +x ola.sh`",
+        "`source +x ola.sh`"
+      ],
+      "answerIndex": 0,
+      "explanation": "Um arquivo novo nasce sem o `x`. O `chmod +x` acrescenta a permissão de executar, e o `ls -l` passa a mostrar `rwx`. Você só precisa fazer isso uma vez por arquivo."
+    },
+    {
+      "id": "linux-m2-q02",
+      "code": "SHL-102",
+      "week": 1,
+      "category": "Aplicacao",
+      "concept": "PATH",
+      "interleaving": false,
+      "question": "O arquivo está na pasta atual e tem o `x`. Por que o bash não o encontra?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ ola.sh\nola.sh: command not found"
+      },
+      "options": [
+        "O bash só procura arquivos que não terminam em sh.",
+        "O bash só procura nas pastas do PATH, e não aqui.",
+        "O bash só procura na sua pasta pessoal, e não aqui.",
+        "O bash só procura arquivos que pertencem ao root."
+      ],
+      "answerIndex": 1,
+      "explanation": "Sem barra no nome, o bash procura o comando nas pastas da variável **PATH**. A pasta atual não está nela, por segurança: um arquivo chamado `ls` numa pasta baixada poderia enganar você. O `./` diz o caminho."
+    },
+    {
+      "id": "linux-m2-q03",
+      "code": "SHL-103",
+      "week": 1,
+      "category": "Conceitual",
+      "concept": "Shebang",
+      "interleaving": false,
+      "question": "Para que serve a primeira linha deste arquivo?",
+      "visual": {
+        "type": "code",
+        "title": "ola.sh",
+        "lang": "bash",
+        "code": "#!/bin/bash\n# Meu primeiro script\necho \"Olá, mundo\""
+      },
+      "options": [
+        "Diz ao sistema que usuário pode abrir o arquivo.",
+        "Diz ao editor que cores usar ao abrir o arquivo.",
+        "Diz ao sistema que programa vai ler o arquivo.",
+        "Diz ao leitor quem escreveu e revisou o arquivo."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `#!` na **primeira** linha aponta o interpretador: aqui, o bash. Em qualquer outra linha, o `#` começa um comentário, que o bash ignora."
+    },
+    {
+      "id": "linux-m2-q04",
+      "code": "SHL-104",
+      "week": 1,
+      "category": "Aplicacao",
+      "concept": "Extensao do arquivo",
+      "interleaving": false,
+      "question": "`ola.sh` funciona. Você muda o nome dele para `ola`, sem o `.sh`. O `./ola` ainda funciona?",
+      "options": [
+        "Não: sem o `.sh`, o Linux não sabe usar o bash.",
+        "Não: ao trocar o nome, o arquivo perde o seu `x`.",
+        "Sim: mas só com o `sudo`, por não ter extensão.",
+        "Sim: contam o `x` e a primeira linha do arquivo."
+      ],
+      "answerIndex": 3,
+      "explanation": "No Linux, a extensão é um aviso para as pessoas. Quem decide é a permissão de executar e a linha do `#!`. No Windows é diferente: lá, o `.exe` e o `.ps1` contam."
+    },
+    {
+      "id": "linux-m2-q05",
+      "code": "SHL-105",
+      "week": 1,
+      "category": "Conceitual",
+      "concept": "Execucao de scripts",
+      "interleaving": false,
+      "question": "Marque **tudo** que é verdade sobre rodar um script com `bash ola.sh`.",
+      "type": "multi",
+      "options": [
+        "Um bash novo é iniciado para ler o arquivo.",
+        "O arquivo vira um comando embutido do shell.",
+        "Os comandos rodam na ordem em que aparecem.",
+        "A pasta do arquivo entra na lista do PATH.",
+        "O arquivo funciona mesmo sem ter o `x`."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Aqui o programa que você executa é o `bash`, e o arquivo é só o texto que ele lê. Por isso o `x` não faz falta. Nada muda no PATH nem nos comandos do shell."
+    },
+    {
+      "id": "linux-m2-q06",
+      "code": "SHL-106",
+      "week": 1,
+      "category": "Interleaving",
+      "concept": "Comando embutido no shell",
+      "interleaving": true,
+      "question": "O script tem as linhas `cd /` e `pwd`. Você o roda em `/home/ana`. O que acontece?",
+      "options": [
+        "Aparece `/`, e você continua em `/home/ana`.",
+        "Aparece `/`, e você passa a estar em `/` também.",
+        "Aparece `/home/ana`, e você continua nela depois.",
+        "Aparece `/home/ana`, e você passa a estar em `/`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O script roda em **outro bash**, que tem a sua própria pasta atual. Ele foi a `/` e se encerrou, sem mexer no seu. Para os comandos valerem no seu shell, use `source ir.sh`."
+    },
+    {
+      "id": "linux-m2-q07",
+      "code": "SHL-107",
+      "week": 1,
+      "category": "Interleaving",
+      "concept": "Permissoes em numeros",
+      "interleaving": true,
+      "question": "Você quer poder tudo no script, e que o grupo e os outros só leiam e executem. Qual comando faz isso?",
+      "options": [
+        "`chmod 644 ola.sh`",
+        "`chmod 755 ola.sh`",
+        "`chmod 577 ola.sh`",
+        "`chmod 711 ola.sh`"
+      ],
+      "answerIndex": 1,
+      "explanation": "Dono: 4 + 2 + 1 = 7. Grupo e outros: 4 + 1 = 5. É o que a aula mostra depois do `chmod +x`: o arquivo passa de 644 para 755."
+    },
+    {
+      "id": "linux-m2-q08",
+      "code": "SHL-108",
+      "week": 1,
+      "category": "Interleaving",
+      "concept": "Compatibilidade com o Windows",
+      "interleaving": true,
+      "question": "O script foi escrito no Windows e tem o `x`. O arquivo existe, e a primeira linha parece certa. O que explica o erro?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ ./w.sh\nbash: ./w.sh: cannot execute: required file not found"
+      },
+      "options": [
+        "O bash do Ubuntu não lê textos feitos no Windows.",
+        "O arquivo perdeu a primeira linha ao ser copiado.",
+        "Cada linha termina com um caractere do Windows.",
+        "O Ubuntu não tem o bash na pasta que a linha diz."
+      ],
+      "answerIndex": 2,
+      "explanation": "O Windows termina as linhas com **dois** caracteres, e o Linux, com um. O que sobra gruda no fim de `/bin/bash`, e o sistema procura um programa com esse nome estranho. No editor, salve com fim de linha **LF**."
+    },
+    {
+      "id": "linux-m2-q09",
+      "code": "SHL-109",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Atribuicao",
+      "interleaving": false,
+      "question": "O bash reclama de uma linha que parece certa. O que aconteceu?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ nome = Ana\nnome: command not found"
+      },
+      "options": [
+        "Sem as aspas, ele leu `Ana` como um comando.",
+        "Sem o cifrão, ele não pôde criar a variável.",
+        "Com a maiúscula, ele não achou o valor `Ana`.",
+        "Com os espaços, ele leu `nome` como um comando."
+      ],
+      "answerIndex": 3,
+      "explanation": "Uma linha do shell começa pelo comando, e o espaço separa os argumentos. Em `nome = Ana`, o comando seria `nome`. O certo é `nome=Ana`, tudo junto."
+    },
+    {
+      "id": "linux-m2-q10",
+      "code": "SHL-110",
+      "week": 2,
+      "category": "Conceitual",
+      "concept": "Aspas simples",
+      "interleaving": false,
+      "question": "O que aparece na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ nome=Bruno\n$ echo 'Oi, $nome'"
+      },
+      "options": [
+        "`Oi, $nome`",
+        "`Oi, Bruno`",
+        "`'Oi, Bruno'`",
+        "`Oi, nome`"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dentro de aspas **simples**, nada muda: o cifrão é só um caractere. Com aspas duplas, apareceria `Oi, Bruno`."
+    },
+    {
+      "id": "linux-m2-q11",
+      "code": "SHL-111",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Limite do nome",
+      "interleaving": false,
+      "question": "Você esperava `Ana_velho.txt`, mas só apareceu `.txt`. Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ nome=Ana\n$ echo \"$nome_velho.txt\"\n.txt"
+      },
+      "options": [
+        "O bash apagou o que havia antes do ponto e da extensão.",
+        "O bash procurou a variável `nome_velho`, que não existe.",
+        "O bash só troca uma variável quando ela está sem aspas.",
+        "O bash não aceita uma variável no começo de um texto."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `_` pode fazer parte de um nome. Então o bash leu até onde deu: `nome_velho`. As chaves mostram onde o nome termina: `\"${nome}_velho.txt\"`."
+    },
+    {
+      "id": "linux-m2-q12",
+      "code": "SHL-112",
+      "week": 2,
+      "category": "Conceitual",
+      "concept": "Aspas duplas",
+      "interleaving": false,
+      "question": "Marque **tudo** que o bash ainda troca por um valor dentro de aspas **duplas**.",
+      "type": "multi",
+      "options": [
+        "`$nome`",
+        "`*.txt`",
+        "`$(date)`",
+        "`~/docs`"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "As aspas duplas deixam passar o que começa com cifrão: variáveis e comandos. O `*` e o `~` viram texto comum. Por isso, `\"~/docs\"` não leva à sua pasta pessoal."
+    },
+    {
+      "id": "linux-m2-q13",
+      "code": "SHL-113",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Substituicao de comando",
+      "interleaving": false,
+      "question": "Qual linha guarda em `hoje` a data que o comando `date` mostra?",
+      "options": [
+        "`hoje=\"date\"`",
+        "`hoje='date'`",
+        "`hoje=$(date)`",
+        "`$hoje=(date)`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `$( )` roda o comando e entrega o que ele escreveria na tela. Com aspas, você guarda só a palavra `date`. E o cifrão não entra na hora de criar a variável."
+    },
+    {
+      "id": "linux-m2-q14",
+      "code": "SHL-114",
+      "week": 2,
+      "category": "Conceitual",
+      "concept": "Momento da troca",
+      "interleaving": false,
+      "question": "Analise as duas asserções.",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "Depois de `agora=$(date)`, o valor de `$agora` continua o mesmo, ainda que você espere uma hora.",
+        "second": "O bash roda o comando que está em `$( )` no momento em que cria a variável."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "O comando roda **uma vez**, na criação. A variável guarda o texto que ele deixou, e não o comando. Para ter a hora nova, crie a variável de novo."
+    },
+    {
+      "id": "linux-m2-q15",
+      "code": "SHL-115",
+      "week": 2,
+      "category": "Interleaving",
+      "concept": "Nome com espaco",
+      "interleaving": true,
+      "question": "O que o `rm` tenta apagar?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ arq=\"nota antiga.txt\"\n$ rm $arq"
+      },
+      "options": [
+        "Um arquivo só: `nota antiga.txt`, inteiro",
+        "Um arquivo só, que tem o nome `$arq`",
+        "Todos os que começam por `nota`, na pasta",
+        "Dois arquivos: `nota` e `antiga.txt`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O bash troca a variável pelo valor e **depois** separa o texto nos espaços. O `rm` recebe dois nomes. Com `rm \"$arq\"`, o valor chega inteiro. Se existisse um arquivo chamado `nota`, ele seria apagado por engano."
+    },
+    {
+      "id": "linux-m2-q16",
+      "code": "SHL-116",
+      "week": 2,
+      "category": "Interleaving",
+      "concept": "Variavel e processo",
+      "interleaving": true,
+      "question": "No terminal, você criou `nome=Ana`. Depois rodou um script com a linha `echo \"Oi, $nome\"`. Apareceu só `Oi,`. Por quê?",
+      "options": [
+        "O script roda em outro bash, que não recebeu a variável.",
+        "O script precisa do `sudo` para poder ler as variáveis.",
+        "O script apaga as variáveis antigas quando ele começa.",
+        "O script só lê variáveis com o nome em maiúsculas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada processo tem as suas próprias variáveis. Para o seu bash passar uma cópia aos programas que ele inicia, use `export nome`. É o mesmo motivo pelo qual um `cd` no script não muda a sua pasta."
+    },
+    {
+      "id": "linux-m2-q17",
+      "code": "SHL-117",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Parametros posicionais",
+      "interleaving": false,
+      "question": "O script tem só a linha `echo \"$2, $1, $#\"`. O que `./ver.sh Ana Rui` mostra?",
+      "options": [
+        "Ana, Rui, 2",
+        "Rui, Ana, 2",
+        "Rui, Ana, 3",
+        "Ana, Rui, 3"
+      ],
+      "answerIndex": 1,
+      "explanation": "O primeiro valor depois do nome do script vai para `$1`, e o segundo, para `$2`. O `$#` conta só os valores: o nome do script, que está em `$0`, não entra na conta."
+    },
+    {
+      "id": "linux-m2-q18",
+      "code": "SHL-118",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Argumento com espaco",
+      "interleaving": false,
+      "question": "Você roda `./abrir.sh minha foto.jpg`. O que chega em `$1`?",
+      "options": [
+        "O nome `minha foto.jpg`",
+        "Só a palavra `foto.jpg`",
+        "Só a palavra `minha`",
+        "O nome `./abrir.sh`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem separa é o bash, antes de o script começar. Para ele, o espaço separa um argumento do outro. Com `\"minha foto.jpg\"`, entre aspas, o nome inteiro chega em `$1`."
+    },
+    {
+      "id": "linux-m2-q19",
+      "code": "SHL-119",
+      "week": 3,
+      "category": "Conceitual",
+      "concept": "Contagem de argumentos",
+      "interleaving": false,
+      "question": "Por que um script costuma olhar o `$#` logo no começo?",
+      "options": [
+        "Para saber quantas linhas o script vai ter.",
+        "Para descobrir se o script tem permissão.",
+        "Para contar quantas vezes ele já foi usado.",
+        "Para avisar a pessoa quando falta um valor."
+      ],
+      "answerIndex": 3,
+      "explanation": "Se falta um valor, o `$1` fica vazio e o bash **não** reclama. O script seguiria com um buraco no comando. Conferir a contagem permite parar cedo, com um aviso claro."
+    },
+    {
+      "id": "linux-m2-q20",
+      "code": "SHL-120",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Argumento ou pergunta",
+      "interleaving": false,
+      "question": "Um script vai rodar sozinho, todo dia às 3 da manhã. Ele precisa saber que pasta copiar. Como passar essa informação?",
+      "options": [
+        "Por argumento, porque ninguém estará lá para responder.",
+        "Por `read`, porque a pergunta aparece quando ele começa.",
+        "Por argumento, porque o `read` só aceita um número.",
+        "Por `read`, porque um argumento só vale de manhã."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `read` para e espera alguém digitar. Sem ninguém na frente do teclado, o script não recebe a resposta. O argumento já vem junto com o comando."
+    },
+    {
+      "id": "linux-m2-q21",
+      "code": "SHL-121",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Comando read",
+      "interleaving": false,
+      "question": "A pessoa digita `Ana`, mas o script mostra só `Oi,`. Qual é o erro?",
+      "visual": {
+        "type": "code",
+        "title": "ola.sh",
+        "lang": "bash",
+        "code": "#!/bin/bash\nread $nome\necho \"Oi, $nome\""
+      },
+      "options": [
+        "O `read` precisa vir depois da linha com o `echo`.",
+        "O `read` precisa do nome da variável, sem o cifrão.",
+        "O `echo` precisa das aspas simples para ver a variável.",
+        "O `echo` precisa de um cifrão antes da palavra `Oi`."
+      ],
+      "answerIndex": 1,
+      "explanation": "Com o cifrão, o bash troca `$nome` pelo valor **antes** de chamar o `read`. Como a variável ainda está vazia, o `read` não fica sabendo onde guardar. O certo é `read nome`."
+    },
+    {
+      "id": "linux-m2-q22",
+      "code": "SHL-122",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Todos os argumentos",
+      "interleaving": false,
+      "question": "O script deve contar as linhas de **todos** os arquivos que receber, mesmo os que têm espaço no nome. Qual linha faz isso?",
+      "options": [
+        "`wc -l \"$1\"`",
+        "`wc -l \"$#\"`",
+        "`wc -l \"$@\"`",
+        "`wc -l '$@'`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `\"$@\"` entrega todos os argumentos, cada um inteiro. O `\"$1\"` só leva o primeiro, e o `\"$#\"` é um número. Entre aspas simples, o `wc` procuraria um arquivo chamado `$@`."
+    },
+    {
+      "id": "linux-m2-q23",
+      "code": "SHL-123",
+      "week": 3,
+      "category": "Interleaving",
+      "concept": "Quem troca o asterisco",
+      "interleaving": true,
+      "question": "Há três arquivos `.txt` na pasta. Você roda `./contar.sh *.txt`. Quanto vale o `$#` no script?",
+      "options": [
+        "1, porque o script recebe o `*.txt` inteiro.",
+        "0, porque o `*` não conta como argumento.",
+        "4, porque o nome do script entra na conta.",
+        "3, porque o bash troca o `*` antes de rodar."
+      ],
+      "answerIndex": 3,
+      "explanation": "É o seu bash que troca `*.txt` pelos nomes que encontra. O script já recebe três argumentos e nem sabe que houve um asterisco. Com `\"*.txt\"`, entre aspas, ele receberia um só."
+    },
+    {
+      "id": "linux-m2-q24",
+      "code": "SHL-124",
+      "week": 3,
+      "category": "Interleaving",
+      "concept": "Entrada padrao",
+      "interleaving": true,
+      "question": "O script `ola.sh` faz `read nome` e depois `echo \"Oi, $nome\"`. O que `echo Ana | ./ola.sh` mostra?",
+      "options": [
+        "Oi, Ana, sem esperar o teclado.",
+        "Oi, sem nome, por causa do `|`.",
+        "Nada, até você digitar um nome.",
+        "Um erro, pois o `read` não lê `|`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `read` lê a **entrada padrão**. Quase sempre ela é o teclado, mas o `|` põe no lugar a saída do outro comando. É assim que se testa um script que faz perguntas."
+    },
+    {
+      "id": "linux-m2-q25",
+      "code": "SHL-125",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "Status de saida",
+      "interleaving": false,
+      "question": "Um comando termina, e o `$?` vale 0. O que isso quer dizer?",
+      "options": [
+        "Que ele deu errado.",
+        "Que ele deu certo.",
+        "Que nada foi feito.",
+        "Que ele não existe."
+      ],
+      "answerIndex": 1,
+      "explanation": "Todo comando deixa um número ao terminar. **Zero** é sucesso, e qualquer outro, até 255, é algum tipo de problema. Faz sentido: há um jeito só de dar certo e muitos de dar errado."
+    },
+    {
+      "id": "linux-m2-q26",
+      "code": "SHL-126",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Ultimo comando",
+      "interleaving": false,
+      "question": "O `ls` falhou. O que o último comando mostra?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ ls viagem\nls: cannot access 'viagem': No such file or directory\n$ echo oi\noi\n$ echo $?"
+      },
+      "options": [
+        "0, porque o `ls` não deixa número.",
+        "2, porque o `ls` não achou nada.",
+        "0, porque o `echo oi` deu certo.",
+        "2, porque dois comandos já rodaram."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `$?` guarda só o resultado do **último** comando, e o último foi o `echo oi`. Para usar o do `ls`, leia o `$?` logo depois dele ou guarde: `r=$?`."
+    },
+    {
+      "id": "linux-m2-q27",
+      "code": "SHL-127",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "O que o if testa",
+      "interleaving": false,
+      "question": "O que o `if` olha para decidir se mostra a frase?",
+      "visual": {
+        "type": "code",
+        "title": "aviso.sh",
+        "lang": "bash",
+        "code": "if grep -q erro log.txt; then\n  echo \"Há erros\"\nfi"
+      },
+      "options": [
+        "O texto que o `grep` poria na tela.",
+        "O número de linhas que o log tem.",
+        "O texto que vem na primeira linha.",
+        "O número que o `grep` deixou no fim."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `if` **roda** o comando e olha o status: com 0, entra no `then`. O `grep` termina com 0 quando acha a palavra e com 1 quando não acha. O `-q` só evita mostrar as linhas."
+    },
+    {
+      "id": "linux-m2-q28",
+      "code": "SHL-128",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Espacos nos colchetes",
+      "interleaving": false,
+      "question": "O script para com `[sim: command not found`. O que falta?",
+      "visual": {
+        "type": "code",
+        "title": "perguntar.sh",
+        "lang": "bash",
+        "code": "if [\"$1\" = \"sim\" ]; then\n  echo \"Vamos lá\"\nfi"
+      },
+      "options": [
+        "Um espaço logo depois do `[`.",
+        "Um espaço logo antes do `;`.",
+        "Um cifrão logo antes do `[`.",
+        "Um par de aspas no `then`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `[` é um **comando**, como o `ls`. Sem o espaço, o bash junta tudo e procura um comando chamado `[sim`. O certo é `[ \"$1\" = \"sim\" ]`, com espaço também antes do `]`."
+    },
+    {
+      "id": "linux-m2-q29",
+      "code": "SHL-129",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Encadear com E",
+      "interleaving": false,
+      "question": "A pasta `copia` já existe, e por isso o `mkdir` falha. O que acontece em `mkdir copia && cp a.txt copia`?",
+      "options": [
+        "O `cp` roda, e o arquivo é copiado.",
+        "O `cp` não roda, e nada é copiado.",
+        "O `cp` roda, mas cria outra pasta.",
+        "O `cp` espera a pasta ser apagada."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `&&` só roda o segundo comando se o primeiro terminar com 0. Aqui, o cuidado atrapalha: a pasta existir não é um problema. Com `mkdir -p`, o comando não reclama, e a cópia é feita."
+    },
+    {
+      "id": "linux-m2-q30",
+      "code": "SHL-130",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "Falha ou resposta nao",
+      "interleaving": false,
+      "question": "Marque **tudo** que termina com um número **diferente** de zero.",
+      "type": "multi",
+      "options": [
+        "Um `grep` que não acha a palavra",
+        "Um `echo` com a palavra erro",
+        "Um comando que não existe",
+        "Um `ls` numa pasta vazia",
+        "O teste `[ 3 -gt 5 ]`"
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Diferente de zero nem sempre é defeito. No `grep` e no `[ ]`, é só a resposta \"não\". O `echo` e o `ls` fizeram o que você pediu, então terminam com 0."
+    },
+    {
+      "id": "linux-m2-q31",
+      "code": "SHL-131",
+      "week": 4,
+      "category": "Interleaving",
+      "concept": "Redirecionamento no teste",
+      "interleaving": true,
+      "question": "Você rodou `[ 10 > 9 ]` e apareceu na pasta um arquivo vazio chamado `9`. Por quê?",
+      "options": [
+        "O `[` guarda o resultado do teste em um arquivo.",
+        "O bash cria um arquivo para cada número testado.",
+        "O `>` continua mandando a saída para um arquivo.",
+        "O teste deu errado, e o `9` guarda o seu erro."
+      ],
+      "answerIndex": 2,
+      "explanation": "Para o bash, `>` é redirecionamento, mesmo dentro de `[ ]`. Para comparar números, use letras: `-gt` (maior), `-lt` (menor), `-eq` (igual) e `-ne` (diferente)."
+    },
+    {
+      "id": "linux-m2-q32",
+      "code": "SHL-132",
+      "week": 4,
+      "category": "Interleaving",
+      "concept": "Pasta atual no script",
+      "interleaving": true,
+      "question": "O pen drive não está ligado, e o `cd` falha. O que o `rm` faz?",
+      "visual": {
+        "type": "code",
+        "title": "limpar.sh",
+        "lang": "bash",
+        "code": "#!/bin/bash\ncd /mnt/pendrive\nrm *.tmp"
+      },
+      "options": [
+        "Apaga os `.tmp` do pen drive quando ele for ligado.",
+        "Não apaga nada, porque o script para na linha do `cd`.",
+        "Não apaga nada, porque o `rm` percebe que houve erro.",
+        "Apaga os `.tmp` da pasta em que o script já estava."
+      ],
+      "answerIndex": 3,
+      "explanation": "Por padrão, um erro **não** para o script. O `cd` falhou, a pasta atual não mudou, e o `rm` rodou no lugar errado. Escreva `cd /mnt/pendrive || exit 1`."
+    },
+    {
+      "id": "linux-m2-q33",
+      "code": "SHL-133",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Lista do for",
+      "interleaving": false,
+      "question": "Quantas linhas aparecem?",
+      "visual": {
+        "type": "code",
+        "title": "lanche.sh",
+        "lang": "bash",
+        "code": "for x in pastel pizza 'pão de queijo'; do\n  echo \"Adoro $x\"\ndone"
+      },
+      "options": [
+        "3, uma para cada item da lista.",
+        "5, uma para cada palavra escrita.",
+        "1, com todos os itens na linha.",
+        "4, contando também o nome `x`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `for` passa uma vez por item. As aspas fazem de `pão de queijo` um item só. Sem elas, seriam cinco voltas, uma para cada palavra."
+    },
+    {
+      "id": "linux-m2-q34",
+      "code": "SHL-134",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Trocar o fim do nome",
+      "interleaving": false,
+      "question": "Dentro de `for f in *.txt; do … done`, qual linha troca `nota.txt` por `nota.md`?",
+      "options": [
+        "`mv \"$f\" \"${f%.md}.txt\"`",
+        "`mv \"$f\" \"${f%.txt}.md\"`",
+        "`mv \"${f%.txt}\" \"$f.md\"`",
+        "`mv \"$f.txt\" \"${f}.md\"`"
+      ],
+      "answerIndex": 1,
+      "explanation": "O `${f%.txt}` é o valor de `f` sem o `.txt` do final: `nota`. Depois é só juntar `.md`. A origem vem antes do destino, como em todo `mv`."
+    },
+    {
+      "id": "linux-m2-q35",
+      "code": "SHL-135",
+      "week": 5,
+      "category": "Conceitual",
+      "concept": "Quando o while para",
+      "interleaving": false,
+      "question": "Até quando o `while` repete os comandos?",
+      "options": [
+        "Até o comando testado mostrar a palavra `done` na tela.",
+        "Até o contador que está no teste chegar ao número 0.",
+        "Até o comando testado terminar com um número diferente de 0.",
+        "Até o último comando de dentro mostrar algum erro na tela."
+      ],
+      "answerIndex": 2,
+      "explanation": "É a mesma regra do `if`: ele roda o comando e olha o status. Enquanto for 0, repete. O contador é só um jeito comum de fazer o teste mudar."
+    },
+    {
+      "id": "linux-m2-q36",
+      "code": "SHL-136",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Laco que nunca para",
+      "interleaving": false,
+      "question": "O que acontece quando você roda este script?",
+      "visual": {
+        "type": "code",
+        "title": "contar.sh",
+        "lang": "bash",
+        "code": "n=3\nwhile [ $n -gt 0 ]; do\n  echo $n\ndone"
+      },
+      "options": [
+        "Escreve 3, 2 e 1 e termina ao chegar no 0.",
+        "Escreve 3 uma vez, porque o valor não muda.",
+        "Não escreve nada, porque 3 já é maior que 0.",
+        "Escreve 3 sem parar, até você usar Ctrl+C."
+      ],
+      "answerIndex": 3,
+      "explanation": "Nada dentro do laço muda o `n`, então o teste dá sempre certo. Falta uma linha como `n=$((n - 1))`. O Ctrl+C interrompe o programa que está rodando."
+    },
+    {
+      "id": "linux-m2-q37",
+      "code": "SHL-137",
+      "week": 5,
+      "category": "Conceitual",
+      "concept": "Nomes com espaco no laco",
+      "interleaving": false,
+      "question": "Por que `for f in *.txt` é melhor que `for f in $(ls *.txt)`?",
+      "options": [
+        "O segundo corta em pedaços os nomes com espaço.",
+        "O segundo só funciona dentro da pasta pessoal.",
+        "O segundo mostra a lista de nomes toda na tela.",
+        "O segundo deixa de fora os arquivos vazios."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `$(ls)` devolve um texto só, e o bash o separa em cada espaço: `minha nota.txt` vira dois itens. O `*` já entrega um nome por vez, inteiro."
+    },
+    {
+      "id": "linux-m2-q38",
+      "code": "SHL-138",
+      "week": 5,
+      "category": "Conceitual",
+      "concept": "Asterisco sem resultado",
+      "interleaving": false,
+      "question": "Analise as duas asserções.",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "Numa pasta sem nenhum `.jpg`, o laço `for f in *.jpg` roda uma vez.",
+        "second": "Quando o `*` não encontra nenhum nome, o bash deixa o texto `*.jpg` como está."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `f` recebe o texto `*.jpg`, como se fosse um arquivo. Por isso, muitos scripts começam o laço com um teste: `[ -e \"$f\" ]`."
+    },
+    {
+      "id": "linux-m2-q39",
+      "code": "SHL-139",
+      "week": 5,
+      "category": "Interleaving",
+      "concept": "Mover por cima",
+      "interleaving": true,
+      "question": "Há três fotos na pasta. O laço faz `mv \"$f\" foto.jpg` com cada uma. O que sobra?",
+      "options": [
+        "Uma foto só: a primeira que passou por ele.",
+        "Uma foto só: a última que passou pelo laço.",
+        "Três fotos, com um número no fim do nome.",
+        "Três fotos, porque o `mv` recusa a segunda."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `mv` troca o destino **sem perguntar**. Cada volta apaga a foto anterior. Antes de rodar, troque `mv` por `echo mv` e leia a lista: os destinos iguais saltam aos olhos."
+    },
+    {
+      "id": "linux-m2-q40",
+      "code": "SHL-140",
+      "week": 5,
+      "category": "Interleaving",
+      "concept": "Ler linha por linha",
+      "interleaving": true,
+      "question": "O arquivo `nomes.txt` tem duas linhas: `Ana Maria` e `Rui`. O que o laço mostra?",
+      "visual": {
+        "type": "code",
+        "title": "convite.sh",
+        "lang": "bash",
+        "code": "while read -r nome; do\n  echo \"Oi, $nome\"\ndone < nomes.txt"
+      },
+      "options": [
+        "Três linhas, porque o `read` separa os nomes no espaço.",
+        "Duas linhas, e depois espera alguém digitar no teclado.",
+        "Duas linhas, e para quando o `read` não acha mais nada.",
+        "Uma linha só, porque o `read` lê o arquivo de uma vez."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `<` põe o arquivo no lugar do teclado. Cada `read` pega uma linha inteira. Quando elas acabam, o `read` termina com um número diferente de 0, e o `while` para."
+    },
+    {
+      "id": "linux-m2-q41",
+      "code": "SHL-141",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Comando tar",
+      "interleaving": false,
+      "question": "Qual comando junta a pasta `docs` no arquivo `copia.tar.gz`?",
+      "options": [
+        "`tar -czf docs copia.tar.gz`",
+        "`tar -xzf copia.tar.gz docs`",
+        "`tar -tzf copia.tar.gz docs`",
+        "`tar -czf copia.tar.gz docs`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O `c` cria, o `z` comprime e o `f` diz que o **próximo** texto é o nome do arquivo. Por isso a cópia vem antes da pasta. O `x` extrai, e o `t` só lista."
+    },
+    {
+      "id": "linux-m2-q42",
+      "code": "SHL-142",
+      "week": 6,
+      "category": "Conceitual",
+      "concept": "Onde guardar a copia",
+      "interleaving": false,
+      "question": "Por que a cópia deve ficar em **outro** disco, e não só em outra pasta?",
+      "options": [
+        "Se o disco quebrar, a cópia não se perde junto.",
+        "Se o disco encher, a cópia fica mais comprimida.",
+        "Se a pasta mudar de nome, a cópia muda também.",
+        "Se o script falhar, a cópia é feita outra vez."
+      ],
+      "answerIndex": 0,
+      "explanation": "No mesmo disco, um defeito leva o original e a cópia. Outra pasta só protege de um erro seu, como apagar um arquivo sem querer."
+    },
+    {
+      "id": "linux-m2-q43",
+      "code": "SHL-143",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Data no nome",
+      "interleaving": false,
+      "question": "Por que `2026-12-30.tar.gz` é um nome melhor que `30-12-2026.tar.gz`?",
+      "options": [
+        "Com o ano antes, o arquivo ocupa menos espaço.",
+        "Na lista por nome, as datas ficam em ordem.",
+        "O `tar` só aceita nomes que comecem pelo ano.",
+        "O Linux lê a data do nome e avisa se é velha."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `ls` ordena pelos caracteres, da esquerda para a direita. Com o dia na frente, 02 de janeiro de 2027 apareceria antes de 30 de dezembro de 2026. Use `date +%Y-%m-%d`."
+    },
+    {
+      "id": "linux-m2-q44",
+      "code": "SHL-144",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Ordem das acoes",
+      "interleaving": false,
+      "question": "O script primeiro apaga as cópias antigas e depois roda o `tar`. Num dia, o `tar` falha. Como você fica?",
+      "options": [
+        "Sem as antigas, mas com a cópia nova completa.",
+        "Com as antigas, porque o erro desfaz o apagar.",
+        "Sem as antigas e sem uma cópia nova que preste.",
+        "Com as antigas, porque o `tar` as recupera."
+      ],
+      "answerIndex": 2,
+      "explanation": "Nada se desfaz sozinho. Por isso a ordem é: copiar, **conferir** e só então apagar. Com `if tar …; then`, a parte que apaga só roda se a cópia deu certo."
+    },
+    {
+      "id": "linux-m2-q45",
+      "code": "SHL-145",
+      "week": 6,
+      "category": "Conceitual",
+      "concept": "Conferir antes de apagar",
+      "interleaving": false,
+      "question": "O que vale a pena conferir **antes** de apagar as cópias antigas? Marque tudo.",
+      "type": "multi",
+      "options": [
+        "Se o `tar` terminou com 0",
+        "Se a cópia antiga é a maior",
+        "Se a cópia nova pode ser listada",
+        "Se o nome do script tem `.sh`",
+        "Se o disco externo está ligado"
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "O `mountpoint` diz se o disco está ligado naquela pasta. Sem ele, a cópia iria para o disco do computador. O `tar -tzf` lê a cópia inteira, e falha se ela estiver cortada."
+    },
+    {
+      "id": "linux-m2-q46",
+      "code": "SHL-146",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Idade dos arquivos",
+      "interleaving": false,
+      "question": "No destino há cópias de 3, 9, 12 e 30 dias. O que `find /mnt/backup -name '*.tar.gz' -mtime +10 -delete` apaga?",
+      "options": [
+        "As cópias de 3 e de 9 dias",
+        "Só a cópia de 30 dias, a última",
+        "Todas, menos a cópia de 3 dias",
+        "As cópias de 12 e de 30 dias"
+      ],
+      "answerIndex": 3,
+      "explanation": "O `+10` quer dizer **mais** de 10 dias. Rode primeiro sem o `-delete` e leia a lista. E mantenha o `-name`: sem ele, o `find` apagaria qualquer arquivo antigo daquela pasta."
+    },
+    {
+      "id": "linux-m2-q47",
+      "code": "SHL-147",
+      "week": 6,
+      "category": "Interleaving",
+      "concept": "Variavel vazia no caminho",
+      "interleaving": true,
+      "question": "O script tem `rm -r \"$destino\"/*`, mas alguém esqueceu de preencher `destino`. O que o `rm` tenta apagar?",
+      "options": [
+        "Tudo o que há na raiz do sistema.",
+        "Tudo o que há na sua pasta pessoal.",
+        "Nada, porque o caminho está vazio.",
+        "Nada, porque as aspas o protegem."
+      ],
+      "answerIndex": 0,
+      "explanation": "Uma variável que não existe vira **nada**, e sobra `/*`: a raiz. As aspas não ajudam aqui. Escreva `\"${destino:?}\"/*`: com a variável vazia, o bash para o script antes do `rm`."
+    },
+    {
+      "id": "linux-m2-q48",
+      "code": "SHL-148",
+      "week": 6,
+      "category": "Interleaving",
+      "concept": "Registro com os erros",
+      "interleaving": true,
+      "question": "O script roda de madrugada com `tar … >> copia.log`. O `tar` falhou, mas o registro está vazio. O que faltou?",
+      "options": [
+        "Usar só um `>`, porque o `>>` ignora erros.",
+        "Mandar também a saída de erro, com `2>&1`.",
+        "Pôr o `sudo` antes, para poder ler os erros.",
+        "Trocar o `>>` por `|`, que leva os dois juntos."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `>>` leva só a saída 1. Os erros saem pela 2, que não foi para o arquivo. O certo é `tar … >> copia.log 2>&1`, nessa ordem."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "linux-m2-fc01",
+      "week": 1,
+      "front": "O que é um **shell script**?",
+      "back": "Um arquivo de texto com comandos, que o shell executa em ordem.",
+      "tag": "Scripts"
+    },
+    {
+      "id": "linux-m2-fc02",
+      "week": 1,
+      "front": "O que vai na **primeira linha** de um script do bash?",
+      "back": "`#!/bin/bash`. Ela diz qual programa vai ler o arquivo.",
+      "tag": "Scripts"
+    },
+    {
+      "id": "linux-m2-fc03",
+      "week": 1,
+      "front": "Como escrever um **comentário** no script?",
+      "back": "Com `#` no começo. O bash ignora a linha.",
+      "tag": "Scripts"
+    },
+    {
+      "id": "linux-m2-fc04",
+      "week": 1,
+      "front": "Como dar a um script a permissão de executar?",
+      "back": "`chmod +x script.sh`",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc05",
+      "week": 1,
+      "front": "Por que `./script.sh`, e não só `script.sh`?",
+      "back": "Porque a pasta atual não está no PATH. O `./` diz onde o arquivo está.",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc06",
+      "week": 1,
+      "front": "Dá para rodar um script **sem** o `x`? Como?",
+      "back": "Sim: `bash script.sh`. Quem executa é o bash.",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc07",
+      "week": 1,
+      "front": "O `.sh` no nome é obrigatório?",
+      "back": "Não. Ele só avisa as pessoas do que se trata.",
+      "tag": "Scripts"
+    },
+    {
+      "id": "linux-m2-fc08",
+      "week": 1,
+      "front": "O que é o **PATH**?",
+      "back": "A lista de pastas em que o shell procura os comandos.",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc09",
+      "week": 1,
+      "front": "Um script com `cd` muda a pasta do seu terminal? Por quê?",
+      "back": "Não. Ele roda em outro bash, que tem a sua própria pasta atual.",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc10",
+      "week": 1,
+      "front": "O que `source script.sh` faz de diferente?",
+      "back": "Roda os comandos no shell em que você está, sem abrir outro.",
+      "tag": "Rodar"
+    },
+    {
+      "id": "linux-m2-fc11",
+      "week": 2,
+      "front": "Como criar a variável `nome` com o valor `Ana`?",
+      "back": "`nome=Ana`, sem espaços e sem cifrão.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc12",
+      "week": 2,
+      "front": "Quando o cifrão entra: ao criar ou ao usar a variável?",
+      "back": "Ao usar: `echo \"$nome\"`.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc13",
+      "week": 2,
+      "front": "O que as aspas **simples** fazem com `$nome`?",
+      "back": "Nada muda: o texto fica exatamente como foi escrito.",
+      "tag": "Aspas"
+    },
+    {
+      "id": "linux-m2-fc14",
+      "week": 2,
+      "front": "O que as aspas **duplas** fazem com `$nome`?",
+      "back": "Deixam o bash trocar pelo valor e mantêm os espaços.",
+      "tag": "Aspas"
+    },
+    {
+      "id": "linux-m2-fc15",
+      "week": 2,
+      "front": "Como guardar numa variável o que um comando mostra?",
+      "back": "`hoje=$(date)`",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc16",
+      "week": 2,
+      "front": "Para que servem as chaves em `${nome}_velho`?",
+      "back": "Para mostrar onde o nome da variável termina.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc17",
+      "week": 2,
+      "front": "O que o bash põe no lugar de uma variável que não existe?",
+      "back": "Nada. Ele não avisa, e o comando roda com um vazio no lugar.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc18",
+      "week": 2,
+      "front": "`nome` e `NOME` são a mesma variável?",
+      "back": "Não. O bash diferencia maiúsculas de minúsculas.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc19",
+      "week": 2,
+      "front": "Por que escrever `\"$arq\"`, e não `$arq`?",
+      "back": "Para um nome com espaços chegar ao comando como uma coisa só.",
+      "tag": "Aspas"
+    },
+    {
+      "id": "linux-m2-fc20",
+      "week": 2,
+      "front": "O que o `export` faz com uma variável?",
+      "back": "Passa uma cópia dela aos programas que este shell iniciar.",
+      "tag": "Variáveis"
+    },
+    {
+      "id": "linux-m2-fc21",
+      "week": 3,
+      "front": "O que há em `$1` e `$2`?",
+      "back": "O primeiro e o segundo valor escritos depois do nome do script.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc22",
+      "week": 3,
+      "front": "O que há em `$0`?",
+      "back": "O nome do script, do jeito que você o chamou.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc23",
+      "week": 3,
+      "front": "O que o `$#` mostra?",
+      "back": "Quantos argumentos chegaram.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc24",
+      "week": 3,
+      "front": "O que o `\"$@\"` entrega?",
+      "back": "Todos os argumentos, cada um inteiro, mesmo com espaços.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc25",
+      "week": 3,
+      "front": "Como ler o **décimo** argumento?",
+      "back": "Com chaves: `${10}`. Sem elas, o bash lê `$1` e junta um zero.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc26",
+      "week": 3,
+      "front": "O que há em `$1` se a pessoa não passar nada?",
+      "back": "Nada, e o bash não avisa.",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc27",
+      "week": 3,
+      "front": "Como guardar em `nome` o que a pessoa digitar?",
+      "back": "`read nome`, sem cifrão.",
+      "tag": "Perguntar"
+    },
+    {
+      "id": "linux-m2-fc28",
+      "week": 3,
+      "front": "Como perguntar e ler na mesma linha?",
+      "back": "`read -p \"Seu nome? \" nome`",
+      "tag": "Perguntar"
+    },
+    {
+      "id": "linux-m2-fc29",
+      "week": 3,
+      "front": "Como passar um nome com espaço como um argumento só?",
+      "back": "Entre aspas: `./abrir.sh \"minha foto.jpg\"`",
+      "tag": "Argumentos"
+    },
+    {
+      "id": "linux-m2-fc30",
+      "week": 3,
+      "front": "Argumento ou `read`: qual serve para um script que roda sozinho?",
+      "back": "Argumento. O `read` ficaria sem ninguém para responder.",
+      "tag": "Perguntar"
+    },
+    {
+      "id": "linux-m2-fc31",
+      "week": 4,
+      "front": "O que o `$?` guarda?",
+      "back": "O número que o último comando deixou ao terminar.",
+      "tag": "Status"
+    },
+    {
+      "id": "linux-m2-fc32",
+      "week": 4,
+      "front": "Que número quer dizer que deu certo?",
+      "back": "0. Os outros, até 255, indicam algum problema.",
+      "tag": "Status"
+    },
+    {
+      "id": "linux-m2-fc33",
+      "week": 4,
+      "front": "O `$?` vale 127. O que aconteceu?",
+      "back": "O bash não encontrou o comando.",
+      "tag": "Status"
+    },
+    {
+      "id": "linux-m2-fc34",
+      "week": 4,
+      "front": "Como terminar o script agora e avisar que houve erro?",
+      "back": "`exit 1`, ou outro número diferente de zero.",
+      "tag": "Status"
+    },
+    {
+      "id": "linux-m2-fc35",
+      "week": 4,
+      "front": "O que fecha um `if`?",
+      "back": "`fi`, que é `if` ao contrário.",
+      "tag": "if"
+    },
+    {
+      "id": "linux-m2-fc36",
+      "week": 4,
+      "front": "Quando a parte do `else` roda?",
+      "back": "Quando o comando testado termina com um número diferente de zero.",
+      "tag": "if"
+    },
+    {
+      "id": "linux-m2-fc37",
+      "week": 4,
+      "front": "O que testam `[ -f nota.txt ]` e `[ -d docs ]`?",
+      "back": "`-f`: existe e é um arquivo. `-d`: existe e é uma pasta.",
+      "tag": "if"
+    },
+    {
+      "id": "linux-m2-fc38",
+      "week": 4,
+      "front": "Como testar se `$a` é **maior** que `$b`, em números?",
+      "back": "`[ \"$a\" -gt \"$b\" ]`",
+      "tag": "if"
+    },
+    {
+      "id": "linux-m2-fc39",
+      "week": 4,
+      "front": "Quando o segundo comando roda em `a && b`?",
+      "back": "Só quando `a` termina com 0.",
+      "tag": "Encadear"
+    },
+    {
+      "id": "linux-m2-fc40",
+      "week": 4,
+      "front": "E em `a || b`?",
+      "back": "Só quando `a` termina com um número diferente de zero.",
+      "tag": "Encadear"
+    },
+    {
+      "id": "linux-m2-fc41",
+      "week": 5,
+      "front": "Como passar por todos os `.txt` da pasta?",
+      "back": "`for f in *.txt; do … done`",
+      "tag": "for"
+    },
+    {
+      "id": "linux-m2-fc42",
+      "week": 5,
+      "front": "O que muda em cada volta do `for`?",
+      "back": "O valor da variável: ela recebe o próximo item da lista.",
+      "tag": "for"
+    },
+    {
+      "id": "linux-m2-fc43",
+      "week": 5,
+      "front": "O que `${f%.txt}` devolve se `f` é `nota.txt`?",
+      "back": "`nota`: o valor sem aquele final.",
+      "tag": "for"
+    },
+    {
+      "id": "linux-m2-fc44",
+      "week": 5,
+      "front": "Como repetir de 1 a 10?",
+      "back": "`for i in {1..10}; do … done`",
+      "tag": "for"
+    },
+    {
+      "id": "linux-m2-fc45",
+      "week": 5,
+      "front": "Quando o `while` para?",
+      "back": "Quando o comando testado termina com um número diferente de 0.",
+      "tag": "while"
+    },
+    {
+      "id": "linux-m2-fc46",
+      "week": 5,
+      "front": "O que causa um laço que nunca para?",
+      "back": "Nada dentro dele muda o que o teste olha.",
+      "tag": "while"
+    },
+    {
+      "id": "linux-m2-fc47",
+      "week": 5,
+      "front": "Como somar 1 em `n`?",
+      "back": "`n=$((n + 1))`",
+      "tag": "while"
+    },
+    {
+      "id": "linux-m2-fc48",
+      "week": 5,
+      "front": "Como ler um arquivo linha por linha?",
+      "back": "`while read -r linha; do … done < arquivo.txt`",
+      "tag": "while"
+    },
+    {
+      "id": "linux-m2-fc49",
+      "week": 5,
+      "front": "O que fazer antes de rodar um laço que apaga ou renomeia?",
+      "back": "Pôr `echo` na frente do comando e ler o que ele faria.",
+      "tag": "Cuidado"
+    },
+    {
+      "id": "linux-m2-fc50",
+      "week": 5,
+      "front": "`for` ou `while`: qual serve para uma lista que você já tem?",
+      "back": "`for`. O `while` serve para repetir enquanto uma condição vale.",
+      "tag": "for"
+    },
+    {
+      "id": "linux-m2-fc51",
+      "week": 6,
+      "front": "O que faz `tar -czf copia.tar.gz docs`?",
+      "back": "Junta e comprime a pasta `docs` num arquivo só.",
+      "tag": "tar"
+    },
+    {
+      "id": "linux-m2-fc52",
+      "week": 6,
+      "front": "Como ver o que há numa cópia sem abrir?",
+      "back": "`tar -tzf copia.tar.gz`",
+      "tag": "tar"
+    },
+    {
+      "id": "linux-m2-fc53",
+      "week": 6,
+      "front": "Como abrir uma cópia em **outra** pasta?",
+      "back": "`tar -xzf copia.tar.gz -C pasta`. Assim, ela não passa por cima dos arquivos de agora.",
+      "tag": "tar"
+    },
+    {
+      "id": "linux-m2-fc54",
+      "week": 6,
+      "front": "Que formato de data deixa os nomes em ordem?",
+      "back": "Ano, mês e dia: `date +%Y-%m-%d`",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc55",
+      "week": 6,
+      "front": "Qual é a ordem segura de um script de cópia?",
+      "back": "Copiar, conferir e só então apagar as antigas.",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc56",
+      "week": 6,
+      "front": "O que o `mountpoint` responde?",
+      "back": "Se há um disco ligado naquela pasta.",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc57",
+      "week": 6,
+      "front": "Para que serve um arquivo de registro (log)?",
+      "back": "Para saber depois o que deu certo e o que falhou.",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc58",
+      "week": 6,
+      "front": "O que o `-mtime +10` procura no `find`?",
+      "back": "Arquivos mudados há mais de 10 dias.",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc59",
+      "week": 6,
+      "front": "O que o `cron` faz?",
+      "back": "Roda um comando em horários marcados, sem ninguém pedir.",
+      "tag": "Cópia"
+    },
+    {
+      "id": "linux-m2-fc60",
+      "week": 6,
+      "front": "Como saber se uma cópia serve mesmo?",
+      "back": "Abra em outra pasta e compare com o original.",
+      "tag": "Cópia"
+    }
+  ]
+}

@@ -7,6 +7,7 @@
     {
       "id": "linux-m1-q01",
       "code": "LNX-101",
+      "week": 1,
       "category": "Conceitual",
       "concept": "Terminal e shell",
       "interleaving": false,
@@ -29,6 +30,7 @@
     {
       "id": "linux-m1-q02",
       "code": "LNX-102",
+      "week": 1,
       "category": "Aplicacao",
       "concept": "Ajuda no terminal",
       "interleaving": false,
@@ -51,6 +53,7 @@
     {
       "id": "linux-m1-q03",
       "code": "LNX-103",
+      "week": 1,
       "category": "Aplicacao",
       "concept": "Leitura do manual",
       "interleaving": false,
@@ -73,6 +76,7 @@
     {
       "id": "linux-m1-q04",
       "code": "LNX-104",
+      "week": 1,
       "category": "Conceitual",
       "concept": "Terminal e shell",
       "interleaving": false,
@@ -95,6 +99,7 @@
     {
       "id": "linux-m1-q05",
       "code": "LNX-105",
+      "week": 1,
       "category": "Conceitual",
       "concept": "Comando embutido no shell",
       "interleaving": false,
@@ -117,6 +122,7 @@
     {
       "id": "linux-m1-q06",
       "code": "LNX-106",
+      "week": 1,
       "category": "Aplicacao",
       "concept": "Arquivos ocultos",
       "interleaving": false,
@@ -133,6 +139,7 @@
     {
       "id": "linux-m1-q07",
       "code": "LNX-107",
+      "week": 1,
       "category": "Conceitual",
       "concept": "Ajuda no terminal",
       "interleaving": false,
@@ -156,6 +163,7 @@
     {
       "id": "linux-m1-q08",
       "code": "LNX-108",
+      "week": 1,
       "category": "Interleaving",
       "concept": "Golfos da Execucao e Avaliacao",
       "interleaving": true,
@@ -178,6 +186,7 @@
     {
       "id": "linux-m1-q09",
       "code": "LNX-109",
+      "week": 1,
       "category": "Interleaving",
       "concept": "Avaliacao Heuristica de Nielsen",
       "interleaving": true,
@@ -190,80 +199,1496 @@
       ],
       "answerIndex": 0,
       "explanation": "O menu deixa a opção à vista, e basta **reconhecer**. O terminal pede que você **lembre** o nome. O `man` e o `--help` ajudam, mas só depois que você já sabe qual comando procurar."
+    },
+    {
+      "id": "linux-m1-q10",
+      "code": "LNX-110",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Caminho relativo",
+      "interleaving": false,
+      "question": "Por que o último comando falhou?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "ana@pc:~$ ls\ndocs  site\nana@pc:~$ cd site\nana@pc:~/site$ cd docs\nbash: cd: docs: No such file or directory"
+      },
+      "options": [
+        "O bash procurou docs dentro de site, a pasta atual.",
+        "O bash procurou docs dentro da raiz, e não de site.",
+        "O bash exige `./` antes do nome de qualquer pasta.",
+        "O bash só entra em pastas que já foram listadas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem barra no começo, `docs` é um caminho **relativo**: vale a partir de onde você está. Em `~` a pasta existia; dentro de `~/site`, não. De qualquer lugar, funcionaria `cd ~/docs`."
+    },
+    {
+      "id": "linux-m1-q11",
+      "code": "LNX-111",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Caminho relativo",
+      "interleaving": false,
+      "question": "Você está em `/home/ana/site/css` e quer ir para `/home/ana/docs`. Qual comando leva até lá?",
+      "options": [
+        "`cd ../docs`",
+        "`cd ../../docs`",
+        "`cd ./../docs`",
+        "`cd /../../docs`"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada `..` sobe uma pasta: o primeiro leva a `site`, o segundo, a `ana`, e ali está `docs`. Com a barra no começo, o caminho parte da raiz, e acima dela não há mais nada: daria em `/docs`."
+    },
+    {
+      "id": "linux-m1-q12",
+      "code": "LNX-112",
+      "week": 2,
+      "category": "Conceitual",
+      "concept": "Caminho absoluto",
+      "interleaving": false,
+      "question": "Marque **todos** os comandos que levam ao mesmo lugar, não importa em que pasta você esteja.",
+      "type": "multi",
+      "options": [
+        "`cd ~/site`",
+        "`cd ../site`",
+        "`cd /etc/apt`",
+        "`cd ./site`",
+        "`cd /home`"
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "O que começa com `/` parte da raiz, e o que começa com `~` parte da sua pasta pessoal: os dois pontos de partida são fixos. Já `.` e `..` mudam conforme a pasta em que você está."
+    },
+    {
+      "id": "linux-m1-q13",
+      "code": "LNX-113",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Completar com Tab",
+      "interleaving": false,
+      "question": "Você digita `cd do`, aperta Tab duas vezes, e nada aparece. O que isso indica?",
+      "options": [
+        "Mais de uma pasta daqui tem nome que começa com do.",
+        "A pasta existe aqui, mas ainda está vazia por dentro.",
+        "Nenhuma pasta daqui tem um nome que comece com do.",
+        "O Tab só completa nomes de comandos, e não de pastas."
+      ],
+      "answerIndex": 2,
+      "explanation": "Se houvesse uma só opção, o Tab completaria na primeira vez. Se houvesse várias, mostraria a lista na segunda. Nada nas duas é um aviso cedo: o nome está errado ou você está em outra pasta."
+    },
+    {
+      "id": "linux-m1-q14",
+      "code": "LNX-114",
+      "week": 2,
+      "category": "Conceitual",
+      "concept": "Nomes no Linux",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre pastas e a relação entre elas:",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "No disco do Linux, `cd Docs` e `cd docs` podem levar a pastas diferentes.",
+        "second": "O comando `cd`, sem mais nada, leva à sua pasta pessoal."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas uma não explica a outra. O que explica a I é que o Linux diferencia maiúsculas de minúsculas. Em `/mnt/c`, que é o disco do Windows, os dois nomes levam à mesma pasta."
+    },
+    {
+      "id": "linux-m1-q15",
+      "code": "LNX-115",
+      "week": 2,
+      "category": "Aplicacao",
+      "concept": "Pasta atual",
+      "interleaving": false,
+      "question": "Você começa em `/home/ana` e roda os comandos abaixo. O que o `pwd` mostra?",
+      "visual": {
+        "type": "code",
+        "title": "Comandos",
+        "lang": "bash",
+        "code": "cd site/css\ncd ..\ncd ../docs\npwd"
+      },
+      "options": [
+        "`/home/ana/css`",
+        "`/home/ana/site`",
+        "`/home/site/docs`",
+        "`/home/ana/docs`"
+      ],
+      "answerIndex": 3,
+      "explanation": "Siga um passo por vez: `/home/ana/site/css`, depois `/home/ana/site`. O último sobe para `/home/ana` e entra em `docs`."
+    },
+    {
+      "id": "linux-m1-q16",
+      "code": "LNX-116",
+      "week": 2,
+      "category": "Interleaving",
+      "concept": "Imagem vs Container",
+      "interleaving": true,
+      "question": "Você entra num container com `docker exec -it web bash` e digita `cd /`. Que pasta é essa?",
+      "options": [
+        "A raiz do container, separada da raiz do Ubuntu.",
+        "A raiz do Ubuntu, a mesma usada fora do container.",
+        "A pasta pessoal do usuário que criou o container.",
+        "A pasta do Ubuntu de onde o container foi iniciado."
+      ],
+      "answerIndex": 0,
+      "explanation": "O caminho absoluto parte da raiz que o **processo** enxerga. O container tem a sua própria árvore de pastas, montada a partir da imagem. Por isso `/etc` lá dentro não é o `/etc` do seu Ubuntu."
+    },
+    {
+      "id": "linux-m1-q17",
+      "code": "LNX-117",
+      "week": 2,
+      "category": "Interleaving",
+      "concept": "Arquivos ocultos",
+      "interleaving": true,
+      "question": "Toda pasta mostra estes dois primeiros itens no `ls -a`. O que eles são?",
+      "visual": {
+        "type": "code",
+        "title": "Saída",
+        "lang": "bash",
+        "code": "$ ls -a\n.  ..  .bashrc  docs"
+      },
+      "options": [
+        "A pasta pessoal e a pasta raiz do sistema.",
+        "A pasta atual e a pasta que fica acima dela.",
+        "Dois arquivos ocultos que o `ls` acabou de criar.",
+        "A pasta de antes e a pasta em que você entrou."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `.` é a própria pasta, e o `..` é a de cima. São os mesmos nomes que você usa em `./docs` e `cd ..`. Só aparecem com `-a` porque começam com ponto, como todo item oculto."
+    },
+    {
+      "id": "linux-m1-q18",
+      "code": "LNX-118",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Mover e renomear",
+      "interleaving": false,
+      "question": "Você roda `mv a.txt b`, e não existe nada chamado `b` na pasta. O que acontece?",
+      "options": [
+        "O bash cria a pasta b e guarda o arquivo nela.",
+        "O comando falha, pois não há pasta de destino.",
+        "O arquivo passa a se chamar b, na mesma pasta.",
+        "O arquivo some, pois o destino não foi achado."
+      ],
+      "answerIndex": 2,
+      "explanation": "Para o Linux, renomear é mover para outro nome. Se `b` fosse uma pasta, o arquivo iria para dentro dela. Por isso confira o destino: um erro de digitação vira um nome novo, sem aviso."
+    },
+    {
+      "id": "linux-m1-q19",
+      "code": "LNX-119",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Copiar por cima",
+      "interleaving": false,
+      "question": "`a.txt` tem a palavra um, e `b.txt` tem a palavra dois. Depois de `cp a.txt b.txt`, o que há em `b.txt`?",
+      "options": [
+        "Só dois: o `cp` não mexe em arquivo que já existe.",
+        "Um e dois: o conteúdo novo foi posto no final.",
+        "Nada: o `cp` parou e perguntou se podia trocar.",
+        "Só um: o conteúdo antigo foi trocado sem aviso."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `cp` e o `mv` escrevem por cima do destino sem perguntar. Com `-i`, eles perguntam antes: `cp -i a.txt b.txt`."
+    },
+    {
+      "id": "linux-m1-q20",
+      "code": "LNX-120",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Nomes com espaço",
+      "interleaving": false,
+      "question": "A pasta tem um arquivo chamado `minhas notas.txt`. Por que o `rm` não o encontrou?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ rm minhas notas.txt\nrm: cannot remove 'minhas': No such file or directory\nrm: cannot remove 'notas.txt': No such file or directory"
+      },
+      "options": [
+        "O espaço separa os nomes, e o `rm` procurou dois.",
+        "O `rm` não apaga arquivos de texto sem usar o `-r`.",
+        "O arquivo é oculto, e o `rm` só vê os que aparecem.",
+        "O nome é longo demais, e o `rm` o cortou em dois."
+      ],
+      "answerIndex": 0,
+      "explanation": "Quem separa a linha nos espaços é o **shell**, antes de iniciar o `rm`. Com aspas, o nome vira um só: `rm \"minhas notas.txt\"`. O Tab também resolve: completa o nome já com o espaço protegido."
+    },
+    {
+      "id": "linux-m1-q21",
+      "code": "LNX-121",
+      "week": 3,
+      "category": "Conceitual",
+      "concept": "Apagar no terminal",
+      "interleaving": false,
+      "question": "Marque **todas** as frases verdadeiras sobre apagar no terminal.",
+      "type": "multi",
+      "options": [
+        "O `rm` não manda nada para a lixeira do sistema.",
+        "O `rm -r` pede confirmação antes de cada arquivo.",
+        "O `rm` sem opções apaga arquivos, mas não pastas.",
+        "O `rm` guarda uma cópia até você fechar a janela.",
+        "O `rmdir` só apaga uma pasta que já esteja vazia."
+      ],
+      "answerIndices": [
+        0,
+        2,
+        4
+      ],
+      "explanation": "Apagou, acabou. O `rm -r` apaga a pasta com tudo dentro, sem perguntar. Um bom hábito é rodar `ls` com o mesmo caminho antes: você vê o que vai sumir."
+    },
+    {
+      "id": "linux-m1-q22",
+      "code": "LNX-122",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Ler arquivos",
+      "interleaving": false,
+      "question": "Um registro tem 50 mil linhas. Qual comando mostra uma tela por vez e deixa procurar uma palavra?",
+      "options": [
+        "`cat app.log`",
+        "`less app.log`",
+        "`head app.log`",
+        "`tail app.log`"
+      ],
+      "answerIndex": 1,
+      "explanation": "O `less` abre o arquivo para passear: `/palavra` procura, `n` vai ao próximo e `q` sai. São as mesmas teclas do `man`, que usa o `less` para mostrar as páginas. O `cat` despeja tudo, e `head` e `tail` mostram só o começo e o fim."
+    },
+    {
+      "id": "linux-m1-q23",
+      "code": "LNX-123",
+      "week": 3,
+      "category": "Aplicacao",
+      "concept": "Criar pastas",
+      "interleaving": false,
+      "question": "Nenhuma das três pastas existe. Qual comando cria todas de uma vez?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ mkdir a/b/c\nmkdir: cannot create directory 'a/b/c': No such file or directory"
+      },
+      "options": [
+        "`mkdir -a a/b/c`",
+        "`mkdir /a/b/c`",
+        "`mkdir -p a/b/c`",
+        "`touch -p a/b/c`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `mkdir` sozinho só cria a última pasta do caminho, e as outras já precisam existir. O `-p`, de *parents*, cria as que faltam. A dica está no manual: `man mkdir`."
+    },
+    {
+      "id": "linux-m1-q24",
+      "code": "LNX-124",
+      "week": 3,
+      "category": "Interleaving",
+      "concept": "Caminho relativo",
+      "interleaving": true,
+      "question": "Você está em `~/site/css` e quer copiar `cor.css` para a sua pasta pessoal. Qual comando faz isso?",
+      "options": [
+        "`cp ~ cor.css`",
+        "`cp cor.css /`",
+        "`cp cor.css .`",
+        "`cp cor.css ~`"
+      ],
+      "answerIndex": 3,
+      "explanation": "Primeiro a origem, depois o destino. A origem é relativa, porque o arquivo está na pasta atual. O destino é o `~`. O `/` é a raiz do sistema, e o `.` é a pasta em que o arquivo já está."
+    },
+    {
+      "id": "linux-m1-q25",
+      "code": "LNX-125",
+      "week": 3,
+      "category": "Interleaving",
+      "concept": "Regras de Ouro de Shneiderman",
+      "interleaving": true,
+      "question": "Alguém apaga a pasta errada com `rm -r` e não tem como voltar atrás. Qual regra de ouro de Shneiderman isso contraria?",
+      "options": [
+        "Permitir desfazer ações",
+        "Manter a consistência",
+        "Dar retorno informativo",
+        "Reduzir a carga mental"
+      ],
+      "answerIndex": 0,
+      "explanation": "Uma ação fácil de **desfazer** deixa a pessoa explorar sem medo. O terminal escolheu rapidez, e a proteção fica com você: `ls` antes, `rm -i` para confirmar e cópia do que importa."
+    },
+    {
+      "id": "linux-m1-q26",
+      "code": "LNX-126",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Permissoes no Linux",
+      "interleaving": false,
+      "question": "Rui não é o dono do arquivo, mas está no grupo `devs`. O que ele pode fazer com o `deploy.sh`?",
+      "visual": {
+        "type": "code",
+        "title": "Saída do ls -l",
+        "lang": "bash",
+        "code": "-rwxr-x--- 1 ana devs 812 Dec 30 10:00 deploy.sh"
+      },
+      "options": [
+        "Ler e modificar, mas não executar o arquivo.",
+        "Ler e executar, mas não modificar o arquivo.",
+        "Modificar e executar, mas não ler o arquivo.",
+        "Ler, modificar e também executar o arquivo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Tire o primeiro sinal e leia de três em três: `rwx` é do dono, `r-x` é do grupo e `---` é dos outros. Rui cai no segundo bloco: tem `r` e `x`, e no lugar do `w` há um traço."
+    },
+    {
+      "id": "linux-m1-q27",
+      "code": "LNX-127",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Permissoes em numeros",
+      "interleaving": false,
+      "question": "Você quer ler e modificar um arquivo, deixar o grupo só ler e não dar nada aos outros. Qual comando faz isso?",
+      "options": [
+        "`chmod 644 a.txt`",
+        "`chmod 460 a.txt`",
+        "`chmod 640 a.txt`",
+        "`chmod 750 a.txt`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Some 4 para ler, 2 para escrever e 1 para executar. Dono: 4 + 2 = 6. Grupo: 4. Outros: 0. A ordem dos três números é sempre dono, grupo e outros."
+    },
+    {
+      "id": "linux-m1-q28",
+      "code": "LNX-128",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Permissoes em pastas",
+      "interleaving": false,
+      "question": "Rui não é o dono nem está no grupo desta pasta. O que ele consegue fazer nela?",
+      "visual": {
+        "type": "code",
+        "title": "Saída do ls -ld",
+        "lang": "bash",
+        "code": "drwxr-xr-- 2 ana ana 4096 Dec 30 10:00 fotos"
+      },
+      "options": [
+        "Abrir os arquivos, mas não ver a lista de nomes.",
+        "Entrar com o `cd`, mas não ver a lista de nomes.",
+        "Criar arquivos novos, mas não apagar os antigos.",
+        "Ver os nomes dos arquivos, mas não abrir nenhum."
+      ],
+      "answerIndex": 3,
+      "explanation": "Os outros têm só o `r`. Numa pasta, ele mostra a **lista de nomes**. Para passar pela pasta, entrar nela ou abrir algo lá dentro, é preciso o `x`. O `ls -l` de Rui até lista os nomes, mas com `?` no lugar dos detalhes."
+    },
+    {
+      "id": "linux-m1-q29",
+      "code": "LNX-129",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "Permissoes em pastas",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre permissões de pasta e a relação entre elas:",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "Quem tem só permissão de leitura numa pasta não consegue entrar nela com o `cd`.",
+        "second": "Numa pasta, a permissão que deixa entrar é o `x`, e não o `r`."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Na aula, ao ver a Luiza ser barrada na pasta do Daniel, ele diz que faltou a leitura. A pasta não dava nada a ela, mas quem barra o `cd` é a falta do `x`."
+    },
+    {
+      "id": "linux-m1-q30",
+      "code": "LNX-130",
+      "week": 4,
+      "category": "Aplicacao",
+      "concept": "Permissoes em pastas",
+      "interleaving": false,
+      "question": "`nota.txt` é só de leitura até para Ana, a dona dele. Ana também é dona da pasta e tem `rwx` nela. Ela consegue apagar o arquivo?",
+      "visual": {
+        "type": "code",
+        "title": "Saída do ls -la",
+        "lang": "bash",
+        "code": "drwxrwxr-x 2 ana ana 4096 Dec 30 10:00 .\n-r--r--r-- 1 ana ana   20 Dec 30 10:00 nota.txt"
+      },
+      "options": [
+        "Sim, pois apagar depende do `w` da pasta.",
+        "Não, pois apagar depende do `w` do arquivo.",
+        "Não, pois só o root apaga algo de leitura.",
+        "Sim, pois o dono ignora as suas permissões."
+      ],
+      "answerIndex": 0,
+      "explanation": "Apagar é mudar a **lista de nomes** da pasta, e não o conteúdo do arquivo. O `w` que conta é o da pasta, junto com o `x`. O `rm` só pergunta antes, por gentileza, quando o arquivo é de leitura."
+    },
+    {
+      "id": "linux-m1-q31",
+      "code": "LNX-131",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "Dono do arquivo",
+      "interleaving": false,
+      "question": "Ana é a dona de um arquivo, mas tirou de si mesma todas as permissões. O que ela ainda pode fazer com ele?",
+      "options": [
+        "Ler o conteúdo, já que ela continua a dona dele.",
+        "Usar o `chmod` e devolver as permissões a si.",
+        "Só esperar: agora apenas o root muda o arquivo.",
+        "Usar o `chown` e virar a dona dele outra vez."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ser dono e ter permissão são coisas diferentes. Sem o `r`, nem a dona lê. Mas mudar as permissões é um direito do **dono** e do root, e ele não depende de `r`, `w` ou `x`."
+    },
+    {
+      "id": "linux-m1-q32",
+      "code": "LNX-132",
+      "week": 4,
+      "category": "Conceitual",
+      "concept": "Permissoes em numeros",
+      "interleaving": false,
+      "question": "Num servidor com várias pessoas, alguém rodou `chmod 777 config.php`. Marque **tudo** que passou a valer para quem chega até a pasta.",
+      "type": "multi",
+      "options": [
+        "Qualquer usuário do servidor lê o arquivo.",
+        "Qualquer usuário do servidor é dono do arquivo.",
+        "Qualquer usuário do servidor muda o arquivo.",
+        "Qualquer usuário do servidor é agora um root."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O 777 dá ler, escrever e executar a todos. O dono continua o mesmo, e ninguém vira root. Quase sempre o que se queria era trocar o dono ou o grupo, e não abrir o arquivo a todo mundo."
+    },
+    {
+      "id": "linux-m1-q33",
+      "code": "LNX-133",
+      "week": 4,
+      "category": "Interleaving",
+      "concept": "Comando embutido no shell",
+      "interleaving": true,
+      "question": "A pasta `/root` é fechada para você. `sudo cd /root` também falha, com *command not found*. Por quê?",
+      "options": [
+        "O `sudo` pede o caminho todo, como em `/bin/cd`.",
+        "O `sudo` só vale para quem já entrou como root.",
+        "O `sudo` inicia programas, e o `cd` é do shell.",
+        "O `sudo` esconde o erro quando a pasta é fechada."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `sudo` inicia um **programa** como root, e o `cd` é embutido no bash. Mesmo que existisse um programa `cd`, ele mudaria só a própria pasta. Para olhar lá dentro, use `sudo ls /root`."
+    },
+    {
+      "id": "linux-m1-q34",
+      "code": "LNX-134",
+      "week": 4,
+      "category": "Interleaving",
+      "concept": "Dono do arquivo",
+      "interleaving": true,
+      "question": "Um container que roda como root gravou `saida.txt` numa pasta sua, e agora você não consegue editar o arquivo. O que resolve sem abrir o arquivo a todos?",
+      "options": [
+        "`sudo chmod 777 saida.txt`",
+        "`chmod u+w saida.txt`",
+        "`sudo chown root saida.txt`",
+        "`sudo chown ana saida.txt`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O arquivo nasceu com o root como dono. O `chown` devolve a posse a você, e trocar o dono exige `sudo`. O 777 até deixaria editar, mas deixaria todo mundo. O `chmod` sem `sudo` falha: só o dono ou o root mudam as permissões."
+    },
+    {
+      "id": "linux-m1-q35",
+      "code": "LNX-135",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Redirecionamento",
+      "interleaving": false,
+      "question": "`log.txt` tem três linhas. Depois de `echo fim > log.txt`, o que há no arquivo?",
+      "options": [
+        "Só a palavra fim: as três linhas se perderam.",
+        "As três linhas, com a palavra fim no final.",
+        "As três linhas, com a palavra fim no começo.",
+        "Só as três linhas: o arquivo não foi mexido."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `>` esvazia o arquivo e escreve do zero, sem avisar. Para juntar no final, são dois sinais: `echo fim >> log.txt`."
+    },
+    {
+      "id": "linux-m1-q36",
+      "code": "LNX-136",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Pipe",
+      "interleaving": false,
+      "question": "`n.txt` tem 40 linhas, mas o comando abaixo mostra 1. Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ echo n.txt | wc -l\n1"
+      },
+      "options": [
+        "O `wc` só conta a primeira linha vinda do pipe.",
+        "O `wc` recebeu o texto n.txt, e não o conteúdo.",
+        "O `echo` abriu o arquivo, mas só leu uma linha.",
+        "O pipe junta todas as linhas do arquivo em uma."
+      ],
+      "answerIndex": 1,
+      "explanation": "Pelo pipe passa o **texto que o primeiro comando mostraria na tela**. O `echo` só repete o que você escreveu: uma linha com o nome. Para contar o conteúdo: `cat n.txt | wc -l` ou `wc -l n.txt`."
+    },
+    {
+      "id": "linux-m1-q37",
+      "code": "LNX-137",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Saida padrao e saida de erro",
+      "interleaving": false,
+      "question": "Por que a contagem deu zero, se apareceu uma linha na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ ls nada.txt | wc -l\nls: cannot access 'nada.txt': No such file or directory\n0"
+      },
+      "options": [
+        "O pipe leva só os erros, e a conta saiu zerada.",
+        "O `wc` pula as linhas que trazem a palavra No.",
+        "O pipe leva a saída padrão, e o erro foi à tela.",
+        "O `wc` rodou antes do `ls` e não achou o que contar."
+      ],
+      "answerIndex": 2,
+      "explanation": "Todo comando tem **duas saídas**: a padrão e a de erro. O `|` liga só a padrão. Como o `ls` não listou nada, o `wc` recebeu zero linhas, e a mensagem de erro foi direto para a tela."
+    },
+    {
+      "id": "linux-m1-q38",
+      "code": "LNX-138",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Saida padrao e saida de erro",
+      "interleaving": false,
+      "question": "O que o final `2> /dev/null` faz neste comando?",
+      "visual": {
+        "type": "code",
+        "title": "Comando",
+        "lang": "bash",
+        "code": "find / -name notas.txt 2> /dev/null"
+      },
+      "options": [
+        "Some com os resultados e deixa os erros na tela.",
+        "Guarda os erros num arquivo, para ler mais tarde.",
+        "Encerra a busca no primeiro erro que ela achar.",
+        "Some com os erros e deixa os resultados na tela."
+      ],
+      "answerIndex": 3,
+      "explanation": "O 2 é o número da saída de erro, e `/dev/null` descarta tudo o que recebe. A busca continua igual; só os avisos de *Permission denied* deixam de poluir a tela."
+    },
+    {
+      "id": "linux-m1-q39",
+      "code": "LNX-139",
+      "week": 5,
+      "category": "Conceitual",
+      "concept": "Pipe",
+      "interleaving": false,
+      "question": "O arquivo tem uva, banana, uva e maca, um por linha. Por que o `sort` vem antes do `uniq -c`?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ sort frutas.txt | uniq -c\n      1 banana\n      1 maca\n      2 uva"
+      },
+      "options": [
+        "O `uniq` só junta linhas iguais que estão seguidas.",
+        "O `uniq` só lê texto que já está em ordem alfabética.",
+        "O `uniq` só conta a primeira letra de cada linha.",
+        "O `uniq` só funciona quando recebe texto do `sort`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `uniq` compara cada linha só com a anterior. As duas uvas estavam separadas, e sem o `sort` cada uma contaria 1. Cada programa faz uma coisa pequena; o resultado vem da combinação."
+    },
+    {
+      "id": "linux-m1-q40",
+      "code": "LNX-140",
+      "week": 5,
+      "category": "Aplicacao",
+      "concept": "Redirecionamento",
+      "interleaving": false,
+      "question": "Você queria ordenar o arquivo nele mesmo, e ele ficou vazio. O que aconteceu?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ sort frutas.txt > frutas.txt\n$ wc -c frutas.txt\n0 frutas.txt"
+      },
+      "options": [
+        "O `sort` apagou as linhas, pois já estavam em ordem.",
+        "O bash esvaziou o arquivo antes de iniciar o `sort`.",
+        "O bash mandou o resultado para um arquivo temporário.",
+        "O `sort` leu o arquivo, mas gravou só os erros nele."
+      ],
+      "answerIndex": 1,
+      "explanation": "Quem cuida do `>` é o **shell**, e ele abre e esvazia o destino antes de o programa começar. O `sort` já encontrou um arquivo vazio. Grave em outro nome ou use `sort -o frutas.txt frutas.txt`."
+    },
+    {
+      "id": "linux-m1-q41",
+      "code": "LNX-141",
+      "week": 5,
+      "category": "Interleaving",
+      "concept": "sudo e redirecionamento",
+      "interleaving": true,
+      "question": "`sudo echo 1 > /etc/teste` responde *Permission denied*, mesmo com a senha certa. Por quê?",
+      "options": [
+        "O `echo` é do shell, e o `sudo` não o encontra.",
+        "O `/etc` não aceita arquivos novos, nem do root.",
+        "Quem abre o arquivo é o bash, e ele não é root.",
+        "O `sudo` só vale para leitura, e não para escrita."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `sudo` vale para o `echo`. O `>` é tarefa do **seu** bash, que abre `/etc/teste` com as suas permissões. Uma saída comum é `echo 1 | sudo tee /etc/teste`: aí quem escreve é o `tee`, como root."
+    },
+    {
+      "id": "linux-m1-q42",
+      "code": "LNX-142",
+      "week": 5,
+      "category": "Interleaving",
+      "concept": "Ciclo de vida do container",
+      "interleaving": true,
+      "question": "`docker logs web | grep ERRO` ainda mostra linhas sem a palavra ERRO. O que explica isso?",
+      "options": [
+        "O `grep` só filtra arquivos, e não o texto de um pipe.",
+        "O `docker logs` ignora o pipe e escreve só na tela.",
+        "O `grep` para de filtrar depois da primeira linha.",
+        "Essas linhas saem pela saída de erro, fora do pipe."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `docker logs` separa as duas saídas do programa do container, e muitos programas escrevem seus avisos na de erro. Junte as duas antes do pipe: `docker logs web 2>&1 | grep ERRO`."
+    },
+    {
+      "id": "linux-m1-q43",
+      "code": "LNX-143",
+      "week": 6,
+      "category": "Conceitual",
+      "concept": "Processos e sinais",
+      "interleaving": false,
+      "question": "Você abre dois terminais e roda o `top` nos dois. O que existe agora?",
+      "options": [
+        "Um programa e dois processos, cada um com seu PID.",
+        "Dois programas e um processo, com um PID para os dois.",
+        "Um programa e um processo, com um PID em cada janela.",
+        "Dois programas e dois processos, com o mesmo PID."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **programa** é o arquivo no disco. O **processo** é ele em execução, com memória e número próprios. Por isso dá para encerrar um `top` sem mexer no outro."
+    },
+    {
+      "id": "linux-m1-q44",
+      "code": "LNX-144",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Processos e sinais",
+      "interleaving": false,
+      "question": "Um programa com PID 4321 travou. Qual ordem é a mais segura para ele?",
+      "options": [
+        "`kill -9 4321` e, se ele continuar, `kill 4321`.",
+        "`kill 4321` e, se ele continuar, `kill -9 4321`.",
+        "`kill -9 4321` e, se ele continuar, `top 4321`.",
+        "`rm 4321` e, se ele continuar, `kill -9 4321`."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `kill` sozinho **pede** que o programa termine, e ele pode salvar o que estava fazendo. O `-9` encerra à força, sem essa chance. Primeiro peça; force só se não houver resposta."
+    },
+    {
+      "id": "linux-m1-q45",
+      "code": "LNX-145",
+      "week": 6,
+      "category": "Conceitual",
+      "concept": "Processos e sinais",
+      "interleaving": false,
+      "question": "Avalie as duas asserções sobre o `kill` e a relação entre elas:",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "assertions": {
+        "first": "Um programa pode ignorar o `kill 4321`, mas não o `kill -9 4321`.",
+        "second": "O número 9 faz o sistema repetir o pedido até o programa aceitar."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira, e a II, falsa. O 9 não é uma quantidade: é o **número do sinal**. O 15, que é o padrão, chega ao programa, e ele decide o que fazer. O 9 é aplicado pelo sistema, sem passar pelo programa."
+    },
+    {
+      "id": "linux-m1-q46",
+      "code": "LNX-146",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Fechar o terminal",
+      "interleaving": false,
+      "question": "Você iniciou `python treino.py &` e fechou a janela do terminal. O que aconteceu com o treino?",
+      "options": [
+        "Continuou, pois o `&` o separa de vez da janela.",
+        "Pausou, e volta a andar ao abrir outra janela.",
+        "Encerrou, pois o shell repassou o aviso de fim.",
+        "Continuou, pois outra janela assume o programa."
+      ],
+      "answerIndex": 2,
+      "explanation": "Ao fechar a janela, o shell recebe o sinal **SIGHUP** e o repassa aos programas que iniciou. O `&` só libera o teclado: o programa continua ligado àquele shell. Testado no Ubuntu com `sleep`."
+    },
+    {
+      "id": "linux-m1-q47",
+      "code": "LNX-147",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Fechar o terminal",
+      "interleaving": false,
+      "question": "Qual comando deixa o treino rodando mesmo depois de fechar a janela?",
+      "options": [
+        "`sudo python treino.py &`",
+        "`time python treino.py &`",
+        "`echo python treino.py &`",
+        "`nohup python treino.py &`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O `nohup`, de *no hangup*, faz o programa ignorar o SIGHUP. O que ele mostraria na tela vai para o arquivo `nohup.out`."
+    },
+    {
+      "id": "linux-m1-q48",
+      "code": "LNX-148",
+      "week": 6,
+      "category": "Aplicacao",
+      "concept": "Segundo plano",
+      "interleaving": false,
+      "question": "Qual comando faz o programa voltar a andar **e** deixa o terminal livre?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ sleep 100\n^Z\n[1]+  Stopped                 sleep 100"
+      },
+      "options": [
+        "`bg %1`",
+        "`fg %1`",
+        "`ps %1`",
+        "`rm %1`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O Ctrl+Z **pausou** o programa. O `bg` o faz continuar em segundo plano, e o `fg` também o faz continuar, mas ocupando o terminal. O `%1` é o número entre colchetes."
+    },
+    {
+      "id": "linux-m1-q49",
+      "code": "LNX-149",
+      "week": 6,
+      "category": "Interleaving",
+      "concept": "Permissoes no Linux",
+      "interleaving": true,
+      "question": "Você roda `kill 812` e recebe *Operation not permitted*. Qual é o motivo mais provável?",
+      "options": [
+        "O processo já terminou, e o número dele está livre.",
+        "O processo é de outro usuário, e você não é root.",
+        "O processo ignorou o pedido, e faltou usar o `-9`.",
+        "O processo está em outra pasta, e faltou o caminho."
+      ],
+      "answerIndex": 1,
+      "explanation": "Processos também têm **dono**. Você só envia sinais aos seus; para os outros, é preciso `sudo`. Se ele já tivesse terminado, a mensagem seria *No such process*."
+    },
+    {
+      "id": "linux-m1-q50",
+      "code": "LNX-150",
+      "week": 6,
+      "category": "Interleaving",
+      "concept": "Container vs Maquina Virtual",
+      "interleaving": true,
+      "question": "Dentro do container, o nginx aparece com PID 1. No Linux que roda o container, aparece com PID 8123. O que isso mostra?",
+      "options": [
+        "São dois processos, um dentro e o outro de fora.",
+        "É um processo só, que reinicia ao mudar o PID.",
+        "É um processo só, com um número em cada lugar.",
+        "São dois processos, e o de fora copia o de dentro."
+      ],
+      "answerIndex": 2,
+      "explanation": "O container não é outro computador. É um processo do mesmo Linux, que enxerga uma lista própria de processos, numerada a partir do 1."
+    },
+    {
+      "id": "linux-m1-q51",
+      "code": "LNX-151",
+      "week": 7,
+      "category": "Conceitual",
+      "concept": "Pacotes",
+      "interleaving": false,
+      "question": "`sudo apt update` terminou sem erro. O que mudou no computador?",
+      "options": [
+        "Os programas; todos estão na versão mais nova.",
+        "O Ubuntu; ele passou para a edição seguinte.",
+        "Os repositórios; os mais antigos foram tirados.",
+        "A lista de versões; nenhum programa foi trocado."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `update` só pergunta aos repositórios o que existe de novo. Quem baixa e troca os programas é o `upgrade`."
+    },
+    {
+      "id": "linux-m1-q52",
+      "code": "LNX-152",
+      "week": 7,
+      "category": "Aplicacao",
+      "concept": "Pacotes",
+      "interleaving": false,
+      "question": "O repositório já tem a versão nova de um programa, mas `sudo apt upgrade` diz que não há nada a fazer. O que faltou?",
+      "options": [
+        "Rodar o `update` antes, para conhecer a versão nova.",
+        "Rodar o `install` antes, para baixar a versão nova.",
+        "Rodar o `remove` antes, para tirar a versão antiga.",
+        "Rodar o `upgrade` com `-f`, para forçar a versão nova."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `apt` decide pela lista guardada no seu computador. Se ela está velha, ele não sabe da versão nova. Por isso os dois costumam vir juntos: `sudo apt update && sudo apt upgrade`."
+    },
+    {
+      "id": "linux-m1-q53",
+      "code": "LNX-153",
+      "week": 7,
+      "category": "Conceitual",
+      "concept": "Dependencias",
+      "interleaving": false,
+      "question": "Você pediu um pacote, e o `apt` avisou que vai instalar cinco. Por quê?",
+      "options": [
+        "Os outros quatro são versões antigas do mesmo.",
+        "Os outros quatro são peças de que ele depende.",
+        "Os outros quatro são cópias, caso haja um erro.",
+        "Os outros quatro são atualizações do sistema."
+      ],
+      "answerIndex": 1,
+      "explanation": "Muitos programas usam bibliotecas feitas por outras pessoas. O pacote declara essas **dependências**, e o `apt` busca as que faltam. O `apt show nome` mostra a lista na linha *Depends*."
+    },
+    {
+      "id": "linux-m1-q54",
+      "code": "LNX-154",
+      "week": 7,
+      "category": "Conceitual",
+      "concept": "Repositorios",
+      "interleaving": false,
+      "question": "No Ubuntu, o endereço do repositório oficial começa com `http`, sem o `s`. O que garante que o pacote não foi trocado no caminho?",
+      "options": [
+        "O endereço, que só o Ubuntu consegue registrar.",
+        "O `sudo`, que examina o pacote antes de instalar.",
+        "A assinatura, que o `apt` confere com uma chave.",
+        "O tamanho, que precisa bater com o do programa."
+      ],
+      "answerIndex": 2,
+      "explanation": "O repositório assina a lista de pacotes, e o `apt` confere essa assinatura com uma **chave pública** que já está no computador. Um pacote trocado no caminho não bate com a lista, e o `apt` recusa.",
+      "explanationVisual": {
+        "type": "code",
+        "title": "Trecho de ubuntu.sources",
+        "lang": "bash",
+        "code": "URIs: http://archive.ubuntu.com/ubuntu/\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg"
+      }
+    },
+    {
+      "id": "linux-m1-q55",
+      "code": "LNX-155",
+      "week": 7,
+      "category": "Conceitual",
+      "concept": "Repositorios",
+      "interleaving": false,
+      "question": "O site de um programa manda colar duas linhas: uma adiciona a chave da empresa e a outra, o repositório dela. Marque **tudo** que passa a valer.",
+      "type": "multi",
+      "options": [
+        "O `apt` aceita pacotes assinados pela empresa.",
+        "O Ubuntu revisa cada pacote feito pela empresa.",
+        "O `apt upgrade` atualiza os programas da empresa.",
+        "O `apt` deixa de usar os repositórios oficiais."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Você passou a **confiar** naquela empresa: o que ela publicar pode entrar no seu computador como root, no próximo `upgrade`. Ninguém do Ubuntu revisa. Adicione só repositórios de quem você confia."
+    },
+    {
+      "id": "linux-m1-q56",
+      "code": "LNX-156",
+      "week": 7,
+      "category": "Aplicacao",
+      "concept": "Dependencias",
+      "interleaving": false,
+      "question": "Você baixou um `.deb` e usou `sudo dpkg -i`. Ele reclamou de dependências que faltam. O que explica isso?",
+      "options": [
+        "O `dpkg` busca o que falta, mas só com o `apt` aberto.",
+        "O arquivo `.deb` é de outro Linux, como o Fedora.",
+        "O arquivo `.deb` veio sem a senha do repositório.",
+        "O `dpkg` instala o arquivo, mas não busca o que falta."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `dpkg` cuida só do arquivo que recebeu. Quem conhece os repositórios é o `apt`. `sudo apt install ./programa.deb` instala o arquivo **e** busca as dependências."
+    },
+    {
+      "id": "linux-m1-q57",
+      "code": "LNX-157",
+      "week": 7,
+      "category": "Interleaving",
+      "concept": "Permissoes no Linux",
+      "interleaving": true,
+      "question": "O que resolve este erro, e por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Sessão no terminal",
+        "lang": "bash",
+        "code": "$ apt update\nE: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)"
+      },
+      "options": [
+        "Usar o `sudo`, pois essas pastas são do root.",
+        "Usar o `chmod 777`, pois a pasta está fechada.",
+        "Usar o `kill -9`, pois outro `apt` está aberto.",
+        "Usar o `apt install`, pois a lista está vazia."
+      ],
+      "answerIndex": 0,
+      "explanation": "O número 13 é *Permission denied*: instalar programas mexe em pastas do root. O `chmod 777` abriria pastas do sistema a todos. Se fosse outro `apt` aberto, a mensagem diria que outro processo está usando a trava."
+    },
+    {
+      "id": "linux-m1-q58",
+      "code": "LNX-158",
+      "week": 7,
+      "category": "Interleaving",
+      "concept": "Imagem vs Container",
+      "interleaving": true,
+      "question": "Num container do Ubuntu, você instalou o `curl` com o `apt`. Depois criou outro container da mesma imagem. O `curl` está nele?",
+      "options": [
+        "Sim: o que o `apt` instala entra logo na imagem.",
+        "Não: ele ficou só no container em que foi posto.",
+        "Sim: o `apt` é um só para todos os containers.",
+        "Não: o `apt` não instala nada num container."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `apt` gravou arquivos naquele container, e a imagem não muda. Para todos os containers nascerem com o `curl`, a instalação vai no Dockerfile: `RUN apt-get update && apt-get install -y curl`."
     }
   ],
   "flashcards": [
     {
       "id": "linux-m1-fc01",
+      "week": 1,
       "front": "O que o **terminal** faz?",
       "back": "Mostra o texto na tela e recebe o que você digita. É a janela, como o Windows Terminal.",
       "tag": "Terminal e shell"
     },
     {
       "id": "linux-m1-fc02",
+      "week": 1,
       "front": "O que o **shell** faz?",
       "back": "Lê o comando que você digitou e o executa. Exemplos: bash, PowerShell e cmd.",
       "tag": "Terminal e shell"
     },
     {
       "id": "linux-m1-fc03",
+      "week": 1,
       "front": "Você digita `bash` dentro do PowerShell. **Quem** inicia o bash?",
       "back": "O PowerShell. Um shell pode iniciar outro, e o `exit` encerra o de dentro e devolve você ao de fora.",
       "tag": "Terminal e shell"
     },
     {
       "id": "linux-m1-fc04",
+      "week": 1,
       "front": "O WSL usa **SSH** para abrir o Ubuntu?",
       "back": "Não. O Ubuntu roda no seu próprio PC. O SSH conecta a outro computador, pela rede.",
       "tag": "Terminal e shell"
     },
     {
       "id": "linux-m1-fc05",
+      "week": 1,
       "front": "Como saber se um comando é embutido no bash ou um programa separado?",
       "back": "Com `type` e o nome dele. Exemplo: `type cd`.",
       "tag": "Ajuda"
     },
     {
       "id": "linux-m1-fc06",
+      "week": 1,
       "front": "Onde ver a ajuda de um comando **embutido** no bash?",
       "back": "No `help`. Exemplo: `help cd`.",
       "tag": "Ajuda"
     },
     {
       "id": "linux-m1-fc07",
+      "week": 1,
       "front": "Onde ver a ajuda de um **programa separado**, como o `ls`?",
       "back": "No manual, com `man ls`, ou no resumo, com `ls --help`.",
       "tag": "Ajuda"
     },
     {
       "id": "linux-m1-fc08",
+      "week": 1,
       "front": "Dentro do `man`, como procurar uma palavra e como sair?",
       "back": "`/palavra` procura, `n` vai para o próximo resultado e `q` sai.",
       "tag": "Ajuda"
     },
     {
       "id": "linux-m1-fc09",
+      "week": 1,
       "front": "No manual, o que querem dizer os **colchetes** em `ls [OPTION]... [FILE]...`?",
       "back": "Que aquela parte é opcional. Por isso o `ls` funciona sozinho.",
       "tag": "Ajuda"
     },
     {
       "id": "linux-m1-fc10",
+      "week": 1,
       "front": "Qual é a diferença entre `ls -a` e `ls --all`?",
       "back": "Nenhuma no resultado: `-a` é a forma curta e `--all`, a completa.",
       "tag": "Opções"
     },
     {
       "id": "linux-m1-fc11",
+      "week": 1,
       "front": "O que torna um arquivo **oculto** no Linux?",
       "back": "O nome começar com ponto, como `.bashrc`.",
       "tag": "Arquivos ocultos"
     },
     {
       "id": "linux-m1-fc12",
+      "week": 1,
       "front": "Por que o `cd` precisa ser **embutido** no shell?",
       "back": "Porque cada programa só muda a sua própria pasta atual. Um `cd` separado mudaria a dele, se encerraria, e o shell ficaria onde estava.",
       "tag": "Comando embutido"
+    },
+    {
+      "id": "linux-m1-fc13",
+      "week": 2,
+      "front": "O que o `pwd` mostra?",
+      "back": "O caminho absoluto da pasta em que você está.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc14",
+      "week": 2,
+      "front": "O que é `/`, sozinho?",
+      "back": "A raiz: a pasta de onde saem todas as outras.",
+      "tag": "Caminhos"
+    },
+    {
+      "id": "linux-m1-fc15",
+      "week": 2,
+      "front": "O que o `~` quer dizer?",
+      "back": "A sua pasta pessoal, como `/home/ana`.",
+      "tag": "Caminhos"
+    },
+    {
+      "id": "linux-m1-fc16",
+      "week": 2,
+      "front": "Como reconhecer um caminho **absoluto**?",
+      "back": "Começa com `/` e vale de qualquer pasta. Exemplo: `/home/ana/docs`.",
+      "tag": "Caminhos"
+    },
+    {
+      "id": "linux-m1-fc17",
+      "week": 2,
+      "front": "Um caminho **relativo** parte de onde?",
+      "back": "Da pasta em que você está. Exemplo: `docs/notas`.",
+      "tag": "Caminhos"
+    },
+    {
+      "id": "linux-m1-fc18",
+      "week": 2,
+      "front": "O que são `.` e `..`?",
+      "back": "`.` é a pasta atual, e `..` é a que fica acima dela.",
+      "tag": "Caminhos"
+    },
+    {
+      "id": "linux-m1-fc19",
+      "week": 2,
+      "front": "Para onde vai o `cd` sem nada depois?",
+      "back": "Para a sua pasta pessoal.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc20",
+      "week": 2,
+      "front": "Como subir **duas** pastas de uma vez?",
+      "back": "`cd ../..`",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc21",
+      "week": 2,
+      "front": "Como voltar para a pasta em que você estava antes?",
+      "back": "`cd -`",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc22",
+      "week": 2,
+      "front": "O que a tecla **Tab** faz quando só há uma opção? E quando há várias?",
+      "back": "Com uma, completa o nome. Com várias, aperte duas vezes para ver a lista.",
+      "tag": "Atalhos"
+    },
+    {
+      "id": "linux-m1-fc23",
+      "week": 3,
+      "front": "Qual comando cria uma pasta?",
+      "back": "`mkdir nome`",
+      "tag": "Criar"
+    },
+    {
+      "id": "linux-m1-fc24",
+      "week": 3,
+      "front": "Qual comando cria um arquivo vazio?",
+      "back": "`touch nome`",
+      "tag": "Criar"
+    },
+    {
+      "id": "linux-m1-fc25",
+      "week": 3,
+      "front": "O que o `touch` faz num arquivo que **já existe**?",
+      "back": "Só atualiza a data dele. O conteúdo continua igual.",
+      "tag": "Criar"
+    },
+    {
+      "id": "linux-m1-fc26",
+      "week": 3,
+      "front": "No `cp` e no `mv`, o que vem primeiro: origem ou destino?",
+      "back": "A origem. Depois, o destino: `cp origem destino`.",
+      "tag": "Copiar e mover"
+    },
+    {
+      "id": "linux-m1-fc27",
+      "week": 3,
+      "front": "Como copiar uma **pasta** com tudo dentro?",
+      "back": "`cp -r pasta destino`",
+      "tag": "Copiar e mover"
+    },
+    {
+      "id": "linux-m1-fc28",
+      "week": 3,
+      "front": "Quais são os dois usos do `mv`?",
+      "back": "Mover para outra pasta e trocar o nome.",
+      "tag": "Copiar e mover"
+    },
+    {
+      "id": "linux-m1-fc29",
+      "week": 3,
+      "front": "Como apagar uma pasta que **não** está vazia?",
+      "back": "`rm -r pasta`. Não há lixeira: confira o caminho antes.",
+      "tag": "Apagar"
+    },
+    {
+      "id": "linux-m1-fc30",
+      "week": 3,
+      "front": "Qual é a diferença entre `cat` e `less`?",
+      "back": "`cat` mostra tudo de uma vez. `less` mostra uma tela por vez, e `q` sai.",
+      "tag": "Ler"
+    },
+    {
+      "id": "linux-m1-fc31",
+      "week": 3,
+      "front": "Como escrever um nome com **espaço** no terminal?",
+      "back": "Entre aspas: `\"minhas notas.txt\"`.",
+      "tag": "Nomes"
+    },
+    {
+      "id": "linux-m1-fc32",
+      "week": 3,
+      "front": "Como fazer o `cp` ou o `mv` perguntar antes de trocar um arquivo?",
+      "back": "Com `-i`: `cp -i origem destino`.",
+      "tag": "Copiar e mover"
+    },
+    {
+      "id": "linux-m1-fc33",
+      "week": 4,
+      "front": "O que `r`, `w` e `x` permitem num **arquivo**?",
+      "back": "`r` lê, `w` modifica e `x` executa.",
+      "tag": "Arquivos"
+    },
+    {
+      "id": "linux-m1-fc34",
+      "week": 4,
+      "front": "O que o `r` permite numa **pasta**?",
+      "back": "Ver a lista de nomes que há nela.",
+      "tag": "Pastas"
+    },
+    {
+      "id": "linux-m1-fc35",
+      "week": 4,
+      "front": "O que o `w` permite numa **pasta**?",
+      "back": "Criar, renomear e apagar o que há nela. Precisa vir junto com o `x`.",
+      "tag": "Pastas"
+    },
+    {
+      "id": "linux-m1-fc36",
+      "week": 4,
+      "front": "O que o `x` permite numa **pasta**?",
+      "back": "Entrar nela e chegar ao que está dentro.",
+      "tag": "Pastas"
+    },
+    {
+      "id": "linux-m1-fc37",
+      "week": 4,
+      "front": "Em `rwxr-x---`, de quem é cada bloco de três?",
+      "back": "Do dono, do grupo e dos outros, nessa ordem.",
+      "tag": "Ler o ls -l"
+    },
+    {
+      "id": "linux-m1-fc38",
+      "week": 4,
+      "front": "No `ls -l`, o que quer dizer a primeira letra ser `d`? E um traço?",
+      "back": "`d` é uma pasta. O traço é um arquivo comum.",
+      "tag": "Ler o ls -l"
+    },
+    {
+      "id": "linux-m1-fc39",
+      "week": 4,
+      "front": "Quanto valem `r`, `w` e `x` em números?",
+      "back": "`r` vale 4, `w` vale 2 e `x` vale 1. Some os que quiser dar.",
+      "tag": "Números"
+    },
+    {
+      "id": "linux-m1-fc40",
+      "week": 4,
+      "front": "O que quer dizer `chmod 755`?",
+      "back": "O dono pode tudo. O grupo e os outros leem e executam.",
+      "tag": "Números"
+    },
+    {
+      "id": "linux-m1-fc41",
+      "week": 4,
+      "front": "Qual é a diferença entre `chmod` e `chown`?",
+      "back": "`chmod` muda as permissões. `chown` muda o dono.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc42",
+      "week": 4,
+      "front": "Quem pode mudar as permissões de um arquivo?",
+      "back": "O dono dele e o root.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc43",
+      "week": 4,
+      "front": "O que o `sudo` faz?",
+      "back": "Roda **um** comando como root, se você estiver no grupo que pode usá-lo.",
+      "tag": "root"
+    },
+    {
+      "id": "linux-m1-fc44",
+      "week": 5,
+      "front": "O que o `>` faz com o que já havia no arquivo?",
+      "back": "Apaga. Ele escreve do zero, sem avisar.",
+      "tag": "Arquivos"
+    },
+    {
+      "id": "linux-m1-fc45",
+      "week": 5,
+      "front": "O que o `>>` faz?",
+      "back": "Junta a saída no final do arquivo.",
+      "tag": "Arquivos"
+    },
+    {
+      "id": "linux-m1-fc46",
+      "week": 5,
+      "front": "E se o arquivo depois do `>` ou do `>>` não existir?",
+      "back": "Ele é criado.",
+      "tag": "Arquivos"
+    },
+    {
+      "id": "linux-m1-fc47",
+      "week": 5,
+      "front": "O que o `|` faz?",
+      "back": "Entrega a saída padrão de um comando como entrada do outro.",
+      "tag": "Pipe"
+    },
+    {
+      "id": "linux-m1-fc48",
+      "week": 5,
+      "front": "Quais são as **duas** saídas de um comando, e os números delas?",
+      "back": "A padrão é a 1, e a de erro é a 2.",
+      "tag": "Saídas"
+    },
+    {
+      "id": "linux-m1-fc49",
+      "week": 5,
+      "front": "Como guardar só os erros num arquivo?",
+      "back": "`comando 2> erros.txt`",
+      "tag": "Saídas"
+    },
+    {
+      "id": "linux-m1-fc50",
+      "week": 5,
+      "front": "O que é o `/dev/null`?",
+      "back": "Um destino que descarta tudo o que recebe.",
+      "tag": "Saídas"
+    },
+    {
+      "id": "linux-m1-fc51",
+      "week": 5,
+      "front": "O que o `grep` faz?",
+      "back": "Mostra só as linhas que têm o texto procurado.",
+      "tag": "Filtros"
+    },
+    {
+      "id": "linux-m1-fc52",
+      "week": 5,
+      "front": "Como contar **linhas**?",
+      "back": "`wc -l`",
+      "tag": "Filtros"
+    },
+    {
+      "id": "linux-m1-fc53",
+      "week": 5,
+      "front": "Como contar quantas vezes cada linha se repete?",
+      "back": "`sort arquivo | uniq -c`",
+      "tag": "Filtros"
+    },
+    {
+      "id": "linux-m1-fc54",
+      "week": 6,
+      "front": "O que é um **processo**?",
+      "back": "Um programa em execução.",
+      "tag": "Processos"
+    },
+    {
+      "id": "linux-m1-fc55",
+      "week": 6,
+      "front": "O que é o **PID**?",
+      "back": "O número que identifica um processo.",
+      "tag": "Processos"
+    },
+    {
+      "id": "linux-m1-fc56",
+      "week": 6,
+      "front": "Como ver todos os processos, com o dono de cada um?",
+      "back": "`ps aux`",
+      "tag": "Ver"
+    },
+    {
+      "id": "linux-m1-fc57",
+      "week": 6,
+      "front": "Para que serve o `top`, e como sair dele?",
+      "back": "Mostra os processos e o que cada um consome, ao vivo. Sai com `q`.",
+      "tag": "Ver"
+    },
+    {
+      "id": "linux-m1-fc58",
+      "week": 6,
+      "front": "Como achar o PID de um programa pelo nome?",
+      "back": "`pgrep nome`",
+      "tag": "Ver"
+    },
+    {
+      "id": "linux-m1-fc59",
+      "week": 6,
+      "front": "O que o `kill PID` faz?",
+      "back": "Envia o sinal 15, que **pede** para o programa terminar.",
+      "tag": "Encerrar"
+    },
+    {
+      "id": "linux-m1-fc60",
+      "week": 6,
+      "front": "Quando usar `kill -9`?",
+      "back": "Só quando o programa não atende ao `kill` comum. Ele encerra à força.",
+      "tag": "Encerrar"
+    },
+    {
+      "id": "linux-m1-fc61",
+      "week": 6,
+      "front": "Qual é a diferença entre **Ctrl+C** e **Ctrl+Z**?",
+      "back": "Ctrl+C encerra o programa. Ctrl+Z só o pausa.",
+      "tag": "Segundo plano"
+    },
+    {
+      "id": "linux-m1-fc62",
+      "week": 6,
+      "front": "O que o `&` no fim do comando faz?",
+      "back": "Inicia o programa em segundo plano e devolve o terminal.",
+      "tag": "Segundo plano"
+    },
+    {
+      "id": "linux-m1-fc63",
+      "week": 6,
+      "front": "O que `bg` e `fg` fazem?",
+      "back": "`bg` continua em segundo plano. `fg` traz para o primeiro.",
+      "tag": "Segundo plano"
+    },
+    {
+      "id": "linux-m1-fc64",
+      "week": 6,
+      "front": "Como manter um programa rodando depois de fechar o terminal?",
+      "back": "`nohup comando &`",
+      "tag": "Segundo plano"
+    },
+    {
+      "id": "linux-m1-fc65",
+      "week": 7,
+      "front": "O que é um **pacote**?",
+      "back": "Um arquivo com o programa e as informações para instalá-lo. No Ubuntu, termina em `.deb`.",
+      "tag": "Conceitos"
+    },
+    {
+      "id": "linux-m1-fc66",
+      "week": 7,
+      "front": "O que é um **repositório**?",
+      "back": "Um servidor com muitos pacotes, de onde o `apt` baixa.",
+      "tag": "Conceitos"
+    },
+    {
+      "id": "linux-m1-fc67",
+      "week": 7,
+      "front": "O que é uma **dependência**?",
+      "back": "Outro pacote de que o programa precisa para funcionar.",
+      "tag": "Conceitos"
+    },
+    {
+      "id": "linux-m1-fc68",
+      "week": 7,
+      "front": "O que o `apt update` faz?",
+      "back": "Atualiza a **lista** de pacotes e versões. Não troca nenhum programa.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc69",
+      "week": 7,
+      "front": "O que o `apt upgrade` faz?",
+      "back": "Baixa e instala as versões novas dos programas que você tem.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc70",
+      "week": 7,
+      "front": "Como instalar e como remover um programa?",
+      "back": "`sudo apt install nome` e `sudo apt remove nome`.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc71",
+      "week": 7,
+      "front": "Como procurar um pacote e ver os detalhes dele?",
+      "back": "`apt search nome` e `apt show nome`.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc72",
+      "week": 7,
+      "front": "Qual é a diferença entre `dpkg -i` e `apt install`?",
+      "back": "O `dpkg` instala um arquivo `.deb` que você já tem. O `apt` baixa e resolve as dependências.",
+      "tag": "Comandos"
+    },
+    {
+      "id": "linux-m1-fc73",
+      "week": 7,
+      "front": "Como o `apt` sabe que um pacote veio mesmo do repositório?",
+      "back": "Confere a assinatura com uma chave pública guardada no computador.",
+      "tag": "Confiança"
+    },
+    {
+      "id": "linux-m1-fc74",
+      "week": 7,
+      "front": "Qual é a diferença entre `apt remove` e `apt purge`?",
+      "back": "`remove` tira o programa. `purge` tira também as configurações do sistema.",
+      "tag": "Comandos"
     }
   ]
 }
