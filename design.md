@@ -1,6 +1,6 @@
 # Estudos: design do site
 
-Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.ai/artifact/PW2WKkQK55MNieXs9ir99x), páginas "Protótipo", "Materiais, resumo e notas" e "Exemplos e notas". Segue a base visual do Fila.
+Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.ai/artifact/PW2WKkQK55MNieXs9ir99x), páginas "Protótipo", "Materiais, resumo e notas" e "Exemplos e notas"; as semanas, em 30/12/2026, página "Semanas", opção A. Segue a base visual do Fila.
 
 ## Princípios
 
@@ -14,10 +14,11 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Tela | Endereço | O que tem |
 |---|---|---|
 | Início | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
-| Módulo: Estudar | `#/ihc/01-fundamentos` | Vídeos lado a lado, questões e cartões. Em módulo de fala, as partes do treino e, embaixo, os desvios por minuto. Em módulo ainda sem questões, a trilha e os materiais |
+| Módulo: Estudar | `#/ihc/01-fundamentos` | Um bloco por semana; antes delas, o que ficou no meio, o diagnóstico (em módulo de fala) e os cartões de hoje. Em módulo de fala, embaixo, os desvios por minuto. Sem semanas, vídeos, questões e cartões; ainda sem questões, a trilha e os materiais |
+| Semana | `…/semana/2` | O que é só dela: vídeo, treino, resumo, materiais, questões e cartões. As questões, o resultado e os cartões dela ficam em `…/semana/2/questoes`, `/resultado` e `/cartoes` |
 | Módulo: Resumo | `…/resumo` | Sumário e o essencial de cada assunto, com o trecho da aula e os exemplos |
 | Módulo: Exemplos | `…/exemplos/6-2` | Um exemplo por página, com desenho, assuntos ao lado e Anterior, "2 de 4", Próximo. "6-2" é o segundo exemplo do assunto 6 |
-| Módulo: Materiais | `…/materiais` | Aulas e trechos usados, quantas questões e cartões saíram de cada um, e a leitura indicada. Em matéria sem aulas, vídeos e livros de outras pessoas, com a semana em que ajudam |
+| Módulo: Materiais | `…/materiais` | Aulas e trechos usados, quantas questões e cartões saíram de cada um, e a leitura indicada. Depois, ou no lugar delas, vídeos e leituras de outras pessoas, agrupados por semana. `?semana=2` leva ao grupo |
 | Módulo: Notas | `…/notas` | As notas do módulo em cartões, na largura toda, com "Nova nota" primeiro |
 | Minhas notas | `#/notas/<id>` | Todas as notas por módulo, com busca, e a nota aberta |
 | Nota publicada | `#/n/<código>` | Leitura, sem precisar de conta |
@@ -34,13 +35,15 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 
 ## Regras
 
+- **Semanas:** o botão azul fica na primeira semana sem nota; em módulo de fala, na parte da vez. Semana com nota mostra "Rever" e a nota; com algo no meio, "Continuar". Nada é trancado: dá para abrir qualquer uma. Cada semana tem a sua nota; o acerto de cada questão e o prazo de cada cartão são do módulo. A nota do módulo inteiro, de antes das semanas, fica guardada, mas não aparece.
+- **Resumo e Exemplos** seguem a ordem das semanas. O endereço de um assunto é a posição dele no arquivo, que não muda.
 - **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta; um toque no aviso leva à primeira delas. Sair no meio guarda o ponto.
-- **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo.
-- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema, que se grava duas vezes. O botão azul fica na parte da vez, guardada só no aparelho. Sair no meio guarda as frases e o ponto, também só no aparelho; o botão vira "Continuar". Módulo de treino não tem questões, cartões, nem Exemplos; Materiais só aparece quando há vídeos ou livros indicados.
+- **Cartões:** os vencidos vêm antes dos novos. "Errei" volta no fim da mesma sessão. Prazos pelo mesmo cálculo do portal antigo. Em módulo com semanas, cartão novo só entra na revisão do dia depois que você responde às questões da semana ou vê um cartão dela.
+- **Treino:** cada vez sorteia 5 frases, 3 perguntas e um tema, que se grava duas vezes. O botão azul fica na parte da vez, guardada só no aparelho. Sair no meio guarda as frases e o ponto, também só no aparelho; o botão vira "Continuar". Materiais só aparece quando há vídeos ou livros indicados.
 - **Página de livro:** só de livro que permite reproduzir, inteira e com o crédito. No PC, a página; no celular, as mesmas frases em texto, porque a letra da página ficaria pequena demais.
 - **Gravação:** para sozinha no limite (1 ou 2 minutos). O áudio fica só no aparelho, no IndexedDB, um por lugar: o novo toma o lugar do anterior. O primeiro diagnóstico nunca é trocado, para comparar quando ele for refeito. Sem microfone, dá para gravar em outro lugar e só contar aqui.
 - **Contagem:** um toque a cada desvio, com um botão por tipo. Só dá para guardar depois de ouvir até o fim; antes disso, o botão é "Pular sem contar". O site não corrige sozinho, porque a transcrição automática conserta "tamo" para "estamos" e esconde o desvio.
-- **Passar de semana:** no máximo o limite de desvios por minuto da semana (1 em Registro formal; de 2 a 5 em Dicção e fluência, porque ninguém fala sem nenhum) nos dois últimos dias de treino daquela semana, em gravação de pelo menos três quartos do tempo. O diagnóstico manda para a semana do desvio que mais apareceu.
+- **Passar de semana:** no máximo o limite de desvios por minuto da semana (1 em Registro formal; de 2 a 5 em Dicção e fluência e em Clareza e estrutura, porque ninguém fala sem nenhum) nos dois últimos dias de treino daquela semana, em gravação de pelo menos três quartos do tempo. O diagnóstico manda para a semana do desvio que mais apareceu.
 - **Desvios por minuto:** um quadro por tipo, na mesma escala, uma barra por dia, só os últimos 14 dias de treino. As contagens ficam só no aparelho.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
 - **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
@@ -53,7 +56,7 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Cartão inteiro clicável:** em Estudar, a área toda de cada bloco (ou linha, no celular) é o link, com a ação e uma seta no lugar do botão; a principal em azul. No Início, o destaque inteiro também leva ao módulo. Alvo maior e mais perto é mais rápido de acertar (lei de Fitts). Sem nada para fazer, o bloco não tem seta nem clique.
 - **Favoritar:** na faixa do módulo, um botão com borda e fundo claro; o nome aparece a partir de 1280px e, abaixo disso, só a estrela. No celular, a estrela fica na barra do alto.
 - **Vídeo sem link do YouTube não aparece.** Sem nenhum vídeo, Questões e Cartões viram dois blocos no PC. O vídeo toca no próprio lugar.
-- **Módulo da vez, no Início:** o das questões paradas no meio, com "Continuar"; senão, o primeiro ainda sem nota; com todos feitos, o de nota mais baixa.
+- **Módulo da vez, no Início:** o das questões paradas no meio, com "Continuar"; senão, a primeira semana (ou módulo sem semanas) ainda sem nota; com tudo feito, a de nota mais baixa.
 - **Tema:** segue o sistema.
 - **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança, também logo depois de clicar numa delas. Na última, com questão em branco, o Enter não entrega: só o botão "Ver nota". Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota. O foco vai para a resposta e depois para o cartão novo, para o leitor de tela acompanhar. Fechar o menu do celular devolve o foco ao botão que o abriu.
 - **Resultado:** cada errada mostra a questão inteira, com o cenário e as asserções.
@@ -68,7 +71,7 @@ Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que 
 | Tela | A partir de | O que muda |
 |---|---|---|
 | Início | 1500px | Destaque e capas lado a lado, até caberem na altura; daí em diante, no centro |
-| Estudar | janela de 768px | Questões, cartões e cada parte do treino viram blocos na largura toda |
+| Estudar | janela de 768px | As semanas viram blocos de uns 320px ou mais, lado a lado; dentro da semana, cada passo é um bloco, ou uma linha ao lado do vídeo |
 | Resumo | 1500, 2016 e 2720px | Assuntos em duas, três e quatro colunas |
 | Exemplos | sempre | O desenho cresce até onde a altura da tela deixa, sem empurrar o "Próximo" para fora |
 | Materiais | 990 e 2016px | Aulas e leitura, ou vídeos e livros, lado a lado; depois, as aulas em duas colunas |

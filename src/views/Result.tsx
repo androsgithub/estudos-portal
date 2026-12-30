@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react'
 import { Link, Navigate, useNavigate } from 'react-router'
-import type { Module, Question } from '@/lib/content'
+import { baseKey, type Module, type Question } from '@/lib/content'
 import { gradeText, saveQuiz, useProgress, type Answer } from '@/lib/progress'
 import { rightAnswers, startQuiz } from '@/lib/quiz'
 import { Assertions } from '@/ui/Assertions'
@@ -65,7 +65,7 @@ export function Result({ module: m }: { module: Module }) {
             <div className="flex flex-col items-start">
               <h1 className="font-serif text-[4.5rem] leading-none font-bold md:text-[6.5rem]"><span className="sr-only">Nota </span>{gradeText(attempt.score_pct)}</h1>
               <p className="mt-2 mb-4 md:mb-5 md:text-lg">{attempt.correct_count} de {attempt.total_questions} {attempt.total_questions === 1 ? 'certa' : 'certas'}</p>
-              {wrong.length > 0 ? <Button main onClick={redo}>{wrong.length === 1 ? 'Refazer a errada' : `Refazer as ${wrong.length} erradas`}</Button> : <ButtonLink main to={`/${m.key}`}>Voltar ao módulo</ButtonLink>}
+              {wrong.length > 0 ? <Button main onClick={redo}>{wrong.length === 1 ? 'Refazer a errada' : `Refazer as ${wrong.length} erradas`}</Button> : <ButtonLink main to={`/${m.key}`}>{m.key === baseKey(m.key) ? 'Voltar ao módulo' : 'Voltar à semana'}</ButtonLink>}
             </div>
             <Scene module={m} className="w-36 md:w-58" />
           </div>

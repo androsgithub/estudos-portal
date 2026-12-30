@@ -21,6 +21,7 @@ export interface Question {
   explanation: string
   visual?: Visual
   explanationVisual?: Visual
+  week?: number
 }
 
 export interface Card {
@@ -30,6 +31,7 @@ export interface Card {
   tag: string
   visual?: Visual
   visualPosition?: 'front' | 'back'
+  week?: number
 }
 
 export interface Video {
@@ -38,6 +40,7 @@ export interface Video {
   /** Id do YouTube. Vazio = ainda não enviado: o vídeo não aparece no site. */
   youtube: string
   cover?: string
+  week?: number
 }
 
 /** "5@8:25" é a aula 5 aos 8 minutos e 25 segundos. Em matéria sem aulas, o id do vídeo da `shelf` no lugar do número. */
@@ -54,6 +57,8 @@ export interface Topic {
   imageAlt?: string
   /** Exemplo com `from` veio da aula; sem ele, foi criado para o site. */
   examples: { title: string; text: string; from?: Ref }[]
+  /** Começa em 1. A posição do assunto no arquivo é o endereço dele e não muda: assunto novo entra no fim, e a tela ordena pela semana. */
+  week?: number
 }
 
 export interface Reading {
@@ -63,12 +68,12 @@ export interface Reading {
   parts: { text: string; from: Ref }[]
 }
 
-/** Vídeos e livros de outras pessoas, em matéria sem aulas. `why` diz para que serve e em que semana usar. */
+/** Vídeos e leituras de outras pessoas. `why` diz para que serve; sem `week`, vale para o módulo todo. */
 export interface Shelf {
   /** `at` é o minuto em que começa a parte útil; `captions` liga a legenda em português. */
-  videos: { title: string; by: string; youtube: string; length: string; at?: string; captions?: boolean; why: string }[]
+  videos: { title: string; by: string; youtube: string; length: string; at?: string; captions?: boolean; why: string; week?: number }[]
   /** `open` é o texto do link, quando não é um livro em PDF. `pages` só quando o livro permite reproduzir: a página como está, com o crédito, e as frases dela em texto, para o celular. */
-  books: { title: string; by: string; url: string; why: string; open?: string; pages?: BookPage[] }[]
+  books: { title: string; by: string; url: string; why: string; open?: string; pages?: BookPage[]; week?: number; kind?: 'livro' | 'pdf' | 'artigo' | 'documentação' }[]
 }
 export interface BookPage {
   name: string
@@ -88,9 +93,13 @@ export interface Lesson {
 
 export interface Module {
   key: string
+  /** Cada semana é um módulo menor, com o que é só dela. Vazio em módulo sem semanas, e nas próprias semanas. */
+  weeks: Module[]
+  /** Só nas semanas: a linha embaixo do título. */
+  detail?: string
   /** Aulas que pertencem ao módulo. Vazio em matéria sem aulas próprias: nela, `course` traz só as aulas citadas como origem. */
   lessons: number[]
-  /** Treino em voz alta, no lugar das questões e dos cartões. */
+  /** Treino em voz alta, em módulo de fala. */
   training?: Training
   topics: Topic[]
   readings: Reading[]
@@ -120,7 +129,8 @@ export interface Subject {
 const banks = import.meta.glob<{ questions: Question[]; flashcards: Card[] }>(['../../data/*/*.json', '!**/aulas.json'], { eager: true, import: 'default' })
 const courses = import.meta.glob<NonNullable<Subject['course']>>('../../data/*/aulas.json', { eager: true, import: 'default' })
 const trainings = import.meta.glob<Training>('../../data/*/treino/*.json', { eager: true, import: 'default' })
-const studies = import.meta.glob<Pick<Module, 'topics' | 'readings' | 'shelf' | 'sources' | 'extras'>>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
+type Study = Pick<Module, 'topics' | 'readings' | 'shelf' | 'sources' | 'extras'> & { weeks?: { title: string; detail: string }[] }
+const studies = import.meta.glob<Study>('../../data/*/estudo/*.json', { eager: true, import: 'default' })
 
 function file<T>(list: Record<string, T>, name: string): T {
   const found = list[`../../data/${name}.json`]
@@ -128,20 +138,34 @@ function file<T>(list: Record<string, T>, name: string): T {
   return found
 }
 
+/** O endereço da semana é o do módulo mais "/semana/2". Assim questões, resultado e cartões servem para os dois, cada um com a sua nota. */
+function weeksOf(m: Module, weeks: NonNullable<Study['weeks']>): Module[] {
+  return weeks.map(({ title, detail }, i) => {
+    const own = <T extends { week?: number }>(list: T[]) => list.filter((x) => x.week === i + 1)
+    return { ...m, key: `${m.key}/semana/${i + 1}`, title, detail, training: undefined, shelf: m.shelf && { videos: own(m.shelf.videos), books: own(m.shelf.books) }, topics: own(m.topics), videos: own(m.videos), questions: own(m.questions), cards: own(m.cards) }
+  })
+}
+/** "linux/01-fundamentos/semana/2" → "linux/01-fundamentos" */
+export const baseKey = (key: string) => key.split('/', 2).join('/')
+
 export const subjects: Subject[] = catalog.subjects.map((s) => ({
   ...s,
   course: s.modules.some((m) => 'lessons' in m) ? file(courses, `${s.id}/aulas`) : courses[`../../data/${s.id}/aulas.json`],
   modules: s.modules.map((m) => {
     const training = trainings[`../../data/${m.key.replace('/', '/treino/')}.json`]
-    // Módulo de treino, ou só com a trilha, não tem questões nem cartões.
+    // Módulo só com a trilha não tem questões nem cartões.
     const bank = banks[`../../data/${m.key}.json`] ?? { questions: [], flashcards: [] }
-    return { ...m, lessons: ('lessons' in m && m.lessons) || [], training, ...file(studies, m.key.replace('/', '/estudo/')), videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
+    const { weeks = [], ...study } = file(studies, m.key.replace('/', '/estudo/'))
+    const module: Module = { ...m, weeks: [], lessons: ('lessons' in m && m.lessons) || [], training, ...study, videos: (m.videos as Video[]).filter((v) => v.youtube), questions: bank.questions, cards: bank.flashcards }
+    return { ...module, weeks: weeksOf(module, weeks) }
   }),
 }))
 
 export const modules = subjects.flatMap((s) => s.modules)
 export const findSubject = (id?: string) => subjects.find((s) => s.id === id)
 export const findModule = (key: string) => modules.find((m) => m.key === key)
+/** Os assuntos na ordem das semanas, com a posição que cada um tem no arquivo. */
+export const inOrder = (m: Module) => m.topics.map((topic, i) => ({ topic, i })).sort((a, b) => (a.topic.week ?? 0) - (b.topic.week ?? 0))
 export const hasExamples = (m: Module) => m.topics.some((t) => t.examples.length > 0)
 /** Tem a aba Materiais: as aulas da matéria ou, sem elas, vídeos e livros. */
 export const hasMaterials = (m: Module) => m.lessons.length > 0 || !!m.shelf
@@ -150,7 +174,8 @@ export const subjectOf = (m: Module) => findSubject(m.key.split('/')[0])!
 /** Abre o trecho: "5@8:25" → aula 5, "8:25" e o nome dele. `label` e `detail` dizem de que aula ou vídeo ele é. */
 export function passage(m: Module, ref: Ref) {
   const [n, at] = ref.split('@')
-  const video = m.shelf?.videos.find((v) => v.youtube === n)
+  // A questão de uma semana pode citar um vídeo indicado em outra.
+  const video = (findModule(baseKey(m.key)) ?? m).shelf?.videos.find((v) => v.youtube === n)
   if (video) return { lesson: video, label: video.title, detail: video.by, at, name: video.title }
   const lesson = subjectOf(m).course?.lessons.find((l) => l.n === Number(n))
   if (!lesson) throw new Error(`Aula ${n} não existe (${ref})`)

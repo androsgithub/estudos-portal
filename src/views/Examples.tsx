@@ -2,7 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Suspense } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import type { Module } from '@/lib/content'
+import { inOrder, type Module } from '@/lib/content'
 import { ButtonLink } from '@/ui/bits'
 import { ExampleArt } from '@/ui/ExampleArt'
 import { ModulePage, TopicIcon } from '@/ui/ModulePage'
@@ -14,12 +14,16 @@ export function Examples({ module: m }: { module: Module }) {
   const navigate = useNavigate()
   const { example: at } = useParams()
   const old = useSearchParams()[0].get('assunto')
-  const all = m.topics.flatMap((t, i) => t.examples.map((e, j) => ({ ...e, topic: i, n: j, path: `/${m.key}/exemplos/${i + 1}-${j + 1}` })))
+  const list = inOrder(m)
+  const all = list.flatMap(({ topic: t, i }) => t.examples.map((e, j) => ({ ...e, topic: i, n: j, path: `/${m.key}/exemplos/${i + 1}-${j + 1}` })))
   const wanted = all.findIndex((e) => `${e.topic + 1}-${e.n + 1}` === (at ?? `${old}-1`))
   const i = Math.max(0, wanted)
   const e = all[i]
   const topic = m.topics[e.topic]
   const [before, after] = [all[i - 1], all[i + 1]]
+  // O último exemplo da semana leva às questões dela.
+  const week = m.weeks[(topic.week ?? 0) - 1]
+  const quiz = week?.questions.length ? (after && m.topics[after.topic].week === topic.week ? '' : week.key) : after ? '' : m.key
   const first = (t: number) => `/${m.key}/exemplos/${t + 1}-1`
 
   return (
@@ -27,7 +31,7 @@ export function Examples({ module: m }: { module: Module }) {
       {/* A folga à direita deixa "Próximo" longe do botão flutuante. */}
       <div className="flex flex-1 gap-9 md:pr-10 @min-[1800px]:gap-14">
         <nav aria-label="Exemplos por assunto" className="sticky top-18 -ml-2.5 hidden w-68 flex-none flex-col gap-0.5 self-start overflow-y-auto text-[0.9375rem] @2xl:flex max-h-[calc(100dvh-6rem)]">
-          {m.topics.map((t, k) => t.examples.length > 0 && (
+          {list.map(({ topic: t, i: k }) => t.examples.length > 0 && (
             <div key={t.title}>
               <Link to={first(k)} aria-expanded={k === e.topic} className={`flex min-h-11 items-center gap-2.5 rounded-md pointer-fine:min-h-10 px-2.5 py-1 leading-tight hover:bg-panel ${k === e.topic ? 'font-semibold' : 'text-mute'}`}><TopicIcon name={t.icon} className="" />{t.title}</Link>
               {k === e.topic && (
@@ -45,7 +49,7 @@ export function Examples({ module: m }: { module: Module }) {
           <Select value={String(e.topic)} onValueChange={(v) => navigate(first(Number(v)))}>
             <SelectTrigger aria-label="Assunto" className="w-full @2xl:hidden"><SelectValue /></SelectTrigger>
             <SelectContent position="popper">
-              {m.topics.map((t, k) => t.examples.length > 0 && <SelectItem key={t.title} value={String(k)}><TopicIcon name={t.icon} />{t.title}</SelectItem>)}
+              {list.map(({ topic: t, i: k }) => t.examples.length > 0 && <SelectItem key={t.title} value={String(k)}><TopicIcon name={t.icon} />{t.title}</SelectItem>)}
             </SelectContent>
           </Select>
           <div>
@@ -59,7 +63,7 @@ export function Examples({ module: m }: { module: Module }) {
           <div className="mt-auto flex items-center justify-between gap-4 pt-1 @2xl:mt-0">
             {before ? <ButtonLink to={before.path} aria-label="Exemplo anterior" className="px-3 md:pr-4.5"><ChevronLeft strokeWidth={1.75} /><span className="hidden md:inline">Anterior</span></ButtonLink> : <span className="w-12 md:w-28" />}
             <span className="text-[0.9375rem] text-mute tabular-nums">{e.n + 1} de {topic.examples.length}</span>
-            {after ? <ButtonLink main to={after.path} className="pr-3 pl-4.5">Próximo<ChevronRight strokeWidth={1.75} /></ButtonLink> : <ButtonLink main to={`/${m.key}/questoes`}>Ir às questões</ButtonLink>}
+            {quiz ? <ButtonLink main to={`/${quiz}/questoes`}>Ir às questões</ButtonLink> : <ButtonLink main to={after.path} className="pr-3 pl-4.5">Próximo<ChevronRight strokeWidth={1.75} /></ButtonLink>}
           </div>
         </article>
       </div>

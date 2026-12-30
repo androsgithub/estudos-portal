@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { Module, Question } from './content'
+import { baseKey, type Module, type Question } from './content'
 import { isDue, newCard, review, type CardState, type Grade } from './fsrs'
 import { isRight, type QuizSession } from './quiz'
 
@@ -121,25 +121,32 @@ export function toggleStar(key: string) {
   saveProgress({ ...progress, modules: { ...progress.modules, [key]: { ...m, starred: !m.starred, updated_at: new Date().toISOString() } } })
 }
 
+/** Já respondeu às questões da semana ou viu algum cartão dela. */
+const started = (week: Module, p: Progress) => p.modules[week.key]?.last_score_pct != null || week.cards.some((c) => p.flashcards[c.id])
+
+/** Cartão nunca visto só entra na revisão do módulo depois que a semana dele começou. */
+const inPlay = (m: Module, p: Progress) => (m.weeks.length ? m.weeks.filter((w) => started(w, p)).flatMap((w) => w.cards) : m.cards)
+
 /** Vencidos primeiro, do mais atrasado ao mais recente; depois os que nunca foram vistos. */
 export function dueCards(mods: Module[], p: Progress, now = Date.now()) {
-  const due = mods.flatMap((m) => m.cards.map((card) => ({ card, module: m }))).filter(({ card }) => isDue(p.flashcards[card.id], now))
+  const due = mods.flatMap((m) => inPlay(m, p).map((card) => ({ card, module: m }))).filter(({ card }) => isDue(p.flashcards[card.id], now))
   const at = (id: string) => (p.flashcards[id] && p.flashcards[id].state !== 'new' ? Date.parse(p.flashcards[id].due_at) : Infinity)
   return due.map((d) => ({ ...d, at: at(d.card.id) })).sort((a, b) => (a.at === b.at ? 0 : a.at - b.at))
 }
 
 export function gradeCard(cardId: string, moduleKey: string, grade: Grade) {
-  const { card } = review(progress.flashcards[cardId] ?? newCard(cardId, moduleKey), grade)
+  const { card } = review(progress.flashcards[cardId] ?? newCard(cardId, baseKey(moduleKey)), grade)
   saveProgress({ ...progress, flashcards: { ...progress.flashcards, [cardId]: card } })
 }
 
+/** `key` é o módulo ou uma semana dele: a nota fica em cada um; o acerto de cada questão, sempre no módulo. */
 export function finishQuiz(key: string, questions: Question[], session: QuizSession, now = new Date()) {
   const iso = now.toISOString()
   const answers = questions.map((q): Answer => {
     const chosen = session.answers[q.id] ?? []
     return {
       question_id: q.id,
-      module_key: key,
+      module_key: baseKey(key),
       chosen_index: q.answerIndices ? chosen.join(',') : (chosen[0] ?? -1),
       correct_index: q.answerIndices ? q.answerIndices.join(',') : q.answerIndex!,
       is_correct: isRight(q, chosen),
@@ -154,7 +161,7 @@ export function finishQuiz(key: string, questions: Question[], session: QuizSess
     const m = mastery[a.question_id]
     mastery[a.question_id] = {
       question_id: a.question_id,
-      module_key: key,
+      module_key: a.module_key,
       times_answered: (m?.times_answered ?? 0) + 1,
       times_wrong: (m?.times_wrong ?? 0) + (a.is_correct ? 0 : 1),
       wrong_streak: a.is_correct ? 0 : (m?.wrong_streak ?? 0) + 1,

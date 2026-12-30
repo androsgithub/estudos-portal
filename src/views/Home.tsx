@@ -20,7 +20,7 @@ const Cover = ({ module: m }: { module: Module }) => (
 
 export function Home({ subject }: { subject: Subject }) {
   const progress = useProgress()
-  const { module: m, detail, resume } = nextModule(subject.modules, progress, useQuizzes(), currentPart)
+  const { module: m, detail, resume, to } = nextModule(subject.modules, progress, useQuizzes(), currentPart)
   const others = subject.modules.filter((x) => x !== m)
   const hasCards = subject.modules.some((x) => x.cards.length)
   const due = dueCards(subject.modules, progress).length
@@ -39,12 +39,12 @@ export function Home({ subject }: { subject: Subject }) {
             <div className="flex min-w-0 flex-1 flex-col items-start gap-2 md:gap-3.5">
               <h2 className="font-serif text-[1.375rem] leading-[1.15] font-bold text-balance md:max-w-130 md:text-[2.5rem] @min-[93.75rem]:text-[3.375rem] @min-[130rem]:max-w-190 @min-[130rem]:text-[4.75rem]">{m.title}</h2>
               <p className="text-[0.9375rem] leading-snug text-ink2 md:text-lg @min-[130rem]:text-2xl">{detail}</p>
-              <ButtonLink main to={resume ? `/${m.key}/questoes` : `/${m.key}`} className="mt-1.5 after:absolute after:inset-0 md:h-12 md:px-6.5">{resume ? 'Continuar' : 'Estudar'}</ButtonLink>
+              <ButtonLink main to={to} className="mt-1.5 after:absolute after:inset-0 md:h-12 md:px-6.5">{resume ? 'Continuar' : 'Estudar'}</ButtonLink>
             </div>
             <Scene module={m} className="w-[46%] max-w-42 md:w-[34%] md:max-w-88 @min-[93.75rem]:w-[44%] @min-[93.75rem]:max-w-130 @min-[130rem]:max-w-200" />
           </section>
           {others.length > 0 && (
-            <ul className="grid grid-cols-2 gap-x-3.5 gap-y-4.5 md:gap-5 @4xl:grid-cols-4 @min-[93.75rem]:grid-cols-2">
+            <ul className={`grid grid-cols-2 gap-x-3.5 gap-y-4.5 md:gap-5 ${others.length === 5 ? '@4xl:grid-cols-5 @min-[93.75rem]:grid-cols-3' : '@4xl:grid-cols-4 @min-[93.75rem]:grid-cols-2'}`}>
               {others.map((x) => <li key={x.key}><Cover module={x} /></li>)}
             </ul>
           )}

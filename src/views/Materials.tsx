@@ -3,6 +3,7 @@ import { plural } from '@/ui/bits'
 import { ChevronDown } from 'lucide-react'
 import { ModulePage } from '@/ui/ModulePage'
 import { LessonLink, Watch } from '@/ui/Source'
+import { ShelfGroups } from './Shelf'
 
 /** Quantas questões e cartões do módulo saíram de cada trecho ou aula. */
 function counter(m: Module) {
@@ -97,6 +98,8 @@ export function Materials({ module: m }: { module: Module }) {
           </ul>
         </section>
       </div>
+      {/* Além das aulas: o que foi escolhido para cada semana. */}
+      {m.shelf && <div className="mt-12 md:mt-16"><ShelfGroups module={m} shelf={m.shelf} /></div>}
     </ModulePage>
   )
 }

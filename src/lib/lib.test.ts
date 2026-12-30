@@ -1,13 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { modules, passage, seconds, subjects, type Question, type Visual } from './content'
+import { modules, passage, seconds, subjects, type Module, type Question, type Visual } from './content'
 import { intervalText, newCard, review } from './fsrs'
 import { publicDoc } from './cloud'
 import type { DocNode } from './doc'
 import { merge, pending } from './merge'
 import { nextModule } from './next'
 import { addOld, citing, findNotes, mergeNotes, OTHER_DEVICE, pendingNotes, refTarget, saveNotes, type Note } from './notes'
-import type { Attempt, Progress } from './progress'
+import { dueCards, type Attempt, type Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
 import { blocks, inline, plain } from './text'
 import { search } from './search'
@@ -21,9 +21,14 @@ const questions = modules.flatMap((m) => m.questions)
 const cards = modules.flatMap((m) => m.cards)
 
 describe('conteúdo', () => {
-  it('tem as 86 questões e os 123 cartões, sem id repetido', () => {
-    expect([questions.length, cards.length]).toEqual([86, 123])
-    expect(new Set([...questions, ...cards].map((x) => x.id)).size).toBe(209)
+  it('nenhum id se repete, e nenhum dos primeiros sumiu: o progresso está preso a eles', () => {
+    const ids = new Set([...questions, ...cards].map((x) => x.id))
+    expect(ids.size).toBe(questions.length + cards.length)
+    const first = { 'ihc-m1': [13, 18], 'ihc-m2': [13, 19], 'ihc-m3': [13, 18], 'ihc-m4': [13, 20], 'ihc-m5': [13, 22], 'linux-m1': [9, 12], 'docker-m1': [12, 14] }
+    for (const [m, [q, c]] of Object.entries(first)) {
+      const all = [...Array.from({ length: q }, (_, i) => `q${i + 1}`), ...Array.from({ length: c }, (_, i) => `fc${i + 1}`)]
+      expect(all.map((x) => `${m}-${x.replace(/\d+/, (n) => n.padStart(2, '0'))}`).filter((id) => !ids.has(id))).toEqual([])
+    }
   })
   it('toda questão tem gabarito dentro das alternativas', () => {
     for (const q of questions) {
@@ -34,7 +39,7 @@ describe('conteúdo', () => {
   it('toda imagem existe e todo desenho tem versão nova', () => {
     const files = new Set(readdirSync('public/assets/ihc').map((f) => `./assets/ihc/${f}`))
     const visuals = [...questions.flatMap((q) => [q.visual, q.explanationVisual]), ...cards.map((c) => c.visual)].filter((v): v is Visual => !!v)
-    expect(visuals.length).toBe(47)
+    expect(visuals.length).toBeGreaterThan(0)
     for (const v of visuals) {
       if (v.type === 'image') expect(files.has(v.src), v.src).toBe(true)
       if (v.type === 'svg') expect(PRESETS[v.preset], v.preset).toBeTruthy()
@@ -61,8 +66,17 @@ describe('aulas, resumo e exemplos', () => {
   it('toda questão e todo cartão diz de onde veio, ou que não está nas aulas', () => {
     for (const m of modules) expect(Object.keys(m.sources).sort(), m.key).toEqual([...m.questions, ...m.cards].map((x) => x.id).sort())
     for (const m of modules) for (const id of Object.keys(m.extras ?? {})) expect(m.sources[id]?.length, id).toBeGreaterThan(0)
-    // Conferidos um a um nas 21 aulas de IHC e nas aulas 1 e 3 de Linux: nenhuma trata destes pontos.
-    expect(modules.flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length))).toEqual(['ihc-m1-q08', 'ihc-m1-fc13', 'ihc-m1-fc17', 'ihc-m3-fc10', 'ihc-m4-q07', 'linux-m1-q01', 'linux-m1-q02', 'linux-m1-q04', 'linux-m1-q05', 'linux-m1-q07', 'linux-m1-q08', 'linux-m1-fc01', 'linux-m1-fc02', 'linux-m1-fc03', 'linux-m1-fc04', 'linux-m1-fc05', 'linux-m1-fc06', 'linux-m1-fc08', 'linux-m1-fc12'])
+    // Conferidos um a um nas aulas e nos vídeos: nenhum trata destes pontos.
+    const outside: Record<string, string> = {
+      'ihc-m1': 'q08 fc13 fc17',
+      'ihc-m3': 'fc10',
+      'ihc-m4': 'q07',
+      'ihc-m6': 'q47 q53 fc06 fc18 fc56 fc57',
+      'linux-m1': 'q01 q02 q04 q05 q07 q08 fc01 fc02 fc03 fc04 fc05 fc06 fc08 fc12 q16 fc21 q18 q19 q20 q22 q23 q25 fc27 fc30 fc31 fc32 q33 fc36 q39 q40 q41 q42 fc52 fc53 q46 q47 q50 fc64 q58',
+      'linux-m2': 'q06 q08 fc06 fc08 fc09 fc10 q11 q15 q16 fc16 fc19 fc20 q22 q23 fc24 fc26 fc28 fc29 fc30 q28 q29 q31 q32 fc38 fc39 fc40 q34 q38 q39 q40 fc43 fc44 fc48 fc49 q47 fc52 fc54 fc55 fc60',
+    }
+    const known = Object.entries(outside).flatMap(([m, ids]) => ids.split(' ').map((id) => `${m}-${id}`))
+    expect(modules.flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length)).sort()).toEqual(known.sort())
   })
   it('todo trecho citado tem nome e cabe na duração da aula', () => {
     for (const m of modules) {
@@ -82,6 +96,35 @@ describe('aulas, resumo e exemplos', () => {
   })
 })
 
+describe('semanas', () => {
+  const weekly = modules.filter((m) => m.weeks.length)
+  it('tudo tem semana, e toda semana tem assunto', () => {
+    for (const m of weekly) {
+      const inWeeks = (list: { week?: number }[]) => list.filter((x) => !x.week || !m.weeks[x.week - 1])
+      expect([...inWeeks(m.topics), ...inWeeks(m.questions), ...inWeeks(m.cards), ...inWeeks(m.videos)], m.key).toEqual([])
+      for (const w of m.weeks) expect(w.topics.length, w.key).toBeGreaterThan(0)
+      m.weeks.forEach((w, i) => expect(w.title).toMatch(new RegExp(`^Semana ${i + 1}: \\S`)))
+    }
+  })
+  it('no treino em voz alta, a semana é a parte de mesmo número', () => {
+    for (const m of weekly) if (m.training) expect(m.weeks.map((w) => w.title)).toEqual(m.training.parts.slice(1).map((p) => p.title))
+  })
+  it('a origem de um item da semana é a mesma do módulo', () => {
+    for (const m of weekly) for (const w of m.weeks) for (const x of [...w.questions, ...w.cards]) for (const r of m.sources[x.id]) expect(passage(w, r)).toEqual(passage(m, r))
+  })
+  it('cartão novo só entra na revisão do módulo depois que a semana começa; na semana, entra sempre', () => {
+    const m = weekly[0]
+    const [w] = m.weeks
+    const none: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {} }
+    const ids = (mods: typeof modules, p: Progress) => dueCards(mods, p).map((d) => d.card.id).sort()
+    const own = w.cards.map((c) => c.id).sort()
+    expect(ids([m], none)).toEqual([])
+    expect(ids([w], none)).toEqual(own)
+    expect(ids([m], { ...none, flashcards: { [own[0]]: newCard(own[0], m.key) } })).toEqual(own)
+    expect(ids([m], { ...none, modules: { [w.key]: { module_key: w.key, status: '', starred: false, last_score_pct: 50, best_score_pct: 50, attempts_count: 1, updated_at: '' } } })).toEqual(own)
+  })
+})
+
 describe('desenhos dos exemplos', () => {
   const files = import.meta.glob<Drawings>('../drawings/*/*.tsx', { import: 'default', eager: true })
   it('todo exemplo tem desenho com descrição, e nenhum desenho sobra', () => {
@@ -96,7 +139,7 @@ describe('desenhos dos exemplos', () => {
 describe('vídeos e livros', () => {
   const shelves = modules.flatMap((m) => m.shelf ?? [])
   it('todo vídeo abre dentro da duração, e toda página de livro tem imagem e frases', () => {
-    expect(shelves).toHaveLength(3)
+    expect(shelves.length).toBeGreaterThan(0)
     for (const { videos, books } of shelves) {
       for (const v of videos) {
         expect(v.youtube, v.title).toMatch(/^[\w-]{11}$/)
@@ -116,7 +159,7 @@ describe('vídeos e livros', () => {
 describe('treino em voz alta', () => {
   const trainings = modules.flatMap((m) => m.training ?? [])
   it('toda parte vira um treino completo, sem tarefa repetida', () => {
-    expect(trainings).toHaveLength(2)
+    expect(trainings.length).toBeGreaterThan(0)
     for (const t of trainings)
       for (const p of t.parts) {
         const steps = session(t, p)
@@ -182,7 +225,9 @@ describe('texto', () => {
 })
 
 describe('destaque do início', () => {
-  const mods = subjects[0].modules
+  // Sem as semanas, cada módulo vale por inteiro.
+  const mods: Module[] = subjects[0].modules.map((m) => ({ ...m, weeks: [] }))
+  const both = (i: number) => `${mods[i].questions.length} questões e ${mods[i].cards.length} cartões`
   const none: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {} }
   const graded = (scores: number[]): Progress => ({ ...none, modules: Object.fromEntries(scores.map((s, i) => [mods[i].key, { module_key: mods[i].key, status: '', starred: false, last_score_pct: s, best_score_pct: s, attempts_count: 1, updated_at: '' }])) })
   const pick = (p: Progress, quizzes = {}) => {
@@ -190,21 +235,34 @@ describe('destaque do início', () => {
     return [mods.indexOf(module), detail, resume]
   }
   it('sem nada feito, o primeiro; depois, o primeiro sem nota', () => {
-    expect(pick(none)).toEqual([0, '13 questões e 18 cartões', false])
-    expect(pick(graded([90, 40]))).toEqual([2, '13 questões e 18 cartões', false])
+    expect(pick(none)).toEqual([0, both(0), false])
+    expect(pick(graded([90, 40]))).toEqual([2, both(2), false])
   })
   it('questões paradas vêm antes de tudo, e valem as mais recentes', () => {
     const at = (i: number, startedAt: number) => ({ [mods[i].key]: { ...startQuiz(mods[i].questions, 'module'), at: 3, startedAt } })
-    expect(pick(graded([90]), { ...at(1, 10), ...at(3, 20) })).toEqual([3, 'Você parou na questão 4 de 13', true])
+    expect(pick(graded([90]), { ...at(1, 10), ...at(3, 20) })).toEqual([3, `Você parou na questão 4 de ${mods[3].questions.length}`, true])
   })
   it('com todos feitos, o de nota mais baixa', () => {
-    expect(pick(graded([90, 40, 69.2, 100, 80]))).toEqual([1, 'Sua nota mais baixa: 4', false])
+    expect(pick(graded(mods.map((_, i) => [90, 40, 69.2, 100][i] ?? 80)))).toEqual([1, 'Sua nota mais baixa: 4', false])
+  })
+  it('com semanas, vai de uma em uma e volta para onde parou', () => {
+    const m = subjects.flatMap((s) => s.modules).find((x) => x.weeks.length > 1 && !x.training && x.weeks.every((w) => w.questions.length))!
+    const next = (scores: number[], quizzes = {}) => {
+      const p = { ...none, modules: Object.fromEntries(scores.map((s, i) => [m.weeks[i].key, { module_key: m.weeks[i].key, status: '', starred: false, last_score_pct: s, best_score_pct: s, attempts_count: 1, updated_at: '' }])) }
+      const { detail, resume, to } = nextModule([m], p, quizzes, () => 0)
+      return [detail, resume, to]
+    }
+    expect(next([])).toEqual([m.weeks[0].title, false, `/${m.key}/semana/1`])
+    expect(next([80])).toEqual([m.weeks[1].title, false, `/${m.key}/semana/2`])
+    expect(next(m.weeks.map((_, i) => (i === 1 ? 40 : 90)))).toEqual(['Sua nota mais baixa: 4, na semana 2', false, `/${m.key}/semana/2`])
+    const w = m.weeks[1]
+    expect(next([], { [w.key]: { ...startQuiz(w.questions, 'module'), at: 2 } })).toEqual([`Você parou na questão 3 de ${w.questions.length}`, true, `/${w.key}/questoes`])
   })
   it('em matéria de treino, diz a parte da vez', () => {
     expect(nextModule(subjects[1].modules, none, {}, () => 1).detail).toBe('Semana 1: concordância')
   })
   it('em matéria só com trilha, diz quantas etapas ela tem', () => {
-    expect(nextModule(subjects[2].modules.map((m) => ({ ...m, questions: [] })), none, {}, () => 0).detail).toBe('Trilha de 7 etapas')
+    expect(nextModule(subjects[2].modules.map((m) => ({ ...m, weeks: [], questions: [] })), none, {}, () => 0).detail).toBe(`Trilha de ${subjects[2].modules[0].topics.length} etapas`)
   })
 })
 

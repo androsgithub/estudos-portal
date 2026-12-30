@@ -171,7 +171,7 @@ export function Practice({ module: m, training, part: n }: { module: Module; tra
   const [at, setAt] = useState(open.at)
   const [end, setEnd] = useState<ReturnType<typeof outcome>>()
   const step = steps[at]
-  const exit = `/${m.key}`
+  const exit = `/${m.weeks[n - 1]?.key ?? m.key}`
   const place = (audio: string) => `${m.key}/${n}/${audio}`
 
   const next = () => {

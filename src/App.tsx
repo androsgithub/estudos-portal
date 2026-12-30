@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
 import { findModule, findSubject, hasExamples, hasMaterials, subjects } from './lib/content'
+import { getQuiz } from './lib/progress'
+import { stillValid } from './lib/quiz'
 import { Broken } from './ui/Broken'
 import { Cards } from './views/Cards'
 import { Home } from './views/Home'
@@ -8,6 +10,7 @@ import { Examples } from './views/Examples'
 import { Materials } from './views/Materials'
 import { Shelf } from './views/Shelf'
 import { ModuleView } from './views/ModuleView'
+import { WeekView } from './views/WeekView'
 import { ModuleNotes, Notes } from './views/Notes'
 import { Practice } from './views/Practice'
 import { PublicNote } from './views/PublicNote'
@@ -28,6 +31,19 @@ function SubjectRoute({ cards }: { cards?: boolean }) {
   if (!s) return <Lost />
   return cards ? <Cards mods={s.modules} exit={`/${s.id}`} /> : <Home subject={s} />
 }
+/** A semana usa as mesmas telas do módulo, só com o que é dela. */
+function WeekRoute({ view }: { view?: 'quiz' | 'result' | 'cards' }) {
+  const m = useModule()
+  const n = Number(useParams().week)
+  const w = m?.weeks[n - 1]
+  if (!m) return <Lost />
+  if (!w) return <Navigate to={`/${m.key}`} replace />
+  if (view && !(view === 'cards' ? w.cards : w.questions).length) return <Navigate to={`/${w.key}`} replace />
+  if (view === 'quiz') return <Quiz key={w.key} module={w} />
+  if (view === 'result') return <Result module={w} />
+  if (view === 'cards') return <Cards key={w.key} mods={[w]} exit={`/${w.key}`} />
+  return <WeekView key={w.key} module={m} week={w} n={n} />
+}
 function PracticeRoute() {
   const m = useModule()
   const part = Number(useParams().part)
@@ -40,12 +56,17 @@ function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' 
   // Nem todo módulo tem todas as partes: treino não tem questões, cartões nem exemplos.
   const missing = { quiz: !m.questions.length, result: !m.questions.length, cards: !m.cards.length, examples: !hasExamples(m), materials: !hasMaterials(m), summary: false, notes: false }
   if (view && missing[view]) return <Navigate to={`/${m.key}`} replace />
-  if (view === 'quiz') return <Quiz key={m.key} module={m} />
+  if (view === 'quiz') {
+    // Com semanas, as questões do módulo inteiro só servem para terminar as que ficaram no meio.
+    const saved = getQuiz(m.key)
+    if (m.weeks.length && !(saved && stillValid(saved, m.questions))) return <Navigate to={`/${m.key}`} replace />
+    return <Quiz key={m.key} module={m} />
+  }
   if (view === 'result') return <Result module={m} />
   if (view === 'cards') return <Cards key={m.key} mods={[m]} exit={`/${m.key}`} />
   if (view === 'summary') return <Summary module={m} />
   if (view === 'examples') return <Examples key={m.key} module={m} />
-  if (view === 'materials') return m.shelf ? <Shelf key={m.key} module={m} shelf={m.shelf} /> : <Materials key={m.key} module={m} />
+  if (view === 'materials') return m.shelf && !m.lessons.length ? <Shelf key={m.key} module={m} shelf={m.shelf} /> : <Materials key={m.key} module={m} />
   if (view === 'notes') return <ModuleNotes module={m} />
   return <ModuleView key={m.key} module={m} />
 }
@@ -53,10 +74,11 @@ function ModuleRoute({ view }: { view?: 'quiz' | 'result' | 'cards' | 'summary' 
 export function App() {
   const { pathname, search, key } = useLocation()
   const page = useRef('')
-  // Tela nova começa no topo; `?assunto=3` leva ao assunto, também quando se clica nele de novo.
+  // Tela nova começa no topo; `?assunto=3` leva ao assunto, também quando se clica nele de novo; `?semana=2`, aos materiais da semana.
   useEffect(() => {
-    const topic = document.getElementById(`assunto-${new URLSearchParams(search).get('assunto')}`)
-    if (topic) topic.scrollIntoView()
+    const params = new URLSearchParams(search)
+    const target = document.getElementById(`assunto-${params.get('assunto')}`) ?? document.getElementById(`semana-${params.get('semana')}`)
+    if (target) target.scrollIntoView()
     else if (page.current !== pathname) scrollTo(0, 0)
     page.current = pathname
   }, [pathname, search, key])
@@ -79,6 +101,10 @@ export function App() {
       <Route path=":subject/:module/questoes" element={<ModuleRoute view="quiz" />} />
       <Route path=":subject/:module/resultado" element={<ModuleRoute view="result" />} />
       <Route path=":subject/:module/cartoes" element={<ModuleRoute view="cards" />} />
+      <Route path=":subject/:module/semana/:week" element={<WeekRoute />} />
+      <Route path=":subject/:module/semana/:week/questoes" element={<WeekRoute view="quiz" />} />
+      <Route path=":subject/:module/semana/:week/resultado" element={<WeekRoute view="result" />} />
+      <Route path=":subject/:module/semana/:week/cartoes" element={<WeekRoute view="cards" />} />
       <Route path=":subject/:module/treino/:part" element={<PracticeRoute />} />
       <Route path="*" element={<Lost />} />
     </Routes>
