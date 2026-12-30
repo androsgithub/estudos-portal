@@ -30,7 +30,15 @@
         ["Nóis pode conversar amanhã?", "Nós podemos conversar amanhã?\n\nA gente pode conversar amanhã?"],
         ["Nóis é amigo faz tempo.", "Nós somos amigos faz tempo.\n\nA gente é amigo faz tempo."],
         ["Nóis quer mudar o horário.", "Nós queremos mudar o horário.\n\nA gente quer mudar o horário."],
-        ["Nóis viu o erro e avisou.", "Nós vimos o erro e avisamos.\n\nA gente viu o erro e avisou."]
+        ["Nóis viu o erro e avisou.", "Nós vimos o erro e avisamos.\n\nA gente viu o erro e avisou."],
+        ["Nóis mora perto daqui.", "Nós moramos perto daqui.\n\nA gente mora perto daqui."],
+        ["Nóis sempre come junto no domingo.", "Nós sempre comemos juntos no domingo.\n\nA gente sempre come junto no domingo."],
+        ["Nóis trouxe os documentos.", "Nós trouxemos os documentos.\n\nA gente trouxe os documentos."],
+        ["Nóis ia ligar para você agora.", "Nós íamos ligar para você agora.\n\nA gente ia ligar para você agora."],
+        ["Nóis já falou com o gerente.", "Nós já falamos com o gerente.\n\nA gente já falou com o gerente."],
+        ["Eu e meu irmão trabalha junto.", "Eu e meu irmão trabalhamos juntos.\n\nEu e ele somos “nós”, então o verbo é **trabalhamos**."],
+        ["Nóis disse que entregava na sexta.", "Nós dissemos que entregávamos na sexta.\n\nA gente disse que entregava na sexta."],
+        ["Nóis precisa decidir isso hoje.", "Nós precisamos decidir isso hoje.\n\nA gente precisa decidir isso hoje."]
       ]
     },
     {
@@ -49,7 +57,15 @@
         ["Podemo marcar para sexta?", "Podemos marcar para sexta?"],
         ["Tamo junto nesse projeto.", "Estamos juntos nesse projeto."],
         ["Chegamo atrasado por causa da chuva.", "Chegamos atrasados por causa da chuva."],
-        ["Falamo com o cliente ontem.", "Falamos com o cliente ontem."]
+        ["Falamo com o cliente ontem.", "Falamos com o cliente ontem."],
+        ["Conseguimo terminar antes do prazo.", "Conseguimos terminar antes do prazo."],
+        ["Tamo procurando um lugar maior.", "Estamos procurando um lugar maior."],
+        ["Saímo de casa às sete.", "Saímos de casa às sete."],
+        ["Já testamo duas vezes, e funcionou.", "Já testamos duas vezes, e funcionou."],
+        ["Queremo entender o que aconteceu.", "Queremos entender o que aconteceu."],
+        ["Fomo os primeiros a chegar.", "Fomos os primeiros a chegar."],
+        ["Tava chovendo, então ficamo em casa.", "Estava chovendo, então ficamos em casa."],
+        ["Perdemo o ônibus, mas chegamo a tempo.", "Perdemos o ônibus, mas chegamos a tempo."]
       ]
     },
     {
@@ -68,7 +84,15 @@
         ["Faltou duas pessoa hoje.", "Faltaram duas pessoas hoje."],
         ["Elas foi embora cedo.", "Elas foram embora cedo."],
         ["Os dois trabalha comigo.", "Os dois trabalham comigo."],
-        ["Aquelas ideia era boa.", "Aquelas ideias eram boas."]
+        ["Aquelas ideia era boa.", "Aquelas ideias eram boas."],
+        ["Meus pais mora no interior.", "Meus pais moram no interior."],
+        ["As criança come na escola.", "As crianças comem na escola."],
+        ["Faltou dois documento no cadastro.", "Faltaram dois documentos no cadastro."],
+        ["Esses problema acontece toda semana.", "Esses problemas acontecem toda semana."],
+        ["Os meus colega faz a mesma coisa.", "Os meus colegas fazem a mesma coisa."],
+        ["Chegou umas encomenda para você.", "Chegaram umas encomendas para você."],
+        ["As duas empresa quer contratar.", "As duas empresas querem contratar."],
+        ["Eles não sabe o endereço novo.", "Eles não sabem o endereço novo."]
       ]
     },
     {
@@ -86,7 +110,13 @@
     "Se você montasse uma equipe, como vocês trabalhariam?",
     "Como você e seu melhor amigo se conheceram?",
     "O que você e sua família costumam comer no domingo?",
-    "O que vocês fariam com um mês de folga?"
+    "O que vocês fariam com um mês de folga?",
+    "Quem são seus vizinhos e o que eles fazem?",
+    "Do que seus colegas reclamam no trabalho ou na faculdade?",
+    "O que você e sua turma aprenderam juntos neste ano?",
+    "Que regras vocês têm em casa?",
+    "O que as pessoas da sua cidade mais gostam de fazer?",
+    "O que seus pais ou avós dizem que você não diz?"
   ],
   "topics": [
     "Um projeto que você fez com outras pessoas",
@@ -95,6 +125,12 @@
     "Um filme ou jogo que você recomenda, e por quê",
     "O que mudou na sua turma de amigos nos últimos anos",
     "De IHC: o que é affordance, para quem nunca ouviu falar",
-    "De IHC: por que um site confunde as pessoas"
+    "De IHC: por que um site confunde as pessoas",
+    "Como são seus amigos: o que eles fazem e do que gostam",
+    "As pessoas mais importantes da sua família, uma por uma",
+    "Uma entrevista de emprego: apresente-se e conte o que você e sua equipe já fizeram",
+    "Uma regra do seu trabalho ou da sua faculdade, e por que ela existe",
+    "De Linux: o que é o terminal, para quem nunca usou",
+    "De Docker: a diferença entre imagem e contêiner"
   ]
 }

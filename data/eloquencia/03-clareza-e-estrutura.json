@@ -1,0 +1,543 @@
+{
+  "moduleKey": "eloquencia/03-clareza-e-estrutura",
+  "subject": "Eloquência",
+  "code": "ELO-03",
+  "title": "Clareza e estrutura",
+  "questions": [
+    {
+      "id": "eloquencia-m3-q01",
+      "code": "ELO-301",
+      "category": "Aplicacao",
+      "concept": "Resposta primeiro",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "“O relatório fica pronto hoje?”",
+      "question": "Qual resposta começa pelo que a pessoa quer saber?",
+      "options": [
+        "“Então, tivemos mudanças no processo este mês…”",
+        "“Olha, tem bastante coisa para revisar ainda…”",
+        "“Eu comecei cedo, conferi os dados e revisei.”",
+        "“Fica. Termino às cinco, só falta revisar.”"
+      ],
+      "answerIndex": 3,
+      "explanation": "A pergunta pede **sim ou não** e uma hora. O resto entra depois, e só se ajudar."
+    },
+    {
+      "id": "eloquencia-m3-q02",
+      "code": "ELO-302",
+      "category": "Conceitual",
+      "concept": "Resposta primeiro",
+      "interleaving": false,
+      "week": 1,
+      "question": "Por que dizer a conclusão antes da explicação?",
+      "options": [
+        "Porque a explicação quase nunca importa e pode ser cortada.",
+        "Porque assim a pessoa não percebe os pontos fracos da ideia.",
+        "Porque é ela que a pessoa espera, e o resto passa a fazer sentido.",
+        "Porque a memória guarda só a primeira frase que alguém diz."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem pediu um estudo quer saber no que ele deu. Com a **conclusão** na mão, cada detalhe já tem onde se encaixar. A explicação continua importante, só que depois."
+    },
+    {
+      "id": "eloquencia-m3-q03",
+      "code": "ELO-303",
+      "category": "Aplicacao",
+      "concept": "Até três motivos",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "Você tem oito motivos para trocar a ferramenta da equipe.",
+      "question": "O que levar para a reunião?",
+      "options": [
+        "Os oito, do mais fraco ao mais forte.",
+        "Os dois ou três mais fortes.",
+        "Os oito, só que falando mais rápido.",
+        "Só um, para não parecer insistente."
+      ],
+      "answerIndex": 1,
+      "explanation": "Com argumentos demais, os bons perdem valor no meio dos fracos. Guarde os outros para o caso de alguém **perguntar**."
+    },
+    {
+      "id": "eloquencia-m3-q04",
+      "code": "ELO-304",
+      "category": "Aplicacao",
+      "concept": "Ponto, motivo, exemplo",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "“Devemos adiar o lançamento. O pagamento está falhando. Ontem, dois clientes não conseguiram comprar. Por isso, melhor adiar.”",
+      "question": "Qual frase é o motivo?",
+      "options": [
+        "“O pagamento está falhando.”",
+        "“Devemos adiar o lançamento.”",
+        "“Ontem, dois clientes não conseguiram comprar.”",
+        "“Por isso, melhor adiar.”"
+      ],
+      "answerIndex": 0,
+      "explanation": "A primeira é o **ponto**. A segunda diz por quê: é o motivo. A terceira mostra um caso concreto: é o exemplo. A última repete o ponto e fecha."
+    },
+    {
+      "id": "eloquencia-m3-q05",
+      "code": "ELO-305",
+      "category": "Interleaving",
+      "concept": "Hierarquia visual",
+      "interleaving": true,
+      "week": 1,
+      "scenario": "Numa tela bem feita, a informação principal vem em cima e maior.",
+      "question": "O que faz esse mesmo papel numa fala?",
+      "options": [
+        "Ser dita mais alto, no meio da fala.",
+        "Ser repetida várias vezes seguidas.",
+        "Ficar para o fim, como surpresa.",
+        "Ser dita primeiro, em uma frase curta."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quem ouve não consegue passar os olhos por uma fala. A **ordem** é o destaque que ela tem: o que vem primeiro recebe mais atenção."
+    },
+    {
+      "id": "eloquencia-m3-q06",
+      "code": "ELO-306",
+      "category": "Aplicacao",
+      "concept": "Uma ideia por frase",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "“O celular caiu, e aí a tela quebrou, e aí eu levei na loja, e aí o conserto é caro.”",
+      "question": "Qual versão ficou mais fácil de acompanhar?",
+      "options": [
+        "“O celular caiu, daí quebrou, daí levei, daí é caro.”",
+        "“Com a queda do celular, que quebrou, o conserto é caro.”",
+        "“O celular caiu e a tela quebrou. O conserto é caro.”",
+        "“O conserto do celular que caiu e quebrou a tela é caro.”"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada “e aí” costuma ser um **ponto final** escondido. Trocar por “daí” não resolve, e juntar tudo numa frase só piora."
+    },
+    {
+      "id": "eloquencia-m3-q07",
+      "code": "ELO-307",
+      "category": "Aplicacao",
+      "concept": "Ordem direta",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "“O projeto do site foi feito pelo João.”",
+      "question": "Como fica na ordem direta?",
+      "options": [
+        "“Foi o João que fez o projeto do site.”",
+        "“O João fez o projeto do site.”",
+        "“Do site, o projeto foi feito pelo João.”",
+        "“Pelo João foi feito o projeto do site.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ordem direta é **quem, o que fez, o resto**. Tem menos palavras e segue a ordem em que as coisas aconteceram."
+    },
+    {
+      "id": "eloquencia-m3-q08",
+      "code": "ELO-308",
+      "category": "Aplicacao",
+      "concept": "O que cortar",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "A secretária contou que a agenda está cheia, que a médica foi a um congresso e que a consulta passou para o dia 15.",
+      "question": "Seu irmão só precisa ir à consulta. O que dizer a ele?",
+      "options": [
+        "“A sua consulta mudou para o dia 15.”",
+        "“A médica foi a um congresso em São Paulo.”",
+        "“Liguei lá, e a agenda da médica está cheia.”",
+        "“Teve um congresso, por isso mudou o dia.”"
+      ],
+      "answerIndex": 0,
+      "explanation": "O detalhe entra se **muda o que a pessoa vai fazer**. Aqui, só a data nova muda."
+    },
+    {
+      "id": "eloquencia-m3-q09",
+      "code": "ELO-309",
+      "category": "Conceitual",
+      "concept": "Fala e texto",
+      "interleaving": false,
+      "week": 2,
+      "question": "Por que uma frase comprida atrapalha mais na fala do que no texto?",
+      "options": [
+        "Quem ouve presta menos atenção do que quem lê.",
+        "Na fala não existe ponto final para separar ideias.",
+        "Na fala as palavras são mais difíceis que no texto.",
+        "Quem lê pode voltar ao começo, e quem ouve não pode."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quando a frase chega ao fim, o começo já se perdeu. Na fala, o **ponto final** existe: é a pausa."
+    },
+    {
+      "id": "eloquencia-m3-q10",
+      "code": "ELO-310",
+      "category": "Interleaving",
+      "concept": "Dicção e fluência",
+      "interleaving": true,
+      "week": 2,
+      "scenario": "Você treina frases curtas e sente que a fala ficou picada.",
+      "question": "O que o módulo Dicção e fluência sugere pôr entre uma frase e outra?",
+      "options": [
+        "Um “então”, para uma frase puxar a outra.",
+        "Um “né?”, para conferir se todos entenderam.",
+        "Uma pausa em silêncio, para a ideia assentar.",
+        "Nada: a próxima frase deve vir colada na anterior."
+      ],
+      "answerIndex": 2,
+      "explanation": "A pausa dá tempo de quem ouve entender e de **você pensar** na próxima frase. Se ela for preenchida com muletas, o efeito se perde."
+    },
+    {
+      "id": "eloquencia-m3-q11",
+      "code": "ELO-311",
+      "category": "Aplicacao",
+      "concept": "Nome das coisas",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Alguém na mesa ao lado pede: “pega aquele negócio ali da coisa”.",
+      "question": "Qual pedido não deixa dúvida?",
+      "options": [
+        "“Pegue aquele negócio preto que está ali.”",
+        "“Pegue o carregador em cima da mesa.”",
+        "“Pegue a coisa que eu usei hoje cedo.”",
+        "“Pegue aquilo, por favor, está bem ali.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cor e lugar ajudam, mas ainda deixam opções. O **nome** da coisa resolve na hora."
+    },
+    {
+      "id": "eloquencia-m3-q12",
+      "code": "ELO-312",
+      "category": "Aplicacao",
+      "concept": "Termo técnico",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "O dono da padaria pergunta por que o site dele saiu do ar. Você pensou em “o deploy quebrou o ambiente”.",
+      "question": "O que dizer a ele?",
+      "options": [
+        "“A versão nova travou o site. Já estamos voltando a anterior.”",
+        "“Um deploy com erro quebrou o ambiente de produção do site.”",
+        "“Tivemos um problema técnico complexo, difícil de explicar.”",
+        "“O negócio lá do sistema deu um erro, mas já estamos vendo.”"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ele precisa saber **o que houve** e **o que vai acontecer**. A opção certa diz as duas coisas com palavras que ele já usa."
+    },
+    {
+      "id": "eloquencia-m3-q13",
+      "code": "ELO-313",
+      "category": "Aplicacao",
+      "concept": "Número no lugar de “muito”",
+      "interleaving": false,
+      "week": 3,
+      "question": "Quais frases põem todos na mesma imagem? Marque todas.",
+      "options": [
+        "“Umas trinta pessoas vieram.”",
+        "“O conserto levou três horas.”",
+        "“Veio um monte de gente.”",
+        "“O conserto demorou um tempão.”"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "“Um monte” pode ser dez ou cem. O número não precisa ser exato: “umas trinta” já resolve, sem o “sei lá” que tira a **firmeza**."
+    },
+    {
+      "id": "eloquencia-m3-q14",
+      "code": "ELO-314",
+      "category": "Conceitual",
+      "concept": "Verbo exato",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Na entrevista, você ia dizer “eu fiz um sistema”.",
+      "question": "Por que “eu programei um sistema de vendas” é melhor?",
+      "options": [
+        "A frase fica mais comprida e impressiona mais.",
+        "“Fazer” é um verbo errado na fala formal.",
+        "O verbo mostra qual foi a sua parte no trabalho.",
+        "O verbo técnico evita perguntas do recrutador."
+      ],
+      "answerIndex": 2,
+      "explanation": "“Fazer” serve para tudo e por isso conta pouco. Programar, vender, organizar e conduzir dizem **o que você fez**."
+    },
+    {
+      "id": "eloquencia-m3-q15",
+      "code": "ELO-315",
+      "category": "Interleaving",
+      "concept": "Modelo mental",
+      "interleaving": true,
+      "week": 3,
+      "scenario": "Para explicar o que é um servidor, você diz que ele é como a cozinha de um restaurante: ninguém vê, mas é de lá que sai o prato.",
+      "question": "Em IHC, modelo mental é a ideia que a pessoa já tem de como algo funciona. O que a comparação faz com ele?",
+      "options": [
+        "Apaga o que a pessoa já tem e cria outro do zero.",
+        "Usa um que a pessoa já tem para montar o novo.",
+        "Mostra à pessoa que o modelo que ela tem está errado.",
+        "Troca a explicação, e a pessoa não precisa de modelo."
+      ],
+      "answerIndex": 1,
+      "explanation": "A comparação leva o que a pessoa **já entende** para o assunto novo. Por isso escolha algo do dia a dia dela, e não do seu."
+    },
+    {
+      "id": "eloquencia-m3-q16",
+      "code": "ELO-316",
+      "category": "Aplicacao",
+      "concept": "Preparar a fala",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Você vai pedir à chefia para trocar de horário.",
+      "question": "O que decidir antes de abrir a boca?",
+      "options": [
+        "O que você quer que a pessoa entenda ou faça no fim.",
+        "Quantas palavras difíceis cabem na primeira frase.",
+        "Qual história engraçada serve para quebrar o gelo.",
+        "Todas as frases, decoradas na ordem em que vão sair."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **objetivo** decide o que entra e o que sai. Sem ele, você fala sobre o assunto, mas não chega ao pedido."
+    },
+    {
+      "id": "eloquencia-m3-q17",
+      "code": "ELO-317",
+      "category": "Aplicacao",
+      "concept": "Resumir",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Você tenta explicar o seu projeto em 30 segundos e não consegue.",
+      "question": "O que isso costuma mostrar?",
+      "options": [
+        "Que o projeto é bom demais para uma fala curta.",
+        "Que você precisa falar mais rápido para caber.",
+        "Que falta decorar o texto para não se perder.",
+        "Que você ainda não separou o essencial do resto."
+      ],
+      "answerIndex": 3,
+      "explanation": "O exercício dos 30 segundos é um treino de **pensamento**: ele obriga a escolher. Falar rápido só espreme o que devia ser cortado."
+    },
+    {
+      "id": "eloquencia-m3-q18",
+      "code": "ELO-318",
+      "category": "Aplicacao",
+      "concept": "Voltar ao eixo",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "No meio da apresentação, uma ideia nova puxou você para outro assunto.",
+      "question": "O que fazer?",
+      "options": [
+        "Seguir no assunto novo, já que ele apareceu.",
+        "Pedir desculpa e recomeçar a apresentação.",
+        "Fechar a ideia e voltar para o ponto principal.",
+        "Correr com o resto para recuperar o tempo."
+      ],
+      "answerIndex": 2,
+      "explanation": "Desviar é normal. O que segura a fala é ter um **eixo** e saber voltar para ele. Ninguém precisa saber que você saiu do roteiro."
+    },
+    {
+      "id": "eloquencia-m3-q19",
+      "code": "ELO-319",
+      "category": "Aplicacao",
+      "concept": "Deu branco",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "A palavra que você ia usar sumiu no meio da frase.",
+      "question": "Quais saídas funcionam? Marque todas.",
+      "options": [
+        "Usar outra palavra de sentido parecido",
+        "Repetir “é…” até a palavra voltar",
+        "Desistir da ideia e mudar de assunto",
+        "Se perder o assunto, perguntar onde estava"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "Entre já sabendo que uma palavra ou outra pode sumir. O **sinônimo** mantém a frase andando, e muitas vezes traz de volta a palavra que faltava."
+    },
+    {
+      "id": "eloquencia-m3-q20",
+      "code": "ELO-320",
+      "category": "Interleaving",
+      "concept": "Registro formal",
+      "interleaving": true,
+      "week": 4,
+      "scenario": "Você precisa avisar um cliente do atraso, em fala formal e clara.",
+      "question": "Qual frase cumpre as duas coisas?",
+      "options": [
+        "“A entrega atrasou. Nós vamos enviar na quinta.”",
+        "“A entrega atrasou. Nóis vai enviar na quinta.”",
+        "“Informamos que, por razões diversas, haverá atraso.”",
+        "“Nós tivemos uns negócios aí, mas nós vamos enviar.”"
+      ],
+      "answerIndex": 0,
+      "explanation": "Formal não é complicado. A frase certa tem **nós vamos**, começa pelo fato e diz a data. A segunda erra o registro, a terceira esconde o prazo, e a quarta é vaga."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "eloquencia-m3-fc01",
+      "front": "Perguntaram algo. O que vem primeiro?",
+      "back": "A **resposta**. A explicação vem depois, se precisar.",
+      "tag": "Regra",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc02",
+      "front": "Diga com a resposta primeiro: “Choveu, o ônibus atrasou, aí vou chegar às nove.”",
+      "back": "“**Vou chegar às nove.** O ônibus atrasou por causa da chuva.”",
+      "tag": "Diga certo",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc03",
+      "front": "Quais são as quatro frases de uma resposta bem montada?",
+      "back": "**Ponto**, **motivo**, **exemplo** e **ponto** de novo.",
+      "tag": "Memória",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc04",
+      "front": "Quantos motivos usar para defender uma ideia?",
+      "back": "Até **três**, os mais fortes.",
+      "tag": "Regra",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc05",
+      "front": "Que exercício curto treina ir direto ao ponto?",
+      "back": "Explicar qualquer coisa em **30 segundos**.",
+      "tag": "Exercício",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc06",
+      "front": "Por que a pirâmide é uma boa imagem para uma resposta?",
+      "back": "A **conclusão** fica no topo. Os motivos ficam embaixo e a sustentam.",
+      "tag": "Ideia",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m3-fc07",
+      "front": "O que costuma estar escondido em cada “e aí”?",
+      "back": "Um **ponto final**.",
+      "tag": "Troca",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc08",
+      "front": "Ponha na ordem direta: “A compra foi aprovada pela diretoria.”",
+      "back": "“**A diretoria aprovou** a compra.”",
+      "tag": "Diga certo",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc09",
+      "front": "Ordem direta: o que vem primeiro, segundo e terceiro?",
+      "back": "**Quem** faz, **o que** faz e **o resto**.",
+      "tag": "Regra",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc10",
+      "front": "Como saber se um detalhe pode sair?",
+      "back": "Tire e veja: **muda alguma coisa** para quem ouve? Se não, corte.",
+      "tag": "Truque",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc11",
+      "front": "Qual é o tamanho máximo do áudio de treino?",
+      "back": "**1 minuto**. Depois ouça e veja o que você repetiu.",
+      "tag": "Exercício",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc12",
+      "front": "Três assuntos para dizer de uma vez. Como não embolar?",
+      "back": "**Numere** em voz alta: “são três pontos. O primeiro é…”",
+      "tag": "Truque",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m3-fc13",
+      "front": "Dê nome e número: “Demorou um tempão para arrumar o negócio.”",
+      "back": "Por exemplo: “Demorou **três horas** para arrumar **o portão**.”",
+      "tag": "Diga certo",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc14",
+      "front": "Quando traduzir um termo técnico?",
+      "back": "Sempre que **quem ouve** não é da área. Siglas também.",
+      "tag": "Regra",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc15",
+      "front": "Por qual tipo de verbo trocar “fiz” e “comecei”?",
+      "back": "Por um que diga **o que você fez**: programei, conduzi, organizei.",
+      "tag": "Troca",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc16",
+      "front": "Como explicar algo difícil para um leigo?",
+      "back": "**Compare** com algo que ele já conhece.",
+      "tag": "Truque",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc17",
+      "front": "O que ensinar em voz alta mostra para você?",
+      "back": "As partes que você **ainda não entendeu bem**: são as que saem enroladas.",
+      "tag": "Exercício",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc18",
+      "front": "“Sei lá, umas vinte pessoas.” O que tirar?",
+      "back": "O “**sei lá**”. Diga “umas vinte pessoas”: o “umas” já avisa que é aproximado.",
+      "tag": "Erro comum",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m3-fc19",
+      "front": "Quais perguntas cabem no papel de quatro linhas?",
+      "back": "**Para quem?**\n\n**Qual é a ideia?**\n\n**Por que importa?**\n\n**O que eu peço?**",
+      "tag": "Memória",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m3-fc20",
+      "front": "Por que passar as ideias para o papel antes de falar?",
+      "back": "Fora da cabeça elas **encolhem**, e fica fácil ver o que sobra.",
+      "tag": "Ideia",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m3-fc21",
+      "front": "Você se desviou do assunto. Como voltar?",
+      "back": "Feche a ideia e volte à **frase principal**.",
+      "tag": "Na hora",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m3-fc22",
+      "front": "Deu branco numa palavra. E agora?",
+      "back": "Use um **sinônimo** e siga. A palavra costuma voltar.",
+      "tag": "Na hora",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m3-fc23",
+      "front": "Quais são as três partes de um roteiro?",
+      "back": "**Começo**, **meio** e **fim**. No começo, diga aonde você vai chegar.",
+      "tag": "Preparo",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m3-fc24",
+      "front": "O que a ideia central faz pela sua fala?",
+      "back": "Dá **direção**. Sem ela, você tenta dizer tudo ao mesmo tempo.",
+      "tag": "Ideia",
+      "week": 4
+    }
+  ]
+}

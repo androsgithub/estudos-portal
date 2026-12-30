@@ -1,0 +1,119 @@
+{
+  "kinds": [
+    { "name": "Rodeios", "examples": "“então, foi assim…”, “antes de responder…”" },
+    { "name": "Frases emendadas", "examples": "“e aí…”, “daí…”, “e daí que…”" },
+    { "name": "Palavras vagas", "examples": "“o negócio”, “a coisa lá”, “um monte”" }
+  ],
+  "parts": [
+    {
+      "title": "Diagnóstico",
+      "detail": "Para saber por qual semana começar. 10 minutos",
+      "minutes": 2,
+      "talks": [
+        { "name": "A notícia", "text": "Conte a coisa mais importante que aconteceu com você neste mês e o que mudou por causa dela." },
+        { "name": "A escolha", "text": "O que é melhor: morar perto do trabalho ou em um lugar maior? Escolha um lado e defenda." }
+      ]
+    },
+    {
+      "title": "Semana 1: ponto primeiro",
+      "detail": "Diga a resposta e só depois explique",
+      "minutes": 1,
+      "kind": 0,
+      "limit": 2,
+      "say": "Diga de novo, com a resposta primeiro",
+      "phrases": [
+        ["Então, choveu muito, o ônibus atrasou, aí eu vou chegar às nove.", "Vou chegar às nove. *(pausa)* O ônibus atrasou por causa da chuva."],
+        ["Eu olhei as duas opções, comparei os preços, pensei bastante e prefiro a primeira.", "Prefiro a primeira. *(pausa)* Comparei as duas, e ela é mais barata."],
+        ["Sabe aquela reunião? Então, o cliente viajou, ninguém confirmou, e ela foi cancelada.", "A reunião foi cancelada. *(pausa)* O cliente viajou."],
+        ["Eu testei ontem, testei hoje de novo, achei estranho, e o sistema está com erro.", "O sistema está com erro. *(pausa)* Testei ontem e hoje."],
+        ["Bom, tem muita coisa para considerar, mas eu acho que dá para entregar na sexta.", "Dá para entregar na sexta. *(pausa)* Só falta a revisão."],
+        ["O professor falou de vários assuntos e, no fim, disse que a prova mudou de dia.", "A prova mudou de dia. *(pausa)* O professor avisou hoje."],
+        ["Eu acordei meio assim, fui tomar café, senti dor, e acho que hoje não vou.", "Hoje não vou. *(pausa)* Acordei com dor."],
+        ["Teve fila, o sistema caiu, voltei duas vezes, e consegui o documento.", "Consegui o documento. *(pausa)* Precisei voltar duas vezes."],
+        ["Como eu trabalho longe e o trânsito é ruim, eu queria começar mais cedo.", "Quero começar mais cedo. *(pausa)* Assim eu evito o trânsito."],
+        ["Eu falei com o banco, eles pediram uns papéis, e o empréstimo foi aprovado.", "O empréstimo foi aprovado. *(pausa)* Só falta entregar os papéis."],
+        ["Tem o preço, tem o prazo, tem a distância, e no fim eu não recomendo.", "Eu não recomendo. *(pausa)* O preço é alto, e o prazo é longo."],
+        ["Lembra que eu comentei do carro? Levei na oficina, olharam tudo, e é a bateria.", "O problema do carro é a bateria. *(pausa)* A oficina olhou tudo."]
+      ]
+    },
+    {
+      "title": "Semana 2: uma ideia por frase",
+      "detail": "Troque o “e aí” por um ponto final",
+      "minutes": 1,
+      "kind": 1,
+      "limit": 3,
+      "say": "Diga em frases curtas, com ponto final",
+      "phrases": [
+        ["O celular caiu, e aí a tela quebrou, e aí o conserto é caro.", "O celular caiu e a tela quebrou. *(pausa)* O conserto é caro."],
+        ["Eu cheguei cedo, daí não tinha ninguém, daí eu esperei uma hora.", "Cheguei cedo e não havia ninguém. *(pausa)* Esperei uma hora."],
+        ["A aula acabou tarde, e aí eu perdi o ônibus, e aí fui a pé.", "A aula acabou tarde, e perdi o ônibus. *(pausa)* Fui a pé."],
+        ["O relatório foi feito pela Ana, que é da outra equipe, e aí ele já foi enviado.", "A Ana fez o relatório. *(pausa)* Ele já foi enviado."],
+        ["Eu liguei, e ninguém atendeu, e aí mandei mensagem, e responderam agora.", "Liguei, e ninguém atendeu. *(pausa)* Mandei mensagem, e responderam agora."],
+        ["O filme é longo, mas é bom, e aí tem um final que ninguém espera, e eu gostei.", "Gostei do filme. *(pausa)* Ele é longo. *(pausa)* O final surpreende."],
+        ["A internet caiu, e aí parou tudo, e aí o técnico só vem amanhã.", "A internet caiu e parou tudo. *(pausa)* O técnico vem amanhã."],
+        ["O projeto que o cliente pediu e que tem a piscina e o jardim foi feito pelo João.", "O João fez o projeto. *(pausa)* Ele tem piscina e jardim."],
+        ["Eu queria viajar, daí vi o preço, daí desisti, daí apareceu uma promoção.", "Desisti da viagem por causa do preço. *(pausa)* Depois apareceu uma promoção."],
+        ["A consulta era na terça, e aí a médica viajou, e aí ficou para o dia quinze.", "A consulta mudou para o dia quinze. *(pausa)* A médica viajou."],
+        ["O curso é bom, e tem prática, e aí o horário é ruim para quem trabalha.", "O curso é bom e tem prática. *(pausa)* O horário é ruim para quem trabalha."],
+        ["Foi aprovada pela diretoria a compra, e aí chega na semana que vem.", "A diretoria aprovou a compra. *(pausa)* Ela chega na semana que vem."]
+      ]
+    },
+    {
+      "title": "Semana 3: palavras exatas",
+      "detail": "“O negócio lá” vira o nome da coisa",
+      "minutes": 1,
+      "kind": 2,
+      "limit": 2,
+      "say": "Diga com o nome de cada coisa",
+      "phrases": [
+        ["Tinha um monte de gente na fila.", "Havia umas trinta pessoas na fila."],
+        ["Pega aquele negócio ali em cima da coisa.", "Pegue o carregador em cima da mesa."],
+        ["O negócio lá do sistema deu um problema.", "O cadastro do sistema está com erro."],
+        ["Demorou um tempão para resolver.", "Demorou três horas para resolver."],
+        ["Eu fiz umas coisas no projeto.", "Eu programei a tela de entrada do projeto."],
+        ["O deploy quebrou o ambiente.", "A versão nova parou o site. Estamos voltando para a anterior."],
+        ["Ficou bem caro o negócio.", "O conserto ficou em quatrocentos reais."],
+        ["Eu mexo com essas coisas de computador.", "Eu crio sites para pequenas empresas."],
+        ["Chega lá para o fim do dia, por aí.", "Chego às seis da tarde."],
+        ["A coisa que ele falou lá foi muito boa.", "A explicação dele sobre os prazos foi muito clara."],
+        ["Preciso de uns papéis para aquele negócio do banco.", "Preciso do comprovante de renda para o empréstimo."],
+        ["Melhorou bastante o tempo da página.", "A página abria em seis segundos. Agora abre em dois."]
+      ]
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior",
+      "minutes": 2,
+      "limit": 5,
+      "end": "Refaça o diagnóstico e ouça a diferença para a primeira gravação."
+    }
+  ],
+  "questions": [
+    "O que você faz no trabalho ou na faculdade?",
+    "Qual foi a melhor decisão que você tomou neste ano?",
+    "O que você mudaria no transporte da sua cidade?",
+    "Qual aplicativo você mais usa, e por quê?",
+    "Vale a pena estudar pela internet?",
+    "Qual foi o último problema que você resolveu?",
+    "O que uma pessoa precisa saber antes de visitar a sua cidade?",
+    "Por que alguém deveria contratar você?",
+    "Qual filme você recomenda, e para quem?",
+    "O que você quer estar fazendo daqui a dois anos?",
+    "É melhor trabalhar em casa ou no escritório?",
+    "O que você aprendeu nesta semana?"
+  ],
+  "topics": [
+    "Explique o que é um site para uma criança de 8 anos.",
+    "Convença alguém a trocar de celular ou a ficar com o velho.",
+    "Conte uma viagem em três partes: aonde, o que mudou, o que valeu.",
+    "Ensine a fazer um prato que você sabe de cor.",
+    "Defenda o seu lugar favorito da cidade com três motivos.",
+    "Explique o seu projeto para quem não é da área.",
+    "Peça uma melhoria no trabalho ou na faculdade e diga por quê.",
+    "Compare dois jeitos de estudar e escolha um.",
+    "Conte uma notícia desta semana começando pelo mais importante.",
+    "Explique uma regra de um jogo para quem nunca jogou.",
+    "Diga o que você faria com um dia livre e por quê.",
+    "Conte um erro que você cometeu e o que mudou depois dele."
+  ]
+}

@@ -1,13 +1,553 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: concordância",
+      "detail": "“Nóis vai” vira “nós vamos”"
+    },
+    {
+      "title": "Semana 2: final dos verbos",
+      "detail": "“Tamo” vira “estamos”"
+    },
+    {
+      "title": "Semana 3: plural",
+      "detail": "“Os cara chegou” vira “os caras chegaram”"
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior"
+    }
+  ],
   "topics": [
-    { "icon": "messages-square", "title": "Registro é o jeito de falar de cada situação", "text": "“Nóis” e “tamo” são fala informal, não burrice. O problema é só ter esse jeito quando a situação pede outro. A meta é ganhar uma segunda opção, não apagar a primeira.", "examples": [] },
-    { "icon": "list-ordered", "title": "O que corrigir primeiro", "text": "Comece pelo que mais chama atenção: **nóis vai** e **os menino saiu**. Depois vêm **tamo** e **vamo**, e o som de **nóis** no lugar de **nós**.", "examples": [] },
-    { "icon": "route", "title": "O atalho: “a gente”", "text": "Troque só o começo e mantenha o verbo: **nóis vai** vira **a gente vai**. É aceito na fala, até em reunião. Só não diga “a gente vamos”. Em texto e situação muito formal, use “nós”.", "examples": [] },
-    { "icon": "thumbs-up", "title": "O que deixar em paz", "text": "**Tá**, **tô**, **pra** e **cê** aparecem na conversa de quase todo mundo, inclusive de quem fala muito bem. Só evite em discurso ou entrevista bem formal.", "examples": [] },
-    { "icon": "brain", "title": "Por que saber a regra não basta", "text": "Na conversa, a atenção está na ideia, e a boca usa o caminho mais treinado. Por isso o treino é curto, frequente e com um foco por semana. Falar mais devagar ajuda na hora.", "examples": [] },
-    { "icon": "undo-2", "title": "Quando escapar", "text": "Em conversa, siga em frente: voltar para corrigir chama mais atenção. No treino, pare e repita a frase inteira. Com amigos e família, fale como quiser.", "examples": [] },
-    { "icon": "mic", "title": "Conte de ouvido", "text": "A transcrição automática costuma “consertar” a fala e escrever “estamos” onde você disse “tamo”. Para contar os desvios, ouça a gravação.", "examples": [] }
+    {
+      "icon": "messages-square",
+      "title": "Registro é o jeito de falar de cada situação",
+      "text": "“Nóis” e “tamo” são fala informal, não burrice. O problema é só ter esse jeito quando a situação pede outro. A meta é ganhar uma segunda opção, não apagar a primeira.",
+      "examples": [
+        {
+          "title": "Cada roupa na sua ocasião",
+          "text": "Ninguém vai de terno à praia nem de roupa de banho a um casamento. As duas roupas são boas, cada uma no seu lugar. Com a fala é igual.",
+          "from": "TDCcSKl5maI@7:27"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "icon": "list-ordered",
+      "title": "O que corrigir primeiro",
+      "text": "Comece pelo que mais chama atenção: **nóis vai** e **os menino saiu**. Depois vêm **tamo** e **vamo**, e o som de **nóis** no lugar de **nós**.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "route",
+      "title": "O atalho: “a gente”",
+      "text": "Troque só o começo e mantenha o verbo: **nóis vai** vira **a gente vai**. É aceito na fala, até em reunião. Só não diga “a gente vamos”. Em texto e situação muito formal, use “nós”.",
+      "examples": [
+        {
+          "title": "Troque só o começo",
+          "text": "Para sair de “nóis vai” sem parar para pensar no verbo, troque só a primeira parte: “a gente vai”. O verbo já está certo."
+        }
+      ],
+      "week": 1
+    },
+    {
+      "icon": "thumbs-up",
+      "title": "O que deixar em paz",
+      "text": "**Tá**, **tô**, **pra** e **cê** aparecem na conversa de quase todo mundo, inclusive de quem fala muito bem. Só evite em discurso ou entrevista bem formal.",
+      "examples": [],
+      "week": 2
+    },
+    {
+      "icon": "brain",
+      "title": "Por que saber a regra não basta",
+      "text": "Na conversa, a atenção está na ideia, e a boca usa o caminho mais treinado. Por isso o treino é curto, frequente e com um foco por semana. Falar mais devagar ajuda na hora.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "undo-2",
+      "title": "Quando escapar",
+      "text": "Em conversa, siga em frente: voltar para corrigir chama mais atenção. No treino, pare e repita a frase inteira. Com amigos e família, fale como quiser.",
+      "examples": [
+        {
+          "title": "Escapou. E agora?",
+          "text": "Saiu “nóis fez” na entrevista. Pedir desculpa faz todos olharem para o erro. Diga a próxima frase com “nós fizemos” e continue."
+        }
+      ],
+      "week": 4
+    },
+    {
+      "icon": "mic",
+      "title": "Conte de ouvido",
+      "text": "A transcrição automática costuma “consertar” a fala e escrever “estamos” onde você disse “tamo”. Para contar os desvios, ouça a gravação.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "ear",
+      "title": "O -mos que some",
+      "text": "O fim do verbo conta quem fez: em **estamos**, o **-mos** já diz “nós”. Na fala rápida somem o começo e o **s** do fim, e sai **tamo**. No treino, diga os três pedaços: es-ta-mos.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O começo e o fim somem",
+          "text": "“Estamos” perde o “es” do começo e o “s” do fim, e sobra “tamo”. Para treinar, diga primeiro a palavra em pedaços e depois inteira.",
+          "from": "K2_6x9--Gcs@0:45"
+        }
+      ]
+    },
+    {
+      "icon": "triangle-alert",
+      "title": "A armadilha do exagero",
+      "text": "Quem treina o **-mos** começa a colocar em todo lugar, e aparece “a gente vamos”. O **-mos** é só de **nós**. Com **a gente**, o verbo fica no singular: a gente vai, a gente fez.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Não misture as duas",
+          "text": "“A gente vai” e “nós vamos” estão certas. Trocar os verbos entre elas dá “a gente vamos” e “nós vai”, que soam erradas na fala formal.",
+          "from": "kD0k615pMMU@8:19"
+        }
+      ]
+    },
+    {
+      "icon": "list-plus",
+      "title": "O plural vai até o fim",
+      "text": "Na fala informal, o plural costuma ficar só na primeira palavra: “os documento novo”. Na fala formal, ele aparece em todas as que combinam com o nome, e no verbo também.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O s até o fim da frase",
+          "text": "“Os documento novo chegou” marca o plural uma vez. “Os documentos novos chegaram” marca em todas as palavras.",
+          "from": "ElWEYtJLn_c@4:28"
+        }
+      ]
+    },
+    {
+      "icon": "scan-search",
+      "title": "Os verbos que enganam o ouvido",
+      "text": "“Foi” e “foram” são bem diferentes, e o erro salta ao ouvido. “Fala” e “falam” quase não mudam, por isso o plural escapa mais nesse grupo. Treine mais os que mudam pouco.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Quase o mesmo som",
+          "text": "“Fala” e “falam” só diferem no fim. “Foi” e “foram” diferem na palavra toda. É no primeiro par que o plural costuma sumir sem você ouvir."
+        }
+      ]
+    },
+    {
+      "icon": "crosshair",
+      "title": "Verbo antes de quem faz",
+      "text": "Quando o verbo vem primeiro, é fácil deixá-lo no singular. Pergunte **quem faltou?** Duas pessoas: então **faltaram**. Exceção: **havia** duas pessoas e **faz** dois anos ficam no singular.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Ache quem faltou",
+          "text": "Em “faltou duas pessoas”, o verbo vem antes e parece solto. Pergunte quem faltou: duas pessoas. Então, “faltaram duas pessoas”."
+        }
+      ]
+    },
+    {
+      "icon": "users",
+      "title": "Escolha o registro antes de falar",
+      "text": "Duas perguntas bastam: **com quem** eu vou falar e **onde**? Decida antes de abrir a boca. Falar formal demais numa conversa entre amigos também fica fora de lugar.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Duas perguntas antes de falar",
+          "text": "Com quem? Onde? Um recrutador numa sala de reunião pede fala formal. Um amigo no churrasco pede a sua fala de sempre.",
+          "from": "uBreTm6PzSQ@1:05"
+        }
+      ]
+    }
   ],
   "readings": [],
-  "sources": {}
+  "shelf": {
+    "videos": [
+      {
+        "title": "Variação linguística",
+        "by": "Professora Lis, Português sem Enrolação",
+        "youtube": "04nbD8Tx8Vw",
+        "length": "4:19",
+        "at": "1:50",
+        "why": "Comece por este. Mostra que o jeito de falar muda com a situação e que nenhum é superior aos outros.",
+        "week": 1
+      },
+      {
+        "title": "“A gente” ou “nós”?",
+        "by": "Letícia Góes, Português com Letícia",
+        "youtube": "kD0k615pMMU",
+        "length": "12:20",
+        "at": "2:11",
+        "why": "O verbo de cada um e o erro de misturar os dois, com exemplos.",
+        "week": 1
+      },
+      {
+        "title": "Quando usar “nós” e “a gente”",
+        "by": "Virgínia, Speaking Brazilian",
+        "youtube": "CJQ7W6c7xt0",
+        "length": "9:18",
+        "at": "2:11",
+        "why": "Aula para estrangeiros, em português bem claro. Repita os pares de frases em voz alta.",
+        "week": 1
+      },
+      {
+        "title": "O verbo “estar” formal e informal",
+        "by": "Thiago Alencar, Brazilian Portuguese with Thiago",
+        "youtube": "K2_6x9--Gcs",
+        "length": "3:26",
+        "at": "0:45",
+        "why": "Ele diz a frase formal e depois a informal. Pause antes da formal e diga você primeiro.",
+        "week": 2
+      },
+      {
+        "title": "O que o fim do verbo conta",
+        "by": "Professor Noslen",
+        "youtube": "77p1WpAm5-c",
+        "length": "12:31",
+        "at": "3:40",
+        "why": "Por que o final do verbo mostra quem fez a ação. É a base do -mos.",
+        "week": 2
+      },
+      {
+        "title": "Linguagem formal e informal",
+        "by": "Semente do Saber",
+        "youtube": "fuOvKSvddqk",
+        "length": "1:54",
+        "why": "Em 2 minutos: “estava” no lugar de “tava” e onde a fala formal é esperada.",
+        "week": 2
+      },
+      {
+        "title": "Concordância nominal: regra geral",
+        "by": "Professora Pamba",
+        "youtube": "ElWEYtJLn_c",
+        "length": "9:28",
+        "at": "2:10",
+        "why": "Quais palavras vão para o plural junto com o nome.",
+        "week": 3
+      },
+      {
+        "title": "Concordância verbal",
+        "by": "Professora Lis, Português sem Enrolação",
+        "youtube": "z9U7NwiIqRc",
+        "length": "9:17",
+        "at": "0:56",
+        "why": "O verbo segue quem faz. Traz também “havia”, “faz” e “existem”.",
+        "week": 3
+      },
+      {
+        "title": "“Faz” ou “fazem”?",
+        "by": "Professora Lis, Português sem Enrolação",
+        "youtube": "AE2X_ntizLc",
+        "length": "8:51",
+        "at": "1:28",
+        "why": "Para nunca mais dizer “fazem dois anos”. Tente corrigir as frases antes dela.",
+        "week": 3
+      },
+      {
+        "title": "Preconceito linguístico e adequação",
+        "by": "Jairo Beraldo, Brasil Escola",
+        "youtube": "TDCcSKl5maI",
+        "length": "8:37",
+        "at": "6:41",
+        "why": "A comparação da fala com a roupa está no final.",
+        "week": 4
+      },
+      {
+        "title": "Cinco pontos para pensar antes de falar",
+        "by": "Profa. Veri",
+        "youtube": "uBreTm6PzSQ",
+        "length": "5:17",
+        "at": "0:40",
+        "why": "Com quem, onde, em que situação, com que intimidade e com que intenção.",
+        "week": 4
+      },
+      {
+        "title": "A gramática na entrevista de emprego",
+        "by": "Lara Brenner",
+        "youtube": "rX6SPL9bvwE",
+        "length": "14:59",
+        "at": "2:10",
+        "why": "Antes de uma entrevista, reveja este. O primeiro erro que ela trata é o de concordância.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "“Nós” e “a gente” na fala: o que os outros pensam de quem usa",
+        "by": "Silva e Oliveira, Revista de Estudos da Linguagem, UFMG, 2026",
+        "url": "https://periodicos.ufmg.br/index.php/relin/article/view/59025/53148",
+        "why": "Com 200 estudantes: “a gente” não é malvisto em geral. É a base do atalho desta semana.",
+        "open": "Ler o artigo",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "“Nós” e “a gente”: como cada forma é avaliada",
+        "by": "Vitório, revista Interdisciplinar, UFS, 2018",
+        "url": "https://periodicos.ufs.br/interdisciplinar/article/download/9629/7461/27411",
+        "why": "Mostra que “nós vai” e “a gente vamos” são as formas mal avaliadas.",
+        "open": "Abrir o PDF",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "O que é preconceito linguístico",
+        "by": "Brasil Escola",
+        "url": "https://brasilescola.uol.com.br/portugues/preconceito-linguistico.htm",
+        "why": "Para ler quando bater vergonha do seu jeito de falar.",
+        "open": "Ler a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Conjugação do verbo “estar”",
+        "by": "Conjugação",
+        "url": "https://www.conjugacao.com.br/verbo-estar/",
+        "why": "Leia em voz alta só as linhas de “nós”: estamos, estávamos, estivemos.",
+        "open": "Abrir a tabela",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Conjugação do verbo “ir”",
+        "by": "Conjugação",
+        "url": "https://www.conjugacao.com.br/verbo-ir/",
+        "why": "Leia em voz alta: nós vamos, nós íamos, nós fomos.",
+        "open": "Abrir a tabela",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "“Tá”, “tô” e “tava” na fala de Vitória",
+        "by": "Frederico Pitanga Pinheiro, Revista de Estudos da Linguagem, UFMG, 2020",
+        "url": "https://periodicos.ufmg.br/index.php/relin/article/view/27615",
+        "why": "Nas entrevistas, 96,8% das formas eram as curtas. Por isso “tá” não está na lista do que corrigir.",
+        "open": "Ler o artigo",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Concordância nominal: regras e exercícios",
+        "by": "Márcia Fernandes, Toda Matéria",
+        "url": "https://www.todamateria.com.br/concordancia-nominal/",
+        "why": "Leia os exemplos em voz alta, sem pular o “s” do fim.",
+        "open": "Ler a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Concordância verbal: regras e exemplos",
+        "by": "Toda Matéria",
+        "url": "https://www.todamateria.com.br/concordancia-verbal/",
+        "why": "Os casos que confundem todo mundo, como “a maioria” e “mais de um”.",
+        "open": "Ler a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Concordância verbal no Manual de Comunicação",
+        "by": "Senado Federal",
+        "url": "https://www12.senado.leg.br/manualdecomunicacao/estilos/concordancia-verbal",
+        "why": "Para tirar dúvida rápida. Traz “haver” e “fazer” no singular.",
+        "open": "Consultar o manual",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Concordância e o som das palavras",
+        "by": "Scherre, Naro e Yacovenco, revista Diadorim, UFRJ, 2018",
+        "url": "https://revistas.ufrj.br/index.php/diadorim/article/view/23285",
+        "why": "Por que o plural some mais em “fala/falam” do que em “foi/foram”.",
+        "open": "Ler o artigo",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Linguagem formal e informal",
+        "by": "Daniela Diana, Toda Matéria",
+        "url": "https://www.todamateria.com.br/linguagem-formal-e-informal/",
+        "why": "Onde cada uma é esperada: amigos, reunião, entrevista.",
+        "open": "Ler a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Variação linguística",
+        "by": "Brasil Escola",
+        "url": "https://brasilescola.uol.com.br/gramatica/variacoes-linguisticas.htm",
+        "why": "O que faz a mesma pessoa falar de jeitos diferentes.",
+        "open": "Ler a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Oralidade e ensino",
+        "by": "Marli Quadros Leite (organizadora), USP, 2020",
+        "url": "https://livrosabertos.abcd.usp.br/portaldelivrosUSP/catalog/download/550/486/1874?inline=1",
+        "why": "Livro aberto e mais denso, sobre a língua falada. Para consultar aos poucos.",
+        "open": "Abrir o livro",
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "eloquencia-m1-q01": [
+      "04nbD8Tx8Vw@3:12",
+      "TDCcSKl5maI@6:41"
+    ],
+    "eloquencia-m1-q02": [
+      "CJQ7W6c7xt0@3:44",
+      "kD0k615pMMU@8:19"
+    ],
+    "eloquencia-m1-q03": [
+      "kD0k615pMMU@4:02"
+    ],
+    "eloquencia-m1-q04": [
+      "CJQ7W6c7xt0@2:57",
+      "kD0k615pMMU@4:02"
+    ],
+    "eloquencia-m1-q05": [
+      "rX6SPL9bvwE@2:10"
+    ],
+    "eloquencia-m1-q06": [
+      "77p1WpAm5-c@4:25"
+    ],
+    "eloquencia-m1-q07": [
+      "K2_6x9--Gcs@0:45"
+    ],
+    "eloquencia-m1-q08": [
+      "K2_6x9--Gcs@1:30",
+      "fuOvKSvddqk@0:45"
+    ],
+    "eloquencia-m1-q09": [
+      "K2_6x9--Gcs@0:45",
+      "77p1WpAm5-c@6:42"
+    ],
+    "eloquencia-m1-q10": [
+      "kD0k615pMMU@2:11",
+      "K2_6x9--Gcs@0:45"
+    ],
+    "eloquencia-m1-q11": [
+      "ElWEYtJLn_c@2:10",
+      "z9U7NwiIqRc@0:56"
+    ],
+    "eloquencia-m1-q12": [
+      "rX6SPL9bvwE@3:43",
+      "z9U7NwiIqRc@0:56"
+    ],
+    "eloquencia-m1-q13": [
+      "z9U7NwiIqRc@2:30",
+      "z9U7NwiIqRc@4:36"
+    ],
+    "eloquencia-m1-q14": [
+      "AE2X_ntizLc@2:06",
+      "AE2X_ntizLc@2:52"
+    ],
+    "eloquencia-m1-q15": [
+      "ElWEYtJLn_c@4:28",
+      "kD0k615pMMU@8:19"
+    ],
+    "eloquencia-m1-q16": [
+      "TDCcSKl5maI@7:27"
+    ],
+    "eloquencia-m1-q17": [
+      "fuOvKSvddqk@0:45",
+      "uBreTm6PzSQ@2:56"
+    ],
+    "eloquencia-m1-q18": [
+      "kD0k615pMMU@8:56",
+      "rX6SPL9bvwE@2:10"
+    ],
+    "eloquencia-m1-q19": [
+      "uBreTm6PzSQ@1:26"
+    ],
+    "eloquencia-m1-q20": [
+      "uBreTm6PzSQ@0:40"
+    ],
+    "eloquencia-m1-fc01": [
+      "kD0k615pMMU@8:19"
+    ],
+    "eloquencia-m1-fc02": [
+      "CJQ7W6c7xt0@2:57"
+    ],
+    "eloquencia-m1-fc03": [
+      "kD0k615pMMU@2:11"
+    ],
+    "eloquencia-m1-fc04": [
+      "CJQ7W6c7xt0@3:44"
+    ],
+    "eloquencia-m1-fc05": [
+      "kD0k615pMMU@8:19"
+    ],
+    "eloquencia-m1-fc06": [
+      "04nbD8Tx8Vw@3:12"
+    ],
+    "eloquencia-m1-fc07": [
+      "K2_6x9--Gcs@2:15"
+    ],
+    "eloquencia-m1-fc08": [
+      "K2_6x9--Gcs@3:02"
+    ],
+    "eloquencia-m1-fc09": [
+      "fuOvKSvddqk@0:45"
+    ],
+    "eloquencia-m1-fc10": [
+      "K2_6x9--Gcs@1:30"
+    ],
+    "eloquencia-m1-fc11": [
+      "77p1WpAm5-c@6:42"
+    ],
+    "eloquencia-m1-fc12": [
+      "kD0k615pMMU@4:02"
+    ],
+    "eloquencia-m1-fc13": [
+      "z9U7NwiIqRc@0:56"
+    ],
+    "eloquencia-m1-fc14": [
+      "ElWEYtJLn_c@2:10",
+      "z9U7NwiIqRc@0:56"
+    ],
+    "eloquencia-m1-fc15": [
+      "z9U7NwiIqRc@0:56"
+    ],
+    "eloquencia-m1-fc16": [
+      "z9U7NwiIqRc@1:41"
+    ],
+    "eloquencia-m1-fc17": [
+      "AE2X_ntizLc@2:06"
+    ],
+    "eloquencia-m1-fc18": [
+      "z9U7NwiIqRc@4:36"
+    ],
+    "eloquencia-m1-fc19": [
+      "uBreTm6PzSQ@0:40"
+    ],
+    "eloquencia-m1-fc20": [
+      "TDCcSKl5maI@7:27"
+    ],
+    "eloquencia-m1-fc21": [
+      "rX6SPL9bvwE@2:10"
+    ],
+    "eloquencia-m1-fc22": [
+      "rX6SPL9bvwE@2:10"
+    ],
+    "eloquencia-m1-fc23": [
+      "kD0k615pMMU@8:56"
+    ],
+    "eloquencia-m1-fc24": [
+      "fuOvKSvddqk@0:45"
+    ]
+  },
+  "extras": {
+    "eloquencia-m1-q05": "O vídeo manda gravar a própria fala e ver onde você escorrega. A ligação com o golfo de avaliação vem da matéria de IHC.",
+    "eloquencia-m1-q06": "O vídeo explica o que o fim do verbo conta. A queda do “s” na fala é complemento.",
+    "eloquencia-m1-q12": "Os vídeos dão a regra e outros exemplos de verbo que vem antes. Esta frase foi criada para o site.",
+    "eloquencia-m1-q18": "O vídeo ensina a manter o padrão num texto. A situação da entrevista foi criada para o site.",
+    "eloquencia-m1-q20": "O vídeo trata do ouvinte. A ligação com o design centrado no humano vem da matéria de IHC.",
+    "eloquencia-m1-fc04": "O vídeo dá a regra. A frase foi criada para o site.",
+    "eloquencia-m1-fc11": "O vídeo traz a forma certa. Dizer o “s” até o fim é complemento.",
+    "eloquencia-m1-fc13": "O vídeo dá a regra. A frase foi criada para o site.",
+    "eloquencia-m1-fc15": "O vídeo dá a regra. A pergunta é um truque criado para o site.",
+    "eloquencia-m1-fc23": "O vídeo fala de texto escrito. Aqui a dica vale para uma fala formal."
+  }
 }

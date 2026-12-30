@@ -1,15 +1,173 @@
 {
+  "weeks": [
+    {
+      "title": "Semana 1: muletas",
+      "detail": "Troque o “é…” por uma pausa em silêncio"
+    },
+    {
+      "title": "Semana 2: articulação",
+      "detail": "Exagere cada sílaba e depois fale normal"
+    },
+    {
+      "title": "Semana 3: recomeços",
+      "detail": "Pense na frase, fale e vá até o ponto final"
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior"
+    }
+  ],
   "topics": [
-    { "icon": "gauge", "title": "Ninguém fala sem tropeçar", "text": "Em conversa comum, as pessoas tropeçam cerca de **6 vezes a cada 100 palavras**. A meta não é zero: é tropeçar pouco o bastante para quem ouve prestar atenção na ideia.", "examples": [] },
-    { "icon": "ear", "title": "Primeiro, perceber", "text": "Ouvir a própria gravação e marcar cada “é…” já faz parte do treino. Depois, tente perceber na hora em que fala. Em um estudo pequeno, com 8 universitários, as duas etapas juntas funcionaram melhor.", "examples": [] },
-    { "icon": "pause", "title": "Silêncio no lugar do “é…”", "text": "A muleta aparece enquanto você procura a próxima palavra. Feche a boca e espere. Para você a pausa parece longa; para quem ouve, parece calma.", "examples": [] },
-    { "icon": "mic", "title": "Exagere, depois relaxe", "text": "Diga a frase devagar, mexendo bem a boca em cada sílaba. Depois repita no ritmo normal e guarde só um pouco do exagero. Em um estudo com 12 pessoas, quanto mais elas mudavam a fala, mais eram entendidas.", "examples": [] },
-    { "icon": "route", "title": "Pense na frase, depois fale", "text": "Recomeçar costuma vir de falar antes de saber aonde a frase vai. Use frases curtas: uma ideia, ponto, pausa. Se errar no meio, vá até o fim em vez de voltar.", "examples": [] },
-    { "icon": "trash-2", "title": "O que ficou de fora", "text": "Fazer caretas e girar a língua sem falar não tem prova suficiente de que melhore a fala. Trava-língua pode ser divertido, mas não achamos estudo que comprove. Aqui, o treino é sempre falando.", "examples": [] },
-    { "icon": "triangle-alert", "title": "Quando procurar um fonoaudiólogo", "text": "Se a palavra **trava**, o som estica ou se repete com esforço, ou você evita falar por isso, pode ser gagueira, e este treino não serve para ela. Se começou de repente, procure um médico.", "examples": [] }
+    {
+      "icon": "gauge",
+      "title": "Ninguém fala sem tropeçar",
+      "text": "Em conversa comum, as pessoas tropeçam cerca de **6 vezes a cada 100 palavras**. A meta não é zero: é tropeçar pouco o bastante para quem ouve prestar atenção na ideia.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "ear",
+      "title": "Primeiro, perceber",
+      "text": "Ouvir a própria gravação e marcar cada “é…” já faz parte do treino. Depois, tente perceber na hora em que fala. Em um estudo pequeno, com 8 universitários, as duas etapas juntas funcionaram melhor.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "pause",
+      "title": "Silêncio no lugar do “é…”",
+      "text": "A muleta aparece enquanto você procura a próxima palavra. Feche a boca e espere. Para você a pausa parece longa; para quem ouve, parece calma.",
+      "examples": [
+        {
+          "title": "Boca fechada no lugar do “é…”",
+          "text": "“O prazo é… sexta” vira “O prazo é sexta”, com um silêncio enquanto você acha a palavra. A ideia chega igual, sem nada no meio.",
+          "from": "tfQkB2Y4zCI@8:16"
+        }
+      ],
+      "week": 1
+    },
+    {
+      "icon": "mic",
+      "title": "Exagere, depois relaxe",
+      "text": "Diga a frase devagar, mexendo bem a boca em cada sílaba. Depois repita no ritmo normal e guarde só um pouco do exagero. Em um estudo com 12 pessoas, quanto mais elas mudavam a fala, mais eram entendidas.",
+      "examples": [
+        {
+          "title": "Primeiro grande, depois normal",
+          "text": "Leia um texto abrindo bem a boca, como se alguém fosse ler os seus lábios. Depois leia de novo no ritmo normal.",
+          "from": "rqgZIlYjFVg@3:51"
+        }
+      ],
+      "week": 2
+    },
+    {
+      "icon": "route",
+      "title": "Pense na frase, depois fale",
+      "text": "Recomeçar costuma vir de falar antes de saber aonde a frase vai. Use frases curtas: uma ideia, ponto, pausa. Se errar no meio, vá até o fim em vez de voltar.",
+      "examples": [
+        {
+          "title": "A frase pronta na cabeça",
+          "text": "Quem começa sem saber o fim troca de frase no caminho: “eu fui, a gente foi…”. Quem espera um instante diz uma frase só: “eu e meu irmão fomos”."
+        }
+      ],
+      "week": 3
+    },
+    {
+      "icon": "trash-2",
+      "title": "O que ficou de fora",
+      "text": "Fazer caretas e girar a língua sem falar não tem prova suficiente de que melhore a fala. Trava-língua pode ser divertido, mas não achamos estudo que comprove. Aqui, o treino é sempre falando.",
+      "examples": [],
+      "week": 2
+    },
+    {
+      "icon": "triangle-alert",
+      "title": "Quando procurar um fonoaudiólogo",
+      "text": "Se a palavra **trava**, o som estica ou se repete com esforço, ou você evita falar por isso, pode ser gagueira, e este treino não serve para ela. Se começou de repente, procure um médico.",
+      "examples": [],
+      "week": 1
+    },
+    {
+      "icon": "pause",
+      "title": "Onde a pausa ajuda",
+      "text": "Pare **entre** as ideias, no lugar do ponto final. No meio de uma ideia, a pausa atrapalha: “as pessoas… voltaram para casa”. E uma pausa antes da parte importante faz todos prestarem atenção nela.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Uma pausa entre as ideias",
+          "text": "“As pessoas, pausa, voltaram para casa” corta a ideia. “As pessoas voltaram para casa, pausa, e não havia ninguém” separa uma ideia da outra.",
+          "from": "DgWl_WedNGg@3:04"
+        }
+      ]
+    },
+    {
+      "icon": "mic",
+      "title": "Os sons que mais embolam",
+      "text": "São os grupos **pr**, **br**, **tr**, **pl** e **cl**: “pobrema”, “própio”. Quebre a palavra em pedaços, diga cada um e depois junte: pro-ble-ma.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Três pedaços",
+          "text": "“Pobrema” perde um “r” no primeiro pedaço. Diga pro, ble, ma, separados. Depois junte sem acelerar."
+        }
+      ]
+    },
+    {
+      "icon": "footprints",
+      "title": "Vá até a última sílaba",
+      "text": "Com pressa, o fim da palavra some: “capacet”, “fizemo”. Cada sílaba pede um movimento da boca. Alongar de leve as vogais dá tempo de fazer todos.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "A sílaba que sumiu",
+          "text": "Em “capacete”, a boca faz quatro movimentos diferentes. Com pressa, um deles não acontece, e a palavra sai pela metade.",
+          "from": "rqgZIlYjFVg@2:19"
+        }
+      ]
+    },
+    {
+      "icon": "calendar-clock",
+      "title": "Alguns segundos antes de responder",
+      "text": "O pensamento é bem mais rápido que a boca. Se você responde na hora, os dois se atropelam. Respire, ache a primeira frase e só então fale. Alguns segundos não parecem demora.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O pensamento chega antes",
+          "text": "A ideia já está lá na frente, e a palavra ainda está saindo. Respirar faz o pensamento esperar a boca.",
+          "from": "5H2Y7yV6mxM@0:00"
+        }
+      ]
+    },
+    {
+      "icon": "undo-2",
+      "title": "Conserte só a palavra",
+      "text": "Errou um dado? Troque só ele e continue: “é na terça… na quarta, às dez”. Voltar ao começo da frase faz quem ouve perder a ideia.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Conserte só o dado",
+          "text": "Voltar tudo: “a reunião é na terça, não, a reunião, então, é na quarta”. Consertar o dado: “a reunião é na terça, aliás, quarta, às dez”."
+        }
+      ]
+    },
+    {
+      "icon": "target",
+      "title": "Uma coisa por vez",
+      "text": "Não tente cuidar das três semanas ao mesmo tempo. Escolha **uma** para cada gravação. Quando ela sair sem você pensar, passe para a próxima.",
+      "week": 4,
+      "examples": []
+    },
+    {
+      "icon": "chart-column",
+      "title": "Compare por minuto",
+      "text": "Uma gravação maior tem mais tropeços só por ser maior. Divida o total pelos minutos. Seis em 2 minutos dá 3 por minuto, melhor que quatro em 1 minuto.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Compare por minuto",
+          "text": "Segunda: 6 tropeços em 2 minutos, 3 por minuto. Quarta: 4 tropeços em 1 minuto, 4 por minuto. A de segunda foi a melhor."
+        }
+      ]
+    }
   ],
   "readings": [],
-  "sources": {},
   "shelf": {
     "videos": [
       {
@@ -18,7 +176,8 @@
         "youtube": "FsMWbVrjucg",
         "length": "5:34",
         "captions": true,
-        "why": "Comece por este. A muleta tem função: avisa que você ainda vai falar. Está em inglês, com legenda em português."
+        "why": "Comece por este. A muleta tem função: avisa que você ainda vai falar. Está em inglês, com legenda em português.",
+        "week": 1
       },
       {
         "title": "Onde fazer a pausa",
@@ -26,14 +185,42 @@
         "youtube": "DgWl_WedNGg",
         "at": "2:33",
         "length": "4:30",
-        "why": "**Semana 1.** A pausa destaca o que vem depois. No meio de uma ideia, ela atrapalha."
+        "why": "A pausa destaca o que vem depois. No meio de uma ideia, ela atrapalha.",
+        "week": 1
+      },
+      {
+        "title": "Como tirar os vícios de linguagem",
+        "by": "Camila Loiola, fonoaudióloga, Cá me disse",
+        "youtube": "tfQkB2Y4zCI",
+        "length": "14:00",
+        "at": "1:37",
+        "why": "Um passo a passo: gravar, achar a sua muleta, ver quando ela aparece e trocar por silêncio.",
+        "week": 1
+      },
+      {
+        "title": "Use pausas",
+        "by": "Fernanda, POSICIONE-SE",
+        "youtube": "WIRvxILMtnA",
+        "length": "2:53",
+        "why": "Curto. Repita com ela a mesma frase com e sem pausa.",
+        "week": 1
+      },
+      {
+        "title": "Cinco motivos para fazer silêncio",
+        "by": "Lara Brenner",
+        "youtube": "pEwA6Ja3gQs",
+        "length": "13:14",
+        "at": "2:05",
+        "why": "Para quem acha a pausa estranha: ela mostra que o incômodo passa com o tempo.",
+        "week": 1
       },
       {
         "title": "4 dicas e 4 exercícios de dicção",
         "by": "Paula Moura, fonoaudióloga",
         "youtube": "rqgZIlYjFVg",
         "length": "5:14",
-        "why": "**Semana 2.** Faça junto com ela os meses só com as vogais e a leitura exagerada. A dica 4, trava-língua, é só brincadeira."
+        "why": "Faça junto com ela os meses só com as vogais e a leitura exagerada. A dica 4, trava-língua, é só brincadeira.",
+        "week": 2
       },
       {
         "title": "Articulação precisa, travada e exagerada",
@@ -41,15 +228,95 @@
         "youtube": "S_1EW1RtorI",
         "at": "0:47",
         "length": "3:02",
-        "why": "**Semana 2.** Ela imita cada jeito de falar. O exagero serve só para treinar: em conversa, pode soar esnobe."
+        "why": "Ela imita cada jeito de falar. O exagero serve só para treinar: em conversa, pode soar esnobe.",
+        "week": 2
+      },
+      {
+        "title": "Como falar mais devagar",
+        "by": "Paula Moura, fonoaudióloga",
+        "youtube": "dIX-ZsjWaMU",
+        "length": "7:32",
+        "at": "2:51",
+        "why": "Por que a pressa come sílabas e como alongar as vogais sem soar artificial.",
+        "week": 2
+      },
+      {
+        "title": "Organizar o pensamento antes de falar",
+        "by": "Projeto Destrava",
+        "youtube": "5H2Y7yV6mxM",
+        "length": "3:04",
+        "why": "Comece por este. Você não precisa responder na hora.",
+        "week": 3
+      },
+      {
+        "title": "Falo muito rápido: e agora?",
+        "by": "Laila, Clube da Fala",
+        "youtube": "PzjayhKKrQE",
+        "length": "4:17",
+        "at": "0:16",
+        "why": "Três passos fáceis de lembrar: respiração, articulação e pausa.",
+        "week": 3
+      },
+      {
+        "title": "Exercícios para quem fala rápido",
+        "by": "Universidade de Fortaleza",
+        "youtube": "HBuRvNVtM7k",
+        "length": "1:48",
+        "why": "Faça junto: solte o ar devagar dizendo os meses do ano.",
+        "week": 3
+      },
+      {
+        "title": "O que comunico quando me comunico",
+        "by": "Mara Behlau, fonoaudióloga, TEDx",
+        "youtube": "_LsQyUaef0c",
+        "length": "19:03",
+        "at": "6:21",
+        "why": "Uma das fonoaudiólogas mais conhecidas do país fala de roteiro, escuta e erros comuns.",
+        "week": 4
+      },
+      {
+        "title": "Exercícios antes de falar em público",
+        "by": "Bianca Celoto, ÓHQUEMFALA!",
+        "youtube": "_RfY0eH7u-c",
+        "length": "8:49",
+        "at": "3:30",
+        "why": "Respiração, tópicos no papel e gravação. Pule o trava-língua: vale só como brincadeira.",
+        "week": 4
       }
     ],
     "books": [
       {
+        "title": "Marcadores como “é…” e “né?” no debate",
+        "by": "Revista Tabuleiro de Letras, UNEB",
+        "url": "https://www.revistas.uneb.br/tabuleirodeletras/article/download/24881/17307/98205",
+        "why": "Mostra a função de cada muleta: segurar a vez, pedir concordância, ganhar tempo.",
+        "open": "Abrir o PDF",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Marcadores na fala culta de São Paulo",
+        "by": "Galembeck e Carvalho, revista Intercâmbio, PUC-SP",
+        "url": "https://revistas.pucsp.br/index.php/intercambio/article/download/4100/2746/9504",
+        "why": "Para tirar o peso: quem estudou muito também usa “né” e “então”.",
+        "open": "Abrir o PDF",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Avisar na hora reduz as muletas",
+        "by": "Hazel, McMahon e Schmidt, Basic Communication Course Annual, 2011",
+        "url": "https://ecommons.udayton.edu/bcca/vol23/iss1/6",
+        "why": "Em inglês. Com aviso imediato, alunos caíram para menos da metade das muletas. Peça isso a um amigo.",
+        "open": "Ler o resumo",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
         "title": "Caderno para Treino Articulatório",
         "by": "Maria Isis Meira, Léslie Piccolotto Ferreira e Rosalice Abrahão (organizadoras), PUC-SP, 2021",
         "url": "https://www.pucsp.br/laborvox/dicas_pesquisa/downloads/ebooks/Ebook-CADERNO-para-TREINO-ARTICULATORIO-Fono-PUC-SP.pdf",
-        "why": "**Semana 2.** Escolha um som e leia 5 frases: primeiro exagerando, depois no ritmo normal.",
+        "why": "Escolha um som e leia 5 frases: primeiro exagerando, depois no ritmo normal.",
         "pages": [
           {
             "name": "pr",
@@ -273,14 +540,228 @@
               "O clã dos Clark colocou uma cláusula clandestina no contrato."
             ]
           }
-        ]
+        ],
+        "week": 2,
+        "kind": "livro"
       },
       {
         "title": "Fonoaudiólogo: o que fazer com a voz do professor?",
         "by": "Milena de Siqueira e outras (organizadoras), Universidade Tuiuti do Paraná, 2021",
         "url": "https://tuiuti.edu.br/wp-content/uploads/2022/11/ebook_fono_voz_2021.pdf#page=196",
-        "why": "**Semana 2.** Na página 196, faça os exercícios 1 a 4 de precisão articulatória. Pule a lista de cima, que é de movimentos sem falar."
+        "why": "Na página 196, faça os exercícios 1 a 4 de precisão articulatória. Pule a lista de cima, que é de movimentos sem falar.",
+        "week": 2,
+        "kind": "livro"
+      },
+      {
+        "title": "Fala clara: exagerar é o que mais muda o som",
+        "by": "Estudo com 12 pessoas, PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5564313/",
+        "why": "Em inglês. É a base do “exagere, depois relaxe”.",
+        "open": "Ler o artigo",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Falar mais devagar ou mais alto ajuda a ser entendido?",
+        "by": "Revista Pró-Fono, SciELO",
+        "url": "https://www.scielo.br/j/pfono/a/9Sg4CCZvDhb97yWpHTxP35k/?lang=pt",
+        "why": "Só diminuir a velocidade não bastou. Por isso o treino cuida também dos movimentos da boca.",
+        "open": "Ler o artigo",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "A que velocidade as pessoas falam",
+        "by": "Estudo com 139 adultos de João Pessoa, UFPB",
+        "url": "https://periodicos.ufpb.br/ojs2/index.php/rbcs/article/download/48420/28324",
+        "why": "Para comparar com a sua: conte as palavras de 1 minuto de gravação.",
+        "open": "Abrir o PDF",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Fala rápida e gagueira: o que é cada uma",
+        "by": "Instituto Brasileiro de Fluência",
+        "url": "https://www.gagueira.org.br/blank-1",
+        "why": "Para saber quando a pressa pode ser um distúrbio, e não só hábito.",
+        "open": "Ler a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "O medo de falar em público",
+        "by": "Estudo com 1.124 universitários, revista CoDAS, SciELO",
+        "url": "https://www.scielo.br/j/codas/a/h5YK3qBbgqY7pQnbJxHWQrP/?lang=pt",
+        "why": "Para ver que o medo é comum.",
+        "open": "Ler o artigo",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Como se preparar para uma apresentação de sucesso",
+        "by": "Luciana Romani e Agma Traina, USP e Embrapa, 2010",
+        "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/907156/1/preparar.pdf",
+        "why": "Seis páginas práticas. A parte 1 ensina a treinar sozinho e depois com colegas.",
+        "open": "Abrir o PDF",
+        "week": 4,
+        "kind": "pdf"
       }
     ]
+  },
+  "sources": {
+    "eloquencia-m2-q01": [
+      "FsMWbVrjucg@2:05"
+    ],
+    "eloquencia-m2-q02": [
+      "tfQkB2Y4zCI@8:16",
+      "WIRvxILMtnA@0:00"
+    ],
+    "eloquencia-m2-q03": [
+      "DgWl_WedNGg@3:04"
+    ],
+    "eloquencia-m2-q04": [
+      "pEwA6Ja3gQs@5:52",
+      "tfQkB2Y4zCI@12:51"
+    ],
+    "eloquencia-m2-q05": [
+      "pEwA6Ja3gQs@2:05",
+      "WIRvxILMtnA@0:45"
+    ],
+    "eloquencia-m2-q06": [
+      "rqgZIlYjFVg@2:19"
+    ],
+    "eloquencia-m2-q07": [
+      "rqgZIlYjFVg@3:51",
+      "S_1EW1RtorI@2:20"
+    ],
+    "eloquencia-m2-q08": [
+      "S_1EW1RtorI@0:48"
+    ],
+    "eloquencia-m2-q09": [
+      "dIX-ZsjWaMU@4:22",
+      "dIX-ZsjWaMU@5:09"
+    ],
+    "eloquencia-m2-q10": [
+      "rqgZIlYjFVg@2:19",
+      "dIX-ZsjWaMU@3:37"
+    ],
+    "eloquencia-m2-q11": [
+      "5H2Y7yV6mxM@0:00",
+      "PzjayhKKrQE@0:16"
+    ],
+    "eloquencia-m2-q12": [
+      "5H2Y7yV6mxM@2:19",
+      "5H2Y7yV6mxM@0:47"
+    ],
+    "eloquencia-m2-q13": [
+      "5H2Y7yV6mxM@0:00"
+    ],
+    "eloquencia-m2-q14": [
+      "PzjayhKKrQE@1:48",
+      "PzjayhKKrQE@3:21"
+    ],
+    "eloquencia-m2-q15": [
+      "PzjayhKKrQE@3:21",
+      "tfQkB2Y4zCI@8:16"
+    ],
+    "eloquencia-m2-q16": [
+      "_LsQyUaef0c@7:06"
+    ],
+    "eloquencia-m2-q17": [
+      "_RfY0eH7u-c@5:59"
+    ],
+    "eloquencia-m2-q18": [
+      "_LsQyUaef0c@13:16",
+      "_LsQyUaef0c@14:46"
+    ],
+    "eloquencia-m2-q19": [
+      "_RfY0eH7u-c@3:30"
+    ],
+    "eloquencia-m2-q20": [
+      "tfQkB2Y4zCI@5:25",
+      "_RfY0eH7u-c@6:44"
+    ],
+    "eloquencia-m2-fc01": [
+      "tfQkB2Y4zCI@8:16"
+    ],
+    "eloquencia-m2-fc02": [
+      "FsMWbVrjucg@2:05"
+    ],
+    "eloquencia-m2-fc03": [
+      "tfQkB2Y4zCI@3:09"
+    ],
+    "eloquencia-m2-fc04": [
+      "DgWl_WedNGg@3:04"
+    ],
+    "eloquencia-m2-fc05": [
+      "DgWl_WedNGg@3:50"
+    ],
+    "eloquencia-m2-fc06": [
+      "pEwA6Ja3gQs@5:52"
+    ],
+    "eloquencia-m2-fc07": [
+      "rqgZIlYjFVg@0:46"
+    ],
+    "eloquencia-m2-fc08": [
+      "rqgZIlYjFVg@2:19"
+    ],
+    "eloquencia-m2-fc09": [
+      "rqgZIlYjFVg@3:51"
+    ],
+    "eloquencia-m2-fc10": [
+      "rqgZIlYjFVg@3:05"
+    ],
+    "eloquencia-m2-fc11": [
+      "dIX-ZsjWaMU@5:09"
+    ],
+    "eloquencia-m2-fc12": [
+      "S_1EW1RtorI@0:48",
+      "S_1EW1RtorI@2:20"
+    ],
+    "eloquencia-m2-fc13": [
+      "PzjayhKKrQE@0:16"
+    ],
+    "eloquencia-m2-fc14": [
+      "5H2Y7yV6mxM@2:19"
+    ],
+    "eloquencia-m2-fc15": [
+      "PzjayhKKrQE@1:02"
+    ],
+    "eloquencia-m2-fc16": [
+      "5H2Y7yV6mxM@0:47"
+    ],
+    "eloquencia-m2-fc17": [
+      "HBuRvNVtM7k@0:49"
+    ],
+    "eloquencia-m2-fc18": [
+      "PzjayhKKrQE@1:48"
+    ],
+    "eloquencia-m2-fc19": [
+      "_LsQyUaef0c@7:06"
+    ],
+    "eloquencia-m2-fc20": [
+      "_RfY0eH7u-c@3:30"
+    ],
+    "eloquencia-m2-fc21": [
+      "_RfY0eH7u-c@5:59"
+    ],
+    "eloquencia-m2-fc22": [
+      "_LsQyUaef0c@14:46"
+    ],
+    "eloquencia-m2-fc23": [
+      "tfQkB2Y4zCI@9:49"
+    ],
+    "eloquencia-m2-fc24": [
+      "HBuRvNVtM7k@1:34"
+    ]
+  },
+  "extras": {
+    "eloquencia-m2-q05": "Os vídeos dizem que a pausa dá tempo de processar. A carga cognitiva e a comparação com a tela vêm da matéria de IHC.",
+    "eloquencia-m2-q10": "Os vídeos explicam por que a pressa come sílabas. A ligação com o “s” do plural é complemento.",
+    "eloquencia-m2-q13": "O vídeo explica por que a fala embaralha. As frases foram criadas para o site.",
+    "eloquencia-m2-q20": "Os vídeos mandam gravar e ouvir. A comparação com protótipos vem da matéria de IHC.",
+    "eloquencia-m2-fc10": "O vídeo ensina a sequência e os encontros de consoantes. A lista exata foi criada para o site.",
+    "eloquencia-m2-fc22": "O vídeo cita o erro. A definição é complemento.",
+    "eloquencia-m2-fc24": "O vídeo indica procurar um fonoaudiólogo. A parte da gagueira é complemento."
   }
 }

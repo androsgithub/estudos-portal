@@ -1,0 +1,565 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: ponto primeiro",
+      "detail": "Diga a resposta e só depois explique"
+    },
+    {
+      "title": "Semana 2: uma ideia por frase",
+      "detail": "Troque o “e aí” por um ponto final"
+    },
+    {
+      "title": "Semana 3: palavras exatas",
+      "detail": "“O negócio lá” vira o nome da coisa"
+    },
+    {
+      "title": "Semana 4: tudo junto",
+      "detail": "Frases das três semanas e gravação maior"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "target",
+      "title": "A resposta vem primeiro",
+      "text": "Quem pergunta quer saber a resposta, não o caminho até ela. Diga primeiro **vou chegar às nove** e só depois explique o trânsito. Se a pessoa quiser mais, ela pergunta.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O relatório",
+          "text": "Perguntam do relatório. Uma resposta conta o mês inteiro. A outra diz: “Está pronto. Entrego até amanhã.” As duas têm o mesmo fato.",
+          "from": "iynNImr-jWA@1:15"
+        }
+      ]
+    },
+    {
+      "icon": "list-ordered",
+      "title": "Ponto, motivo, exemplo, ponto",
+      "text": "Quatro frases montam quase qualquer resposta: o que eu acho, por que, um caso concreto e o que eu acho de novo. Elas evitam que você comece sem saber como terminar.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Quatro frases",
+          "text": "“Prefiro trabalhar em casa. Eu ganho duas horas por dia. Ontem, usei esse tempo para estudar. Por isso, prefiro ficar em casa.”"
+        }
+      ]
+    },
+    {
+      "icon": "scale",
+      "title": "Até três motivos",
+      "text": "Escolha os mais fortes e pare. Com mais de três, quem ouve esquece, e os bons motivos perdem valor no meio dos fracos.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Três bastam",
+          "text": "Oito motivos viram uma lista que ninguém guarda. Três bem escolhidos sustentam a ideia.",
+          "from": "W7kEBdoUKPo@1:52"
+        }
+      ]
+    },
+    {
+      "icon": "messages-square",
+      "title": "Quando a resposta não vem primeiro",
+      "text": "Numa notícia difícil, prepare a pessoa com uma frase antes: “tenho uma notícia ruim sobre a vaga”. Numa história para amigos, o suspense faz parte, e o final fica para o fim.",
+      "week": 1,
+      "examples": []
+    },
+    {
+      "icon": "list-tree",
+      "title": "Uma ideia por frase",
+      "text": "Cada “e aí” costuma esconder um **ponto final**. Quem ouve não pode voltar e reler: se a frase é comprida, o começo já se perdeu quando chega o fim.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Corte no “e aí”",
+          "text": "“O celular caiu, e aí a tela quebrou, e aí o conserto é caro” tem duas ideias. Ponto no lugar do segundo “e aí”."
+        }
+      ]
+    },
+    {
+      "icon": "route",
+      "title": "Quem fez, o que fez",
+      "text": "Comece por quem fez: **o João fez o projeto**. Em “o projeto foi feito pelo João”, a pessoa espera até o fim para saber quem é. A primeira tem menos palavras e segue a ordem das coisas.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "João na frente",
+          "text": "“O projeto foi feito pelo João” deixa o dono para o fim. “O João fez o projeto” já começa por ele.",
+          "from": "a4Cm2zVzn6Q@4:33"
+        }
+      ]
+    },
+    {
+      "icon": "footprints",
+      "title": "Conte só o que muda a história",
+      "text": "Antes de cada detalhe, pergunte: **se eu tirar, muda alguma coisa?** Se a consulta passou para o dia 15, o congresso da médica pode ficar de fora.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O desvio da piscina",
+          "text": "Era para falar do projeto. A piscina lembrou o clube, o clube lembrou o frio, e ninguém mais sabe qual era o assunto.",
+          "from": "a4Cm2zVzn6Q@4:33"
+        }
+      ]
+    },
+    {
+      "icon": "crosshair",
+      "title": "Dê nome às coisas",
+      "text": "“O negócio lá” obriga a pessoa a adivinhar. Se o nome não vem, faça uma pausa e procure. Vale também para o verbo: em vez de **fiz**, diga programei, vendi, organizei.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O nome da coisa",
+          "text": "“Pega aquele negócio ali” pode ser qualquer coisa da mesa. “Pegue o carregador” só pode ser uma."
+        }
+      ]
+    },
+    {
+      "icon": "users",
+      "title": "Troque o termo técnico",
+      "text": "Pergunte se quem ouve conhece a palavra. Se não, traduza ou compare com algo do dia a dia dela. Explicar em palavras simples também mostra o que você ainda não entendeu bem.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Traduza o termo",
+          "text": "“O deploy quebrou” não diz nada a quem não é da área. “A versão nova parou o site” diz.",
+          "from": "wOEx15Vpfj8@1:13"
+        }
+      ]
+    },
+    {
+      "icon": "ruler",
+      "title": "Número no lugar de “muito”",
+      "text": "“Um monte”, “um tempão” e “bem caro” mudam de pessoa para pessoa. Um número, mesmo aproximado, põe todos na mesma imagem: umas trinta pessoas, três horas.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Quanto é “muito”?",
+          "text": "Para um, muita gente são dez pessoas. Para outro, são cem. “Umas trinta pessoas” é igual para os dois."
+        }
+      ]
+    },
+    {
+      "icon": "pencil-ruler",
+      "title": "Quatro perguntas antes de falar",
+      "text": "Anote uma linha para cada: **para quem** eu falo, **qual é a ideia**, **por que** ela importa e **o que eu peço** no fim. No papel, tudo encolhe e fica fácil ver o que sobra.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "O papel de quatro linhas",
+          "text": "Um papel pequeno com quatro linhas basta para uma fala de 2 minutos. Se não cabe nele, ainda há coisa demais.",
+          "from": "itT77Ac1VGg@16:16"
+        }
+      ]
+    },
+    {
+      "icon": "search-check",
+      "title": "Resuma em uma frase",
+      "text": "Antes de falar, diga a ideia toda em uma frase. Não conseguiu? A ideia ainda não está pronta. Se você se perder no meio da fala, volte para essa frase.",
+      "week": 4,
+      "examples": []
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "O método da pirâmide",
+        "by": "Eximia",
+        "youtube": "W7kEBdoUKPo",
+        "length": "3:40",
+        "at": "0:20",
+        "why": "Comece por este. A conclusão no topo e até três motivos embaixo.",
+        "week": 1
+      },
+      {
+        "title": "Três técnicas para ser objetivo",
+        "by": "Clube da Fala",
+        "youtube": "iynNImr-jWA",
+        "length": "6:46",
+        "at": "1:15",
+        "why": "A cena do relatório mostra a mesma resposta enrolada e direta. Tente a sua versão antes da dela.",
+        "week": 1
+      },
+      {
+        "title": "Como evitar rodeios",
+        "by": "Bianca Celoto, ÓHQUEMFALA!",
+        "youtube": "_ySLqNpIt2A",
+        "length": "10:11",
+        "at": "5:16",
+        "why": "Traz o exercício de explicar qualquer coisa em 30 segundos.",
+        "week": 1
+      },
+      {
+        "title": "Dez dicas para ser mais objetivo",
+        "by": "Camila Loiola, fonoaudióloga, Cá me disse",
+        "youtube": "a4Cm2zVzn6Q",
+        "length": "7:59",
+        "at": "3:00",
+        "why": "Frases curtas, ordem direta e o desvio da piscina, com exemplos falados.",
+        "week": 2
+      },
+      {
+        "title": "Vá direto ao ponto",
+        "by": "Laila, Clube da Fala",
+        "youtube": "RWlfJYiYZBU",
+        "length": "2:36",
+        "at": "0:25",
+        "why": "Curto. O exercício é gravar áudios de no máximo 1 minuto.",
+        "week": 2
+      },
+      {
+        "title": "A mesma notícia, curta e comprida",
+        "by": "Paulo Cristian, ÓHQUEMFALA!",
+        "youtube": "1HnyHcpTgFg",
+        "length": "10:16",
+        "at": "1:30",
+        "why": "Compare as duas versões da consulta remarcada.",
+        "week": 2
+      },
+      {
+        "title": "Ordem direta e ordem inversa",
+        "by": "Aprender é Simples",
+        "youtube": "l2VDdrGbf7c",
+        "length": "1:37",
+        "why": "A regra em menos de 2 minutos: quem, o que fez, o resto.",
+        "week": 2
+      },
+      {
+        "title": "Organizar as ideias antes de falar",
+        "by": "Laila, Clube da Fala",
+        "youtube": "wOEx15Vpfj8",
+        "length": "6:03",
+        "at": "1:13",
+        "why": "Todo termo técnico e toda sigla precisam de tradução para quem não é da área.",
+        "week": 3
+      },
+      {
+        "title": "Explicar simples: a técnica Feynman",
+        "by": "Eureka!",
+        "youtube": "TVHUs67kwRk",
+        "length": "7:33",
+        "at": "1:48",
+        "why": "Use a etapa de ensinar em voz alta. Tem um trecho em inglês no meio.",
+        "week": 3
+      },
+      {
+        "title": "Troque os verbos genéricos",
+        "by": "Lara Brenner",
+        "youtube": "rX6SPL9bvwE",
+        "length": "14:59",
+        "at": "11:15",
+        "why": "O trecho final: em vez de “fiz” e “comecei”, o verbo que diz o que você fez.",
+        "week": 3
+      },
+      {
+        "title": "Como ampliar o vocabulário",
+        "by": "Lara Brenner",
+        "youtube": "CGCVb3G-n5s",
+        "length": "5:26",
+        "at": "1:31",
+        "why": "Guardar a palavra certa quando ela aparece, em vez de decorar listas.",
+        "week": 3
+      },
+      {
+        "title": "A lei da linguagem simples",
+        "by": "Cíntia Brunelli, Me Julga",
+        "youtube": "c8fGToTqDsw",
+        "length": "12:35",
+        "at": "4:31",
+        "why": "As técnicas que a lei pede para o texto valem também para a fala.",
+        "week": 3
+      },
+      {
+        "title": "Organizar os pensamentos antes de falar",
+        "by": "Bianca Celoto, ÓHQUEMFALA!",
+        "youtube": "itT77Ac1VGg",
+        "length": "18:47",
+        "at": "5:45",
+        "why": "O passo a passo completo: tema, público, ideia central e papel.",
+        "week": 4
+      },
+      {
+        "title": "Como escrever um roteiro",
+        "by": "Lara Brenner",
+        "youtube": "EBY7UETFeKI",
+        "length": "14:25",
+        "at": "2:15",
+        "why": "Objetivo, começo, meio e fim, com exemplos de conversas reais.",
+        "week": 4
+      },
+      {
+        "title": "Não perder o raciocínio",
+        "by": "Marcello Pepe",
+        "youtube": "2iSG7wdkFq8",
+        "length": "4:08",
+        "at": "0:57",
+        "why": "Ideias novas aparecem no meio da fala. Ele mostra como voltar ao eixo.",
+        "week": 4
+      },
+      {
+        "title": "Deu branco: e agora?",
+        "by": "Marcello Pepe",
+        "youtube": "j1jqFL0StIk",
+        "length": "5:11",
+        "at": "0:47",
+        "why": "O que fazer quando a palavra some: um sinônimo ou uma pergunta ao público.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Comunique melhor! Cartilha para linguagem falada",
+        "by": "Tribunal de Justiça da Bahia",
+        "url": "https://www.tjba.jus.br/linguagemsimples/wp-content/uploads/2024/07/Cartilha-Final.pdf",
+        "why": "Curta e feita para a fala, não para o texto. Uma das regras é começar pelo mais importante.",
+        "open": "Abrir o PDF",
+        "week": 1,
+        "kind": "pdf"
+      },
+      {
+        "title": "A conclusão no começo da mensagem",
+        "by": "Lucas, Rawlins e Haugen, Business Communication, 2023",
+        "url": "https://saalck.pressbooks.pub/bcomm/chapter/big-picture/",
+        "why": "Livro aberto, em inglês. Leia a parte “Lead with the Bottom Line Up Front”.",
+        "open": "Ler o capítulo",
+        "week": 1,
+        "kind": "livro"
+      },
+      {
+        "title": "Lei da linguagem simples",
+        "by": "Lei 15.263, de 2025, Câmara dos Deputados",
+        "url": "https://www2.camara.leg.br/legin/fed/lei/2025/lei-15263-14-novembro-2025-798293-publicacaooriginal-177011-pl.html",
+        "why": "O artigo 5º lista as técnicas numa página só.",
+        "open": "Ler a lei",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Uso da linguagem simples",
+        "by": "CAPES",
+        "url": "https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/cartilha-uso-da-linguagem-simples-na-capes.pdf/@@display-file/file",
+        "why": "As páginas 7 e 8 trazem frases antes e depois. Diga a versão “depois” antes de ler.",
+        "open": "Abrir o PDF",
+        "week": 2,
+        "kind": "pdf"
+      },
+      {
+        "title": "Guia de linguagem simples",
+        "by": "Unicamp",
+        "url": "https://linguagemsimples.unicamp.br/arquivo/uploads/guia-de-linguagem-simples",
+        "why": "A página 18 pede frases de até 20 palavras, em ordem direta.",
+        "open": "Abrir o PDF",
+        "week": 2,
+        "kind": "pdf"
+      },
+      {
+        "title": "Linguagem simples para apresentações",
+        "by": "Ministério Público do Ceará, 2022",
+        "url": "https://www.mpce.mp.br/wp-content/uploads/2022/08/Guia-de-Uso-da-Linguagem-Simples-para-Apresentac%CC%A7a%CC%83o.pdf",
+        "why": "Longo: vá à página 43, sobre frases curtas.",
+        "open": "Abrir o PDF",
+        "week": 2,
+        "kind": "pdf"
+      },
+      {
+        "title": "Manual de linguagem simples",
+        "by": "INPI",
+        "url": "https://www.gov.br/inpi/pt-br/central-de-conteudo/linguagem-simples-no-inpi/arquivos/manual_de_linguagem_simples_do_inpi.pdf",
+        "why": "A página 36 é uma lista de trocas: “realizar a análise” vira “analisar”.",
+        "open": "Abrir o PDF",
+        "week": 3,
+        "kind": "pdf"
+      },
+      {
+        "title": "Escrevendo o seu texto",
+        "by": "Governo Federal, gov.br",
+        "url": "https://www.gov.br/pt-br/guia-de-edicao-de-servicos-do-gov.br/escrevendo-o-seu-texto",
+        "why": "Exemplos de expressões compridas e a versão curta de cada uma.",
+        "open": "Ler a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Apresentação oral de um trabalho científico",
+        "by": "Reategui, Sociedade Brasileira de Computação",
+        "url": "https://ceie.sbc.org.br/metodologia/wp-content/uploads/2018/11/cap1_11.pdf",
+        "why": "Para quem vai apresentar na faculdade: roteiro, abertura e ensaio.",
+        "open": "Abrir o PDF",
+        "week": 4,
+        "kind": "pdf"
+      },
+      {
+        "title": "Manual prático de argumentação e oratória",
+        "by": "Olívia Rocha Freitas (organizadora), IDP, 2019",
+        "url": "https://wpcdn.idp.edu.br/idpsiteportal/2022/08/Manual-pratico-de-argumentacao-e-oratoria-2.pdf",
+        "why": "Para consultar quando precisar defender uma ideia.",
+        "open": "Abrir o livro",
+        "week": 4,
+        "kind": "livro"
+      },
+      {
+        "title": "Técnicas de oratória e apresentação",
+        "by": "IFMG, 2025",
+        "url": "https://educapes.capes.gov.br/bitstream/capes/972624/2/T%c3%89CNICAS%20DE%20ORAT%c3%93RIA%20E%20APRESENTA%c3%87%c3%83O%20-%20uma%20abordagem%20introdut%c3%b3ria.pdf",
+        "why": "As páginas 19 e 20 ajudam a pensar no público e no objetivo.",
+        "open": "Abrir o livro",
+        "week": 4,
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "eloquencia-m3-q01": [
+      "iynNImr-jWA@1:15",
+      "iynNImr-jWA@2:46"
+    ],
+    "eloquencia-m3-q02": [
+      "W7kEBdoUKPo@0:20"
+    ],
+    "eloquencia-m3-q03": [
+      "W7kEBdoUKPo@1:52",
+      "a4Cm2zVzn6Q@3:00"
+    ],
+    "eloquencia-m3-q04": [
+      "W7kEBdoUKPo@1:07"
+    ],
+    "eloquencia-m3-q05": [
+      "iynNImr-jWA@2:46"
+    ],
+    "eloquencia-m3-q06": [
+      "a4Cm2zVzn6Q@3:47"
+    ],
+    "eloquencia-m3-q07": [
+      "a4Cm2zVzn6Q@4:33",
+      "l2VDdrGbf7c@0:00"
+    ],
+    "eloquencia-m3-q08": [
+      "1HnyHcpTgFg@1:30"
+    ],
+    "eloquencia-m3-q09": [
+      "a4Cm2zVzn6Q@3:47"
+    ],
+    "eloquencia-m3-q10": [
+      "_ySLqNpIt2A@6:51"
+    ],
+    "eloquencia-m3-q11": [
+      "CGCVb3G-n5s@2:10"
+    ],
+    "eloquencia-m3-q12": [
+      "wOEx15Vpfj8@1:13"
+    ],
+    "eloquencia-m3-q13": [
+      "rX6SPL9bvwE@11:15"
+    ],
+    "eloquencia-m3-q14": [
+      "rX6SPL9bvwE@12:00"
+    ],
+    "eloquencia-m3-q15": [
+      "TVHUs67kwRk@3:19"
+    ],
+    "eloquencia-m3-q16": [
+      "_ySLqNpIt2A@5:16",
+      "EBY7UETFeKI@2:15"
+    ],
+    "eloquencia-m3-q17": [
+      "_ySLqNpIt2A@6:03"
+    ],
+    "eloquencia-m3-q18": [
+      "2iSG7wdkFq8@0:57"
+    ],
+    "eloquencia-m3-q19": [
+      "j1jqFL0StIk@1:33",
+      "j1jqFL0StIk@3:51"
+    ],
+    "eloquencia-m3-q20": [
+      "iynNImr-jWA@3:32"
+    ],
+    "eloquencia-m3-fc01": [
+      "iynNImr-jWA@2:46"
+    ],
+    "eloquencia-m3-fc02": [
+      "W7kEBdoUKPo@0:20"
+    ],
+    "eloquencia-m3-fc03": [
+      "W7kEBdoUKPo@1:07"
+    ],
+    "eloquencia-m3-fc04": [
+      "W7kEBdoUKPo@1:52"
+    ],
+    "eloquencia-m3-fc05": [
+      "_ySLqNpIt2A@6:03"
+    ],
+    "eloquencia-m3-fc06": [
+      "W7kEBdoUKPo@0:20"
+    ],
+    "eloquencia-m3-fc07": [
+      "a4Cm2zVzn6Q@3:47"
+    ],
+    "eloquencia-m3-fc08": [
+      "a4Cm2zVzn6Q@4:33"
+    ],
+    "eloquencia-m3-fc09": [
+      "l2VDdrGbf7c@0:00"
+    ],
+    "eloquencia-m3-fc10": [
+      "1HnyHcpTgFg@1:30"
+    ],
+    "eloquencia-m3-fc11": [
+      "RWlfJYiYZBU@1:10"
+    ],
+    "eloquencia-m3-fc12": [
+      "RWlfJYiYZBU@0:25"
+    ],
+    "eloquencia-m3-fc13": [
+      "CGCVb3G-n5s@2:10"
+    ],
+    "eloquencia-m3-fc14": [
+      "wOEx15Vpfj8@1:13"
+    ],
+    "eloquencia-m3-fc15": [
+      "rX6SPL9bvwE@12:00"
+    ],
+    "eloquencia-m3-fc16": [
+      "TVHUs67kwRk@3:19"
+    ],
+    "eloquencia-m3-fc17": [
+      "TVHUs67kwRk@2:34"
+    ],
+    "eloquencia-m3-fc18": [
+      "rX6SPL9bvwE@11:15"
+    ],
+    "eloquencia-m3-fc19": [
+      "itT77Ac1VGg@5:45",
+      "itT77Ac1VGg@11:42"
+    ],
+    "eloquencia-m3-fc20": [
+      "itT77Ac1VGg@16:16"
+    ],
+    "eloquencia-m3-fc21": [
+      "2iSG7wdkFq8@0:57"
+    ],
+    "eloquencia-m3-fc22": [
+      "j1jqFL0StIk@2:20"
+    ],
+    "eloquencia-m3-fc23": [
+      "EBY7UETFeKI@4:32"
+    ],
+    "eloquencia-m3-fc24": [
+      "itT77Ac1VGg@11:42"
+    ]
+  },
+  "extras": {
+    "eloquencia-m3-q04": "O vídeo ensina a conclusão seguida dos argumentos. A divisão em quatro frases é complemento.",
+    "eloquencia-m3-q05": "O vídeo põe o foco no ponto principal. A comparação com a tela vem da matéria de IHC.",
+    "eloquencia-m3-q11": "O vídeo fala de achar a palavra que descreve bem. O exemplo foi criado para o site.",
+    "eloquencia-m3-q13": "O vídeo mostra que “sei lá” tira a firmeza. A troca de “muito” por número é complemento.",
+    "eloquencia-m3-q15": "O vídeo mostra o uso de analogias. A ligação com o modelo mental vem da matéria de IHC.",
+    "eloquencia-m3-q20": "O vídeo mostra a versão direta de um aviso. A parte do registro vem do módulo Registro formal.",
+    "eloquencia-m3-fc02": "O vídeo ensina a regra. A frase foi criada para o site.",
+    "eloquencia-m3-fc03": "O vídeo traz a conclusão e os argumentos. O exemplo e o fechamento são complemento.",
+    "eloquencia-m3-fc07": "O vídeo pede frases curtas. O truque do “e aí” é complemento.",
+    "eloquencia-m3-fc10": "O vídeo compara a versão curta e a comprida. A pergunta é complemento.",
+    "eloquencia-m3-fc13": "O vídeo fala da palavra que descreve bem. A frase foi criada para o site.",
+    "eloquencia-m3-fc19": "O vídeo traz tema, público, intenção e ideia central. As quatro linhas são um resumo criado para o site."
+  }
+}

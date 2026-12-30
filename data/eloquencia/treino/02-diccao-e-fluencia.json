@@ -31,7 +31,15 @@
         ["Aí, tipo, eu liguei, né, e aí ninguém atendeu.", "Eu liguei, *(pausa)* e ninguém atendeu."],
         ["Então, é… eu não sei, tipo, responder isso agora.", "Não sei responder isso agora. *(pausa)* Posso ver e te aviso."],
         ["É… o melhor horário, né, é, tipo, de manhã.", "O melhor horário é de manhã."],
-        ["Tipo assim, eu gostei, né, mas é… ficou caro.", "Eu gostei, *(pausa)* mas ficou caro."]
+        ["Tipo assim, eu gostei, né, mas é… ficou caro.", "Eu gostei, *(pausa)* mas ficou caro."],
+        ["Então, tipo, o carro, né, não pegou.", "O carro não pegou."],
+        ["Bom, é… eu trabalho, tipo, com suporte, né.", "Eu trabalho com suporte."],
+        ["Aí, né, a gente decidiu, tipo, mudar a data.", "A gente decidiu mudar a data."],
+        ["Eu gosto, tipo, de filme de terror, né, mas é… não sozinho.", "Eu gosto de filme de terror, *(pausa)* mas não sozinho."],
+        ["É… a senha, tipo, não funciona, sabe?", "A senha não funciona."],
+        ["Então, né, o problema é, tipo, o preço.", "O problema é *(pausa)* o preço.\n\nAqui a pausa destaca o que vem depois."],
+        ["Tipo, ela é muito boa, né, no que faz.", "Ela é muito boa no que faz."],
+        ["É… eu moro, tipo, aqui perto, né, uns dez minutos.", "Eu moro aqui perto, *(pausa)* a uns dez minutos."]
       ]
     },
     {
@@ -51,7 +59,15 @@
         ["Provavelmente vou participar da entrevista de emprego.", "Agora na velocidade normal, sem encurtar:\n\npro-va-**vel**-men-te · par-ti-ci-**par** · en-tre-**vis**-ta · em-**pre**-go"],
         ["Estou estudando estatística e outras disciplinas.", "Agora na velocidade normal, sem engolir o começo:\n\n**es**-tou · **es**-tu-dan-do · **es**-ta-tís-ti-ca · dis-ci-**pli**-nas"],
         ["O gráfico mostra o crescimento da produção em fevereiro.", "Agora na velocidade normal, sem perder nenhum “r”:\n\n**grá**-fi-co · **cres**-ci-men-to · **pro**-du-ção · fe-ve-**rei**-ro"],
-        ["Ele estava procurando uma alternativa particularmente simples.", "Agora na velocidade normal, até a última sílaba:\n\npro-cu-ran-**do** · al-ter-na-**ti**-va · par-ti-cu-lar-**men**-te · sim-**ples**"]
+        ["Ele estava procurando uma alternativa particularmente simples.", "Agora na velocidade normal, até a última sílaba:\n\npro-cu-ran-**do** · al-ter-na-**ti**-va · par-ti-cu-lar-**men**-te · sim-**ples**"],
+        ["A gente precisa registrar todas as reclamações.", "Agora na velocidade normal, sem trocar o “l” por “r”:\n\nre-gis-**trar** · re-**cla**-ma-ções"],
+        ["O supermercado entregou as compras na portaria.", "Agora na velocidade normal, até a última sílaba:\n\nsu-per-mer-ca-**do** · en-**tre**-gou · com-**pras** · por-ta-ri-**a**"],
+        ["Preciso atualizar o aplicativo do celular.", "Agora na velocidade normal, sem pular o meio das palavras:\n\na-tu-a-li-**zar** · a-**pli**-ca-ti-vo · ce-lu-**lar**"],
+        ["A temperatura caiu bruscamente durante a madrugada.", "Agora na velocidade normal, sem engolir o meio:\n\ntem-**pe**-ra-tu-ra · **brus**-ca-men-te · ma-**dru**-ga-da"],
+        ["O eletricista trocou o quadro de energia do prédio.", "Agora na velocidade normal, sem perder nenhum “r”:\n\ne-le-**tri**-cis-ta · **tro**-cou · qua-**dro** · **pré**-dio"],
+        ["Ninguém encontrou nenhum problema no relatório trimestral.", "Agora na velocidade normal, sem perder nenhum “r”:\n\nen-con-**trou** · **pro**-ble-ma · tri-mes-**tral**"],
+        ["As embalagens plásticas foram substituídas por vidro.", "Agora na velocidade normal, com o **s** do fim:\n\nem-ba-la-**gens** · **plás**-ti-**cas** · subs-ti-tu-í-**das** · vi-**dro**"],
+        ["A responsabilidade de avisar os clientes é da equipe.", "Agora na velocidade normal, sem encurtar:\n\nres-pon-sa-bi-li-**da**-de · a-vi-**sar** · **cli**-en-tes · e-**qui**-pe"]
       ]
     },
     {
@@ -71,7 +87,15 @@
         ["Porque, porque a gente não, o prazo era curto.", "O prazo era curto."],
         ["Eu, eu acho, eu prefiro a primeira opção, porque ela, ela é mais simples.", "Prefiro a primeira opção, porque ela é mais simples."],
         ["Ele falou, quer dizer, ela que falou que não vem.", "Ela falou que não vem."],
-        ["O que aconteceu, foi que eu perdi, a chave, eu esqueci a chave em casa.", "Eu esqueci a chave em casa."]
+        ["O que aconteceu, foi que eu perdi, a chave, eu esqueci a chave em casa.", "Eu esqueci a chave em casa."],
+        ["A gente vai, eu acho que, a gente devia sair mais cedo.", "A gente devia sair mais cedo."],
+        ["O curso é, ele tem, são seis meses de curso.", "O curso dura seis meses."],
+        ["Minha irmã, ela, a minha irmã mais nova passou no concurso.", "Minha irmã mais nova passou no concurso."],
+        ["Não é que eu não, eu até gosto, mas prefiro ficar em casa.", "Eu até gosto, mas prefiro ficar em casa."],
+        ["Se você for, quando você chegar lá, me avisa.", "Quando você chegar lá, me avisa."],
+        ["O trem, eu ia de trem, mas fui, peguei o ônibus.", "Eu ia de trem, mas fui de ônibus."],
+        ["Eles vão, parece que vão, a loja vai fechar.", "Parece que a loja vai fechar."],
+        ["Eu estava, a gente estava jantando, aí acabou, acabou a luz.", "A gente estava jantando quando acabou a luz."]
       ]
     },
     {
@@ -90,7 +114,13 @@
     "O que você faria se tivesse um dia inteiro livre?",
     "Que conselho você daria para alguém que está começando no seu jogo preferido?",
     "Qual foi a última vez que algo deu errado, e o que você fez?",
-    "O que você mudaria no lugar onde mora?"
+    "O que você mudaria no lugar onde mora?",
+    "Qual foi o melhor passeio que você já fez, do começo ao fim?",
+    "O que você vive explicando e as pessoas não entendem?",
+    "Que aplicativo você mais usa, e para quê?",
+    "O que você aprendeu com alguém da sua família?",
+    "Qual é a diferença entre dois jogos, filmes ou séries parecidos?",
+    "O que você faz quando não consegue dormir?"
   ],
   "topics": [
     "Como funciona alguma coisa que você usa todo dia",
@@ -100,6 +130,12 @@
     "Uma opinião sua, com dois motivos",
     "Uma notícia ou um vídeo que chamou sua atenção",
     "De IHC: o que é usabilidade, com um exemplo do dia a dia",
-    "De IHC: por que é ruim esconder um botão importante"
+    "De IHC: por que é ruim esconder um botão importante",
+    "Um conserto ou uma montagem, passo a passo",
+    "Um dia de trabalho ou de aula, do começo ao fim",
+    "A melhor compra que você já fez, e por quê",
+    "Um lugar da sua infância, com o que havia nele",
+    "De Linux: como você acharia um arquivo só pelo terminal",
+    "De Docker: para que serve um contêiner, com um exemplo do dia a dia"
   ]
 }

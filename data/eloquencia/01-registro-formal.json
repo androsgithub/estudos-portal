@@ -1,0 +1,546 @@
+{
+  "moduleKey": "eloquencia/01-registro-formal",
+  "subject": "Eloquência",
+  "code": "ELO-01",
+  "title": "Registro formal na fala",
+  "questions": [
+    {
+      "id": "eloquencia-m1-q01",
+      "code": "ELO-101",
+      "category": "Conceitual",
+      "concept": "Registro",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "Um colega ri de quem diz “nóis vai” e fala que isso é burrice.",
+      "question": "O que responde melhor a ele?",
+      "options": [
+        "É um erro de raciocínio, e quem fala assim não entende o plural.",
+        "É uma gíria passageira, e deve sumir quando a pessoa estudar mais.",
+        "É uma fala correta em qualquer lugar, inclusive em contrato escrito.",
+        "É uma variedade informal da língua, e nenhuma variedade é superior a outra."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quem diz “nóis vai” sabe que são várias pessoas. É um jeito informal de falar, que segue regras próprias. O que muda é a **situação**: numa entrevista, espera-se a fala formal."
+    },
+    {
+      "id": "eloquencia-m1-q02",
+      "code": "ELO-102",
+      "category": "Aplicacao",
+      "concept": "“Nós” e “a gente”",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "Na reunião, você ia dizer “nóis entrega na sexta”.",
+      "question": "Quais opções servem? Marque todas.",
+      "options": [
+        "“A gente entrega na sexta.”",
+        "“Nós entregamos na sexta.”",
+        "“A gente entregamos na sexta.”",
+        "“Nós entrega na sexta.”"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Cada começo tem o seu verbo: **nós entregamos** e **a gente entrega**. Na fala, as duas servem até no trabalho. As outras misturam o começo de uma com o verbo da outra."
+    },
+    {
+      "id": "eloquencia-m1-q03",
+      "code": "ELO-103",
+      "category": "Aplicacao",
+      "concept": "O atalho",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "Você vai dizer “nóis tinha combinado outra coisa” e percebe a tempo.",
+      "question": "Qual correção mexe em menos coisa e fica certa?",
+      "options": [
+        "“A gente tínhamos combinado outra coisa.”",
+        "“A gente tinha combinado outra coisa.”",
+        "“Nós tinha combinado outra coisa.”",
+        "“Nóis tínhamos combinado outra coisa.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "O verbo “tinha” já combina com **a gente**. Basta trocar o começo. Para usar “nós”, seria preciso mudar o verbo também: “nós tínhamos”."
+    },
+    {
+      "id": "eloquencia-m1-q04",
+      "code": "ELO-104",
+      "category": "Conceitual",
+      "concept": "“Nós” e “a gente”",
+      "interleaving": false,
+      "week": 1,
+      "question": "Por que “a gente precisamos” não funciona, se “a gente” quer dizer várias pessoas?",
+      "options": [
+        "Porque “a gente” pede o verbo no singular, mesmo falando de um grupo.",
+        "Porque “a gente” só pode ser usado para falar de uma pessoa só.",
+        "Porque o verbo “precisar” não tem uma forma para o plural.",
+        "Porque “a gente” é gíria e não pode vir junto de verbo formal."
+      ],
+      "answerIndex": 0,
+      "explanation": "O sentido é o de “nós”, mas o verbo acompanha a palavra **gente**, que é singular: a gente precisa, a gente faz, a gente vai."
+    },
+    {
+      "id": "eloquencia-m1-q05",
+      "code": "ELO-105",
+      "category": "Interleaving",
+      "concept": "Golfo de avaliação",
+      "interleaving": true,
+      "week": 1,
+      "scenario": "Você acha que falou tudo certo. Ao ouvir a gravação, conta cinco “nóis”.",
+      "question": "Em IHC, o golfo de avaliação é a distância entre o que aconteceu e o que a pessoa consegue perceber. O que a gravação faz com ele?",
+      "options": [
+        "Aumenta: ela traz mais informação do que você consegue avaliar.",
+        "Não muda: esse golfo só existe quando há uma tela no meio.",
+        "Elimina: depois de ouvir uma vez, você percebe todos na hora.",
+        "Diminui: ela mostra o que você disse, e não o que achou que disse."
+      ],
+      "answerIndex": 3,
+      "explanation": "Enquanto você fala, a atenção está na ideia, e o desvio passa. A gravação é o **feedback** que faltava. Ela não resolve tudo de uma vez: perceber na hora vem com o treino."
+    },
+    {
+      "id": "eloquencia-m1-q06",
+      "code": "ELO-106",
+      "category": "Conceitual",
+      "concept": "Final do verbo",
+      "interleaving": false,
+      "week": 2,
+      "question": "Em “estudamos”, o que o **-mos** do fim informa?",
+      "options": [
+        "Que a ação já terminou faz tempo.",
+        "Que a frase é formal e educada.",
+        "Que quem fez a ação fomos nós.",
+        "Que a ação aconteceu várias vezes."
+      ],
+      "answerIndex": 2,
+      "explanation": "O fim do verbo conta a **pessoa** e se é um ou mais de um. Por isso “estudamos” já diz “nós”, mesmo sem a palavra. Quando o **s** some, fica “estudamo”, a marca da fala informal."
+    },
+    {
+      "id": "eloquencia-m1-q07",
+      "code": "ELO-107",
+      "category": "Aplicacao",
+      "concept": "Formas de “estar”",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "O cliente pergunta do relatório. Você ia responder “tamo terminando”.",
+      "question": "Qual é a versão formal?",
+      "options": [
+        "“Estamo terminando o relatório.”",
+        "“Estamos terminando o relatório.”",
+        "“Tamos terminando o relatório.”",
+        "“A gente estamos terminando.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "A forma cheia tem o **es** do começo e o **s** do fim: es-ta-mos. “Estamo” e “tamos” recuperam só um dos dois."
+    },
+    {
+      "id": "eloquencia-m1-q08",
+      "code": "ELO-108",
+      "category": "Conceitual",
+      "concept": "O que deixar em paz",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "Um amigo quer parar de dizer “tá” e “tô” até no almoço com os colegas.",
+      "question": "Qual conselho faz mais sentido?",
+      "options": [
+        "Deixar como está: na conversa, essas formas são comuns para quase todos.",
+        "Trocar todas já: cada “tá” derruba a imagem de quem está falando.",
+        "Trocar por “tamo”: é a forma mais aceita entre colegas de trabalho.",
+        "Evitar o verbo “estar”: assim não há risco de usar a forma curta."
+      ],
+      "answerIndex": 0,
+      "explanation": "As formas curtas de “estar” são muito comuns na conversa. Guarde “está” e “estou” para a fala bem formal, e gaste o treino no que chama mais atenção."
+    },
+    {
+      "id": "eloquencia-m1-q09",
+      "code": "ELO-109",
+      "category": "Aplicacao",
+      "concept": "Final do verbo",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "Você se prepara para uma entrevista.",
+      "question": "Quais frases já estão prontas? Marque todas.",
+      "options": [
+        "“Nós fizemos o teste ontem.”",
+        "“Estamos na fase final.”",
+        "“Nós fizemo o teste ontem.”",
+        "“Tamo na fase final.”"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Em “fizemo” falta o **s** do fim. Em “tamo” faltam o começo e o fim. As outras duas dizem o verbo inteiro."
+    },
+    {
+      "id": "eloquencia-m1-q10",
+      "code": "ELO-110",
+      "category": "Interleaving",
+      "concept": "Semanas 1 e 2",
+      "interleaving": true,
+      "week": 2,
+      "scenario": "“Nóis tamo pronto.”",
+      "question": "A frase tem desvios da semana 1 e da semana 2. Qual versão resolve todos?",
+      "options": [
+        "“Nós tamo prontos.”",
+        "“Nóis estamos prontos.”",
+        "“Nós estamos prontos.”",
+        "“A gente estamos prontos.”"
+      ],
+      "answerIndex": 2,
+      "explanation": "São três consertos: **nóis** vira nós, **tamo** vira estamos e **pronto** vai para o plural. Com “a gente”, seria “a gente está pronto”."
+    },
+    {
+      "id": "eloquencia-m1-q11",
+      "code": "ELO-111",
+      "category": "Conceitual",
+      "concept": "Plural em tudo",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "“Os documento novo chegou.”",
+      "question": "Na fala formal, quais palavras precisam mudar?",
+      "options": [
+        "só “documento”, que é o nome",
+        "“documento”, “novo” e “chegou”",
+        "só “chegou”, que é o verbo",
+        "só “documento” e “novo”"
+      ],
+      "answerIndex": 1,
+      "explanation": "O plural vai até o fim: **os documentos novos chegaram**. O adjetivo acompanha o nome, e o verbo acompanha quem faz."
+    },
+    {
+      "id": "eloquencia-m1-q12",
+      "code": "ELO-112",
+      "category": "Aplicacao",
+      "concept": "Verbo antes de quem faz",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Você avisa a equipe: “chegou as encomendas”.",
+      "question": "Como fica na fala formal?",
+      "options": [
+        "“Chegaram as encomendas.”",
+        "“Chegou as encomenda.”",
+        "“Chegamos as encomendas.”",
+        "“Chegaram as encomenda.”"
+      ],
+      "answerIndex": 0,
+      "explanation": "Pergunte **o que chegou?** As encomendas. Então o verbo vai para o plural, mesmo vindo antes."
+    },
+    {
+      "id": "eloquencia-m1-q13",
+      "code": "ELO-113",
+      "category": "Aplicacao",
+      "concept": "“Haver” e “fazer”",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Numa apresentação, você conta quantas pessoas estavam na fila.",
+      "question": "Qual frase está certa?",
+      "options": [
+        "“Haviam duas pessoas na fila.”",
+        "“Existia duas pessoas na fila.”",
+        "“Haviam duas pessoa na fila.”",
+        "“Havia duas pessoas na fila.”"
+      ],
+      "answerIndex": 3,
+      "explanation": "**Haver**, com sentido de existir, fica sempre no singular. **Existir** faz o contrário e acompanha: “existiam duas pessoas”."
+    },
+    {
+      "id": "eloquencia-m1-q14",
+      "code": "ELO-114",
+      "category": "Aplicacao",
+      "concept": "“Haver” e “fazer”",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "“Fazem três meses que eu trabalho aqui.”",
+      "question": "O que mudar?",
+      "options": [
+        "Trocar “três meses” por “três mês”, para combinar com “trabalho”.",
+        "Trocar “trabalho” por “trabalhamos”, para combinar com “fazem”.",
+        "Trocar “fazem” por “faz”, porque tempo que passou pede singular.",
+        "Nada: “três meses” é plural, então “fazem” está combinando."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quando **fazer** marca tempo, ninguém faz a ação. Por isso ele não tem com quem combinar e fica no singular: faz três meses, faz dez anos."
+    },
+    {
+      "id": "eloquencia-m1-q15",
+      "code": "ELO-115",
+      "category": "Interleaving",
+      "concept": "Semanas 1 e 3",
+      "interleaving": true,
+      "week": 3,
+      "scenario": "“Os cara chegou cedo e a gente começamos.”",
+      "question": "Qual versão conserta o plural e a concordância?",
+      "options": [
+        "“Os caras chegou cedo e a gente começou.”",
+        "“Os caras chegaram cedo e a gente começou.”",
+        "“Os caras chegaram cedo e a gente começamos.”",
+        "“Os cara chegaram cedo e nós começou.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "O plural entra em **caras** e em **chegaram**. Já “a gente” pede singular: **começou**. Pôr plural em tudo é a armadilha do exagero."
+    },
+    {
+      "id": "eloquencia-m1-q16",
+      "code": "ELO-116",
+      "category": "Conceitual",
+      "concept": "Adequação",
+      "interleaving": false,
+      "week": 4,
+      "question": "Um professor compara a fala com a roupa. O que essa comparação ensina?",
+      "options": [
+        "Que cada jeito de falar tem o seu lugar, sem um ser melhor.",
+        "Que a fala formal deve ser usada todos os dias, como hábito.",
+        "Que as pessoas julgam a roupa antes de ouvir o que se diz.",
+        "Que a fala informal é um rascunho da fala formal de verdade."
+      ],
+      "answerIndex": 0,
+      "explanation": "Terno na praia e roupa de banho no casamento estão fora de lugar. A escolha depende da **situação**, não de uma roupa valer mais."
+    },
+    {
+      "id": "eloquencia-m1-q17",
+      "code": "ELO-117",
+      "category": "Aplicacao",
+      "concept": "Quando usar a fala formal",
+      "interleaving": false,
+      "week": 4,
+      "question": "Em quais situações vale entrar já na fala formal? Marque todas.",
+      "options": [
+        "Entrevista de emprego",
+        "Apresentação para um cliente novo",
+        "Áudio no grupo da família",
+        "Almoço com amigos antigos"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Entrevista, reunião de trabalho e discurso pedem a fala formal. Com família e amigos, fale como quiser: o treino é para ganhar uma opção."
+    },
+    {
+      "id": "eloquencia-m1-q18",
+      "code": "ELO-118",
+      "category": "Aplicacao",
+      "concept": "Manter o padrão",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Na entrevista, escapou “nóis fez o sistema”. O recrutador continuou ouvindo.",
+      "question": "O que fazer?",
+      "options": [
+        "Parar, pedir desculpa e repetir a frase inteira devagar.",
+        "Mudar tudo para “eu”, para não correr mais esse risco.",
+        "Dizer a próxima frase com “nós fizemos” e seguir na ideia.",
+        "Falar bem mais formal do que antes, para compensar."
+      ],
+      "answerIndex": 2,
+      "explanation": "Voltar chama atenção para o erro. O que fica é o padrão do conjunto: escolha **nós** ou **a gente** e mantenha dali em diante."
+    },
+    {
+      "id": "eloquencia-m1-q19",
+      "code": "ELO-119",
+      "category": "Conceitual",
+      "concept": "Com quem se fala",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Um professor usa com crianças pequenas a mesma fala da faculdade. Ele domina o assunto e fala tudo certo.",
+      "question": "O que deu errado?",
+      "options": [
+        "Ele não sabia o assunto o bastante para ensinar crianças.",
+        "Ele não pensou em quem ia ouvir, e as crianças não vão entender.",
+        "Ele devia ter usado erros de propósito, para ficar natural.",
+        "Ele falou no lugar errado, porque a escola pede fala informal."
+      ],
+      "answerIndex": 1,
+      "explanation": "Falar certo não basta. A primeira pergunta é **com quem** eu falo: se o outro não entende, não houve comunicação."
+    },
+    {
+      "id": "eloquencia-m1-q20",
+      "code": "ELO-120",
+      "category": "Interleaving",
+      "concept": "Design centrado no humano",
+      "interleaving": true,
+      "week": 4,
+      "scenario": "Você vai explicar um sistema para o dono de uma padaria.",
+      "question": "No design centrado no humano, o trabalho começa por conhecer quem vai usar. Qual atitude aplica isso à fala?",
+      "options": [
+        "Descobrir o que ele já conhece antes de escolher as palavras.",
+        "Usar os termos técnicos certos e explicar no final, se der tempo.",
+        "Preparar um texto só e repetir igual para todos os clientes.",
+        "Falar o mais formal possível, porque ele é um cliente."
+      ],
+      "answerIndex": 0,
+      "explanation": "Nos dois casos a pessoa vem primeiro. O **ouvinte** é o usuário da sua fala: o que ele já sabe decide as palavras e o quanto ser formal."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "eloquencia-m1-fc01",
+      "front": "“Nóis vai” numa reunião. Quais são as duas trocas certas?",
+      "back": "“Nós **vamos**” ou “a gente **vai**”.",
+      "tag": "Troca",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc02",
+      "front": "“A gente” pede o verbo de quem?",
+      "back": "O mesmo de **ele** e **ela**: a gente vai, faz, tem, comprou.",
+      "tag": "Regra",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc03",
+      "front": "“Nós” pede um verbo que termina em…",
+      "back": "**-mos**: vamos, fazemos, temos, compramos.",
+      "tag": "Regra",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc04",
+      "front": "Diga do jeito formal: “Nóis precisa conversar.”",
+      "back": "“Nós **precisamos** conversar.”\n\nOu: “A gente **precisa** conversar.”",
+      "tag": "Diga certo",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc05",
+      "front": "O que há de errado em “a gente vamos”?",
+      "back": "Mistura as duas: o começo é de “a gente”, o verbo é de “nós”.\n\nCerto: **a gente vai** ou **nós vamos**.",
+      "tag": "Erro comum",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc06",
+      "front": "“Nóis vai” é burrice?",
+      "back": "Não. É fala **informal**, e nenhuma variedade é superior. O que muda é a situação em que ela cabe.",
+      "tag": "Ideia",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m1-fc07",
+      "front": "Diga do jeito formal: “Nós tamo conversando.”",
+      "back": "“Nós **estamos** conversando.”",
+      "tag": "Diga certo",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc08",
+      "front": "Formas cheias de “tô”, “tá”, “tamo” e “tão”?",
+      "back": "**estou**, **está**, **estamos** e **estão**.",
+      "tag": "Regra",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc09",
+      "front": "Numa fala bem formal, “tava” vira…",
+      "back": "**estava**.",
+      "tag": "Regra",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc10",
+      "front": "Precisa tirar “tá” e “tô” da conversa do dia a dia?",
+      "back": "Não. São comuns na conversa. Troque só na fala **bem formal**.",
+      "tag": "Ideia",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc11",
+      "front": "Diga do jeito formal: “Nós estudamo ontem.”",
+      "back": "“Nós **estudamos** ontem.” Leve o som até o **s** do fim.",
+      "tag": "Diga certo",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc12",
+      "front": "Quando o **-mos** está sobrando?",
+      "back": "Quando o começo é “a gente”. Diga “a gente **fez**”, e não “a gente fizemos”.",
+      "tag": "Erro comum",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m1-fc13",
+      "front": "Diga do jeito formal: “Os cara chegou.”",
+      "back": "“Os **caras chegaram**.”",
+      "tag": "Diga certo",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc14",
+      "front": "Com o nome no plural, que outras palavras mudam junto?",
+      "back": "O artigo, o adjetivo, o numeral e o pronome.\n\nO verbo também, quando esse nome é quem faz.",
+      "tag": "Regra",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc15",
+      "front": "“Faltou duas pessoas.” Que pergunta mostra o erro?",
+      "back": "**Quem faltou?** Duas pessoas. Então, “**faltaram** duas pessoas”.",
+      "tag": "Truque",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc16",
+      "front": "“Havia” ou “haviam” muitos problemas?",
+      "back": "**Havia**. Com sentido de existir, “haver” fica no singular.",
+      "tag": "Regra",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc17",
+      "front": "“Faz” ou “fazem” dois anos?",
+      "back": "**Faz**. Tempo que passou fica no singular.",
+      "tag": "Regra",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc18",
+      "front": "“Existe” ou “existem” muitas opções?",
+      "back": "**Existem**. “Existir” acompanha o plural, ao contrário de “haver”.",
+      "tag": "Regra",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m1-fc19",
+      "front": "Quais duas perguntas fazer antes de escolher o jeito de falar?",
+      "back": "**Com quem** eu vou falar? **Onde**?",
+      "tag": "Truque",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m1-fc20",
+      "front": "Por que comparar a fala com a roupa?",
+      "back": "Terno não combina com praia, e roupa de banho não combina com casamento. Cada fala tem o seu **lugar**.",
+      "tag": "Ideia",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m1-fc21",
+      "front": "Dá para errar por ser formal demais?",
+      "back": "Dá. Numa lanchonete, por exemplo, a fala muito formal fica fora de lugar.",
+      "tag": "Ideia",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m1-fc22",
+      "front": "Como descobrir quais desvios você ainda faz?",
+      "back": "**Grave-se** falando e ouça onde escorrega.",
+      "tag": "Treino",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m1-fc23",
+      "front": "Começou a apresentação com “nós”. E depois?",
+      "back": "Continue com **nós** até o fim. Se usar “a gente”, cuide para o verbo ficar no singular.",
+      "tag": "Na hora",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m1-fc24",
+      "front": "Cite três situações que pedem fala formal.",
+      "back": "Reunião de trabalho, entrevista de emprego e discurso.",
+      "tag": "Situação",
+      "week": 4
+    }
+  ]
+}

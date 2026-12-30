@@ -1,0 +1,541 @@
+{
+  "moduleKey": "eloquencia/02-diccao-e-fluencia",
+  "subject": "Eloquência",
+  "code": "ELO-02",
+  "title": "Dicção e fluência",
+  "questions": [
+    {
+      "id": "eloquencia-m2-q01",
+      "code": "ELO-201",
+      "category": "Conceitual",
+      "concept": "Para que serve a muleta",
+      "interleaving": false,
+      "week": 1,
+      "question": "Numa conversa, alguém diz “é…” e fica um instante sem completar. O que isso costuma avisar a quem ouve?",
+      "options": [
+        "Que a pessoa terminou e passou a vez para o outro.",
+        "Que a pessoa mudou de assunto sem avisar ninguém.",
+        "Que a pessoa não sabe nada sobre aquele assunto.",
+        "Que a fala não acabou e que outra palavra está vindo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O “é…” é uma **pausa preenchida**: segura a vez enquanto a palavra não vem. Por isso a troca que funciona é o silêncio com cara de quem vai continuar."
+    },
+    {
+      "id": "eloquencia-m2-q02",
+      "code": "ELO-202",
+      "category": "Aplicacao",
+      "concept": "Tirar a muleta",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "“Então, é… o prazo é, tipo, sexta.”",
+      "question": "O que colocar no lugar das muletas?",
+      "options": [
+        "Outra palavra curta, como “bom”.",
+        "Um “hum” baixinho, só para você.",
+        "Silêncio, até a palavra vir.",
+        "A última palavra dita, repetida."
+      ],
+      "answerIndex": 2,
+      "explanation": "Trocar uma muleta por outra só muda o nome do problema. Feche a boca e espere: “O prazo é sexta”."
+    },
+    {
+      "id": "eloquencia-m2-q03",
+      "code": "ELO-203",
+      "category": "Aplicacao",
+      "concept": "Lugar da pausa",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "A barra marca a pausa.",
+      "question": "Em qual frase ela está no lugar certo?",
+      "options": [
+        "“As pessoas / voltaram para casa e não havia ninguém.”",
+        "“As pessoas voltaram para casa / e não havia ninguém.”",
+        "“As pessoas voltaram / para casa e não havia ninguém.”",
+        "“As pessoas voltaram para casa e não havia / ninguém.”"
+      ],
+      "answerIndex": 1,
+      "explanation": "A pausa separa **blocos com sentido completo**. Nas outras, ela corta a ideia no meio, e a fala soa artificial."
+    },
+    {
+      "id": "eloquencia-m2-q04",
+      "code": "ELO-204",
+      "category": "Conceitual",
+      "concept": "A meta",
+      "interleaving": false,
+      "week": 1,
+      "scenario": "Depois de duas semanas de treino, ainda aparecem dois “né” por minuto.",
+      "question": "Como avaliar isso?",
+      "options": [
+        "Está bom, se eles não tiram a atenção da mensagem.",
+        "Está ruim: a meta do treino é chegar a nenhum.",
+        "Está ruim: “né” é a muleta que mais atrapalha.",
+        "Está bom, porque quem fala bem usa muitos “né”."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um ou outro soa natural. A muleta vira problema quando chama **mais atenção do que a mensagem**."
+    },
+    {
+      "id": "eloquencia-m2-q05",
+      "code": "ELO-205",
+      "category": "Interleaving",
+      "concept": "Carga cognitiva",
+      "interleaving": true,
+      "week": 1,
+      "scenario": "Você explica um assunto novo sem parar para respirar. A pessoa faz cara de perdida.",
+      "question": "Em IHC, carga cognitiva é o esforço mental que uma tarefa pede. Por que uma pausa ajuda aqui?",
+      "options": [
+        "Faz a pessoa esquecer o começo e focar só no final.",
+        "Deixa a explicação mais curta, com menos conteúdo.",
+        "Obriga a pessoa a fazer perguntas para continuar.",
+        "Dá tempo de a pessoa guardar uma ideia antes da próxima."
+      ],
+      "answerIndex": 3,
+      "explanation": "A cabeça de quem ouve lida com pouca coisa de cada vez. A pausa funciona como o **espaço em branco** entre dois blocos de uma tela."
+    },
+    {
+      "id": "eloquencia-m2-q06",
+      "code": "ELO-206",
+      "category": "Aplicacao",
+      "concept": "Sílabas engolidas",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "Na pressa, você diz “capacet”.",
+      "question": "Por que a sílaba some?",
+      "options": [
+        "A palavra é comprida, e o cérebro guarda só o começo dela.",
+        "O “c” e o “p” são sons que não combinam na mesma palavra.",
+        "Cada sílaba pede um movimento, e faltou tempo para um deles.",
+        "O ar dos pulmões acaba antes do fim de palavras compridas."
+      ],
+      "answerIndex": 2,
+      "explanation": "Em “capacete” a língua e os lábios mudam de lugar a cada sílaba. Dizer a palavra **em pedaços** treina a sequência inteira."
+    },
+    {
+      "id": "eloquencia-m2-q07",
+      "code": "ELO-207",
+      "category": "Conceitual",
+      "concept": "Exagerar no treino",
+      "interleaving": false,
+      "week": 2,
+      "question": "No treino você exagera cada sílaba. E na conversa?",
+      "options": [
+        "Continua igual, para a boca não perder o costume.",
+        "Volta ao normal e guarda só um pouco da clareza.",
+        "Fala com a boca quase parada, para descansar.",
+        "Exagera só as palavras difíceis de cada frase."
+      ],
+      "answerIndex": 1,
+      "explanation": "O exagero serve para **sentir os movimentos**. Na conversa, articular demais passa a impressão de esnobismo."
+    },
+    {
+      "id": "eloquencia-m2-q08",
+      "code": "ELO-208",
+      "category": "Conceitual",
+      "concept": "Impressão que fica",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "Uma pessoa sabe a resposta, mas fala quase sem mexer a boca.",
+      "question": "Que impressão ela passa?",
+      "options": [
+        "Que não tem certeza do que está dizendo.",
+        "Que está calma e domina bem o assunto.",
+        "Que está brava e segurando a irritação.",
+        "Que quer parecer melhor do que os outros."
+      ],
+      "answerIndex": 0,
+      "explanation": "Articulação frouxa soa como **dúvida**. Mandíbula travada soa como irritação, e exagero soa como esnobismo."
+    },
+    {
+      "id": "eloquencia-m2-q09",
+      "code": "ELO-209",
+      "category": "Aplicacao",
+      "concept": "Falar menos rápido",
+      "interleaving": false,
+      "week": 2,
+      "scenario": "Você precisa falar mais devagar sem parecer um robô.",
+      "question": "O que fazer? Marque todas.",
+      "options": [
+        "Abrir um pouco mais a boca",
+        "Alongar de leve as vogais",
+        "Separar cada sílaba com uma pausa",
+        "Falar mais baixo até o fim da frase"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Com a boca mais aberta fica difícil correr, e a vogal um pouco mais longa segura o ritmo. **De leve**: sílaba por sílaba fica com voz de tradutor automático."
+    },
+    {
+      "id": "eloquencia-m2-q10",
+      "code": "ELO-210",
+      "category": "Interleaving",
+      "concept": "Registro formal",
+      "interleaving": true,
+      "week": 2,
+      "scenario": "Você diz “nós fizemo” e “três documento”.",
+      "question": "O que o treino desta semana faz por esses dois casos?",
+      "options": [
+        "Nada: o “s” do fim depende só de saber a regra gramatical.",
+        "Troca o verbo: articular bem transforma “fizemo” em “fez”.",
+        "Ajuda a levar o som até o “s” do fim, que a fala formal pede.",
+        "Atrapalha: exagerar as sílabas faz a pessoa esquecer o plural."
+      ],
+      "answerIndex": 2,
+      "explanation": "O **s** final some por dois motivos: hábito e pressa. O Registro formal treina o hábito, e a articulação cuida do fim da palavra."
+    },
+    {
+      "id": "eloquencia-m2-q11",
+      "code": "ELO-211",
+      "category": "Conceitual",
+      "concept": "De onde vem o recomeço",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Na cabeça a resposta está perfeita. Na hora, ela sai embaralhada.",
+      "question": "O que costuma explicar isso?",
+      "options": [
+        "A fala é mais rápida que o pensamento e chega antes dele.",
+        "O pensamento é mais rápido que a fala, e ela não acompanha.",
+        "A pessoa não sabe o assunto e só descobre quando fala.",
+        "A memória apaga a frase assim que a boca começa a abrir."
+      ],
+      "answerIndex": 1,
+      "explanation": "O pensamento já está lá na frente, e a palavra ainda está saindo. Respirar antes de falar faz um **esperar** o outro."
+    },
+    {
+      "id": "eloquencia-m2-q12",
+      "code": "ELO-212",
+      "category": "Aplicacao",
+      "concept": "Antes de responder",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Na reunião, perguntam o que você acha. Ainda falta organizar a ideia.",
+      "question": "Qual é a melhor saída?",
+      "options": [
+        "Respirar alguns segundos e começar com a primeira frase pronta.",
+        "Começar na hora e ir organizando a ideia enquanto fala.",
+        "Falar bem rápido, para o foco sair logo de cima de você.",
+        "Dizer que não sabe, para não correr o risco de se enrolar."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ninguém exige resposta de bate-pronto. Alguns segundos de silêncio parecem **cuidado**. Falar correndo costuma obrigar a repetir tudo."
+    },
+    {
+      "id": "eloquencia-m2-q13",
+      "code": "ELO-213",
+      "category": "Aplicacao",
+      "concept": "Achar o recomeço",
+      "interleaving": false,
+      "week": 3,
+      "question": "Em qual frase a pessoa começou a falar antes de saber aonde ia?",
+      "options": [
+        "“O sistema, que é novo, não abriu para mim.”",
+        "“Eu tentei entrar, mas o sistema não abriu.”",
+        "“Tentei duas vezes. O sistema não abriu.”",
+        "“Eu tentei, o sistema, ele não abriu para mim.”"
+      ],
+      "answerIndex": 3,
+      "explanation": "Ali a frase muda de dono no caminho: começa em “eu”, passa para “o sistema” e recomeça em “ele”. Pensada antes, ela sai inteira: “Eu tentei entrar, mas o sistema não abriu”."
+    },
+    {
+      "id": "eloquencia-m2-q14",
+      "code": "ELO-214",
+      "category": "Aplicacao",
+      "concept": "Fala acelerada",
+      "interleaving": false,
+      "week": 3,
+      "scenario": "Você fala rápido e fica sem ar no meio da frase.",
+      "question": "O que ajuda? Marque todas.",
+      "options": [
+        "Parar um instante entre uma frase e outra",
+        "Respirar nos pontos e nas vírgulas",
+        "Encher o peito uma vez e ir até o fim",
+        "Apressar o final para respirar depois"
+      ],
+      "type": "multi",
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Não espere o ar acabar. Paradas curtas mantêm a voz firme e dão tempo de **pensar na próxima frase**."
+    },
+    {
+      "id": "eloquencia-m2-q15",
+      "code": "ELO-215",
+      "category": "Interleaving",
+      "concept": "Semanas 1 e 3",
+      "interleaving": true,
+      "week": 3,
+      "question": "Por que parar entre as frases ajuda tanto nas muletas quanto nos recomeços?",
+      "options": [
+        "Porque os dois só aparecem no fim das frases mais compridas.",
+        "Porque os dois aparecem quando falta tempo para pensar no que vem.",
+        "Porque a pausa deixa a fala mais curta e com menos palavras.",
+        "Porque quem ouve esquece os erros durante o silêncio da pausa."
+      ],
+      "answerIndex": 1,
+      "explanation": "A muleta **enche** o tempo que falta, e o recomeço nasce de não ter esperado. A mesma pausa resolve os dois."
+    },
+    {
+      "id": "eloquencia-m2-q16",
+      "code": "ELO-216",
+      "category": "Aplicacao",
+      "concept": "Preparar em pouco tempo",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Você tem meio minuto antes de entrar numa conversa importante.",
+      "question": "No que gastar esse tempo?",
+      "options": [
+        "Em decidir o que dizer, em que ordem, e o que cortar.",
+        "Em decorar a primeira frase, palavra por palavra.",
+        "Em repetir um trava-língua até ele sair sem erro.",
+        "Em pensar em palavras difíceis, para passar firmeza."
+      ],
+      "answerIndex": 0,
+      "explanation": "Trinta segundos já dão para um **roteiro**: o que vou falar, em que sequência e o que só atrapalha."
+    },
+    {
+      "id": "eloquencia-m2-q17",
+      "code": "ELO-217",
+      "category": "Aplicacao",
+      "concept": "Decorar ou não",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Você vai apresentar um trabalho e está com medo de travar.",
+      "question": "O que levar pronto?",
+      "options": [
+        "O texto inteiro, decorado do começo ao fim.",
+        "Nada escrito, para a fala sair mais natural.",
+        "O texto completo, para ler sem olhar o público.",
+        "Os pontos principais, em poucas palavras."
+      ],
+      "answerIndex": 3,
+      "explanation": "Texto decorado trava quando falta uma palavra. Com os **tópicos** na mão, você lembra o caminho e fala com as suas palavras."
+    },
+    {
+      "id": "eloquencia-m2-q18",
+      "code": "ELO-218",
+      "category": "Conceitual",
+      "concept": "Falar demais",
+      "interleaving": false,
+      "week": 4,
+      "question": "O que acontece quando você dá informação demais?",
+      "options": [
+        "Mostra domínio, e a pessoa presta mais atenção.",
+        "Economiza tempo, porque evita perguntas depois.",
+        "Sobrecarrega quem ouve, e o importante se perde.",
+        "Nada muda: cada pessoa guarda o que interessa."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem se comunica bem **seleciona**. Ser prolixo, que é falar demais para dizer pouco, está entre os erros mais comuns."
+    },
+    {
+      "id": "eloquencia-m2-q19",
+      "code": "ELO-219",
+      "category": "Aplicacao",
+      "concept": "Nervosismo",
+      "interleaving": false,
+      "week": 4,
+      "scenario": "Faltam dois minutos para você falar, e a respiração dispara.",
+      "question": "Qual exercício ajuda?",
+      "options": [
+        "Prender o ar o máximo que der e soltar de uma vez.",
+        "Puxar o ar em 4 segundos, segurar 1 e soltar em 6.",
+        "Respirar rápido e curto, até o corpo se acostumar.",
+        "Falar sozinho bem alto, até a voz ficar cansada."
+      ],
+      "answerIndex": 1,
+      "explanation": "Soltar o ar **mais devagar do que puxou** ajuda a acalmar. Repita algumas vezes, prestando atenção só no ar."
+    },
+    {
+      "id": "eloquencia-m2-q20",
+      "code": "ELO-220",
+      "category": "Interleaving",
+      "concept": "Prototipação",
+      "interleaving": true,
+      "week": 4,
+      "scenario": "Você grava, ouve, escolhe uma coisa para mudar e grava de novo.",
+      "question": "Com qual ideia de IHC isso mais se parece?",
+      "options": [
+        "Com o ciclo de fazer um protótipo, testar e ajustar.",
+        "Com a Lei de Fitts, que trata de distância e tamanho.",
+        "Com o teste único, feito só quando tudo está pronto.",
+        "Com o agrupamento, que junta o que é parecido."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada gravação é um **protótipo** da sua fala: barato, rápido e feito para mostrar o que melhorar. Mudar uma coisa por vez deixa claro o que funcionou."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "eloquencia-m2-fc01",
+      "front": "O que colocar no lugar do “é…”?",
+      "back": "**Nada**. Feche a boca e espere a palavra em silêncio.",
+      "tag": "Troca",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc02",
+      "front": "Para que serve o “é…” na conversa?",
+      "back": "Avisa que você **ainda não terminou** e segura a sua vez.",
+      "tag": "Ideia",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc03",
+      "front": "Em que parte da frase as muletas mais aparecem?",
+      "back": "Nas **pontas**: no começo e no fim.",
+      "tag": "Perceber",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc04",
+      "front": "“As pessoas, *(pausa)*, voltaram para casa.” O que está errado?",
+      "back": "A pausa **corta a ideia** no meio. Ela vai depois de “casa”.",
+      "tag": "Pausa",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc05",
+      "front": "O que uma pausa faz com a informação que vem logo depois?",
+      "back": "Põe um **holofote** nela: quem ouve presta mais atenção.",
+      "tag": "Pausa",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc06",
+      "front": "Quando a muleta vira problema?",
+      "back": "Quando chama **mais atenção do que a mensagem**. Uma ou outra é natural.",
+      "tag": "A meta",
+      "week": 1
+    },
+    {
+      "id": "eloquencia-m2-fc07",
+      "front": "Que treino abre mais a boca nas vogais?",
+      "back": "Dizer os **meses do ano só com as vogais**: janeiro vira “a-ei-o”.",
+      "tag": "Exercício",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc08",
+      "front": "Diga em voz alta, em pedaços: **capacete**.",
+      "back": "ca · pa · ce · te\n\nSão quatro movimentos. Agora diga inteira, sem perder o fim.",
+      "tag": "Diga certo",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc09",
+      "front": "Para que serve ler exagerando cada sílaba?",
+      "back": "Para **sentir os movimentos** da boca. É só no treino: depois, volte ao normal.",
+      "tag": "Exercício",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc10",
+      "front": "Repita três vezes: **pa-ta-ca, pra-tra-cra, pla-tla-cla**.",
+      "back": "Cada sílaba usa uma parte da boca: lábios, ponta da língua e fundo da língua.",
+      "tag": "Exercício",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc11",
+      "front": "Como segurar a velocidade sem parecer robô?",
+      "back": "Alongue **de leve as vogais**: “cabeelo”, bem pouco.",
+      "tag": "Ritmo",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc12",
+      "front": "Boca quase parada passa qual impressão? E boca exagerada?",
+      "back": "Quase parada: **insegurança**.\n\nExagerada: **esnobismo**.",
+      "tag": "Impressão",
+      "week": 2
+    },
+    {
+      "id": "eloquencia-m2-fc13",
+      "front": "Quantas vezes o pensamento é mais rápido que a fala?",
+      "back": "De **3 a 4 vezes**, segundo a fonoaudiologia. Por isso a fala se atropela.",
+      "tag": "Ideia",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc14",
+      "front": "Perguntaram algo e a ideia ainda está solta. O que fazer?",
+      "back": "**Respire alguns segundos** e ache a primeira frase. Ninguém exige resposta na hora.",
+      "tag": "Na hora",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc15",
+      "front": "Falar mais devagar com R, A, P. O que é cada letra?",
+      "back": "**R**espiração\n\n**A**rticulação\n\n**P**ausa",
+      "tag": "Memória",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc16",
+      "front": "Falar rápido para acabar logo funciona?",
+      "back": "Não. Ninguém entende, você precisa repetir, e o foco fica **mais tempo** em você.",
+      "tag": "Erro comum",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc17",
+      "front": "Como treinar o ar com os meses do ano?",
+      "back": "Puxe o ar e diga **alguns meses** soltando devagar. Aumente aos poucos, até dizer o ano todo.",
+      "tag": "Exercício",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc18",
+      "front": "Em que momentos da frase respirar?",
+      "back": "Nos **pontos e nas vírgulas**, antes de o ar acabar.",
+      "tag": "Ritmo",
+      "week": 3
+    },
+    {
+      "id": "eloquencia-m2-fc19",
+      "front": "Dá para se preparar em 30 segundos?",
+      "back": "Dá. Decida **o que** dizer, **em que ordem** e o que **cortar**.",
+      "tag": "Preparo",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m2-fc20",
+      "front": "Respiração para acalmar: quantos segundos em cada passo?",
+      "back": "Puxe em **4**, segure **1**, solte em **6**.",
+      "tag": "Nervosismo",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m2-fc21",
+      "front": "Decorar o texto ou levar tópicos?",
+      "back": "**Tópicos**. Eles lembram o caminho, e as palavras continuam suas.",
+      "tag": "Preparo",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m2-fc22",
+      "front": "O que é ser prolixo?",
+      "back": "Falar **demais** para dizer pouco.",
+      "tag": "Palavra",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m2-fc23",
+      "front": "Além de gravar, como descobrir a sua muleta?",
+      "back": "**Pergunte** a alguém de confiança. Muitas vezes a gente não percebe a própria.",
+      "tag": "Perceber",
+      "week": 4
+    },
+    {
+      "id": "eloquencia-m2-fc24",
+      "front": "Treinou, e a fala continua travando. E agora?",
+      "back": "Procure um **fonoaudiólogo**. Este treino não trata gagueira.",
+      "tag": "Cuidado",
+      "week": 4
+    }
+  ]
+}
