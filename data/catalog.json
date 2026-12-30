@@ -43,7 +43,9 @@
           "cover": "./capas/regras-web.svg",
           "color": "#ffe08a",
           "coverAlt": "um dedo tocando um celular",
-          "videos": []
+          "videos": [
+            { "title": "Modelo mental e imagem do sistema", "duration": "0:44", "youtube": "YoUFHPuH_rg", "week": 1, "cover": "./capas/video-modelo-mental.webp" }
+          ]
         },
         {
           "key": "ihc/05-avaliacao",
