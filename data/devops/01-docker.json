@@ -2,7 +2,7 @@
   "moduleKey": "devops/01-docker",
   "subject": "DevOps",
   "code": "DEVOPS-01",
-  "title": "01 — Docker: imagem e container",
+  "title": "Docker",
   "questions": [
     {
       "id": "docker-m1-q01",
@@ -19,7 +19,8 @@
         "Ficou só na memória do terminal e se perdeu quando ele fechou."
       ],
       "answerIndex": 1,
-      "explanation": "O `docker run` sempre cria um container **novo**. O primeiro ficou parado, com o arquivo dentro: ache-o com `docker ps -a` e volte a ele com `docker start -ai`. O `exit` não apaga nada."
+      "explanation": "O `docker run` sempre cria um container **novo**. O primeiro ficou parado, com o arquivo dentro: ache-o com `docker ps -a` e volte a ele com `docker start -ai`. O `exit` não apaga nada.",
+      "week": 1
     },
     {
       "id": "docker-m1-q02",
@@ -35,7 +36,8 @@
         "Uma camada de escrita só dele e um estado, como parado."
       ],
       "answerIndex": 3,
-      "explanation": "A imagem é só de leitura e serve a todos. Cada container ganha uma **camada de escrita** própria e um estado: criado, rodando, pausado ou parado. Os arquivos da imagem não são copiados."
+      "explanation": "A imagem é só de leitura e serve a todos. Cada container ganha uma **camada de escrita** própria e um estado: criado, rodando, pausado ou parado. Os arquivos da imagem não são copiados.",
+      "week": 1
     },
     {
       "id": "docker-m1-q03",
@@ -61,7 +63,8 @@
         "type": "svg",
         "preset": "docker-camadas",
         "title": "Cinco camadas de escrita sobre uma imagem só"
-      }
+      },
+      "week": 1
     },
     {
       "id": "docker-m1-q04",
@@ -80,7 +83,8 @@
         "Rodar `docker restart teste` com o container ainda ligado."
       ],
       "answerIndices": [1, 3],
-      "explanation": "Só **apagar** o container leva embora a camada de escrita, e quem apaga é o `rm`. Com `-f`, ele para e apaga de uma vez. O `stop`, o `kill` e o `restart` mexem no processo, não nos arquivos."
+      "explanation": "Só **apagar** o container leva embora a camada de escrita, e quem apaga é o `rm`. Com `-f`, ele para e apaga de uma vez. O `stop`, o `kill` e o `restart` mexem no processo, não nos arquivos.",
+      "week": 1
     },
     {
       "id": "docker-m1-q05",
@@ -96,7 +100,8 @@
         "O Docker apaga todo container criado sem o `-d` no comando."
       ],
       "answerIndex": 2,
-      "explanation": "Um container vive enquanto o processo principal roda. O da imagem `ubuntu` é o `bash`, que fecha logo quando não tem um terminal ligado a ele. Com `docker run -it ubuntu`, ele fica aberto. O container parado continua no `docker ps -a`."
+      "explanation": "Um container vive enquanto o processo principal roda. O da imagem `ubuntu` é o `bash`, que fecha logo quando não tem um terminal ligado a ele. Com `docker run -it ubuntu`, ele fica aberto. O container parado continua no `docker ps -a`.",
+      "week": 1
     },
     {
       "id": "docker-m1-q06",
@@ -112,7 +117,8 @@
         "O da execução, com `docker pull` e `docker images`."
       ],
       "answerIndex": 0,
-      "explanation": "Você já agiu e não sabe o resultado: é o golfo da **avaliação**. O código é só o ID do container. O `docker ps -a` diz se ele está ligado, e o `docker logs` mostra o que o programa escreveu. O `pull` e o `images` tratam de imagens, não do que está rodando."
+      "explanation": "Você já agiu e não sabe o resultado: é o golfo da **avaliação**. O código é só o ID do container. O `docker ps -a` diz se ele está ligado, e o `docker logs` mostra o que o programa escreveu. O `pull` e o `images` tratam de imagens, não do que está rodando.",
+      "week": 1
     },
     {
       "id": "docker-m1-q07",
@@ -135,7 +141,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 3,
-      "explanation": "A II é verdadeira: a imagem é uma só. A I é falsa justamente porque essas camadas são **só de leitura**. O container anota na camada de escrita dele que o arquivo foi apagado, e os outros continuam vendo o original."
+      "explanation": "A II é verdadeira: a imagem é uma só. A I é falsa justamente porque essas camadas são **só de leitura**. O container anota na camada de escrita dele que o arquivo foi apagado, e os outros continuam vendo o original.",
+      "week": 1
     },
     {
       "id": "docker-m1-q08",
@@ -156,7 +163,8 @@
         "`exit`, `run` e `prune`"
       ],
       "answerIndex": 2,
-      "explanation": "O `stop` para, o `start` liga **o mesmo** container e o `rm` o apaga. O `run` não volta para ele: cria outro. O `rmi` apaga imagem, não container."
+      "explanation": "O `stop` para, o `start` liga **o mesmo** container e o `rm` o apaga. O `run` não volta para ele: cria outro. O `rmi` apaga imagem, não container.",
+      "week": 1
     },
     {
       "id": "docker-m1-q09",
@@ -172,7 +180,8 @@
         "Do Alpine no Docker Hub"
       ],
       "answerIndex": 1,
-      "explanation": "Container não tem kernel próprio: usa o da máquina onde roda. A imagem `alpine` traz só programas e bibliotecas. Uma máquina virtual, sim, teria o kernel dela."
+      "explanation": "Container não tem kernel próprio: usa o da máquina onde roda. A imagem `alpine` traz só programas e bibliotecas. Uma máquina virtual, sim, teria o kernel dela.",
+      "week": 1
     },
     {
       "id": "docker-m1-q10",
@@ -188,7 +197,8 @@
         "O processo não atendeu ao pedido, e foi morto no fim do prazo."
       ],
       "answerIndex": 3,
-      "explanation": "O `docker stop` manda um pedido (`SIGTERM`) e espera 10 segundos. Se o processo não encerra, ele é morto (`SIGKILL`). O `docker kill` pula a espera. Demorar sempre 10 segundos é sinal de que o programa ignora o pedido."
+      "explanation": "O `docker stop` manda um pedido (`SIGTERM`) e espera 10 segundos. Se o processo não encerra, ele é morto (`SIGKILL`). O `docker kill` pula a espera. Demorar sempre 10 segundos é sinal de que o programa ignora o pedido.",
+      "week": 1
     },
     {
       "id": "docker-m1-q11",
@@ -204,7 +214,8 @@
         "Usar `docker exec` para baixar a imagem dentro do container."
       ],
       "answerIndex": 0,
-      "explanation": "Um container fica preso à imagem de onde nasceu. Parar e ligar não troca nada. Por isso, atualizar é **trocar de container**, e o que não pode se perder vai para um volume, assunto da etapa 3."
+      "explanation": "Um container fica preso à imagem de onde nasceu. Parar e ligar não troca nada. Por isso, atualizar é **trocar de container**, e o que não pode se perder vai para um volume, assunto da semana 3.",
+      "week": 1
     },
     {
       "id": "docker-m1-q12",
@@ -225,23 +236,836 @@
         "Três"
       ],
       "answerIndex": 2,
-      "explanation": "Cada `run` cria um: `a`, `b` e um terceiro, com nome sorteado. O `start a` só liga de novo o que já existia. O `rm b` apaga um. Sobram dois, os dois parados: o `docker ps` fica vazio, e o `docker ps -a` mostra ambos."
+      "explanation": "Cada `run` cria um: `a`, `b` e um terceiro, com nome sorteado. O `start a` só liga de novo o que já existia. O `rm b` apaga um. Sobram dois, os dois parados: o `docker ps` fica vazio, e o `docker ps -a` mostra ambos.",
+      "week": 1
+    },
+    {
+      "id": "docker-m1-q13",
+      "code": "DOCKER-113",
+      "category": "Aplicacao",
+      "concept": "Cache do build",
+      "interleaving": false,
+      "question": "Você muda uma linha do `app.py` e refaz o build. Quais passos são refeitos?",
+      "visual": {
+        "type": "code",
+        "title": "Dockerfile",
+        "code": "1  FROM python:3.13-slim\n2  WORKDIR /app\n3  COPY . .\n4  RUN pip install -r requirements.txt\n5  CMD [\"python\", \"app.py\"]"
+      },
+      "options": [
+        "Só o 3, que copia os arquivos",
+        "Do 3 em diante, até o último",
+        "Só o 5, que roda o `app.py`",
+        "Todos, desde o primeiro"
+      ],
+      "answerIndex": 1,
+      "explanation": "Quando um passo muda, ele e **todos os que vêm depois** são refeitos. O `COPY . .` copia também o `app.py`, então mudou. O `pip install` vai de carona, mesmo com as dependências iguais.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q14",
+      "code": "DOCKER-114",
+      "category": "Aplicacao",
+      "concept": "Cache do build",
+      "interleaving": false,
+      "question": "Você só mexe no código, e quase nunca na lista de dependências. Qual ordem evita reinstalar tudo a cada build?",
+      "options": [
+        "`COPY . .` → `COPY requirements.txt .` → `RUN pip install -r requirements.txt`",
+        "`COPY requirements.txt .` → `COPY . .` → `RUN pip install -r requirements.txt`",
+        "`COPY requirements.txt .` → `RUN pip install -r requirements.txt` → `COPY . .`",
+        "`RUN pip install -r requirements.txt` → `COPY requirements.txt .` → `COPY . .`"
+      ],
+      "answerIndex": 2,
+      "explanation": "A lista entra antes, e o código entra só depois da instalação. Mudar o código refaz apenas o último passo. Nas duas primeiras ordens, o código vem antes de instalar e derruba o cache. Na última, a lista ainda não está na imagem, e o build falha.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q15",
+      "code": "DOCKER-115",
+      "category": "Conceitual",
+      "concept": "Dockerfile",
+      "interleaving": false,
+      "question": "Num Dockerfile, o `RUN` e o `CMD` recebem comandos. Quando cada um roda?",
+      "options": [
+        "O `RUN`, no build. O `CMD`, quando o container liga.",
+        "O `RUN`, quando o container liga. O `CMD`, no build.",
+        "Os dois no build, um depois do outro, nessa ordem.",
+        "Os dois quando o container liga, um após o outro."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `RUN` trabalha **uma vez**, no build, e o que ele instala fica gravado na imagem. O `CMD` só fica anotado: ele roda toda vez que um container é ligado, e vira o processo principal.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q16",
+      "code": "DOCKER-116",
+      "category": "Aplicacao",
+      "concept": "Contexto do build",
+      "interleaving": false,
+      "scenario": "O `Dockerfile` está em `projeto/docker/`, e o código, em `projeto/src/`. Você entra em `projeto/docker/` e roda `docker build .`. O passo `COPY src/ /app/` dá erro.",
+      "question": "Por que o `COPY` falha?",
+      "options": [
+        "O `COPY` só lê arquivos que já estão em alguma imagem.",
+        "O `COPY` só copia arquivos soltos, e nunca uma pasta inteira.",
+        "A pasta `/app/` precisava existir antes, criada por um `RUN`.",
+        "A pasta `src/` ficou fora do que o ponto entregou ao build."
+      ],
+      "answerIndex": 3,
+      "explanation": "O ponto final do comando é o **contexto**: a única pasta que o build enxerga. Aqui ele aponta para `projeto/docker/`, onde não existe `src/`. Rode de `projeto/`, com `docker build -f docker/Dockerfile .`",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q17",
+      "code": "DOCKER-117",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Contexto do build",
+      "interleaving": false,
+      "scenario": "Um projeto Node tem `node_modules/`, `.git/`, `.env`, `package.json`, `package-lock.json` e `src/`. O Dockerfile faz `COPY . .` e depois `RUN npm ci`, que instala as dependências.",
+      "question": "Marque tudo o que deve entrar no `.dockerignore`:",
+      "options": [
+        "`node_modules/`",
+        "`package.json`",
+        "`.env`, com senhas",
+        "`src/`, com o código",
+        "`.git/`, o histórico"
+      ],
+      "answerIndices": [0, 2, 4],
+      "explanation": "O `node_modules/` é refeito pelo `npm ci`, o `.git/` só pesa e o `.env` levaria as senhas para dentro da imagem. O `package.json` e o `src/` são o que o programa precisa para ser construído.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q18",
+      "code": "DOCKER-118",
+      "category": "Interleaving",
+      "concept": "Camadas",
+      "interleaving": true,
+      "question": "Um Dockerfile baixa um arquivo de 500 MB num `RUN` e o apaga no `RUN` seguinte. Quanto isso tira do tamanho da imagem?",
+      "options": [
+        "Os 500 MB: a imagem só guarda os arquivos que sobraram.",
+        "Nada: o arquivo continua na camada do primeiro `RUN`.",
+        "Metade: cada `RUN` guarda uma parte igual do arquivo.",
+        "Os 500 MB, mas só depois de apagar os containers."
+      ],
+      "answerIndex": 1,
+      "explanation": "Lembre da semana 1: camada pronta é **só de leitura**. O segundo `RUN` cria outra camada, que apenas anota que o arquivo sumiu. Para não pesar, baixe, use e apague no **mesmo** `RUN`.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q19",
+      "code": "DOCKER-119",
+      "category": "Interleaving",
+      "concept": "Cache do build",
+      "interleaving": true,
+      "question": "No Linux, tanto faz rodar `apt-get update` e `apt-get install` num comando só ou em dois. Num Dockerfile, por que juntar os dois num `RUN` só?",
+      "options": [
+        "Separados, o segundo não enxerga a lista de pacotes.",
+        "Separados, o `install` perde a permissão de root.",
+        "Separados, o Docker roda os dois ao mesmo tempo.",
+        "Separados, o cache pode reusar uma lista velha."
+      ],
+      "answerIndex": 3,
+      "explanation": "Sozinho, o texto do `update` nunca muda, então o passo sai sempre do cache. Meses depois, você acrescenta um pacote ao `install`, e ele usa a lista antiga: instala versão velha ou nem acha o pacote. Juntos, os dois são refeitos.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q20",
+      "code": "DOCKER-120",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Cache do build",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Trocar a ordem de alguns passos do Dockerfile pode deixar os próximos builds mais lentos, sem mudar o programa.",
+        "second": "Quando um passo muda, todos os passos seguintes são refeitos."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O programa final é o mesmo, mas um passo que muda sempre, colocado no começo, obriga a refazer todos os outros. Por isso, o que muda pouco vai em cima, e o código, embaixo.",
+      "week": 2
+    },
+    {
+      "id": "docker-m1-q21",
+      "code": "DOCKER-121",
+      "category": "Aplicacao",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "O `db2` começa vazio. Onde estão os dados do `db1`?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "docker run -d --name db1 --env-file .env \\\n  -v dados:/var/lib/mysql mysql:8.4\n\ndocker rm -f db1\n\ndocker run -d --name db2 --env-file .env \\\n  mysql:8.4"
+      },
+      "options": [
+        "No volume `dados`, que o `db2` não está usando.",
+        "Na imagem `mysql:8.4`, que o `db2` já copiou.",
+        "Na camada de escrita do `db1`, apagada com ele.",
+        "Na memória do `db1`, liberada pelo `rm -f`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `rm` apagou o container, mas o volume continua lá, com tudo dentro. Faltou ligá-lo ao `db2`, **na mesma pasta**: `-v dados:/var/lib/mysql`. Volume com nome só some com `docker volume rm`.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q22",
+      "code": "DOCKER-122",
+      "category": "Conceitual",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "Qual é a diferença entre `-v ./site:/app` e `-v site:/app`?",
+      "options": [
+        "O primeiro copia a pasta uma vez. O segundo copia a cada mudança.",
+        "O primeiro é só para leitura. O segundo deixa o container escrever.",
+        "O primeiro liga uma pasta do seu PC. O segundo, um volume do Docker.",
+        "O primeiro some com o container. O segundo fica até você apagar."
+      ],
+      "answerIndex": 2,
+      "explanation": "O que decide é o começo do texto. Com `/` ou `./`, é um **caminho**: a pasta do seu PC. Só um nome é um **volume**, guardado num lugar que o Docker escolhe. Nenhum dos dois copia: os dois lados olham para o mesmo lugar.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q23",
+      "code": "DOCKER-123",
+      "category": "Aplicacao",
+      "concept": "Pasta compartilhada",
+      "interleaving": false,
+      "question": "Suas anotações estão em `~/notas`, mas você digita `-v ~/nota:/dados`. A pasta `~/nota` não existe. O que acontece?",
+      "options": [
+        "O Docker avisa que a pasta não existe e não liga o container.",
+        "O Docker cria `~/nota` vazia, e o container não vê as notas.",
+        "O Docker percebe a pasta parecida e usa `~/notas` no lugar.",
+        "O Docker cria um volume chamado `nota` e copia as notas."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `-v` cria sozinho a pasta que falta, sem avisar. Por isso, um erro de digitação vira uma pasta vazia. Com `--mount type=bind,source=...,target=/dados`, a mesma pasta inexistente dá erro na hora. No Windows, com caminho `C:/`, o Docker Desktop cria a pasta nos dois casos.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q24",
+      "code": "DOCKER-124",
+      "category": "Interleaving",
+      "concept": "Avaliacao Heuristica de Nielsen",
+      "interleaving": true,
+      "question": "O `-v` cria a pasta com o nome errado e não diz nada. Você só descobre depois, ao não achar seus arquivos. Que heurística de Nielsen trata dessa falta de aviso?",
+      "options": [
+        "Reconhecer em vez de memorizar",
+        "Flexibilidade e eficiência de uso",
+        "Estética e design minimalista",
+        "Visibilidade do estado do sistema"
+      ],
+      "answerIndex": 3,
+      "explanation": "O sistema fez algo importante, criar uma pasta, e não contou: faltou **visibilidade do estado**. O `--mount` vai além: ao parar com um erro, ele também previne o engano.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q25",
+      "code": "DOCKER-125",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "O container `web` usa o volume `dados`. Ele também gravou `/tmp/log.txt`, fora do volume. Você roda `docker rm -f web`. Marque o que continua existindo:",
+      "options": [
+        "A imagem de onde o `web` veio",
+        "O arquivo `/tmp/log.txt` do `web`",
+        "O volume `dados` e os arquivos dele",
+        "A camada de escrita do `web`"
+      ],
+      "answerIndices": [0, 2],
+      "explanation": "O `rm` leva o container e a camada de escrita, e o `/tmp/log.txt` estava nela. A imagem serve a outros containers e fica. O volume mora fora do container e fica também.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q26",
+      "code": "DOCKER-126",
+      "category": "Aplicacao",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "Os containers `a` e `b` estão ligados ao mesmo volume, em `/dados`. O `a` cria `/dados/nota.txt`. Quando o `b` passa a ver o arquivo?",
+      "options": [
+        "Só depois que o `a` parar e soltar o volume.",
+        "Só depois que o `b` for ligado outra vez.",
+        "Na hora: os dois olham para o mesmo lugar.",
+        "Nunca: cada um recebe a sua própria cópia."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um volume não é copiado para dentro de cada container: ele é **montado**, como um pen drive ligado aos dois. Isso ajuda a trocar arquivos, mas dois bancos de dados escrevendo no mesmo volume podem corromper tudo.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q27",
+      "code": "DOCKER-127",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Depois de um `docker rm`, o volume com nome que o container usava continua no disco.",
+        "second": "O `docker rm` se recusa a apagar um container que tenha um volume ligado a ele."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: volume com nome fica até alguém rodar `docker volume rm`. A II é falsa: o `rm` apaga o container com ou sem volume. O que ele não faz é levar junto o volume com nome.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q28",
+      "code": "DOCKER-128",
+      "category": "Interleaving",
+      "concept": "Permissoes no Linux",
+      "interleaving": true,
+      "question": "Num Linux, um container cria `saida.txt` numa pasta sua, ligada com `-v`. Fora dele, você tenta editar o arquivo e recebe `Permission denied`. Qual é a causa mais provável?",
+      "options": [
+        "O arquivo pertence ao root, também do lado de fora.",
+        "O arquivo existe só na camada de escrita dele.",
+        "O Docker tranca a pasta até o container ser apagado.",
+        "O `-v` liga a pasta só para leitura no seu usuário."
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem outra ordem, o processo do container roda como **root**, e o que ele cria pertence ao root. Como a pasta é a mesma dos dois lados, o dono também é. Confira com `ls -l`. Na semana 6 você troca o usuário do container.",
+      "week": 3
+    },
+    {
+      "id": "docker-m1-q29",
+      "code": "DOCKER-129",
+      "category": "Aplicacao",
+      "concept": "Portas",
+      "interleaving": false,
+      "question": "O Nginx escuta na porta 80 do container. Você roda `docker run -d -p 9000:80 nginx`. Que endereço abre no navegador do seu PC?",
+      "options": [
+        "`localhost:80`",
+        "`localhost:9080`",
+        "`container:9000`",
+        "`localhost:9000`"
+      ],
+      "answerIndex": 3,
+      "explanation": "A ordem é **PC:container**. A 9000 é a porta do seu PC, e a 80, a de dentro. O navegador está no PC, então usa a 9000.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q30",
+      "code": "DOCKER-130",
+      "category": "Aplicacao",
+      "concept": "Portas",
+      "interleaving": false,
+      "question": "O container está ligado, mas `localhost:8080` não abre no navegador. O que fazer?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ docker ps\nIMAGE  STATUS        PORTS\napi    Up 2 minutes  8080/tcp"
+      },
+      "options": [
+        "Trocar o `EXPOSE 8080` do Dockerfile por `EXPOSE 80`.",
+        "Criar outro container, com `-p 8080:8080` no `run`.",
+        "Abrir `api:8080`, com o nome da imagem no endereço.",
+        "Rodar `docker restart`, para o Docker reler as portas."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `8080/tcp` sozinho mostra o que o `EXPOSE` anotou, e anotação não abre porta. Uma porta aberta apareceria como `0.0.0.0:8080->8080/tcp`. O mapeamento é escolhido ao **criar** o container, então o `restart` não muda nada.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q31",
+      "code": "DOCKER-131",
+      "category": "Aplicacao",
+      "concept": "Portas",
+      "interleaving": false,
+      "question": "Três containers da mesma imagem escutam, cada um, na sua porta 3000. Que mapeamentos deixam os três ligados ao mesmo tempo no seu PC?",
+      "options": [
+        "`3000:3001`, `3000:3002` e `3000:3003`",
+        "`3001:3001`, `3002:3002` e `3003:3003`",
+        "`3001:3000`, `3002:3000` e `3003:3000`",
+        "`3000:3000`, `3000:3000` e `3000:3000`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada container tem a sua própria porta 3000, então elas não brigam. No PC só existe uma de cada, e por isso o número da **esquerda** precisa mudar. Com `3001:3001`, o Docker entregaria na porta 3001 do container, onde ninguém escuta.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q32",
+      "code": "DOCKER-132",
+      "category": "Conceitual",
+      "concept": "Rede do container",
+      "interleaving": false,
+      "question": "A API roda num container, e o banco, em outro. A API tenta conectar em `localhost:5432` e falha. Quem é `localhost` para ela?",
+      "options": [
+        "O próprio container da API.",
+        "O seu PC, onde está o Docker.",
+        "O container do banco de dados.",
+        "A rede que liga os dois."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada container tem a sua interface de rede, então `localhost` é sempre **ele mesmo**. A API procurou um banco dentro do próprio container. Ela precisa do nome do outro, como `banco:5432`, com os dois na mesma rede.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q33",
+      "code": "DOCKER-133",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Rede do container",
+      "interleaving": false,
+      "question": "Você entra no container `a` e roda `ping b`. Em quais casos ele acha o `b` **pelo nome**?",
+      "options": [
+        "Os dois foram criados sem falar de rede.",
+        "Os dois nasceram na rede `loja`, que é sua.",
+        "O `a` está na rede padrão, e o `b`, na `loja`.",
+        "O `b` entrou na `loja`, onde o `a` já estava."
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "O nome só funciona numa rede **criada por você**, com os dois nela, não importa quem entrou primeiro. Na rede padrão, eles se alcançam pelo IP, mas não pelo nome. Em redes diferentes, nem pelo IP.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q34",
+      "code": "DOCKER-134",
+      "category": "Aplicacao",
+      "concept": "Portas",
+      "interleaving": false,
+      "question": "A API e o banco estão na rede `loja`. Você quer abrir a API no navegador, e mais nada. Quem precisa do `-p`?",
+      "options": [
+        "Só o banco, porque é ele quem recebe as conexões.",
+        "Os dois, porque toda conexão passa pelo seu PC.",
+        "Nenhum, porque a rede `loja` já abre as portas.",
+        "Só a API, porque só ela é chamada de fora da rede."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `-p` serve para quem está **fora** do Docker. Entre containers da mesma rede, as portas já se alcançam. Deixar o banco sem `-p` ainda é mais seguro: ninguém de fora chega nele.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q35",
+      "code": "DOCKER-135",
+      "category": "Interleaving",
+      "concept": "Portas",
+      "interleaving": true,
+      "question": "No Linux, dois processos não podem escutar no mesmo endereço e porta. O seu PC já tem um programa em `localhost:8080`, e você roda `docker run -p 8080:80 nginx`. O que esperar?",
+      "options": [
+        "O programa antigo é fechado, para liberar a porta.",
+        "Um erro do Docker, dizendo que a porta já tem dono.",
+        "Os dois sites no ar, dividindo a porta entre eles.",
+        "Outra porta livre, escolhida sozinha pelo Docker."
+      ],
+      "answerIndex": 1,
+      "explanation": "A porta do PC segue as regras do sistema, e o Docker é só mais um a pedi-la. Troque o número da esquerda: `-p 8081:80`. Quem escolhe uma porta livre sozinho é o `-P`, maiúsculo.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q36",
+      "code": "DOCKER-136",
+      "category": "Interleaving",
+      "concept": "Rede do container",
+      "interleaving": true,
+      "scenario": "Você viu que o banco estava em `172.17.0.3` e pôs esse IP na configuração da API. Depois apagou o container do banco e criou outro, com o mesmo volume.",
+      "question": "Os dados voltaram, mas a API não conecta mais. Por quê?",
+      "options": [
+        "O volume guardou os dados, mas perdeu a senha deles.",
+        "O banco novo abriu o volume antigo só para leitura.",
+        "O banco novo pode ter recebido um IP diferente.",
+        "O `docker rm` apagou também a rede da API."
+      ],
+      "answerIndex": 2,
+      "explanation": "O volume cuida dos **dados**, não do endereço. O IP é sorteado quando o container liga, e pode mudar. Por isso se usa uma rede própria e o **nome** do container, que fica o mesmo.",
+      "week": 4
+    },
+    {
+      "id": "docker-m1-q37",
+      "code": "DOCKER-137",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Docker Compose",
+      "interleaving": false,
+      "question": "Um projeto tem dois serviços, uma rede e o volume `dados`, todos criados pelo Compose. Marque o que some com `docker compose down`:",
+      "options": [
+        "O volume `dados`",
+        "Os containers",
+        "As imagens usadas",
+        "A rede do projeto"
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "O `down` desfaz os containers e a rede, que são fáceis de recriar. O volume fica, porque guarda dados, e as imagens também ficam. Já o `stop` só desliga: nada é apagado.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q38",
+      "code": "DOCKER-138",
+      "category": "Aplicacao",
+      "concept": "Docker Compose",
+      "interleaving": false,
+      "question": "O banco do projeto ficou com dados de teste ruins, e você quer começar com o volume vazio. Qual comando faz isso?",
+      "options": [
+        "`docker compose down -v`",
+        "`docker compose stop -t 0`",
+        "`docker compose restart`",
+        "`docker compose up --build`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O `-v` manda o `down` apagar também os **volumes do projeto**. Não tem volta, então olhe duas vezes antes. O `stop` e o `restart` não apagam nada, e o `--build` refaz a imagem, não os dados.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q39",
+      "code": "DOCKER-139",
+      "category": "Aplicacao",
+      "concept": "Docker Compose",
+      "interleaving": false,
+      "question": "O que escrever no lugar do `???` para a API achar o banco?",
+      "visual": {
+        "type": "code",
+        "title": "compose.yaml",
+        "code": "services:\n  api:\n    build: .\n    environment:\n      DB_HOST: ???\n  loja-db:\n    image: mysql:8.4\n    env_file: .env\n    volumes:\n      - dados-db:/var/lib/mysql\nvolumes:\n  dados-db:"
+      },
+      "options": [
+        "`localhost`",
+        "`mysql`",
+        "`dados-db`",
+        "`loja-db`"
+      ],
+      "answerIndex": 3,
+      "explanation": "No Compose, o **nome do serviço** vira endereço na rede do projeto. `mysql` é a imagem, `dados-db` é o volume, e `localhost` seria o próprio container da API.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q40",
+      "code": "DOCKER-140",
+      "category": "Conceitual",
+      "concept": "Ordem de subida",
+      "interleaving": false,
+      "question": "A `api` tem `depends_on: [db]`. Mesmo assim, na primeira subida ela falha ao conectar no banco. Por quê?",
+      "options": [
+        "O `depends_on` só passa a valer do segundo `up` em diante.",
+        "O `depends_on` espera o `db` ligar, e não ficar pronto.",
+        "O `depends_on` liga os dois ao mesmo tempo, sem ordem.",
+        "O `depends_on` precisa do IP do `db`, e não do nome."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ligado não é pronto: o banco ainda está preparando os arquivos. A saída é dar ao `db` um `healthcheck` e pedir `condition: service_healthy` no `depends_on`. Aí a `api` espera o teste passar.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q41",
+      "code": "DOCKER-141",
+      "category": "Aplicacao",
+      "concept": "Senhas fora da imagem",
+      "interleaving": false,
+      "question": "O `compose.yaml` vai para um repositório público. Onde deixar a senha do banco?",
+      "options": [
+        "No próprio `compose.yaml`, escrita em base64.",
+        "No Dockerfile da API, dentro de uma linha `ENV`.",
+        "Num `.env` que fica fora do Git, lido pelo Compose.",
+        "Num `.env` que vai junto, com um nome disfarçado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O Compose lê o `.env`, e o `.gitignore` impede que ele suba. Base64 qualquer um desfaz, e o `ENV` do Dockerfile fica gravado na imagem. Para quem baixar o projeto, deixe um `.env.exemplo` sem valores.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q42",
+      "code": "DOCKER-142",
+      "category": "Interleaving",
+      "concept": "Imagem vs Container",
+      "interleaving": true,
+      "question": "O serviço `api` usa `build: .`. Você muda o código, roda `docker compose up -d`, e a resposta continua a antiga. O que faltou?",
+      "options": [
+        "O `--build`: ele usou de novo a imagem já pronta.",
+        "O `down -v`: o volume guardava o código antigo.",
+        "O `restart`: o container precisava reler a pasta.",
+        "O `pull`: a imagem nova estava no Docker Hub."
+      ],
+      "answerIndex": 0,
+      "explanation": "O código foi copiado para a **imagem** no build. Se ela já existe, o `up` não a refaz. Com `docker compose up -d --build`, sai uma imagem nova, e o Compose troca o container.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q43",
+      "code": "DOCKER-143",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Docker Compose",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "No Compose, um serviço alcança o outro pelo nome, sem você criar rede nenhuma.",
+        "second": "O Compose cria uma rede própria para o projeto e põe os serviços nela."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. É a regra da semana 4: nome só funciona numa rede criada, e o Compose cria uma para o projeto. Por isso o mesmo `ping` que falha na rede padrão funciona aqui.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q44",
+      "code": "DOCKER-144",
+      "category": "Interleaving",
+      "concept": "Volumes",
+      "interleaving": true,
+      "question": "No `compose.yaml`, o banco usa `./dados:/var/lib/mysql`. Você roda `docker compose down -v`. O que acontece com os dados?",
+      "options": [
+        "Somem: o `-v` apaga tudo o que está em `volumes`.",
+        "Somem: o `down` apaga o container e a pasta dele.",
+        "Continuam, mas só até o próximo `docker compose up`.",
+        "Continuam: `./dados` é pasta do PC, e não volume."
+      ],
+      "answerIndex": 3,
+      "explanation": "Lembre da semana 3: o que começa com `./` é uma **pasta sua**. O `-v` do `down` apaga volumes do Docker, e não mexe nos seus arquivos.",
+      "week": 5
+    },
+    {
+      "id": "docker-m1-q45",
+      "code": "DOCKER-145",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Build em varias etapas",
+      "interleaving": false,
+      "question": "Marque o que fica na imagem final:",
+      "visual": {
+        "type": "code",
+        "title": "Dockerfile",
+        "code": "FROM maven:3.9 AS build\nWORKDIR /app\nCOPY pom.xml .\nCOPY src ./src\nRUN mvn package\n\nFROM eclipse-temurin:21-jre\nCOPY --from=build /app/target/app.jar /app.jar\nCMD [\"java\", \"-jar\", \"/app.jar\"]"
+      },
+      "options": [
+        "O programa que roda Java",
+        "O `pom.xml` do projeto",
+        "O arquivo `app.jar`",
+        "O Maven da etapa `build`",
+        "O código da pasta `src`"
+      ],
+      "answerIndices": [0, 2],
+      "explanation": "Só a **última** etapa vira a imagem. Dela fazem parte a base com o Java e o que o `COPY --from=build` trouxe, que é um arquivo só. O resto serviu para construir e ficou para trás.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q46",
+      "code": "DOCKER-146",
+      "category": "Aplicacao",
+      "concept": "Tamanho da imagem",
+      "interleaving": false,
+      "question": "É o mesmo programa, com três imagens base. Por que a `python:3.9` ficou maior que o Ubuntu com o Python instalado à mão?",
+      "visual": {
+        "type": "chart",
+        "chartType": "bar",
+        "title": "Tamanho da imagem",
+        "unit": " MB",
+        "items": [
+          {
+            "label": "ubuntu:22.04",
+            "sub": "mais Python",
+            "value": 557
+          },
+          {
+            "label": "python:3.9",
+            "value": 937
+          },
+          {
+            "label": "python:3.9-alpine",
+            "value": 79
+          }
+        ]
+      },
+      "options": [
+        "Ela guarda junto as versões antigas do Python.",
+        "Ela já vem com ferramentas para compilar pacotes.",
+        "Ela traz dois sistemas, um em cima do outro.",
+        "Ela instala duas vezes as suas dependências."
+      ],
+      "answerIndex": 1,
+      "explanation": "A versão completa traz compiladores e bibliotecas para instalar quase qualquer pacote. A `slim` tira o que é raro, e a `alpine` parte de um Linux mínimo. \"Oficial\" não quer dizer \"pequena\": olhe a coluna do tamanho.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q47",
+      "code": "DOCKER-147",
+      "category": "Aplicacao",
+      "concept": "Container sem root",
+      "interleaving": false,
+      "question": "O Dockerfile tem `USER app` logo no começo, e o `RUN apt-get install` falha por falta de permissão. Qual conserto mantém o programa sem root?",
+      "options": [
+        "Trocar `USER app` por `USER root` na última linha.",
+        "Ligar o container com `docker run --user root`.",
+        "Descer o `USER app` para depois da instalação.",
+        "Pôr `sudo` na frente de cada `apt-get install`."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `USER` vale dali para baixo, no build e quando o container liga. Instalar pede root, rodar o programa não. Então: instale, copie, e só então troque de usuário. Os outros consertos devolvem o root ao programa ou dependem de um `sudo` que a imagem nem traz.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q48",
+      "code": "DOCKER-148",
+      "category": "Conceitual",
+      "concept": "Versoes fixas",
+      "interleaving": false,
+      "question": "Qual é o problema de começar um Dockerfile com `FROM python:latest`?",
+      "options": [
+        "O mesmo Dockerfile pode dar outra imagem amanhã.",
+        "O build fica mais lento, porque não usa o cache.",
+        "A imagem fica maior do que uma versão numerada.",
+        "O Docker Hub apaga a `latest` depois de um mês."
+      ],
+      "answerIndex": 0,
+      "explanation": "A `latest` é só uma etiqueta, e o dono pode apontá-la para outra versão. O build que passou hoje quebra um dia sem você mudar nada. Fixe a versão, como `python:3.13-slim`, e troque quando **você** decidir.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q49",
+      "code": "DOCKER-149",
+      "category": "Aplicacao",
+      "concept": "Processador da imagem",
+      "interleaving": false,
+      "question": "Você constrói a imagem num Mac com chip Apple e a leva para um servidor. O que resolve o aviso?",
+      "visual": {
+        "type": "code",
+        "title": "No servidor",
+        "code": "WARNING: The requested image's platform\n(linux/arm64) does not match the detected\nhost platform (linux/amd64)"
+      },
+      "options": [
+        "Trocar o Linux do servidor pelo sistema do seu Mac.",
+        "Baixar a imagem outra vez, com `docker pull`.",
+        "Ligar o container com `-p`, na porta do amd64.",
+        "Refazer a imagem com `--platform linux/amd64`."
+      ],
+      "answerIndex": 3,
+      "explanation": "Container não traz processador nem kernel: usa os da máquina onde roda. A imagem foi feita para `arm64`, e o servidor é `amd64`. Refaça para a plataforma dele, ou publique as duas com `docker buildx`.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q50",
+      "code": "DOCKER-150",
+      "category": "Aplicacao",
+      "concept": "Saude do container",
+      "interleaving": false,
+      "question": "O programa travou e não responde, mas o processo continua vivo, e o `docker ps` mostra `Up 3 days`. Que instrução faz o Docker perceber?",
+      "options": [
+        "`EXPOSE`, que avisa quando a porta para de responder.",
+        "`HEALTHCHECK`, que testa o programa de tempo em tempo.",
+        "`CMD`, que liga o programa de novo quando ele trava.",
+        "`USER`, que mostra quem deixou o programa travado."
+      ],
+      "answerIndex": 1,
+      "explanation": "Sem um teste, o Docker só sabe se o processo existe. Com o `HEALTHCHECK`, o estado passa a `unhealthy` depois de algumas falhas. Ele **avisa**, mas sozinho não religa o container: quem age é você ou uma ferramenta como o Kubernetes.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q51",
+      "code": "DOCKER-151",
+      "category": "Interleaving",
+      "concept": "Container vs Maquina Virtual",
+      "interleaving": true,
+      "question": "Por que um programa rodando como root preocupa mais num container do que numa máquina virtual?",
+      "options": [
+        "O container guarda a senha do root dentro da imagem.",
+        "O container fica sempre aberto para a rede do servidor.",
+        "O container divide o kernel com a máquina de fora.",
+        "O container não separa os arquivos dele dos de fora."
+      ],
+      "answerIndex": 2,
+      "explanation": "Lembre da semana 1: a máquina virtual tem um kernel só dela, e o container usa o da máquina. Se alguém achar uma falha e escapar, chega do lado de fora como root. Sem root, chega com bem menos poder.",
+      "week": 6
+    },
+    {
+      "id": "docker-m1-q52",
+      "code": "DOCKER-152",
+      "category": "Interleaving",
+      "concept": "Senhas fora da imagem",
+      "interleaving": true,
+      "question": "Um Dockerfile faz `COPY .env .`, usa a senha num `RUN` e, na linha seguinte, faz `RUN rm .env`. Quem baixar a imagem consegue ler a senha?",
+      "options": [
+        "Sim: ela continua guardada na camada do `COPY`.",
+        "Não: o `rm` tirou o arquivo da imagem final.",
+        "Só se entrar no container com o usuário root.",
+        "Só enquanto o container estiver ligado."
+      ],
+      "answerIndex": 0,
+      "explanation": "É a regra da semana 2: apagar numa camada nova não tira nada da antiga, e quem tem a imagem abre qualquer camada. Use `RUN --mount=type=secret`, que mostra a senha ao comando sem gravá-la, e ponha o `.env` no `.dockerignore`.",
+      "week": 6
     }
   ],
   "flashcards": [
-    { "id": "docker-m1-fc01", "front": "O que é uma **imagem** Docker?", "back": "Um pacote **só de leitura**, feito de camadas, com os arquivos e a configuração de que o programa precisa.", "tag": "Imagem e container" },
-    { "id": "docker-m1-fc02", "front": "O que é um **container**?", "back": "Um processo isolado, criado de uma imagem, com uma **camada de escrita** só dele.", "tag": "Imagem e container" },
-    { "id": "docker-m1-fc03", "front": "Você deu `exit` no container. O arquivo criado lá dentro se perdeu?", "back": "Não. O container só parou. Volte a ele com `docker start -ai`. Quem apaga é o `docker rm`, ou o `--rm` usado ao criar.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc04", "front": "Qual a diferença entre `docker run` e `docker start`?", "back": "- `run` cria um container **novo** e o liga.\n- `start` liga **de novo** um que já existe, com os arquivos dele.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc05", "front": "O que cada um faz: `docker stop`, `docker rm` e `docker rmi`?", "back": "- `stop` para o container.\n- `rm` apaga o container.\n- `rmi` apaga a **imagem**.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc06", "front": "O `docker ps` está vazio. Isso quer dizer que não existe nenhum container?", "back": "Não. Ele só mostra os que estão rodando. Para ver também os parados, use `docker ps -a`.", "tag": "Comandos" },
-    { "id": "docker-m1-fc07", "front": "Quando um container para sozinho?", "back": "Quando o **processo principal** dele termina. Por isso o `hello-world` escreve a mensagem e para.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc08", "front": "Para que serve o `-it` em `docker run -it ubuntu bash`?", "back": "Liga o seu teclado (`-i`) e um terminal (`-t`) ao container. Sem isso, o `bash` fecha na hora.", "tag": "Comandos" },
-    { "id": "docker-m1-fc09", "front": "Como abrir um terminal num container que **já está rodando**?", "back": "`docker exec -it nome bash`. Ele roda mais um processo dentro do mesmo container. O `run` criaria outro.", "tag": "Comandos" },
-    { "id": "docker-m1-fc10", "front": "Dez containers da mesma imagem ocupam dez vezes o tamanho dela?", "back": "Não. As camadas da imagem ficam no disco **uma vez só**. Cada container soma apenas o que escreveu.", "tag": "Camadas" },
-    { "id": "docker-m1-fc11", "front": "O que o `docker pause` guarda e o `docker stop` não?", "back": "Os **processos** e a memória deles, congelados. O `stop` encerra tudo e guarda só os arquivos.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc12", "front": "Qual a diferença entre `docker stop` e `docker kill`?", "back": "- `stop` pede para o programa encerrar, espera 10 segundos e só então o mata.\n- `kill` mata na hora.", "tag": "Ciclo de vida" },
-    { "id": "docker-m1-fc13", "front": "O que um container divide com a máquina onde roda, e uma máquina virtual não divide?", "back": "O **kernel**. Por isso o container é mais leve, e isola menos.", "tag": "Container e máquina virtual" },
-    { "id": "docker-m1-fc14", "front": "O que o `docker container prune` apaga?", "back": "Todos os containers **parados**, com as camadas de escrita deles. As imagens ficam.", "tag": "Comandos" }
+    { "id": "docker-m1-fc01", "front": "O que é uma **imagem** Docker?", "back": "Um pacote **só de leitura**, feito de camadas, com os arquivos e a configuração de que o programa precisa.", "tag": "Imagem e container", "week": 1 },
+    { "id": "docker-m1-fc02", "front": "O que é um **container**?", "back": "Um processo isolado, criado de uma imagem, com uma **camada de escrita** só dele.", "tag": "Imagem e container", "week": 1 },
+    { "id": "docker-m1-fc03", "front": "Você deu `exit` no container. O arquivo criado lá dentro se perdeu?", "back": "Não. O container só parou. Volte a ele com `docker start -ai`. Quem apaga é o `docker rm`, ou o `--rm` usado ao criar.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc04", "front": "Qual a diferença entre `docker run` e `docker start`?", "back": "- `run` cria um container **novo** e o liga.\n- `start` liga **de novo** um que já existe, com os arquivos dele.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc05", "front": "O que cada um faz: `docker stop`, `docker rm` e `docker rmi`?", "back": "- `stop` para o container.\n- `rm` apaga o container.\n- `rmi` apaga a **imagem**.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc06", "front": "O `docker ps` está vazio. Isso quer dizer que não existe nenhum container?", "back": "Não. Ele só mostra os que estão rodando. Para ver também os parados, use `docker ps -a`.", "tag": "Comandos", "week": 1 },
+    { "id": "docker-m1-fc07", "front": "Quando um container para sozinho?", "back": "Quando o **processo principal** dele termina. Por isso o `hello-world` escreve a mensagem e para.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc08", "front": "Para que serve o `-it` em `docker run -it ubuntu bash`?", "back": "Liga o seu teclado (`-i`) e um terminal (`-t`) ao container. Sem isso, o `bash` fecha na hora.", "tag": "Comandos", "week": 1 },
+    { "id": "docker-m1-fc09", "front": "Como abrir um terminal num container que **já está rodando**?", "back": "`docker exec -it nome bash`. Ele roda mais um processo dentro do mesmo container. O `run` criaria outro.", "tag": "Comandos", "week": 1 },
+    { "id": "docker-m1-fc10", "front": "Dez containers da mesma imagem ocupam dez vezes o tamanho dela?", "back": "Não. As camadas da imagem ficam no disco **uma vez só**. Cada container soma apenas o que escreveu.", "tag": "Camadas", "week": 1 },
+    { "id": "docker-m1-fc11", "front": "O que o `docker pause` guarda e o `docker stop` não?", "back": "Os **processos** e a memória deles, congelados. O `stop` encerra tudo e guarda só os arquivos.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc12", "front": "Qual a diferença entre `docker stop` e `docker kill`?", "back": "- `stop` pede para o programa encerrar, espera 10 segundos e só então o mata.\n- `kill` mata na hora.", "tag": "Ciclo de vida", "week": 1 },
+    { "id": "docker-m1-fc13", "front": "O que um container divide com a máquina onde roda, e uma máquina virtual não divide?", "back": "O **kernel**. Por isso o container é mais leve, e isola menos.", "tag": "Container e máquina virtual", "week": 1 },
+    { "id": "docker-m1-fc14", "front": "O que o `docker container prune` apaga?", "back": "Todos os containers **parados**, com as camadas de escrita deles. As imagens ficam.", "tag": "Comandos", "week": 1 },
+    { "id": "docker-m1-fc15", "front": "O que é um **Dockerfile**?", "back": "Um arquivo de texto com a **receita** da imagem: de onde ela parte, o que copia, o que instala e o que roda ao ligar.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc16", "front": "O que o `FROM` faz?", "back": "Escolhe a **imagem base**, de onde a sua começa. Exemplo: `FROM python:3.13-slim`.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc17", "front": "O que o `WORKDIR /app` faz?", "back": "Define a pasta de trabalho dentro da imagem, e a cria se faltar. O `COPY`, o `RUN` e o `CMD` seguintes partem dela.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc18", "front": "Em `COPY . .`, o que é cada ponto?", "back": "- O primeiro é a pasta do seu PC entregue ao build.\n- O segundo é a pasta de trabalho dentro da imagem.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc19", "front": "Qual a diferença entre `RUN` e `CMD`?", "back": "- `RUN` roda no **build**, e o resultado fica na imagem.\n- `CMD` roda quando o **container liga**.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc20", "front": "O que é cada parte de `docker build -t site:1.0 .`?", "back": "- `site` é o nome da imagem.\n- `1.0` é a versão, chamada de **tag**.\n- O ponto é a pasta que o build pode ler, o **contexto**.", "tag": "Build", "week": 2 },
+    { "id": "docker-m1-fc21", "front": "Quando um passo do Dockerfile sai do **cache**?", "back": "Quando ele não mudou, e nenhum dos anteriores mudou. No `COPY`, conta também o conteúdo dos arquivos.", "tag": "Build", "week": 2 },
+    { "id": "docker-m1-fc22", "front": "No Dockerfile, o que vai em cima e o que vai embaixo?", "back": "- Em cima, o que muda pouco: a base e as dependências.\n- Embaixo, o que muda sempre: o código.", "tag": "Build", "week": 2 },
+    { "id": "docker-m1-fc23", "front": "Para que serve o `.dockerignore`?", "back": "Lista o que **não** entra no build, como `.git`, `node_modules` e `.env`. O build fica leve, e a senha não vai para a imagem.", "tag": "Build", "week": 2 },
+    { "id": "docker-m1-fc24", "front": "Por que não pôr senha no `ENV` do Dockerfile?", "back": "O valor fica gravado na imagem. Quem a baixar lê com `docker inspect`.", "tag": "Dockerfile", "week": 2 },
+    { "id": "docker-m1-fc25", "front": "Sem volume, onde fica o que o container escreve?", "back": "Na **camada de escrita** dele. Ela some quando o container é apagado.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc26", "front": "O que é um **volume**?", "back": "Um lugar no disco, cuidado pelo Docker, que fica **fora** do container. Apagar o container não apaga o volume.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc27", "front": "O que é um **bind mount**?", "back": "Uma pasta do seu PC, escolhida por você, ligada a uma pasta do container. O que muda de um lado aparece do outro.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc28", "front": "Volume ou pasta do PC: qual usar em cada caso?", "back": "- **Volume** para dados, como os de um banco.\n- **Pasta do PC** para o código que você está editando.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc29", "front": "Em `-v A:B`, o que é cada lado?", "back": "- `A` é o que está **fora**: um volume ou uma pasta do PC.\n- `B` é a pasta **dentro** do container.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc30", "front": "Como saber se um `-v` usa uma pasta ou um volume?", "back": "Olhe o começo. Com `/`, `./` ou `~`, é uma pasta do PC. Só um nome, como `dados`, é um volume.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc31", "front": "A pasta do PC não existe. O que fazem o `-v` e o `--mount`?", "back": "- O `-v` cria uma pasta vazia, sem avisar.\n- O `--mount` para e mostra um erro.\n\nNo Windows, com caminho `C:/`, o Docker Desktop cria nos dois casos.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc32", "front": "Como listar e como apagar volumes?", "back": "- `docker volume ls` lista.\n- `docker volume rm nome` apaga, com os dados dentro. Não tem volta.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc33", "front": "O `docker rm` apaga o volume com nome que o container usava?", "back": "Não. Ele fica até um `docker volume rm`. Crie outro container ligado ao **mesmo** volume, e os dados aparecem.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc34", "front": "Como descobrir que volumes um container usa?", "back": "`docker inspect nome`, na parte `Mounts`. `Source` é o lado de fora, e `Destination`, o de dentro.", "tag": "Volumes", "week": 3 },
+    { "id": "docker-m1-fc35", "front": "Em `-p 9000:80`, de quem é cada porta?", "back": "- `9000` é do seu **PC**.\n- `80` é do **container**.", "tag": "Portas", "week": 4 },
+    { "id": "docker-m1-fc36", "front": "O que o `EXPOSE 8080` faz?", "back": "Só **anota** a porta que o programa usa. Quem abre para o PC é o `-p`, na hora do `run`.", "tag": "Portas", "week": 4 },
+    { "id": "docker-m1-fc37", "front": "Qual a diferença entre `-p` e `-P`?", "back": "- `-p 9000:80`: você escolhe as portas.\n- `-P`: o Docker liga cada porta do `EXPOSE` a uma porta livre do PC.", "tag": "Portas", "week": 4 },
+    { "id": "docker-m1-fc38", "front": "Dentro de um container, quem é o `localhost`?", "back": "O **próprio container**. Não é o seu PC nem outro container.", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc39", "front": "Que redes já vêm prontas no Docker?", "back": "- `bridge`: a padrão, usada se você não disser nada.\n- `host`: usa direto a rede da máquina.\n- `none`: sem rede.", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc40", "front": "Na rede padrão, um container acha o outro pelo nome?", "back": "Não, só pelo IP. O nome funciona numa rede **criada por você**.", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc41", "front": "Como criar a rede `loja` e ligar um container nela?", "back": "- `docker network create loja`\n- `docker run -d --network loja --name api minha-api`", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc42", "front": "Como pôr na rede `loja` um container que já está ligado?", "back": "`docker network connect loja api`. Não precisa recriar. Para tirar, use `disconnect`.", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc43", "front": "Por que não usar o IP de um container na configuração?", "back": "O IP é dado quando ele liga, e o próximo container pode receber outro. O **nome** continua igual.", "tag": "Redes", "week": 4 },
+    { "id": "docker-m1-fc44", "front": "Dois containers na mesma rede precisam do `-p` para conversar?", "back": "Não. O `-p` é só para quem chama de **fora** do Docker, como o navegador.", "tag": "Portas", "week": 4 },
+    { "id": "docker-m1-fc45", "front": "O que um `compose.yaml` descreve?", "back": "Os **serviços**, as **redes** e os **volumes** de um projeto. Um comando sobe tudo.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc46", "front": "No Compose, o que é um **serviço**?", "back": "A descrição de como rodar um container: imagem, portas, variáveis e volumes. O nome dele vira o endereço na rede.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc47", "front": "O que o `docker compose up -d` faz?", "back": "Cria o que falta e liga tudo. O `-d` deixa rodando no fundo e devolve o terminal.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc48", "front": "Qual a diferença entre `compose stop` e `compose down`?", "back": "- `stop` desliga os containers, e eles continuam lá.\n- `down` apaga os containers e a rede. Os volumes ficam.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc49", "front": "O que o `-v` muda em `docker compose down -v`?", "back": "Apaga também os **volumes** do projeto, com os dados. Pastas do seu PC ficam.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc50", "front": "Qual a diferença entre `image:` e `build:`?", "back": "- `image:` usa uma imagem pronta.\n- `build:` constrói a imagem com o seu Dockerfile.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc51", "front": "O que o `depends_on` garante, sozinho?", "back": "Só a **ordem** de ligar. Ele não espera o programa de dentro ficar pronto.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc52", "front": "Como fazer a API esperar o banco ficar **pronto**?", "back": "Dê ao banco um `healthcheck` e use, no `depends_on` da API, `condition: service_healthy`.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc53", "front": "O código mudou, e o `compose up` usou a imagem antiga. E agora?", "back": "`docker compose up -d --build`. Sem o `--build`, ele usa a imagem que já existe.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc54", "front": "Onde fica a senha num projeto com Compose no GitHub?", "back": "Num arquivo `.env`, listado no `.gitignore`. O `compose.yaml` só aponta para ele.", "tag": "Compose", "week": 5 },
+    { "id": "docker-m1-fc55", "front": "O que é um build em **várias etapas**?", "back": "Um Dockerfile com mais de um `FROM`. Uma etapa constrói, e a última leva só o resultado. Só a última vira a imagem.", "tag": "Imagem enxuta", "week": 6 },
+    { "id": "docker-m1-fc56", "front": "O que faz o `COPY --from=build`?", "back": "Copia um arquivo da **etapa** chamada `build`, e não do seu PC.", "tag": "Imagem enxuta", "week": 6 },
+    { "id": "docker-m1-fc57", "front": "Que cuidado ter com imagens `alpine`?", "back": "São pequenas, mas usam outra biblioteca básica, a `musl`. Alguns programas e pacotes prontos não funcionam nela: teste antes.", "tag": "Imagem enxuta", "week": 6 },
+    { "id": "docker-m1-fc58", "front": "Por que não usar a tag `latest` no `FROM`?", "back": "Ela aponta para outra versão com o tempo, e o mesmo Dockerfile passa a dar outra imagem. Fixe a versão.", "tag": "Imagem enxuta", "week": 6 },
+    { "id": "docker-m1-fc59", "front": "O que o `USER app` faz no Dockerfile?", "back": "Dali para baixo, e quando o container liga, tudo roda como `app`, e não como **root**. O usuário precisa ter sido criado antes.", "tag": "Segurança e saúde", "week": 6 },
+    { "id": "docker-m1-fc60", "front": "Onde pôr o `USER` no Dockerfile?", "back": "Depois de instalar e copiar, que pedem root, e antes do `CMD`.", "tag": "Segurança e saúde", "week": 6 },
+    { "id": "docker-m1-fc61", "front": "Para que serve o `--chown` em `COPY --chown=app:app . .`?", "back": "Entrega os arquivos copiados ao usuário `app`. Sem isso, eles são do root, e o programa pode não conseguir escrever.", "tag": "Segurança e saúde", "week": 6 },
+    { "id": "docker-m1-fc62", "front": "O que o `HEALTHCHECK` faz?", "back": "Roda um teste de tempo em tempo e marca o container como `healthy` ou `unhealthy`. Ele avisa, mas não religa.", "tag": "Segurança e saúde", "week": 6 },
+    { "id": "docker-m1-fc63", "front": "O que são `amd64` e `arm64`?", "back": "Tipos de **processador**. A imagem precisa ser feita para o tipo da máquina onde vai rodar: `--platform linux/amd64`.", "tag": "Imagem enxuta", "week": 6 },
+    { "id": "docker-m1-fc64", "front": "Que nome a imagem precisa ter para ir ao Docker Hub?", "back": "`usuario/imagem:versao`. Depois, `docker push` com esse mesmo nome.", "tag": "Imagem enxuta", "week": 6 }
   ]
 }

@@ -1,0 +1,1243 @@
+{
+  "title": "Kubernetes",
+  "questions": [
+    {
+      "id": "k8s-m1-q01",
+      "code": "K8S-101",
+      "category": "Conceitual",
+      "concept": "Plano de controle",
+      "interleaving": false,
+      "question": "Você pede um Pod com `kubectl apply`. Em que ordem o pedido passa pelas peças até o container ligar?",
+      "options": [
+        "kubelet → scheduler → API server → etcd",
+        "API server → etcd → scheduler → kubelet",
+        "scheduler → API server → kubelet → etcd",
+        "etcd → kubelet → API server → scheduler"
+      ],
+      "answerIndex": 1,
+      "explanation": "O **API server** recebe e confere o pedido, e o guarda no **etcd**. O **scheduler** vê um Pod sem máquina e escolhe uma. O **kubelet** dessa máquina percebe e manda ligar o container. Entre um passo e outro, todos falam com o API server.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q02",
+      "code": "K8S-102",
+      "category": "Aplicacao",
+      "concept": "Plano de controle",
+      "interleaving": false,
+      "question": "O que esta tela diz sobre o Pod?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl get pods -o wide\nNAME   READY   STATUS    AGE   NODE\nloja   0/1     Pending   3m    <none>"
+      },
+      "options": [
+        "O container ligou e travou logo depois.",
+        "O Pod foi apagado por outra pessoa.",
+        "A imagem do container não foi achada.",
+        "O Pod ainda não foi para nenhum nó."
+      ],
+      "answerIndex": 3,
+      "explanation": "A coluna `NODE` está vazia: o **scheduler** ainda não achou um nó que sirva, talvez por falta de memória. O `kubectl describe pod` conta o motivo no fim da saída. Nos outros casos, o Pod já teria um nó ou nem estaria na lista.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q03",
+      "code": "K8S-103",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Nó",
+      "interleaving": false,
+      "question": "Marque o que roda em **cada** nó de trabalho:",
+      "options": [
+        "O kubelet",
+        "O etcd",
+        "O runtime",
+        "O scheduler"
+      ],
+      "answerIndices": [0, 2],
+      "explanation": "Cada nó precisa de quem receba as ordens, o **kubelet**, e do **runtime**, o programa que liga os containers, como o containerd. Muitas vezes há ainda o kube-proxy, que cuida da rede. O etcd e o scheduler ficam no plano de controle.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q04",
+      "code": "K8S-104",
+      "category": "Interleaving",
+      "concept": "Cluster local",
+      "interleaving": true,
+      "question": "Você cria um cluster com o kind e roda `docker ps`. Aparece um container chamado `kind-control-plane`. O que ele é?",
+      "options": [
+        "Um nó do cluster, feito de um container.",
+        "Um Pod do cluster, com o seu programa.",
+        "Uma imagem do cluster, pronta para usar.",
+        "Um volume do cluster, com os dados dele."
+      ],
+      "answerIndex": 0,
+      "explanation": "O kind usa containers do Docker no lugar de máquinas. Dentro desse container rodam o kubelet e o plano de controle, e os Pods ficam lá dentro também. Por isso o seu programa não aparece no `docker ps`.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q05",
+      "code": "K8S-105",
+      "category": "Interleaving",
+      "concept": "Estado Desejado e Reconciliacao",
+      "interleaving": true,
+      "question": "Seu programa roda com o Compose em um servidor, e também num cluster com três nós. Um servidor de cada lado queima. O que acontece?",
+      "options": [
+        "Os dois voltam sozinhos em outra máquina, sem ajuda.",
+        "O Compose muda de máquina, e o cluster fica esperando.",
+        "O Compose para, e o cluster recria os Pods em outro nó.",
+        "Os dois param até alguém trocar o servidor queimado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O Compose cuida de **uma** máquina. Se ela some, some tudo. O cluster percebe que faltam Pods e cria outros nos nós que sobraram, desde que caibam. Isso leva alguns minutos e não salva o que estava só dentro do Pod.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q06",
+      "code": "K8S-106",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Plano de controle",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Perder o etcd sem ter uma cópia de segurança pode significar perder o cluster.",
+        "second": "O etcd guarda o estado do cluster inteiro, e as outras peças dependem dele."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O etcd é a memória do cluster: que Pods existem, quantas cópias você pediu, em que nó está cada um. As outras peças leem e gravam lá, sempre por meio do API server.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q07",
+      "code": "K8S-107",
+      "category": "Aplicacao",
+      "concept": "Estado Desejado e Reconciliacao",
+      "interleaving": false,
+      "question": "Você pediu três cópias do programa. Uma delas para, e em segundos há três de novo. Quem percebeu a falta?",
+      "options": [
+        "O kubectl, que repete o seu último pedido.",
+        "O etcd, que liga as cópias que faltam.",
+        "O scheduler, que conta as cópias por nó.",
+        "O controller manager, que compara tudo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O **controller manager** roda laços que comparam o desejado com o real: pedidas três, há duas, crie uma. Só então o scheduler escolhe o nó. O etcd só guarda, e o kubectl nem precisa estar aberto.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q08",
+      "code": "K8S-108",
+      "category": "Aplicacao",
+      "concept": "kubectl",
+      "interleaving": false,
+      "question": "Você publicou um programa num cluster na nuvem, usando o `kubectl` do seu PC. Se você desligar o PC, o que acontece com o programa?",
+      "options": [
+        "Continua, mas só até o próximo `kubectl apply`.",
+        "Continua: o `kubectl` só enviou o pedido.",
+        "Para: o `kubectl` mantém os Pods ligados.",
+        "Para em alguns minutos, por falta de contato."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `kubectl` é só um cliente, como o navegador para um site. Ele entrega o pedido ao API server, e quem cuida do programa é o cluster. O arquivo de configuração no seu PC diz a que cluster ele se conecta.",
+      "week": 1
+    },
+    {
+      "id": "k8s-m1-q09",
+      "code": "K8S-109",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Pod",
+      "interleaving": false,
+      "question": "Marque o que dois containers do **mesmo Pod** podem dividir:",
+      "options": [
+        "A mesma imagem",
+        "O endereço de IP",
+        "O comando inicial",
+        "Os volumes do Pod"
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "O Pod dá aos dois o **mesmo IP**, e por isso eles conversam por `localhost`. Os **volumes** são do Pod, e os dois podem ligar o mesmo. A imagem e o comando são de cada container.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q10",
+      "code": "K8S-110",
+      "category": "Aplicacao",
+      "concept": "Pod",
+      "interleaving": false,
+      "question": "Você criou um Pod solto, com um arquivo `kind: Pod`. Alguém o apaga sem querer. O que acontece?",
+      "options": [
+        "O kubelet liga o mesmo Pod de novo.",
+        "O scheduler cria outro em outro nó.",
+        "Nada volta: ninguém cuida desse Pod.",
+        "O etcd devolve o Pod em alguns minutos."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem repõe um Pod é um controlador, como o ReplicaSet. Um Pod solto não tem nenhum, então some de vez. Por isso, no dia a dia, você cria um **Deployment**, e ele cuida dos Pods.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q11",
+      "code": "K8S-111",
+      "category": "Aplicacao",
+      "concept": "ReplicaSet",
+      "interleaving": false,
+      "question": "Um **ReplicaSet** sozinho mantém 3 Pods na `v1`. Você muda a imagem para `v2` no arquivo e aplica. O que está no ar?",
+      "options": [
+        "A `v1`, até alguém apagar os Pods.",
+        "A `v2`, trocada um Pod por vez.",
+        "A `v2`, depois de tudo sair do ar.",
+        "As duas, metade dos Pods em cada."
+      ],
+      "answerIndex": 0,
+      "explanation": "O ReplicaSet só conta: pediram 3, há 3, está bom. O molde novo vale para os **próximos** Pods. Trocar os que já existem, aos poucos, é trabalho do **Deployment**.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q12",
+      "code": "K8S-112",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Deployment",
+      "interleaving": false,
+      "question": "Marque o que faz o Deployment trocar os Pods por novos:",
+      "options": [
+        "Pedir mais duas cópias",
+        "Trocar a versão da imagem",
+        "Aplicar de novo o mesmo arquivo",
+        "Mudar uma variável do container"
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "A troca começa quando muda o **molde do Pod**, a parte `template` do arquivo: imagem, variáveis, etiquetas. Pedir mais cópias só aumenta a conta, sem mexer nas que existem.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q13",
+      "code": "K8S-113",
+      "category": "Aplicacao",
+      "concept": "Deployment",
+      "interleaving": false,
+      "question": "Você trocou a versão da loja. Para que serve a linha cheia de zeros?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl get replicaset\nNAME              DESIRED   CURRENT   READY   AGE\nloja-5d9c7b8f6d   3         3         3       2m\nloja-7f6b9c4d58   0         0         0       9d"
+      },
+      "options": [
+        "Para receber os Pods da próxima versão.",
+        "Para guardar os dados da versão antiga.",
+        "Para contar os Pods que deram problema.",
+        "Para voltar depressa à versão antiga."
+      ],
+      "answerIndex": 3,
+      "explanation": "É o ReplicaSet da versão **anterior**, com zero cópias. Se a nova der problema, `kubectl rollout undo` só aumenta a conta dele e zera a do outro. Ele guarda o molde do Pod, e não os dados.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q14",
+      "code": "K8S-114",
+      "category": "Aplicacao",
+      "concept": "Deployment",
+      "interleaving": false,
+      "question": "Um Deployment tem 10 cópias e usa os valores padrão: `maxSurge` e `maxUnavailable` de 25%. Durante a troca, quantos Pods prontos existem, no mínimo?",
+      "options": [
+        "7 Pods",
+        "8 Pods",
+        "5 Pods",
+        "10 Pods"
+      ],
+      "answerIndex": 1,
+      "explanation": "25% de 10 é 2,5. O `maxUnavailable` arredonda **para baixo**: no máximo 2 fora, então 8 prontos. O `maxSurge` arredonda **para cima**: até 3 a mais, então 13 no total.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q15",
+      "code": "K8S-115",
+      "category": "Interleaving",
+      "concept": "Imagem vs Container",
+      "interleaving": true,
+      "question": "No Docker, `docker start` traz de volta um container parado, com os arquivos dele. Quando o Deployment repõe um Pod apagado, os arquivos criados lá dentro voltam?",
+      "options": [
+        "Sim: o nó guarda os arquivos.",
+        "Sim, mas só no mesmo nó de antes.",
+        "Não: o Pod é novo, feito da imagem.",
+        "Não, porque o etcd apaga os arquivos."
+      ],
+      "answerIndex": 2,
+      "explanation": "O Deployment não liga o Pod antigo: ele cria **outro**, com outro nome, a partir da imagem. É como `docker rm` seguido de `docker run`. O que precisa ficar vai para um volume, assunto da semana 6.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q16",
+      "code": "K8S-116",
+      "category": "Interleaving",
+      "concept": "Tag da imagem",
+      "interleaving": true,
+      "question": "Seu Deployment usa `loja:latest`. Você envia uma imagem nova com essa mesma etiqueta e roda `kubectl apply` com o arquivo igual. O que acontece com os Pods?",
+      "options": [
+        "Nada: o arquivo não mudou.",
+        "Todos trocam de uma só vez.",
+        "Eles trocam um a um, com calma.",
+        "Eles param e pedem a versão."
+      ],
+      "answerIndex": 0,
+      "explanation": "O cluster compara o pedido com o que já tem, e o texto é o mesmo. Com uma versão nova escrita, como `loja:1.4.1`, o molde muda e a troca começa. É mais um motivo para fugir da `latest`.",
+      "week": 2
+    },
+    {
+      "id": "k8s-m1-q17",
+      "code": "K8S-117",
+      "category": "Conceitual",
+      "concept": "Service",
+      "interleaving": false,
+      "question": "Por que um programa não deve guardar o IP de um Pod?",
+      "options": [
+        "O IP é o mesmo para todos os Pods.",
+        "O IP muda quando o Pod é recriado.",
+        "O IP só funciona dentro daquele Pod.",
+        "O IP fica escondido por segurança."
+      ],
+      "answerIndex": 1,
+      "explanation": "Pods nascem e somem o tempo todo, e cada um ganha um IP novo. O **Service** fica na frente, com um nome e um IP que não mudam, e sabe quais Pods existem agora.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q18",
+      "code": "K8S-118",
+      "category": "Aplicacao",
+      "concept": "Seletor",
+      "interleaving": false,
+      "question": "O Service existe, os Pods estão ligados, e a loja não responde. Qual é a causa?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl get service -o wide\nNAME   TYPE        PORT(S)   SELECTOR\nloja   ClusterIP   80/TCP    app=loja\n\n$ kubectl get pods --show-labels\nNAME       READY   STATUS    LABELS\nloja-x2k   1/1     Running   app=lojinha\nloja-9pq   1/1     Running   app=lojinha"
+      },
+      "options": [
+        "A porta 80 já está em uso no nó.",
+        "O Pod ainda não terminou de ligar.",
+        "O tipo do Service está errado.",
+        "O seletor não bate com a etiqueta."
+      ],
+      "answerIndex": 3,
+      "explanation": "O Service procura Pods com `app=loja`, e os Pods têm `app=lojinha`. Ele não acha nenhum. Não aparece erro nenhum: só a lista de destinos dele fica vazia.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q19",
+      "code": "K8S-119",
+      "category": "Aplicacao",
+      "concept": "Service",
+      "interleaving": false,
+      "question": "Só a API, que está dentro do cluster, usa o banco de dados. Que Service serve para o banco?",
+      "options": [
+        "Um Service do tipo ClusterIP",
+        "Um Service do tipo NodePort",
+        "Um Service do tipo LoadBalancer",
+        "Um Service do tipo ExternalName"
+      ],
+      "answerIndex": 0,
+      "explanation": "O **ClusterIP** só atende quem está dentro do cluster, e é o tipo padrão. Os outros abrem o banco para fora ou apontam para outro endereço. É a mesma ideia de não abrir a porta do banco no Docker.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q20",
+      "code": "K8S-120",
+      "category": "Aplicacao",
+      "concept": "Service",
+      "interleaving": false,
+      "question": "O programa escuta na porta 8000. Outro Pod quer falar com ele. Que endereço ele usa?",
+      "visual": {
+        "type": "code",
+        "title": "service.yaml",
+        "code": "kind: Service\nmetadata:\n  name: loja\nspec:\n  selector:\n    app: loja\n  ports:\n    - port: 80\n      targetPort: 8000"
+      },
+      "options": [
+        "O Service `loja`, na porta 8000",
+        "O `localhost`, na porta 8000",
+        "O Service `loja`, na porta 80",
+        "O `localhost`, na porta 80"
+      ],
+      "answerIndex": 2,
+      "explanation": "`port` é a porta do **Service**, a que os outros usam. `targetPort` é a do **container**, e só o Service precisa saber dela. No `localhost`, o Pod falaria consigo mesmo.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q21",
+      "code": "K8S-121",
+      "category": "Aplicacao",
+      "concept": "Ingress",
+      "interleaving": false,
+      "question": "Você criou um Ingress com as regras certas num cluster novo, e nada responde. O que costuma faltar?",
+      "options": [
+        "Um nó só para guardar as regras.",
+        "Um programa que leia as regras.",
+        "Uma cópia das regras em cada Pod.",
+        "Um Service sem nenhum seletor."
+      ],
+      "answerIndex": 1,
+      "explanation": "O Ingress é só o papel com as regras. Quem lê e encaminha os pedidos é o **controlador**, um programa que você instala. Com a Gateway API é igual: ela também precisa de um.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q22",
+      "code": "K8S-122",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Gateway API",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre a entrada do cluster hoje:",
+      "options": [
+        "O Ingress foi apagado do Kubernetes",
+        "O Ingress não ganha mais funções",
+        "A Gateway API dispensa o Service",
+        "O Ingress NGINX parou de ser corrigido"
+      ],
+      "answerIndices": [1, 3],
+      "explanation": "O **Ingress** continua funcionando, mas está congelado: o que é novo vai para a **Gateway API**. Já o **Ingress NGINX**, um controlador muito usado, foi aposentado em março de 2026 e não recebe mais correções.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q23",
+      "code": "K8S-123",
+      "category": "Interleaving",
+      "concept": "Rede do container",
+      "interleaving": true,
+      "question": "Numa rede criada no Docker, um container acha o outro pelo nome. No cluster, que nome a API usa para achar o banco?",
+      "options": [
+        "O nome do Pod, que é sorteado",
+        "O nome do nó, que é a máquina",
+        "O nome da imagem, com a versão",
+        "O nome do Service, que não muda"
+      ],
+      "answerIndex": 3,
+      "explanation": "O cluster tem um DNS próprio: todo Service vira um nome, como `banco`. O nome do Pod não serve, porque muda a cada troca. No Docker o nome era do container; aqui ele é de quem fica **na frente** deles.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q24",
+      "code": "K8S-124",
+      "category": "Interleaving",
+      "concept": "Deployment",
+      "interleaving": true,
+      "question": "O Deployment troca os Pods da `v1` pelos da `v2`, e ninguém mexe no Service. Por que o site continua no ar?",
+      "options": [
+        "Os Pods novos têm a mesma etiqueta.",
+        "Os Pods novos usam os mesmos IPs.",
+        "O Service guarda uma cópia do site.",
+        "O Service espera a troca terminar."
+      ],
+      "answerIndex": 0,
+      "explanation": "O Service não conhece Pods pelo nome nem pelo IP: ele procura a **etiqueta**. Conforme os novos ficam prontos, entram na lista, e os antigos saem. No meio da troca, as duas versões podem responder.",
+      "week": 3
+    },
+    {
+      "id": "k8s-m1-q25",
+      "code": "K8S-125",
+      "category": "Conceitual",
+      "concept": "ConfigMap",
+      "interleaving": false,
+      "question": "Qual é a maior vantagem de deixar a configuração **fora** da imagem?",
+      "options": [
+        "A imagem fica protegida por uma senha.",
+        "O programa liga bem mais depressa.",
+        "A mesma imagem serve a todo ambiente.",
+        "O cluster gasta menos memória no nó."
+      ],
+      "answerIndex": 2,
+      "explanation": "A imagem que passou nos testes é a mesma que vai para produção. Só mudam os valores de fora, como o endereço do banco. Com tudo dentro, você teria uma imagem para cada ambiente.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q26",
+      "code": "K8S-126",
+      "category": "Aplicacao",
+      "concept": "ConfigMap",
+      "interleaving": false,
+      "question": "O Pod recebe o ConfigMap como **variável de ambiente**. Você muda o valor, e o programa continua com o antigo. O que fazer?",
+      "options": [
+        "Esperar uns dois minutos, e só.",
+        "Reiniciar o nó em que o Pod está.",
+        "Construir de novo a imagem dele.",
+        "Pedir Pods novos ao Deployment."
+      ],
+      "answerIndex": 3,
+      "explanation": "A variável é lida **uma vez**, quando o container liga. O `kubectl rollout restart deployment/loja` cria Pods novos, já com o valor novo, sem tirar o programa do ar.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q27",
+      "code": "K8S-127",
+      "category": "Aplicacao",
+      "concept": "ConfigMap",
+      "interleaving": false,
+      "question": "Agora o ConfigMap está ligado como **volume**, e você muda o valor. O que acontece dentro do Pod?",
+      "options": [
+        "O arquivo muda sozinho, em até dois minutos.",
+        "O arquivo fica igual, até o Pod ser trocado.",
+        "O arquivo some, e o programa dá um erro.",
+        "O arquivo muda na hora, e o Pod reinicia."
+      ],
+      "answerIndex": 0,
+      "explanation": "O kubelet confere de tempos em tempos e atualiza o arquivo. Isso não reinicia nada: o programa só vê a mudança se **ler o arquivo de novo**. Ligado com `subPath`, nem o arquivo muda.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q28",
+      "code": "K8S-128",
+      "category": "Aplicacao",
+      "concept": "Secret",
+      "interleaving": false,
+      "question": "Um colega abre este arquivo. Ele consegue saber a senha?",
+      "visual": {
+        "type": "code",
+        "title": "secret.yaml",
+        "code": "kind: Secret\nmetadata:\n  name: banco\ndata:\n  senha: c2VncmVkbw=="
+      },
+      "options": [
+        "Não: só o cluster tem a chave para ler.",
+        "Sim: base64 é só outro jeito de escrever.",
+        "Não: base64 mistura a senha sem volta.",
+        "Sim, mas só se for dono do cluster."
+      ],
+      "answerIndex": 1,
+      "explanation": "Base64 não tem chave: qualquer um desfaz com um comando, e aqui sai `segredo`. O Secret ajuda porque dá para controlar **quem pode ler** e ligar a criptografia no etcd, mas isso não vem pronto.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q29",
+      "code": "K8S-129",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Secret",
+      "interleaving": false,
+      "question": "Marque o que deve ir para um **Secret**, e não para um ConfigMap:",
+      "options": [
+        "O nível do log",
+        "A senha do banco",
+        "A chave de uma API",
+        "O endereço do site"
+      ],
+      "answerIndices": [1, 2],
+      "explanation": "A pergunta é: se isso vazar, dá problema? Senha e chave, sim. O nível do log e o endereço do site podem ficar num ConfigMap, que qualquer pessoa com acesso consegue ler.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q30",
+      "code": "K8S-130",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "ConfigMap",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "O ConfigMap é um bom lugar para a senha do banco, desde que só a equipe use o cluster.",
+        "second": "O ConfigMap guarda os valores em texto puro."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: senha não vai para ConfigMap, mesmo que hoje só a equipe entre. A II é verdadeira, e é ela que mostra o problema: o valor fica escrito como está, e quem alcança a API lê.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q31",
+      "code": "K8S-131",
+      "category": "Interleaving",
+      "concept": "Docker Compose",
+      "interleaving": true,
+      "question": "No Compose, a senha ficava no `.env`, fora do Git. Agora ela está num `secret.yaml`, em base64. Esse arquivo pode ir para o GitHub?",
+      "options": [
+        "Sim, porque o nome dele é Secret.",
+        "Sim, desde que a senha seja longa.",
+        "Não: quem abrir o arquivo lê a senha.",
+        "Não, porque o GitHub recusa o arquivo."
+      ],
+      "answerIndex": 2,
+      "explanation": "Vale a mesma regra do `.env`: o segredo não entra no repositório. Dá para criar o Secret com um comando, ou guardar no Git só uma versão **criptografada**, com ferramentas como o Sealed Secrets.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q32",
+      "code": "K8S-132",
+      "category": "Interleaving",
+      "concept": "Deployment",
+      "interleaving": true,
+      "question": "O Kustomize põe no nome do ConfigMap um código que depende do conteúdo, como `loja-7g2k`. Por que, assim, mudar um valor troca os Pods sozinho?",
+      "options": [
+        "O nome novo muda o molde do Pod.",
+        "O kubelet reinicia todos os nós.",
+        "O etcd avisa cada Pod da mudança.",
+        "O ConfigMap apaga os Pods antigos."
+      ],
+      "answerIndex": 0,
+      "explanation": "Mudou o conteúdo, mudou o nome. O Deployment aponta para esse nome, então o **molde** dele muda, e isso é o que começa uma troca, como você viu na semana 2.",
+      "week": 4
+    },
+    {
+      "id": "k8s-m1-q33",
+      "code": "K8S-133",
+      "category": "Conceitual",
+      "concept": "Sondas",
+      "interleaving": false,
+      "question": "A sonda `readiness` de um Pod começa a falhar. O que o cluster faz?",
+      "options": [
+        "Reinicia o container desse Pod.",
+        "Apaga o Pod e cria outro no lugar.",
+        "Muda o Pod para um nó mais livre.",
+        "Para de mandar pedidos para ele."
+      ],
+      "answerIndex": 3,
+      "explanation": "A **readiness** pergunta se ele está pronto para atender. Se não, o Pod sai da lista do Service e fica ligado, esperando melhorar. Quem reinicia o container é a **liveness**.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q34",
+      "code": "K8S-134",
+      "category": "Aplicacao",
+      "concept": "Sondas",
+      "interleaving": false,
+      "question": "O programa leva 60 segundos para ligar. A `liveness` começa aos 10 segundos, testa a cada 10 e desiste na terceira falha. O que acontece?",
+      "options": [
+        "Ele liga normalmente, só que mais tarde.",
+        "Ele é reiniciado antes de ficar pronto.",
+        "Ele recebe pedidos antes da hora certa.",
+        "Ele fica parado, sem nenhum reinício."
+      ],
+      "answerIndex": 1,
+      "explanation": "Falha aos 10, 20 e 30 segundos, e o container é reiniciado antes dos 60. Isso se repete para sempre. A **startup** resolve: enquanto ela não passa, as outras duas esperam.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q35",
+      "code": "K8S-135",
+      "category": "Conceitual",
+      "concept": "Limites",
+      "interleaving": false,
+      "question": "O que acontece com um container que passa do limite de memória? E do de CPU?",
+      "options": [
+        "Memória: ele é morto. CPU: fica mais lento.",
+        "Memória: fica mais lento. CPU: ele é morto.",
+        "Nos dois casos, ele é morto pelo sistema.",
+        "Nos dois casos, ele só fica mais lento."
+      ],
+      "answerIndex": 0,
+      "explanation": "CPU dá para esperar: o container recebe menos tempo e fica lento. Memória não: se passou do limite, o sistema mata o processo, e o motivo aparece como `OOMKilled`.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q36",
+      "code": "K8S-136",
+      "category": "Aplicacao",
+      "concept": "Limites",
+      "interleaving": false,
+      "question": "Um Pod pede `requests` de 2 GB de memória, mas costuma usar 200 MB. Nenhum nó tem 2 GB sem dono. O que acontece?",
+      "options": [
+        "Liga, porque o uso real é pequeno.",
+        "Liga, mas com o limite de 200 MB.",
+        "Fica esperando: o pedido não cabe.",
+        "Desliga outro Pod para abrir espaço."
+      ],
+      "answerIndex": 2,
+      "explanation": "O scheduler soma o que foi **pedido**, e não o que está em uso. Sem um nó com 2 GB livres nessa conta, o Pod fica em `Pending`. Pedir demais deixa máquina parada; pedir de menos aperta os vizinhos.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q37",
+      "code": "K8S-137",
+      "category": "Aplicacao",
+      "concept": "Sondas",
+      "interleaving": false,
+      "question": "O programa está bom, e mesmo assim o Pod reinicia sem parar. Qual é a causa?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl logs loja-x2k\nLoja ligada na porta 8000\nGET /saudee 404\n\n$ kubectl describe pod loja-x2k\n...\nLiveness probe failed: HTTP probe failed with statuscode: 404\nContainer loja failed liveness probe, will be restarted"
+      },
+      "options": [
+        "A memória do container acabou.",
+        "O caminho da sonda está errado.",
+        "A imagem do programa não existe.",
+        "O programa trava depois de ligar."
+      ],
+      "answerIndex": 1,
+      "explanation": "O log mostra o programa ligado e atendendo. A sonda pede `/saudee`, recebe 404 e conclui que ele está doente. Sonda mal escrita derruba programa saudável: teste o endereço antes.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q38",
+      "code": "K8S-138",
+      "category": "Aplicacao",
+      "concept": "Sondas",
+      "interleaving": false,
+      "question": "A `liveness` da API também testa o banco. O banco fica fora por dois minutos. O que acontece com as 5 cópias da API?",
+      "options": [
+        "Nada: a sonda só olha para a API.",
+        "Uma só reinicia, para testar o banco.",
+        "As cinco esperam, sem reiniciar nada.",
+        "As cinco reiniciam, e sem ajudar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Reiniciar a API não conserta o banco, e quando ele voltar as cinco ainda estarão ligando. A liveness deve olhar só o **próprio** programa. A dependência fica para a readiness, se fizer sentido.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q39",
+      "code": "K8S-139",
+      "category": "Interleaving",
+      "concept": "Docker Compose",
+      "interleaving": true,
+      "question": "No Compose, `condition: service_healthy` fazia o programa esperar o banco ficar pronto. No cluster, o que mais se parece com isso?",
+      "options": [
+        "A `readiness`, que solta os pedidos.",
+        "A `liveness`, que reinicia o banco.",
+        "O `limits`, que segura a memória.",
+        "O `requests`, que reserva a máquina."
+      ],
+      "answerIndex": 0,
+      "explanation": "Nos dois casos a ideia é que **ligado não é pronto**. A diferença: o Compose segura a partida de quem depende, e o cluster liga tudo e só segura os **pedidos**. Por isso o programa deve tentar o banco de novo.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q40",
+      "code": "K8S-140",
+      "category": "Interleaving",
+      "concept": "Processos e Sinais",
+      "interleaving": true,
+      "question": "O programa entrou num laço sem fim e não responde, mas o `ps` ainda mostra o processo. Sem sondas, por que o cluster não faz nada?",
+      "options": [
+        "Ele espera você apagar o nó.",
+        "Ele só olha os Pods a cada hora.",
+        "Para ele, o processo está vivo.",
+        "Para ele, o Pod já foi desligado."
+      ],
+      "answerIndex": 2,
+      "explanation": "Sem sonda, o kubelet só sabe se o processo principal **existe**. Se ele terminasse, haveria um reinício. Travado, ele parece bem. A liveness serve para fazer a pergunta que o `ps` não faz.",
+      "week": 5
+    },
+    {
+      "id": "k8s-m1-q41",
+      "code": "K8S-141",
+      "category": "Aplicacao",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "O banco grava dentro do container, sem volume. Alguém apaga o Pod, e o Deployment cria outro. O que o banco novo tem?",
+      "options": [
+        "Os mesmos dados do banco antigo.",
+        "Só os dados gravados na última hora.",
+        "Os dados antigos, só para leitura.",
+        "Nada: ele começa vazio outra vez."
+      ],
+      "answerIndex": 3,
+      "explanation": "O que foi escrito no container some com ele. O Pod novo nasce da imagem, que não tem os seus dados. Para eles ficarem, o banco precisa gravar num **volume** que vive fora do Pod.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q42",
+      "code": "K8S-142",
+      "category": "Conceitual",
+      "concept": "PersistentVolume",
+      "interleaving": false,
+      "question": "Qual é a diferença entre **PersistentVolume** e **PersistentVolumeClaim**?",
+      "options": [
+        "O primeiro é do Pod, o segundo é do nó.",
+        "O primeiro é o disco, o segundo é o pedido.",
+        "O primeiro é o pedido, o segundo é o disco.",
+        "O primeiro é o teste, o segundo é o real."
+      ],
+      "answerIndex": 1,
+      "explanation": "O **PV** é o espaço de verdade. O **PVC** é o pedido: quero 1 GB, com leitura e escrita. O cluster junta os dois, e o Pod só cita o **pedido**, sem saber onde está o disco.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q43",
+      "code": "K8S-143",
+      "category": "Aplicacao",
+      "concept": "PersistentVolumeClaim",
+      "interleaving": false,
+      "question": "Este PVC está parado, e o Pod do banco também. Qual é a causa?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl get pvc\nNAME          STATUS    VOLUME   CAPACITY   STORAGECLASS\ndados-banco   Pending                       rapido\n\n$ kubectl get storageclass\nNAME                 PROVISIONER\nstandard (default)   rancher.io/local-path"
+      },
+      "options": [
+        "Não há disco que sirva nem quem crie um.",
+        "O banco já encheu o disco que ele recebeu.",
+        "O Pod está desligado, e o disco se soltou.",
+        "O nome do disco está errado dentro do Pod."
+      ],
+      "answerIndex": 0,
+      "explanation": "`Pending` é um pedido sem resposta. O PVC cita a classe `rapido`, e ela não existe neste cluster. Sem um PV pronto que sirva, ele espera para sempre, e o Pod espera por ele.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q44",
+      "code": "K8S-144",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "Marque quando os arquivos de um `emptyDir` continuam lá:",
+      "options": [
+        "Um container do Pod reinicia",
+        "O Pod é apagado e outro nasce",
+        "Outro container do Pod os lê",
+        "O Pod muda para um outro nó"
+      ],
+      "answerIndices": [0, 2],
+      "explanation": "O `emptyDir` nasce e some **com o Pod**. Enquanto o Pod existe, ele aguenta o reinício de um container e serve para dois containers trocarem arquivos. Serve para rascunho, não para banco.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q45",
+      "code": "K8S-145",
+      "category": "Aplicacao",
+      "concept": "Volumes",
+      "interleaving": false,
+      "question": "O PVC do banco é `ReadWriteOnce`. Você pede 3 cópias num Deployment, e elas caem em 3 nós. O que acontece?",
+      "options": [
+        "As três dividem o mesmo disco, sem problema.",
+        "Cada uma recebe um disco novo, já copiado.",
+        "Só as do mesmo nó conseguem usar o disco.",
+        "As três ligam, mas só uma consegue gravar."
+      ],
+      "answerIndex": 2,
+      "explanation": "`ReadWriteOnce` quer dizer um **nó** por vez. As cópias dos outros nós ficam esperando. E dividir a mesma pasta entre bancos estraga os dados: para isso existe o **StatefulSet**.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q46",
+      "code": "K8S-146",
+      "category": "Aplicacao",
+      "concept": "StatefulSet",
+      "interleaving": false,
+      "question": "Num **StatefulSet**, o Pod `banco-1` caiu. Como volta?",
+      "options": [
+        "Com outro nome e o disco de antes.",
+        "Com o mesmo nome e o mesmo disco.",
+        "Com o mesmo nome e um disco vazio.",
+        "Com outro nome e com disco vazio."
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada Pod tem um número fixo e um PVC só dele. O substituto volta como `banco-1` e reencontra os seus dados. No Deployment, as cópias são iguais e o nome é sorteado.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q47",
+      "code": "K8S-147",
+      "category": "Interleaving",
+      "concept": "Volumes",
+      "interleaving": true,
+      "question": "No Docker, `docker compose down` guarda os volumes, e `down -v` apaga. No cluster, qual destes comandos se parece com o `-v`?",
+      "options": [
+        "Apagar o PVC do banco",
+        "Apagar o Pod do banco",
+        "Reiniciar o Deployment",
+        "Diminuir para zero cópias"
+      ],
+      "answerIndex": 0,
+      "explanation": "O Pod, o Deployment e o número de cópias mexem no programa, e o disco fica. O **PVC** é o dono do disco: em muitos clusters, apagar o pedido apaga os dados junto. A coluna `RECLAIM POLICY` do disco diz o que vai acontecer.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q48",
+      "code": "K8S-148",
+      "category": "Interleaving",
+      "concept": "Sondas",
+      "interleaving": true,
+      "question": "O banco volta com os dados no volume, mas leva 40 segundos para conferir tudo. Que sonda evita que ele receba pedidos antes disso?",
+      "options": [
+        "A liveness, com um teste a cada segundo.",
+        "Nenhuma: o volume segura os pedidos.",
+        "Nenhuma: o PVC só libera no fim.",
+        "A readiness, que só passa no fim."
+      ],
+      "answerIndex": 3,
+      "explanation": "O volume guarda os dados, e só isso. Quem diz \"já posso atender\" é a **readiness**, da semana 5. Uma liveness apressada faria o contrário: reiniciaria o banco no meio da conferência.",
+      "week": 6
+    },
+    {
+      "id": "k8s-m1-q49",
+      "code": "K8S-149",
+      "category": "Conceitual",
+      "concept": "CrashLoopBackOff",
+      "interleaving": false,
+      "question": "Em qual destes casos o seu programa **chegou a rodar**?",
+      "options": [
+        "`ImagePullBackOff`",
+        "`CrashLoopBackOff`",
+        "`Pending`, sem nó livre",
+        "`ErrImagePull`"
+      ],
+      "answerIndex": 1,
+      "explanation": "No `CrashLoopBackOff`, a imagem foi baixada, o container ligou e o processo terminou logo depois, várias vezes. Nos outros, ainda não havia container, então não há log do programa para ler.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q50",
+      "code": "K8S-150",
+      "category": "Aplicacao",
+      "concept": "Diagnóstico",
+      "interleaving": false,
+      "question": "O Pod está em `ImagePullBackOff`. Onde a causa aparece?",
+      "options": [
+        "No log do programa: `kubectl logs`",
+        "Na lista de nós: `kubectl get nodes`",
+        "Na conta de memória: `kubectl top`",
+        "Nos eventos: `kubectl describe pod`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O programa não ligou, então o log está vazio. Os **eventos**, no fim do `describe`, trazem a mensagem do registro: versão que não existe, nome errado ou falta de permissão.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q51",
+      "code": "K8S-151",
+      "category": "Aplicacao",
+      "concept": "Diagnóstico",
+      "interleaving": false,
+      "question": "O Pod está em `CrashLoopBackOff`, com 6 reinícios. `kubectl logs` mostra só \"Ligando...\". Como ver o erro da vez passada?",
+      "options": [
+        "`kubectl logs loja --previous`",
+        "`kubectl get pod loja -o wide`",
+        "`kubectl delete pod loja --now`",
+        "`kubectl rollout undo deployment/loja`"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem opção, o `logs` mostra o container **de agora**, que acabou de ligar. O `--previous` mostra o que morreu, com a última mensagem. Apagar o Pod jogaria essa pista fora.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q52",
+      "code": "K8S-152",
+      "category": "Aplicacao",
+      "concept": "Diagnóstico",
+      "interleaving": false,
+      "question": "Por que este Pod está parado?",
+      "visual": {
+        "type": "code",
+        "title": "Terminal",
+        "code": "$ kubectl describe pod relatorio\n...\nStatus:  Pending\n    Requests:\n      memory:  8Gi\nEvents:\n  Warning  FailedScheduling  default-scheduler\n    0/3 nodes are available:\n    1 node(s) had untolerated taint(s),\n    2 Insufficient memory."
+      },
+      "options": [
+        "A imagem dele ainda está baixando.",
+        "O programa caiu por falta de memória.",
+        "O pedido dele não cabe em nó nenhum.",
+        "O nó dele foi desligado há minutos."
+      ],
+      "answerIndex": 2,
+      "explanation": "Os dois nós de trabalho não têm os 8 GB pedidos, e o terceiro é o do plano de controle, que não aceita Pods comuns. O scheduler segue tentando. A saída é pedir menos ou ter um nó maior.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q53",
+      "code": "K8S-153",
+      "category": "Conceitual",
+      "concept": "CrashLoopBackOff",
+      "interleaving": false,
+      "question": "O que o `BackOff` do nome quer dizer?",
+      "options": [
+        "Que o cluster espera cada vez mais para tentar.",
+        "Que o cluster voltou para a versão anterior.",
+        "Que o cluster desistiu e não vai mais tentar.",
+        "Que o cluster mudou o Pod para outro nó livre."
+      ],
+      "answerIndex": 0,
+      "explanation": "Ele espera 10 segundos, depois 20, depois 40, até o máximo de 5 minutos. Assim não gasta a máquina à toa. Por isso, depois do conserto, o Pod velho pode demorar a tentar de novo.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q54",
+      "code": "K8S-154",
+      "category": "Aplicacao",
+      "concept": "Diagnóstico",
+      "interleaving": false,
+      "question": "O Pod está `Running` e `1/1`, sem nenhum reinício, mas a página não abre pelo Service. O que olhar primeiro?",
+      "options": [
+        "Se a imagem do Pod foi baixada.",
+        "Se o nó do Pod tem memória livre.",
+        "Se o Pod está em `CrashLoopBackOff`.",
+        "Se o Service acha algum Pod vivo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O Pod está bem, então o problema está **no caminho**. Se `kubectl get endpointslices` não mostra endereço para o Service, o seletor não bate com a etiqueta. Se mostra, confira a `targetPort`.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q55",
+      "code": "K8S-155",
+      "category": "Interleaving",
+      "concept": "Códigos de saída",
+      "interleaving": true,
+      "question": "O `describe` mostra `Last State: Terminated`, com `Exit Code: 1`. No shell do Linux, o que um código diferente de zero diz?",
+      "options": [
+        "Que o programa ainda está ligado.",
+        "Que o programa terminou bem.",
+        "Que o programa terminou com erro.",
+        "Que o programa nunca foi achado."
+      ],
+      "answerIndex": 2,
+      "explanation": "É a mesma regra do shell: **zero é sucesso**, o resto é erro. O 1 costuma ser um erro do próprio programa, então o próximo passo é o log. O 137 é outro caso: o processo foi morto à força.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q56",
+      "code": "K8S-156",
+      "category": "Interleaving",
+      "concept": "ConfigMap",
+      "interleaving": true,
+      "question": "Você criou um Deployment, e o Pod parou em `CreateContainerConfigError`. O log está vazio. Qual é a causa mais provável?",
+      "options": [
+        "O banco de dados está fora do ar.",
+        "O ConfigMap citado não existe.",
+        "A sonda de saúde falhou três vezes.",
+        "A porta do Service está errada."
+      ],
+      "answerIndex": 1,
+      "explanation": "O container nem foi criado, porque falta uma peça da **configuração**: um ConfigMap, um Secret ou uma chave com o nome errado. O `describe` diz qual. Criou a peça, o Pod liga sozinho.",
+      "week": 7
+    },
+    {
+      "id": "k8s-m1-q57",
+      "code": "K8S-157",
+      "category": "Conceitual",
+      "concept": "Kustomize",
+      "interleaving": false,
+      "question": "No Kustomize, o que fica na pasta `base` e o que fica em `overlays`?",
+      "options": [
+        "Na base, a produção. Nos overlays, o teste.",
+        "Na base, as imagens. Nos overlays, as senhas.",
+        "Na base, o que é igual. Nos overlays, o que muda.",
+        "Na base, os modelos. Nos overlays, os programas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A base tem os arquivos comuns, uma vez só. Cada overlay aponta para ela e traz apenas a **diferença**: o namespace, o número de cópias, um valor. Corrigiu a base, corrigiu todos os ambientes.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q58",
+      "code": "K8S-158",
+      "category": "Aplicacao",
+      "concept": "Kustomize",
+      "interleaving": false,
+      "question": "Quantas cópias a produção vai ter?",
+      "visual": {
+        "type": "code",
+        "title": "dois arquivos",
+        "code": "# base/deployment.yaml\nmetadata:\n  name: loja\nspec:\n  replicas: 1\n\n# overlays/producao/kustomization.yaml\nresources:\n  - ../../base\nreplicas:\n  - name: loja\n    count: 5"
+      },
+      "options": [
+        "1, como está escrito na base",
+        "5, como está escrito no overlay",
+        "6, porque os dois são somados",
+        "3, porque é a média entre os dois"
+      ],
+      "answerIndex": 1,
+      "explanation": "O overlay parte da base e **troca** só o que cita. O resto da base continua valendo. Para ver o resultado antes de aplicar, use `kubectl kustomize overlays/producao`.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q59",
+      "code": "K8S-159",
+      "category": "Conceitual",
+      "concept": "Helm",
+      "interleaving": false,
+      "question": "O que o Helm junta para gerar os arquivos do cluster?",
+      "options": [
+        "Uma imagem com um volume de dados",
+        "Uma base com uma lista de remendos",
+        "Um Dockerfile com um registro",
+        "Um modelo com uma lista de valores"
+      ],
+      "answerIndex": 3,
+      "explanation": "O **chart** traz arquivos com buracos, como o número de cópias. O `values.yaml` diz o que vai em cada buraco. Bases com remendos são o jeito do Kustomize, que não usa buracos.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q60",
+      "code": "K8S-160",
+      "category": "Aplicacao",
+      "concept": "Helm",
+      "interleaving": false,
+      "question": "Você fez `helm upgrade`, e a versão nova saiu com defeito. Qual é o caminho mais curto para voltar?",
+      "options": [
+        "Voltar à revisão boa: `helm rollback`",
+        "Apagar a instalação: `helm uninstall`",
+        "Instalar mais uma vez: `helm install`",
+        "Editar os Pods: `kubectl edit pod`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O Helm guarda cada instalação como uma **revisão** numerada. O `helm history` mostra a lista, e o `rollback` volta tudo de uma vez: Deployment, Service e configuração.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q61",
+      "code": "K8S-161",
+      "category": "Aplicacao",
+      "concept": "Kustomize",
+      "interleaving": false,
+      "question": "Um colega copia a pasta `teste` inteira para criar a `producao` e muda dois valores. Qual é o problema?",
+      "options": [
+        "O cluster não aceita duas pastas parecidas.",
+        "A cópia gasta mais memória em cada nó.",
+        "Um conserto num lado não chega ao outro.",
+        "Os Pods das duas pastas se misturam."
+      ],
+      "answerIndex": 2,
+      "explanation": "Hoje são iguais. No mês que vem, alguém conserta uma sonda só no teste, e a produção fica com o defeito. Com uma base comum, a parte igual existe **uma vez**, e a diferença fica à vista.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q62",
+      "code": "K8S-162",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Helm e Kustomize",
+      "interleaving": false,
+      "question": "Marque os casos em que o **Helm** costuma ser a melhor escolha:",
+      "options": [
+        "Instalar um programa pronto, de outra equipe",
+        "Mudar o número de cópias do seu programa",
+        "Entregar o seu programa para outros instalarem",
+        "Pôr uma etiqueta igual em todos os arquivos"
+      ],
+      "answerIndices": [0, 2],
+      "explanation": "O Helm é um **gerenciador de pacotes**: bom para instalar e distribuir. Para ajustes pequenos nos seus arquivos, o Kustomize é mais simples e já vem no `kubectl`. Dá para usar os dois.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q63",
+      "code": "K8S-163",
+      "category": "Interleaving",
+      "concept": "Gerenciador de Pacotes",
+      "interleaving": true,
+      "question": "No Linux, `apt install nginx` baixa e instala um pacote. No Helm, o que faz o papel do pacote?",
+      "options": [
+        "O chart, que traz os modelos",
+        "O namespace, que separa tudo",
+        "O cluster, que roda os Pods",
+        "O registro, que guarda imagens"
+      ],
+      "answerIndex": 0,
+      "explanation": "O **chart** é o pacote, e o repositório de charts é a loja. A diferença: do `apt` sai um programa instalado na máquina; do chart saem objetos do cluster, e dá para instalar o mesmo várias vezes.",
+      "week": 8
+    },
+    {
+      "id": "k8s-m1-q64",
+      "code": "K8S-164",
+      "category": "Interleaving",
+      "concept": "Tag da imagem",
+      "interleaving": true,
+      "question": "Teste e produção pedem a imagem `loja:latest`. O teste passou ontem. O que pode dar errado hoje?",
+      "options": [
+        "A produção se recusa a usar a `latest`.",
+        "A produção pode baixar outra imagem.",
+        "A produção perde os valores do overlay.",
+        "A produção fica com o nome do teste."
+      ],
+      "answerIndex": 1,
+      "explanation": "A `latest` muda a cada envio, então a imagem que passou no teste pode não ser a que chega à produção. Escreva a versão, como `loja:1.4.1`, e leve **a mesma** de um ambiente ao outro.",
+      "week": 8
+    }
+  ],
+  "flashcards": [
+    { "id": "k8s-m1-fc01", "front": "O que é um **cluster** Kubernetes?", "back": "Um grupo de máquinas que trabalha como se fosse uma só para rodar containers.", "tag": "Cluster", "week": 1 },
+    { "id": "k8s-m1-fc02", "front": "O que é um **nó**?", "back": "Uma máquina do cluster, física ou virtual. Os containers rodam nos nós.", "tag": "Cluster", "week": 1 },
+    { "id": "k8s-m1-fc03", "front": "O que o **plano de controle** faz?", "back": "**Decide**: recebe os pedidos, guarda o estado e escolhe onde cada coisa roda. Quem executa são os nós de trabalho.", "tag": "Cluster", "week": 1 },
+    { "id": "k8s-m1-fc04", "front": "O que o **API server** faz?", "back": "É a porta de entrada. Todo pedido passa por ele, venha de você ou de outra peça.", "tag": "Peças", "week": 1 },
+    { "id": "k8s-m1-fc05", "front": "O que o **etcd** guarda?", "back": "O estado do cluster inteiro: o que você pediu e o que existe agora. Os arquivos do seu programa não ficam nele.", "tag": "Peças", "week": 1 },
+    { "id": "k8s-m1-fc06", "front": "O que o **scheduler** faz?", "back": "Escolhe em que nó cada Pod novo vai rodar. Ele só escolhe: quem liga é o kubelet.", "tag": "Peças", "week": 1 },
+    { "id": "k8s-m1-fc07", "front": "O que o **controller manager** faz?", "back": "Compara sem parar o que você pediu com o que existe, e corrige a diferença.", "tag": "Peças", "week": 1 },
+    { "id": "k8s-m1-fc08", "front": "Qual a diferença entre `kubectl` e `kubelet`?", "back": "- `kubectl` é o comando que **você** usa.\n- `kubelet` é o programa em **cada nó**, que recebe as ordens e cuida dos containers.", "tag": "Peças", "week": 1 },
+    { "id": "k8s-m1-fc09", "front": "O que é **estado desejado**?", "back": "O que você declara que quer, como \"três cópias\". O cluster trabalha para chegar lá e continuar assim.", "tag": "Cluster", "week": 1 },
+    { "id": "k8s-m1-fc10", "front": "Por que usar Kubernetes, se o Docker já roda containers?", "back": "O Docker cuida dos containers de **uma** máquina. O Kubernetes cuida de várias: distribui, repõe e aumenta as cópias.", "tag": "Cluster", "week": 1 },
+    { "id": "k8s-m1-fc11", "front": "O que o **kind** faz?", "back": "Cria um cluster no seu PC usando containers do Docker como nós. Serve para estudar e testar.", "tag": "Cluster local", "week": 1 },
+    { "id": "k8s-m1-fc12", "front": "Que comando mostra os nós do cluster e se estão prontos?", "back": "`kubectl get nodes`. A coluna `STATUS` deve dizer `Ready`.", "tag": "Cluster local", "week": 1 },
+    { "id": "k8s-m1-fc13", "front": "O que é um **Pod**?", "back": "A menor peça que o Kubernetes cria. Leva um container, ou alguns que trabalham juntos.", "tag": "Pod", "week": 2 },
+    { "id": "k8s-m1-fc14", "front": "O que é um **sidecar**?", "back": "Um container de apoio, no mesmo Pod do principal. Por exemplo, um que recolhe os logs.", "tag": "Pod", "week": 2 },
+    { "id": "k8s-m1-fc15", "front": "Por que não colocar a API e o banco no mesmo Pod?", "back": "O que se copia é o **Pod inteiro**. Para ter mais uma API, você teria mais um banco junto.", "tag": "Pod", "week": 2 },
+    { "id": "k8s-m1-fc16", "front": "O que o **ReplicaSet** faz?", "back": "Mantém o número de cópias que você pediu. Falta uma, ele cria. Sobra uma, ele apaga.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc17", "front": "O que o **Deployment** faz a mais que o ReplicaSet?", "back": "Troca a versão aos poucos e sabe voltar atrás. Para isso, cria um ReplicaSet por versão.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc18", "front": "Quem cuida de quem: Pod, Deployment e ReplicaSet?", "back": "O **Deployment** cuida do **ReplicaSet**, que cuida dos **Pods**.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc19", "front": "Para que servem **etiqueta** (`label`) e **seletor**?", "back": "A etiqueta marca um objeto, como `app: loja`. O seletor diz com quais etiquetas trabalhar.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc20", "front": "Como voltar à versão anterior de um Deployment?", "back": "`kubectl rollout undo deployment/loja`", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc21", "front": "O que são `maxSurge` e `maxUnavailable`?", "back": "Na troca de versão:\n- `maxSurge`: quantos Pods podem existir **a mais**.\n- `maxUnavailable`: quantos podem **faltar**.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc22", "front": "Por que os Pods de um Deployment têm nomes como `loja-5d9c7b8f6d-x2k9p`?", "back": "É o nome do Deployment, mais o do ReplicaSet, mais um pedaço sorteado. Cada Pod novo ganha outro.", "tag": "Deployment", "week": 2 },
+    { "id": "k8s-m1-fc23", "front": "O que é um **Service**?", "back": "Um endereço que não muda, na frente de Pods que mudam. Ele também divide os pedidos entre eles.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc24", "front": "Como o Service sabe para quais Pods mandar?", "back": "Pelo **seletor**: ele procura os Pods que têm aquela etiqueta.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc25", "front": "O que o tipo **ClusterIP** faz?", "back": "Atende só quem está **dentro** do cluster. É o padrão.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc26", "front": "O que o tipo **NodePort** faz?", "back": "Abre a mesma porta em todos os nós, entre 30000 e 32767.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc27", "front": "O que o tipo **LoadBalancer** faz?", "back": "Pede à nuvem um endereço de fora, só para esse Service.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc28", "front": "Num Service, qual a diferença entre `port` e `targetPort`?", "back": "- `port`: a porta do **Service**.\n- `targetPort`: a porta do **container**.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc29", "front": "O Service `loja` está no namespace `vendas`. Que nome usar a partir de outro namespace?", "back": "`loja.vendas`, ou o completo: `loja.vendas.svc.cluster.local`.", "tag": "Service", "week": 3 },
+    { "id": "k8s-m1-fc30", "front": "O que o **Ingress** faz que o Service não faz?", "back": "Olha o **site e o caminho** do pedido, como `/blog`, e escolhe o Service. Assim, um IP serve vários programas.", "tag": "Entrada do cluster", "week": 3 },
+    { "id": "k8s-m1-fc31", "front": "Na **Gateway API**, quem é `Gateway` e quem é `HTTPRoute`?", "back": "- `Gateway`: a porta de entrada, cuidada por quem cuida do cluster.\n- `HTTPRoute`: as regras de caminho, cuidadas por quem faz o programa.", "tag": "Entrada do cluster", "week": 3 },
+    { "id": "k8s-m1-fc32", "front": "Para que serve o `kubectl port-forward`?", "back": "Liga uma porta do **seu PC** a um Pod ou Service. Serve para testar, não para o público.", "tag": "Entrada do cluster", "week": 3 },
+    { "id": "k8s-m1-fc33", "front": "O que é um **ConfigMap**?", "back": "Um objeto que guarda configuração em pares de nome e valor, fora da imagem.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc34", "front": "De que duas formas o Pod costuma receber um ConfigMap?", "back": "- Como **variável de ambiente**.\n- Como **volume**, em que cada nome vira um arquivo.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc35", "front": "Você mudou o ConfigMap. Quem recebe o valor sem trocar o Pod: a variável ou o volume?", "back": "O **volume**, em um ou dois minutos. A variável só muda num Pod novo.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc36", "front": "Que comando troca os Pods para lerem a configuração nova?", "back": "`kubectl rollout restart deployment/loja`", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc37", "front": "O que `immutable: true` faz num ConfigMap?", "back": "Trava os valores. Para mudar, você cria outro, com outro nome.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc38", "front": "Qual o tamanho máximo de um ConfigMap?", "back": "1 MiB. Arquivo grande vai para um volume.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc39", "front": "Um Pod pode usar um ConfigMap de outro **namespace**?", "back": "Não. Os dois precisam estar no mesmo.", "tag": "ConfigMap", "week": 4 },
+    { "id": "k8s-m1-fc40", "front": "O que é um **Secret**?", "back": "Parecido com o ConfigMap, mas para o que não pode vazar: senhas, chaves e certificados.", "tag": "Secret", "week": 4 },
+    { "id": "k8s-m1-fc41", "front": "Base64 protege a senha?", "back": "Não. É só outro jeito de escrever, e qualquer um desfaz.", "tag": "Secret", "week": 4 },
+    { "id": "k8s-m1-fc42", "front": "O que falta para um Secret ficar seguro de verdade?", "back": "- Controlar **quem pode ler**.\n- Ligar a **criptografia** no etcd.\n- Não mandar o arquivo para o Git.", "tag": "Secret", "week": 4 },
+    { "id": "k8s-m1-fc43", "front": "O que é uma **sonda** (`probe`)?", "back": "Um teste que o cluster faz no container de tempos em tempos, para saber como ele está.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc44", "front": "O que a **liveness** pergunta, e o que acontece se falhar?", "back": "\"Está vivo?\" Se não, o container é **reiniciado**.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc45", "front": "O que a **readiness** pergunta, e o que acontece se falhar?", "back": "\"Está pronto para atender?\" Se não, ele **sai da lista do Service** e continua ligado.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc46", "front": "O que a **startup** faz?", "back": "Espera o programa terminar de ligar. Enquanto ela não passa, as outras duas não rodam.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc47", "front": "De que jeitos uma sonda pode testar?", "back": "- Pedir uma página por **HTTP**.\n- Abrir uma porta **TCP**.\n- Rodar um **comando** no container.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc48", "front": "O que `periodSeconds` e `failureThreshold` dizem?", "back": "- `periodSeconds`: de quanto em quanto tempo testar.\n- `failureThreshold`: quantas falhas seguidas contam como problema.", "tag": "Sondas", "week": 5 },
+    { "id": "k8s-m1-fc49", "front": "O que é o `requests`?", "back": "O **mínimo** que o container pede. O scheduler usa esse número para escolher o nó.", "tag": "Limites", "week": 5 },
+    { "id": "k8s-m1-fc50", "front": "O que é o `limits`?", "back": "O **máximo** que o container pode usar. Protege os vizinhos do mesmo nó.", "tag": "Limites", "week": 5 },
+    { "id": "k8s-m1-fc51", "front": "Quanto é `250m` de CPU?", "back": "Um quarto de uma CPU. `1000m` é uma inteira.", "tag": "Limites", "week": 5 },
+    { "id": "k8s-m1-fc52", "front": "O que `OOMKilled` quer dizer?", "back": "O container passou do limite de **memória**, e o sistema matou o processo.", "tag": "Limites", "week": 5 },
+    { "id": "k8s-m1-fc53", "front": "O que acontece com um arquivo gravado no container, sem volume, quando o Pod some?", "back": "Some junto. O Pod novo começa da imagem.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc54", "front": "O que é um **PersistentVolume** (PV)?", "back": "Um pedaço de disco que o cluster conhece e que vive fora do Pod.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc55", "front": "O que é um **PersistentVolumeClaim** (PVC)?", "back": "O **pedido** de disco: quanto espaço e que tipo de acesso. O Pod usa o pedido.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc56", "front": "O que a **StorageClass** faz?", "back": "Cria o disco na hora em que chega um pedido. Sem ela, alguém precisa criar o disco antes.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc57", "front": "Um PVC está em `Pending`. O que isso quer dizer?", "back": "Que o pedido ainda não tem disco. Pode faltar um que sirva, ou ele só espera o primeiro Pod que vai usar.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc58", "front": "O que é um `emptyDir`?", "back": "Uma pasta vazia que dura o mesmo que o Pod. Serve para rascunho e para containers trocarem arquivos.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc59", "front": "O que `ReadWriteOnce`, `ReadOnlyMany` e `ReadWriteMany` dizem?", "back": "- `ReadWriteOnce`: um nó lê e grava.\n- `ReadOnlyMany`: vários nós só leem.\n- `ReadWriteMany`: vários nós leem e gravam.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc60", "front": "O que é um programa **com estado** (`stateful`)?", "back": "O que guarda dados que não podem sumir, como um banco. O **sem estado** pode ser trocado a qualquer hora.", "tag": "Volumes", "week": 6 },
+    { "id": "k8s-m1-fc61", "front": "O que o **StatefulSet** garante a cada Pod?", "back": "O mesmo **nome** e o mesmo **disco**, mesmo depois de trocado.", "tag": "StatefulSet", "week": 6 },
+    { "id": "k8s-m1-fc62", "front": "Deployment ou StatefulSet: qual para uma API e qual para um banco?", "back": "- **API**: Deployment, porque as cópias são iguais.\n- **Banco**: StatefulSet, porque cada cópia tem os seus dados.", "tag": "StatefulSet", "week": 6 },
+    { "id": "k8s-m1-fc63", "front": "Quais são os três comandos para investigar um Pod, em ordem?", "back": "1. `kubectl get pods`: o estado.\n2. `kubectl describe pod`: os eventos.\n3. `kubectl logs`: a voz do programa.", "tag": "Diagnóstico", "week": 7 },
+    { "id": "k8s-m1-fc64", "front": "Quando usar `kubectl logs --previous`?", "back": "Quando o container já reiniciou. Mostra o log do que **morreu**.", "tag": "Diagnóstico", "week": 7 },
+    { "id": "k8s-m1-fc65", "front": "Em que parte do `kubectl describe pod` olhar primeiro?", "back": "No fim, em **Events**. Se o Pod reinicia, também em **Last State**.", "tag": "Diagnóstico", "week": 7 },
+    { "id": "k8s-m1-fc66", "front": "Como ver os eventos do namespace por ordem de tempo?", "back": "`kubectl get events --sort-by=.lastTimestamp`", "tag": "Diagnóstico", "week": 7 },
+    { "id": "k8s-m1-fc67", "front": "O que `CrashLoopBackOff` quer dizer?", "back": "O programa liga, cai e é ligado de novo, com uma espera cada vez maior.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc68", "front": "O que `ImagePullBackOff` quer dizer?", "back": "O cluster não conseguiu **baixar a imagem** e vai tentar de novo.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc69", "front": "Cite três causas comuns de `ImagePullBackOff`.", "back": "- Nome ou versão errados.\n- Registro privado, sem a senha.\n- Rede fechada ou limite de downloads.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc70", "front": "Cite três causas comuns de `CrashLoopBackOff`.", "back": "- Erro no programa ou na configuração.\n- Uma `liveness` mal escrita.\n- Memória acima do limite.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc71", "front": "Um Pod está em `Pending`, sem nó. Onde procurar a causa?", "back": "Nos eventos do `describe`. Costuma faltar CPU, memória ou o disco de um PVC.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc72", "front": "O que o código de saída **137** indica?", "back": "Que o processo foi morto à força. Muitas vezes por passar do limite de memória: `OOMKilled`.", "tag": "Estados de erro", "week": 7 },
+    { "id": "k8s-m1-fc73", "front": "O que o **Kustomize** faz?", "back": "Parte de arquivos comuns e aplica **remendos** para cada ambiente, sem usar modelos.", "tag": "Kustomize", "week": 8 },
+    { "id": "k8s-m1-fc74", "front": "O que são `base` e `overlays`?", "back": "- `base`: o que é igual em todo lugar.\n- `overlays`: uma pasta por ambiente, só com o que muda.", "tag": "Kustomize", "week": 8 },
+    { "id": "k8s-m1-fc75", "front": "Como ver o que o Kustomize vai gerar, sem aplicar?", "back": "`kubectl kustomize overlays/teste`", "tag": "Kustomize", "week": 8 },
+    { "id": "k8s-m1-fc76", "front": "Como aplicar uma pasta do Kustomize?", "back": "`kubectl apply -k overlays/teste`", "tag": "Kustomize", "week": 8 },
+    { "id": "k8s-m1-fc77", "front": "Por que o `configMapGenerator` põe um código no fim do nome?", "back": "Se o conteúdo muda, o nome muda, e o Deployment troca os Pods sozinho.", "tag": "Kustomize", "week": 8 },
+    { "id": "k8s-m1-fc78", "front": "O que é o **Helm**?", "back": "O gerenciador de pacotes do Kubernetes. Instala, atualiza e desfaz um programa inteiro.", "tag": "Helm", "week": 8 },
+    { "id": "k8s-m1-fc79", "front": "O que é um **chart**?", "back": "O pacote do Helm: modelos dos arquivos, mais os valores padrão.", "tag": "Helm", "week": 8 },
+    { "id": "k8s-m1-fc80", "front": "O que é uma **release**?", "back": "Uma instalação de um chart, com nome próprio. O mesmo chart pode ter várias.", "tag": "Helm", "week": 8 },
+    { "id": "k8s-m1-fc81", "front": "Para que serve o `values.yaml`?", "back": "Guarda os valores que preenchem os modelos. Dá para ter um arquivo por ambiente.", "tag": "Helm", "week": 8 },
+    { "id": "k8s-m1-fc82", "front": "Para que serve um **namespace**?", "back": "Separar grupos de objetos no mesmo cluster, como `teste` e `producao`. O mesmo nome pode existir nos dois.", "tag": "Namespace", "week": 8 }
+  ]
+}
