@@ -58,7 +58,9 @@
           "cover": "./capas/ui-na-pratica.svg",
           "color": "#e8d5b5",
           "coverAlt": "um pincel pintando de azul o botão de uma tela",
-          "videos": []
+          "videos": [
+            { "title": "Os seis estados do botão", "duration": "0:48", "youtube": "KqBgKbtnkJ8", "week": 4, "cover": "./capas/video-estados-do-botao.webp" }
+          ]
         }
       ]
     },
