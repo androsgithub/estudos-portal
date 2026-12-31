@@ -36,12 +36,12 @@ export function ModulePage({ module: m, tab, children }: { module: Module; tab?:
           {star('')}
         </div>
         <div className="tint relative flex min-h-25 items-end gap-3 pr-14 pl-5 md:min-h-51 md:items-center md:gap-8 md:pr-[max(5.5rem,12%)] md:pl-10 xl:pr-[max(12.5rem,12%)] [@media(max-height:820px)]:md:min-h-37" style={{ backgroundColor: m.color }}>
-          <Title className="min-w-0 flex-1 pt-1 pb-4.5 text-[1.375rem] md:py-5 md:text-[2.5rem] [@media(max-height:820px)]:md:text-[2.125rem]">{m.title}</Title>
-          <Scene module={m} className="w-24 self-center md:w-46 [@media(max-height:820px)]:md:w-33" />
+          <Title className="min-w-0 flex-1 pt-1 pb-4.5 text-[1.375rem] md:py-5 md:text-[1.75rem] lg:text-[2.5rem] [@media(max-height:820px)]:lg:text-[2.125rem]">{m.title}</Title>
+          <Scene module={m} className="w-24 self-center md:w-36 lg:w-46 [@media(max-height:820px)]:md:w-33" />
           {star('absolute top-4 right-6 hidden border xl:right-10 border-ink/60 bg-white/60 hover:bg-white/90 md:inline-flex md:pointer-fine:size-11 xl:w-auto! xl:px-4')}
         </div>
         <div className="sticky top-12 z-20 bg-bg md:top-0">
-          <nav aria-label="Partes do módulo" className="mx-5 flex justify-between border-b border-line text-[clamp(13px,3.6vw,0.8125rem)] md:mx-10 md:justify-start md:gap-4 md:text-base lg:gap-6.5">
+          <nav aria-label="Partes do módulo" className="mx-5 flex justify-between border-b border-line text-[clamp(13px,3.6vw,0.8125rem)] md:mx-10 md:gap-2 md:text-base lg:justify-start lg:gap-6.5">
             {tabs.map(([path, name, Icon]) => {
               const on = path ? pathname.startsWith(`/${m.key}${path}`) : pathname === `/${m.key}` || pathname.startsWith(`/${m.key}/semana/`)
               return (

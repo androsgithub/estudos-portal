@@ -35,9 +35,9 @@ export function Home({ subject }: { subject: Subject }) {
         </div>
         <div className={`flex flex-col gap-4.5 md:gap-5 ${others.length ? '@min-[93.75rem]:grid @min-[93.75rem]:grid-cols-[5fr_4fr]' : ''}`}>
           {/* O destaque inteiro leva ao módulo: a área do botão cobre tudo. */}
-          <section className="tint relative flex items-center justify-between gap-3 overflow-hidden rounded-[16px] py-4 pr-3 pl-5 md:gap-8 md:py-3 md:pr-[8%] md:pl-12" style={{ backgroundColor: m.color }}>
+          <section className="tint relative flex items-center justify-between gap-3 overflow-hidden rounded-[16px] py-4 pr-3 pl-5 md:gap-5 lg:gap-8 md:py-3 md:pr-[8%] md:pl-12" style={{ backgroundColor: m.color }}>
             <div className="flex min-w-0 flex-1 flex-col items-start gap-2 md:gap-3.5">
-              <h2 className="font-serif text-[1.375rem] leading-[1.15] font-bold text-balance md:max-w-130 md:text-[2.5rem] @min-[93.75rem]:text-[3.375rem] @min-[130rem]:max-w-190 @min-[130rem]:text-[4.75rem]">{m.title}</h2>
+              <h2 className="font-serif text-[1.375rem] leading-[1.15] font-bold text-balance md:max-w-130 md:text-[1.75rem] lg:text-[2.5rem] @min-[93.75rem]:text-[3.375rem] @min-[130rem]:max-w-190 @min-[130rem]:text-[4.75rem]">{m.title}</h2>
               <p className="text-[0.9375rem] leading-snug text-ink2 md:text-lg @min-[130rem]:text-2xl">{detail}</p>
               <ButtonLink main to={to} className="mt-1.5 after:absolute after:inset-0 md:h-12 md:px-6.5">{resume ? 'Continuar' : 'Estudar'}</ButtonLink>
             </div>

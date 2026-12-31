@@ -7,6 +7,8 @@ export type Visual =
   | { type: 'code'; code: string; title?: string; lang?: string }
   | { type: 'chart'; chartType: 'bar'; title?: string; subtitle?: string; unit?: string; targetLine?: number | null; items: { label: string; sub?: string; value: number }[] }
   | { type: 'chart'; chartType: 'line'; title?: string; subtitle?: string; xLabel?: string; yUnit?: string; yMax?: number; points: { x: string; y: number }[] }
+  /** Curvas e pontos num plano. `mark` é polo (x), zero (o) ou ponto. `equal` usa a mesma escala nos dois eixos, para círculo não virar ovo. */
+  | { type: 'plot'; title?: string; alt: string; x: [number, number]; y: [number, number]; xLabel?: string; yLabel?: string; xTicks?: number[]; yTicks?: number[]; equal?: boolean; curves?: { points: [number, number][]; label?: string; dash?: boolean; tone?: 1 | 2 | 3 }[]; marks?: { x: number; y: number; mark: 'x' | 'o' | 'dot'; label?: string }[] }
 
 export interface Question {
   id: string

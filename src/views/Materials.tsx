@@ -76,7 +76,7 @@ export function Materials({ module: m }: { module: Module }) {
           </div>
           {outside > 0 && <p className="border-t border-line pt-3 text-sm text-mute">{plural(outside, 'item não está', 'itens não estão')} nas aulas: {outside === 1 ? 'é complemento' : 'são complementos'}.</p>}
         </section>
-        <section>
+        {m.readings.length > 0 && <section>
           <h2 className="font-semibold">Leitura indicada nas aulas</h2>
           <p className="pb-3 text-sm text-mute">As questões e os cartões saíram dos vídeos, não destes textos.</p>
           <ul>
@@ -96,7 +96,7 @@ export function Materials({ module: m }: { module: Module }) {
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
       </div>
       {/* Além das aulas: o que foi escolhido para cada semana. */}
       {m.shelf && <div className="mt-12 md:mt-16"><ShelfGroups module={m} shelf={m.shelf} /></div>}

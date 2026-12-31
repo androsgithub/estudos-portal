@@ -1,11 +1,33 @@
-import { blocks, inline, type Inline } from '@/lib/text'
+import { blocks, inline, type Inline, type MathPart } from '@/lib/text'
 
-const Piece = ({ kind, text }: Inline) => {
+/** Letra de fórmula é inclinada; número, sinal e nome de função (sen, cos, log) ficam retos. */
+const Letters = ({ text }: { text: string }) => text.split(/(\p{L}\p{M}*(?:\p{L}\p{M}*)*)/u).map((x, i) => (i % 2 && [...x.normalize('NFC')].length === 1 ? <i key={i}>{x}</i> : x))
+
+const Formula = ({ parts }: { parts: MathPart[] }) =>
+  parts.map((x, i) => {
+    if (typeof x === 'string') return <Letters key={i} text={x} />
+    if ('up' in x) return <sup key={i} className="text-[.72em]"><Formula parts={x.up} /></sup>
+    if ('down' in x) return <sub key={i} className="text-[.72em]"><Formula parts={x.down} /></sub>
+    return (
+      <span key={i} className="mx-[.15em] inline-flex flex-col items-center align-middle text-[.88em] leading-tight">
+        <span className="border-b border-current px-[.25em] pb-px"><Formula parts={x.over} /></span>
+        <span className="px-[.25em] pt-px"><Formula parts={x.under} /></span>
+      </span>
+    )
+  })
+
+const Piece = ({ kind, text, math }: Inline) => {
   if (kind === 'strong') return <strong className="font-semibold text-ink">{text}</strong>
   if (kind === 'em') return <em>{text}</em>
   if (kind === 'mark') return <strong className="font-semibold text-ink">{text}</strong>
   if (kind === 'code') return <code className="rounded-sm bg-panel px-1 py-0.5 font-mono text-[.9em]">{text}</code>
-  if (kind === 'math') return <span className="whitespace-nowrap italic">{text}</span>
+  if (kind === 'math')
+    return (
+      <span className="whitespace-nowrap">
+        <span className="sr-only">{text}</span>
+        <span aria-hidden="true"><Formula parts={math ?? [text]} /></span>
+      </span>
+    )
   return text
 }
 const Pieces = ({ list }: { list: Inline[] }) => list.map((x, i) => <Piece key={i} {...x} />)

@@ -58,6 +58,45 @@ function Chart({ v }: { v: Chart }) {
   )
 }
 
+type Plot = Extract<V, { type: 'plot' }>
+const TONES = ['var(--acc)', 'light-dark(#b45309, #fbbf24)', 'var(--ink2)']
+const number = (n: number) => String(n).replace('.', ',').replace('-', '−')
+
+function Plot({ v }: { v: Plot }) {
+  const left = 48, right = W - 14, top = 30
+  const height = v.equal ? ((right - left) * (v.y[1] - v.y[0])) / (v.x[1] - v.x[0]) : 210
+  const bottom = top + height
+  const x = (n: number) => left + ((n - v.x[0]) / (v.x[1] - v.x[0])) * (right - left)
+  const y = (n: number) => bottom - ((n - v.y[0]) / (v.y[1] - v.y[0])) * height
+  const inside = (n: number, [lo, hi]: [number, number]) => n >= lo && n <= hi
+  const names = (v.curves ?? []).map((c, i) => ({ ...c, color: TONES[(c.tone ?? i + 1) - 1] ?? TONES[0] }))
+  return (
+    <figure className="flex flex-col gap-3">
+      {v.title && <figcaption className="text-[0.9375rem] font-semibold">{v.title}</figcaption>}
+      <svg viewBox={`0 0 ${W} ${bottom + (v.xLabel ? 50 : 30)}`} role="img" aria-label={v.alt} className="mx-auto w-full max-w-[560px]">
+        {(v.xTicks ?? []).map((n) => <g key={n}><line x1={x(n)} x2={x(n)} y1={top} y2={bottom} stroke="var(--line)" strokeWidth={1.5} /><text x={x(n)} y={bottom + 20} textAnchor="middle" fontSize={15} fill="var(--mute)">{number(n)}</text></g>)}
+        {(v.yTicks ?? []).map((n) => <g key={n}><line x1={left} x2={right} y1={y(n)} y2={y(n)} stroke="var(--line)" strokeWidth={1.5} /><text x={left - 8} y={y(n) + 5} textAnchor="end" fontSize={15} fill="var(--mute)">{number(n)}</text></g>)}
+        {inside(0, v.y) && <line x1={left} x2={right} y1={y(0)} y2={y(0)} stroke="var(--mute)" strokeWidth={1.5} />}
+        {inside(0, v.x) && <line x1={x(0)} x2={x(0)} y1={top} y2={bottom} stroke="var(--mute)" strokeWidth={1.5} />}
+        {names.map((c, i) => <polyline key={i} points={c.points.map(([a, b]) => `${x(a).toFixed(1)},${y(Math.min(v.y[1], Math.max(v.y[0], b))).toFixed(1)}`).join(' ')} fill="none" stroke={c.color} strokeWidth={3} strokeLinejoin="round" strokeDasharray={c.dash ? '7 6' : undefined} />)}
+        {(v.marks ?? []).map((m, i) => (
+          <g key={i} stroke="var(--acc)" strokeWidth={3.5} strokeLinecap="round">
+            {m.mark === 'x' ? <path d={`M${x(m.x) - 7} ${y(m.y) - 7}l14 14m0-14l-14 14`} /> : <circle cx={x(m.x)} cy={y(m.y)} r={7} fill={m.mark === 'o' ? 'var(--bg)' : 'var(--acc)'} />}
+            {m.label && <text x={x(m.x) + (m.x > (v.x[0] + v.x[1]) / 2 ? -13 : 13)} y={y(m.y) - 11} textAnchor={m.x > (v.x[0] + v.x[1]) / 2 ? 'end' : 'start'} fontSize={16} fontWeight={600} fill="var(--ink)" stroke="var(--bg)" strokeWidth={4} paintOrder="stroke">{m.label}</text>}
+          </g>
+        ))}
+        {v.yLabel && <text x={left} y={16} fontSize={15} fill="var(--mute)">{v.yLabel}</text>}
+        {v.xLabel && <text x={(left + right) / 2} y={bottom + 42} textAnchor="middle" fontSize={15} fill="var(--mute)">{v.xLabel}</text>}
+      </svg>
+      {names.some((c) => c.label) && (
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-ink2">
+          {names.filter((c) => c.label).map((c) => <li key={c.label} className="flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 26 6" className="w-6.5"><line x1={1} x2={25} y1={3} y2={3} stroke={c.color} strokeWidth={3} strokeDasharray={c.dash ? '7 5' : undefined} /></svg>{c.label}</li>)}
+        </ul>
+      )}
+    </figure>
+  )
+}
+
 function Zoom({ src, alt }: { src: string; alt: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
@@ -76,6 +115,7 @@ function Zoom({ src, alt }: { src: string; alt: string }) {
 export function Visual({ v }: { v: V }) {
   if (v.type === 'image') return <Zoom src={v.src} alt={v.alt ?? v.title ?? v.caption ?? 'Imagem da aula'} />
   if (v.type === 'chart') return <Chart v={v} />
+  if (v.type === 'plot') return <Plot v={v} />
   if (v.type === 'code')
     return (
       <pre aria-label={v.title ?? 'Código'} className="wrap-anywhere whitespace-pre-wrap rounded-lg border border-line bg-panel p-4 font-mono text-[0.8125rem] leading-relaxed text-ink">
