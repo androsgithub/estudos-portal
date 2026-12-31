@@ -1,0 +1,596 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: Forças e sinais",
+      "detail": "Desenhar as forças que agem em um corpo, cada uma com o sentido certo, e achar a aceleração."
+    },
+    {
+      "title": "Semana 2: Massa e mola",
+      "detail": "Explicar o vaivém, ler amplitude e período num gráfico e dizer o que muda o ritmo."
+    },
+    {
+      "title": "Semana 3: Com amortecedor",
+      "detail": "Montar a equação completa e prever se a massa balança, volta devagar ou volta sem passar do ponto."
+    },
+    {
+      "title": "Semana 4: Força de fora",
+      "detail": "Explicar por que o mesmo empurrão move pouco ou muito, conforme o ritmo."
+    }
+  ],
+  "topics": [
+    {
+      "icon": "arrow-left-right",
+      "title": "Três leis",
+      "text": "Sem força resultante, a velocidade não muda. Com ela, a massa ganha **aceleração**: $F = ma$, e $F$ é a **soma** das forças. E toda força tem um par: se um corpo puxa o outro, o outro puxa de volta, com a mesma intensidade.",
+      "week": 1,
+      "from": "a82coFMDrnA@12:43",
+      "examples": [
+        {
+          "title": "O ônibus freia",
+          "text": "O ônibus freia, e o passageiro não. Ele segue na velocidade em que estava, até algo o segurar.",
+          "from": "a82coFMDrnA@7:01"
+        },
+        {
+          "title": "O mesmo empurrão, duas massas",
+          "text": "Os mesmos 10 N dão 5 m/s² ao carrinho de 2 kg, e só 1 m/s² ao de 10 kg.",
+          "from": "wbPH4OnSWdY@11:02"
+        },
+        {
+          "title": "Ímã grande, ímã pequeno",
+          "text": "Os dois se puxam com a mesma força. O pequeno corre mais, porque tem menos massa.",
+          "from": "wbPH4OnSWdY@7:44"
+        },
+        {
+          "title": "O que sobra é o que acelera",
+          "text": "8 N para um lado e 3 N para o outro. Para a massa, é como se houvesse uma força só, de 5 N.",
+          "from": "wbPH4OnSWdY@16:56"
+        }
+      ]
+    },
+    {
+      "icon": "move",
+      "title": "Diagrama de corpo livre",
+      "text": "Separe **um** corpo e desenhe só as forças que agem **nele**. Escolha o sentido positivo: aqui, x cresce para a direita. Força para a direita entra com mais, e para a esquerda, com menos. Some e iguale a $mẍ$.",
+      "week": 1,
+      "from": "wbPH4OnSWdY@15:57",
+      "examples": [
+        {
+          "title": "O carrinho do mercado",
+          "text": "Quatro forças: o empurrão, o atrito, o peso e a normal, que é o chão segurando o carrinho.",
+          "from": "wbPH4OnSWdY@19:29"
+        },
+        {
+          "title": "Um diagrama para cada carrinho",
+          "text": "A corda puxa o de trás para a frente e o da frente para trás. São as duas pontas do mesmo puxão, $T$.",
+          "from": "wbPH4OnSWdY@23:45"
+        },
+        {
+          "title": "A mola encolhida",
+          "text": "A massa está à esquerda do repouso. A mola, apertada contra a parede, a empurra para a direita.",
+          "from": "4MRGQz6tIY4@3:57"
+        },
+        {
+          "title": "A força que é do outro",
+          "text": "O livro também empurra a mesa. Mas essa força age na mesa, e não entra no diagrama do livro."
+        }
+      ]
+    },
+    {
+      "icon": "activity",
+      "title": "O vaivém da mola",
+      "text": "A mola faz a força $−kx$: quanto mais longe do **repouso**, mais forte, e sempre de volta. A massa passa do ponto e vira um vaivém. A **amplitude** é até onde ela vai. O **período**, $T$, é o tempo de ir e voltar.",
+      "week": 2,
+      "from": "X5Llo22gj5I@11:47",
+      "examples": [
+        {
+          "title": "Quatro fotos de uma volta",
+          "text": "Nas pontas a massa para, e a mola puxa ou empurra ao máximo. No meio ela passa correndo, sem força.",
+          "from": "X5Llo22gj5I@20:02"
+        },
+        {
+          "title": "Puxar mais não muda o tempo",
+          "text": "Solte de 2 cm ou de 4 cm: as duas ondas cruzam o zero juntas. O período é o mesmo.",
+          "from": "X5Llo22gj5I@22:33"
+        },
+        {
+          "title": "Mola quatro vezes mais dura",
+          "text": "O $k$ está dentro de uma raiz. Com $k$ 4 vezes maior, o período cai pela metade.",
+          "from": "X5Llo22gj5I@11:18"
+        },
+        {
+          "title": "Pendurada no teto",
+          "text": "O peso estica a mola até um novo repouso. O vaivém acontece em volta dele.",
+          "from": "X5Llo22gj5I@21:34"
+        }
+      ]
+    },
+    {
+      "icon": "sigma",
+      "title": "A equação com as três peças",
+      "text": "$mẍ + bẋ + kx = f$ é a segunda lei arrumada. A força $f$ se reparte entre a massa, o amortecedor $b$ e a mola $k$. O **amortecedor** é um pistão dentro de óleo. Os **pontos em cima do x** dizem a que cada peça reage.",
+      "week": 3,
+      "from": "4MRGQz6tIY4@7:15",
+      "examples": [
+        {
+          "title": "Do desenho para a conta",
+          "text": "A massa vai para a direita. A força $f$ entra com mais. A mola e o amortecedor entram com menos.",
+          "from": "4MRGQz6tIY4@6:45"
+        },
+        {
+          "title": "A porta que fecha sozinha",
+          "text": "A mola fecha a porta. O pistão, lá no alto, não a deixa bater."
+        },
+        {
+          "title": "Uma foto com números",
+          "text": "A mola tira 5 N e o amortecedor tira 2 N de uma força de 10 N. Sobram 3 N para acelerar 2 kg."
+        },
+        {
+          "title": "Outras letras, a mesma equação",
+          "text": "O vídeo usa $y$ para baixo e chama a força de $u$. Aqui é $x$ para o lado e $f$. As peças são as mesmas.",
+          "from": "4MRGQz6tIY4@8:38"
+        }
+      ]
+    },
+    {
+      "icon": "undo-2",
+      "title": "Três jeitos de voltar",
+      "text": "Solte a massa longe do repouso. Com $b$ pequeno, ela balança e vai parando: **subamortecido**. Com $b$ grande, volta arrastada: **superamortecido**. Na fronteira, em $b = 2√(km)$, está o amortecimento **crítico**.",
+      "week": 3,
+      "from": "By8cOJqo1GA@21:43",
+      "examples": [
+        {
+          "title": "Balança e vai parando",
+          "text": "Cada pico é menor que o anterior. A linha tracejada mostra a altura encolhendo.",
+          "from": "By8cOJqo1GA@14:32"
+        },
+        {
+          "title": "Volta arrastada",
+          "text": "Com amortecedor demais, a massa não passa do ponto, mas demora muito a chegar.",
+          "from": "By8cOJqo1GA@19:39"
+        },
+        {
+          "title": "Na fronteira",
+          "text": "Em verde, o crítico. Ele chega bem antes do arrastado e não passa do ponto.",
+          "from": "By8cOJqo1GA@20:42"
+        },
+        {
+          "title": "Amortecedor gasto",
+          "text": "Com o amortecedor gasto, o carro balança muito depois da lombada. Com o bom, assenta logo."
+        }
+      ]
+    },
+    {
+      "icon": "metronome",
+      "title": "Força de fora e ressonância",
+      "text": "Uma força que vai e volta acaba impondo o **ritmo dela** à massa. Mas o tamanho do balanço depende desse ritmo. Perto da **frequência natural**, a da massa solta, ele cresce muito: é a **ressonância**.",
+      "week": 4,
+      "from": "Z_QqCKGqiq8@0:51",
+      "examples": [
+        {
+          "title": "Devagar demais, depressa demais",
+          "text": "Com a força lenta, a massa acompanha. Com a rápida, a mesma força mal a tira do lugar.",
+          "from": "Z_QqCKGqiq8@7:54"
+        },
+        {
+          "title": "O pico",
+          "text": "A resposta em cada frequência. Com pouco amortecimento o pico é alto. Com muito, quase some.",
+          "from": "Z_QqCKGqiq8@8:55"
+        },
+        {
+          "title": "Cresce até empatar",
+          "text": "Na ressonância, o balanço cresce até o amortecedor tirar tanta energia quanto entra.",
+          "from": "Z_QqCKGqiq8@20:01"
+        },
+        {
+          "title": "Escolher uma rádio",
+          "text": "Todas as estações chegam à antena. O rádio só responde forte à que está no ritmo dele.",
+          "from": "Z_QqCKGqiq8@17:03"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Dinâmica newtoniana",
+        "by": "UNIVESP",
+        "youtube": "a82coFMDrnA",
+        "length": "23:18",
+        "why": "As duas primeiras leis. Pode passar rápido pela parte do espaço absoluto e volte a prestar atenção na segunda lei, aos 12 minutos.",
+        "week": 1
+      },
+      {
+        "title": "Terceira lei e diagrama do corpo livre",
+        "by": "UNIVESP",
+        "youtube": "wbPH4OnSWdY",
+        "length": "28:17",
+        "why": "O diagrama começa perto dos 16 minutos. Nos exemplos, pause e desenhe as setas antes dele.",
+        "week": 1
+      },
+      {
+        "title": "Equação do movimento do MHS",
+        "by": "UNIVESP",
+        "youtube": "X5Llo22gj5I",
+        "length": "24:37",
+        "why": "MHS é o vaivém da mola sem atrito. Veja a animação aos 20 minutos antes das contas, e depois volte ao começo.",
+        "week": 2
+      },
+      {
+        "title": "Oscilações amortecidas",
+        "by": "UNIVESP",
+        "youtube": "By8cOJqo1GA",
+        "length": "28:38",
+        "why": "Compare as animações, com pouco e com muito amortecimento. As fórmulas do fim, com cosh e senh, podem ficar para depois.",
+        "week": 3
+      },
+      {
+        "title": "Modelagem massa-mola-amortecedor",
+        "by": "Destrinchando na Elétrica",
+        "youtube": "4MRGQz6tIY4",
+        "length": "10:04",
+        "why": "A equação montada passo a passo. Aqui a massa anda na vertical: refaça o desenho com ela deitada.",
+        "week": 3
+      },
+      {
+        "title": "Oscilações forçadas e ressonância",
+        "by": "UNIVESP",
+        "youtube": "Z_QqCKGqiq8",
+        "length": "22:59",
+        "why": "Olhe o gráfico do pico, aos 8 minutos, e as três animações do fim: abaixo, em cima e acima da ressonância.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Força e movimento: noções básicas",
+        "by": "PhET, Universidade do Colorado, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/forces-and-motion-basics",
+        "open": "Abrir a simulação",
+        "why": "Ligue a soma das forças e os valores. Antes de empurrar, diga o tamanho e o lado da seta que vai sobrar.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Massas e molas: básico",
+        "by": "PhET, Universidade do Colorado, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/masses-and-springs-basics",
+        "open": "Abrir a simulação",
+        "why": "Pendure massas diferentes na mesma mola e conte as voltas em 10 segundos. Anote a sua aposta antes.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Massas e molas",
+        "by": "PhET, Universidade do Colorado, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/masses-and-springs",
+        "open": "Abrir a simulação",
+        "why": "Mude o amortecimento e solte a massa sempre da mesma altura. Quantas vezes ela ainda passa do ponto?",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Ressonância",
+        "by": "Wikipédia, em português",
+        "url": "https://pt.wikipedia.org/wiki/Resson%C3%A2ncia",
+        "open": "Ler o artigo",
+        "why": "Procure um exemplo que você já viu de perto e diga quem é a massa, quem é a mola e quem empurra.",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Física Universitária, volume 1",
+        "by": "OpenStax, em português",
+        "url": "https://openstax.org/details/books/f%C3%ADsica-universit%C3%A1ria-volume-1",
+        "open": "Abrir o livro",
+        "why": "Livro aberto e completo, para quando quiser exercícios. Os capítulos das leis de Newton e o de oscilações cobrem este módulo.",
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "fis-m1-q01": [
+      "a82coFMDrnA@12:43",
+      "wbPH4OnSWdY@16:56"
+    ],
+    "fis-m1-q02": [
+      "a82coFMDrnA@5:33",
+      "a82coFMDrnA@6:32"
+    ],
+    "fis-m1-q03": [
+      "wbPH4OnSWdY@7:44"
+    ],
+    "fis-m1-q04": [
+      "wbPH4OnSWdY@16:26",
+      "wbPH4OnSWdY@20:25"
+    ],
+    "fis-m1-q05": [
+      "a82coFMDrnA@12:43",
+      "a82coFMDrnA@14:18"
+    ],
+    "fis-m1-q06": [
+      "wbPH4OnSWdY@3:07",
+      "wbPH4OnSWdY@6:44"
+    ],
+    "fis-m1-q07": [
+      "4MRGQz6tIY4@3:57",
+      "wbPH4OnSWdY@6:15"
+    ],
+    "fis-m1-q08": [
+      "a82coFMDrnA@14:18",
+      "a82coFMDrnA@15:22"
+    ],
+    "fis-m1-q09": [
+      "X5Llo22gj5I@3:24",
+      "X5Llo22gj5I@15:43"
+    ],
+    "fis-m1-q10": [
+      "X5Llo22gj5I@11:47",
+      "X5Llo22gj5I@14:45"
+    ],
+    "fis-m1-q11": [
+      "X5Llo22gj5I@11:47",
+      "X5Llo22gj5I@12:17"
+    ],
+    "fis-m1-q12": [
+      "X5Llo22gj5I@11:47",
+      "X5Llo22gj5I@12:17"
+    ],
+    "fis-m1-q13": [
+      "X5Llo22gj5I@11:18",
+      "X5Llo22gj5I@12:17"
+    ],
+    "fis-m1-q14": [
+      "X5Llo22gj5I@22:04",
+      "X5Llo22gj5I@22:33"
+    ],
+    "fis-m1-q15": [
+      "X5Llo22gj5I@12:17",
+      "X5Llo22gj5I@12:50"
+    ],
+    "fis-m1-q16": [
+      "X5Llo22gj5I@15:15"
+    ],
+    "fis-m1-q17": [
+      "4MRGQz6tIY4@4:26",
+      "By8cOJqo1GA@5:04"
+    ],
+    "fis-m1-q18": [
+      "4MRGQz6tIY4@7:44",
+      "By8cOJqo1GA@7:06"
+    ],
+    "fis-m1-q19": [
+      "By8cOJqo1GA@21:12"
+    ],
+    "fis-m1-q20": [
+      "By8cOJqo1GA@19:39",
+      "By8cOJqo1GA@21:12"
+    ],
+    "fis-m1-q21": [
+      "By8cOJqo1GA@9:28",
+      "By8cOJqo1GA@10:25",
+      "By8cOJqo1GA@16:01"
+    ],
+    "fis-m1-q22": [
+      "By8cOJqo1GA@19:39",
+      "By8cOJqo1GA@20:42"
+    ],
+    "fis-m1-q23": [
+      "By8cOJqo1GA@10:25",
+      "By8cOJqo1GA@11:59"
+    ],
+    "fis-m1-q24": [
+      "By8cOJqo1GA@17:40",
+      "By8cOJqo1GA@19:11"
+    ],
+    "fis-m1-q25": [
+      "Z_QqCKGqiq8@3:57",
+      "Z_QqCKGqiq8@5:24"
+    ],
+    "fis-m1-q26": [
+      "Z_QqCKGqiq8@0:51",
+      "Z_QqCKGqiq8@19:34"
+    ],
+    "fis-m1-q27": [
+      "Z_QqCKGqiq8@7:26",
+      "Z_QqCKGqiq8@8:24"
+    ],
+    "fis-m1-q28": [
+      "Z_QqCKGqiq8@2:54",
+      "Z_QqCKGqiq8@7:54"
+    ],
+    "fis-m1-q29": [
+      "Z_QqCKGqiq8@8:55",
+      "Z_QqCKGqiq8@11:59",
+      "Z_QqCKGqiq8@20:01"
+    ],
+    "fis-m1-q30": [
+      "Z_QqCKGqiq8@8:55",
+      "Z_QqCKGqiq8@9:59"
+    ],
+    "fis-m1-q31": [
+      "Z_QqCKGqiq8@8:55",
+      "Z_QqCKGqiq8@9:26"
+    ],
+    "fis-m1-q32": [
+      "Z_QqCKGqiq8@7:54",
+      "Z_QqCKGqiq8@8:24"
+    ],
+    "fis-m1-fc01": [
+      "a82coFMDrnA@6:01"
+    ],
+    "fis-m1-fc02": [
+      "a82coFMDrnA@12:43"
+    ],
+    "fis-m1-fc03": [
+      "wbPH4OnSWdY@3:41"
+    ],
+    "fis-m1-fc04": [
+      "wbPH4OnSWdY@3:07"
+    ],
+    "fis-m1-fc05": [
+      "wbPH4OnSWdY@16:56"
+    ],
+    "fis-m1-fc06": [
+      "wbPH4OnSWdY@15:57",
+      "wbPH4OnSWdY@16:26"
+    ],
+    "fis-m1-fc07": [
+      "wbPH4OnSWdY@21:19"
+    ],
+    "fis-m1-fc08": [
+      "wbPH4OnSWdY@20:25"
+    ],
+    "fis-m1-fc09": [
+      "a82coFMDrnA@12:43"
+    ],
+    "fis-m1-fc10": [
+      "a82coFMDrnA@19:18",
+      "a82coFMDrnA@20:13"
+    ],
+    "fis-m1-fc11": [
+      "X5Llo22gj5I@21:34"
+    ],
+    "fis-m1-fc12": [
+      "X5Llo22gj5I@11:18"
+    ],
+    "fis-m1-fc13": [
+      "X5Llo22gj5I@11:18"
+    ],
+    "fis-m1-fc14": [
+      "X5Llo22gj5I@14:45"
+    ],
+    "fis-m1-fc15": [
+      "X5Llo22gj5I@12:17"
+    ],
+    "fis-m1-fc16": [
+      "X5Llo22gj5I@11:47"
+    ],
+    "fis-m1-fc17": [
+      "X5Llo22gj5I@22:33"
+    ],
+    "fis-m1-fc18": [
+      "X5Llo22gj5I@3:24",
+      "X5Llo22gj5I@16:40"
+    ],
+    "fis-m1-fc19": [
+      "X5Llo22gj5I@21:34"
+    ],
+    "fis-m1-fc20": [
+      "X5Llo22gj5I@12:17",
+      "X5Llo22gj5I@12:50"
+    ],
+    "fis-m1-fc21": [
+      "4MRGQz6tIY4@8:38"
+    ],
+    "fis-m1-fc22": [
+      "4MRGQz6tIY4@8:38"
+    ],
+    "fis-m1-fc23": [
+      "4MRGQz6tIY4@4:26",
+      "By8cOJqo1GA@2:41"
+    ],
+    "fis-m1-fc24": [
+      "4MRGQz6tIY4@4:26"
+    ],
+    "fis-m1-fc25": [
+      "By8cOJqo1GA@3:11",
+      "By8cOJqo1GA@5:33"
+    ],
+    "fis-m1-fc26": [
+      "By8cOJqo1GA@15:31"
+    ],
+    "fis-m1-fc27": [
+      "By8cOJqo1GA@19:11",
+      "By8cOJqo1GA@22:08"
+    ],
+    "fis-m1-fc28": [
+      "By8cOJqo1GA@21:12"
+    ],
+    "fis-m1-fc29": [
+      "By8cOJqo1GA@21:12"
+    ],
+    "fis-m1-fc30": [
+      "By8cOJqo1GA@19:39"
+    ],
+    "fis-m1-fc31": [
+      "Z_QqCKGqiq8@0:51",
+      "X5Llo22gj5I@10:50"
+    ],
+    "fis-m1-fc32": [
+      "Z_QqCKGqiq8@0:51",
+      "Z_QqCKGqiq8@21:30"
+    ],
+    "fis-m1-fc33": [
+      "Z_QqCKGqiq8@5:24"
+    ],
+    "fis-m1-fc34": [
+      "Z_QqCKGqiq8@5:24"
+    ],
+    "fis-m1-fc35": [
+      "Z_QqCKGqiq8@2:54",
+      "Z_QqCKGqiq8@7:54"
+    ],
+    "fis-m1-fc36": [
+      "Z_QqCKGqiq8@7:54",
+      "Z_QqCKGqiq8@8:24"
+    ],
+    "fis-m1-fc37": [
+      "Z_QqCKGqiq8@20:01"
+    ],
+    "fis-m1-fc38": [
+      "X5Llo22gj5I@12:17"
+    ],
+    "fis-m1-fc39": [
+      "Z_QqCKGqiq8@8:55",
+      "Z_QqCKGqiq8@21:56"
+    ],
+    "fis-m1-fc40": [
+      "Z_QqCKGqiq8@16:32",
+      "Z_QqCKGqiq8@17:03"
+    ]
+  },
+  "extras": {
+    "fis-m1-q01": "A conta com estes números é complemento.",
+    "fis-m1-q02": "A aula explica a lei. O disco no gelo é complemento.",
+    "fis-m1-q03": "A conta com estes números é complemento.",
+    "fis-m1-q04": "A aula usa caixas sobre um carrinho. O livro é complemento.",
+    "fis-m1-q05": "A aula diz que a aceleração vem de derivar a posição duas vezes. O gráfico é complemento.",
+    "fis-m1-q06": "Aos 8:54, a aula diz que as forças do par se anulam. Isso vale para os dois ímãs somados como um conjunto só. Em cada ímã, há uma força.",
+    "fis-m1-q07": "Os vídeos dizem para que lado a mola age. A conta com estes números é complemento.",
+    "fis-m1-q08": "A conta com estes números é complemento.",
+    "fis-m1-q10": "A aula define os dois. O gráfico é complemento.",
+    "fis-m1-q11": "A conta com estes números é complemento.",
+    "fis-m1-q12": "A conta com estes números é complemento.",
+    "fis-m1-q13": "A aula diz o efeito da mola. O gráfico é complemento.",
+    "fis-m1-q14": "A Lua e o pêndulo são complemento.",
+    "fis-m1-q15": "A conta com estes números é complemento.",
+    "fis-m1-q16": "A aula dá a força com o sinal. O código é complemento.",
+    "fis-m1-q17": "Aos 3:41, o vídeo da Destrinchando na Elétrica chama as duas forças de restauradoras. Só a da mola é: o amortecedor freia, mas não traz de volta.",
+    "fis-m1-q18": "A conta com estes números é complemento.",
+    "fis-m1-q19": "A aula dá o limite como γ = 2ω₀. É a mesma conta, com γ = b/m. A animação é complemento.",
+    "fis-m1-q20": "A aula mostra animações com outros valores. O gráfico é complemento.",
+    "fis-m1-q21": "O sino é complemento.",
+    "fis-m1-q23": "O carro é complemento.",
+    "fis-m1-q24": "A aula dá a solução com duas exponenciais. As raízes são complemento.",
+    "fis-m1-q25": "A conta com estes números é complemento.",
+    "fis-m1-q26": "A aula fala da massa com mola. O balanço de criança é complemento.",
+    "fis-m1-q27": "A aula mostra o pico. A mesa e a conta são complemento.",
+    "fis-m1-q28": "A conta com estes números é complemento.",
+    "fis-m1-q30": "A aula mostra duas curvas. Estas três são complemento.",
+    "fis-m1-q31": "A conta com estes números é complemento.",
+    "fis-m1-q32": "A aula explica a força rápida e o pico. A máquina de lavar é complemento.",
+    "fis-m1-fc07": "A conta com estes números é complemento.",
+    "fis-m1-fc08": "A aula diz que ela sempre entra. A definição é complemento.",
+    "fis-m1-fc09": "A conta com estes números é complemento.",
+    "fis-m1-fc13": "A conta com estes números é complemento.",
+    "fis-m1-fc15": "A conta com estes números é complemento.",
+    "fis-m1-fc19": "A aula mostra a mola na vertical e pede para achar o repouso. O resto é complemento.",
+    "fis-m1-fc22": "O vídeo para na primeira forma. Passar para o outro lado é complemento.",
+    "fis-m1-fc24": "A conta com estes números é complemento.",
+    "fis-m1-fc28": "A aula escreve γ = 2ω₀. É a mesma conta, com γ = b/m.",
+    "fis-m1-fc29": "A conta com estes números é complemento.",
+    "fis-m1-fc38": "A conta com estes números é complemento.",
+    "fis-m1-fc39": "Aos 9:26, a aula diz que um fator maior vem com amortecimento maior. É um engano da fala: é menor."
+  }
+}

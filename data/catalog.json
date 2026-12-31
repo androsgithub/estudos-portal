@@ -205,6 +205,28 @@
       ]
     },
     {
+      "id": "fisica",
+      "title": "Física",
+      "modules": [
+        {
+          "key": "fisica/01-mecanicos",
+          "title": "Sistemas mecânicos",
+          "cover": "./capas/fisica-mecanicos.svg",
+          "color": "#bfe0f0",
+          "coverAlt": "uma pessoa num balanço vermelho, sobre a grama",
+          "videos": []
+        },
+        {
+          "key": "fisica/02-circuitos",
+          "title": "Circuitos e motor",
+          "cover": "./capas/fisica-circuitos.svg",
+          "color": "#cfe8d8",
+          "coverAlt": "uma pilha, um resistor e uma lâmpada acesa ligados por um fio, com uma pessoa na frente",
+          "videos": []
+        }
+      ]
+    },
+    {
       "id": "controle",
       "title": "Controle e Automação",
       "modules": [

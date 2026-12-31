@@ -83,6 +83,7 @@ describe('aulas, resumo e exemplos', () => {
       'mat-m1': 'q17 q18 fc02 fc21 fc22 fc23 fc24 fc25',
       'mat-m2': 'q03 q05 q07 q15 q16 fc07 fc08 fc09 fc10 fc17 fc19 fc20',
       'mat-m3': 'q02 q03 q04 fc05 fc06 fc07 q27 q31 fc38 fc39',
+      'fis-m2': 'q02 fc01 fc02 fc05 fc09 fc27 fc40',
     }
     const known = Object.entries(outside).flatMap(([m, ids]) => ids.split(' ').map((id) => `${m}-${id}`))
     // Nos módulos de aula escrita, a aula está no cofre e nenhum item aponta para vídeo ou página.

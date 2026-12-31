@@ -1,4 +1,4 @@
-import { Accessibility, Activity, BadgeCheck, Bell, Binary, Blocks, Boxes, Braces, Brain, CalendarClock, ChartColumn, ClipboardCheck, Code, Container, Crosshair, Database, DoorOpen, Ear, Eye, FileJson, Files, FolderTree, Footprints, Funnel, Gauge, GitBranch, GitCompareArrows, Group, Hand, History, Hourglass, IdCard, KeyRound, Layers, Link, ListChecks, ListOrdered, ListPlus, ListTree, Lock, Mail, MessagesSquare, Mic, Monitor, Network, Package, Pause, PencilRuler, Plug, Puzzle, RefreshCw, Repeat, Route, Ruler, Scale, ScanSearch, Search, SearchCheck, Server, Shapes, Shield, ShieldCheck, Sigma, Smartphone, Split, Table, Table2, Target, Terminal, TestTube, ThumbsUp, Timer, Trash2, TriangleAlert, Undo2, Users, Video, Workflow, Wrench, Zap, ArrowLeftRight, ChartArea, ChartLine, CircuitBoard, Compass, FerrisWheel, Map, MapPin, Orbit, Radius, RotateCcw, SlidersHorizontal, SquareFunction, SquareRadical, TrendingDown, TrendingUp, TriangleRight, Waves, type LucideIcon } from 'lucide-react'
+import { Accessibility, Activity, BadgeCheck, Bell, Binary, Blocks, Boxes, Braces, Brain, CalendarClock, ChartColumn, ClipboardCheck, Code, Container, Crosshair, Database, DoorOpen, Ear, Eye, FileJson, Files, FolderTree, Footprints, Funnel, Gauge, GitBranch, GitCompareArrows, Group, Hand, History, Hourglass, IdCard, KeyRound, Layers, Link, ListChecks, ListOrdered, ListPlus, ListTree, Lock, Mail, MessagesSquare, Mic, Monitor, Network, Package, Pause, PencilRuler, Plug, Puzzle, RefreshCw, Repeat, Route, Ruler, Scale, ScanSearch, Search, SearchCheck, Server, Shapes, Shield, ShieldCheck, Sigma, Smartphone, Split, Table, Table2, Target, Terminal, TestTube, ThumbsUp, Timer, Trash2, TriangleAlert, Undo2, Users, Video, Workflow, Wrench, Zap, ArrowLeftRight, ChartArea, ChartLine, CircuitBoard, Compass, FerrisWheel, Map, MapPin, Orbit, Radius, RotateCcw, SlidersHorizontal, SquareFunction, SquareRadical, TrendingDown, TrendingUp, TriangleRight, Waves, BatteryCharging, Cog, Magnet, Metronome, Move, type LucideIcon } from 'lucide-react'
 
 /** Ícones que um assunto pode usar em data/<matéria>/estudo/*.json. */
 export const TOPIC_ICONS: Record<string, LucideIcon> = {
@@ -100,4 +100,9 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'trending-up': TrendingUp,
   'triangle-right': TriangleRight,
   'waves': Waves,
+  'battery-charging': BatteryCharging,
+  'cog': Cog,
+  'magnet': Magnet,
+  'metronome': Metronome,
+  'move': Move,
 }

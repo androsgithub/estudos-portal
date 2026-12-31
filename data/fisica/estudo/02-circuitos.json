@@ -1,0 +1,581 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: Leis de Kirchhoff",
+      "detail": "Dizer o que são corrente, tensão e resistência, e resolver um circuito com nós e malhas."
+    },
+    {
+      "title": "Semana 2: Capacitor e indutor",
+      "detail": "Achar a equação de um RC e de um RL e prever em quanto tempo eles se acomodam."
+    },
+    {
+      "title": "Semana 3: Circuito RLC",
+      "detail": "Reconhecer no circuito a equação da massa com mola e dizer se ele balança."
+    },
+    {
+      "title": "Semana 4: Motor de corrente contínua",
+      "detail": "Escrever a equação da malha e a do eixo, e explicar a corrente de um motor."
+    }
+  ],
+  "topics": [
+    {
+      "icon": "zap",
+      "title": "Corrente, tensão e resistência",
+      "text": "Pense em água em um cano. A **corrente** é quanto passa por segundo, em ampères. A **tensão** é a diferença de pressão entre dois pontos, em volts. A **resistência** é o aperto do cano, em ohms. A **lei de Ohm** junta os três: $V = R · I$.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Mais alto, mais pressão",
+          "text": "Com o mesmo cano, a caixa mais alta joga mais água. Com o mesmo resistor, mais tensão empurra mais corrente."
+        },
+        {
+          "title": "O cano apertado",
+          "text": "A pressão é a mesma nos dois. No cano apertado passa menos água. Mais resistência, menos corrente."
+        },
+        {
+          "title": "O pássaro no fio",
+          "text": "Os dois pés pousam no mesmo fio, e entre eles quase não há tensão. Tensão se mede entre dois pontos, como de um fio ao outro."
+        },
+        {
+          "title": "Doze volts em quatro ohms",
+          "text": "$12 / 4 = 3$ A. Dobre a tensão para 24 V, e a corrente dobra para 6 A. O gráfico é uma reta."
+        }
+      ]
+    },
+    {
+      "icon": "network",
+      "title": "As duas leis de Kirchhoff",
+      "text": "**Nó** é onde os fios se juntam. A soma das correntes que entram nele é igual à das que saem. **Malha** é um caminho fechado. Dê a volta somando o que a tensão sobe e desce: o total é zero. Com a lei de Ohm, isso resolve o circuito.",
+      "week": 1,
+      "from": "XaFe5b7pxP8@3:06",
+      "examples": [
+        {
+          "title": "Três entram, um sai",
+          "text": "Entram 2 A, 3 A e 1 A. Pelo quarto fio saem 6 A.",
+          "from": "XaFe5b7pxP8@4:42"
+        },
+        {
+          "title": "A volta na escada",
+          "text": "A fonte sobe 12 V. Um resistor desce 5 V, e o outro, 7 V. A volta termina na altura em que começou."
+        },
+        {
+          "title": "O circuito da aula",
+          "text": "Fonte de 16 V. Saem 4 A, que se dividem no nó: 2 A descem por R2, e 2 A seguem por R3 e R4.",
+          "from": "XaFe5b7pxP8@11:37"
+        },
+        {
+          "title": "Seta para o lado errado",
+          "text": "Você chuta o sentido da corrente, e a conta dá −2 A. Não refaça: são 2 A para o outro lado."
+        }
+      ]
+    },
+    {
+      "icon": "battery-charging",
+      "title": "O capacitor e o circuito RC",
+      "text": "O **capacitor** junta carga em duas placas: $q = C · v$. A corrente nele é a pressa com que a tensão muda: $i = C \\frac{dv}{dt}$. Com um resistor e uma fonte $V$, a malha dá $RC \\frac{dv}{dt} + v = V$. O tempo $RC$ marca o ritmo.",
+      "week": 2,
+      "from": "xjI9Ju2RHOg@2:13",
+      "examples": [
+        {
+          "title": "O balde e a torneira",
+          "text": "A corrente é a torneira, e a tensão, o nível. Com a mesma água, o balde largo fica com o nível mais baixo."
+        },
+        {
+          "title": "Enche rápido, depois devagar",
+          "text": "Fonte de 10 V, 2 kΩ e 0,5 mF. A corrente começa em 5 mA e some. A tensão sobe cada vez mais devagar.",
+          "from": "xjI9Ju2RHOg@9:45"
+        },
+        {
+          "title": "Cinco vezes RC",
+          "text": "A cada tempo RC, entram 63% do que faltava. Depois de cinco, o capacitor está cheio para quase todo uso."
+        },
+        {
+          "title": "Virar a chave",
+          "text": "Com a fonte, a corrente leva carga até o capacitor. Sem ela, a carga volta pelo mesmo resistor, no sentido contrário.",
+          "from": "xjI9Ju2RHOg@10:13"
+        }
+      ]
+    },
+    {
+      "icon": "magnet",
+      "title": "O indutor e o circuito RL",
+      "text": "O **indutor** é um fio enrolado. A tensão nele é a pressa com que a corrente muda: $v = L \\frac{di}{dt}$. Corrente parada, tensão zero. Com um resistor, a malha dá $L \\frac{di}{dt} + Ri = V$, e a corrente chega a $\\frac{V}{R}$ no ritmo $\\frac{L}{R}$.",
+      "week": 2,
+      "from": "xjI9Ju2RHOg@14:52",
+      "examples": [
+        {
+          "title": "A roda pesada",
+          "text": "A água bate, e a roda demora a pegar velocidade. A água para, e a roda ainda gira. O indutor faz isso com a corrente."
+        },
+        {
+          "title": "A corrente sobe aos poucos",
+          "text": "Fonte de 12 V, 4 Ω e 2 H. A corrente vai a 3 A. Em meio segundo, já fez 63% do caminho: 1,9 A.",
+          "from": "xjI9Ju2RHOg@15:52"
+        },
+        {
+          "title": "A faísca ao abrir",
+          "text": "Um indutor de 0,1 H leva 2 A. A chave corta tudo em um milésimo de segundo: $0,1 · 2 / 0,001 = 200$ V."
+        },
+        {
+          "title": "De um para o outro",
+          "text": "Capacitor cheio, ligado a um indutor. A energia passa para a bobina, volta ao capacitor com as placas trocadas e recomeça.",
+          "from": "xjI9Ju2RHOg@19:55"
+        }
+      ]
+    },
+    {
+      "icon": "waves",
+      "title": "O RLC balança como a mola",
+      "text": "O **RLC** junta os três em uma malha: $L \\frac{di}{dt} + Ri + \\frac{q}{C} = V$. A corrente é a derivada da carga, como a velocidade é a da posição. Ponha ao lado $mẍ + bẋ + kx = f$, de Sistemas mecânicos, e compare termo a termo.",
+      "week": 3,
+      "from": "cVF_tnQK76o@9:06",
+      "examples": [
+        {
+          "title": "Duas equações, uma forma",
+          "text": "Um circuito e um carrinho. Cada equação tem três termos somados e um empurrão do outro lado.",
+          "from": "cVF_tnQK76o@9:06"
+        },
+        {
+          "title": "Solte e veja",
+          "text": "Sem fonte, com 1 H, 2 Ω e 0,01 F. A carga balança a cada 0,63 s, e cada balanço é menor que o anterior.",
+          "from": "cVF_tnQK76o@20:35"
+        },
+        {
+          "title": "Três resistências",
+          "text": "O mesmo circuito com 2 Ω, 20 Ω e 60 Ω. Vinte é o limite, $2√(L/C)$: dali para cima, a carga não balança mais.",
+          "from": "cVF_tnQK76o@19:29"
+        },
+        {
+          "title": "O rádio no ritmo certo",
+          "text": "O circuito está afinado em 1000 kHz. A corrente dessa estação é a maior. A de 900 kHz fica com menos de um quarto dela.",
+          "from": "cVF_tnQK76o@22:16"
+        }
+      ]
+    },
+    {
+      "icon": "cog",
+      "title": "O motor: um circuito e um eixo",
+      "text": "Por dentro, o motor é uma malha: resistor, bobina e uma **tensão contrária**, $e = K · ω$, que cresce com o giro ω. Por fora, é um eixo empurrado pelo **torque**, a força de girar: $T = K · i$. A corrente move o eixo, e o eixo responde na malha.",
+      "week": 4,
+      "from": "HCnMdfQgDmI@0:26",
+      "examples": [
+        {
+          "title": "O motor por dentro",
+          "text": "A fonte empurra a corrente pelo resistor e pela bobina. A tensão contrária empurra de volta: $V = Ri + L \\frac{di}{dt} + e$.",
+          "from": "HCnMdfQgDmI@2:00"
+        },
+        {
+          "title": "Quem fica com os 12 volts",
+          "text": "A bobina tem 1,5 Ω. Parado, os 12 V caem nela: 8 A. Girando com 9 V de tensão contrária, sobram 3 V: 2 A."
+        },
+        {
+          "title": "O carrinho e o eixo",
+          "text": "Força menos atrito move a massa. Torque menos atrito gira a inércia $J$. É a mesma conta, em linha reta ou girando.",
+          "from": "HCnMdfQgDmI@4:34"
+        },
+        {
+          "title": "A bicicleta na subida",
+          "text": "Motor de 36 V, 1 Ω e $K = 1$. No plano, 32 rad/s e 4 A. A subida pede mais torque: 20 rad/s e 16 A."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Leis de Kirchhoff",
+        "by": "UNIVESP",
+        "youtube": "XaFe5b7pxP8",
+        "length": "21:58",
+        "why": "As duas leis e um circuito resolvido do começo ao fim. Pause aos 8:36 e tente antes dele. A partir de 12:08 o assunto é outro, o amplificador operacional: pode pular.",
+        "week": 1
+      },
+      {
+        "title": "Circuitos RC, RL e LC",
+        "by": "UNIVESP",
+        "youtube": "xjI9Ju2RHOg",
+        "length": "23:10",
+        "why": "Como a lei das malhas vira equação com derivada. Não se prenda à integral: olhe o começo e o fim de cada curva.",
+        "week": 2
+      },
+      {
+        "title": "Circuitos RLC: oscilações eletromagnéticas",
+        "by": "UNIVESP",
+        "youtube": "cVF_tnQK76o",
+        "length": "27:12",
+        "why": "Fique com três partes: a equação da malha, aos 5:02, a comparação com a mecânica, aos 9:06, e a ressonância, aos 22:16. O trecho com números complexos pode esperar. Aos 20:16 o quadro traz um erro: a queda segue $R/(2L)$, e não $RC/2$.",
+        "week": 3
+      },
+      {
+        "title": "Modelar um motor CC com equações diferenciais",
+        "by": "DMD Engineering, em inglês",
+        "youtube": "HCnMdfQgDmI",
+        "length": "8:44",
+        "captions": true,
+        "why": "Comece por este. Ele desenha o circuito, depois o eixo, e liga os dois. Desenhe junto no papel.",
+        "week": 4
+      },
+      {
+        "title": "Modelo de motor CC",
+        "by": "Richard Stephan",
+        "youtube": "CvkUJEUcFyA",
+        "length": "15:14",
+        "why": "Aula mais avançada. Veja a mesma constante nos dois lados, aos 10:13, e o que muda ao enfraquecer o campo, aos 11:13. Pule o diagrama de blocos.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Monte circuitos de corrente contínua",
+        "by": "PhET, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc",
+        "open": "Abrir a simulação",
+        "why": "Monte o circuito do laboratório e meça cada corrente com o amperímetro.",
+        "week": 1
+      },
+      {
+        "title": "Leis de Kirchhoff",
+        "by": "Wikipédia",
+        "url": "https://pt.wikipedia.org/wiki/Leis_de_Kirchhoff",
+        "open": "Ler o artigo",
+        "why": "As duas leis com outros desenhos, para comparar com os da aula.",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Laboratório de capacitor",
+        "by": "PhET, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/capacitor-lab-basics",
+        "open": "Abrir a simulação",
+        "why": "Mude a área e a distância das placas e veja a carga e a tensão mudarem.",
+        "week": 2
+      },
+      {
+        "title": "Circuito RC",
+        "by": "Wikipédia",
+        "url": "https://pt.wikipedia.org/wiki/Circuito_RC",
+        "open": "Ler o artigo",
+        "why": "A equação da carga e da descarga, para conferir a que você achou.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Comparar o elétrico com o mecânico",
+        "by": "Erik Cheever, em inglês",
+        "url": "https://lpsa.swarthmore.edu/Analogs/ElectricalMechanicalAnalogs.html",
+        "open": "Ler o artigo",
+        "why": "Tente montar a sua própria tabela antes de abrir. A página mostra duas comparações possíveis: a desta semana põe a tensão no lugar da força.",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Monte circuitos de corrente alternada",
+        "by": "PhET, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-ac",
+        "open": "Abrir a simulação",
+        "why": "Ligue um capacitor carregado a um indutor e veja a corrente ir e voltar.",
+        "week": 3
+      },
+      {
+        "title": "Lei de Faraday",
+        "by": "PhET, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/faradays-law",
+        "open": "Abrir a simulação",
+        "why": "Mova o ímã depressa e devagar e olhe o que a bobina faz com a lâmpada.",
+        "week": 4
+      },
+      {
+        "title": "University Physics, volume 2",
+        "by": "OpenStax, em inglês",
+        "url": "https://openstax.org/details/books/university-physics-volume-2",
+        "open": "Abrir o livro",
+        "why": "Eletricidade e magnetismo desde o começo, com exercícios. Use para o que ficar solto.",
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "fis-m2-q01": [
+      "XaFe5b7pxP8@7:36",
+      "XaFe5b7pxP8@8:02"
+    ],
+    "fis-m2-q02": [],
+    "fis-m2-q03": [
+      "XaFe5b7pxP8@8:02"
+    ],
+    "fis-m2-q04": [
+      "XaFe5b7pxP8@3:39",
+      "XaFe5b7pxP8@4:11"
+    ],
+    "fis-m2-q05": [
+      "XaFe5b7pxP8@5:40",
+      "XaFe5b7pxP8@6:11"
+    ],
+    "fis-m2-q06": [
+      "XaFe5b7pxP8@9:06",
+      "XaFe5b7pxP8@9:36"
+    ],
+    "fis-m2-q07": [
+      "XaFe5b7pxP8@9:06",
+      "XaFe5b7pxP8@6:39"
+    ],
+    "fis-m2-q08": [
+      "XaFe5b7pxP8@9:06"
+    ],
+    "fis-m2-q09": [
+      "xjI9Ju2RHOg@1:14",
+      "xjI9Ju2RHOg@5:01"
+    ],
+    "fis-m2-q10": [
+      "xjI9Ju2RHOg@11:11"
+    ],
+    "fis-m2-q11": [
+      "xjI9Ju2RHOg@8:25",
+      "xjI9Ju2RHOg@11:42"
+    ],
+    "fis-m2-q12": [
+      "xjI9Ju2RHOg@7:55",
+      "xjI9Ju2RHOg@15:52"
+    ],
+    "fis-m2-q13": [
+      "xjI9Ju2RHOg@1:14",
+      "xjI9Ju2RHOg@10:13"
+    ],
+    "fis-m2-q14": [
+      "xjI9Ju2RHOg@15:23"
+    ],
+    "fis-m2-q15": [
+      "xjI9Ju2RHOg@1:44"
+    ],
+    "fis-m2-q16": [
+      "xjI9Ju2RHOg@9:16",
+      "xjI9Ju2RHOg@10:43"
+    ],
+    "fis-m2-q17": [
+      "cVF_tnQK76o@5:02"
+    ],
+    "fis-m2-q18": [
+      "cVF_tnQK76o@9:06"
+    ],
+    "fis-m2-q19": [
+      "cVF_tnQK76o@15:23",
+      "xjI9Ju2RHOg@20:15"
+    ],
+    "fis-m2-q20": [
+      "cVF_tnQK76o@20:35",
+      "cVF_tnQK76o@25:30"
+    ],
+    "fis-m2-q21": [
+      "cVF_tnQK76o@19:29",
+      "cVF_tnQK76o@20:25"
+    ],
+    "fis-m2-q22": [
+      "xjI9Ju2RHOg@19:55",
+      "xjI9Ju2RHOg@20:44",
+      "cVF_tnQK76o@25:30"
+    ],
+    "fis-m2-q23": [
+      "cVF_tnQK76o@22:16",
+      "cVF_tnQK76o@22:43"
+    ],
+    "fis-m2-q24": [
+      "cVF_tnQK76o@9:06"
+    ],
+    "fis-m2-q25": [
+      "HCnMdfQgDmI@2:32",
+      "CvkUJEUcFyA@4:22"
+    ],
+    "fis-m2-q26": [
+      "HCnMdfQgDmI@6:38"
+    ],
+    "fis-m2-q27": [
+      "CvkUJEUcFyA@10:13",
+      "HCnMdfQgDmI@6:38"
+    ],
+    "fis-m2-q28": [
+      "HCnMdfQgDmI@6:04",
+      "HCnMdfQgDmI@6:38"
+    ],
+    "fis-m2-q29": [
+      "HCnMdfQgDmI@4:34",
+      "HCnMdfQgDmI@5:01"
+    ],
+    "fis-m2-q30": [
+      "CvkUJEUcFyA@11:13",
+      "CvkUJEUcFyA@12:12"
+    ],
+    "fis-m2-q31": [
+      "HCnMdfQgDmI@5:01"
+    ],
+    "fis-m2-q32": [
+      "HCnMdfQgDmI@2:32",
+      "HCnMdfQgDmI@0:00"
+    ],
+    "fis-m2-fc01": [],
+    "fis-m2-fc02": [],
+    "fis-m2-fc03": [
+      "XaFe5b7pxP8@8:02"
+    ],
+    "fis-m2-fc04": [
+      "XaFe5b7pxP8@8:02"
+    ],
+    "fis-m2-fc05": [],
+    "fis-m2-fc06": [
+      "XaFe5b7pxP8@2:02",
+      "XaFe5b7pxP8@2:32"
+    ],
+    "fis-m2-fc07": [
+      "XaFe5b7pxP8@3:39",
+      "XaFe5b7pxP8@9:06"
+    ],
+    "fis-m2-fc08": [
+      "XaFe5b7pxP8@5:13"
+    ],
+    "fis-m2-fc09": [],
+    "fis-m2-fc10": [
+      "XaFe5b7pxP8@5:40",
+      "XaFe5b7pxP8@8:02"
+    ],
+    "fis-m2-fc11": [
+      "xjI9Ju2RHOg@1:14"
+    ],
+    "fis-m2-fc12": [
+      "xjI9Ju2RHOg@5:01"
+    ],
+    "fis-m2-fc13": [
+      "xjI9Ju2RHOg@5:01",
+      "xjI9Ju2RHOg@5:28"
+    ],
+    "fis-m2-fc14": [
+      "xjI9Ju2RHOg@11:42"
+    ],
+    "fis-m2-fc15": [
+      "xjI9Ju2RHOg@11:42"
+    ],
+    "fis-m2-fc16": [
+      "xjI9Ju2RHOg@1:44"
+    ],
+    "fis-m2-fc17": [
+      "xjI9Ju2RHOg@1:44"
+    ],
+    "fis-m2-fc18": [
+      "xjI9Ju2RHOg@16:22"
+    ],
+    "fis-m2-fc19": [
+      "xjI9Ju2RHOg@16:22"
+    ],
+    "fis-m2-fc20": [
+      "xjI9Ju2RHOg@19:55"
+    ],
+    "fis-m2-fc21": [
+      "cVF_tnQK76o@5:02"
+    ],
+    "fis-m2-fc22": [
+      "cVF_tnQK76o@9:06"
+    ],
+    "fis-m2-fc23": [
+      "cVF_tnQK76o@9:06"
+    ],
+    "fis-m2-fc24": [
+      "cVF_tnQK76o@9:06"
+    ],
+    "fis-m2-fc25": [
+      "cVF_tnQK76o@3:44",
+      "xjI9Ju2RHOg@20:15"
+    ],
+    "fis-m2-fc26": [
+      "cVF_tnQK76o@15:23"
+    ],
+    "fis-m2-fc27": [],
+    "fis-m2-fc28": [
+      "cVF_tnQK76o@25:30"
+    ],
+    "fis-m2-fc29": [
+      "cVF_tnQK76o@19:58"
+    ],
+    "fis-m2-fc30": [
+      "cVF_tnQK76o@22:16",
+      "cVF_tnQK76o@22:43"
+    ],
+    "fis-m2-fc31": [
+      "HCnMdfQgDmI@0:26",
+      "HCnMdfQgDmI@0:57"
+    ],
+    "fis-m2-fc32": [
+      "HCnMdfQgDmI@2:32",
+      "HCnMdfQgDmI@7:14"
+    ],
+    "fis-m2-fc33": [
+      "HCnMdfQgDmI@5:01",
+      "HCnMdfQgDmI@7:46"
+    ],
+    "fis-m2-fc34": [
+      "HCnMdfQgDmI@2:32",
+      "HCnMdfQgDmI@3:01"
+    ],
+    "fis-m2-fc35": [
+      "HCnMdfQgDmI@6:38",
+      "CvkUJEUcFyA@2:55"
+    ],
+    "fis-m2-fc36": [
+      "HCnMdfQgDmI@6:38"
+    ],
+    "fis-m2-fc37": [
+      "HCnMdfQgDmI@6:04"
+    ],
+    "fis-m2-fc38": [
+      "CvkUJEUcFyA@4:22"
+    ],
+    "fis-m2-fc39": [
+      "CvkUJEUcFyA@11:44",
+      "CvkUJEUcFyA@12:12"
+    ],
+    "fis-m2-fc40": []
+  },
+  "extras": {
+    "fis-m2-q01": "A aula usa a lei de Ohm sem explicar. A conta com estes números é complemento.",
+    "fis-m2-q03": "A aula usa a lei de Ohm em cada resistor. A leitura do gráfico é complemento.",
+    "fis-m2-q04": "A aula dá a regra e a convenção de sinais. A conta com estes números é complemento.",
+    "fis-m2-q05": "A aula soma as tensões da malha. A conta com estes números é complemento.",
+    "fis-m2-q06": "A aula mostra que, em um nó com só dois fios, as correntes são iguais. A ideia da corrente gasta é complemento.",
+    "fis-m2-q07": "A aula aplica as duas leis em um circuito com desvio. O caso das tomadas é complemento.",
+    "fis-m2-q08": "A aula diz que a soma do que entra é igual à do que sai. A comparação com o Kubernetes é complemento.",
+    "fis-m2-q09": "A aula dá a tensão do capacitor e liga corrente com carga. A conta com estes números é complemento.",
+    "fis-m2-q10": "A aula explica o tempo RC. A conta com estes números é complemento.",
+    "fis-m2-q11": "A aula mostra a curva e o tempo RC. Comparar dois resistores é complemento.",
+    "fis-m2-q12": "A aula mostra o fim da carga e da subida da corrente. Comparar os dois lado a lado é complemento.",
+    "fis-m2-q13": "A aula fala da carga guardada e da descarga. O caso da fonte antiga é complemento.",
+    "fis-m2-q14": "O quadro da aula mostra essa conta com letras. Os números são complemento.",
+    "fis-m2-q15": "A aula dá a tensão do indutor. A faísca é complemento.",
+    "fis-m2-q16": "A aula diz que a corrente é a derivada da carga e fala da descarga. A conta é complemento.",
+    "fis-m2-q18": "O quadro da aula liga cada peça elétrica a uma mecânica. A troca por um capacitor maior é complemento.",
+    "fis-m2-q19": "As aulas dão a frequência natural. Passar para o tempo de um balanço é complemento.",
+    "fis-m2-q20": "A aula separa os casos e fala da perda de energia. A leitura deste gráfico é complemento.",
+    "fis-m2-q21": "A condição está no quadro da aula. A conta com estes números é complemento.",
+    "fis-m2-q23": "A aula mostra que a corrente é máxima na frequência natural. O rádio é complemento.",
+    "fis-m2-q24": "A aula põe as duas equações lado a lado. A conta com estes números é complemento.",
+    "fis-m2-q25": "As aulas dão a equação da malha e falam da corrente alta com o eixo bloqueado. A conta é complemento.",
+    "fis-m2-q26": "A aula define a constante e dá a equação. A conta com estes números é complemento.",
+    "fis-m2-q27": "O professor diz que a constante é a mesma. A conta com estes números é complemento.",
+    "fis-m2-q28": "A aula dá as duas equações do motor. O caso da carga que muda é complemento.",
+    "fis-m2-q29": "A aula monta a equação do eixo. A conta com estes números é complemento.",
+    "fis-m2-q31": "A aula monta a equação do eixo. A comparação com o carrinho é complemento.",
+    "fis-m2-q32": "A aula dá a equação da malha. O caso da ladeira é complemento.",
+    "fis-m2-fc04": "A aula dá a fórmula. A conta é complemento.",
+    "fis-m2-fc10": "A aula combina a lei das malhas com a de Ohm. A conta é complemento.",
+    "fis-m2-fc12": "A aula diz que a corrente é a derivada da carga. Escrever com a tensão é complemento.",
+    "fis-m2-fc13": "A aula escreve a mesma equação com a carga. A forma com a tensão é complemento.",
+    "fis-m2-fc14": "A aula diz um pouco mais de 60%. O número depois de cinco é complemento.",
+    "fis-m2-fc15": "A aula dá a porcentagem. A conta é complemento.",
+    "fis-m2-fc17": "A aula diz que só há tensão quando a corrente varia. A conta é complemento.",
+    "fis-m2-fc19": "A aula dá a fórmula. A conta é complemento.",
+    "fis-m2-fc22": "A comparação está no quadro da aula. A corrente como velocidade é complemento.",
+    "fis-m2-fc23": "A comparação está no quadro da aula. A explicação é complemento.",
+    "fis-m2-fc24": "A ligação está no quadro da aula. A imagem da mola dura é complemento.",
+    "fis-m2-fc26": "A aula dá a fórmula. A conta é complemento.",
+    "fis-m2-fc34": "A aula define a inércia do eixo. A comparação com a massa é complemento.",
+    "fis-m2-fc36": "A aula dá a fórmula. A conta é complemento.",
+    "fis-m2-fc38": "O professor diz que a corrente com o eixo bloqueado é muito alta. O motivo é complemento."
+  }
+}

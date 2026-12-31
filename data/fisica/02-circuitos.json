@@ -1,0 +1,2382 @@
+{
+  "title": "Circuitos e motor",
+  "questions": [
+    {
+      "id": "fis-m2-q01",
+      "code": "FIS-201",
+      "category": "Aplicacao",
+      "concept": "Lei de Ohm",
+      "interleaving": false,
+      "question": "Um resistor de 6 Ω recebe 9 V. Qual é a corrente nele?",
+      "options": [
+        "54 A",
+        "0,67 A",
+        "1,5 A",
+        "3 A"
+      ],
+      "answerIndex": 2,
+      "explanation": "Divida: $I = \\frac{V}{R}$, e $9 / 6 = 1,5$ A. Multiplicar dá 54, e inverter a divisão dá 0,67. Para conferir, volte: $6 · 1,5 = 9$ V.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q02",
+      "code": "FIS-202",
+      "category": "Conceitual",
+      "concept": "Tensão e corrente",
+      "interleaving": false,
+      "question": "Uma tomada funciona, mas não há nada ligado nela. O que existe ali?",
+      "options": [
+        "Tensão, mas sem corrente.",
+        "Corrente, mas sem tensão.",
+        "Nem tensão, nem corrente.",
+        "As duas, mas sem resistência."
+      ],
+      "answerIndex": 0,
+      "explanation": "A **tensão** existe entre os dois furos, como a pressão da água com a torneira fechada. A **corrente** só aparece quando há um caminho fechado. Por isso a tomada vazia não gasta energia, e mesmo assim é perigosa.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q03",
+      "code": "FIS-203",
+      "category": "Aplicacao",
+      "concept": "Lei de Ohm",
+      "interleaving": false,
+      "question": "As retas mostram a corrente em dois resistores, conforme a tensão. Quanto vale a resistência do resistor B?",
+      "visual": {
+        "type": "plot",
+        "title": "Corrente e tensão",
+        "alt": "Duas retas que saem do zero. Em 8 volts, a reta A está em 4 ampères e a reta B, em 2 ampères.",
+        "x": [
+          0,
+          10
+        ],
+        "y": [
+          0,
+          5
+        ],
+        "xLabel": "tensão (V)",
+        "yLabel": "corrente (A)",
+        "xTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                5
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                2.5
+              ]
+            ],
+            "label": "B",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "2 Ω",
+        "0,25 Ω",
+        "16 Ω",
+        "4 Ω"
+      ],
+      "answerIndex": 3,
+      "explanation": "Escolha um ponto da reta B: com 8 V passam 2 A. Então $R = 8 / 2 = 4$ Ω. Quem lê a inclinação acha 0,25, que é a corrente por volt, o inverso da resistência. A reta mais deitada é a do resistor maior.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q04",
+      "code": "FIS-204",
+      "category": "Aplicacao",
+      "concept": "Lei dos nós",
+      "interleaving": false,
+      "question": "Em um nó, a corrente que entra conta como positiva, e a que sai, como negativa. Três fios têm $i_1 = 4$ A, $i_2 = −6$ A e $i_3 = −1$ A. E o quarto fio?",
+      "options": [
+        "3 A, saindo do nó",
+        "3 A, entrando no nó",
+        "11 A, entrando no nó",
+        "11 A, saindo do nó"
+      ],
+      "answerIndex": 1,
+      "explanation": "A soma tem de dar zero. Até aqui, $4 − 6 − 1 = −3$. Falta $+3$, e positivo quer dizer **entrando**. Quem soma os tamanhos, sem os sinais, chega em 11.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q05",
+      "code": "FIS-205",
+      "category": "Aplicacao",
+      "concept": "Lei das malhas",
+      "interleaving": false,
+      "question": "Uma fonte de 20 V alimenta dois resistores em fila, de 3 Ω e de 7 Ω. Qual é a tensão no de 7 Ω?",
+      "options": [
+        "14 V",
+        "10 V",
+        "6 V",
+        "20 V"
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem desvio, a corrente é a mesma nos dois: $20 / (3 + 7) = 2$ A. No de 7 Ω caem $7 · 2 = 14$ V, e no de 3 Ω, 6 V. Juntos dão os 20 V da fonte. Dividir por igual, 10 V para cada, só vale com resistores iguais.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q06",
+      "code": "FIS-206",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Corrente em fila",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Em peças ligadas em fila, sem desvio no caminho, a corrente é a mesma em todas.",
+        "second": "O resistor gasta uma parte da corrente que passa por ele."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: sem desvio, o que entra em uma peça sai dela. A II é falsa: a corrente que sai do resistor é igual à que entrou. O que cai de um lado para o outro dele é a **tensão**, e a energia vira calor.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q07",
+      "code": "FIS-207",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Em paralelo",
+      "interleaving": false,
+      "question": "Dois resistores diferentes estão lado a lado, cada um ligado direto nos dois polos da mesma fonte. Marque o que é verdade:",
+      "options": [
+        "A corrente é igual nos dois.",
+        "A tensão é igual nos dois.",
+        "Tirar um deles apaga o outro.",
+        "A fonte entrega a soma das correntes."
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "Cada resistor fecha a sua própria malha com a fonte, e por isso recebe a **tensão** inteira. A corrente de cada um depende da resistência. As duas se juntam no nó, e a fonte entrega a **soma**. É assim que as tomadas de casa são ligadas: desligar um aparelho não apaga os outros.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q08",
+      "code": "FIS-208",
+      "category": "Interleaving",
+      "concept": "Lei dos nós",
+      "interleaving": true,
+      "question": "No Kubernetes, um Service recebe 900 pedidos por segundo e os reparte entre 3 Pods, sem guardar nem perder nenhum. Dois Pods recebem 350 e 250. Que lei faz a mesma conta, e quanto vai ao terceiro?",
+      "options": [
+        "Lei das malhas, 300 pedidos",
+        "Lei dos nós, 600 pedidos",
+        "Lei de Ohm, 600 pedidos",
+        "Lei dos nós, 300 pedidos"
+      ],
+      "answerIndex": 3,
+      "explanation": "O Service faz o papel do **nó**: o que entra é igual ao que sai, e $900 − 350 − 250 = 300$. A lei das malhas fala de tensões em uma volta fechada, e aqui ninguém dá a volta. O 600 é o que os outros dois já levaram.",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-q09",
+      "code": "FIS-209",
+      "category": "Aplicacao",
+      "concept": "Capacitor",
+      "interleaving": false,
+      "question": "Uma corrente constante de 2 mA entra em um capacitor de 1 mF, que estava vazio. Qual é a tensão nele depois de 3 s?",
+      "options": [
+        "2 V",
+        "6 V",
+        "0,67 V",
+        "1,5 V"
+      ],
+      "answerIndex": 1,
+      "explanation": "Em 3 s chegam $2 · 3 = 6$ milésimos de coulomb de carga. A tensão é $v = \\frac{q}{C}$, e 6 milésimos divididos por 1 milésimo dão 6 V. O 2 é quanto a tensão sobe **em cada segundo**.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q10",
+      "code": "FIS-210",
+      "category": "Aplicacao",
+      "concept": "Tempo RC",
+      "interleaving": false,
+      "question": "Um resistor de 10 kΩ (10000 Ω) está em fila com um capacitor de 20 µF (0,00002 F). Quanto vale o tempo RC?",
+      "options": [
+        "2 s",
+        "0,02 s",
+        "200 s",
+        "0,2 s"
+      ],
+      "answerIndex": 3,
+      "explanation": "Passe tudo para ohm e farad antes de multiplicar: $10000 · 0,00002 = 0,2$ s. Cada casa errada na vírgula muda a resposta dez vezes. Quem usa o 10 e o 20 como estão acha 200.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q11",
+      "code": "FIS-211",
+      "category": "Aplicacao",
+      "concept": "Tempo RC",
+      "interleaving": false,
+      "question": "A fonte é de 8 V. Com 1 kΩ e 1 mF, o tempo RC é de 1 s. Você troca o resistor por um de 3 kΩ. Qual curva mostra agora a tensão no capacitor?",
+      "visual": {
+        "type": "plot",
+        "title": "Tensão no capacitor",
+        "alt": "Quatro curvas que saem do zero. Em 3 segundos, A está quase em 8 volts, B em 7,6, C em 5,1 e D em 2,5. No fim, A, B e C se aproximam de 8 volts, e D para em 2,7.",
+        "x": [
+          0,
+          12
+        ],
+        "y": [
+          0,
+          9
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "tensão (V)",
+        "xTicks": [
+          0,
+          3,
+          6,
+          9,
+          12
+        ],
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.004,
+                0.095
+              ],
+              [
+                0.016,
+                0.372
+              ],
+              [
+                0.036,
+                0.813
+              ],
+              [
+                0.063,
+                1.387
+              ],
+              [
+                0.099,
+                2.059
+              ],
+              [
+                0.143,
+                2.788
+              ],
+              [
+                0.194,
+                3.535
+              ],
+              [
+                0.254,
+                4.265
+              ],
+              [
+                0.321,
+                4.949
+              ],
+              [
+                0.397,
+                5.566
+              ],
+              [
+                0.48,
+                6.105
+              ],
+              [
+                0.571,
+                6.558
+              ],
+              [
+                0.67,
+                6.929
+              ],
+              [
+                0.778,
+                7.224
+              ],
+              [
+                0.893,
+                7.45
+              ],
+              [
+                1.016,
+                7.62
+              ],
+              [
+                1.146,
+                7.743
+              ],
+              [
+                1.285,
+                7.831
+              ],
+              [
+                1.432,
+                7.891
+              ],
+              [
+                1.587,
+                7.931
+              ],
+              [
+                1.749,
+                7.958
+              ],
+              [
+                1.92,
+                7.975
+              ],
+              [
+                2.099,
+                7.985
+              ],
+              [
+                2.285,
+                7.992
+              ],
+              [
+                2.479,
+                7.995
+              ],
+              [
+                2.682,
+                7.997
+              ],
+              [
+                2.892,
+                7.999
+              ],
+              [
+                3.11,
+                7.999
+              ],
+              [
+                3.336,
+                8.0
+              ],
+              [
+                3.57,
+                8.0
+              ],
+              [
+                3.812,
+                8.0
+              ],
+              [
+                4.062,
+                8.0
+              ],
+              [
+                4.32,
+                8.0
+              ],
+              [
+                4.586,
+                8.0
+              ],
+              [
+                4.86,
+                8.0
+              ],
+              [
+                5.141,
+                8.0
+              ],
+              [
+                5.431,
+                8.0
+              ],
+              [
+                5.728,
+                8.0
+              ],
+              [
+                6.034,
+                8.0
+              ],
+              [
+                6.347,
+                8.0
+              ],
+              [
+                6.668,
+                8.0
+              ],
+              [
+                6.998,
+                8.0
+              ],
+              [
+                7.335,
+                8.0
+              ],
+              [
+                7.68,
+                8.0
+              ],
+              [
+                8.033,
+                8.0
+              ],
+              [
+                8.394,
+                8.0
+              ],
+              [
+                8.763,
+                8.0
+              ],
+              [
+                9.14,
+                8.0
+              ],
+              [
+                9.525,
+                8.0
+              ],
+              [
+                9.917,
+                8.0
+              ],
+              [
+                10.318,
+                8.0
+              ],
+              [
+                10.727,
+                8.0
+              ],
+              [
+                11.143,
+                8.0
+              ],
+              [
+                11.568,
+                8.0
+              ],
+              [
+                12.0,
+                8.0
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.004,
+                0.032
+              ],
+              [
+                0.016,
+                0.126
+              ],
+              [
+                0.036,
+                0.281
+              ],
+              [
+                0.063,
+                0.492
+              ],
+              [
+                0.099,
+                0.755
+              ],
+              [
+                0.143,
+                1.065
+              ],
+              [
+                0.194,
+                1.413
+              ],
+              [
+                0.254,
+                1.794
+              ],
+              [
+                0.321,
+                2.198
+              ],
+              [
+                0.397,
+                2.62
+              ],
+              [
+                0.48,
+                3.05
+              ],
+              [
+                0.571,
+                3.481
+              ],
+              [
+                0.67,
+                3.908
+              ],
+              [
+                0.778,
+                4.324
+              ],
+              [
+                0.893,
+                4.723
+              ],
+              [
+                1.016,
+                5.102
+              ],
+              [
+                1.146,
+                5.458
+              ],
+              [
+                1.285,
+                5.787
+              ],
+              [
+                1.432,
+                6.089
+              ],
+              [
+                1.587,
+                6.363
+              ],
+              [
+                1.749,
+                6.609
+              ],
+              [
+                1.92,
+                6.827
+              ],
+              [
+                2.099,
+                7.019
+              ],
+              [
+                2.285,
+                7.186
+              ],
+              [
+                2.479,
+                7.33
+              ],
+              [
+                2.682,
+                7.452
+              ],
+              [
+                2.892,
+                7.556
+              ],
+              [
+                3.11,
+                7.643
+              ],
+              [
+                3.336,
+                7.715
+              ],
+              [
+                3.57,
+                7.775
+              ],
+              [
+                3.812,
+                7.823
+              ],
+              [
+                4.062,
+                7.862
+              ],
+              [
+                4.32,
+                7.894
+              ],
+              [
+                4.586,
+                7.918
+              ],
+              [
+                4.86,
+                7.938
+              ],
+              [
+                5.141,
+                7.953
+              ],
+              [
+                5.431,
+                7.965
+              ],
+              [
+                5.728,
+                7.974
+              ],
+              [
+                6.034,
+                7.981
+              ],
+              [
+                6.347,
+                7.986
+              ],
+              [
+                6.668,
+                7.99
+              ],
+              [
+                6.998,
+                7.993
+              ],
+              [
+                7.335,
+                7.995
+              ],
+              [
+                7.68,
+                7.996
+              ],
+              [
+                8.033,
+                7.997
+              ],
+              [
+                8.394,
+                7.998
+              ],
+              [
+                8.763,
+                7.999
+              ],
+              [
+                9.14,
+                7.999
+              ],
+              [
+                9.525,
+                7.999
+              ],
+              [
+                9.917,
+                8.0
+              ],
+              [
+                10.318,
+                8.0
+              ],
+              [
+                10.727,
+                8.0
+              ],
+              [
+                11.143,
+                8.0
+              ],
+              [
+                11.568,
+                8.0
+              ],
+              [
+                12.0,
+                8.0
+              ]
+            ],
+            "label": "B",
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.004,
+                0.011
+              ],
+              [
+                0.016,
+                0.042
+              ],
+              [
+                0.036,
+                0.095
+              ],
+              [
+                0.063,
+                0.167
+              ],
+              [
+                0.099,
+                0.26
+              ],
+              [
+                0.143,
+                0.372
+              ],
+              [
+                0.194,
+                0.502
+              ],
+              [
+                0.254,
+                0.649
+              ],
+              [
+                0.321,
+                0.813
+              ],
+              [
+                0.397,
+                0.991
+              ],
+              [
+                0.48,
+                1.183
+              ],
+              [
+                0.571,
+                1.387
+              ],
+              [
+                0.67,
+                1.602
+              ],
+              [
+                0.778,
+                1.826
+              ],
+              [
+                0.893,
+                2.059
+              ],
+              [
+                1.016,
+                2.297
+              ],
+              [
+                1.146,
+                2.541
+              ],
+              [
+                1.285,
+                2.788
+              ],
+              [
+                1.432,
+                3.037
+              ],
+              [
+                1.587,
+                3.286
+              ],
+              [
+                1.749,
+                3.535
+              ],
+              [
+                1.92,
+                3.782
+              ],
+              [
+                2.099,
+                4.025
+              ],
+              [
+                2.285,
+                4.265
+              ],
+              [
+                2.479,
+                4.499
+              ],
+              [
+                2.682,
+                4.727
+              ],
+              [
+                2.892,
+                4.949
+              ],
+              [
+                3.11,
+                5.163
+              ],
+              [
+                3.336,
+                5.369
+              ],
+              [
+                3.57,
+                5.566
+              ],
+              [
+                3.812,
+                5.755
+              ],
+              [
+                4.062,
+                5.934
+              ],
+              [
+                4.32,
+                6.105
+              ],
+              [
+                4.586,
+                6.265
+              ],
+              [
+                4.86,
+                6.417
+              ],
+              [
+                5.141,
+                6.558
+              ],
+              [
+                5.431,
+                6.691
+              ],
+              [
+                5.728,
+                6.815
+              ],
+              [
+                6.034,
+                6.929
+              ],
+              [
+                6.347,
+                7.036
+              ],
+              [
+                6.668,
+                7.134
+              ],
+              [
+                6.998,
+                7.224
+              ],
+              [
+                7.335,
+                7.306
+              ],
+              [
+                7.68,
+                7.382
+              ],
+              [
+                8.033,
+                7.45
+              ],
+              [
+                8.394,
+                7.513
+              ],
+              [
+                8.763,
+                7.569
+              ],
+              [
+                9.14,
+                7.62
+              ],
+              [
+                9.525,
+                7.666
+              ],
+              [
+                9.917,
+                7.707
+              ],
+              [
+                10.318,
+                7.743
+              ],
+              [
+                10.727,
+                7.776
+              ],
+              [
+                11.143,
+                7.805
+              ],
+              [
+                11.568,
+                7.831
+              ],
+              [
+                12.0,
+                7.853
+              ]
+            ],
+            "label": "C"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.004,
+                0.011
+              ],
+              [
+                0.016,
+                0.042
+              ],
+              [
+                0.036,
+                0.094
+              ],
+              [
+                0.063,
+                0.164
+              ],
+              [
+                0.099,
+                0.252
+              ],
+              [
+                0.143,
+                0.355
+              ],
+              [
+                0.194,
+                0.471
+              ],
+              [
+                0.254,
+                0.598
+              ],
+              [
+                0.321,
+                0.733
+              ],
+              [
+                0.397,
+                0.873
+              ],
+              [
+                0.48,
+                1.017
+              ],
+              [
+                0.571,
+                1.16
+              ],
+              [
+                0.67,
+                1.303
+              ],
+              [
+                0.778,
+                1.441
+              ],
+              [
+                0.893,
+                1.574
+              ],
+              [
+                1.016,
+                1.701
+              ],
+              [
+                1.146,
+                1.819
+              ],
+              [
+                1.285,
+                1.929
+              ],
+              [
+                1.432,
+                2.03
+              ],
+              [
+                1.587,
+                2.121
+              ],
+              [
+                1.749,
+                2.203
+              ],
+              [
+                1.92,
+                2.276
+              ],
+              [
+                2.099,
+                2.34
+              ],
+              [
+                2.285,
+                2.395
+              ],
+              [
+                2.479,
+                2.443
+              ],
+              [
+                2.682,
+                2.484
+              ],
+              [
+                2.892,
+                2.519
+              ],
+              [
+                3.11,
+                2.548
+              ],
+              [
+                3.336,
+                2.572
+              ],
+              [
+                3.57,
+                2.592
+              ],
+              [
+                3.812,
+                2.608
+              ],
+              [
+                4.062,
+                2.621
+              ],
+              [
+                4.32,
+                2.631
+              ],
+              [
+                4.586,
+                2.639
+              ],
+              [
+                4.86,
+                2.646
+              ],
+              [
+                5.141,
+                2.651
+              ],
+              [
+                5.431,
+                2.655
+              ],
+              [
+                5.728,
+                2.658
+              ],
+              [
+                6.034,
+                2.66
+              ],
+              [
+                6.347,
+                2.662
+              ],
+              [
+                6.668,
+                2.663
+              ],
+              [
+                6.998,
+                2.664
+              ],
+              [
+                7.335,
+                2.665
+              ],
+              [
+                7.68,
+                2.665
+              ],
+              [
+                8.033,
+                2.666
+              ],
+              [
+                8.394,
+                2.666
+              ],
+              [
+                8.763,
+                2.666
+              ],
+              [
+                9.14,
+                2.666
+              ],
+              [
+                9.525,
+                2.666
+              ],
+              [
+                9.917,
+                2.667
+              ],
+              [
+                10.318,
+                2.667
+              ],
+              [
+                10.727,
+                2.667
+              ],
+              [
+                11.143,
+                2.667
+              ],
+              [
+                11.568,
+                2.667
+              ],
+              [
+                12.0,
+                2.667
+              ]
+            ],
+            "label": "D",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "A curva A",
+        "A curva B",
+        "A curva C",
+        "A curva D"
+      ],
+      "answerIndex": 2,
+      "explanation": "O tempo RC sobe para 3 s: em 3 s a tensão chega a 63% de 8 V, uns 5 V. O **valor final** continua 8 V, porque no fim não há corrente e nada cai no resistor. A curva D supõe que o resistor maior rouba tensão para sempre. A B é a do resistor antigo.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q12",
+      "code": "FIS-212",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Depois de muito tempo",
+      "interleaving": false,
+      "question": "Um circuito RC e um RL ficam ligados a uma fonte contínua por muito tempo. Marque o que vale no fim:",
+      "options": [
+        "No RC, a corrente é zero.",
+        "No RC, o resistor tem tensão.",
+        "No RL, a corrente é zero.",
+        "No RL, a bobina ideal tem tensão zero."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "No fim nada mais muda. Se a tensão do capacitor parou, a corrente nele é **zero**, e no resistor também não cai nada. Se a corrente da bobina parou de mudar, a **tensão** nela é zero, e quem limita a corrente é só o resistor. Os dois são opostos: um acaba como fio cortado, o outro, como fio liso.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q13",
+      "code": "FIS-213",
+      "category": "Aplicacao",
+      "concept": "Capacitor",
+      "interleaving": false,
+      "question": "Você tira uma fonte antiga da tomada, espera um minuto e encosta em uma peça de dentro. Leva um choque. O que explica isso?",
+      "options": [
+        "Um capacitor cheio, sem caminho para soltar a carga.",
+        "Um indutor que segue com corrente, sem fonte nenhuma.",
+        "Um resistor que guardou a tensão da última vez de uso.",
+        "A tomada, que manda tensão mesmo com o fio desligado."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **capacitor** guarda carga, e enquanto ela está lá existe tensão. Sem um caminho, ela pode ficar muito tempo. O resistor não guarda nada. A bobina só guarda energia com corrente passando, e a corrente precisa de um caminho fechado. Na vida real, não abra fontes: algumas guardam centenas de volts.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q14",
+      "code": "FIS-214",
+      "category": "Aplicacao",
+      "concept": "Circuito RL",
+      "interleaving": false,
+      "question": "Uma fonte de 12 V, um resistor de 6 Ω e um indutor de 3 H estão em fila, sem corrente. A chave fecha. Com que pressa a corrente começa a subir?",
+      "options": [
+        "4 A por segundo",
+        "2 A por segundo",
+        "0 A por segundo",
+        "36 A por segundo"
+      ],
+      "answerIndex": 0,
+      "explanation": "No primeiro instante a corrente é zero, e no resistor não cai nada. Os 12 V ficam todos na bobina: $\\frac{di}{dt} = \\frac{V}{L}$, e $12 / 3 = 4$. O 2 é $12 / 6$, a corrente **final**, em ampères. Corrente zero não quer dizer pressa zero.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q15",
+      "code": "FIS-215",
+      "category": "Conceitual",
+      "concept": "Indutor",
+      "interleaving": false,
+      "question": "Ao abrir o interruptor de uma bobina grande, salta uma faísca entre os contatos. O que explica a faísca?",
+      "options": [
+        "O capacitor da bobina descarrega de uma vez pelo ar.",
+        "A fonte aumenta a tensão quando o circuito se abre.",
+        "A corrente cai muito depressa, e a bobina gera tensão alta.",
+        "O resistor da bobina esquenta até queimar o ar em volta."
+      ],
+      "answerIndex": 2,
+      "explanation": "A tensão na bobina é $L \\frac{di}{dt}$: conta a **pressa** da corrente, e não o tamanho dela. Cortar a corrente em um milésimo de segundo cria centenas de volts, que furam o ar. A vela do carro usa isso de propósito. A fonte não muda nada.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q16",
+      "code": "FIS-216",
+      "category": "Interleaving",
+      "concept": "Capacitor",
+      "interleaving": true,
+      "question": "A tensão em um capacitor de 0,1 F é $v(t) = 5e^{−2t}$. Qual é a corrente nele em $t = 0$?",
+      "options": [
+        "1 A",
+        "0,5 A",
+        "−10 A",
+        "−1 A"
+      ],
+      "answerIndex": 3,
+      "explanation": "A derivada é $−10e^{−2t}$, que começa em −10 V por segundo. Então $i = 0,1 · (−10) = −1$ A. O **menos** diz que a carga está saindo: o capacitor descarrega. Quem esquece de descer o −2 do expoente acha 0,5. A regra está em Cálculo: revisão curta.",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-q17",
+      "code": "FIS-217",
+      "category": "Conceitual",
+      "concept": "Equação do RLC",
+      "interleaving": false,
+      "question": "Um resistor, um indutor e um capacitor estão em fila com uma fonte $V$. Qual é a equação da malha?",
+      "options": [
+        "$L \\frac{di}{dt} + Ri + Cq = V$",
+        "$L \\frac{di}{dt} + Ri + \\frac{q}{C} = V$",
+        "$Li + R \\frac{di}{dt} + \\frac{q}{C} = V$",
+        "$L \\frac{di}{dt} − Ri − \\frac{q}{C} = V$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada termo é a tensão em uma peça: $L \\frac{di}{dt}$ na bobina, $Ri$ no resistor e $\\frac{q}{C}$ no capacitor. As três quedas somadas dão a tensão da fonte, e por isso todas têm sinal de mais. O erro comum é multiplicar por $C$: capacitor **maior** dá **menos** tensão para a mesma carga.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q18",
+      "code": "FIS-218",
+      "category": "Interleaving",
+      "concept": "Ponte com a mecânica",
+      "interleaving": true,
+      "question": "No RLC, você troca o capacitor por outro com o dobro de $C$. Na massa com mola e amortecedor, qual troca corresponde a essa, termo a termo?",
+      "options": [
+        "Uma mola com metade da rigidez.",
+        "Uma mola com o dobro da rigidez.",
+        "Uma massa com o dobro do valor.",
+        "Um amortecedor com metade do $b$."
+      ],
+      "answerIndex": 0,
+      "explanation": "Na malha, a carga aparece em $\\frac{q}{C}$. Na mecânica, a posição aparece em $kx$. Então quem faz o papel de $k$ é $\\frac{1}{C}$, e dobrar $C$ corta esse valor pela metade. Um capacitor grande é uma mola **mole**: aceita muita carga com pouca tensão.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q19",
+      "code": "FIS-219",
+      "category": "Interleaving",
+      "concept": "Frequência natural",
+      "interleaving": true,
+      "question": "Um circuito LC tem $L = 0,5$ H e $C = 0,02$ F, sem resistor. Quanto tempo leva um balanço completo da carga?",
+      "options": [
+        "10 s",
+        "0,1 s",
+        "1,59 s",
+        "0,63 s"
+      ],
+      "answerIndex": 3,
+      "explanation": "$LC = 0,01$, a raiz é 0,1, e $ω_0 = 1 / 0,1 = 10$ radianos por segundo. Uma volta inteira tem 2π radianos, uns 6,28, e $6,28 / 10 = 0,63$ s. O 10 é a rapidez, e não o tempo. O 1,59 são balanços por segundo. Radiano é assunto de Trigonometria do zero.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q20",
+      "code": "FIS-220",
+      "category": "Aplicacao",
+      "concept": "Amortecimento",
+      "interleaving": false,
+      "question": "O gráfico mostra a carga do capacitor em uma malha RLC sem fonte. Existe um valor de $R$, o **limite**, a partir do qual a carga não balança mais. Como é a resistência dessa malha?",
+      "visual": {
+        "type": "plot",
+        "title": "Carga no capacitor",
+        "alt": "Curva que começa em 2, desce até menos 1,4, sobe até 1 e segue indo e voltando em torno de zero, com picos cada vez menores.",
+        "x": [
+          0,
+          10
+        ],
+        "y": [
+          -2.5,
+          2.5
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "carga (mC)",
+        "xTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "yTicks": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                2.0
+              ],
+              [
+                0.169,
+                1.888
+              ],
+              [
+                0.339,
+                1.574
+              ],
+              [
+                0.508,
+                1.109
+              ],
+              [
+                0.678,
+                0.555
+              ],
+              [
+                0.847,
+                -0.02
+              ],
+              [
+                1.017,
+                -0.551
+              ],
+              [
+                1.186,
+                -0.981
+              ],
+              [
+                1.356,
+                -1.271
+              ],
+              [
+                1.525,
+                -1.399
+              ],
+              [
+                1.695,
+                -1.362
+              ],
+              [
+                1.864,
+                -1.176
+              ],
+              [
+                2.034,
+                -0.874
+              ],
+              [
+                2.203,
+                -0.497
+              ],
+              [
+                2.373,
+                -0.093
+              ],
+              [
+                2.542,
+                0.292
+              ],
+              [
+                2.712,
+                0.617
+              ],
+              [
+                2.881,
+                0.849
+              ],
+              [
+                3.051,
+                0.97
+              ],
+              [
+                3.22,
+                0.974
+              ],
+              [
+                3.39,
+                0.87
+              ],
+              [
+                3.559,
+                0.677
+              ],
+              [
+                3.729,
+                0.423
+              ],
+              [
+                3.898,
+                0.141
+              ],
+              [
+                4.068,
+                -0.136
+              ],
+              [
+                4.237,
+                -0.378
+              ],
+              [
+                4.407,
+                -0.56
+              ],
+              [
+                4.576,
+                -0.666
+              ],
+              [
+                4.746,
+                -0.691
+              ],
+              [
+                4.915,
+                -0.637
+              ],
+              [
+                5.085,
+                -0.517
+              ],
+              [
+                5.254,
+                -0.348
+              ],
+              [
+                5.424,
+                -0.153
+              ],
+              [
+                5.593,
+                0.045
+              ],
+              [
+                5.763,
+                0.223
+              ],
+              [
+                5.932,
+                0.364
+              ],
+              [
+                6.102,
+                0.453
+              ],
+              [
+                6.271,
+                0.486
+              ],
+              [
+                6.441,
+                0.463
+              ],
+              [
+                6.61,
+                0.39
+              ],
+              [
+                6.78,
+                0.279
+              ],
+              [
+                6.949,
+                0.145
+              ],
+              [
+                7.119,
+                0.005
+              ],
+              [
+                7.288,
+                -0.125
+              ],
+              [
+                7.458,
+                -0.232
+              ],
+              [
+                7.627,
+                -0.305
+              ],
+              [
+                7.797,
+                -0.339
+              ],
+              [
+                7.966,
+                -0.333
+              ],
+              [
+                8.136,
+                -0.29
+              ],
+              [
+                8.305,
+                -0.219
+              ],
+              [
+                8.475,
+                -0.128
+              ],
+              [
+                8.644,
+                -0.03
+              ],
+              [
+                8.814,
+                0.065
+              ],
+              [
+                8.983,
+                0.145
+              ],
+              [
+                9.153,
+                0.203
+              ],
+              [
+                9.322,
+                0.235
+              ],
+              [
+                9.492,
+                0.238
+              ],
+              [
+                9.661,
+                0.214
+              ],
+              [
+                9.831,
+                0.169
+              ],
+              [
+                10.0,
+                0.108
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "Zero, como em um LC puro.",
+        "Bem maior que o limite.",
+        "Pequena, mas diferente de zero.",
+        "Exatamente igual ao limite."
+      ],
+      "answerIndex": 2,
+      "explanation": "A curva passa para o lado negativo e volta: ela **balança**, então $R$ está abaixo do limite. E cada pico é menor que o anterior: a energia vai virando calor, então $R$ não é zero. Com $R$ zero, os picos teriam sempre a mesma altura.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q21",
+      "code": "FIS-221",
+      "category": "Aplicacao",
+      "concept": "Amortecimento",
+      "interleaving": false,
+      "question": "Sem fonte, a carga de uma malha RLC só balança se $R$ for menor que $2√(L/C)$. Com $L = 2$ H, $C = 0,5$ F e $R = 10$ Ω, o que ela faz?",
+      "options": [
+        "Balança e some aos poucos, porque 10 passa de 4.",
+        "Volta a zero sem balançar, porque 10 passa de 4.",
+        "Volta a zero sem balançar, porque 10 passa de 2.",
+        "Balança para sempre, porque não há fonte na malha."
+      ],
+      "answerIndex": 1,
+      "explanation": "$L/C = 2 / 0,5 = 4$, a raiz é 2, e o limite é $2 · 2 = 4$ Ω. Com 10 Ω, o resistor segura tanto que a carga nem chega a passar para o outro lado. Quem para na raiz acha limite 2 e esquece o 2 da frente. Balançar para sempre exige $R$ zero.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q22",
+      "code": "FIS-222",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Energia",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre a **energia** em circuitos com bobina, capacitor e resistor:",
+      "options": [
+        "A bobina guarda energia quando há corrente.",
+        "O resistor guarda energia e devolve depois.",
+        "Em um LC sem resistor, a energia total não muda.",
+        "Em um LC, no pico da corrente, o capacitor está cheio."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Bobina e capacitor **guardam**. Resistor só **gasta**: o calor não volta. Sem resistor, a energia passa de um para o outro e o total fica igual. No pico da corrente ela está toda na bobina, e o capacitor está vazio, com carga zero.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q23",
+      "code": "FIS-223",
+      "category": "Aplicacao",
+      "concept": "Ressonância",
+      "interleaving": false,
+      "question": "Em um rádio antigo, girar o botão muda um capacitor. O que esse giro faz para você ouvir uma estação, e não outra?",
+      "options": [
+        "Aumenta a resistência até sobrar só uma estação.",
+        "Aumenta a tensão da antena para a estação chegar forte.",
+        "Acerta o ritmo natural do circuito com o da estação.",
+        "Guarda a carga da estação e solta no alto-falante."
+      ],
+      "answerIndex": 2,
+      "explanation": "Mudar $C$ muda $ω_0 = 1/√(LC)$. Quando esse ritmo bate com o da estação, a corrente dela fica muito maior que a das outras. Isso é **ressonância**: empurrar o balanço na hora certa. A antena recebe todas as estações ao mesmo tempo, com a força que elas têm.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q24",
+      "code": "FIS-224",
+      "category": "Interleaving",
+      "concept": "Ponte com a mecânica",
+      "interleaving": true,
+      "question": "Em Sistemas mecânicos, uma massa obedece a $2ẍ + 6ẋ + 8x = f$. Que circuito RLC em fila faz a carga se mover igual a essa massa?",
+      "options": [
+        "L = 2 H, R = 6 Ω e C = 0,125 F",
+        "L = 2 H, R = 6 Ω e C = 8 F",
+        "L = 6 H, R = 2 Ω e C = 0,125 F",
+        "L = 8 H, R = 6 Ω e C = 0,5 F"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ponha as equações uma embaixo da outra. O que multiplica a aceleração é $L$, e o que multiplica a velocidade é $R$. Quem multiplica a posição é $\\frac{1}{C}$, então $C = 1/8 = 0,125$ F. Usar 8 F direto é o erro mais comum desta ponte.",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-q25",
+      "code": "FIS-225",
+      "category": "Aplicacao",
+      "concept": "Partida",
+      "interleaving": false,
+      "question": "Um motor é ligado em 9 V. A resistência da bobina dele é de 1,5 Ω, e o eixo está travado. Que corrente passa, depois que ela para de subir?",
+      "options": [
+        "0 A",
+        "6 A",
+        "13,5 A",
+        "1,5 A"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sem giro, a tensão contrária é zero. Com a corrente parada, a tensão no indutor também é zero. Sobra só o resistor: $9 / 1,5 = 6$ A. A intuição diz que motor parado não gasta, mas é travado que ele puxa **mais**.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q26",
+      "code": "FIS-226",
+      "category": "Aplicacao",
+      "concept": "Tensão contrária",
+      "interleaving": false,
+      "question": "Um motor em 12 V gira com velocidade constante e puxa 1 A. A bobina tem 2 Ω, e a constante é $0,05$ V para cada rad/s. A que velocidade ele gira?",
+      "options": [
+        "240 rad/s",
+        "40 rad/s",
+        "200 rad/s",
+        "0,5 rad/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "Dê a volta na malha: 12 V da fonte, menos $2 · 1 = 2$ V no resistor, sobram **10 V** de tensão contrária. Então $ω = 10 / 0,05 = 200$ rad/s, umas 32 voltas por segundo. O 240 esquece a queda no resistor. O 40 usa essa queda no lugar da tensão contrária.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q27",
+      "code": "FIS-227",
+      "category": "Aplicacao",
+      "concept": "A mesma constante",
+      "interleaving": false,
+      "question": "A folha de dados do motor traz só a constante de torque: $0,08$ N·m por ampère. Qual é a tensão contrária quando ele gira a 50 rad/s?",
+      "options": [
+        "4 V",
+        "0,08 V",
+        "625 V",
+        "0,4 V"
+      ],
+      "answerIndex": 0,
+      "explanation": "Nas unidades do Sistema Internacional, a constante de torque e a de tensão têm o **mesmo número**. Então $e = 0,08 · 50 = 4$ V. Dividir no lugar de multiplicar dá 625. O 0,08 V é a tensão para cada rad/s, e não a total.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q28",
+      "code": "FIS-228",
+      "category": "Aplicacao",
+      "concept": "Carga no eixo",
+      "interleaving": false,
+      "question": "Um motor gira com a fonte sempre em 12 V. O gráfico mostra a corrente. O que aconteceu em $t = 2$ s?",
+      "visual": {
+        "type": "plot",
+        "title": "Corrente do motor",
+        "alt": "A corrente fica em 1 ampère até 2 segundos. Depois sobe em curva e se acomoda em 3 ampères.",
+        "x": [
+          0,
+          5
+        ],
+        "y": [
+          0,
+          4
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "corrente (A)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.1,
+                1.0
+              ],
+              [
+                0.2,
+                1.0
+              ],
+              [
+                0.3,
+                1.0
+              ],
+              [
+                0.4,
+                1.0
+              ],
+              [
+                0.5,
+                1.0
+              ],
+              [
+                0.6,
+                1.0
+              ],
+              [
+                0.7,
+                1.0
+              ],
+              [
+                0.8,
+                1.0
+              ],
+              [
+                0.9,
+                1.0
+              ],
+              [
+                1.0,
+                1.0
+              ],
+              [
+                1.1,
+                1.0
+              ],
+              [
+                1.2,
+                1.0
+              ],
+              [
+                1.3,
+                1.0
+              ],
+              [
+                1.4,
+                1.0
+              ],
+              [
+                1.5,
+                1.0
+              ],
+              [
+                1.6,
+                1.0
+              ],
+              [
+                1.7,
+                1.0
+              ],
+              [
+                1.8,
+                1.0
+              ],
+              [
+                1.9,
+                1.0
+              ],
+              [
+                2.0,
+                1.0
+              ],
+              [
+                2.1,
+                1.531
+              ],
+              [
+                2.2,
+                1.96
+              ],
+              [
+                2.3,
+                2.264
+              ],
+              [
+                2.4,
+                2.479
+              ],
+              [
+                2.5,
+                2.631
+              ],
+              [
+                2.6,
+                2.739
+              ],
+              [
+                2.7,
+                2.815
+              ],
+              [
+                2.8,
+                2.869
+              ],
+              [
+                2.9,
+                2.907
+              ],
+              [
+                3.0,
+                2.934
+              ],
+              [
+                3.1,
+                2.954
+              ],
+              [
+                3.2,
+                2.967
+              ],
+              [
+                3.3,
+                2.977
+              ],
+              [
+                3.4,
+                2.984
+              ],
+              [
+                3.5,
+                2.988
+              ],
+              [
+                3.6,
+                2.992
+              ],
+              [
+                3.7,
+                2.994
+              ],
+              [
+                3.8,
+                2.996
+              ],
+              [
+                3.9,
+                2.997
+              ],
+              [
+                4.0,
+                2.998
+              ],
+              [
+                4.1,
+                2.999
+              ],
+              [
+                4.2,
+                2.999
+              ],
+              [
+                4.3,
+                2.999
+              ],
+              [
+                4.4,
+                2.999
+              ],
+              [
+                4.5,
+                3.0
+              ],
+              [
+                4.6,
+                3.0
+              ],
+              [
+                4.7,
+                3.0
+              ],
+              [
+                4.8,
+                3.0
+              ],
+              [
+                4.9,
+                3.0
+              ],
+              [
+                5.0,
+                3.0
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "A carga no eixo diminuiu.",
+        "A carga no eixo aumentou.",
+        "O eixo passou a girar mais.",
+        "O atrito do eixo sumiu."
+      ],
+      "answerIndex": 1,
+      "explanation": "Mais carga freia o eixo. Girando menos, ele gera menos tensão contrária, sobra mais tensão no resistor e a corrente **sobe**, até o torque dar conta da carga nova. Se o eixo girasse mais, ou se o atrito sumisse, a corrente cairia. Ninguém precisou mexer na fonte.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q29",
+      "code": "FIS-229",
+      "category": "Aplicacao",
+      "concept": "Equação do eixo",
+      "interleaving": false,
+      "question": "No eixo do motor, o torque é $0,1$ N·m para cada ampère, e passam 5 A. O atrito vale $0,002 · ω$, com $ω = 100$ rad/s. A inércia é $J = 0,03$ kg·m². Qual é a aceleração do giro?",
+      "options": [
+        "16,7 rad/s²",
+        "23,3 rad/s²",
+        "0,3 rad/s²",
+        "10 rad/s²"
+      ],
+      "answerIndex": 3,
+      "explanation": "O torque do motor é $0,1 · 5 = 0,5$, e o atrito tira $0,002 · 100 = 0,2$. Sobra 0,3 N·m. Divida pela inércia: $0,3 / 0,03 = 10$ rad/s². É a mesma conta de força, atrito e massa, só que girando. Somar o atrito, em vez de subtrair, dá 23,3.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q30",
+      "code": "FIS-230",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Enfraquecer o campo",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Sem carga e com a mesma tensão, um motor de campo mais fraco gira mais depressa.",
+        "second": "Com campo fraco, o eixo precisa girar mais para gerar a mesma tensão contrária."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. A tensão contrária é o campo vezes o giro: se o **campo magnético** cai, o giro sobe até a tensão contrária quase alcançar a da fonte. O preço aparece no torque: cada ampère passa a empurrar menos.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q31",
+      "code": "FIS-231",
+      "category": "Interleaving",
+      "concept": "Ponte com a mecânica",
+      "interleaving": true,
+      "question": "Um carrinho solto, com $m = 2$ e $b = 4$, perde velocidade como $e^{−2t}$. Um eixo solto tem $J = 0,02$ e atrito $b = 0,01$. Como a velocidade dele cai?",
+      "options": [
+        "Como $e^{−0,5t}$",
+        "Como $e^{−2t}$",
+        "Como $e^{0,5t}$",
+        "Como $e^{−0,01t}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "No carrinho, o número do expoente é $−b/m = −2$. No eixo, a **inércia** $J$ faz o papel da massa: $−b/J = −0,01 / 0,02 = −0,5$. Quem divide ao contrário volta para −2. Sem o sinal de menos, o eixo solto aceleraria sozinho.",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-q32",
+      "code": "FIS-232",
+      "category": "Aplicacao",
+      "concept": "Freio que carrega",
+      "interleaving": false,
+      "question": "Um carrinho elétrico desce uma ladeira, e o giro leva a tensão contrária do motor a 15 V. A bateria tem 12 V, e a bobina, 1 Ω. Qual é a corrente?",
+      "options": [
+        "3 A, do motor para a bateria",
+        "3 A, da bateria para o motor",
+        "27 A, do motor para a bateria",
+        "15 A, da bateria para o motor"
+      ],
+      "answerIndex": 0,
+      "explanation": "Na malha, $i = (12 − 15) / 1 = −3$ A. O **menos** diz que a corrente inverteu: ela entra na bateria e a carrega. O torque também inverte e segura a descida. É o freio que carrega a bateria dos carros elétricos. As duas tensões ficam uma contra a outra, então se subtraem.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fis-m2-fc01",
+      "front": "Na comparação com a água, o que é a corrente? E a tensão?",
+      "back": "A corrente é quanto passa por segundo. A tensão é a diferença de pressão entre dois pontos.",
+      "tag": "Corrente e tensão",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc02",
+      "front": "Em que unidades se medem corrente, tensão e resistência?",
+      "back": "Corrente em ampères (A), tensão em volts (V) e resistência em ohms (Ω).",
+      "tag": "Unidades",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc03",
+      "front": "O que diz a lei de Ohm?",
+      "back": "$V = R · I$: a tensão no resistor é a resistência vezes a corrente.",
+      "tag": "Lei de Ohm",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc04",
+      "front": "Um resistor de 5 Ω deixa passar 3 A. Qual é a tensão nele?",
+      "back": "15 V, porque $5 · 3 = 15$.",
+      "tag": "Lei de Ohm",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc05",
+      "front": "Por que não se fala em \"tensão em um ponto\" sem dizer mais nada?",
+      "back": "Tensão é sempre entre dois pontos. Quando só um é citado, o outro é a referência, o terra.",
+      "tag": "Corrente e tensão",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc06",
+      "front": "O que são nó e malha?",
+      "back": "Nó é o ponto em que os fios se juntam. Malha é um caminho fechado, que volta ao ponto de partida.",
+      "tag": "Nó e malha",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc07",
+      "front": "O que diz a lei dos nós?",
+      "back": "A soma das correntes que entram é igual à soma das que saem.",
+      "tag": "Kirchhoff",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc08",
+      "front": "O que diz a lei das malhas?",
+      "back": "Dando a volta em uma malha, a soma das tensões, com sinal, é zero.",
+      "tag": "Kirchhoff",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc09",
+      "front": "A conta deu $i = −2$ A. O que isso quer dizer?",
+      "back": "A corrente é de 2 A no sentido contrário ao da seta que você desenhou.",
+      "tag": "Sinais",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc10",
+      "front": "Dois resistores em fila têm 2 Ω e 4 Ω, com 12 V no total. Qual é a corrente?",
+      "back": "2 A, porque $12 / (2 + 4) = 2$.",
+      "tag": "Em fila",
+      "week": 1
+    },
+    {
+      "id": "fis-m2-fc11",
+      "front": "Como a carga e a tensão de um capacitor se ligam?",
+      "back": "$q = C · v$: o dobro da carga dá o dobro da tensão.",
+      "tag": "Capacitor",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc12",
+      "front": "Qual é a corrente em um capacitor?",
+      "back": "$i = C \\frac{dv}{dt}$: ela depende da pressa com que a tensão muda.",
+      "tag": "Capacitor",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc13",
+      "front": "Qual é a equação do capacitor que carrega por um resistor?",
+      "back": "$RC \\frac{dv}{dt} + v = V$, com $V$ da fonte e $v$ do capacitor.",
+      "tag": "Circuito RC",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc14",
+      "front": "Passado um tempo RC, quanto da carga já entrou? E depois de cinco?",
+      "back": "Uns 63% depois de um. Mais de 99% depois de cinco.",
+      "tag": "Tempo RC",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc15",
+      "front": "Um RC de 2 s carrega por 2 s com uma fonte de 10 V. Qual é a tensão?",
+      "back": "Uns 6,3 V, que são 63% de 10 V.",
+      "tag": "Tempo RC",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc16",
+      "front": "Qual é a tensão em um indutor?",
+      "back": "$v = L \\frac{di}{dt}$: ela depende da pressa com que a corrente muda.",
+      "tag": "Indutor",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc17",
+      "front": "A corrente em um indutor de 2 H está parada em 5 A. Qual é a tensão nele?",
+      "back": "Zero, porque a corrente não muda. O tamanho dela não conta.",
+      "tag": "Indutor",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc18",
+      "front": "Qual é o tempo característico de um circuito RL?",
+      "back": "$\\frac{L}{R}$. Mais indutância deixa mais lento. Mais resistência deixa mais rápido.",
+      "tag": "Circuito RL",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc19",
+      "front": "Um RL tem 4 H e 2 Ω. Qual é o tempo característico?",
+      "back": "2 s, porque $4 / 2 = 2$.",
+      "tag": "Circuito RL",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc20",
+      "front": "Onde o capacitor e o indutor guardam energia?",
+      "back": "O capacitor, no campo elétrico entre as placas. O indutor, no campo magnético da bobina.",
+      "tag": "Energia",
+      "week": 2
+    },
+    {
+      "id": "fis-m2-fc21",
+      "front": "Quais são as três tensões na malha de um RLC?",
+      "back": "$L \\frac{di}{dt}$ no indutor, $Ri$ no resistor e $\\frac{q}{C}$ no capacitor.",
+      "tag": "Equação do RLC",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc22",
+      "front": "No RLC, quem faz o papel da posição $x$? E o da velocidade?",
+      "back": "A carga $q$ faz o da posição. A corrente, que é a derivada dela, faz o da velocidade.",
+      "tag": "Ponte",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc23",
+      "front": "O que a indutância $L$ e a massa $m$ têm em comum?",
+      "back": "As duas resistem a mudar de ritmo: a massa segura a velocidade, e $L$ segura a corrente.",
+      "tag": "Ponte",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc24",
+      "front": "No RLC, quem corresponde à rigidez $k$ da mola?",
+      "back": "$\\frac{1}{C}$. Um capacitor pequeno é uma mola dura.",
+      "tag": "Ponte",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc25",
+      "front": "Qual é a frequência natural de um LC?",
+      "back": "$ω_0 = \\frac{1}{√(LC)}$, em radianos por segundo.",
+      "tag": "Frequência natural",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc26",
+      "front": "Um LC tem $L = 1$ H e $C = 0,04$ F. Qual é $ω_0$?",
+      "back": "5 rad/s, porque a raiz de 0,04 é 0,2 e $1 / 0,2 = 5$.",
+      "tag": "Frequência natural",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc27",
+      "front": "Como sair de $ω_0$, em rad/s, para balanços por segundo?",
+      "back": "Divida por 2π, uns 6,28: uma volta inteira tem 2π radianos.",
+      "tag": "Frequência natural",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc28",
+      "front": "O que o resistor faz com o balanço de um RLC sem fonte?",
+      "back": "Gasta energia como calor, e cada balanço fica menor que o anterior.",
+      "tag": "Amortecimento",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc29",
+      "front": "O que acontece com um RLC sem fonte quando $R$ é grande demais?",
+      "back": "A carga volta a zero devagar, sem balançar.",
+      "tag": "Amortecimento",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc30",
+      "front": "O que é ressonância em um RLC?",
+      "back": "A fonte empurra no ritmo natural do circuito, e a corrente fica a maior possível.",
+      "tag": "Ressonância",
+      "week": 3
+    },
+    {
+      "id": "fis-m2-fc31",
+      "front": "Que peças aparecem na malha elétrica do motor?",
+      "back": "A fonte, o resistor e o indutor da bobina, e a tensão contrária que o giro gera.",
+      "tag": "Malha do motor",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc32",
+      "front": "Qual é a equação elétrica do motor?",
+      "back": "$V = Ri + L \\frac{di}{dt} + Kω$.",
+      "tag": "Malha do motor",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc33",
+      "front": "Qual é a equação do eixo do motor, sem carga?",
+      "back": "$J \\frac{dω}{dt} = Ki − bω$: inércia vezes aceleração é o torque menos o atrito.",
+      "tag": "Eixo",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc34",
+      "front": "O que é a inércia $J$ de um eixo?",
+      "back": "A resistência dele a mudar de giro. É o papel da massa, em um corpo que gira.",
+      "tag": "Eixo",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc35",
+      "front": "O que é a força contra-eletromotriz?",
+      "back": "A tensão que o próprio giro cria, contra a da fonte: $e = K · ω$.",
+      "tag": "Tensão contrária",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc36",
+      "front": "Um motor tem $K = 0,2$ V para cada rad/s e gira a 30 rad/s. Qual é a tensão contrária?",
+      "back": "6 V, porque $0,2 · 30 = 6$.",
+      "tag": "Tensão contrária",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc37",
+      "front": "Como a corrente e o torque de um motor se ligam?",
+      "back": "$T = K · i$: o dobro da corrente dá o dobro do torque.",
+      "tag": "Torque",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc38",
+      "front": "Por que a corrente é maior na partida do motor?",
+      "back": "Parado, ele ainda não gera tensão contrária. Só a resistência e o indutor seguram a corrente.",
+      "tag": "Partida",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc39",
+      "front": "O que se ganha e o que se perde ao enfraquecer o campo magnético do motor?",
+      "back": "Ganha velocidade com a mesma tensão. Perde torque com a mesma corrente.",
+      "tag": "Campo",
+      "week": 4
+    },
+    {
+      "id": "fis-m2-fc40",
+      "front": "Um motor gira a 63 rad/s. Quantas voltas por segundo são, mais ou menos?",
+      "back": "Umas 10, porque uma volta tem 2π radianos, uns 6,28.",
+      "tag": "Unidades",
+      "week": 4
+    }
+  ]
+}
