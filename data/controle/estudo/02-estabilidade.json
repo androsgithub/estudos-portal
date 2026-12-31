@@ -1,0 +1,584 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: simular em passos",
+      "detail": "Simule a massa com mola pela equação e pela função de transferência"
+    },
+    {
+      "title": "Semana 2: polos e estabilidade",
+      "detail": "Olhe os polos e diga como a resposta vai se comportar"
+    },
+    {
+      "title": "Semana 3: fechar a malha",
+      "detail": "Reduza um diagrama com realimentação a uma fração só"
+    },
+    {
+      "title": "Semana 4: até onde o ganho pode ir",
+      "detail": "Ache os ganhos que mantêm a malha estável, de dois jeitos"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "footprints",
+      "title": "Integração numérica",
+      "text": "O computador não precisa da fórmula: ele anda em **passos**. Olha a inclinação de agora, avança um pouco no tempo e repete. O **Runge-Kutta** olha quatro inclinações em cada passo, e por isso erra bem menos.",
+      "week": 1,
+      "from": "5@2:27",
+      "examples": [
+        {
+          "title": "Um passo de cada vez",
+          "text": "Siga a inclinação de agora por um trechinho. Olhe de novo e repita."
+        },
+        {
+          "title": "Quatro olhadas",
+          "text": "Uma inclinação no começo, duas no meio, uma no fim. O passo usa a média delas.",
+          "from": "5@3:43"
+        },
+        {
+          "title": "Passo grande demais",
+          "text": "Com passo curto, os pontos seguem a curva. Com passo longo, eles se perdem."
+        },
+        {
+          "title": "Posição e velocidade",
+          "text": "A mesma conta entrega as duas. A massa se acomoda, e a velocidade vai a zero.",
+          "from": "5@11:02"
+        }
+      ]
+    },
+    {
+      "icon": "scale",
+      "title": "Polos, zeros e estabilidade",
+      "text": "**Polos** são os valores de $s$ que zeram o denominador de $G(s)$. **Zeros** zeram o numerador. O sistema é **estável** quando todo polo tem parte real negativa: cada pedaço da resposta some com o tempo.",
+      "week": 2,
+      "from": "6@8:54",
+      "examples": [
+        {
+          "title": "Esquerda some, direita cresce",
+          "text": "O polo em −1 dá uma resposta que se acomoda. O polo em +1 dá uma que explode.",
+          "from": "6@14:30"
+        },
+        {
+          "title": "O mapa dos polos",
+          "text": "Parte real para os lados, imaginária para cima. Os polos do nosso exemplo são −1 e −4.",
+          "from": "5@15:49"
+        },
+        {
+          "title": "Basta um",
+          "text": "Dois polos bons e um ruim: o sistema é instável.",
+          "from": "6@17:35"
+        },
+        {
+          "title": "O mais lento manda",
+          "text": "O pedaço do polo −4 some logo. Quem dita a espera é o polo −1."
+        }
+      ]
+    },
+    {
+      "icon": "activity",
+      "title": "Frequência natural e amortecimento",
+      "text": "Na segunda ordem, dois números contam a história. A **frequência natural**, $ω_n$, diz se a resposta é rápida. O **fator de amortecimento**, $ζ$ (zeta), diz se ela balança muito ou se acomoda logo.",
+      "week": 2,
+      "from": "6@2:28",
+      "examples": [
+        {
+          "title": "Mais rápido",
+          "text": "Com $ω_n = 15$, a resposta chega ao fim em um terço do tempo de $ω_n = 5$.",
+          "from": "6@7:28"
+        },
+        {
+          "title": "Mais balanço",
+          "text": "Com $ζ = 0,25$, ela passa do ponto e volta várias vezes. Com $0,75$, quase nada.",
+          "from": "6@7:58"
+        },
+        {
+          "title": "Duas portas",
+          "text": "A porta de vaivém balança antes de parar. A que tem amortecedor fecha e fica."
+        },
+        {
+          "title": "Retas e curvas do mapa",
+          "text": "Na mesma reta, o $ζ$ é igual. Na mesma curva, o $ω_n$ é igual.",
+          "from": "6@5:35"
+        }
+      ]
+    },
+    {
+      "icon": "repeat",
+      "title": "Diagrama de blocos e malha fechada",
+      "text": "Blocos em fila se multiplicam. Na **malha fechada**, a saída volta e é descontada da referência, e tudo vira um bloco só: o caminho de cima, dividido por 1 mais a volta inteira. O denominador igual a zero é a **equação característica**.",
+      "week": 3,
+      "from": "7@4:11",
+      "examples": [
+        {
+          "title": "Em fila, multiplica",
+          "text": "A saída de $C$ é a entrada de $H$. Os dois viram um bloco, $CH$.",
+          "from": "7@2:48"
+        },
+        {
+          "title": "Lado a lado, soma",
+          "text": "O mesmo sinal passa pelos dois, e as saídas se juntam.",
+          "from": "7@13:09"
+        },
+        {
+          "title": "A malha vira um bloco",
+          "text": "O laço inteiro cabe em uma fração. O 1 e o $CH$ vêm da comparação.",
+          "from": "7@4:11"
+        },
+        {
+          "title": "O primeiro projeto",
+          "text": "Fechando a malha com $K = 17,36$, a resposta sai com $ζ = 0,6$, como pedido.",
+          "from": "7@8:14"
+        },
+        {
+          "title": "O erro que sobra",
+          "text": "Só com ganho, a saída para antes da referência. Mais ganho encolhe o erro."
+        }
+      ]
+    },
+    {
+      "icon": "route",
+      "title": "Lugar das raízes",
+      "text": "É o desenho do caminho dos polos da malha fechada enquanto o ganho $K$ cresce. Ele **começa nos polos** da malha aberta e **termina nos zeros** dela. Se faltam zeros, os ramos que sobram vão para o infinito.",
+      "week": 4,
+      "from": "8@2:09",
+      "examples": [
+        {
+          "title": "De onde sai, aonde chega",
+          "text": "Os ramos saem de −2 e −4, se encontram e vão até os dois zeros, à direita.",
+          "from": "8@11:43"
+        },
+        {
+          "title": "Sem zeros, rumo ao infinito",
+          "text": "Esta planta não tem zeros. Os ramos se encontram em −5 e sobem e descem sem fim.",
+          "from": "8@7:36"
+        },
+        {
+          "title": "O ganho crítico",
+          "text": "Abaixo de 1,5, o balanço some. Em 1,5, ele não para mais.",
+          "from": "8@15:18"
+        },
+        {
+          "title": "O nosso exemplo com ganho",
+          "text": "Os polos −1 e −4 andam um para o outro, se encontram em −2,5 e se separam na vertical."
+        }
+      ]
+    },
+    {
+      "icon": "table",
+      "title": "Routh-Hurwitz",
+      "text": "Uma tabela feita com os coeficientes da equação característica. O que decide é a **primeira coluna** de números: cada **troca de sinal** conta um polo do lado direito do plano. Sem nenhuma troca, o sistema é estável.",
+      "week": 4,
+      "from": "9@7:02",
+      "examples": [
+        {
+          "title": "Montar a tabela",
+          "text": "Os coeficientes entram nas duas primeiras linhas, pulando de dois em dois.",
+          "from": "9@9:04"
+        },
+        {
+          "title": "Uma casa por vez",
+          "text": "Multiplique em cruz, subtraia e divida pelo número de cima. Aqui dá −72.",
+          "from": "9@9:33"
+        },
+        {
+          "title": "Contar as trocas",
+          "text": "De 10 para −72, uma. De −72 para 1030, outra. São dois polos à direita.",
+          "from": "9@10:31"
+        },
+        {
+          "title": "A faixa do ganho",
+          "text": "Cada linha dá um limite para $K$. Vale a parte em que todos concordam.",
+          "from": "9@13:52"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Stability of Closed Loop Control Systems",
+        "by": "Brian Douglas",
+        "youtube": "yf09OrHa520",
+        "length": "11:36",
+        "captions": true,
+        "why": "Em inglês, sobre a estabilidade depois de fechar a malha. Veja após escrever a sua resposta à pergunta da semana.",
+        "week": 3
+      },
+      {
+        "title": "The Root Locus Method",
+        "by": "Brian Douglas",
+        "youtube": "CRvVDoQJjYI",
+        "length": "13:10",
+        "captions": true,
+        "why": "Em inglês, uma introdução ao lugar das raízes. Compare os desenhos dele com os da aula 8.",
+        "week": 4
+      },
+      {
+        "title": "Routh-Hurwitz Criterion, An Introduction",
+        "by": "Brian Douglas",
+        "youtube": "WBCZBOB3LCA",
+        "length": "12:57",
+        "captions": true,
+        "why": "Em inglês, uma introdução ao critério da aula 9. Monte a tabela no papel junto com ele.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "solve_ivp",
+        "by": "SciPy",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html",
+        "why": "A função que o SciPy recomenda para código novo. Usa Runge-Kutta se você não escolher outro método.",
+        "kind": "documentação",
+        "open": "Abrir a documentação",
+        "week": 1
+      },
+      {
+        "title": "odeint",
+        "by": "SciPy",
+        "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.odeint.html",
+        "why": "A função usada na aula 5. Repare na ordem dos argumentos: aqui o estado vem antes do tempo.",
+        "kind": "documentação",
+        "open": "Abrir a documentação",
+        "week": 1
+      },
+      {
+        "title": "Feedback Systems",
+        "by": "Karl Åström e Richard Murray",
+        "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+        "why": "Livro em inglês, para ver a estabilidade com mais calma e mais exemplos do que na aula 6.",
+        "kind": "livro",
+        "open": "Abrir a página do livro",
+        "week": 2
+      },
+      {
+        "title": "Introdução ao python-control",
+        "by": "python-control",
+        "url": "https://python-control.readthedocs.io/en/latest/intro.html",
+        "why": "Como instalar e começar a usar a biblioteca que fecha a malha na aula 7. Em inglês.",
+        "kind": "documentação",
+        "open": "Abrir a documentação",
+        "week": 3
+      },
+      {
+        "title": "Por que fazer o lugar das raízes",
+        "by": "Erik Cheever, Swarthmore",
+        "url": "https://lpsa.swarthmore.edu/Root_Locus/RootLocusWhy.html",
+        "why": "Página em inglês sobre a utilidade do método, antes das regras de desenho.",
+        "kind": "artigo",
+        "open": "Abrir a página",
+        "week": 4
+      }
+    ]
+  },
+  "sources": {
+    "ctl-m2-q01": [
+      "5@3:17"
+    ],
+    "ctl-m2-q02": [
+      "5@5:12",
+      "5@5:41",
+      "5@6:12"
+    ],
+    "ctl-m2-q03": [
+      "5@9:36",
+      "5@5:41"
+    ],
+    "ctl-m2-q04": [
+      "5@3:17"
+    ],
+    "ctl-m2-q05": [
+      "5@11:02"
+    ],
+    "ctl-m2-q06": [
+      "5@3:17",
+      "5@3:43"
+    ],
+    "ctl-m2-q07": [
+      "5@10:32",
+      "5@12:56"
+    ],
+    "ctl-m2-q08": [
+      "5@3:17"
+    ],
+    "ctl-m2-fc01": [
+      "5@1:59",
+      "5@2:27"
+    ],
+    "ctl-m2-fc02": [
+      "5@3:17"
+    ],
+    "ctl-m2-fc03": [
+      "5@3:43"
+    ],
+    "ctl-m2-fc04": [
+      "5@4:42",
+      "5@5:12"
+    ],
+    "ctl-m2-fc05": [
+      "5@6:12"
+    ],
+    "ctl-m2-fc06": [
+      "5@10:32"
+    ],
+    "ctl-m2-fc07": [
+      "5@7:24",
+      "5@12:56"
+    ],
+    "ctl-m2-fc08": [
+      "5@8:39"
+    ],
+    "ctl-m2-fc09": [
+      "5@11:02"
+    ],
+    "ctl-m2-fc10": [],
+    "ctl-m2-q09": [
+      "5@15:05",
+      "5@15:29",
+      "6@0:32"
+    ],
+    "ctl-m2-q10": [
+      "6@16:10",
+      "6@16:40",
+      "6@17:06"
+    ],
+    "ctl-m2-q11": [
+      "6@15:16",
+      "6@15:40"
+    ],
+    "ctl-m2-q12": [
+      "6@8:54",
+      "6@9:23",
+      "6@17:35"
+    ],
+    "ctl-m2-q13": [
+      "6@14:30",
+      "6@17:35"
+    ],
+    "ctl-m2-q14": [
+      "6@11:48",
+      "6@12:12"
+    ],
+    "ctl-m2-q15": [
+      "6@1:59",
+      "6@2:28",
+      "6@6:33"
+    ],
+    "ctl-m2-q16": [
+      "6@3:49",
+      "6@5:08"
+    ],
+    "ctl-m2-fc11": [
+      "5@15:29",
+      "6@0:32"
+    ],
+    "ctl-m2-fc12": [
+      "5@15:05",
+      "5@16:17"
+    ],
+    "ctl-m2-fc13": [
+      "6@8:54",
+      "6@17:35"
+    ],
+    "ctl-m2-fc14": [
+      "6@16:40",
+      "6@17:35"
+    ],
+    "ctl-m2-fc15": [
+      "6@9:23",
+      "6@9:51"
+    ],
+    "ctl-m2-fc16": [
+      "6@1:59",
+      "6@6:33"
+    ],
+    "ctl-m2-fc17": [
+      "6@2:28",
+      "6@7:58"
+    ],
+    "ctl-m2-fc18": [
+      "6@1:59"
+    ],
+    "ctl-m2-fc19": [
+      "6@4:38",
+      "6@3:49"
+    ],
+    "ctl-m2-fc20": [
+      "6@3:49",
+      "6@4:16"
+    ],
+    "ctl-m2-q17": [
+      "7@4:11",
+      "7@4:42"
+    ],
+    "ctl-m2-q18": [
+      "7@5:47",
+      "8@1:39"
+    ],
+    "ctl-m2-q19": [
+      "7@7:49",
+      "7@8:14"
+    ],
+    "ctl-m2-q20": [
+      "7@11:31"
+    ],
+    "ctl-m2-q21": [
+      "7@13:09",
+      "7@15:13",
+      "8@1:11"
+    ],
+    "ctl-m2-q22": [
+      "7@1:30"
+    ],
+    "ctl-m2-q23": [
+      "7@5:27",
+      "7@7:28"
+    ],
+    "ctl-m2-q24": [
+      "7@10:28",
+      "7@10:49"
+    ],
+    "ctl-m2-fc21": [
+      "7@2:48",
+      "7@10:28"
+    ],
+    "ctl-m2-fc22": [
+      "7@12:44",
+      "7@13:09"
+    ],
+    "ctl-m2-fc23": [
+      "7@4:11",
+      "7@4:42"
+    ],
+    "ctl-m2-fc24": [
+      "8@1:11"
+    ],
+    "ctl-m2-fc25": [
+      "7@5:47"
+    ],
+    "ctl-m2-fc26": [
+      "7@2:48",
+      "7@3:41"
+    ],
+    "ctl-m2-fc27": [
+      "7@5:27",
+      "7@5:47"
+    ],
+    "ctl-m2-fc28": [
+      "7@7:49",
+      "7@8:14"
+    ],
+    "ctl-m2-fc29": [
+      "7@10:28",
+      "7@10:49"
+    ],
+    "ctl-m2-fc30": [],
+    "ctl-m2-q25": [
+      "8@4:40",
+      "8@5:00",
+      "8@5:29"
+    ],
+    "ctl-m2-q26": [
+      "8@12:11",
+      "8@12:31"
+    ],
+    "ctl-m2-q27": [
+      "9@7:02",
+      "9@13:22",
+      "9@13:52"
+    ],
+    "ctl-m2-q28": [
+      "9@7:02",
+      "9@10:31"
+    ],
+    "ctl-m2-q29": [
+      "8@14:51",
+      "9@13:22",
+      "9@13:52"
+    ],
+    "ctl-m2-q30": [
+      "9@1:53",
+      "9@10:40",
+      "9@11:04"
+    ],
+    "ctl-m2-q31": [
+      "8@12:11",
+      "8@17:33"
+    ],
+    "ctl-m2-q32": [
+      "9@8:21",
+      "9@10:40",
+      "9@11:04"
+    ],
+    "ctl-m2-fc31": [
+      "8@2:09",
+      "8@5:00"
+    ],
+    "ctl-m2-fc32": [
+      "8@3:55",
+      "8@4:22"
+    ],
+    "ctl-m2-fc33": [
+      "8@4:40",
+      "8@5:29"
+    ],
+    "ctl-m2-fc34": [
+      "8@8:25"
+    ],
+    "ctl-m2-fc35": [
+      "8@12:31",
+      "8@17:33"
+    ],
+    "ctl-m2-fc36": [
+      "8@17:05",
+      "8@17:33"
+    ],
+    "ctl-m2-fc37": [
+      "9@7:02"
+    ],
+    "ctl-m2-fc38": [
+      "9@7:02",
+      "9@10:31"
+    ],
+    "ctl-m2-fc39": [
+      "9@1:53",
+      "9@10:40"
+    ],
+    "ctl-m2-fc40": [
+      "9@9:33"
+    ]
+  },
+  "extras": {
+    "ctl-m2-q01": "A aula mostra o passo no Runge-Kutta. Este método mais simples, o de Euler, e a conta são complemento.",
+    "ctl-m2-q03": "O código com defeito é complemento.",
+    "ctl-m2-q04": "A aula apresenta o passo. O efeito de um passo grande demais é complemento.",
+    "ctl-m2-q05": "A aula mostra a posição parando e a velocidade indo a zero. A conta é complemento.",
+    "ctl-m2-q06": "O efeito do tamanho do passo no erro é complemento.",
+    "ctl-m2-q07": "A comparação com um começo diferente é complemento.",
+    "ctl-m2-q08": "A aula fala do passo. A soma de degraus é complemento.",
+    "ctl-m2-fc02": "A relação entre passo e erro é complemento.",
+    "ctl-m2-fc08": "A aula chama o `odeint` de Runge-Kutta. A documentação do SciPy diz que ele usa o LSODA.",
+    "ctl-m2-fc09": "A conta $f/k$ é complemento.",
+    "ctl-m2-q09": "A conta com estes números é complemento.",
+    "ctl-m2-q12": "A conta com estes sistemas é complemento.",
+    "ctl-m2-q13": "O sistema do gráfico é um exemplo criado.",
+    "ctl-m2-q14": "O código com defeito é complemento.",
+    "ctl-m2-q15": "A conta e o exemplo da porta são complemento.",
+    "ctl-m2-q16": "A aula mostra a fórmula dos polos e as curvas no plano. A conta é complemento.",
+    "ctl-m2-fc18": "A conta é complemento.",
+    "ctl-m2-q17": "A conta com estes números é complemento.",
+    "ctl-m2-q18": "A conta com esta planta é complemento.",
+    "ctl-m2-q19": "Aos 7:49 a professora diz que K é igual a ω_n. Pela comparação, K é ω_n ao quadrado, e é assim que ela chega a 17,36.",
+    "ctl-m2-q20": "A aula mostra a resposta ao degrau de outra malha. Esta conta é complemento.",
+    "ctl-m2-q22": "O caso do Kubernetes é complemento.",
+    "ctl-m2-q25": "A conta com esta planta é complemento.",
+    "ctl-m2-q26": "O sistema do gráfico é um exemplo criado.",
+    "ctl-m2-q27": "A conta com esta equação é complemento.",
+    "ctl-m2-q28": "A coluna com estes números é complemento.",
+    "ctl-m2-q29": "A conta com esta equação é complemento.",
+    "ctl-m2-q30": "A primeira e a terceira equações são exemplos criados.",
+    "ctl-m2-q31": "O exemplo do microfone é complemento.",
+    "ctl-m2-fc39": "A regra do segundo grau é complemento.",
+    "ctl-m2-fc40": "O atalho é complemento. Ele sai da conta da terceira linha da tabela."
+  }
+}

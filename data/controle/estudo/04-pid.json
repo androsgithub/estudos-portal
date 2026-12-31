@@ -1,0 +1,517 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: desempenho no tempo",
+      "detail": "Leia uma resposta ao degrau e diga se ela é rápida e se passa do ponto. Aula 13"
+    },
+    {
+      "title": "Semana 2: distúrbio, ruído e margens",
+      "detail": "Diga quanto falta para a malha ficar instável. Aula 14"
+    },
+    {
+      "title": "Semana 3: erro em regime e PID",
+      "detail": "Preveja o erro que sobra e escolha entre P, I e D. Aula 15"
+    },
+    {
+      "title": "Semana 4: ajuste por Ziegler-Nichols",
+      "detail": "Saia de um ensaio com os três ganhos do PID. Aula 16"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "timer",
+      "title": "Medidas no tempo",
+      "text": "Dê um **degrau** e olhe a resposta. Se ela não oscila, meça a **constante de tempo** e o **tempo de acomodação**. Se oscila, meça também o **tempo de subida** e o **sobressinal**, que é quanto ela passou do valor final.",
+      "week": 1,
+      "from": "13@3:30",
+      "examples": [
+        {
+          "title": "Impulso, degrau e rampa",
+          "text": "Uma pancada, um pedido que muda de vez e um pedido que sobe aos poucos.",
+          "from": "13@1:02"
+        },
+        {
+          "title": "Sessenta e três por cento",
+          "text": "Numa constante de tempo, a resposta faz 63% do caminho.",
+          "from": "13@5:25"
+        },
+        {
+          "title": "Entrar na faixa e ficar",
+          "text": "O tempo de acomodação conta até a última vez que a curva entra na faixa.",
+          "from": "13@13:57"
+        },
+        {
+          "title": "Passar do ponto",
+          "text": "O sobressinal é o quanto o pico passou, dividido pelo valor final.",
+          "from": "13@15:13"
+        }
+      ]
+    },
+    {
+      "icon": "shield-check",
+      "title": "Distúrbio, ruído e margens",
+      "text": "**Distúrbio** empurra o sistema. **Ruído** engana o sensor. As **margens** dizem quanto falta para a malha ficar instável: a de ganho, em vezes ou decibéis; a de fase, em graus. Fase é o atraso da onda.",
+      "week": 2,
+      "from": "14@8:34",
+      "examples": [
+        {
+          "title": "Onde cada um entra",
+          "text": "O distúrbio entra na saída da planta. O ruído entra na medida, no caminho de volta.",
+          "from": "14@1:03"
+        },
+        {
+          "title": "A cara da malha aberta",
+          "text": "Alta nas frequências baixas, pequena nas altas.",
+          "from": "14@6:37"
+        },
+        {
+          "title": "Quanto o ganho pode crescer",
+          "text": "A curva cruza o eixo em −0,5. Com o dobro do ganho, encosta no −1.",
+          "from": "14@9:56"
+        },
+        {
+          "title": "O ângulo que falta",
+          "text": "No ponto em que o módulo é 1, a margem de fase é o ângulo até o −1.",
+          "from": "14@12:26"
+        }
+      ]
+    },
+    {
+      "icon": "target",
+      "title": "Erro em regime e tipo",
+      "text": "**Erro em regime** é o que sobra entre o pedido e a saída depois que tudo se acalma. O **tipo** é quantos polos na origem a malha aberta tem, e cada um é um fator 1/s. Compare o tipo com a entrada para prever o erro.",
+      "week": 3,
+      "from": "15@2:43",
+      "examples": [
+        {
+          "title": "Parou antes do pedido",
+          "text": "O pedido é 1, e a saída se acalma em 0,5. O erro fica ali para sempre.",
+          "from": "15@8:30"
+        },
+        {
+          "title": "Contar os s de baixo",
+          "text": "Um s sozinho no denominador é um polo na origem. O polo em −2 não conta.",
+          "from": "15@6:11"
+        },
+        {
+          "title": "A tabela dos erros",
+          "text": "Tipo maior que a entrada, erro zero. Igual, erro fixo. Menor, erro que cresce.",
+          "from": "15@10:36"
+        },
+        {
+          "title": "Atrás da rampa",
+          "text": "No tipo 1, a saída anda no mesmo ritmo do pedido, um pouco atrás.",
+          "from": "15@10:11"
+        }
+      ]
+    },
+    {
+      "icon": "sliders-horizontal",
+      "title": "As três ações",
+      "text": "O PID soma três respostas ao erro. **P** reage ao tamanho dele agora. **I** soma o erro que já passou. **D** reage ao ritmo com que ele muda. Cada uma tem um ganho, e mexer num deles muda a resposta inteira.",
+      "week": 3,
+      "from": "15@13:29",
+      "examples": [
+        {
+          "title": "Agora, antes e o ritmo",
+          "text": "P é a altura do erro, I é a área que já passou, e D é a inclinação."
+        },
+        {
+          "title": "Mais proporcional",
+          "text": "A resposta chega mais perto do pedido e mais depressa. Mesmo assim, sobra um resto.",
+          "from": "15@15:13"
+        },
+        {
+          "title": "Mais integral",
+          "text": "As duas chegam ao pedido. A de ganho maior chega antes e balança mais.",
+          "from": "15@17:13"
+        },
+        {
+          "title": "Mais derivativa",
+          "text": "Com a derivativa, a mesma malha balança bem menos.",
+          "from": "15@18:09"
+        }
+      ]
+    },
+    {
+      "icon": "wrench",
+      "title": "Ziegler-Nichols",
+      "text": "Duas receitas para achar os ganhos com um ensaio. Se a resposta **não oscila**, meça o atraso L e o tempo τ na curva. No outro caso, aumente só o P até a malha oscilar sem parar e anote o **ganho crítico** e o **período crítico**.",
+      "week": 4,
+      "from": "16@1:01",
+      "examples": [
+        {
+          "title": "A reta que encosta na curva",
+          "text": "Onde ela sai do zero, acaba o L. Até o valor final, conta o τ.",
+          "from": "16@2:34"
+        },
+        {
+          "title": "Procurar o ganho crítico",
+          "text": "Com pouco ganho, a onda some. Com demais, cresce. No crítico, ela se mantém.",
+          "from": "16@8:46"
+        },
+        {
+          "title": "De topo a topo",
+          "text": "O período crítico é o tempo entre dois topos seguidos.",
+          "from": "16@9:16"
+        },
+        {
+          "title": "Dois números viram três",
+          "text": "A tabela troca Kcr e Pcr por Kp, Ti e Td.",
+          "from": "16@11:12"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Resposta ao degrau em Python",
+        "by": "Terra das Exatas",
+        "youtube": "AmMqLKekk6Q",
+        "length": "26:30",
+        "why": "Bom antes do laboratório: a resposta ao degrau, feita em Python.",
+        "week": 1
+      },
+      {
+        "title": "O que é controle PID?",
+        "by": "MATLAB, em inglês",
+        "youtube": "wkfEZmsQqiA",
+        "length": "11:42",
+        "captions": true,
+        "why": "Outra explicação das três ações, para ver antes da aula 15 ou logo depois.",
+        "week": 3
+      },
+      {
+        "title": "Sistemas de controle em Python",
+        "by": "Humberto Corrêa Kramm",
+        "youtube": "EIAqDfid38c",
+        "length": "24:09",
+        "why": "Para fazer no computador o que a aula 16 mostra. Assista com o laboratório aberto.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Feedback Systems",
+        "by": "Åström e Murray, em inglês",
+        "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+        "why": "Livro aberto. Procure as partes sobre margens e estabilidade quando quiser ir mais fundo.",
+        "week": 2,
+        "kind": "livro",
+        "open": "Abrir a página do livro"
+      },
+      {
+        "title": "Controlador PID",
+        "by": "Wikipédia",
+        "url": "https://pt.wikipedia.org/wiki/Controlador_PID",
+        "why": "Para consultar as três ações e os nomes que cada autor usa.",
+        "week": 3,
+        "kind": "artigo",
+        "open": "Ler o artigo"
+      },
+      {
+        "title": "python-control",
+        "by": "Documentação oficial, em inglês",
+        "url": "https://python-control.readthedocs.io/en/latest/intro.html",
+        "why": "A biblioteca dos laboratórios. Comece pela introdução.",
+        "week": 4,
+        "kind": "documentação",
+        "open": "Abrir a documentação"
+      }
+    ]
+  },
+  "sources": {
+    "ctl-m4-q01": [
+      "13@1:02",
+      "13@1:57"
+    ],
+    "ctl-m4-q02": [
+      "13@4:58",
+      "13@6:38"
+    ],
+    "ctl-m4-q03": [
+      "13@5:25"
+    ],
+    "ctl-m4-q04": [
+      "13@14:18"
+    ],
+    "ctl-m4-q05": [
+      "13@10:31",
+      "13@14:47",
+      "13@15:13"
+    ],
+    "ctl-m4-q06": [
+      "13@15:13",
+      "13@15:37"
+    ],
+    "ctl-m4-q07": [
+      "13@15:13"
+    ],
+    "ctl-m4-q08": [
+      "13@4:58",
+      "13@6:38"
+    ],
+    "ctl-m4-q09": [
+      "14@0:36",
+      "14@1:03"
+    ],
+    "ctl-m4-q10": [
+      "14@2:48",
+      "14@3:31"
+    ],
+    "ctl-m4-q11": [
+      "14@5:40",
+      "14@7:06"
+    ],
+    "ctl-m4-q12": [
+      "14@9:04",
+      "14@9:27"
+    ],
+    "ctl-m4-q13": [
+      "14@10:36",
+      "14@11:58"
+    ],
+    "ctl-m4-q14": [
+      "14@14:48",
+      "14@17:10",
+      "14@18:15"
+    ],
+    "ctl-m4-q15": [
+      "14@9:27",
+      "14@11:58"
+    ],
+    "ctl-m4-q16": [
+      "14@11:58"
+    ],
+    "ctl-m4-q17": [
+      "15@9:44"
+    ],
+    "ctl-m4-q18": [
+      "15@5:16",
+      "15@6:11"
+    ],
+    "ctl-m4-q19": [
+      "15@7:10",
+      "15@10:11"
+    ],
+    "ctl-m4-q20": [
+      "15@10:11"
+    ],
+    "ctl-m4-q21": [
+      "15@8:30",
+      "15@16:48"
+    ],
+    "ctl-m4-q22": [
+      "15@17:41"
+    ],
+    "ctl-m4-q23": [
+      "15@16:48",
+      "15@17:13"
+    ],
+    "ctl-m4-q24": [
+      "15@5:42",
+      "15@12:59"
+    ],
+    "ctl-m4-q25": [
+      "16@10:15",
+      "16@11:12"
+    ],
+    "ctl-m4-q26": [
+      "16@10:15",
+      "16@10:42"
+    ],
+    "ctl-m4-q27": [
+      "16@9:16",
+      "16@13:28"
+    ],
+    "ctl-m4-q28": [
+      "16@1:45",
+      "16@2:05",
+      "16@2:34"
+    ],
+    "ctl-m4-q29": [
+      "16@12:36",
+      "16@15:22",
+      "16@15:48"
+    ],
+    "ctl-m4-q30": [
+      "16@13:28"
+    ],
+    "ctl-m4-q31": [
+      "16@2:05",
+      "16@2:34"
+    ],
+    "ctl-m4-q32": [
+      "16@8:46",
+      "16@9:16"
+    ],
+    "ctl-m4-fc01": [
+      "13@1:57",
+      "13@3:30"
+    ],
+    "ctl-m4-fc02": [
+      "13@2:21"
+    ],
+    "ctl-m4-fc03": [
+      "13@1:02",
+      "13@1:32"
+    ],
+    "ctl-m4-fc04": [
+      "13@5:25"
+    ],
+    "ctl-m4-fc05": [
+      "13@4:58"
+    ],
+    "ctl-m4-fc06": [
+      "13@5:54",
+      "13@13:57"
+    ],
+    "ctl-m4-fc07": [
+      "13@13:06"
+    ],
+    "ctl-m4-fc08": [
+      "13@15:13"
+    ],
+    "ctl-m4-fc09": [
+      "13@15:37"
+    ],
+    "ctl-m4-fc10": [
+      "13@11:49",
+      "13@12:44"
+    ],
+    "ctl-m4-fc11": [
+      "14@1:03",
+      "14@3:31"
+    ],
+    "ctl-m4-fc12": [
+      "14@5:11"
+    ],
+    "ctl-m4-fc13": [
+      "14@6:37"
+    ],
+    "ctl-m4-fc14": [
+      "14@7:06",
+      "14@5:40"
+    ],
+    "ctl-m4-fc15": [
+      "14@9:27"
+    ],
+    "ctl-m4-fc16": [
+      "14@9:04"
+    ],
+    "ctl-m4-fc17": [
+      "14@11:02"
+    ],
+    "ctl-m4-fc18": [
+      "14@11:58"
+    ],
+    "ctl-m4-fc19": [
+      "14@12:26"
+    ],
+    "ctl-m4-fc20": [
+      "14@14:48",
+      "14@18:15"
+    ],
+    "ctl-m4-fc21": [
+      "15@2:43"
+    ],
+    "ctl-m4-fc22": [
+      "15@5:16",
+      "15@6:11"
+    ],
+    "ctl-m4-fc23": [
+      "15@9:15",
+      "15@9:44"
+    ],
+    "ctl-m4-fc24": [
+      "15@7:10"
+    ],
+    "ctl-m4-fc25": [
+      "15@9:44"
+    ],
+    "ctl-m4-fc26": [],
+    "ctl-m4-fc27": [
+      "15@5:42"
+    ],
+    "ctl-m4-fc28": [
+      "15@18:09"
+    ],
+    "ctl-m4-fc29": [
+      "15@15:13",
+      "15@15:34"
+    ],
+    "ctl-m4-fc30": [
+      "15@17:13"
+    ],
+    "ctl-m4-fc31": [
+      "16@0:34"
+    ],
+    "ctl-m4-fc32": [
+      "16@2:05",
+      "16@2:34"
+    ],
+    "ctl-m4-fc33": [
+      "16@2:34"
+    ],
+    "ctl-m4-fc34": [
+      "16@1:01"
+    ],
+    "ctl-m4-fc35": [
+      "16@8:46"
+    ],
+    "ctl-m4-fc36": [
+      "16@9:16"
+    ],
+    "ctl-m4-fc37": [
+      "16@10:42"
+    ],
+    "ctl-m4-fc38": [
+      "16@11:12"
+    ],
+    "ctl-m4-fc39": [
+      "16@11:12"
+    ],
+    "ctl-m4-fc40": [
+      "16@10:15",
+      "16@10:42"
+    ]
+  },
+  "extras": {
+    "ctl-m4-q01": "A aula mostra as entradas. O caso do forno é complemento.",
+    "ctl-m4-q03": "A aula usa valor final 1. A leitura com valor final 2 é complemento.",
+    "ctl-m4-q04": "A aula mostra as fórmulas. A conta com estes números é complemento.",
+    "ctl-m4-q07": "A aula define o sobressinal. A leitura com valor final 2 é complemento.",
+    "ctl-m4-q08": "A aula liga o polo à rapidez num sistema de primeira ordem. O caso com dois polos é complemento.",
+    "ctl-m4-q09": "A aula mostra onde cada um entra. O caso do drone é complemento.",
+    "ctl-m4-q10": "A aula dá a fração. A conta com estes números é complemento.",
+    "ctl-m4-q11": "A aula diz como a malha aberta deve ser. A leitura deste gráfico é complemento.",
+    "ctl-m4-q12": "A aula define a margem. A conta em decibéis é complemento.",
+    "ctl-m4-q13": "A aula mostra como medir. A leitura com estes números é complemento.",
+    "ctl-m4-q16": "A aula diz que a margem de fase é a fase que ainda dá para perder. O caso do Kubernetes é complemento.",
+    "ctl-m4-q17": "A aula dá a fórmula. A conta com esta planta é complemento.",
+    "ctl-m4-q18": "A aula define os polos na origem. Este exemplo é complemento.",
+    "ctl-m4-q19": "A aula dá a regra. O caso da antena é complemento.",
+    "ctl-m4-q20": "A aula dá a fórmula do erro. A conta é complemento.",
+    "ctl-m4-q22": "A aula mostra que a derivativa não ajuda no erro em regime. O motivo pela derivada é complemento.",
+    "ctl-m4-q25": "A aula mostra a tabela. A conta com estes números é complemento.",
+    "ctl-m4-q26": "A aula mostra as duas formas. A conta é complemento.",
+    "ctl-m4-q30": "A aula faz esta conta com outra planta. Os números são complemento.",
+    "ctl-m4-q31": "A aula mostra como traçar a reta. A leitura deste gráfico é complemento.",
+    "ctl-m4-q32": "A aula diz que o ensaio usa só o proporcional. O motivo é complemento.",
+    "ctl-m4-fc05": "A aula dá a fórmula. A conta é complemento.",
+    "ctl-m4-fc08": "A aula define o sobressinal. A conta é complemento.",
+    "ctl-m4-fc10": "A aula mostra o teorema. A conta com este sistema é complemento.",
+    "ctl-m4-fc11": "A aula mostra onde ele entra. O exemplo é complemento.",
+    "ctl-m4-fc18": "A aula mostra como medir. A conta é complemento.",
+    "ctl-m4-fc24": "A aula dá a regra. Que a malha precisa ser estável é complemento.",
+    "ctl-m4-fc25": "A aula dá a fórmula. A conta é complemento.",
+    "ctl-m4-fc27": "A aula liga 1/s à integral. A explicação em palavras é complemento.",
+    "ctl-m4-fc28": "A aula mostra que ela segura a vibração. A explicação em palavras é complemento.",
+    "ctl-m4-fc37": "A aula dá a regra. A conta é complemento.",
+    "ctl-m4-fc38": "A aula mostra a tabela. A conta é complemento.",
+    "ctl-m4-fc39": "A aula mostra a tabela. A conta é complemento.",
+    "ctl-m4-fc40": "A aula mostra as duas formas. A conclusão é complemento."
+  }
+}

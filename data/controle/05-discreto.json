@@ -1,0 +1,3512 @@
+{
+  "title": "Compensadores e controle discreto",
+  "questions": [
+    {
+      "id": "ctl-m5-q01",
+      "code": "CTL-501",
+      "category": "Aplicacao",
+      "concept": "Margem de fase",
+      "interleaving": false,
+      "question": "O gráfico mostra a fase da malha aberta. O módulo dela vale 1 em ω = 1 rad/s, no ponto marcado. Qual é a margem de fase?",
+      "visual": {
+        "type": "plot",
+        "title": "Fase da malha aberta",
+        "alt": "Curva de fase que desce de perto de −90 até perto de −180 graus, com um ponto marcado onde a frequência é 1 rad/s",
+        "x": [
+          -2,
+          2
+        ],
+        "y": [
+          -190,
+          -80
+        ],
+        "xLabel": "frequência ω = 10ˣ rad/s: valor de x",
+        "yLabel": "fase (graus)",
+        "xTicks": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "yTicks": [
+          -180,
+          -160,
+          -140,
+          -120,
+          -100
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                -2.0,
+                -90.481
+              ],
+              [
+                -1.918,
+                -90.58
+              ],
+              [
+                -1.837,
+                -90.7
+              ],
+              [
+                -1.755,
+                -90.845
+              ],
+              [
+                -1.673,
+                -91.02
+              ],
+              [
+                -1.592,
+                -91.23
+              ],
+              [
+                -1.51,
+                -91.485
+              ],
+              [
+                -1.429,
+                -91.792
+              ],
+              [
+                -1.347,
+                -92.162
+              ],
+              [
+                -1.265,
+                -92.608
+              ],
+              [
+                -1.184,
+                -93.146
+              ],
+              [
+                -1.102,
+                -93.795
+              ],
+              [
+                -1.02,
+                -94.577
+              ],
+              [
+                -0.939,
+                -95.518
+              ],
+              [
+                -0.857,
+                -96.65
+              ],
+              [
+                -0.776,
+                -98.009
+              ],
+              [
+                -0.694,
+                -99.637
+              ],
+              [
+                -0.612,
+                -101.58
+              ],
+              [
+                -0.531,
+                -103.89
+              ],
+              [
+                -0.449,
+                -106.616
+              ],
+              [
+                -0.367,
+                -109.806
+              ],
+              [
+                -0.286,
+                -113.49
+              ],
+              [
+                -0.204,
+                -117.676
+              ],
+              [
+                -0.122,
+                -122.332
+              ],
+              [
+                -0.041,
+                -127.374
+              ],
+              [
+                0.041,
+                -132.669
+              ],
+              [
+                0.122,
+                -138.046
+              ],
+              [
+                0.204,
+                -143.317
+              ],
+              [
+                0.286,
+                -148.314
+              ],
+              [
+                0.367,
+                -152.911
+              ],
+              [
+                0.449,
+                -157.031
+              ],
+              [
+                0.531,
+                -160.648
+              ],
+              [
+                0.612,
+                -163.773
+              ],
+              [
+                0.694,
+                -166.441
+              ],
+              [
+                0.776,
+                -168.699
+              ],
+              [
+                0.857,
+                -170.598
+              ],
+              [
+                0.939,
+                -172.187
+              ],
+              [
+                1.02,
+                -173.513
+              ],
+              [
+                1.102,
+                -174.617
+              ],
+              [
+                1.184,
+                -175.536
+              ],
+              [
+                1.265,
+                -176.298
+              ],
+              [
+                1.347,
+                -176.931
+              ],
+              [
+                1.429,
+                -177.456
+              ],
+              [
+                1.51,
+                -177.892
+              ],
+              [
+                1.592,
+                -178.253
+              ],
+              [
+                1.673,
+                -178.552
+              ],
+              [
+                1.755,
+                -178.8
+              ],
+              [
+                1.837,
+                -179.006
+              ],
+              [
+                1.918,
+                -179.176
+              ],
+              [
+                2.0,
+                -179.317
+              ]
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "x": 0,
+            "y": -130,
+            "mark": "dot",
+            "label": "corte"
+          }
+        ]
+      },
+      "options": [
+        "130°",
+        "50°",
+        "−50°",
+        "230°"
+      ],
+      "answerIndex": 1,
+      "explanation": "No corte, a fase é −130°. Faltam 50° para chegar a −180°, e é isso que a margem mede. O erro comum é responder o valor da própria fase, sem comparar com −180°. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q02",
+      "code": "CTL-502",
+      "category": "Aplicacao",
+      "concept": "Faixa do avanço",
+      "interleaving": false,
+      "question": "Um compensador é $\\frac{Ts+1}{αTs+1}$, com T = 2 s e α = 0,1. Em que faixa ele mais soma fase?",
+      "options": [
+        "De 2 a 20 rad/s",
+        "De 0,2 a 2 rad/s",
+        "De 0,5 a 5 rad/s",
+        "De 0,1 a 1 rad/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "A faixa vai de $\\frac{1}{T}$ até $\\frac{1}{αT}$. Aqui, 1/2 = 0,5 e 1/0,2 = 5 rad/s. Quem responde de 2 a 20 usou T como se já fosse a frequência: T é tempo, e a frequência é o inverso. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q03",
+      "code": "CTL-503",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Avanço de fase",
+      "interleaving": false,
+      "question": "Marque o que vale para o compensador por **avanço** de fase:",
+      "options": [
+        "O zero tem módulo menor que o polo.",
+        "O ganho cresce nas frequências baixas.",
+        "O valor de α fica abaixo de 1.",
+        "A fase cai na faixa entre zero e polo."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "No avanço, o zero age primeiro, e a fase **sobe** até o polo agir. É o mesmo que dizer α < 1. As outras duas frases descrevem o atraso, que troca a ordem do zero e do polo. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q04",
+      "code": "CTL-504",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Avanço e ruído",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um compensador por avanço pode deixar o sistema mais sensível a ruído.",
+        "second": "O avanço aumenta o ganho nas frequências altas, onde o ruído costuma estar."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O avanço melhora a margem de fase, mas amplifica o que é rápido. O ruído do sensor é rápido, e cresce junto. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q05",
+      "code": "CTL-505",
+      "category": "Aplicacao",
+      "concept": "Escolha do compensador",
+      "interleaving": false,
+      "question": "A saída chega ao valor pedido na velocidade certa, mas oscila muito antes de parar. A margem de fase é de 12°. O que tentar primeiro?",
+      "options": [
+        "Atraso de fase perto do corte.",
+        "Mais ganho em toda a faixa.",
+        "Um filtro bem abaixo do corte.",
+        "Avanço de fase perto do corte."
+      ],
+      "answerIndex": 3,
+      "explanation": "Oscilar muito é sinal de margem pequena, e o avanço soma fase onde ela falta: no corte. Atraso e filtro ali **tiram** fase. Mais ganho empurra o corte para a frente, onde a fase costuma ser pior. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q06",
+      "code": "CTL-506",
+      "category": "Aplicacao",
+      "concept": "Curvas de fase",
+      "interleaving": false,
+      "question": "Quatro controladores, quatro curvas de fase. Qual é a de um compensador com zero em −1 e polo em −10?",
+      "keepOptionOrder": true,
+      "visual": {
+        "type": "plot",
+        "title": "Fase de quatro controladores",
+        "alt": "Curva A sobe e volta a zero. Curva B desce e volta a zero. Curva C sobe até perto de 90 e fica. Curva D começa perto de −90 e sobe até zero",
+        "x": [
+          -2,
+          3
+        ],
+        "y": [
+          -95,
+          95
+        ],
+        "xLabel": "frequência ω = 10ˣ rad/s: valor de x",
+        "yLabel": "fase (graus)",
+        "xTicks": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3
+        ],
+        "yTicks": [
+          -90,
+          -45,
+          0,
+          45,
+          90
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                -2.0,
+                0.516
+              ],
+              [
+                -1.915,
+                0.627
+              ],
+              [
+                -1.831,
+                0.762
+              ],
+              [
+                -1.746,
+                0.926
+              ],
+              [
+                -1.661,
+                1.125
+              ],
+              [
+                -1.576,
+                1.368
+              ],
+              [
+                -1.492,
+                1.662
+              ],
+              [
+                -1.407,
+                2.02
+              ],
+              [
+                -1.322,
+                2.455
+              ],
+              [
+                -1.237,
+                2.982
+              ],
+              [
+                -1.153,
+                3.623
+              ],
+              [
+                -1.068,
+                4.399
+              ],
+              [
+                -0.983,
+                5.341
+              ],
+              [
+                -0.898,
+                6.479
+              ],
+              [
+                -0.814,
+                7.853
+              ],
+              [
+                -0.729,
+                9.507
+              ],
+              [
+                -0.644,
+                11.487
+              ],
+              [
+                -0.559,
+                13.842
+              ],
+              [
+                -0.475,
+                16.616
+              ],
+              [
+                -0.39,
+                19.839
+              ],
+              [
+                -0.305,
+                23.516
+              ],
+              [
+                -0.22,
+                27.606
+              ],
+              [
+                -0.136,
+                32.012
+              ],
+              [
+                -0.051,
+                36.57
+              ],
+              [
+                0.034,
+                41.063
+              ],
+              [
+                0.119,
+                45.244
+              ],
+              [
+                0.203,
+                48.876
+              ],
+              [
+                0.288,
+                51.761
+              ],
+              [
+                0.373,
+                53.757
+              ],
+              [
+                0.458,
+                54.775
+              ],
+              [
+                0.542,
+                54.775
+              ],
+              [
+                0.627,
+                53.757
+              ],
+              [
+                0.712,
+                51.761
+              ],
+              [
+                0.797,
+                48.876
+              ],
+              [
+                0.881,
+                45.244
+              ],
+              [
+                0.966,
+                41.063
+              ],
+              [
+                1.051,
+                36.57
+              ],
+              [
+                1.136,
+                32.012
+              ],
+              [
+                1.22,
+                27.606
+              ],
+              [
+                1.305,
+                23.516
+              ],
+              [
+                1.39,
+                19.839
+              ],
+              [
+                1.475,
+                16.616
+              ],
+              [
+                1.559,
+                13.842
+              ],
+              [
+                1.644,
+                11.487
+              ],
+              [
+                1.729,
+                9.507
+              ],
+              [
+                1.814,
+                7.853
+              ],
+              [
+                1.898,
+                6.479
+              ],
+              [
+                1.983,
+                5.341
+              ],
+              [
+                2.068,
+                4.399
+              ],
+              [
+                2.153,
+                3.623
+              ],
+              [
+                2.237,
+                2.982
+              ],
+              [
+                2.322,
+                2.455
+              ],
+              [
+                2.407,
+                2.02
+              ],
+              [
+                2.492,
+                1.662
+              ],
+              [
+                2.576,
+                1.368
+              ],
+              [
+                2.661,
+                1.125
+              ],
+              [
+                2.746,
+                0.926
+              ],
+              [
+                2.831,
+                0.762
+              ],
+              [
+                2.915,
+                0.627
+              ],
+              [
+                3.0,
+                0.516
+              ]
+            ],
+            "label": "A",
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -0.516
+              ],
+              [
+                -1.915,
+                -0.627
+              ],
+              [
+                -1.831,
+                -0.762
+              ],
+              [
+                -1.746,
+                -0.926
+              ],
+              [
+                -1.661,
+                -1.125
+              ],
+              [
+                -1.576,
+                -1.368
+              ],
+              [
+                -1.492,
+                -1.662
+              ],
+              [
+                -1.407,
+                -2.02
+              ],
+              [
+                -1.322,
+                -2.455
+              ],
+              [
+                -1.237,
+                -2.982
+              ],
+              [
+                -1.153,
+                -3.623
+              ],
+              [
+                -1.068,
+                -4.399
+              ],
+              [
+                -0.983,
+                -5.341
+              ],
+              [
+                -0.898,
+                -6.479
+              ],
+              [
+                -0.814,
+                -7.853
+              ],
+              [
+                -0.729,
+                -9.507
+              ],
+              [
+                -0.644,
+                -11.487
+              ],
+              [
+                -0.559,
+                -13.842
+              ],
+              [
+                -0.475,
+                -16.616
+              ],
+              [
+                -0.39,
+                -19.839
+              ],
+              [
+                -0.305,
+                -23.516
+              ],
+              [
+                -0.22,
+                -27.606
+              ],
+              [
+                -0.136,
+                -32.012
+              ],
+              [
+                -0.051,
+                -36.57
+              ],
+              [
+                0.034,
+                -41.063
+              ],
+              [
+                0.119,
+                -45.244
+              ],
+              [
+                0.203,
+                -48.876
+              ],
+              [
+                0.288,
+                -51.761
+              ],
+              [
+                0.373,
+                -53.757
+              ],
+              [
+                0.458,
+                -54.775
+              ],
+              [
+                0.542,
+                -54.775
+              ],
+              [
+                0.627,
+                -53.757
+              ],
+              [
+                0.712,
+                -51.761
+              ],
+              [
+                0.797,
+                -48.876
+              ],
+              [
+                0.881,
+                -45.244
+              ],
+              [
+                0.966,
+                -41.063
+              ],
+              [
+                1.051,
+                -36.57
+              ],
+              [
+                1.136,
+                -32.012
+              ],
+              [
+                1.22,
+                -27.606
+              ],
+              [
+                1.305,
+                -23.516
+              ],
+              [
+                1.39,
+                -19.839
+              ],
+              [
+                1.475,
+                -16.616
+              ],
+              [
+                1.559,
+                -13.842
+              ],
+              [
+                1.644,
+                -11.487
+              ],
+              [
+                1.729,
+                -9.507
+              ],
+              [
+                1.814,
+                -7.853
+              ],
+              [
+                1.898,
+                -6.479
+              ],
+              [
+                1.983,
+                -5.341
+              ],
+              [
+                2.068,
+                -4.399
+              ],
+              [
+                2.153,
+                -3.623
+              ],
+              [
+                2.237,
+                -2.982
+              ],
+              [
+                2.322,
+                -2.455
+              ],
+              [
+                2.407,
+                -2.02
+              ],
+              [
+                2.492,
+                -1.662
+              ],
+              [
+                2.576,
+                -1.368
+              ],
+              [
+                2.661,
+                -1.125
+              ],
+              [
+                2.746,
+                -0.926
+              ],
+              [
+                2.831,
+                -0.762
+              ],
+              [
+                2.915,
+                -0.627
+              ],
+              [
+                3.0,
+                -0.516
+              ]
+            ],
+            "label": "B",
+            "tone": 2
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                0.573
+              ],
+              [
+                -1.915,
+                0.696
+              ],
+              [
+                -1.831,
+                0.846
+              ],
+              [
+                -1.746,
+                1.029
+              ],
+              [
+                -1.661,
+                1.25
+              ],
+              [
+                -1.576,
+                1.52
+              ],
+              [
+                -1.492,
+                1.847
+              ],
+              [
+                -1.407,
+                2.245
+              ],
+              [
+                -1.322,
+                2.727
+              ],
+              [
+                -1.237,
+                3.314
+              ],
+              [
+                -1.153,
+                4.026
+              ],
+              [
+                -1.068,
+                4.89
+              ],
+              [
+                -0.983,
+                5.936
+              ],
+              [
+                -0.898,
+                7.203
+              ],
+              [
+                -0.814,
+                8.733
+              ],
+              [
+                -0.729,
+                10.576
+              ],
+              [
+                -0.644,
+                12.787
+              ],
+              [
+                -0.559,
+                15.422
+              ],
+              [
+                -0.475,
+                18.536
+              ],
+              [
+                -0.39,
+                22.173
+              ],
+              [
+                -0.305,
+                26.352
+              ],
+              [
+                -0.22,
+                31.052
+              ],
+              [
+                -0.136,
+                36.198
+              ],
+              [
+                -0.051,
+                41.654
+              ],
+              [
+                0.034,
+                47.234
+              ],
+              [
+                0.119,
+                52.731
+              ],
+              [
+                0.203,
+                57.951
+              ],
+              [
+                0.288,
+                62.748
+              ],
+              [
+                0.373,
+                67.035
+              ],
+              [
+                0.458,
+                70.78
+              ],
+              [
+                0.542,
+                73.995
+              ],
+              [
+                0.627,
+                76.722
+              ],
+              [
+                0.712,
+                79.013
+              ],
+              [
+                0.797,
+                80.925
+              ],
+              [
+                0.881,
+                82.513
+              ],
+              [
+                0.966,
+                83.829
+              ],
+              [
+                1.051,
+                84.917
+              ],
+              [
+                1.136,
+                85.814
+              ],
+              [
+                1.22,
+                86.554
+              ],
+              [
+                1.305,
+                87.164
+              ],
+              [
+                1.39,
+                87.666
+              ],
+              [
+                1.475,
+                88.08
+              ],
+              [
+                1.559,
+                88.42
+              ],
+              [
+                1.644,
+                88.7
+              ],
+              [
+                1.729,
+                88.93
+              ],
+              [
+                1.814,
+                89.12
+              ],
+              [
+                1.898,
+                89.276
+              ],
+              [
+                1.983,
+                89.404
+              ],
+              [
+                2.068,
+                89.51
+              ],
+              [
+                2.153,
+                89.597
+              ],
+              [
+                2.237,
+                89.668
+              ],
+              [
+                2.322,
+                89.727
+              ],
+              [
+                2.407,
+                89.775
+              ],
+              [
+                2.492,
+                89.815
+              ],
+              [
+                2.576,
+                89.848
+              ],
+              [
+                2.661,
+                89.875
+              ],
+              [
+                2.746,
+                89.897
+              ],
+              [
+                2.831,
+                89.915
+              ],
+              [
+                2.915,
+                89.93
+              ],
+              [
+                3.0,
+                89.943
+              ]
+            ],
+            "label": "C",
+            "tone": 1,
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -89.427
+              ],
+              [
+                -1.915,
+                -89.304
+              ],
+              [
+                -1.831,
+                -89.154
+              ],
+              [
+                -1.746,
+                -88.971
+              ],
+              [
+                -1.661,
+                -88.75
+              ],
+              [
+                -1.576,
+                -88.48
+              ],
+              [
+                -1.492,
+                -88.153
+              ],
+              [
+                -1.407,
+                -87.755
+              ],
+              [
+                -1.322,
+                -87.273
+              ],
+              [
+                -1.237,
+                -86.686
+              ],
+              [
+                -1.153,
+                -85.974
+              ],
+              [
+                -1.068,
+                -85.11
+              ],
+              [
+                -0.983,
+                -84.064
+              ],
+              [
+                -0.898,
+                -82.797
+              ],
+              [
+                -0.814,
+                -81.267
+              ],
+              [
+                -0.729,
+                -79.424
+              ],
+              [
+                -0.644,
+                -77.213
+              ],
+              [
+                -0.559,
+                -74.578
+              ],
+              [
+                -0.475,
+                -71.464
+              ],
+              [
+                -0.39,
+                -67.827
+              ],
+              [
+                -0.305,
+                -63.648
+              ],
+              [
+                -0.22,
+                -58.948
+              ],
+              [
+                -0.136,
+                -53.802
+              ],
+              [
+                -0.051,
+                -48.346
+              ],
+              [
+                0.034,
+                -42.766
+              ],
+              [
+                0.119,
+                -37.269
+              ],
+              [
+                0.203,
+                -32.049
+              ],
+              [
+                0.288,
+                -27.252
+              ],
+              [
+                0.373,
+                -22.965
+              ],
+              [
+                0.458,
+                -19.22
+              ],
+              [
+                0.542,
+                -16.005
+              ],
+              [
+                0.627,
+                -13.278
+              ],
+              [
+                0.712,
+                -10.987
+              ],
+              [
+                0.797,
+                -9.075
+              ],
+              [
+                0.881,
+                -7.487
+              ],
+              [
+                0.966,
+                -6.171
+              ],
+              [
+                1.051,
+                -5.083
+              ],
+              [
+                1.136,
+                -4.186
+              ],
+              [
+                1.22,
+                -3.446
+              ],
+              [
+                1.305,
+                -2.836
+              ],
+              [
+                1.39,
+                -2.334
+              ],
+              [
+                1.475,
+                -1.92
+              ],
+              [
+                1.559,
+                -1.58
+              ],
+              [
+                1.644,
+                -1.3
+              ],
+              [
+                1.729,
+                -1.07
+              ],
+              [
+                1.814,
+                -0.88
+              ],
+              [
+                1.898,
+                -0.724
+              ],
+              [
+                1.983,
+                -0.596
+              ],
+              [
+                2.068,
+                -0.49
+              ],
+              [
+                2.153,
+                -0.403
+              ],
+              [
+                2.237,
+                -0.332
+              ],
+              [
+                2.322,
+                -0.273
+              ],
+              [
+                2.407,
+                -0.225
+              ],
+              [
+                2.492,
+                -0.185
+              ],
+              [
+                2.576,
+                -0.152
+              ],
+              [
+                2.661,
+                -0.125
+              ],
+              [
+                2.746,
+                -0.103
+              ],
+              [
+                2.831,
+                -0.085
+              ],
+              [
+                2.915,
+                -0.07
+              ],
+              [
+                3.0,
+                -0.057
+              ]
+            ],
+            "label": "D",
+            "tone": 2,
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "A curva A",
+        "A curva B",
+        "A curva C",
+        "A curva D"
+      ],
+      "answerIndex": 0,
+      "explanation": "O zero vem antes do polo: a fase sobe perto de 1 rad/s e volta a zero depois de 10 rad/s. Esse calombo é o do avanço. A curva B é o atraso, a C é um PD, que sobe e não volta, e a D é um PI. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q07",
+      "code": "CTL-507",
+      "category": "Interleaving",
+      "concept": "Atraso e erro final",
+      "interleaving": true,
+      "question": "Uma malha tem ganho 4 na frequência zero, e o erro ao degrau é 1/(1 + 4) = 20%. Um compensador por atraso multiplica esse ganho por 6. Qual é o novo erro?",
+      "options": [
+        "0%",
+        "3,3%",
+        "4%",
+        "14%"
+      ],
+      "answerIndex": 2,
+      "explanation": "O ganho vai a 24, e o erro, a 1/(1 + 24) = 4%. Dividir 20% por 6 dá 3,3%, mas esquece o 1 do denominador. O erro só zera com um **integrador** de verdade, como o do PI, que tem ganho infinito na frequência zero.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q08",
+      "code": "CTL-508",
+      "category": "Conceitual",
+      "concept": "Dois sentidos de corte",
+      "interleaving": false,
+      "question": "Um colega de eletrônica diz que a frequência de corte é onde a amplitude cai para uns 70%. Qual é o corte usado para medir a margem de fase?",
+      "options": [
+        "Onde a fase da malha aberta é −180°.",
+        "Onde o módulo da malha fechada é 0,7.",
+        "Onde a fase da malha fechada é −90°.",
+        "Onde o módulo da malha aberta é 1."
+      ],
+      "answerIndex": 3,
+      "explanation": "No projeto deste curso, o corte é onde a malha **aberta** tem módulo 1, ou 0 dB. O 0,7 do colega é outra definição, a da meia potência, e está certa no contexto dela. Onde a fase vale −180° se mede a margem de **ganho**. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-q09",
+      "code": "CTL-509",
+      "category": "Conceitual",
+      "concept": "Roteiro de projeto",
+      "interleaving": false,
+      "question": "Em que ordem o roteiro da aula monta o controlador?",
+      "options": [
+        "PI → conferir a fase → avanço → filtro",
+        "Filtro → PI → avanço → conferir a fase",
+        "Avanço → filtro → conferir a fase → PI",
+        "PI → filtro → avanço → conferir a fase"
+      ],
+      "answerIndex": 0,
+      "explanation": "Primeiro a ação integral, que acaba com o erro final. Ela tira fase, então se **confere a margem**. Se faltar, entra o avanço. O filtro vem por último, e só se houver ruído. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q10",
+      "code": "CTL-510",
+      "category": "Aplicacao",
+      "concept": "Erro final",
+      "interleaving": false,
+      "question": "O gráfico é a resposta de uma malha fechada a um degrau de 1. Qual peça do controlador acaba com a distância entre o fim da curva e a referência?",
+      "visual": {
+        "type": "plot",
+        "title": "Resposta ao degrau",
+        "alt": "Curva que oscila muito e se acomoda perto de 0,5 depois de 200 segundos. Uma linha tracejada marca a referência em 1",
+        "x": [
+          0,
+          250
+        ],
+        "y": [
+          0,
+          1.1
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                4.237,
+                0.082
+              ],
+              [
+                8.475,
+                0.286
+              ],
+              [
+                12.712,
+                0.526
+              ],
+              [
+                16.949,
+                0.721
+              ],
+              [
+                21.186,
+                0.814
+              ],
+              [
+                25.424,
+                0.792
+              ],
+              [
+                29.661,
+                0.68
+              ],
+              [
+                33.898,
+                0.528
+              ],
+              [
+                38.136,
+                0.39
+              ],
+              [
+                42.373,
+                0.309
+              ],
+              [
+                46.61,
+                0.302
+              ],
+              [
+                50.847,
+                0.36
+              ],
+              [
+                55.085,
+                0.453
+              ],
+              [
+                59.322,
+                0.547
+              ],
+              [
+                63.559,
+                0.611
+              ],
+              [
+                67.797,
+                0.63
+              ],
+              [
+                72.034,
+                0.604
+              ],
+              [
+                76.271,
+                0.549
+              ],
+              [
+                80.508,
+                0.487
+              ],
+              [
+                84.746,
+                0.438
+              ],
+              [
+                88.983,
+                0.417
+              ],
+              [
+                93.22,
+                0.426
+              ],
+              [
+                97.458,
+                0.457
+              ],
+              [
+                101.695,
+                0.497
+              ],
+              [
+                105.932,
+                0.532
+              ],
+              [
+                110.169,
+                0.551
+              ],
+              [
+                114.407,
+                0.551
+              ],
+              [
+                118.644,
+                0.534
+              ],
+              [
+                122.881,
+                0.509
+              ],
+              [
+                127.119,
+                0.485
+              ],
+              [
+                131.356,
+                0.47
+              ],
+              [
+                135.593,
+                0.466
+              ],
+              [
+                139.831,
+                0.474
+              ],
+              [
+                144.068,
+                0.489
+              ],
+              [
+                148.305,
+                0.505
+              ],
+              [
+                152.542,
+                0.517
+              ],
+              [
+                156.78,
+                0.522
+              ],
+              [
+                161.017,
+                0.519
+              ],
+              [
+                165.254,
+                0.51
+              ],
+              [
+                169.492,
+                0.5
+              ],
+              [
+                173.729,
+                0.491
+              ],
+              [
+                177.966,
+                0.487
+              ],
+              [
+                182.203,
+                0.487
+              ],
+              [
+                186.441,
+                0.492
+              ],
+              [
+                190.678,
+                0.498
+              ],
+              [
+                194.915,
+                0.504
+              ],
+              [
+                199.153,
+                0.508
+              ],
+              [
+                203.39,
+                0.509
+              ],
+              [
+                207.627,
+                0.506
+              ],
+              [
+                211.864,
+                0.502
+              ],
+              [
+                216.102,
+                0.498
+              ],
+              [
+                220.339,
+                0.495
+              ],
+              [
+                224.576,
+                0.494
+              ],
+              [
+                228.814,
+                0.495
+              ],
+              [
+                233.051,
+                0.498
+              ],
+              [
+                237.288,
+                0.5
+              ],
+              [
+                241.525,
+                0.503
+              ],
+              [
+                245.763,
+                0.504
+              ],
+              [
+                250.0,
+                0.503
+              ]
+            ],
+            "label": "saída"
+          },
+          {
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                250,
+                1
+              ]
+            ],
+            "label": "referência",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "O avanço perto do corte",
+        "A ação integral do PI",
+        "O filtro acima do corte",
+        "A ação derivativa do PD"
+      ],
+      "answerIndex": 1,
+      "explanation": "A curva para em 0,5, e a referência é 1. Só a **ação integral** continua agindo enquanto houver erro. O avanço e a derivada cuidam da oscilação, e o filtro cuida do ruído.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q11",
+      "code": "CTL-511",
+      "category": "Aplicacao",
+      "concept": "Somar fases",
+      "interleaving": false,
+      "question": "No corte escolhido, a planta tem fase −177,7°, o PI tem −5,7° e o avanço tem +54,9°. Qual é a margem de fase?",
+      "options": [
+        "−3,4°",
+        "54,9°",
+        "51,5°",
+        "128,5°"
+      ],
+      "answerIndex": 2,
+      "explanation": "Blocos em série somam as fases: −177,7 − 5,7 + 54,9 = −128,5°. Faltam 51,5° para −180°. O −3,4° é a margem **sem** o avanço, e 128,5 é a fase, não a margem. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q12",
+      "code": "CTL-512",
+      "category": "Aplicacao",
+      "concept": "Filtro antirruído",
+      "interleaving": false,
+      "question": "O corte do projeto ficou em 4 rad/s. Pela regra usada na aula, onde pôr a frequência do filtro antirruído?",
+      "options": [
+        "Em 0,4 rad/s",
+        "Em 4 rad/s",
+        "Em 400 rad/s",
+        "Em 40 rad/s"
+      ],
+      "answerIndex": 3,
+      "explanation": "A regra é pôr o filtro **uma década acima** do corte: dez vezes 4. Em 4 rad/s, ele tiraria muita fase onde a margem é medida. Em 0,4, cortaria o próprio sinal. Em 400, deixaria passar quase todo o ruído. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q13",
+      "code": "CTL-513",
+      "category": "Conceitual",
+      "concept": "Preço do filtro",
+      "interleaving": false,
+      "question": "O filtro foi posto dez vezes acima do corte. Mesmo assim, a margem de fase caiu de 51° para 45°. Por quê?",
+      "options": [
+        "Ele aumenta o ganho da malha perto do corte.",
+        "Ele já atrasa um pouco antes da frequência dele.",
+        "Ele tira a ação integral que o PI tinha posto.",
+        "Ele leva o corte para dez vezes mais longe."
+      ],
+      "answerIndex": 1,
+      "explanation": "A fase de um filtro não cai de repente: o atraso começa antes. A uma década de distância, este já tira uns 6°. O módulo no corte quase não muda, e a ação integral continua lá. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q14",
+      "code": "CTL-514",
+      "category": "Interleaving",
+      "concept": "Ganho crítico",
+      "interleaving": true,
+      "question": "Uma planta tem dois polos estáveis e nenhum zero. Por mais que o ganho suba, a malha nunca chega a oscilar para sempre. Que caminho de projeto fica de fora?",
+      "options": [
+        "Ziegler-Nichols pelo ganho crítico",
+        "PI ajustado pela frequência de corte",
+        "Avanço ajustado pela margem de fase",
+        "Filtro ajustado por uma década acima"
+      ],
+      "answerIndex": 0,
+      "explanation": "Esse método precisa do ganho crítico e do período crítico, medidos quando a saída oscila sem parar. Se isso não acontece, não há o que medir. Os outros três usam a resposta em frequência.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q15",
+      "code": "CTL-515",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Ganho proporcional",
+      "interleaving": false,
+      "question": "Você só aumenta o ganho proporcional do PI. Marque o que **muda**:",
+      "options": [
+        "A altura da curva de módulo",
+        "A fase em cada frequência",
+        "A frequência de corte",
+        "O zero do PI, em 1/Ti"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O ganho empurra o módulo inteiro para cima, e por isso o ponto em que ele vale 1 anda para a direita. A curva de fase não muda. O que muda é **onde** você a lê, e a margem muda por isso. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q16",
+      "code": "CTL-516",
+      "category": "Aplicacao",
+      "concept": "Malha aberta e fechada",
+      "interleaving": false,
+      "question": "No código, `L` é a malha aberta e `T` é a fechada. Você quer a margem de fase e a resposta ao degrau. O que passar para cada função?",
+      "visual": {
+        "type": "code",
+        "title": "Montagem da malha",
+        "lang": "python",
+        "code": "import control as ctl\n\nL = C * P\nT = ctl.feedback(L, 1)"
+      },
+      "options": [
+        "`margin(T)` e `step_response(L)`",
+        "`margin(L)` e `step_response(L)`",
+        "`margin(L)` e `step_response(T)`",
+        "`margin(T)` e `step_response(T)`"
+      ],
+      "answerIndex": 2,
+      "explanation": "A margem se lê na malha **aberta**: é ela que diz quanto falta para a instabilidade. A resposta ao degrau é a do sistema pronto, com a malha **fechada**. Trocar as duas dá número, sem nenhum erro na tela. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-q17",
+      "code": "CTL-517",
+      "category": "Aplicacao",
+      "concept": "Equação de diferenças",
+      "interleaving": false,
+      "question": "O controlador é `u[k] = 2·e[k] + 1,5·e[k−1] − 0,5·u[k−1]`. Agora, `e[k]` = 1, `e[k−1]` = 2 e `u[k−1]` = 4. Quanto vale `u[k]`?",
+      "options": [
+        "7",
+        "3",
+        "5",
+        "4,5"
+      ],
+      "answerIndex": 1,
+      "explanation": "É uma soma com pesos: 2·1 + 1,5·2 − 0,5·4 = 2 + 3 − 2 = 3. Quem acha 7 somou a última parcela em vez de subtrair, e quem acha 5 a esqueceu.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q18",
+      "code": "CTL-518",
+      "category": "Aplicacao",
+      "concept": "De C(z) ao código",
+      "interleaving": false,
+      "question": "De $\\frac{U}{E} = \\frac{2z−1}{z−0{,}5}$, qual equação de diferenças sai?",
+      "options": [
+        "`u[k] = −0,5·u[k−1] + 2·e[k] − e[k−1]`",
+        "`u[k] = 0,5·u[k−1] − e[k] + 2·e[k−1]`",
+        "`u[k] = 0,5·u[k−1] + 2·e[k] − e[k−1]`",
+        "`u[k] = 0,5·e[k−1] + 2·u[k] − u[k−1]`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiplique em cruz: (z − 0,5)U = (2z − 1)E. Divida por z: U − 0,5z⁻¹U = 2E − z⁻¹E. Cada z⁻¹ vira o valor **anterior**. O −0,5 muda de sinal ao passar para o outro lado, e é aí que nasce o erro mais comum.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q19",
+      "code": "CTL-519",
+      "category": "Aplicacao",
+      "concept": "Período de amostragem",
+      "interleaving": false,
+      "question": "A curva é a saída do sensor. A escada é o que o computador enxerga. Qual é o período de amostragem?",
+      "visual": {
+        "type": "plot",
+        "title": "Sinal medido e sinal lido",
+        "alt": "Curva suave que sobe de 0 até perto de 1 em 3 segundos, e uma escada com seis degraus de mesma largura",
+        "x": [
+          0,
+          3
+        ],
+        "y": [
+          0,
+          1.1
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.061,
+                0.059
+              ],
+              [
+                0.122,
+                0.115
+              ],
+              [
+                0.184,
+                0.168
+              ],
+              [
+                0.245,
+                0.217
+              ],
+              [
+                0.306,
+                0.264
+              ],
+              [
+                0.367,
+                0.307
+              ],
+              [
+                0.429,
+                0.349
+              ],
+              [
+                0.49,
+                0.387
+              ],
+              [
+                0.551,
+                0.424
+              ],
+              [
+                0.612,
+                0.458
+              ],
+              [
+                0.673,
+                0.49
+              ],
+              [
+                0.735,
+                0.52
+              ],
+              [
+                0.796,
+                0.549
+              ],
+              [
+                0.857,
+                0.576
+              ],
+              [
+                0.918,
+                0.601
+              ],
+              [
+                0.98,
+                0.625
+              ],
+              [
+                1.041,
+                0.647
+              ],
+              [
+                1.102,
+                0.668
+              ],
+              [
+                1.163,
+                0.688
+              ],
+              [
+                1.224,
+                0.706
+              ],
+              [
+                1.286,
+                0.724
+              ],
+              [
+                1.347,
+                0.74
+              ],
+              [
+                1.408,
+                0.755
+              ],
+              [
+                1.469,
+                0.77
+              ],
+              [
+                1.531,
+                0.784
+              ],
+              [
+                1.592,
+                0.796
+              ],
+              [
+                1.653,
+                0.809
+              ],
+              [
+                1.714,
+                0.82
+              ],
+              [
+                1.776,
+                0.831
+              ],
+              [
+                1.837,
+                0.841
+              ],
+              [
+                1.898,
+                0.85
+              ],
+              [
+                1.959,
+                0.859
+              ],
+              [
+                2.02,
+                0.867
+              ],
+              [
+                2.082,
+                0.875
+              ],
+              [
+                2.143,
+                0.883
+              ],
+              [
+                2.204,
+                0.89
+              ],
+              [
+                2.265,
+                0.896
+              ],
+              [
+                2.327,
+                0.902
+              ],
+              [
+                2.388,
+                0.908
+              ],
+              [
+                2.449,
+                0.914
+              ],
+              [
+                2.51,
+                0.919
+              ],
+              [
+                2.571,
+                0.924
+              ],
+              [
+                2.633,
+                0.928
+              ],
+              [
+                2.694,
+                0.932
+              ],
+              [
+                2.755,
+                0.936
+              ],
+              [
+                2.816,
+                0.94
+              ],
+              [
+                2.878,
+                0.944
+              ],
+              [
+                2.939,
+                0.947
+              ],
+              [
+                3.0,
+                0.95
+              ]
+            ],
+            "label": "sensor"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.5,
+                0.0
+              ],
+              [
+                0.5,
+                0.393
+              ],
+              [
+                1.0,
+                0.393
+              ],
+              [
+                1.0,
+                0.632
+              ],
+              [
+                1.5,
+                0.632
+              ],
+              [
+                1.5,
+                0.777
+              ],
+              [
+                2.0,
+                0.777
+              ],
+              [
+                2.0,
+                0.865
+              ],
+              [
+                2.5,
+                0.865
+              ],
+              [
+                2.5,
+                0.918
+              ],
+              [
+                3.0,
+                0.918
+              ]
+            ],
+            "label": "computador",
+            "tone": 2
+          }
+        ]
+      },
+      "options": [
+        "0,5 s",
+        "1 s",
+        "2 s",
+        "0,25 s"
+      ],
+      "answerIndex": 0,
+      "explanation": "O conversor pega um valor e o segura até a próxima leitura. São dois degraus por segundo, então cada um dura 0,5 s. Quem responde 2 deu a **frequência**, em leituras por segundo, e não o período.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q20",
+      "code": "CTL-520",
+      "category": "Aplicacao",
+      "concept": "Mapeamento de polos",
+      "interleaving": false,
+      "question": "Um polo está em s = −3, e o período de amostragem é T = 0,1 s. Onde ele fica em z?",
+      "options": [
+        "Em $e^{0{,}3}$, perto de 1,35",
+        "Em $e^{−3}$, perto de 0,05",
+        "Em −0,3, sem exponencial",
+        "Em $e^{−0{,}3}$, perto de 0,74"
+      ],
+      "answerIndex": 3,
+      "explanation": "O mapa é $z = e^{sT}$: −3 vezes 0,1 dá −0,3 no expoente. Quem acha 0,05 esqueceu o T, e quem acha 1,35 perdeu o sinal. Um polo estável em s cai em z com módulo menor que 1.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q21",
+      "code": "CTL-521",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Estabilidade em z",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um sistema discreto com um polo só, em z = 0,9, é estável.",
+        "second": "Um sistema discreto é estável quando todos os polos em z têm parte real negativa."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: 0,9 está dentro do círculo de raio 1. A II é falsa, porque essa é a regra do **s**, do tempo contínuo. Em z, o que conta é o módulo do polo ser menor que 1. Um polo em −1,2 tem parte real negativa e é instável.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q22",
+      "code": "CTL-522",
+      "category": "Aplicacao",
+      "concept": "PID discreto",
+      "interleaving": false,
+      "question": "Um PID tem K = 2, Ti = 1 s, Td = 0,1 s e período T = 0,1 s. Quanto vale $q_1 = −K(1 + \\frac{2T_d}{T})$?",
+      "options": [
+        "6",
+        "−6",
+        "−4",
+        "−3"
+      ],
+      "answerIndex": 1,
+      "explanation": "2Td/T = 0,2/0,1 = 2. Então q₁ = −2 · (1 + 2) = −6. Quem acha −4 esqueceu o 2 que multiplica Td. O peso do erro anterior é **negativo**: a ação reage a quanto o erro mudou.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q23",
+      "code": "CTL-523",
+      "category": "Aplicacao",
+      "concept": "Memória do PID",
+      "interleaving": false,
+      "question": "Este laço roda sem erro na tela, mas a parte derivativa se comporta mal. Qual é o defeito?",
+      "visual": {
+        "type": "code",
+        "title": "PID no laço",
+        "lang": "python",
+        "code": "while True:\n    y = ler_ad()\n    e0 = r - y\n    u = u + q0*e0 + q1*e1 + q2*e2\n    escrever_da(u)\n    e1 = e0\n    e2 = e1\n    esperar()"
+      },
+      "options": [
+        "`u` soma o valor anterior dela mesma a cada volta.",
+        "`e0` é calculado antes de escrever no atuador.",
+        "`e2` recebe o valor novo de `e1`, e não o antigo.",
+        "`esperar()` fica dentro do laço, e não fora dele."
+      ],
+      "answerIndex": 2,
+      "explanation": "Depois de `e1 = e0`, o valor antigo se perdeu, e `e2 = e1` copia o mesmo número. O certo é andar de trás para a frente: primeiro `e2 = e1`, depois `e1 = e0`. Somar o `u` anterior está certo: é assim que a fórmula acumula.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q24",
+      "code": "CTL-524",
+      "category": "Interleaving",
+      "concept": "Entre duas amostras",
+      "interleaving": true,
+      "question": "No Kubernetes, uma sonda testa o programa a cada 10 s. Ele parou por 4 s, entre dois testes, e voltou. O que o cluster registra?",
+      "options": [
+        "Uma falha: o teste seguinte nota a parada.",
+        "Uma falha de 4 s, medida pelo relógio.",
+        "Nada: a sonda só roda na partida.",
+        "Nada: a parada coube entre dois testes."
+      ],
+      "answerIndex": 3,
+      "explanation": "A sonda é um sensor amostrado: ela só sabe o que viu no instante do teste. O que começa e acaba entre duas amostras não existe para quem mede. Na placa é igual, e por isso o período precisa ser curto perto da rapidez do sistema.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-q25",
+      "code": "CTL-525",
+      "category": "Aplicacao",
+      "concept": "Polos do objeto",
+      "interleaving": false,
+      "question": "Um objeto obedece a `ẍ + 5ẋ + 4x = f`. Quais são os polos dele?",
+      "options": [
+        "−1 e −4",
+        "1 e 4",
+        "−5 e −4",
+        "−2 e −3"
+      ],
+      "answerIndex": 0,
+      "explanation": "Com condições iniciais nulas, $G(s) = \\frac{1}{s^2+5s+4}$. O denominador é (s + 1)(s + 4), que zera em −1 e −4. Quem responde 1 e 4 leu os números de dentro dos parênteses, sem trocar o sinal.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q26",
+      "code": "CTL-526",
+      "category": "Interleaving",
+      "concept": "Limite do ganho",
+      "interleaving": true,
+      "question": "A malha fechada tem denominador $s^3 + 5s^2 + 4s + K$. Pelo critério de Routh, até que valor de K ela é estável?",
+      "options": [
+        "4",
+        "9",
+        "20",
+        "5"
+      ],
+      "answerIndex": 2,
+      "explanation": "Num polinômio de grau 3, com todos os coeficientes positivos, o produto dos dois do meio precisa ganhar do produto das pontas: 5 · 4 > 1 · K. O limite é K = 20. Quem acha 9 somou em vez de multiplicar.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q27",
+      "code": "CTL-527",
+      "category": "Aplicacao",
+      "concept": "Margem de ganho",
+      "interleaving": false,
+      "question": "Na frequência em que a fase da malha aberta chega a −180°, o módulo dela vale 0,25. Por quanto o ganho ainda pode ser multiplicado até o limite?",
+      "options": [
+        "Por 0,25",
+        "Por 0,75",
+        "Por 1,25",
+        "Por 4"
+      ],
+      "answerIndex": 3,
+      "explanation": "O limite chega quando o módulo vale 1 nesse ponto: 0,25 vezes 4 dá 1. Responder 0,75 é medir a distância **somando**, mas o ganho multiplica. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q28",
+      "code": "CTL-528",
+      "category": "Aplicacao",
+      "concept": "Sobressinal",
+      "interleaving": false,
+      "question": "O gráfico é a resposta de uma malha fechada. De quanto é o sobressinal?",
+      "visual": {
+        "type": "plot",
+        "title": "Resposta ao degrau",
+        "alt": "Curva que sobe, passa de um pico em 2,5 perto de 3,4 segundos, e se acomoda em 2",
+        "x": [
+          0,
+          15
+        ],
+        "y": [
+          0,
+          3
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.254,
+                0.06
+              ],
+              [
+                0.508,
+                0.222
+              ],
+              [
+                0.763,
+                0.457
+              ],
+              [
+                1.017,
+                0.738
+              ],
+              [
+                1.271,
+                1.04
+              ],
+              [
+                1.525,
+                1.342
+              ],
+              [
+                1.78,
+                1.626
+              ],
+              [
+                2.034,
+                1.879
+              ],
+              [
+                2.288,
+                2.092
+              ],
+              [
+                2.542,
+                2.26
+              ],
+              [
+                2.797,
+                2.382
+              ],
+              [
+                3.051,
+                2.459
+              ],
+              [
+                3.305,
+                2.495
+              ],
+              [
+                3.559,
+                2.496
+              ],
+              [
+                3.814,
+                2.467
+              ],
+              [
+                4.068,
+                2.417
+              ],
+              [
+                4.322,
+                2.352
+              ],
+              [
+                4.576,
+                2.278
+              ],
+              [
+                4.831,
+                2.202
+              ],
+              [
+                5.085,
+                2.129
+              ],
+              [
+                5.339,
+                2.061
+              ],
+              [
+                5.593,
+                2.003
+              ],
+              [
+                5.847,
+                1.955
+              ],
+              [
+                6.102,
+                1.919
+              ],
+              [
+                6.356,
+                1.894
+              ],
+              [
+                6.61,
+                1.88
+              ],
+              [
+                6.864,
+                1.875
+              ],
+              [
+                7.119,
+                1.879
+              ],
+              [
+                7.373,
+                1.889
+              ],
+              [
+                7.627,
+                1.904
+              ],
+              [
+                7.881,
+                1.921
+              ],
+              [
+                8.136,
+                1.94
+              ],
+              [
+                8.39,
+                1.959
+              ],
+              [
+                8.644,
+                1.976
+              ],
+              [
+                8.898,
+                1.992
+              ],
+              [
+                9.153,
+                2.006
+              ],
+              [
+                9.407,
+                2.016
+              ],
+              [
+                9.661,
+                2.024
+              ],
+              [
+                9.915,
+                2.029
+              ],
+              [
+                10.169,
+                2.031
+              ],
+              [
+                10.424,
+                2.031
+              ],
+              [
+                10.678,
+                2.029
+              ],
+              [
+                10.932,
+                2.026
+              ],
+              [
+                11.186,
+                2.022
+              ],
+              [
+                11.441,
+                2.017
+              ],
+              [
+                11.695,
+                2.013
+              ],
+              [
+                11.949,
+                2.008
+              ],
+              [
+                12.203,
+                2.004
+              ],
+              [
+                12.458,
+                2.0
+              ],
+              [
+                12.712,
+                1.997
+              ],
+              [
+                12.966,
+                1.995
+              ],
+              [
+                13.22,
+                1.993
+              ],
+              [
+                13.475,
+                1.993
+              ],
+              [
+                13.729,
+                1.992
+              ],
+              [
+                13.983,
+                1.992
+              ],
+              [
+                14.237,
+                1.993
+              ],
+              [
+                14.492,
+                1.994
+              ],
+              [
+                14.746,
+                1.995
+              ],
+              [
+                15.0,
+                1.996
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "50%",
+        "25%",
+        "125%",
+        "20%"
+      ],
+      "answerIndex": 1,
+      "explanation": "O valor final é 2, e o pico é 2,5. Passou 0,5, que é 25% **do valor final**. Quem responde 50% leu a diferença direto, como se o valor final fosse 1. Quem responde 20% dividiu pelo pico.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q29",
+      "code": "CTL-529",
+      "category": "Conceitual",
+      "concept": "Critérios de estabilidade",
+      "interleaving": false,
+      "question": "Você não tem a equação da planta, só a resposta em frequência da malha aberta, medida em laboratório. Que critério usar para saber se a malha fechada é estável?",
+      "options": [
+        "A tabela de Routh",
+        "O teorema do valor final",
+        "O critério de Nyquist",
+        "A regra de Ziegler-Nichols"
+      ],
+      "answerIndex": 2,
+      "explanation": "Nyquist olha a curva da malha **aberta** em relação ao ponto −1, e a curva pode vir de uma medição. Routh pede os coeficientes do polinômio. O valor final só vale depois de saber que o sistema é estável.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q30",
+      "code": "CTL-530",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Estável em s e em z",
+      "interleaving": false,
+      "question": "Marque os sistemas **estáveis**:",
+      "options": [
+        "Contínuo, com polos em −1 ± 2j",
+        "Contínuo, com polo em 0,5",
+        "Discreto, com polo em 0,5",
+        "Discreto, com polo em −1,2"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "No tempo contínuo, a parte real tem de ser negativa: −1 serve, e 0,5 não. No discreto, o módulo tem de ser menor que 1: 0,5 serve, e −1,2 não. O mesmo número, 0,5, muda de lado quando muda o mapa.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q31",
+      "code": "CTL-531",
+      "category": "Interleaving",
+      "concept": "Realimentação",
+      "interleaving": true,
+      "question": "Um Deployment do Kubernetes pede 3 cópias. Uma cai, e o controlador vê 2. Se isso fosse a malha do curso, o que seria o **erro**?",
+      "options": [
+        "A cópia que falta: o pedido menos o que existe.",
+        "As 3 cópias pedidas: o valor que se quer.",
+        "As 2 cópias vistas: o valor que se mediu.",
+        "A cópia criada: a ação do controlador."
+      ],
+      "answerIndex": 0,
+      "explanation": "O erro é a referência menos a medida: 3 − 2 = 1. As 3 cópias são a referência, as 2 são a medida, e criar outra é a **ação de controle**. É o mesmo laço: medir, comparar e agir até o erro acabar.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-q32",
+      "code": "CTL-532",
+      "category": "Aplicacao",
+      "concept": "Do cálculo à placa",
+      "interleaving": false,
+      "question": "O mesmo PID foi simulado em tempo contínuo e depois rodou na placa, com período de 0,5 s. O modelo e os ganhos conferem. O que olhar primeiro?",
+      "visual": {
+        "type": "plot",
+        "title": "Simulação e placa",
+        "alt": "As duas curvas sobem de 0 e acabam em 1. A da simulação chega sem passar. A da placa passa de 1 antes de voltar",
+        "x": [
+          0,
+          6
+        ],
+        "y": [
+          0,
+          1.4
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.102,
+                0.184
+              ],
+              [
+                0.203,
+                0.334
+              ],
+              [
+                0.305,
+                0.457
+              ],
+              [
+                0.407,
+                0.557
+              ],
+              [
+                0.508,
+                0.638
+              ],
+              [
+                0.61,
+                0.705
+              ],
+              [
+                0.712,
+                0.759
+              ],
+              [
+                0.814,
+                0.804
+              ],
+              [
+                0.915,
+                0.84
+              ],
+              [
+                1.017,
+                0.869
+              ],
+              [
+                1.119,
+                0.893
+              ],
+              [
+                1.22,
+                0.913
+              ],
+              [
+                1.322,
+                0.929
+              ],
+              [
+                1.424,
+                0.942
+              ],
+              [
+                1.525,
+                0.953
+              ],
+              [
+                1.627,
+                0.961
+              ],
+              [
+                1.729,
+                0.968
+              ],
+              [
+                1.831,
+                0.974
+              ],
+              [
+                1.932,
+                0.979
+              ],
+              [
+                2.034,
+                0.983
+              ],
+              [
+                2.136,
+                0.986
+              ],
+              [
+                2.237,
+                0.989
+              ],
+              [
+                2.339,
+                0.991
+              ],
+              [
+                2.441,
+                0.992
+              ],
+              [
+                2.542,
+                0.994
+              ],
+              [
+                2.644,
+                0.995
+              ],
+              [
+                2.746,
+                0.996
+              ],
+              [
+                2.847,
+                0.997
+              ],
+              [
+                2.949,
+                0.997
+              ],
+              [
+                3.051,
+                0.998
+              ],
+              [
+                3.153,
+                0.998
+              ],
+              [
+                3.254,
+                0.999
+              ],
+              [
+                3.356,
+                0.999
+              ],
+              [
+                3.458,
+                0.999
+              ],
+              [
+                3.559,
+                0.999
+              ],
+              [
+                3.661,
+                0.999
+              ],
+              [
+                3.763,
+                0.999
+              ],
+              [
+                3.864,
+                1.0
+              ],
+              [
+                3.966,
+                1.0
+              ],
+              [
+                4.068,
+                1.0
+              ],
+              [
+                4.169,
+                1.0
+              ],
+              [
+                4.271,
+                1.0
+              ],
+              [
+                4.373,
+                1.0
+              ],
+              [
+                4.475,
+                1.0
+              ],
+              [
+                4.576,
+                1.0
+              ],
+              [
+                4.678,
+                1.0
+              ],
+              [
+                4.78,
+                1.0
+              ],
+              [
+                4.881,
+                1.0
+              ],
+              [
+                4.983,
+                1.0
+              ],
+              [
+                5.085,
+                1.0
+              ],
+              [
+                5.186,
+                1.0
+              ],
+              [
+                5.288,
+                1.0
+              ],
+              [
+                5.39,
+                1.0
+              ],
+              [
+                5.492,
+                1.0
+              ],
+              [
+                5.593,
+                1.0
+              ],
+              [
+                5.695,
+                1.0
+              ],
+              [
+                5.797,
+                1.0
+              ],
+              [
+                5.898,
+                1.0
+              ],
+              [
+                6.0,
+                1.0
+              ]
+            ],
+            "label": "simulação contínua",
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1,
+                0.076
+              ],
+              [
+                0.2,
+                0.262
+              ],
+              [
+                0.3,
+                0.507
+              ],
+              [
+                0.4,
+                0.781
+              ],
+              [
+                0.5,
+                1.064
+              ],
+              [
+                0.6,
+                1.262
+              ],
+              [
+                0.7,
+                1.333
+              ],
+              [
+                0.8,
+                1.326
+              ],
+              [
+                0.9,
+                1.271
+              ],
+              [
+                1.0,
+                1.188
+              ],
+              [
+                1.1,
+                1.1
+              ],
+              [
+                1.2,
+                1.016
+              ],
+              [
+                1.3,
+                0.938
+              ],
+              [
+                1.4,
+                0.866
+              ],
+              [
+                1.5,
+                0.8
+              ],
+              [
+                1.6,
+                0.769
+              ],
+              [
+                1.7,
+                0.783
+              ],
+              [
+                1.8,
+                0.824
+              ],
+              [
+                1.9,
+                0.881
+              ],
+              [
+                2.0,
+                0.946
+              ],
+              [
+                2.1,
+                0.998
+              ],
+              [
+                2.2,
+                1.03
+              ],
+              [
+                2.3,
+                1.048
+              ],
+              [
+                2.4,
+                1.057
+              ],
+              [
+                2.5,
+                1.061
+              ],
+              [
+                2.6,
+                1.055
+              ],
+              [
+                2.7,
+                1.04
+              ],
+              [
+                2.8,
+                1.019
+              ],
+              [
+                2.9,
+                0.996
+              ],
+              [
+                3.0,
+                0.972
+              ],
+              [
+                3.1,
+                0.955
+              ],
+              [
+                3.2,
+                0.951
+              ],
+              [
+                3.3,
+                0.954
+              ],
+              [
+                3.4,
+                0.961
+              ],
+              [
+                3.5,
+                0.971
+              ],
+              [
+                3.6,
+                0.981
+              ],
+              [
+                3.7,
+                0.989
+              ],
+              [
+                3.8,
+                0.997
+              ],
+              [
+                3.9,
+                1.005
+              ],
+              [
+                4.0,
+                1.011
+              ],
+              [
+                4.1,
+                1.014
+              ],
+              [
+                4.2,
+                1.013
+              ],
+              [
+                4.3,
+                1.01
+              ],
+              [
+                4.4,
+                1.005
+              ],
+              [
+                4.5,
+                0.999
+              ],
+              [
+                4.6,
+                0.994
+              ],
+              [
+                4.7,
+                0.992
+              ],
+              [
+                4.8,
+                0.991
+              ],
+              [
+                4.9,
+                0.99
+              ],
+              [
+                5.0,
+                0.991
+              ],
+              [
+                5.1,
+                0.992
+              ],
+              [
+                5.2,
+                0.993
+              ],
+              [
+                5.3,
+                0.996
+              ],
+              [
+                5.4,
+                0.998
+              ],
+              [
+                5.5,
+                1.0
+              ],
+              [
+                5.6,
+                1.002
+              ],
+              [
+                5.7,
+                1.003
+              ],
+              [
+                5.8,
+                1.002
+              ],
+              [
+                5.9,
+                1.002
+              ],
+              [
+                6.0,
+                1.001
+              ]
+            ],
+            "label": "placa",
+            "tone": 2
+          }
+        ]
+      },
+      "options": [
+        "O ganho integral, que ficou zerado na placa.",
+        "O período, longo para uma malha tão rápida.",
+        "Os polos da planta, que mudaram de lugar.",
+        "A referência, que está maior que na simulação."
+      ],
+      "answerIndex": 1,
+      "explanation": "Entre duas leituras, a ação fica parada, e isso atrasa a malha. O atraso come margem de fase, e a saída passa do ponto. As duas curvas acabam em 1, então a ação integral e a referência estão certas. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ctl-m5-fc01",
+      "front": "O que é a **frequência de corte** neste curso?",
+      "back": "A frequência em que o módulo da malha aberta vale 1, que é o mesmo que 0 dB.",
+      "tag": "Corte",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc02",
+      "front": "O que a **margem de fase** mede?",
+      "back": "Quantos graus de fase ainda dá para perder, no corte, até chegar a −180°. Fase é o atraso da onda: veja Trigonometria, em Matemática.",
+      "tag": "Margem de fase",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc03",
+      "front": "A fase no corte é −145°. Qual é a margem de fase?",
+      "back": "35°. É 180 − 145.",
+      "tag": "Margem de fase",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc04",
+      "front": "Margem de fase pequena: como fica a resposta?",
+      "back": "Oscila muito antes de parar. Com margem negativa, o sistema fica instável.",
+      "tag": "Margem de fase",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc05",
+      "front": "Que formato se quer para o módulo da malha aberta?",
+      "back": "Grande nas frequências baixas, para seguir a referência. Pequeno nas altas, para rejeitar o ruído.",
+      "tag": "Malha aberta",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc06",
+      "front": "No **avanço** de fase, quem está mais perto da origem: o zero ou o polo?",
+      "back": "O zero. Ele age primeiro e faz a fase subir, até o polo agir.",
+      "tag": "Avanço",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc07",
+      "front": "No **atraso** de fase, como é o α de $\\frac{Ts+1}{αTs+1}$?",
+      "back": "Maior que 1: o polo fica mais perto da origem que o zero. A fase cai entre os dois.",
+      "tag": "Atraso",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc08",
+      "front": "O que o avanço dá e o que ele cobra?",
+      "back": "Dá margem de fase perto do corte. Cobra ganho nas frequências altas: mais ruído.",
+      "tag": "Avanço",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc09",
+      "front": "O que o atraso dá e o que ele cobra?",
+      "back": "Dá ganho nas frequências baixas: menos erro final. Cobra fase na faixa em que age.",
+      "tag": "Atraso",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc10",
+      "front": "Com T fixo, o que acontece com a faixa do avanço quando α diminui?",
+      "back": "Fica mais larga. Ela vai de 1/T até 1/(αT): com T = 1 e α = 0,1, de 1 a 10 rad/s.",
+      "tag": "Avanço",
+      "week": 1
+    },
+    {
+      "id": "ctl-m5-fc11",
+      "front": "Qual é o primeiro passo do projeto pela frequência?",
+      "back": "Pôr ação integral, com um PI ou um atraso, para acabar com o erro final ou diminuí-lo.",
+      "tag": "Roteiro",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc12",
+      "front": "Depois do PI, o que se confere?",
+      "back": "A margem de fase. O roteiro da aula pede mais de 25°.",
+      "tag": "Roteiro",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc13",
+      "front": "O que o Ti do PI define no gráfico de módulo?",
+      "back": "Onde a inclinação quebra: em 1/Ti. Abaixo dessa frequência, manda a ação integral.",
+      "tag": "PI",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc14",
+      "front": "Um PI tem Ti = 10 s. Em que frequência a inclinação quebra?",
+      "back": "Em 0,1 rad/s, que é 1/10.",
+      "tag": "PI",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc15",
+      "front": "Como subir a frequência de corte sem mexer na curva de fase?",
+      "back": "Aumente o ganho proporcional: ele só muda o módulo. A margem de fase muda, porque passa a ser lida em outro ponto.",
+      "tag": "Projeto",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc16",
+      "front": "Corte mais alto: a resposta fica mais rápida ou mais lenta?",
+      "back": "Mais rápida. Na aula, o corte foi de 0,14 para 1 rad/s, e a acomodação, de 200 para poucos segundos.",
+      "tag": "Projeto",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc17",
+      "front": "O que é o **filtro antirruído** do projeto?",
+      "back": "Um sistema de segunda ordem com ganho 1 nas frequências baixas. Ele faz a malha cair mais rápido nas altas.",
+      "tag": "Filtro",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc18",
+      "front": "O filtro antirruído é obrigatório?",
+      "back": "Não. Ele entra se o sensor ou o ambiente tiver ruído, porque tira um pouco da margem de fase.",
+      "tag": "Filtro",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc19",
+      "front": "Quais são os dois jeitos de tirar o controlador do papel?",
+      "back": "Com um circuito analógico, de resistor, capacitor e amplificador operacional, ou com um programa num microcontrolador.",
+      "tag": "Implementação",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc20",
+      "front": "Para que servem os conversores A/D e D/A?",
+      "back": "O A/D leva a medida do sensor para o programa. O D/A leva a ação do programa para o atuador.",
+      "tag": "Implementação",
+      "week": 2
+    },
+    {
+      "id": "ctl-m5-fc21",
+      "front": "O que é o **período de amostragem**?",
+      "back": "O tempo entre uma leitura e a próxima. A cada período, o programa lê, calcula e manda a ação.",
+      "tag": "Amostragem",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc22",
+      "front": "O que o conversor A/D faz entre uma leitura e a outra?",
+      "back": "Segura o último valor lido. Por isso o sinal vira uma escada.",
+      "tag": "Amostragem",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc23",
+      "front": "Para que serve a **transformada Z**?",
+      "back": "Faz no tempo discreto o papel que Laplace faz no tempo contínuo.",
+      "tag": "Transformada Z",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc24",
+      "front": "O que quer dizer $z^{−1}$ na frente de um sinal?",
+      "back": "O valor da amostra anterior. E $z^{−2}$ é o de duas amostras atrás.",
+      "tag": "Transformada Z",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc25",
+      "front": "Que conta leva um polo de s para z?",
+      "back": "$z = e^{sT}$, em que T é o período de amostragem.",
+      "tag": "Transformada Z",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc26",
+      "front": "Onde ficam os polos de um sistema discreto **estável**?",
+      "back": "Dentro do círculo de raio 1: o módulo de cada polo é menor que 1.",
+      "tag": "Transformada Z",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc27",
+      "front": "O que é uma **equação de diferenças**?",
+      "back": "Uma soma com pesos de valores de agora e de amostras passadas. É a versão discreta da equação diferencial.",
+      "tag": "Equação de diferenças",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc28",
+      "front": "Como aproximar a derivada de `e` com duas amostras?",
+      "back": "$\\frac{e[k]−e[k−1]}{T}$: quanto mudou, dividido pelo tempo que passou.",
+      "tag": "Aproximação",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc29",
+      "front": "O que o PID discreto da aula precisa guardar de uma volta para a outra?",
+      "back": "Três números: a última ação e os dois últimos erros.",
+      "tag": "PID discreto",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc30",
+      "front": "Que comando do python-control leva C(s) para C(z)?",
+      "back": "`ctl.c2d(C, T, method=\"matched\")`, que usa o mapeamento de polos e zeros.",
+      "tag": "Python",
+      "week": 3
+    },
+    {
+      "id": "ctl-m5-fc31",
+      "front": "O que é o **erro** numa malha de controle?",
+      "back": "A referência menos a medida: o que se quer menos o que o sensor leu.",
+      "tag": "Realimentação",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc32",
+      "front": "De onde vem a equação diferencial de um objeto?",
+      "back": "Das leis da física, como a de Newton ou as de Kirchhoff.",
+      "tag": "Modelagem",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc33",
+      "front": "Os polos dependem de onde você empurra o objeto ou de onde você mede?",
+      "back": "Não. Eles são do sistema em si.",
+      "tag": "Polos",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc34",
+      "front": "O que é um sistema **estável**, em uma frase?",
+      "back": "Entrada limitada dá saída limitada.",
+      "tag": "Estabilidade",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc35",
+      "front": "O que a tabela de Routh olha para dizer se é estável?",
+      "back": "Se a primeira coluna troca de sinal. Se trocar, é instável.",
+      "tag": "Estabilidade",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc36",
+      "front": "O que são tempo de **subida** e de **acomodação**, na aula?",
+      "back": "Subida: a primeira vez que a saída chega ao valor final. Acomodação: quando ela entra na faixa de 2% ou 5% e não sai mais.",
+      "tag": "Desempenho",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc37",
+      "front": "O valor final é 4, e o pico é 5. Qual é o sobressinal?",
+      "back": "25%: passou 1, e 1 é 25% de 4.",
+      "tag": "Desempenho",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc38",
+      "front": "Onde se mede a margem de **ganho**, e onde a de **fase**?",
+      "back": "A de ganho, onde a fase é −180°. A de fase, onde o módulo é 1.",
+      "tag": "Margens",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc39",
+      "front": "De que dois números a regra de Ziegler-Nichols parte?",
+      "back": "Do ganho crítico, em que a saída oscila sem parar, e do período dessa oscilação.",
+      "tag": "Projeto",
+      "week": 4
+    },
+    {
+      "id": "ctl-m5-fc40",
+      "front": "Por que a equação de diferenças cabe num microcontrolador?",
+      "back": "Porque é só uma soma com pesos de valores de agora e de valores guardados.",
+      "tag": "Implementação",
+      "week": 4
+    }
+  ]
+}

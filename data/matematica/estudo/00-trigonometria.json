@@ -1,0 +1,620 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: O ponto que gira",
+      "detail": "Ler seno e cosseno num círculo, só olhando onde o ponto está."
+    },
+    {
+      "title": "Semana 2: O triângulo",
+      "detail": "Achar um lado ou uma altura com um ângulo e uma medida."
+    },
+    {
+      "title": "Semana 3: Inclinação e radiano",
+      "detail": "Ir da inclinação para o ângulo e medir ângulo em radianos."
+    },
+    {
+      "title": "Semana 4: A onda",
+      "detail": "Ler altura, ritmo e atraso de uma onda, e derivar o seno."
+    }
+  ],
+  "topics": [
+    {
+      "icon": "rotate-ccw",
+      "title": "Ângulo é giro",
+      "text": "Um **ângulo** diz quanto você girou. Uma volta inteira são 360°. Aqui, o giro começa apontando para a direita e vai contra o relógio. Um quarto de volta são 90°, e meia volta, 180°.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Quatro quartos de volta",
+          "text": "90° aponta para cima, 180° para a esquerda e 270° para baixo. Em 360°, você volta ao começo."
+        },
+        {
+          "title": "Braço curto, braço comprido",
+          "text": "Os dois giraram 60°. O ponto do braço comprido andou mais, mas o ângulo é o mesmo."
+        },
+        {
+          "title": "Contra e a favor do relógio",
+          "text": "Contra o relógio, o ângulo é positivo. A favor, é negativo: −90° aponta para baixo."
+        },
+        {
+          "title": "Mais de uma volta",
+          "text": "450° é uma volta inteira e mais 90°. O ponto para no mesmo lugar que em 90°."
+        }
+      ]
+    },
+    {
+      "icon": "ferris-wheel",
+      "title": "Para o lado e para cima",
+      "text": "Um ponto anda num círculo de raio 1. O **cosseno** é quanto ele está para o lado. O **seno** é quanto ele está para cima. Para a esquerda ou para baixo do centro, o número é negativo.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Duas medidas do mesmo ponto",
+          "text": "Em 37°, o ponto está uns 0,8 para o lado e 0,6 para cima. Então cos 37° ≈ 0,8 e sen 37° ≈ 0,6."
+        },
+        {
+          "title": "Só olhando",
+          "text": "No topo, em 90°, o ponto não está nada para o lado e está 1 para cima: cos 90° = 0 e sen 90° = 1."
+        },
+        {
+          "title": "O sinal vem do lugar",
+          "text": "À direita, cosseno positivo. No alto, seno positivo. Olhe onde o ponto está: não há regra para decorar."
+        },
+        {
+          "title": "A roda-gigante",
+          "text": "O eixo fica a 12 m do chão, e o braço tem 10 m. A altura da cabine é $12 + 10 · sen θ$."
+        }
+      ]
+    },
+    {
+      "icon": "triangle-right",
+      "title": "O triângulo dentro do círculo",
+      "text": "Desça uma linha do ponto até o eixo: surge um triângulo com um canto reto. O lado inclinado é a **hipotenusa**. **Seno** é a altura dividida por ela. **Cosseno** é a base dividida por ela.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O mesmo triângulo, maior",
+          "text": "Todos os lados cresceram 5 vezes. A divisão não mudou: $\\frac{3}{5} = 0,6$, o mesmo seno do círculo."
+        },
+        {
+          "title": "A rampa",
+          "text": "Uma rampa de 5 m sobe com 10°. A altura é $5 · sen 10°$, uns 0,87 m."
+        },
+        {
+          "title": "A escada na parede",
+          "text": "Uma escada de 4 m faz 70° com o chão. O pé dela fica a $4 · cos 70°$ da parede, uns 1,37 m."
+        },
+        {
+          "title": "A sombra",
+          "text": "O sol bate igual nos dois. A vara de 1 m faz 2 m de sombra. A árvore com 6 m de sombra tem 3 m."
+        }
+      ]
+    },
+    {
+      "icon": "shapes",
+      "title": "Três ângulos sem tabela",
+      "text": "Os senos de 30°, 45° e 60° saem de um desenho e de **Pitágoras**: o quadrado da hipotenusa é a soma dos quadrados dos outros dois lados. No círculo de raio 1, isso vira $sen^2 θ + cos^2 θ = 1$.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Pitágoras em quadradinhos",
+          "text": "Lados 3 e 4: são 9 quadradinhos e mais 16. A soma, 25, é o quadrado do lado 5."
+        },
+        {
+          "title": "Meio quadrado",
+          "text": "Corte um quadrado de lado 1 na diagonal. Ela mede √2, e o ângulo é 45°. O seno é $\\frac{1}{√2}$, uns 0,71."
+        },
+        {
+          "title": "Meio triângulo de lados iguais",
+          "text": "Lado 2, cortado ao meio: base 1 e altura √3. Então sen 30° = 0,5 e sen 60° ≈ 0,87."
+        },
+        {
+          "title": "Um acha o outro",
+          "text": "Se cos θ = 0,6, então $sen^2 θ = 1 − 0,36$. O seno é 0,8 ou −0,8: o lugar do ponto decide."
+        }
+      ]
+    },
+    {
+      "icon": "trending-up",
+      "title": "Tangente é inclinação",
+      "text": "**Tangente** é a altura dividida pela base, ou seno dividido por cosseno. Diz quanto se sobe a cada 1 que se anda. O **arco tangente** faz a volta: recebe a inclinação e devolve um ângulo.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "A placa da ladeira",
+          "text": "A rua sobe 1 m a cada 4 m na horizontal. A tangente é 0,25, e o ângulo, uns 14°."
+        },
+        {
+          "title": "A mesma inclinação, dois pontos",
+          "text": "$\\frac{3}{4}$ e $\\frac{−3}{−4}$ dão 0,75. Um ponto está em 37° e o outro em 217°, meia volta depois."
+        },
+        {
+          "title": "O programa que mira errado",
+          "text": "O alvo está em (−1, 1). `atan(y / x)` dá −45°, o lado oposto. `atan2(y, x)` vê os dois sinais e dá 135°."
+        },
+        {
+          "title": "As outras três",
+          "text": "Secante, cossecante e cotangente são só divisões com nome próprio. Em Controle, quase não aparecem."
+        }
+      ]
+    },
+    {
+      "icon": "radius",
+      "title": "Radiano: o ângulo pela borda",
+      "text": "**Radiano** mede o giro pelo caminho andado na borda, contado em raios. Meia volta tem π raios, uns 3,14. Por isso 180° = π rad, e as outras conversões saem dessa por regra de três.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Um raio deitado na borda",
+          "text": "Pegue um fio do tamanho do raio e deite-o na borda. O ângulo que ele cobre é 1 radiano, uns 57°."
+        },
+        {
+          "title": "Três raios e um pedacinho",
+          "text": "Em meia volta cabem 3 raios e mais 0,14 de raio. Esse total é o π."
+        },
+        {
+          "title": "A régua de duas escalas",
+          "text": "60° é um terço de 180°, então é $\\frac{π}{3}$. E $\\frac{π}{4}$ é um quarto de 180°, ou 45°."
+        },
+        {
+          "title": "A função que quer radianos",
+          "text": "Em Python, `sin(30)` dá −0,99, porque lê 30 radianos. Converta antes: `sin(radians(30))` dá 0,5."
+        }
+      ]
+    },
+    {
+      "icon": "waves",
+      "title": "O seno no tempo",
+      "text": "Gire o ponto sem parar e anote a altura: nasce uma onda. **Amplitude** é o quanto ela sai do meio. **Período**, T, é o tempo de uma volta. **Frequência** é quantas voltas por segundo. E $ω = \\frac{2π}{T}$ é o giro em rad/s.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "A altura vira onda",
+          "text": "À esquerda, o ponto gira. À direita, a altura dele em cada instante. Uma volta desenha uma onda inteira."
+        },
+        {
+          "title": "Do meio até o topo",
+          "text": "A onda vai de −3 a 3. A amplitude é 3, e não 6: conta-se a partir do meio."
+        },
+        {
+          "title": "Devagar e depressa",
+          "text": "Com T = 2 s, ω é π rad/s, uns 3,14. Com T = 1 s, cabem duas voltas no mesmo tempo, e ω dobra."
+        },
+        {
+          "title": "A tomada de casa",
+          "text": "A tensão dá 60 voltas por segundo: $ω = 2π · 60$, uns 377 rad/s. Cada onda dura menos de 17 milésimos de segundo."
+        }
+      ]
+    },
+    {
+      "icon": "arrow-left-right",
+      "title": "Adiantado e atrasado",
+      "text": "Duas ondas de mesmo ritmo podem chegar ao topo em horas diferentes. Essa diferença, medida em ângulo, é a **fase**. Em Controle, entra uma onda e sai outra, no mesmo ritmo, com outra altura e outra fase.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Quem chega ao topo depois",
+          "text": "O seno chega ao topo 1 s depois do cosseno. Num período de 4 s, isso é um quarto de volta: 90° de atraso."
+        },
+        {
+          "title": "O chuveiro",
+          "text": "Você gira a torneira para lá e para cá. A água esquenta e esfria no mesmo ritmo, só que menos e mais tarde."
+        },
+        {
+          "title": "A inclinação do seno",
+          "text": "O seno sobe mais depressa ao cruzar o meio e fica parado no topo. Anote a inclinação em cada ponto: sai o cosseno."
+        },
+        {
+          "title": "Por que dá o cosseno",
+          "text": "O ponto anda na borda com velocidade 1, sempre de lado para o braço. A parte dela que aponta para cima mede cos θ."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Seno e cosseno: uma explicação simples e intuitiva",
+        "by": "MATHmana",
+        "youtube": "9Z8hcpp7DRE",
+        "length": "11:08",
+        "captions": true,
+        "why": "Comece por este. É francês com dublagem: se tocar em francês, troque a faixa de áudio na engrenagem.",
+        "week": 1
+      },
+      {
+        "title": "Entenda o ciclo trigonométrico",
+        "by": "Principia Matemática",
+        "youtube": "sFmTiBXcFd0",
+        "length": "18:35",
+        "why": "O mesmo círculo, com mais calma. Pause e diga o sinal do seno e o do cosseno antes dele.",
+        "week": 1
+      },
+      {
+        "title": "Seno, cosseno e tangente no triângulo retângulo",
+        "by": "Dicasdemat Sandro Curió",
+        "youtube": "4dqxauw3ZRo",
+        "length": "15:33",
+        "why": "Contas prontas para refazer. Pause em cada figura e escolha o seno ou o cosseno antes dele.",
+        "week": 2
+      },
+      {
+        "title": "Você sabe o que é um radiano?",
+        "by": "Principia Matemática",
+        "youtube": "tXlv8wV72aU",
+        "length": "12:46",
+        "why": "De onde vem o radiano. Tenha um copo e um barbante à mão para repetir a ideia.",
+        "week": 3
+      },
+      {
+        "title": "Cotangente, secante e cossecante",
+        "by": "Equaciona Com Paulo Pereira",
+        "youtube": "Q3GU5qWQUT0",
+        "length": "11:46",
+        "why": "Veja uma vez, só para reconhecer os nomes. Não precisa decorar.",
+        "week": 3
+      },
+      {
+        "title": "Visualização das funções trigonométricas",
+        "by": "Mathematical Visual Proofs, em inglês",
+        "youtube": "dUkCgTOOpQ0",
+        "length": "4:15",
+        "captions": true,
+        "why": "Em inglês, com legenda. As seis funções num desenho só: ache a tangente na figura e veja o que acontece quando o ponto sobe.",
+        "week": 3
+      },
+      {
+        "title": "A função seno",
+        "by": "Equaciona Com Paulo Pereira",
+        "youtube": "o0xUiH93siU",
+        "length": "9:56",
+        "why": "O caminho do círculo até a onda, ponto por ponto. Desenhe junto.",
+        "week": 4
+      },
+      {
+        "title": "Amplitude, período e desfase",
+        "by": "Tareasplus Português",
+        "youtube": "-AZplF5M_TU",
+        "length": "12:31",
+        "why": "Um gráfico para cada mudança. O que ele chama de início da curva é o atraso.",
+        "week": 4
+      },
+      {
+        "title": "Funções trigonométricas",
+        "by": "UNIVESP",
+        "youtube": "KP-FOjQxDDg",
+        "length": "17:00",
+        "why": "Mais formal. Até 9:38, seno e cosseno lado a lado: repare que um é o outro deslocado.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Tour Trigonométrico",
+        "by": "PhET, Universidade do Colorado, em português",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/trig-tour",
+        "open": "Abrir a simulação",
+        "why": "Arraste o ponto no círculo. Antes de soltar, diga o sinal do seno e o do cosseno.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Seno, cosseno e tangente animados",
+        "by": "GeoGebra, em inglês",
+        "url": "https://www.geogebra.org/m/cNEtsbvC",
+        "open": "Abrir a animação",
+        "why": "Mova o ângulo e veja os lados mudarem. Procure onde o seno e o cosseno ficam iguais.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Trigonometria com intuição",
+        "by": "BetterExplained, em inglês",
+        "url": "https://betterexplained.com/articles/intuitive-trigonometry/",
+        "open": "Ler o artigo",
+        "why": "Uma cúpula, uma parede e um teto. A cúpula é desta semana, e a parede é a tangente da próxima.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Pré-cálculo",
+        "by": "UFRGS, livro aberto em português",
+        "url": "https://www.ufrgs.br/reamat/PreCalculo/index.html",
+        "open": "Abrir o livro",
+        "why": "Para consultar quando quiser exercícios no formato de prova.",
+        "kind": "livro"
+      },
+      {
+        "title": "Precalculus 2e",
+        "by": "OpenStax, em inglês",
+        "url": "https://openstax.org/details/books/precalculus-2e",
+        "open": "Abrir o livro",
+        "why": "Livro aberto e completo. Os capítulos 5 a 8 cobrem a trigonometria, com muitos exercícios.",
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "mat-m0-q01": [
+      "9Z8hcpp7DRE@2:27",
+      "sFmTiBXcFd0@8:05"
+    ],
+    "mat-m0-q02": [
+      "9Z8hcpp7DRE@1:00",
+      "sFmTiBXcFd0@6:08"
+    ],
+    "mat-m0-q03": [
+      "9Z8hcpp7DRE@1:00",
+      "sFmTiBXcFd0@9:29"
+    ],
+    "mat-m0-q04": [
+      "o0xUiH93siU@3:30",
+      "sFmTiBXcFd0@6:38"
+    ],
+    "mat-m0-q05": [
+      "sFmTiBXcFd0@8:32",
+      "sFmTiBXcFd0@9:01"
+    ],
+    "mat-m0-q06": [
+      "sFmTiBXcFd0@9:29"
+    ],
+    "mat-m0-q07": [
+      "9Z8hcpp7DRE@8:03",
+      "9Z8hcpp7DRE@8:34"
+    ],
+    "mat-m0-q08": [
+      "KP-FOjQxDDg@8:18",
+      "KP-FOjQxDDg@7:25"
+    ],
+    "mat-m0-q09": [
+      "sFmTiBXcFd0@16:11"
+    ],
+    "mat-m0-q10": [
+      "4dqxauw3ZRo@1:19"
+    ],
+    "mat-m0-q11": [
+      "4dqxauw3ZRo@13:24"
+    ],
+    "mat-m0-q12": [
+      "sFmTiBXcFd0@14:44"
+    ],
+    "mat-m0-q13": [
+      "dUkCgTOOpQ0@2:56",
+      "sFmTiBXcFd0@9:29"
+    ],
+    "mat-m0-q14": [
+      "sFmTiBXcFd0@16:11"
+    ],
+    "mat-m0-q15": [
+      "4dqxauw3ZRo@2:35",
+      "4dqxauw3ZRo@2:59"
+    ],
+    "mat-m0-q16": [
+      "sFmTiBXcFd0@1:57",
+      "dUkCgTOOpQ0@2:56"
+    ],
+    "mat-m0-q17": [
+      "4dqxauw3ZRo@1:46"
+    ],
+    "mat-m0-q18": [
+      "sFmTiBXcFd0@16:39"
+    ],
+    "mat-m0-q19": [
+      "sFmTiBXcFd0@16:39"
+    ],
+    "mat-m0-q20": [
+      "Q3GU5qWQUT0@1:30",
+      "Q3GU5qWQUT0@3:38"
+    ],
+    "mat-m0-q21": [
+      "tXlv8wV72aU@0:56",
+      "tXlv8wV72aU@1:25"
+    ],
+    "mat-m0-q22": [
+      "tXlv8wV72aU@6:05"
+    ],
+    "mat-m0-q23": [
+      "tXlv8wV72aU@8:28"
+    ],
+    "mat-m0-q24": [
+      "4dqxauw3ZRo@1:46"
+    ],
+    "mat-m0-q25": [
+      "-AZplF5M_TU@1:15",
+      "-AZplF5M_TU@4:36"
+    ],
+    "mat-m0-q26": [
+      "KP-FOjQxDDg@5:05"
+    ],
+    "mat-m0-q27": [
+      "-AZplF5M_TU@10:16"
+    ],
+    "mat-m0-q28": [
+      "-AZplF5M_TU@9:48",
+      "-AZplF5M_TU@10:16"
+    ],
+    "mat-m0-q29": [
+      "tXlv8wV72aU@9:26"
+    ],
+    "mat-m0-q30": [
+      "tXlv8wV72aU@9:26",
+      "tXlv8wV72aU@10:53"
+    ],
+    "mat-m0-q31": [
+      "-AZplF5M_TU@1:45",
+      "-AZplF5M_TU@10:16"
+    ],
+    "mat-m0-q32": [
+      "tXlv8wV72aU@9:26"
+    ],
+    "mat-m0-fc01": [
+      "9Z8hcpp7DRE@6:30",
+      "tXlv8wV72aU@3:20"
+    ],
+    "mat-m0-fc02": [
+      "9Z8hcpp7DRE@2:01",
+      "9Z8hcpp7DRE@2:53"
+    ],
+    "mat-m0-fc03": [
+      "9Z8hcpp7DRE@2:27",
+      "sFmTiBXcFd0@8:05"
+    ],
+    "mat-m0-fc04": [
+      "9Z8hcpp7DRE@1:00",
+      "sFmTiBXcFd0@9:29"
+    ],
+    "mat-m0-fc05": [
+      "9Z8hcpp7DRE@1:00",
+      "sFmTiBXcFd0@8:32"
+    ],
+    "mat-m0-fc06": [
+      "sFmTiBXcFd0@3:47"
+    ],
+    "mat-m0-fc07": [
+      "o0xUiH93siU@4:01"
+    ],
+    "mat-m0-fc08": [
+      "sFmTiBXcFd0@8:32",
+      "sFmTiBXcFd0@9:29"
+    ],
+    "mat-m0-fc09": [
+      "9Z8hcpp7DRE@8:34"
+    ],
+    "mat-m0-fc10": [
+      "o0xUiH93siU@4:33",
+      "9Z8hcpp7DRE@5:59"
+    ],
+    "mat-m0-fc11": [
+      "4dqxauw3ZRo@0:25"
+    ],
+    "mat-m0-fc12": [
+      "4dqxauw3ZRo@1:19"
+    ],
+    "mat-m0-fc13": [
+      "4dqxauw3ZRo@1:19"
+    ],
+    "mat-m0-fc14": [
+      "4dqxauw3ZRo@2:35",
+      "4dqxauw3ZRo@2:59"
+    ],
+    "mat-m0-fc15": [
+      "4dqxauw3ZRo@9:18"
+    ],
+    "mat-m0-fc16": [
+      "4dqxauw3ZRo@3:27"
+    ],
+    "mat-m0-fc17": [
+      "sFmTiBXcFd0@14:44"
+    ],
+    "mat-m0-fc18": [
+      "4dqxauw3ZRo@14:22"
+    ],
+    "mat-m0-fc19": [
+      "4dqxauw3ZRo@5:00",
+      "4dqxauw3ZRo@6:21"
+    ],
+    "mat-m0-fc20": [
+      "dUkCgTOOpQ0@2:56"
+    ],
+    "mat-m0-fc21": [
+      "4dqxauw3ZRo@1:46"
+    ],
+    "mat-m0-fc22": [
+      "sFmTiBXcFd0@16:39",
+      "dUkCgTOOpQ0@1:01"
+    ],
+    "mat-m0-fc23": [],
+    "mat-m0-fc24": [],
+    "mat-m0-fc25": [
+      "sFmTiBXcFd0@16:39"
+    ],
+    "mat-m0-fc26": [
+      "Q3GU5qWQUT0@3:38",
+      "Q3GU5qWQUT0@4:07"
+    ],
+    "mat-m0-fc27": [
+      "tXlv8wV72aU@0:56",
+      "tXlv8wV72aU@1:25"
+    ],
+    "mat-m0-fc28": [
+      "tXlv8wV72aU@5:37"
+    ],
+    "mat-m0-fc29": [
+      "tXlv8wV72aU@6:05",
+      "o0xUiH93siU@2:25"
+    ],
+    "mat-m0-fc30": [
+      "tXlv8wV72aU@6:05"
+    ],
+    "mat-m0-fc31": [
+      "-AZplF5M_TU@1:15"
+    ],
+    "mat-m0-fc32": [
+      "o0xUiH93siU@6:30",
+      "KP-FOjQxDDg@2:23"
+    ],
+    "mat-m0-fc33": [],
+    "mat-m0-fc34": [
+      "KP-FOjQxDDg@5:05"
+    ],
+    "mat-m0-fc35": [
+      "KP-FOjQxDDg@6:32"
+    ],
+    "mat-m0-fc36": [
+      "-AZplF5M_TU@10:16",
+      "KP-FOjQxDDg@9:11"
+    ],
+    "mat-m0-fc37": [
+      "-AZplF5M_TU@10:16"
+    ],
+    "mat-m0-fc38": [
+      "-AZplF5M_TU@9:48"
+    ],
+    "mat-m0-fc39": [
+      "tXlv8wV72aU@9:26"
+    ],
+    "mat-m0-fc40": []
+  },
+  "extras": {
+    "mat-m0-q04": "Os vídeos mostram o seno de 180° e a leitura das duas medidas. O valor do cosseno é complemento.",
+    "mat-m0-q05": "O vídeo dá os sinais em cada parte do círculo. O caso de 400° é complemento.",
+    "mat-m0-q06": "O vídeo dá o sinal do cosseno. O menu em círculo e a lei de Fitts são complemento.",
+    "mat-m0-q07": "O vídeo faz a mesma conta numa roda de moinho. A roda-gigante e os números são complemento.",
+    "mat-m0-q09": "O vídeo diz que triângulos de mesma forma guardam a mesma divisão. O caso de dobrar é complemento.",
+    "mat-m0-q10": "O vídeo dá as três divisões. A conta com estes números é complemento.",
+    "mat-m0-q11": "O vídeo faz a mesma conta com um prédio. A escada e os números são complemento.",
+    "mat-m0-q12": "O vídeo usa o valor do seno de 45°. O desenho de onde ele sai é complemento.",
+    "mat-m0-q13": "Os vídeos dão a relação e o sinal do cosseno. A conta com 0,6 é complemento.",
+    "mat-m0-q14": "O vídeo trata de triângulos de mesma forma. A vara, o poste e os números são complemento.",
+    "mat-m0-q15": "O vídeo acha o lado com o seno de 30°. A rampa e a força são complemento.",
+    "mat-m0-q17": "O vídeo dá a divisão. A rua e a leitura como inclinação são complemento.",
+    "mat-m0-q18": "O vídeo mostra que a tangente tem o mesmo sinal em dois lugares opostos. O código e o `atan2` são complemento.",
+    "mat-m0-q19": "O vídeo dá o sinal da tangente em cada lugar. Achar o ângulo de um complexo é complemento.",
+    "mat-m0-q22": "O vídeo dá a regra. A conta com 150° é complemento.",
+    "mat-m0-q23": "O vídeo explica por que as funções usam radianos. O código em Python é complemento.",
+    "mat-m0-q24": "O vídeo dá a divisão da tangente. A ligação com a derivada é complemento.",
+    "mat-m0-q25": "O vídeo explica amplitude e período em ondas centradas no zero. A onda com meio em 3 é complemento.",
+    "mat-m0-q26": "O vídeo dá o período a partir do número que multiplica x. O motor e a conta ao contrário são complemento.",
+    "mat-m0-q27": "O vídeo mostra a onda deslocada. Medir o atraso em graus é complemento.",
+    "mat-m0-q28": "O vídeo desloca a onda no eixo x. A leitura em segundos é complemento.",
+    "mat-m0-q29": "O vídeo diz que a derivada do seno é o cosseno. A leitura no gráfico é complemento.",
+    "mat-m0-q31": "O vídeo trata de amplitude e deslocamento. A resposta de um sistema a uma onda é complemento.",
+    "mat-m0-q32": "O vídeo diz que a derivada do seno é o cosseno. O peso na mola é complemento.",
+    "mat-m0-fc07": "O vídeo mostra o seno. O cosseno é complemento.",
+    "mat-m0-fc09": "O vídeo usa raio 2. O raio 5 é complemento.",
+    "mat-m0-fc10": "Os vídeos mostram o seno e a repetição a cada volta. O cosseno é complemento.",
+    "mat-m0-fc15": "O vídeo dá o seno de 30°. A rampa é complemento.",
+    "mat-m0-fc16": "O vídeo só cita Pitágoras. A conta é complemento.",
+    "mat-m0-fc17": "O vídeo usa o valor do seno de 45°. O quadrado cortado é complemento.",
+    "mat-m0-fc18": "O vídeo dá os lados do triângulo de 30°, 60° e 90°. A figura de onde eles saem é complemento.",
+    "mat-m0-fc21": "O vídeo dá a divisão. A leitura como inclinação é complemento.",
+    "mat-m0-fc25": "O vídeo mostra que a tangente tem o mesmo sinal em dois lugares opostos. As funções do código são complemento.",
+    "mat-m0-fc30": "O vídeo dá a regra. A conta é complemento.",
+    "mat-m0-fc34": "O vídeo dá o período a partir do número que multiplica x. O nome ω é complemento.",
+    "mat-m0-fc36": "Os vídeos mostram o deslocamento. O nome fase e a medida em ângulo são complemento.",
+    "mat-m0-fc37": "O vídeo mostra a onda deslocada. A conta em graus é complemento.",
+    "mat-m0-fc38": "O vídeo mostra o atraso. O caso adiantado é complemento.",
+    "mat-m0-fc39": "O vídeo trata da derivada do seno. A do cosseno é complemento."
+  }
+}

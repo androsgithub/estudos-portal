@@ -1,0 +1,1409 @@
+{
+  "title": "Complexos e polinômios",
+  "questions": [
+    {
+      "id": "mat-m1-q01",
+      "code": "MAT-101",
+      "category": "Aplicacao",
+      "concept": "Plano complexo",
+      "interleaving": false,
+      "question": "Que número complexo está marcado?",
+      "visual": {
+        "type": "plot",
+        "title": "Plano complexo",
+        "alt": "Plano complexo com um ponto marcado em menos 2 na parte real e 3 na parte imaginária.",
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          4
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "equal": true,
+        "marks": [
+          {
+            "x": -2,
+            "y": 3,
+            "mark": "dot"
+          }
+        ]
+      },
+      "options": [
+        "$3 − 2j$",
+        "$2 + 3j$",
+        "$−2 + 3j$",
+        "$−2 − 3j$"
+      ],
+      "answerIndex": 2,
+      "explanation": "O ponto está 2 para a **esquerda**, então a parte real é −2. Está 3 para **cima**, então a parte imaginária é 3. Quem responde $3 − 2j$ leu a altura antes do lado.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q02",
+      "code": "MAT-102",
+      "category": "Aplicacao",
+      "concept": "Soma",
+      "interleaving": false,
+      "question": "Quanto dá $(2 − 3j) + (−4 + j)$?",
+      "options": [
+        "$−2 − 2j$",
+        "$−2 − 4j$",
+        "$6 − 4j$",
+        "$2 − 2j$"
+      ],
+      "answerIndex": 0,
+      "explanation": "Some lado com lado e altura com altura: $2 − 4 = −2$ e $−3 + 1 = −2$. O erro comum é no $j$ sozinho: ele vale **1** vez $j$, com sinal de mais.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q03",
+      "code": "MAT-103",
+      "category": "Aplicacao",
+      "concept": "Vezes j",
+      "interleaving": false,
+      "question": "Quanto dá $(2 + j) · j$?",
+      "options": [
+        "$1 + 2j$",
+        "$2 − j$",
+        "$−1 − 2j$",
+        "$−1 + 2j$"
+      ],
+      "answerIndex": 3,
+      "explanation": "Abra os parênteses: $2j + j^2$. Troque $j^2$ por −1 e sai $−1 + 2j$. Quem esquece essa troca de sinal chega em $1 + 2j$.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q04",
+      "code": "MAT-104",
+      "category": "Conceitual",
+      "concept": "Vezes j",
+      "interleaving": false,
+      "question": "Você multiplica um ponto por $j$ duas vezes seguidas. Onde ele vai parar?",
+      "options": [
+        "No mesmo lugar de onde ele saiu.",
+        "Do outro lado do centro, à mesma distância.",
+        "No reflexo, com a altura de sinal trocado.",
+        "Na mesma direção, duas vezes mais longe."
+      ],
+      "answerIndex": 1,
+      "explanation": "Duas vezes $j$ é $j^2 = −1$. O −1 troca o sinal das **duas** partes: o ponto dá meia volta e fica à mesma distância do centro. Trocar só a altura é o conjugado. Para voltar ao mesmo lugar são quatro vezes.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q05",
+      "code": "MAT-105",
+      "category": "Aplicacao",
+      "concept": "Conjugado",
+      "interleaving": false,
+      "question": "Quanto dá $4 − 3j$ somado com o conjugado dele?",
+      "options": [
+        "$−6j$",
+        "8",
+        "25",
+        "0"
+      ],
+      "answerIndex": 1,
+      "explanation": "O conjugado é $4 + 3j$. Na soma, as alturas se cancelam e sobra $4 + 4 = 8$. O 25 é o **produto** dos dois. O $−6j$ é a diferença.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q06",
+      "code": "MAT-106",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Plano complexo",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre o plano complexo:",
+      "options": [
+        "O número 5 também é complexo, com altura 0.",
+        "O número $j$ fica 1 para cima do centro.",
+        "O número $4j$ é maior que o número 3.",
+        "O conjugado troca o sinal das duas partes."
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Todo número real é um complexo **sem altura**, e $j$ é o ponto 1 para cima. Entre complexos fora da reta não há maior nem menor: só dá para comparar o tamanho. O conjugado troca **só** o sinal da altura.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q07",
+      "code": "MAT-107",
+      "category": "Interleaving",
+      "concept": "Seno e cosseno",
+      "interleaving": true,
+      "question": "No círculo de raio 1, o ponto de 270° tem cosseno 0 e seno −1. Que número complexo é esse?",
+      "options": [
+        "−1",
+        "1",
+        "$−j$",
+        "$j$"
+      ],
+      "answerIndex": 2,
+      "explanation": "O cosseno é a parte real, e o seno, a imaginária: $0 − 1j$, ou $−j$. Fica bem embaixo. Todo ponto do círculo de raio 1 é $cos θ + j · sen θ$, e essa é a ponte entre a Trigonometria e os complexos.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q08",
+      "code": "MAT-108",
+      "category": "Aplicacao",
+      "concept": "Conjugado",
+      "interleaving": false,
+      "question": "Por que o resultado não tem parte imaginária?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "code": ">>> (2 + 3j) * (2 - 3j)\n(13+0j)"
+      },
+      "options": [
+        "O Python corta a parte com j quando ela é pequena.",
+        "O produto de dois complexos é sempre um real.",
+        "O j de um número divide o j do outro.",
+        "Os termos com j são opostos e se cancelam."
+      ],
+      "answerIndex": 3,
+      "explanation": "São um número e o **conjugado** dele. No meio da conta aparecem $−6j$ e $+6j$, que se cancelam. Sobra $4 − 9j^2 = 4 + 9 = 13$, o quadrado da distância até o centro. Com outro par, quase sempre sobra uma parte com $j$.",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-q09",
+      "code": "MAT-109",
+      "category": "Aplicacao",
+      "concept": "Módulo e ângulo",
+      "interleaving": false,
+      "question": "Quais são o módulo e o ângulo de $−1 − j$?",
+      "options": [
+        "√2 e 45°",
+        "2 e 225°",
+        "√2 e 225°",
+        "2 e 45°"
+      ],
+      "answerIndex": 2,
+      "explanation": "O módulo é $√(1 + 1) = √2$, uns 1,41. Esquecer a raiz dá 2. O arco tangente de $\\frac{−1}{−1}$ dá 45°, mas o ponto está embaixo e à esquerda: some 180° e chegue a **225°**.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q10",
+      "code": "MAT-110",
+      "category": "Aplicacao",
+      "concept": "Volta para a + bj",
+      "interleaving": false,
+      "question": "Um complexo tem módulo 4 e ângulo 30°. Como ele fica na forma de lado e altura?",
+      "options": [
+        "$3,46 + 2j$",
+        "$2 + 3,46j$",
+        "$0,87 + 0,5j$",
+        "$4 + 30j$"
+      ],
+      "answerIndex": 0,
+      "explanation": "O lado é $4 · cos 30°$, uns 3,46. A altura é $4 · sen 30° = 2$. Trocar seno com cosseno dá $2 + 3,46j$, que é o ponto de 60°. E $0,87 + 0,5j$ esqueceu de multiplicar pelo módulo.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q11",
+      "code": "MAT-111",
+      "category": "Aplicacao",
+      "concept": "Multiplicar",
+      "interleaving": false,
+      "question": "Um complexo tem módulo 2 e ângulo 50°. Outro tem módulo 3 e ângulo 20°. Qual é o produto?",
+      "options": [
+        "Módulo 5 e ângulo 70°",
+        "Módulo 6 e ângulo 1000°",
+        "Módulo 5 e ângulo 1000°",
+        "Módulo 6 e ângulo 70°"
+      ],
+      "answerIndex": 3,
+      "explanation": "Os tamanhos se **multiplicam**, $2 · 3 = 6$, e os ângulos se **somam**, $50° + 20° = 70°$. O erro comum é fazer a mesma operação nos dois.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q12",
+      "code": "MAT-112",
+      "category": "Conceitual",
+      "concept": "Fórmula de Euler",
+      "interleaving": false,
+      "question": "O que o número $e^{jθ}$ faz no plano quando θ cresce?",
+      "options": [
+        "Afasta-se do centro, cada vez mais depressa.",
+        "Gira no círculo de raio 1, sem se afastar.",
+        "Sobe em linha reta, pelo eixo de pé.",
+        "Vai e volta entre −1 e 1, na reta real."
+      ],
+      "answerIndex": 1,
+      "explanation": "$e^{jθ}$ é $cos θ + j · sen θ$, o ponto do círculo de raio 1. Afastar-se cada vez mais é o que faz $e^θ$, **sem** o $j$. O vaivém entre −1 e 1 é só a parte real dele, o cosseno.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q13",
+      "code": "MAT-113",
+      "category": "Aplicacao",
+      "concept": "Multiplicar",
+      "interleaving": false,
+      "question": "Por que número se multiplica A para chegar a B?",
+      "visual": {
+        "type": "plot",
+        "title": "Dois pontos",
+        "alt": "Plano complexo com o ponto A em 2 na parte real e 1 na imaginária, e o ponto B em menos 2 na real e 4 na imaginária. Uma linha tracejada liga o centro a cada um.",
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -1,
+          5
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "equal": true,
+        "curves": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "tone": 3,
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -2,
+                4
+              ]
+            ],
+            "tone": 3,
+            "dash": true
+          }
+        ],
+        "marks": [
+          {
+            "x": 2,
+            "y": 1,
+            "mark": "dot",
+            "label": "A"
+          },
+          {
+            "x": -2,
+            "y": 4,
+            "mark": "dot",
+            "label": "B"
+          }
+        ]
+      },
+      "options": [
+        "$j$",
+        "$−2j$",
+        "2",
+        "$2j$"
+      ],
+      "answerIndex": 3,
+      "explanation": "A é $2 + j$ e B é $−2 + 4j$. B está duas vezes mais longe do centro e um quarto de volta à frente: módulo 2 e ângulo 90°, que é **$2j$**. Confira: $(2 + j) · 2j = 4j − 2$. Com $−2j$, o giro seria para o outro lado.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q14",
+      "code": "MAT-114",
+      "category": "Interleaving",
+      "concept": "Resposta a uma onda",
+      "interleaving": true,
+      "question": "Entra uma onda num sistema. Naquele ritmo, o sistema vale um complexo de módulo 0,5 e ângulo −90°, que multiplica a onda. Como ela sai?",
+      "options": [
+        "Com metade da altura e um quarto de volta atrasada.",
+        "Com metade da altura e um quarto de volta adiantada.",
+        "Com o dobro da altura e um quarto de volta atrasada.",
+        "Com a mesma altura e meia volta de atraso no topo."
+      ],
+      "answerIndex": 0,
+      "explanation": "O módulo multiplica a **altura**: metade. O ângulo soma na **fase**: −90° é um quarto de volta de atraso. É assim que Controle descreve um sistema para cada ritmo de entrada: um tamanho e um ângulo.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q15",
+      "code": "MAT-115",
+      "category": "Interleaving",
+      "concept": "Radiano",
+      "interleaving": true,
+      "question": "A função devolve o ângulo em radianos. Quanto é isso em graus?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "code": ">>> import cmath\n>>> cmath.phase(-1 + 1j)\n2.356194490192345"
+      },
+      "options": [
+        "45°",
+        "135°",
+        "225°",
+        "2,4°"
+      ],
+      "answerIndex": 1,
+      "explanation": "π radianos são 180°, então multiplique por $\\frac{180}{π}$: 2,356 rad dá **135°**. Confira no plano: $−1 + j$ está no alto e à esquerda, entre 90° e 180°.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q16",
+      "code": "MAT-116",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Fórmula de Euler",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "$e^{jπ}$ é igual a −1.",
+        "second": "O módulo de $e^{jθ}$ é 1 para qualquer θ real."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas a II não explica a I. Módulo 1 só diz que o ponto está no círculo, e isso vale para qualquer θ. O que leva a −1 é o **ângulo**: π radianos são meia volta, e o ponto sai de 1 e para no lado oposto.",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-q17",
+      "code": "MAT-117",
+      "category": "Aplicacao",
+      "concept": "Raízes reais",
+      "interleaving": false,
+      "question": "Quais são as raízes de $x^2 + 6x + 8$?",
+      "options": [
+        "2 e 4",
+        "−6 e −8",
+        "−2 e 4",
+        "−2 e −4"
+      ],
+      "answerIndex": 3,
+      "explanation": "$Δ = 36 − 32 = 4$, e a raiz dele é 2. Então $x = \\frac{−6 ± 2}{2}$, que dá −2 e −4. Confira: $4 − 12 + 8 = 0$. Responder 2 e 4 é o erro de **sinal** mais comum: o b entra na fórmula com o sinal trocado.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q18",
+      "code": "MAT-118",
+      "category": "Aplicacao",
+      "concept": "Raízes complexas",
+      "interleaving": false,
+      "question": "Quais são as raízes de $x^2 + 4x + 13$?",
+      "options": [
+        "$−2 ± 3j$",
+        "$2 ± 3j$",
+        "$−2 ± 6j$",
+        "$−4 ± 6j$"
+      ],
+      "answerIndex": 0,
+      "explanation": "$Δ = 16 − 52 = −36$, e a raiz dele é $6j$. Então $x = \\frac{−4 ± 6j}{2} = −2 ± 3j$. O 2 de baixo divide **as duas** partes: quem divide só o −4 chega em $−2 ± 6j$.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q19",
+      "code": "MAT-119",
+      "category": "Conceitual",
+      "concept": "Raízes complexas",
+      "interleaving": false,
+      "question": "Este é o gráfico de um polinômio de segundo grau. O que dá para afirmar sobre as raízes dele?",
+      "visual": {
+        "type": "plot",
+        "title": "Polinômio de segundo grau",
+        "alt": "Uma parábola com a boca para cima. O ponto mais baixo fica em x igual a menos 1 e y igual a 2, acima do eixo horizontal.",
+        "x": [
+          -4,
+          2
+        ],
+        "y": [
+          -1,
+          8
+        ],
+        "xLabel": "x",
+        "yLabel": "valor do polinômio",
+        "xTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                -3.449,
+                7.998
+              ],
+              [
+                -3.366,
+                7.598
+              ],
+              [
+                -3.283,
+                7.212
+              ],
+              [
+                -3.2,
+                6.84
+              ],
+              [
+                -3.117,
+                6.481
+              ],
+              [
+                -3.034,
+                6.137
+              ],
+              [
+                -2.951,
+                5.806
+              ],
+              [
+                -2.868,
+                5.489
+              ],
+              [
+                -2.785,
+                5.186
+              ],
+              [
+                -2.702,
+                4.896
+              ],
+              [
+                -2.619,
+                4.621
+              ],
+              [
+                -2.536,
+                4.359
+              ],
+              [
+                -2.453,
+                4.111
+              ],
+              [
+                -2.37,
+                3.876
+              ],
+              [
+                -2.287,
+                3.656
+              ],
+              [
+                -2.204,
+                3.449
+              ],
+              [
+                -2.121,
+                3.256
+              ],
+              [
+                -2.038,
+                3.077
+              ],
+              [
+                -1.955,
+                2.911
+              ],
+              [
+                -1.872,
+                2.76
+              ],
+              [
+                -1.789,
+                2.622
+              ],
+              [
+                -1.706,
+                2.498
+              ],
+              [
+                -1.623,
+                2.388
+              ],
+              [
+                -1.54,
+                2.291
+              ],
+              [
+                -1.457,
+                2.208
+              ],
+              [
+                -1.374,
+                2.14
+              ],
+              [
+                -1.291,
+                2.084
+              ],
+              [
+                -1.208,
+                2.043
+              ],
+              [
+                -1.125,
+                2.016
+              ],
+              [
+                -1.042,
+                2.002
+              ],
+              [
+                -0.958,
+                2.002
+              ],
+              [
+                -0.875,
+                2.016
+              ],
+              [
+                -0.792,
+                2.043
+              ],
+              [
+                -0.709,
+                2.084
+              ],
+              [
+                -0.626,
+                2.14
+              ],
+              [
+                -0.543,
+                2.208
+              ],
+              [
+                -0.46,
+                2.291
+              ],
+              [
+                -0.377,
+                2.388
+              ],
+              [
+                -0.294,
+                2.498
+              ],
+              [
+                -0.211,
+                2.622
+              ],
+              [
+                -0.128,
+                2.76
+              ],
+              [
+                -0.045,
+                2.911
+              ],
+              [
+                0.038,
+                3.077
+              ],
+              [
+                0.121,
+                3.256
+              ],
+              [
+                0.204,
+                3.449
+              ],
+              [
+                0.287,
+                3.656
+              ],
+              [
+                0.37,
+                3.876
+              ],
+              [
+                0.453,
+                4.111
+              ],
+              [
+                0.536,
+                4.359
+              ],
+              [
+                0.619,
+                4.621
+              ],
+              [
+                0.702,
+                4.896
+              ],
+              [
+                0.785,
+                5.186
+              ],
+              [
+                0.868,
+                5.489
+              ],
+              [
+                0.951,
+                5.806
+              ],
+              [
+                1.034,
+                6.137
+              ],
+              [
+                1.117,
+                6.481
+              ],
+              [
+                1.2,
+                6.84
+              ],
+              [
+                1.283,
+                7.212
+              ],
+              [
+                1.366,
+                7.598
+              ],
+              [
+                1.449,
+                7.998
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "São duas, reais e iguais.",
+        "Não existem, nem no plano complexo.",
+        "São duas, complexas e fora da reta.",
+        "São duas, reais e de sinais opostos."
+      ],
+      "answerIndex": 2,
+      "explanation": "A curva não toca o eixo de lado, então nenhum número **real** zera o polinômio. No plano complexo, as duas raízes existem: todo polinômio de segundo grau tem duas. Se fossem reais e iguais, a curva encostaria no eixo.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q20",
+      "code": "MAT-120",
+      "category": "Aplicacao",
+      "concept": "Pares conjugados",
+      "interleaving": false,
+      "question": "Um polinômio de segundo grau, só com números reais nos coeficientes, tem a raiz $−1 + 4j$. Qual é a outra?",
+      "options": [
+        "$1 − 4j$",
+        "$−1 − 4j$",
+        "$1 + 4j$",
+        "$4 − j$"
+      ],
+      "answerIndex": 1,
+      "explanation": "É o **conjugado**: mesma parte real, altura com o sinal trocado. Confira montando o polinômio: as duas somam −2 e, multiplicadas, dão 17. Sai $x^2 + 2x + 17$, só com números reais. Em $1 − 4j$, o sinal da parte real também trocou.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q21",
+      "code": "MAT-121",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Lugar da raiz",
+      "interleaving": false,
+      "question": "Cada letra é uma raiz. Marque as que dão um movimento que **some** com o tempo:",
+      "visual": {
+        "type": "plot",
+        "title": "Raízes no plano",
+        "alt": "Plano complexo com raízes marcadas. A fica em menos 3, no eixo real. B fica em 1 e 2, com um par em 1 e menos 2. C fica em menos 1 e 3, com um par em menos 1 e menos 3. D fica em 0 e 1, com um par em 0 e menos 1.",
+        "x": [
+          -4,
+          4
+        ],
+        "y": [
+          -4,
+          4
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "equal": true,
+        "marks": [
+          {
+            "x": -3,
+            "y": 0,
+            "mark": "x",
+            "label": "A"
+          },
+          {
+            "x": 1,
+            "y": 2,
+            "mark": "x",
+            "label": "B"
+          },
+          {
+            "x": 1,
+            "y": -2,
+            "mark": "x"
+          },
+          {
+            "x": -1,
+            "y": 3,
+            "mark": "x",
+            "label": "C"
+          },
+          {
+            "x": -1,
+            "y": -3,
+            "mark": "x"
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "mark": "x",
+            "label": "D"
+          },
+          {
+            "x": 0,
+            "y": -1,
+            "mark": "x"
+          }
+        ]
+      },
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Some quem está à **esquerda** do eixo de pé: A e C. A não tem altura, então some sem oscilar. C oscila enquanto some. B está à direita e cresce. D está em cima do eixo e oscila para sempre.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q22",
+      "code": "MAT-122",
+      "category": "Aplicacao",
+      "concept": "Lugar da raiz",
+      "interleaving": false,
+      "question": "Que raízes combinam com este movimento?",
+      "visual": {
+        "type": "plot",
+        "title": "Movimento no tempo",
+        "alt": "Uma onda que começa em 1 e oscila em torno de zero. Cada topo é mais baixo que o anterior, até quase parar em 8 segundos.",
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -1,
+          1.2
+        ],
+        "xLabel": "tempo (s)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "yTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.136,
+                0.858
+              ],
+              [
+                0.271,
+                0.6
+              ],
+              [
+                0.407,
+                0.28
+              ],
+              [
+                0.542,
+                -0.043
+              ],
+              [
+                0.678,
+                -0.318
+              ],
+              [
+                0.814,
+                -0.509
+              ],
+              [
+                0.949,
+                -0.595
+              ],
+              [
+                1.085,
+                -0.578
+              ],
+              [
+                1.22,
+                -0.472
+              ],
+              [
+                1.356,
+                -0.305
+              ],
+              [
+                1.492,
+                -0.112
+              ],
+              [
+                1.627,
+                0.075
+              ],
+              [
+                1.763,
+                0.226
+              ],
+              [
+                1.898,
+                0.322
+              ],
+              [
+                2.034,
+                0.356
+              ],
+              [
+                2.169,
+                0.329
+              ],
+              [
+                2.305,
+                0.255
+              ],
+              [
+                2.441,
+                0.15
+              ],
+              [
+                2.576,
+                0.034
+              ],
+              [
+                2.712,
+                -0.072
+              ],
+              [
+                2.847,
+                -0.153
+              ],
+              [
+                2.983,
+                -0.2
+              ],
+              [
+                3.119,
+                -0.21
+              ],
+              [
+                3.254,
+                -0.185
+              ],
+              [
+                3.39,
+                -0.135
+              ],
+              [
+                3.525,
+                -0.07
+              ],
+              [
+                3.661,
+                -0.002
+              ],
+              [
+                3.797,
+                0.058
+              ],
+              [
+                3.932,
+                0.101
+              ],
+              [
+                4.068,
+                0.122
+              ],
+              [
+                4.203,
+                0.122
+              ],
+              [
+                4.339,
+                0.103
+              ],
+              [
+                4.475,
+                0.07
+              ],
+              [
+                4.61,
+                0.03
+              ],
+              [
+                4.746,
+                -0.009
+              ],
+              [
+                4.881,
+                -0.042
+              ],
+              [
+                5.017,
+                -0.064
+              ],
+              [
+                5.153,
+                -0.074
+              ],
+              [
+                5.288,
+                -0.07
+              ],
+              [
+                5.424,
+                -0.056
+              ],
+              [
+                5.559,
+                -0.035
+              ],
+              [
+                5.695,
+                -0.011
+              ],
+              [
+                5.831,
+                0.011
+              ],
+              [
+                5.966,
+                0.029
+              ],
+              [
+                6.102,
+                0.04
+              ],
+              [
+                6.237,
+                0.044
+              ],
+              [
+                6.373,
+                0.04
+              ],
+              [
+                6.508,
+                0.03
+              ],
+              [
+                6.644,
+                0.017
+              ],
+              [
+                6.78,
+                0.003
+              ],
+              [
+                6.915,
+                -0.01
+              ],
+              [
+                7.051,
+                -0.02
+              ],
+              [
+                7.186,
+                -0.025
+              ],
+              [
+                7.322,
+                -0.026
+              ],
+              [
+                7.458,
+                -0.022
+              ],
+              [
+                7.593,
+                -0.016
+              ],
+              [
+                7.729,
+                -0.008
+              ],
+              [
+                7.864,
+                0.001
+              ],
+              [
+                8.0,
+                0.008
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "$0,5 ± 3j$",
+        "$±3j$",
+        "−0,5 e −3",
+        "$−0,5 ± 3j$"
+      ],
+      "answerIndex": 3,
+      "explanation": "A onda **encolhe**, então a parte real é negativa. Ela **oscila**, então as raízes têm altura. Só $−0,5 ± 3j$ tem as duas coisas. Com −0,5 e −3, a curva cairia sem ondas. Com $±3j$, todos os topos teriam a mesma altura.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q23",
+      "code": "MAT-123",
+      "category": "Interleaving",
+      "concept": "Período",
+      "interleaving": true,
+      "question": "As raízes de um sistema são $−1 ± 4j$. A cada quanto tempo a oscilação dele se repete?",
+      "options": [
+        "4 s",
+        "1,57 s",
+        "0,25 s",
+        "6,28 s"
+      ],
+      "answerIndex": 1,
+      "explanation": "A altura da raiz é o ω da onda: 4 rad/s. O período é $T = \\frac{2π}{4}$, uns **1,57 s**. O −1 diz com que pressa a onda some, e não muda o ritmo dela.",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-q24",
+      "code": "MAT-124",
+      "category": "Interleaving",
+      "concept": "Estabilidade",
+      "interleaving": true,
+      "question": "Um sistema tem o polinômio $x^2 − 2x + 10$. Você dá um empurrão nele. O que acontece?",
+      "options": [
+        "Oscila, cada vez mais alto.",
+        "Oscila, cada vez mais baixo.",
+        "Cresce, sem nenhuma oscilação.",
+        "Some, sem nenhuma oscilação."
+      ],
+      "answerIndex": 0,
+      "explanation": "$Δ = 4 − 40 = −36$, e as raízes são $1 ± 3j$. A parte real é **positiva**: cresce. A altura não é zero: oscila. Em Controle, chama-se isso de sistema instável. O sinal de menos no $−2x$ é que joga as raízes para a direita.",
+      "week": 3
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mat-m1-fc01",
+      "front": "O que é o número $j$?",
+      "back": "O número que, ao quadrado, dá −1. No plano, é o ponto 1 para cima do centro.",
+      "tag": "j",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc02",
+      "front": "Por que a engenharia escreve $j$, e não $i$?",
+      "back": "Porque $i$ já é o nome da corrente elétrica. É o mesmo número.",
+      "tag": "Notação",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc03",
+      "front": "Em $−4 + 7j$, qual é a parte real e qual é a imaginária?",
+      "back": "A real é −4, para a esquerda. A imaginária é 7, para cima.",
+      "tag": "Plano",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc04",
+      "front": "Como se somam dois complexos?",
+      "back": "Lado com lado e altura com altura. No plano, é andar um depois do outro.",
+      "tag": "Soma",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc05",
+      "front": "Quanto dá $(1 + 5j) − (3 + 2j)$?",
+      "back": "$−2 + 3j$.",
+      "tag": "Soma",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc06",
+      "front": "O que é o conjugado de um complexo?",
+      "back": "O mesmo número com o sinal da altura trocado. No plano, é o reflexo no eixo de lado.",
+      "tag": "Conjugado",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc07",
+      "front": "O que dá um complexo vezes o conjugado dele?",
+      "back": "O quadrado da distância até o centro: $a^2 + b^2$. É sempre um número real.",
+      "tag": "Conjugado",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc08",
+      "front": "Quanto dá $j · j · j$?",
+      "back": "$−j$, porque $j · j = −1$ e falta um $j$.",
+      "tag": "Vezes j",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc09",
+      "front": "Quanto dá $5j · j$?",
+      "back": "−5.",
+      "tag": "Vezes j",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc10",
+      "front": "Quais números, ao quadrado, dão −16?",
+      "back": "$4j$ e $−4j$.",
+      "tag": "Raiz de negativo",
+      "week": 1
+    },
+    {
+      "id": "mat-m1-fc11",
+      "front": "O que é o módulo de um complexo, e como se calcula?",
+      "back": "A distância do ponto até o centro. Sai de Pitágoras: $r = √(a^2 + b^2)$.",
+      "tag": "Módulo",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc12",
+      "front": "Qual é o módulo de $6 − 8j$?",
+      "back": "10, porque $36 + 64 = 100$. O sinal some no quadrado.",
+      "tag": "Módulo",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc13",
+      "front": "Como se acha o ângulo de $a + bj$?",
+      "back": "Arco tangente de $\\frac{b}{a}$, conferindo de que lado o ponto está. À esquerda, some 180°.",
+      "tag": "Ângulo",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc14",
+      "front": "Quais são o módulo e o ângulo de $3j$?",
+      "back": "Módulo 3 e ângulo 90°. O ponto está bem em cima do centro.",
+      "tag": "Ângulo",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc15",
+      "front": "Você tem o módulo r e o ângulo θ. Como volta para lado e altura?",
+      "back": "Lado: $r · cos θ$. Altura: $r · sen θ$.",
+      "tag": "Volta",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc16",
+      "front": "Na forma de módulo e ângulo, como se multiplicam dois complexos?",
+      "back": "Multiplique os módulos e some os ângulos.",
+      "tag": "Multiplicar",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc17",
+      "front": "Na forma de módulo e ângulo, como se dividem dois complexos?",
+      "back": "Divida os módulos e subtraia os ângulos.",
+      "tag": "Dividir",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc18",
+      "front": "O que é $e^{jθ}$?",
+      "back": "O ponto do círculo de raio 1 que girou θ radianos: $cos θ + j · sen θ$.",
+      "tag": "Euler",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc19",
+      "front": "Quanto vale $e^{jπ/2}$?",
+      "back": "$j$. O ponto girou um quarto de volta e parou em cima.",
+      "tag": "Euler",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc20",
+      "front": "O que $e^{jωt}$ faz enquanto o tempo passa?",
+      "back": "Gira no círculo de raio 1, a ω radianos por segundo.",
+      "tag": "Giro no tempo",
+      "week": 2
+    },
+    {
+      "id": "mat-m1-fc21",
+      "front": "O que é a raiz de um polinômio?",
+      "back": "Um valor que faz o polinômio dar zero.",
+      "tag": "Raiz",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc22",
+      "front": "O que o sinal de $Δ = b^2 − 4ac$ diz?",
+      "back": "Positivo: duas raízes reais. Zero: uma repetida. Negativo: duas complexas, um par conjugado.",
+      "tag": "Delta",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc23",
+      "front": "Quais são as raízes de $x^2 + 9$?",
+      "back": "$3j$ e $−3j$.",
+      "tag": "Raízes complexas",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc24",
+      "front": "Quais são as raízes de $x^2 + 2x + 2$?",
+      "back": "$−1 ± j$, porque $Δ = 4 − 8 = −4$ e a raiz dele é $2j$.",
+      "tag": "Raízes complexas",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc25",
+      "front": "Como se vê num gráfico que as raízes de segundo grau são complexas?",
+      "back": "A curva não toca o eixo de lado.",
+      "tag": "Gráfico",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc26",
+      "front": "Um polinômio com coeficientes reais tem a raiz $2 − 5j$. Que outra raiz ele tem com certeza?",
+      "back": "A conjugada, $2 + 5j$.",
+      "tag": "Pares",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc27",
+      "front": "Uma raiz está à esquerda do eixo de pé. O que acontece com o movimento dela?",
+      "back": "Some com o tempo. Quanto mais à esquerda, mais depressa.",
+      "tag": "Lugar",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc28",
+      "front": "Uma raiz está à direita do eixo de pé. O que acontece com o movimento dela?",
+      "back": "Cresce sem parar. Em Controle, isso é um sistema instável.",
+      "tag": "Lugar",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc29",
+      "front": "O que a parte imaginária da raiz diz?",
+      "back": "O ritmo da oscilação, em rad/s. Se for zero, não oscila.",
+      "tag": "Lugar",
+      "week": 3
+    },
+    {
+      "id": "mat-m1-fc30",
+      "front": "As raízes são $±5j$. Como é o movimento?",
+      "back": "Oscila para sempre, a 5 rad/s, sem crescer nem sumir.",
+      "tag": "Lugar",
+      "week": 3
+    }
+  ]
+}

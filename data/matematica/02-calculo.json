@@ -1,0 +1,870 @@
+{
+  "title": "Cálculo: derivada e integral",
+  "questions": [
+    {
+      "id": "mat-m2-q01",
+      "code": "MAT-201",
+      "category": "Conceitual",
+      "concept": "Derivada como ritmo",
+      "interleaving": false,
+      "question": "A curva mostra a altura de uma bola ao longo do tempo. Em qual ponto a derivada é **negativa**?",
+      "visual": {
+        "type": "plot",
+        "title": "Altura da bola",
+        "alt": "Uma curva que sobe de 0 até 4 em 2 segundos e desce até 0 em 4 segundos. A está em 0,5 segundo, B em 1,2, C em 2 e D em 3",
+        "x": [
+          0,
+          4
+        ],
+        "y": [
+          0,
+          5
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "altura (m)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.068,
+                0.267
+              ],
+              [
+                0.136,
+                0.524
+              ],
+              [
+                0.203,
+                0.772
+              ],
+              [
+                0.271,
+                1.011
+              ],
+              [
+                0.339,
+                1.241
+              ],
+              [
+                0.407,
+                1.462
+              ],
+              [
+                0.475,
+                1.673
+              ],
+              [
+                0.542,
+                1.875
+              ],
+              [
+                0.61,
+                2.068
+              ],
+              [
+                0.678,
+                2.252
+              ],
+              [
+                0.746,
+                2.427
+              ],
+              [
+                0.814,
+                2.592
+              ],
+              [
+                0.881,
+                2.749
+              ],
+              [
+                0.949,
+                2.896
+              ],
+              [
+                1.017,
+                3.034
+              ],
+              [
+                1.085,
+                3.162
+              ],
+              [
+                1.153,
+                3.282
+              ],
+              [
+                1.22,
+                3.392
+              ],
+              [
+                1.288,
+                3.493
+              ],
+              [
+                1.356,
+                3.585
+              ],
+              [
+                1.424,
+                3.668
+              ],
+              [
+                1.492,
+                3.741
+              ],
+              [
+                1.559,
+                3.806
+              ],
+              [
+                1.627,
+                3.861
+              ],
+              [
+                1.695,
+                3.907
+              ],
+              [
+                1.763,
+                3.944
+              ],
+              [
+                1.831,
+                3.971
+              ],
+              [
+                1.898,
+                3.99
+              ],
+              [
+                1.966,
+                3.999
+              ],
+              [
+                2.034,
+                3.999
+              ],
+              [
+                2.102,
+                3.99
+              ],
+              [
+                2.169,
+                3.971
+              ],
+              [
+                2.237,
+                3.944
+              ],
+              [
+                2.305,
+                3.907
+              ],
+              [
+                2.373,
+                3.861
+              ],
+              [
+                2.441,
+                3.806
+              ],
+              [
+                2.508,
+                3.741
+              ],
+              [
+                2.576,
+                3.668
+              ],
+              [
+                2.644,
+                3.585
+              ],
+              [
+                2.712,
+                3.493
+              ],
+              [
+                2.78,
+                3.392
+              ],
+              [
+                2.847,
+                3.282
+              ],
+              [
+                2.915,
+                3.162
+              ],
+              [
+                2.983,
+                3.034
+              ],
+              [
+                3.051,
+                2.896
+              ],
+              [
+                3.119,
+                2.749
+              ],
+              [
+                3.186,
+                2.592
+              ],
+              [
+                3.254,
+                2.427
+              ],
+              [
+                3.322,
+                2.252
+              ],
+              [
+                3.39,
+                2.068
+              ],
+              [
+                3.458,
+                1.875
+              ],
+              [
+                3.525,
+                1.673
+              ],
+              [
+                3.593,
+                1.462
+              ],
+              [
+                3.661,
+                1.241
+              ],
+              [
+                3.729,
+                1.011
+              ],
+              [
+                3.797,
+                0.772
+              ],
+              [
+                3.864,
+                0.524
+              ],
+              [
+                3.932,
+                0.267
+              ],
+              [
+                4.0,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "x": 0.5,
+            "y": 1.75,
+            "mark": "dot",
+            "label": "A"
+          },
+          {
+            "x": 1.2,
+            "y": 3.36,
+            "mark": "dot",
+            "label": "B"
+          },
+          {
+            "x": 2,
+            "y": 4,
+            "mark": "dot",
+            "label": "C"
+          },
+          {
+            "x": 3,
+            "y": 3,
+            "mark": "dot",
+            "label": "D"
+          }
+        ]
+      },
+      "options": [
+        "No ponto A",
+        "No ponto B",
+        "No ponto C",
+        "No ponto D"
+      ],
+      "answerIndex": 3,
+      "explanation": "Derivada negativa quer dizer que a altura está **diminuindo**: só em D a curva desce. No ponto C, o topo, a derivada é zero. O erro comum é olhar a altura: em D ela ainda é positiva, mas o ritmo não é.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q02",
+      "code": "MAT-202",
+      "category": "Aplicacao",
+      "concept": "Regras de derivação",
+      "interleaving": false,
+      "question": "Qual é a derivada de $3t^2 − 5t + 7$?",
+      "options": [
+        "$6t − 5$",
+        "$6t + 2$",
+        "$3t − 5$",
+        "$6t^2 − 5$"
+      ],
+      "answerIndex": 0,
+      "explanation": "O expoente desce multiplicando e perde 1: 3t² vira 6t. O −5t vira −5. O 7 é constante, não muda com t, e some. Quem deixa o 7 soma −5 + 7 e acha o +2.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q03",
+      "code": "MAT-203",
+      "category": "Aplicacao",
+      "concept": "Derivada da exponencial",
+      "interleaving": false,
+      "question": "Qual é a derivada de $20e^{−4t}$?",
+      "options": [
+        "$80e^{−4t}$",
+        "$−80e^{−5t}$",
+        "$−80e^{−4t}$",
+        "$−4e^{−4t}$"
+      ],
+      "answerIndex": 2,
+      "explanation": "O −4 que multiplica o t desce **com o sinal**: 20 × (−4) = −80. O expoente fica igual. Tirar 1 do expoente é a regra de tⁿ, e aqui o t está em cima, não embaixo. Perder o menos é o erro mais comum.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q04",
+      "code": "MAT-204",
+      "category": "Conceitual",
+      "concept": "Sinal da derivada",
+      "interleaving": false,
+      "question": "A temperatura acima da sala é $60e^{−3t}$: começa em 60 e só cai. Alguém diz que a derivada é $180e^{−3t}$. Como saber que está errado, sem refazer a conta?",
+      "options": [
+        "A derivada não pode passar de 60.",
+        "A função cai, e essa derivada é positiva.",
+        "A derivada tinha de terminar em 60.",
+        "A função é positiva, e a derivada também."
+      ],
+      "answerIndex": 1,
+      "explanation": "Se a função só **cai**, o ritmo tem de ser negativo o tempo todo. $180e^{−3t}$ é sempre positivo: seria o ritmo de algo que sobe. Faltou o menos do expoente, e o certo é $−180e^{−3t}$. Vale conferir assim toda derivada de coisa que some.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q05",
+      "code": "MAT-205",
+      "category": "Aplicacao",
+      "concept": "Regra da cadeia",
+      "interleaving": false,
+      "question": "Qual é a derivada de $(2t + 1)^3$?",
+      "options": [
+        "$3(2t + 1)^2$",
+        "$6(2t + 1)^2$",
+        "$2(2t + 1)^3$",
+        "$6(2t + 1)^3$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Regra da cadeia: derive por fora e multiplique pela derivada de dentro. Por fora, $3(2t + 1)^2$. Por dentro, 2t + 1 tem derivada 2. Então 3 × 2 = **6**. Parar no 3 é esquecer o lado de dentro.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q06",
+      "code": "MAT-206",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Sinal da derivada",
+      "interleaving": false,
+      "question": "Marque as grandezas que têm derivada **negativa** no momento descrito:",
+      "options": [
+        "A velocidade de um carro que freia",
+        "A distância de um carro que se afasta",
+        "O nível de um tanque que enche",
+        "O calor de um café que esfria"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O sinal da derivada diz se a grandeza **cresce** ou **diminui**. A velocidade de quem freia e o calor do café diminuem. A distância do carro que se afasta e o nível do tanque crescem, mesmo que devagar.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q07",
+      "code": "MAT-207",
+      "category": "Interleaving",
+      "concept": "Derivada e PID",
+      "interleaving": true,
+      "question": "O erro de um controle é $e(t) = 5e^{−2t}$, e o ganho derivativo é 0,3. Quanto vale a ação D, que é 0,3 vezes a derivada do erro, no instante t = 0?",
+      "options": [
+        "3",
+        "1,5",
+        "−10",
+        "−3"
+      ],
+      "answerIndex": 3,
+      "explanation": "A derivada é $−10e^{−2t}$. Em t = 0, a exponencial vale 1 e sobra −10. Vezes 0,3, dá **−3**. O sinal faz sentido: o erro está caindo, e o D segura o empurrão. O 1,5 usa o erro no lugar da derivada dele.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q08",
+      "code": "MAT-208",
+      "category": "Aplicacao",
+      "concept": "Derivada como ritmo",
+      "interleaving": false,
+      "question": "Um tanque tinha 120 litros às 8h e 90 litros às 8h20. Qual foi a taxa média de variação do volume?",
+      "options": [
+        "−1,5 litro por minuto",
+        "1,5 litro por minuto",
+        "−30 litros por minuto",
+        "−0,67 litro por minuto"
+      ],
+      "answerIndex": 0,
+      "explanation": "Final menos começo, dividido pelo tempo: (90 − 120) ÷ 20 = **−1,5** litro por minuto. O sinal conta que o volume diminui. O −30 é a variação total, ainda sem dividir pelo tempo.",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-q09",
+      "code": "MAT-209",
+      "category": "Aplicacao",
+      "concept": "Integral como área",
+      "interleaving": false,
+      "question": "Uma torneira abre aos poucos. A vazão é 2t litros por minuto. Quantos litros saem de t = 0 a t = 4 minutos?",
+      "options": [
+        "8",
+        "12",
+        "16",
+        "20"
+      ],
+      "answerIndex": 2,
+      "explanation": "A área embaixo da reta é um triângulo de base 4 e altura 8: 4 × 8 ÷ 2 = **16** litros. O 12 soma barras de 1 minuto, 0 + 2 + 4 + 6, e fica devendo. O 20 soma 2 + 4 + 6 + 8 e passa. O 8 é só a vazão no fim.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q10",
+      "code": "MAT-210",
+      "category": "Conceitual",
+      "concept": "Barras e área",
+      "interleaving": false,
+      "question": "A reta é a vazão 2t. As barras tracejadas usam o valor do começo de cada minuto e somam 12, menos que a área. O que falta nelas?",
+      "visual": {
+        "type": "plot",
+        "title": "Vazão ao longo do tempo",
+        "alt": "Uma reta que sobe de 0 a 8 em 4 minutos. Quatro barras de 1 minuto, com alturas 0, 2, 4 e 6, ficam embaixo dela",
+        "x": [
+          0,
+          4
+        ],
+        "y": [
+          0,
+          9
+        ],
+        "xLabel": "tempo (min)",
+        "yLabel": "litros/min",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                8
+              ]
+            ],
+            "label": "vazão"
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                3,
+                6
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "label": "barras",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "Um triângulo sobre cada barra",
+        "Um minuto no fim do tempo",
+        "Uma barra antes do zero",
+        "Metade da largura das barras"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dentro de cada minuto a vazão sobe, mas a barra fica parada no valor do começo. Sobra um **triângulo** de área 1 em cima de cada uma: 4 triângulos, 4 litros, e 12 + 4 = 16. Com barras mais finas, os triângulos encolhem.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q11",
+      "code": "MAT-211",
+      "category": "Aplicacao",
+      "concept": "Teorema fundamental",
+      "interleaving": false,
+      "question": "Uma primitiva de 2t é t². Quanto vale a integral de 2t, de t = 1 até t = 3?",
+      "options": [
+        "9",
+        "8",
+        "4",
+        "10"
+      ],
+      "answerIndex": 1,
+      "explanation": "Primitiva no fim menos primitiva no começo: 3² − 1² = 9 − 1 = **8**. O 9 esquece de tirar o valor em t = 1. O 4 troca as funções: usa 2t nas pontas, 6 − 2, em vez de t².",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q12",
+      "code": "MAT-212",
+      "category": "Aplicacao",
+      "concept": "Área com sinal",
+      "interleaving": false,
+      "question": "O gráfico mostra a velocidade de um carrinho. No fim dos 4 segundos, a que distância do ponto de partida ele está?",
+      "visual": {
+        "type": "plot",
+        "title": "Velocidade do carrinho",
+        "alt": "A velocidade vale 2 metros por segundo de 0 a 3 segundos e −2 metros por segundo de 3 a 4 segundos",
+        "x": [
+          0,
+          4
+        ],
+        "y": [
+          -3,
+          3
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "velocidade (m/s)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          -2,
+          0,
+          2
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                -2
+              ],
+              [
+                4,
+                -2
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "8 m",
+        "6 m",
+        "2 m",
+        "4 m"
+      ],
+      "answerIndex": 3,
+      "explanation": "De 0 a 3 s, a área é 2 × 3 = 6. De 3 a 4 s, a velocidade é negativa, ele volta, e a área conta como −2. Dá 6 − 2 = **4 m**. O 8 é o total andado, ida mais volta, e não a posição final.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q13",
+      "code": "MAT-213",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Área com sinal",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "A integral da velocidade é sempre igual ao total de metros andados.",
+        "second": "Nos trechos em que a velocidade é negativa, a área entra na integral com sinal de menos."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: se o carro vai e volta, a integral da velocidade dá a **posição final** contada do começo, que pode até ser zero. A II é verdadeira, e é ela que derruba a I. Para o total andado, some os pedaços sem o sinal.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q14",
+      "code": "MAT-214",
+      "category": "Interleaving",
+      "concept": "Integral e PID",
+      "interleaving": true,
+      "question": "O erro de um controle fica parado em 0,5 durante 4 segundos. O ganho integral é 3. Quanto a ação I acumulou nesse tempo?",
+      "options": [
+        "1,5",
+        "2",
+        "6",
+        "0"
+      ],
+      "answerIndex": 2,
+      "explanation": "A integral do erro é a área: 0,5 × 4 = 2. Vezes o ganho 3, dá **6**. O 2 esquece o ganho. O 1,5 multiplica o erro pelo ganho sem contar o tempo: isso seria uma ação proporcional.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q15",
+      "code": "MAT-215",
+      "category": "Interleaving",
+      "concept": "Integral e PID",
+      "interleaving": true,
+      "question": "Num PID, o erro acaba de chegar a zero e fica em zero. O que acontece com a parte I da ação?",
+      "options": [
+        "Cai para zero junto com o erro.",
+        "Fica no valor que já acumulou.",
+        "Continua a crescer no mesmo ritmo.",
+        "Troca de sinal e volta a zero."
+      ],
+      "answerIndex": 1,
+      "explanation": "A integral é o **acumulado**. Com erro zero, nada mais entra na conta, mas o que já entrou fica. É esse valor guardado que segura o forno quente sem erro nenhum. Quem cai para zero junto com o erro é a parte P.",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-q16",
+      "code": "MAT-216",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Integral como acúmulo",
+      "interleaving": false,
+      "question": "Marque o que se acha com uma **integral**:",
+      "options": [
+        "A velocidade, a partir da posição",
+        "Os litros no balde, a partir da vazão",
+        "A inclinação, a partir da curva",
+        "A energia gasta, a partir da potência"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "A integral junta um ritmo ao longo do tempo: vazão vira litros, potência vira energia. Os outros dois vão no sentido contrário: velocidade e inclinação são **ritmos**, e saem da derivada.",
+      "week": 2
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mat-m2-fc01",
+      "front": "O que a **derivada** de uma função diz?",
+      "back": "O **ritmo** com que ela muda em cada instante. No gráfico, é a inclinação da reta tangente.",
+      "tag": "Derivada",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc02",
+      "front": "A função está caindo. Qual é o sinal da derivada?",
+      "back": "**Negativo**. Subindo, é positivo, e num topo liso é zero.",
+      "tag": "Derivada",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc03",
+      "front": "Qual é a derivada de $t^3$?",
+      "back": "$3t^2$. O expoente desce multiplicando e perde 1.",
+      "tag": "Regras",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc04",
+      "front": "Qual é a derivada de uma constante, como 7?",
+      "back": "**Zero**. Constante não muda.",
+      "tag": "Regras",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc05",
+      "front": "Qual é a derivada de $4t^2 + 3t$?",
+      "back": "$8t + 3$. Derive cada parcela e some.",
+      "tag": "Regras",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc06",
+      "front": "Qual é a derivada de $e^t$?",
+      "back": "O próprio $e^t$.",
+      "tag": "Exponencial",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc07",
+      "front": "Qual é a derivada de $e^{−2t}$?",
+      "back": "$−2e^{−2t}$. O número que multiplica o t desce **com o sinal**.",
+      "tag": "Exponencial",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc08",
+      "front": "Qual é a derivada de $60e^{−3t}$?",
+      "back": "$−180e^{−3t}$. A função cai, então o resultado tem de ser negativo.",
+      "tag": "Exponencial",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc09",
+      "front": "Como funciona a **regra da cadeia**?",
+      "back": "Derive a função de fora, sem mexer no de dentro, e multiplique pela derivada **de dentro**.",
+      "tag": "Cadeia",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc10",
+      "front": "Qual é a derivada de $(3t + 2)^2$?",
+      "back": "$6(3t + 2)$. Por fora, $2(3t + 2)$; por dentro, 3.",
+      "tag": "Cadeia",
+      "week": 1
+    },
+    {
+      "id": "mat-m2-fc11",
+      "front": "O que a **integral** de uma função dá, no gráfico?",
+      "back": "A **área** entre a curva e o eixo, de um ponto a outro. O que fica abaixo do eixo conta com menos.",
+      "tag": "Integral",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc12",
+      "front": "Como as **barras** chegam à área certa?",
+      "back": "Ficando cada vez mais **finas**. O erro de cada uma encolhe, e a soma vai para a integral.",
+      "tag": "Integral",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc13",
+      "front": "A vazão é 2t, de 0 a 3. As barras de largura 1 dão 0 + 2 + 4 = 6. Qual é a área certa?",
+      "back": "**9**: triângulo de base 3 e altura 6. De 0 a 3 são três barras; o valor em t = 3 só começaria a quarta.",
+      "tag": "Integral",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc14",
+      "front": "O que é uma **primitiva** de f?",
+      "back": "Uma função que, derivada, dá f. Uma primitiva de 2t é t².",
+      "tag": "Primitiva",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc15",
+      "front": "O que diz o **teorema fundamental do cálculo**?",
+      "back": "A integral de a até b é a primitiva em b **menos** a primitiva em a.",
+      "tag": "Teorema",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc16",
+      "front": "Quanto vale a integral de $t^2$, de 0 a 3?",
+      "back": "**9**. A primitiva é $\\frac{t^3}{3}$, e 27 ÷ 3 − 0 = 9.",
+      "tag": "Teorema",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc17",
+      "front": "Qual é uma primitiva de $e^{−2t}$?",
+      "back": "$−\\frac{e^{−2t}}{2}$. Derive para conferir: o −2 desce e cancela o −1/2.",
+      "tag": "Primitiva",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc18",
+      "front": "Por que a constante da primitiva não importa na integral definida?",
+      "back": "Porque ela aparece nas duas pontas e **some** na subtração.",
+      "tag": "Teorema",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc19",
+      "front": "No PID, que conta faz a ação **I**?",
+      "back": "A **integral** do erro: a área acumulada desde o começo, vezes o ganho.",
+      "tag": "PID",
+      "week": 2
+    },
+    {
+      "id": "mat-m2-fc20",
+      "front": "No PID, que conta faz a ação **D**?",
+      "back": "A **derivada** do erro: a inclinação dele agora, vezes o ganho.",
+      "tag": "PID",
+      "week": 2
+    }
+  ]
+}

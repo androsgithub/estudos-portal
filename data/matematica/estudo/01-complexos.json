@@ -1,0 +1,418 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: O plano complexo",
+      "detail": "Ver um número complexo como um ponto e fazer contas andando no plano."
+    },
+    {
+      "title": "Semana 2: Tamanho e ângulo",
+      "detail": "Achar o módulo e o ângulo de um complexo, e fazer o caminho de volta."
+    },
+    {
+      "title": "Semana 3: Raízes no plano",
+      "detail": "Achar raízes reais e complexas e ler o que o lugar delas diz."
+    }
+  ],
+  "topics": [
+    {
+      "icon": "map-pin",
+      "title": "Um ponto no plano",
+      "text": "Um **número complexo** tem duas partes. Em $3 + 2j$, o 3 é a parte **real**: anda para o lado. O 2 é a parte **imaginária**: anda para cima. O $j$ é o número que, ao quadrado, dá −1. Em matemática, ele se chama $i$.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Três para o lado, dois para cima",
+          "text": "$3 + 2j$ é um ponto só. O número 3 sozinho fica no eixo de lado, e $2j$, no eixo de pé."
+        },
+        {
+          "title": "Somar é andar",
+          "text": "$(3 + j) + (1 + 2j) = 4 + 3j$. Do primeiro ponto, ande mais 1 para o lado e 2 para cima."
+        },
+        {
+          "title": "O espelho",
+          "text": "O **conjugado** de $3 + 2j$ é $3 − 2j$: mesmo lado, altura trocada. Os dois somados dão 6, sem $j$."
+        },
+        {
+          "title": "A raiz que faltava",
+          "text": "Na reta, nenhum número ao quadrado dá −9. No plano há dois: $3j$ e $−3j$."
+        }
+      ]
+    },
+    {
+      "icon": "rotate-ccw",
+      "title": "Vezes j, de novo e de novo",
+      "text": "Para multiplicar, abra os parênteses como na álgebra e troque $j^2$ por −1. Antes de decorar qualquer regra, faça **à mão**: marque um ponto, multiplique por $j$, marque de novo. Repita e olhe o desenho.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Quatro vezes seguidas",
+          "text": "Comece em 2 e multiplique por $j$: 2, $2j$, −2, $−2j$ e 2 outra vez. Siga as setas com o dedo."
+        },
+        {
+          "title": "Um ponto fora do eixo",
+          "text": "$(3 + j) · j = 3j + j^2 = −1 + 3j$. O 3, que era lado, virou altura."
+        },
+        {
+          "title": "Vezes −1",
+          "text": "$2 + j$ vira $−2 − j$. É o mesmo que multiplicar por $j$ duas vezes, porque $j · j = −1$."
+        },
+        {
+          "title": "Vezes 2",
+          "text": "$1 + j$ vira $2 + 2j$. O ponto continua na mesma direção, só que duas vezes mais longe."
+        }
+      ]
+    },
+    {
+      "icon": "compass",
+      "title": "Módulo e ângulo",
+      "text": "O mesmo ponto tem outro endereço: a distância até o centro, o **módulo**, e a direção, o **ângulo**. O módulo sai de Pitágoras: $r = √(a^2 + b^2)$. O ângulo sai da tangente, olhando de que lado o ponto está.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O endereço de 1 + j",
+          "text": "1 para o lado e 1 para cima: é metade de um quadrado. O módulo é √2, uns 1,41, e o ângulo é 45°."
+        },
+        {
+          "title": "O caminho de volta",
+          "text": "Módulo 2 e ângulo 60°. O lado é $2 · cos 60° = 1$, e a altura, $2 · sen 60°$, uns 1,73."
+        },
+        {
+          "title": "Olhe de que lado está",
+          "text": "$−3 + 4j$ tem módulo 5. A conta do arco tangente dá −53°, mas o ponto está no alto, à esquerda: 127°."
+        },
+        {
+          "title": "Cada conta no seu formato",
+          "text": "Para somar, use lado e altura. Para multiplicar e dividir, use módulo e ângulo."
+        }
+      ]
+    },
+    {
+      "icon": "orbit",
+      "title": "A fórmula de Euler",
+      "text": "$e^{jθ} = cos θ + j · sen θ$ é o ponto do círculo de raio 1 que girou θ **radianos**. Todo complexo vira tamanho e giro: $z = r · e^{jθ}$. Se o ângulo cresce com o tempo, em $e^{jωt}$, o ponto gira sem parar.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Um passo sempre de lado",
+          "text": "A derivada de $e^{jt}$ é $j · e^{jt}$. A velocidade sai sempre de lado para o braço, e quem anda assim dá voltas."
+        },
+        {
+          "title": "Meia volta",
+          "text": "Em $e^{jπ}$, o ponto gira π radianos, que são 180°. Sai de 1 e para em −1."
+        },
+        {
+          "title": "Dois giros seguidos",
+          "text": "Módulo 2 e ângulo 30°, vezes módulo 1,5 e ângulo 45°. O resultado tem módulo 3 e ângulo 75°."
+        },
+        {
+          "title": "As duas sombras",
+          "text": "O ponto $e^{jωt}$ gira. A sombra dele no eixo de lado é um cosseno no tempo. No eixo de pé, um seno."
+        }
+      ]
+    },
+    {
+      "icon": "square-radical",
+      "title": "Raízes de segundo grau",
+      "text": "**Raiz** é o valor que zera o polinômio. Em $ax^2 + bx + c$, olhe $Δ = b^2 − 4ac$. **Positivo**: duas raízes reais. **Zero**: uma raiz repetida. **Negativo**: a raiz quadrada de Δ traz um $j$, e as raízes saem da reta.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Duas na reta",
+          "text": "$x^2 + 5x + 4$ tem Δ = 9 e raízes −1 e −4. A curva cruza o eixo nesses dois pontos."
+        },
+        {
+          "title": "Uma repetida",
+          "text": "$x^2 + 4x + 4$ tem Δ = 0. A raiz −2 conta duas vezes, e a curva só encosta no eixo."
+        },
+        {
+          "title": "Fora da reta",
+          "text": "$x^2 + 2x + 5$ tem Δ = −16 e raízes $−1 ± 2j$. A curva não toca o eixo. As raízes estão no plano."
+        },
+        {
+          "title": "Das raízes ao polinômio",
+          "text": "Multiplique $(x + 1 − 2j)$ por $(x + 1 + 2j)$ e veja o que acontece com os $j$. Sai $x^2 + 2x + 5$."
+        }
+      ]
+    },
+    {
+      "icon": "map",
+      "title": "O que o lugar da raiz diz",
+      "text": "Em Controle, cada raiz $σ + jω$ vira um movimento no tempo, $e^{σt}$ que gira com ω. **À esquerda** do eixo de pé, ele some. **À direita**, cresce. Se a raiz tem altura ω, ele **oscila** nesse ritmo.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "À esquerda, some",
+          "text": "A raiz −1 dá $e^{−t}$, que cai para zero. A raiz −3 dá $e^{−3t}$, que cai mais depressa."
+        },
+        {
+          "title": "À direita, cresce",
+          "text": "A raiz 0,5 dá $e^{0,5t}$. Passados 4 s, o valor já é mais de 7 vezes o do começo."
+        },
+        {
+          "title": "Com altura, oscila",
+          "text": "As raízes $−0,5 ± 3j$ dão uma onda de 3 rad/s que encolhe com $e^{−0,5t}$."
+        },
+        {
+          "title": "Em cima do eixo",
+          "text": "As raízes $±2j$ não somem nem crescem. A onda balança para sempre, a cada 3,14 s."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Números complexos e transformações de plano",
+        "by": "UNIVESP",
+        "youtube": "lGU1qgkOpCU",
+        "length": "18:56",
+        "why": "Os complexos como movimento no plano. Ele usa a forma polar, da próxima semana: siga só os desenhos.",
+        "week": 1
+      },
+      {
+        "title": "Forma trigonométrica ou polar",
+        "by": "Equaciona Com Paulo Pereira",
+        "youtube": "txFdo3x3vGs",
+        "length": "15:17",
+        "why": "Do ponto para módulo e ângulo, com contas no quadro. Pause e faça cada uma antes dele.",
+        "week": 2
+      },
+      {
+        "title": "$e^{iπ}$ em 3,14 minutos",
+        "by": "3Blue1Brown, em inglês",
+        "youtube": "v0YEaeIClKY",
+        "length": "4:08",
+        "captions": true,
+        "why": "Por que $e^{iπ}$ gira meia volta. Pense em posição e velocidade enquanto assiste.",
+        "week": 2
+      },
+      {
+        "title": "Polinômios: raízes complexas",
+        "by": "Equaciona Com Paulo Pereira",
+        "youtube": "pvEXTNnfDKo",
+        "length": "12:54",
+        "why": "As raízes em pares. Antes do vídeo, escreva o seu palpite sobre o porquê.",
+        "week": 3
+      }
+    ],
+    "books": [
+      {
+        "title": "Fórmula de Euler com intuição",
+        "by": "BetterExplained, em inglês",
+        "url": "https://betterexplained.com/articles/intuitive-understanding-of-eulers-formula/",
+        "open": "Ler o artigo",
+        "why": "O expoente com $i$ visto como um empurrão de lado. Leia depois do vídeo do 3Blue1Brown.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Precalculus 2e",
+        "by": "OpenStax, em inglês",
+        "url": "https://openstax.org/details/books/precalculus-2e",
+        "open": "Abrir o livro",
+        "why": "Os números complexos estão na seção 3.1, e a forma polar, na 8.5. Tem exercícios com resposta.",
+        "kind": "livro"
+      }
+    ]
+  },
+  "sources": {
+    "mat-m1-q01": [
+      "txFdo3x3vGs@0:25"
+    ],
+    "mat-m1-q02": [
+      "lGU1qgkOpCU@4:17"
+    ],
+    "mat-m1-q03": [
+      "lGU1qgkOpCU@8:25",
+      "pvEXTNnfDKo@4:08"
+    ],
+    "mat-m1-q04": [
+      "lGU1qgkOpCU@2:25"
+    ],
+    "mat-m1-q05": [
+      "pvEXTNnfDKo@1:29"
+    ],
+    "mat-m1-q06": [
+      "txFdo3x3vGs@0:25",
+      "pvEXTNnfDKo@1:29"
+    ],
+    "mat-m1-q07": [
+      "lGU1qgkOpCU@1:28",
+      "txFdo3x3vGs@2:31"
+    ],
+    "mat-m1-q08": [
+      "pvEXTNnfDKo@3:35",
+      "pvEXTNnfDKo@4:08"
+    ],
+    "mat-m1-q09": [
+      "txFdo3x3vGs@10:33",
+      "txFdo3x3vGs@13:05"
+    ],
+    "mat-m1-q10": [
+      "txFdo3x3vGs@2:00",
+      "txFdo3x3vGs@2:31"
+    ],
+    "mat-m1-q11": [
+      "lGU1qgkOpCU@6:57",
+      "lGU1qgkOpCU@9:38"
+    ],
+    "mat-m1-q12": [
+      "v0YEaeIClKY@2:33",
+      "v0YEaeIClKY@3:00"
+    ],
+    "mat-m1-q13": [
+      "lGU1qgkOpCU@6:04",
+      "lGU1qgkOpCU@6:57"
+    ],
+    "mat-m1-q14": [
+      "lGU1qgkOpCU@6:57"
+    ],
+    "mat-m1-q15": [
+      "txFdo3x3vGs@13:38"
+    ],
+    "mat-m1-q16": [
+      "v0YEaeIClKY@3:00"
+    ],
+    "mat-m1-q17": [],
+    "mat-m1-q18": [],
+    "mat-m1-q19": [
+      "pvEXTNnfDKo@1:59"
+    ],
+    "mat-m1-q20": [
+      "pvEXTNnfDKo@0:32",
+      "pvEXTNnfDKo@1:00"
+    ],
+    "mat-m1-q21": [
+      "v0YEaeIClKY@1:31",
+      "v0YEaeIClKY@2:03"
+    ],
+    "mat-m1-q22": [
+      "v0YEaeIClKY@1:31",
+      "v0YEaeIClKY@2:33"
+    ],
+    "mat-m1-q23": [
+      "v0YEaeIClKY@3:00"
+    ],
+    "mat-m1-q24": [
+      "v0YEaeIClKY@0:28",
+      "v0YEaeIClKY@2:33"
+    ],
+    "mat-m1-fc01": [
+      "pvEXTNnfDKo@4:08",
+      "lGU1qgkOpCU@14:44"
+    ],
+    "mat-m1-fc02": [],
+    "mat-m1-fc03": [
+      "txFdo3x3vGs@0:25"
+    ],
+    "mat-m1-fc04": [
+      "lGU1qgkOpCU@4:17"
+    ],
+    "mat-m1-fc05": [
+      "lGU1qgkOpCU@4:17"
+    ],
+    "mat-m1-fc06": [
+      "pvEXTNnfDKo@1:29"
+    ],
+    "mat-m1-fc07": [
+      "pvEXTNnfDKo@3:35"
+    ],
+    "mat-m1-fc08": [
+      "pvEXTNnfDKo@4:08"
+    ],
+    "mat-m1-fc09": [
+      "pvEXTNnfDKo@4:08"
+    ],
+    "mat-m1-fc10": [
+      "pvEXTNnfDKo@4:08"
+    ],
+    "mat-m1-fc11": [
+      "txFdo3x3vGs@0:25",
+      "txFdo3x3vGs@5:03"
+    ],
+    "mat-m1-fc12": [
+      "txFdo3x3vGs@5:03"
+    ],
+    "mat-m1-fc13": [
+      "txFdo3x3vGs@12:36",
+      "txFdo3x3vGs@13:05"
+    ],
+    "mat-m1-fc14": [
+      "lGU1qgkOpCU@8:25"
+    ],
+    "mat-m1-fc15": [
+      "txFdo3x3vGs@2:00",
+      "txFdo3x3vGs@2:31"
+    ],
+    "mat-m1-fc16": [
+      "lGU1qgkOpCU@6:57"
+    ],
+    "mat-m1-fc17": [
+      "lGU1qgkOpCU@11:25"
+    ],
+    "mat-m1-fc18": [
+      "v0YEaeIClKY@3:00",
+      "lGU1qgkOpCU@1:56"
+    ],
+    "mat-m1-fc19": [
+      "v0YEaeIClKY@3:00"
+    ],
+    "mat-m1-fc20": [
+      "v0YEaeIClKY@2:33"
+    ],
+    "mat-m1-fc21": [],
+    "mat-m1-fc22": [],
+    "mat-m1-fc23": [],
+    "mat-m1-fc24": [],
+    "mat-m1-fc25": [],
+    "mat-m1-fc26": [
+      "pvEXTNnfDKo@0:32"
+    ],
+    "mat-m1-fc27": [
+      "v0YEaeIClKY@1:31"
+    ],
+    "mat-m1-fc28": [
+      "v0YEaeIClKY@0:28"
+    ],
+    "mat-m1-fc29": [
+      "v0YEaeIClKY@3:00"
+    ],
+    "mat-m1-fc30": [
+      "v0YEaeIClKY@3:00"
+    ]
+  },
+  "extras": {
+    "mat-m1-q03": "Os vídeos abrem os parênteses e trocam o quadrado por −1. A conta com estes números é complemento.",
+    "mat-m1-q04": "O vídeo diz que multiplicar por −1 gira 180°. Comparar com o conjugado é complemento.",
+    "mat-m1-q05": "O vídeo explica o conjugado. A soma é complemento.",
+    "mat-m1-q06": "Os vídeos mostram o ponto no plano e o conjugado. A comparação de tamanhos é complemento.",
+    "mat-m1-q07": "Os vídeos trocam as coordenadas por seno e cosseno. O ponto de 270° é complemento.",
+    "mat-m1-q08": "O vídeo faz o mesmo tipo de produto com um polinômio. O código em Python é complemento.",
+    "mat-m1-q09": "O vídeo resolve −1 + i com o mesmo cuidado de olhar o quadrante. O ponto desta questão é complemento.",
+    "mat-m1-q10": "O vídeo dá as duas fórmulas. A conta com estes números é complemento.",
+    "mat-m1-q13": "O vídeo multiplica por 2i e mostra a regra. Descobrir o número a partir dos pontos é complemento.",
+    "mat-m1-q14": "O vídeo dá a regra do produto. A onda que passa por um sistema é complemento.",
+    "mat-m1-q15": "O vídeo acha 135° para esse número. O código e a conversão são complemento.",
+    "mat-m1-q16": "O vídeo mostra a meia volta no círculo de raio 1. A comparação entre as duas frases é complemento.",
+    "mat-m1-q19": "O vídeo diz que um polinômio de segundo grau tem duas raízes. A leitura do gráfico é complemento.",
+    "mat-m1-q21": "O vídeo mostra o movimento que encolhe e o que gira. Ler isso no plano das raízes é complemento.",
+    "mat-m1-q22": "O vídeo mostra encolher e girar em separado. Juntar os dois numa curva é complemento.",
+    "mat-m1-q23": "O vídeo mostra o giro a 1 radiano por segundo. A conta com 4 é complemento.",
+    "mat-m1-q24": "O vídeo mostra o movimento que cresce e o que gira. A conta das raízes e a ideia de sistema instável são complemento.",
+    "mat-m1-fc05": "O vídeo dá a regra da subtração. A conta é complemento.",
+    "mat-m1-fc06": "O vídeo troca o sinal. O reflexo no plano é complemento.",
+    "mat-m1-fc07": "O vídeo faz o mesmo tipo de produto com um polinômio. A leitura como distância é complemento.",
+    "mat-m1-fc08": "O vídeo dá o quadrado. A terceira potência é complemento.",
+    "mat-m1-fc10": "O vídeo dá o quadrado de i. As raízes de −16 são complemento.",
+    "mat-m1-fc12": "O vídeo dá a fórmula. A conta é complemento.",
+    "mat-m1-fc13": "O vídeo acha o ângulo pelo seno e pelo cosseno e confere o quadrante. O arco tangente é complemento.",
+    "mat-m1-fc17": "O vídeo diz que os ângulos se subtraem. A divisão dos módulos é complemento.",
+    "mat-m1-fc19": "O vídeo mostra que o ponto gira tantos radianos quanto o expoente. O caso de um quarto de volta é complemento.",
+    "mat-m1-fc20": "O vídeo gira a 1 radiano por segundo. O caso geral, com ω, é complemento.",
+    "mat-m1-fc27": "O vídeo mostra o movimento de um expoente negativo. O plano das raízes é complemento.",
+    "mat-m1-fc28": "O vídeo mostra o movimento de um expoente positivo. O plano das raízes é complemento.",
+    "mat-m1-fc29": "O vídeo mostra o giro. A leitura no plano das raízes é complemento.",
+    "mat-m1-fc30": "O vídeo mostra o giro sem crescer nem encolher. As raízes são complemento."
+  }
+}

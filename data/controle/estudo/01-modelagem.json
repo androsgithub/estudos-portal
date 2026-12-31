@@ -1,0 +1,442 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: o laço de controle e as equações",
+      "detail": "Escreva a equação de uma massa com mola e a de um circuito RC"
+    },
+    {
+      "title": "Semana 2: o motor elétrico",
+      "detail": "Escreva as duas equações de um motor e ligue uma à outra"
+    },
+    {
+      "title": "Semana 3: Laplace e a função de transferência",
+      "detail": "Troque uma equação diferencial por uma fração e volte para o tempo"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "workflow",
+      "title": "O laço de controle",
+      "text": "**Controlar** é medir, comparar e corrigir, sem parar. O **sensor** mede a saída. A diferença para a **referência** é o **erro**. O **controlador** olha o erro e age na **planta**. Um **distúrbio** atrapalha sem avisar.",
+      "week": 1,
+      "from": "1@3:36",
+      "examples": [
+        {
+          "title": "Injeção eletrônica",
+          "text": "A sonda mede o oxigênio que sai do motor. A central compara e corrige o combustível.",
+          "from": "1@2:08"
+        },
+        {
+          "title": "Aberta ou fechada",
+          "text": "A torradeira conta o tempo e não vê o pão. O forno mede a temperatura e corrige."
+        },
+        {
+          "title": "O erro ao longo do tempo",
+          "text": "O erro é a distância até a referência em cada instante. Ele encolhe conforme a sala esquenta.",
+          "from": "1@4:05"
+        },
+        {
+          "title": "A subida na estrada",
+          "text": "O mesmo acelerador numa subida perde velocidade. Quem mede percebe e compensa."
+        }
+      ]
+    },
+    {
+      "icon": "git-compare-arrows",
+      "title": "Da física à equação",
+      "text": "As leis da física contam como a planta reage. Forças somadas dão a **aceleração**, $ẍ$. Correntes somadas em um nó dão zero. O ponto em cima, $ẋ$, quer dizer \"quanto muda por segundo\", e por isso a equação é **diferencial**.",
+      "week": 1,
+      "from": "2@0:37",
+      "examples": [
+        {
+          "title": "As forças na massa",
+          "text": "Solte a massa no papel e desenhe só as setas que agem nela. A soma dá $mẍ$.",
+          "from": "2@5:08"
+        },
+        {
+          "title": "Quem olha o quê",
+          "text": "A mola reage a quanto você esticou. O amortecedor reage à pressa.",
+          "from": "2@5:38"
+        },
+        {
+          "title": "Enchendo o capacitor",
+          "text": "A corrente passa pelo resistor e enche o capacitor, cada vez mais devagar.",
+          "from": "2@13:43"
+        },
+        {
+          "title": "Duas coisas, uma equação",
+          "text": "Amortecedor com mola e resistor com capacitor obedecem à mesma forma de equação."
+        }
+      ]
+    },
+    {
+      "icon": "zap",
+      "title": "O motor de corrente contínua",
+      "text": "Corrente dentro do campo de um ímã vira **torque**, a força de girar. E a bobina girando gera uma tensão contra a da fonte: a **força contra-eletromotriz**. A mesma constante, $K$, liga os dois lados.",
+      "week": 2,
+      "from": "3@6:31",
+      "examples": [
+        {
+          "title": "Um par de forças",
+          "text": "De um lado a força sobe, do outro desce. Juntas, elas fazem a espira girar.",
+          "from": "3@8:00"
+        },
+        {
+          "title": "Corrente vira torque",
+          "text": "O dobro da corrente dá o dobro do torque. O número da frente é a constante do motor.",
+          "from": "3@8:56"
+        },
+        {
+          "title": "Girar gera tensão",
+          "text": "Gire o eixo com a mão, sem bateria nenhuma, e uma luzinha acende."
+        },
+        {
+          "title": "Duas equações, um motor",
+          "text": "A malha elétrica e o eixo se conversam: a corrente vai, a tensão contrária volta.",
+          "from": "3@13:17"
+        }
+      ]
+    },
+    {
+      "icon": "trending-down",
+      "title": "Lembrete: derivada e exponencial",
+      "text": "A **derivada** é a inclinação da curva: quanto ela muda por segundo. A exponencial $e^{−at}$ cai sempre na mesma proporção. Quem está enferrujado passa antes pelo módulo Cálculo Essencial, de Matemática.",
+      "week": 3,
+      "from": "4@1:42",
+      "examples": [
+        {
+          "title": "Derivada é inclinação",
+          "text": "Subindo, a derivada é positiva. No topo, é zero. Descendo, é negativa."
+        },
+        {
+          "title": "Sobra sempre a mesma parte",
+          "text": "Em $e^{−t}$, a cada segundo sobra uns 37% do que havia antes."
+        },
+        {
+          "title": "O expoente desce",
+          "text": "A derivada de $e^{−2t}$ é $−2e^{−2t}$. O sinal desce junto: a curva cai."
+        },
+        {
+          "title": "Pressa no expoente",
+          "text": "$e^{−4t}$ cai quatro vezes mais rápido do que $e^{−t}$."
+        }
+      ]
+    },
+    {
+      "icon": "square-function",
+      "title": "Laplace e a função de transferência",
+      "text": "A **transformada de Laplace** troca o tempo $t$ por uma variável $s$, e cada derivada vira uma multiplicação por $s$. A equação passa a ser álgebra. A saída dividida pela entrada é a **função de transferência**, $G(s)$.",
+      "week": 3,
+      "from": "4@2:09",
+      "examples": [
+        {
+          "title": "Ir e voltar",
+          "text": "Pelo tempo o caminho é difícil. Por $s$ são três passos fáceis.",
+          "from": "4@2:33"
+        },
+        {
+          "title": "Derivada vira s",
+          "text": "Duas derivadas, $s^2$. Uma derivada, $s$. Nenhuma, só o número.",
+          "from": "4@5:47"
+        },
+        {
+          "title": "Entrada, bloco, saída",
+          "text": "A força entra, $G(s)$ multiplica, e sai a posição.",
+          "from": "4@8:00"
+        },
+        {
+          "title": "Quebrar a fração",
+          "text": "Uma fração difícil vira três fáceis, e cada uma está na tabela.",
+          "from": "4@8:50"
+        },
+        {
+          "title": "Três exponenciais somadas",
+          "text": "A resposta é a soma das três curvas. Ela começa em zero, como a massa.",
+          "from": "4@10:14"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Everything You Need to Know About Control Theory",
+        "by": "MATLAB",
+        "youtube": "lBC1nEq0_nk",
+        "length": "16:08",
+        "captions": true,
+        "why": "Em inglês, uma visão geral da área. Anote onde aparecem referência, erro, planta e distúrbio.",
+        "week": 1
+      },
+      {
+        "title": "Modelagem massa-mola-amortecedor",
+        "by": "Destrinchando na Elétrica",
+        "youtube": "4MRGQz6tIY4",
+        "length": "10:05",
+        "why": "O mesmo sistema da aula 2, com outro professor. Desenhe as forças antes dele.",
+        "week": 1
+      },
+      {
+        "title": "Modelo de motor CC",
+        "by": "Richard Stephan",
+        "youtube": "CvkUJEUcFyA",
+        "length": "15:14",
+        "why": "Outra explicação do motor da aula 3. Compare as letras dele com as suas.",
+        "week": 2
+      }
+    ],
+    "books": [
+      {
+        "title": "Massas e molas",
+        "by": "PhET, Universidade do Colorado",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/masses-and-springs",
+        "why": "Simulação para mexer na massa, na mola e no amortecimento e ver o que muda.",
+        "open": "Abrir a simulação",
+        "week": 1
+      },
+      {
+        "title": "Kit de circuitos: corrente contínua",
+        "by": "PhET, Universidade do Colorado",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc",
+        "why": "Monte uma volta com bateria e resistores e meça as tensões. É a lei das malhas, a mesma da armadura.",
+        "open": "Abrir a simulação",
+        "week": 2
+      },
+      {
+        "title": "Transformada de Laplace",
+        "by": "UFRGS",
+        "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/main.html",
+        "why": "Livro aberto, em português. Use para ver a tabela e mais exemplos de frações parciais.",
+        "kind": "livro",
+        "open": "Abrir o livro",
+        "week": 3
+      },
+      {
+        "title": "Feedback Systems",
+        "by": "Karl Åström e Richard Murray",
+        "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+        "why": "Livro em inglês, para quem quiser ir além da aula em modelagem e função de transferência.",
+        "kind": "livro",
+        "open": "Abrir a página do livro",
+        "week": 3
+      }
+    ]
+  },
+  "sources": {
+    "ctl-m1-q01": [
+      "1@3:36",
+      "1@4:05"
+    ],
+    "ctl-m1-q02": [
+      "2@11:55"
+    ],
+    "ctl-m1-q03": [
+      "1@4:05"
+    ],
+    "ctl-m1-q04": [
+      "2@5:38",
+      "2@5:52"
+    ],
+    "ctl-m1-q05": [
+      "2@13:43",
+      "2@14:11"
+    ],
+    "ctl-m1-q06": [
+      "2@6:21",
+      "2@14:31"
+    ],
+    "ctl-m1-q07": [
+      "2@5:38",
+      "2@5:52"
+    ],
+    "ctl-m1-q08": [
+      "1@2:08",
+      "1@4:05"
+    ],
+    "ctl-m1-fc01": [
+      "1@3:36"
+    ],
+    "ctl-m1-fc02": [
+      "1@4:05"
+    ],
+    "ctl-m1-fc03": [
+      "1@4:05"
+    ],
+    "ctl-m1-fc04": [
+      "2@0:37"
+    ],
+    "ctl-m1-fc05": [
+      "2@6:21"
+    ],
+    "ctl-m1-fc06": [
+      "2@5:52"
+    ],
+    "ctl-m1-fc07": [
+      "2@5:38"
+    ],
+    "ctl-m1-fc08": [
+      "2@11:55",
+      "2@12:25"
+    ],
+    "ctl-m1-fc09": [
+      "2@13:43",
+      "2@14:11"
+    ],
+    "ctl-m1-fc10": [
+      "2@6:21",
+      "2@14:31"
+    ],
+    "ctl-m1-q09": [
+      "3@9:20",
+      "3@11:58"
+    ],
+    "ctl-m1-q10": [
+      "3@6:31",
+      "3@9:20"
+    ],
+    "ctl-m1-q11": [
+      "3@11:58",
+      "3@13:39"
+    ],
+    "ctl-m1-q12": [
+      "3@9:20",
+      "3@11:58"
+    ],
+    "ctl-m1-q13": [
+      "3@11:58",
+      "3@13:17"
+    ],
+    "ctl-m1-q14": [
+      "3@8:56",
+      "3@13:39"
+    ],
+    "ctl-m1-q15": [
+      "3@13:17",
+      "2@4:15"
+    ],
+    "ctl-m1-q16": [
+      "3@10:25",
+      "3@10:43"
+    ],
+    "ctl-m1-fc11": [
+      "3@8:56"
+    ],
+    "ctl-m1-fc12": [
+      "3@9:20"
+    ],
+    "ctl-m1-fc13": [
+      "3@2:32",
+      "3@4:48"
+    ],
+    "ctl-m1-fc14": [
+      "3@4:48",
+      "3@5:34"
+    ],
+    "ctl-m1-fc15": [
+      "3@8:56",
+      "3@9:55"
+    ],
+    "ctl-m1-fc16": [
+      "3@8:30"
+    ],
+    "ctl-m1-fc17": [
+      "3@11:58"
+    ],
+    "ctl-m1-fc18": [
+      "3@13:39"
+    ],
+    "ctl-m1-fc19": [],
+    "ctl-m1-fc20": [
+      "3@8:56"
+    ],
+    "ctl-m1-q17": [],
+    "ctl-m1-q18": [
+      "4@16:01",
+      "4@16:29"
+    ],
+    "ctl-m1-q19": [
+      "4@8:50",
+      "4@9:17"
+    ],
+    "ctl-m1-q20": [
+      "4@7:10",
+      "4@10:14"
+    ],
+    "ctl-m1-q21": [
+      "4@15:31",
+      "4@16:01"
+    ],
+    "ctl-m1-q22": [
+      "4@16:53",
+      "4@8:00"
+    ],
+    "ctl-m1-q23": [
+      "2@14:11",
+      "4@15:04"
+    ],
+    "ctl-m1-q24": [
+      "4@9:17",
+      "4@10:14"
+    ],
+    "ctl-m1-fc21": [],
+    "ctl-m1-fc22": [],
+    "ctl-m1-fc23": [
+      "4@5:47",
+      "4@16:53"
+    ],
+    "ctl-m1-fc24": [
+      "4@7:10"
+    ],
+    "ctl-m1-fc25": [
+      "4@2:09",
+      "4@2:33"
+    ],
+    "ctl-m1-fc26": [
+      "4@15:04",
+      "4@16:01"
+    ],
+    "ctl-m1-fc27": [
+      "4@7:34",
+      "4@8:00"
+    ],
+    "ctl-m1-fc28": [
+      "4@4:51",
+      "4@6:42"
+    ],
+    "ctl-m1-fc29": [
+      "4@8:24",
+      "4@12:56"
+    ],
+    "ctl-m1-fc30": [
+      "4@8:50"
+    ]
+  },
+  "extras": {
+    "ctl-m1-q01": "O piloto automático é um exemplo criado. A aula usa a injeção eletrônica.",
+    "ctl-m1-q02": "A conta com estes números é complemento.",
+    "ctl-m1-q03": "A aula mostra a malha fechada na injeção eletrônica. Estes aparelhos são exemplos criados.",
+    "ctl-m1-q04": "A conta com estes números é complemento.",
+    "ctl-m1-q05": "A aula chega à equação do circuito. A regra dos 63% e a conta são complemento.",
+    "ctl-m1-q07": "A aula mostra a massa indo para a direita. O caso da volta é complemento.",
+    "ctl-m1-q08": "A comparação com o Kubernetes é complemento.",
+    "ctl-m1-fc02": "A conta com a sala é complemento.",
+    "ctl-m1-fc03": "A aula define a malha fechada. A comparação com a aberta é complemento.",
+    "ctl-m1-fc04": "Na aula, o distúrbio aparece no desenho da malha. A explicação e os exemplos são complemento.",
+    "ctl-m1-fc07": "A conta é complemento.",
+    "ctl-m1-q09": "A conta com estes números é complemento.",
+    "ctl-m1-q11": "A aula dá as duas equações. O caso da mão no eixo é complemento.",
+    "ctl-m1-q12": "O caso do robô é complemento.",
+    "ctl-m1-q13": "O gráfico é uma simulação criada com as equações da aula.",
+    "ctl-m1-q14": "A conta com estes números é complemento.",
+    "ctl-m1-q15": "A comparação peça a peça é complemento.",
+    "ctl-m1-fc20": "A conta é complemento.",
+    "ctl-m1-q18": "A conta com estes números é complemento.",
+    "ctl-m1-q19": "A conta com estes números é complemento.",
+    "ctl-m1-q20": "A leitura dos 37% é complemento.",
+    "ctl-m1-q22": "A troca da massa e da força é complemento.",
+    "ctl-m1-q23": "A aula chega à equação do RC. A função de transferência dele é complemento.",
+    "ctl-m1-q24": "O teste em t = 0 é complemento.",
+    "ctl-m1-fc30": "O truque da soma e do produto é complemento."
+  }
+}

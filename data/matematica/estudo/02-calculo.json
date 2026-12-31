@@ -1,0 +1,274 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: derivada",
+      "detail": "Derive sem perder o sinal e confira olhando o gráfico"
+    },
+    {
+      "title": "Semana 2: integral",
+      "detail": "Troque a soma de barras pela área certa e ligue isso ao PID"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "trending-up",
+      "title": "Derivada, o ritmo",
+      "text": "A **derivada** diz com que ritmo uma coisa muda. No gráfico, é a inclinação. O sinal conta a história: positivo sobe, negativo desce, zero está parado. Antes de fazer a conta, diga que sinal você espera.",
+      "week": 1,
+      "from": "oAzEQLUUmp4@4:14",
+      "examples": [
+        {
+          "title": "Sobe, para, desce",
+          "text": "O sinal da derivada acompanha a curva: mais, zero, menos.",
+          "from": "oAzEQLUUmp4@4:14"
+        },
+        {
+          "title": "O café esfria",
+          "text": "A temperatura é positiva e cai. O ritmo é negativo e vai para zero."
+        },
+        {
+          "title": "Alturas diferentes, mesmo ritmo",
+          "text": "Somar uma constante sobe a curva inteira e não muda a inclinação.",
+          "from": "y2u9Ma7Hat4@0:21"
+        },
+        {
+          "title": "A curva e o ritmo dela",
+          "text": "A curva é t². O ritmo é 2t: a cada segundo, ela sobe mais depressa.",
+          "from": "oAzEQLUUmp4@8:30"
+        }
+      ]
+    },
+    {
+      "icon": "square-function",
+      "title": "Regras e exponencial",
+      "text": "Três regras cobrem quase tudo aqui. Em **tⁿ**, o expoente desce e perde 1. Numa soma, derive cada parcela. Em função dentro de função, a **regra da cadeia**: a derivada de fora vezes a de dentro.",
+      "week": 1,
+      "from": "y2u9Ma7Hat4@0:51",
+      "examples": [
+        {
+          "title": "O expoente desce",
+          "text": "O 3 vem para a frente, e o expoente vira 2.",
+          "from": "y2u9Ma7Hat4@0:51"
+        },
+        {
+          "title": "Uma parcela por vez",
+          "text": "Cada parcela tem a sua derivada. A constante some.",
+          "from": "y2u9Ma7Hat4@1:21"
+        },
+        {
+          "title": "De fora vezes de dentro",
+          "text": "Duas engrenagens: o giro final é um ritmo vezes o outro."
+        },
+        {
+          "title": "O menos desce junto",
+          "text": "O −3 do expoente vira parte do número da frente, com o sinal."
+        }
+      ]
+    },
+    {
+      "icon": "chart-area",
+      "title": "Integral, o acúmulo",
+      "text": "A **integral** soma um ritmo ao longo do tempo. No gráfico, é a área entre a curva e o eixo. Somar barras dá um valor aproximado. Para o valor certo, use uma **primitiva**: a função que, derivada, volta à original.",
+      "week": 2,
+      "from": "pJpUMUJlLpk@7:55",
+      "examples": [
+        {
+          "title": "Torneira e balde",
+          "text": "A área embaixo da vazão é a água que já caiu no balde.",
+          "from": "pJpUMUJlLpk@7:55"
+        },
+        {
+          "title": "Três barras e a área",
+          "text": "De 0 a 3, as barras somam 6. A área do triângulo é 9.",
+          "from": "pJpUMUJlLpk@2:23"
+        },
+        {
+          "title": "Ida e volta",
+          "text": "Derivar leva de t² a 2t. Achar a primitiva faz o caminho de volta.",
+          "from": "pJpUMUJlLpk@10:10"
+        },
+        {
+          "title": "Área e inclinação do erro",
+          "text": "No PID, o I usa a área do erro que já passou, e o D, a inclinação de agora."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Derivada: definição e exemplos simples",
+        "by": "UNIVESP",
+        "youtube": "oAzEQLUUmp4",
+        "length": "22:02",
+        "why": "Veja até 5:10, para lembrar da reta tangente. A exponencial está em 12:29.",
+        "week": 1
+      },
+      {
+        "title": "Regras de derivação, parte 2",
+        "by": "UNIVESP",
+        "youtube": "y2u9Ma7Hat4",
+        "length": "22:41",
+        "why": "A lista das regras está em 14:21. Pause e diga cada uma antes dela.",
+        "week": 1
+      },
+      {
+        "title": "Integral definida e teorema fundamental",
+        "by": "UNIVESP",
+        "youtube": "pJpUMUJlLpk",
+        "length": "21:37",
+        "why": "As barras vão até 7:55, e o teorema começa em 8:27.",
+        "week": 2
+      }
+    ],
+    "books": [
+      {
+        "title": "Gráfico de Cálculo",
+        "by": "PhET, Universidade do Colorado",
+        "url": "https://phet.colorado.edu/pt_BR/simulations/calculus-grapher",
+        "why": "Desenhe uma curva com o mouse e veja a derivada e a integral dela na hora.",
+        "week": 1,
+        "kind": "documentação",
+        "open": "Abrir o simulador"
+      },
+      {
+        "title": "Cálculo",
+        "by": "UFRGS",
+        "url": "https://www.ufrgs.br/reamat/Calculo/index.html",
+        "why": "Livro aberto, em português, para rever uma regra que faltou.",
+        "week": 1,
+        "kind": "livro",
+        "open": "Abrir o livro"
+      },
+      {
+        "title": "Calculus Volume 1",
+        "by": "OpenStax, em inglês",
+        "url": "https://openstax.org/details/books/calculus-volume-1",
+        "why": "Livro aberto, com muitos exercícios. A parte de integrais fecha a revisão.",
+        "week": 2,
+        "kind": "livro",
+        "open": "Abrir o livro"
+      }
+    ]
+  },
+  "sources": {
+    "mat-m2-q01": [
+      "oAzEQLUUmp4@4:14"
+    ],
+    "mat-m2-q02": [
+      "y2u9Ma7Hat4@0:51",
+      "y2u9Ma7Hat4@1:21"
+    ],
+    "mat-m2-q03": [],
+    "mat-m2-q04": [
+      "oAzEQLUUmp4@1:49"
+    ],
+    "mat-m2-q05": [],
+    "mat-m2-q06": [
+      "oAzEQLUUmp4@1:49"
+    ],
+    "mat-m2-q07": [],
+    "mat-m2-q08": [
+      "oAzEQLUUmp4@0:52",
+      "oAzEQLUUmp4@1:49"
+    ],
+    "mat-m2-q09": [
+      "pJpUMUJlLpk@7:55",
+      "pJpUMUJlLpk@2:23"
+    ],
+    "mat-m2-q10": [
+      "pJpUMUJlLpk@1:54",
+      "pJpUMUJlLpk@4:20"
+    ],
+    "mat-m2-q11": [
+      "pJpUMUJlLpk@8:52",
+      "pJpUMUJlLpk@13:07"
+    ],
+    "mat-m2-q12": [
+      "pJpUMUJlLpk@15:42",
+      "pJpUMUJlLpk@18:46"
+    ],
+    "mat-m2-q13": [
+      "pJpUMUJlLpk@15:42",
+      "pJpUMUJlLpk@17:16"
+    ],
+    "mat-m2-q14": [
+      "pJpUMUJlLpk@7:55"
+    ],
+    "mat-m2-q15": [],
+    "mat-m2-q16": [],
+    "mat-m2-fc01": [
+      "oAzEQLUUmp4@4:14"
+    ],
+    "mat-m2-fc02": [
+      "oAzEQLUUmp4@1:49"
+    ],
+    "mat-m2-fc03": [
+      "y2u9Ma7Hat4@0:51",
+      "oAzEQLUUmp4@9:57"
+    ],
+    "mat-m2-fc04": [
+      "y2u9Ma7Hat4@0:21"
+    ],
+    "mat-m2-fc05": [
+      "y2u9Ma7Hat4@0:51",
+      "y2u9Ma7Hat4@1:21"
+    ],
+    "mat-m2-fc06": [
+      "oAzEQLUUmp4@13:56",
+      "y2u9Ma7Hat4@2:19"
+    ],
+    "mat-m2-fc07": [],
+    "mat-m2-fc08": [],
+    "mat-m2-fc09": [],
+    "mat-m2-fc10": [],
+    "mat-m2-fc11": [
+      "pJpUMUJlLpk@7:55",
+      "pJpUMUJlLpk@15:42"
+    ],
+    "mat-m2-fc12": [
+      "pJpUMUJlLpk@4:20",
+      "pJpUMUJlLpk@4:53"
+    ],
+    "mat-m2-fc13": [
+      "pJpUMUJlLpk@2:23"
+    ],
+    "mat-m2-fc14": [
+      "pJpUMUJlLpk@10:10"
+    ],
+    "mat-m2-fc15": [
+      "pJpUMUJlLpk@8:52",
+      "pJpUMUJlLpk@13:07"
+    ],
+    "mat-m2-fc16": [
+      "pJpUMUJlLpk@11:39",
+      "pJpUMUJlLpk@12:06"
+    ],
+    "mat-m2-fc17": [],
+    "mat-m2-fc18": [
+      "pJpUMUJlLpk@9:42",
+      "pJpUMUJlLpk@10:10"
+    ],
+    "mat-m2-fc19": [],
+    "mat-m2-fc20": []
+  },
+  "extras": {
+    "mat-m2-q01": "O vídeo mostra a inclinação da tangente como ritmo. A leitura do gráfico é complemento.",
+    "mat-m2-q02": "O vídeo lista as regras. A conta com esta função é complemento.",
+    "mat-m2-q04": "O vídeo mostra um ritmo negativo, o do volume que diminui. O caso da exponencial é complemento.",
+    "mat-m2-q06": "O vídeo mostra um ritmo negativo com a vazão. Os outros casos são complemento.",
+    "mat-m2-q08": "O vídeo faz a conta com outro vazamento. Os números são complemento.",
+    "mat-m2-q09": "O vídeo define a integral pela área. A conta da torneira é complemento.",
+    "mat-m2-q10": "O vídeo mostra a diferença entre barras e área. As contas são complemento.",
+    "mat-m2-q11": "O vídeo dá a regra e outro exemplo. Esta conta é complemento.",
+    "mat-m2-q12": "O vídeo mostra que a área abaixo do eixo conta com menos. O caso do carrinho é complemento.",
+    "mat-m2-q13": "O vídeo mostra uma integral que dá zero com área que não é zero. O caso do carro é complemento.",
+    "mat-m2-q14": "O vídeo define a integral pela área. A ligação com o PID é complemento.",
+    "mat-m2-fc02": "O vídeo mostra o ritmo negativo de um volume que diminui. O resto é complemento.",
+    "mat-m2-fc05": "O vídeo dá as regras. A conta é complemento.",
+    "mat-m2-fc13": "O vídeo mostra que a soma de barras é uma aproximação. As contas são complemento.",
+    "mat-m2-fc14": "O vídeo define a primitiva. O exemplo é complemento.",
+    "mat-m2-fc16": "O vídeo faz a mesma conta de 0 a 4."
+  }
+}

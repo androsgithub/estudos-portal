@@ -1,0 +1,493 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: primeira ordem",
+      "detail": "Desenhe como algo esfria ou cresce antes de calcular"
+    },
+    {
+      "title": "Semana 2: segunda ordem",
+      "detail": "Diga se a resposta oscila olhando só para as raízes"
+    },
+    {
+      "title": "Semana 3: transformada de Laplace",
+      "detail": "Troque uma equação diferencial por uma conta de álgebra"
+    },
+    {
+      "title": "Semana 4: de volta para o tempo",
+      "detail": "Separe a fração e escreva a resposta como função do tempo"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "hourglass",
+      "title": "Primeira ordem",
+      "text": "Em `ẋ = −ax`, o ritmo depende do próprio valor: longe do fim, muda depressa; perto, devagar. A solução é $x(0)e^{−at}$. A **constante de tempo**, 1/a, diz a pressa. A **condição inicial** diz de onde a curva sai.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Uma equação, muitas curvas",
+          "text": "Todas obedecem à mesma regra. Muda só a altura em que cada uma começa.",
+          "from": "NYjjdaXrv5Q@9:35"
+        },
+        {
+          "title": "Um ponto escolhe a curva",
+          "text": "Diga onde x está em t = 0, e sobra uma curva só.",
+          "from": "NYjjdaXrv5Q@16:20"
+        },
+        {
+          "title": "Sobram 37%",
+          "text": "A cada constante de tempo, fica 37% do que havia."
+        },
+        {
+          "title": "Dois ritmos",
+          "text": "Em `ẋ = −ax`, o a maior encurta a espera. O começo é o mesmo."
+        }
+      ]
+    },
+    {
+      "icon": "activity",
+      "title": "Raízes e oscilação",
+      "text": "Troque cada derivada por uma potência de r: sai a **equação característica**. Raiz real dá uma exponencial. Raiz com j dá uma onda. Parte real negativa some com o tempo; positiva, cresce. O j está em Números complexos.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Da derivada à potência",
+          "text": "A segunda derivada vira r², a primeira vira r, e a função vira 1.",
+          "from": "IpLN2DndDRs@4:07"
+        },
+        {
+          "title": "Raízes −1 e −4",
+          "text": "Duas raízes reais. A curva volta para zero sem cruzar.",
+          "from": "IpLN2DndDRs@5:02"
+        },
+        {
+          "title": "Raízes −0,5 ± 3j",
+          "text": "Duas raízes com j. A curva cruza o zero muitas vezes.",
+          "from": "IpLN2DndDRs@10:28"
+        },
+        {
+          "title": "Raízes ± 4j",
+          "text": "A parte real é zero. A onda, um cosseno, segue sempre do mesmo tamanho.",
+          "from": "IpLN2DndDRs@13:25"
+        }
+      ]
+    },
+    {
+      "icon": "sigma",
+      "title": "Transformada de Laplace",
+      "text": "Ela troca uma função do tempo por uma função de s. A soma continua soma, e a **derivada** vira multiplicar por s, menos o valor inicial. A equação diferencial passa a ser álgebra. Quase sempre basta a **tabela**.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O desvio pela álgebra",
+          "text": "O caminho direto passa por derivadas. O desvio passa só por contas.",
+          "from": "4fjvxdYBfYs@2:47"
+        },
+        {
+          "title": "Uma tabela pronta",
+          "text": "Alguém já fez as integrais. Você procura a linha certa.",
+          "from": "4fjvxdYBfYs@9:04"
+        },
+        {
+          "title": "A área embaixo da curva",
+          "text": "Para f = 1, a transformada em s é esta área. Com s maior, ela encolhe.",
+          "from": "j0wJBEZdwLs@12:09"
+        },
+        {
+          "title": "Um polo, uma exponencial",
+          "text": "O lugar do polo diz o expoente. Em −2, a curva some. Em +0,5, cresce.",
+          "from": "j0wJBEZdwLs@25:46"
+        }
+      ]
+    },
+    {
+      "icon": "split",
+      "title": "Frações parciais",
+      "text": "A tabela só tem frações simples. **Frações parciais** quebram a grande em uma para cada fator do denominador. Cada pedaço volta como uma exponencial, e a resposta é a soma delas. No fim, confira com t = 0.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Uma fração vira duas",
+          "text": "O denominador tem dois fatores. Cada um fica com a sua fração.",
+          "from": "SE0AJnuCZ3w@7:17"
+        },
+        {
+          "title": "Cobrir e substituir",
+          "text": "Cubra um fator, ponha o s que o zera, e o número aparece.",
+          "from": "SE0AJnuCZ3w@10:15"
+        },
+        {
+          "title": "Pedaços que se somam",
+          "text": "Cada fração volta como uma curva. A resposta é a soma delas.",
+          "from": "SE0AJnuCZ3w@12:07"
+        },
+        {
+          "title": "Conferir as pontas",
+          "text": "Em t = 0, tem de dar o valor inicial. No fim, o valor em que tudo para."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Introdução às equações diferenciais ordinárias",
+        "by": "UNIVESP",
+        "youtube": "NYjjdaXrv5Q",
+        "length": "21:45",
+        "why": "O crescimento de uma população, a partir de 7:46, é a mesma conta do café, com o sinal trocado."
+      },
+      {
+        "week": 1,
+        "title": "Equações diferenciais, um guia de turista",
+        "by": "3Blue1Brown, em inglês",
+        "youtube": "p_di4Zn4wz4",
+        "length": "27:16",
+        "captions": true,
+        "why": "Veja a equação como uma regra de movimento. Em 23:05, ele resolve com um laço em Python."
+      },
+      {
+        "week": 2,
+        "title": "Equações diferenciais ordinárias de 2ª ordem",
+        "by": "UNIVESP",
+        "youtube": "IpLN2DndDRs",
+        "length": "16:55",
+        "why": "Os três casos de raízes, com um exemplo para cada. Pause em 6:24 e termine a conta sozinho."
+      },
+      {
+        "week": 3,
+        "title": "Transformada de Laplace",
+        "by": "UNIVESP",
+        "youtube": "4fjvxdYBfYs",
+        "length": "24:22",
+        "why": "A definição, a tabela e, a partir de 17:47, uma equação resolvida do começo ao fim."
+      },
+      {
+        "week": 3,
+        "title": "O que é a transformada de Laplace?",
+        "by": "3Blue1Brown, em inglês",
+        "youtube": "j0wJBEZdwLs",
+        "length": "34:41",
+        "captions": true,
+        "why": "Por que os polos mostram as exponenciais escondidas numa função. Bom para depois da tabela."
+      },
+      {
+        "week": 4,
+        "title": "Transformada inversa por frações parciais",
+        "by": "Matemateca",
+        "youtube": "SE0AJnuCZ3w",
+        "length": "26:29",
+        "why": "Três casos: fatores simples, em 2:22, fator repetido, em 13:27, e fator que não se separa, em 19:35."
+      }
+    ],
+    "books": [
+      {
+        "week": 2,
+        "title": "Differential Equations",
+        "by": "MIT OpenCourseWare, em inglês",
+        "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+        "open": "Abrir o curso",
+        "why": "Curso inteiro, com exercícios resolvidos. Use a parte de segunda ordem para treinar mais."
+      },
+      {
+        "week": 3,
+        "kind": "livro",
+        "title": "Transformada de Laplace",
+        "by": "UFRGS",
+        "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/main.html",
+        "open": "Ler o livro",
+        "why": "Livro aberto, em português, com tabela e exercícios."
+      },
+      {
+        "week": 3,
+        "kind": "artigo",
+        "title": "The Laplace Transform",
+        "by": "Erik Cheever, em inglês",
+        "url": "https://lpsa.swarthmore.edu/LaplaceXform/FwdLaplace/LaplaceXform.html",
+        "open": "Ler a página",
+        "why": "Cada linha da tabela deduzida, com gráfico."
+      },
+      {
+        "week": 4,
+        "kind": "documentação",
+        "title": "SymPy: integrais e transformadas",
+        "by": "Documentação oficial, em inglês",
+        "url": "https://docs.sympy.org/latest/modules/integrals/integrals.html",
+        "open": "Abrir a documentação",
+        "why": "Para conferir as contas do papel com `laplace_transform` e `inverse_laplace_transform`."
+      }
+    ]
+  },
+  "sources": {
+    "mat-m3-q01": [
+      "NYjjdaXrv5Q@8:43",
+      "NYjjdaXrv5Q@9:07"
+    ],
+    "mat-m3-q02": [],
+    "mat-m3-q03": [],
+    "mat-m3-q04": [],
+    "mat-m3-q05": [
+      "NYjjdaXrv5Q@1:40",
+      "NYjjdaXrv5Q@12:02",
+      "NYjjdaXrv5Q@12:27"
+    ],
+    "mat-m3-q06": [
+      "NYjjdaXrv5Q@9:35",
+      "NYjjdaXrv5Q@16:20"
+    ],
+    "mat-m3-q07": [
+      "NYjjdaXrv5Q@9:07"
+    ],
+    "mat-m3-q08": [
+      "p_di4Zn4wz4@23:05",
+      "p_di4Zn4wz4@25:00"
+    ],
+    "mat-m3-fc01": [
+      "NYjjdaXrv5Q@1:14"
+    ],
+    "mat-m3-fc02": [
+      "NYjjdaXrv5Q@12:02",
+      "NYjjdaXrv5Q@12:27"
+    ],
+    "mat-m3-fc03": [
+      "p_di4Zn4wz4@2:51"
+    ],
+    "mat-m3-fc04": [
+      "NYjjdaXrv5Q@9:07"
+    ],
+    "mat-m3-fc05": [],
+    "mat-m3-fc06": [],
+    "mat-m3-fc07": [],
+    "mat-m3-fc08": [
+      "NYjjdaXrv5Q@9:35",
+      "NYjjdaXrv5Q@16:20"
+    ],
+    "mat-m3-fc09": [
+      "NYjjdaXrv5Q@8:16"
+    ],
+    "mat-m3-fc10": [
+      "p_di4Zn4wz4@23:05"
+    ],
+    "mat-m3-q09": [
+      "IpLN2DndDRs@3:37",
+      "IpLN2DndDRs@5:27"
+    ],
+    "mat-m3-q10": [
+      "IpLN2DndDRs@10:28"
+    ],
+    "mat-m3-q11": [
+      "IpLN2DndDRs@11:57",
+      "IpLN2DndDRs@12:56"
+    ],
+    "mat-m3-q12": [
+      "IpLN2DndDRs@4:34",
+      "IpLN2DndDRs@10:28"
+    ],
+    "mat-m3-q13": [
+      "IpLN2DndDRs@13:25",
+      "IpLN2DndDRs@15:17"
+    ],
+    "mat-m3-q14": [
+      "IpLN2DndDRs@6:55",
+      "IpLN2DndDRs@7:27"
+    ],
+    "mat-m3-q15": [
+      "IpLN2DndDRs@5:02"
+    ],
+    "mat-m3-q16": [
+      "IpLN2DndDRs@8:27"
+    ],
+    "mat-m3-fc11": [
+      "IpLN2DndDRs@3:37",
+      "IpLN2DndDRs@4:07"
+    ],
+    "mat-m3-fc12": [
+      "IpLN2DndDRs@4:07"
+    ],
+    "mat-m3-fc13": [
+      "IpLN2DndDRs@1:39"
+    ],
+    "mat-m3-fc14": [
+      "IpLN2DndDRs@5:02",
+      "IpLN2DndDRs@5:27"
+    ],
+    "mat-m3-fc15": [
+      "IpLN2DndDRs@8:27",
+      "IpLN2DndDRs@8:57"
+    ],
+    "mat-m3-fc16": [
+      "IpLN2DndDRs@10:28"
+    ],
+    "mat-m3-fc17": [
+      "IpLN2DndDRs@11:57",
+      "IpLN2DndDRs@12:56"
+    ],
+    "mat-m3-fc18": [
+      "j0wJBEZdwLs@1:56",
+      "j0wJBEZdwLs@5:09"
+    ],
+    "mat-m3-fc19": [
+      "IpLN2DndDRs@11:27"
+    ],
+    "mat-m3-fc20": [
+      "IpLN2DndDRs@0:12",
+      "IpLN2DndDRs@0:46"
+    ],
+    "mat-m3-q17": [
+      "4fjvxdYBfYs@9:33",
+      "4fjvxdYBfYs@14:27"
+    ],
+    "mat-m3-q18": [
+      "4fjvxdYBfYs@13:26",
+      "4fjvxdYBfYs@12:32"
+    ],
+    "mat-m3-q19": [
+      "4fjvxdYBfYs@14:55",
+      "4fjvxdYBfYs@18:42"
+    ],
+    "mat-m3-q20": [
+      "4fjvxdYBfYs@15:22"
+    ],
+    "mat-m3-q21": [
+      "4fjvxdYBfYs@14:27",
+      "4fjvxdYBfYs@8:07"
+    ],
+    "mat-m3-q22": [
+      "4fjvxdYBfYs@15:22"
+    ],
+    "mat-m3-q23": [
+      "4fjvxdYBfYs@7:39",
+      "4fjvxdYBfYs@8:07",
+      "j0wJBEZdwLs@12:09"
+    ],
+    "mat-m3-q24": [
+      "4fjvxdYBfYs@2:47",
+      "4fjvxdYBfYs@4:14",
+      "4fjvxdYBfYs@14:55"
+    ],
+    "mat-m3-fc21": [
+      "4fjvxdYBfYs@4:14"
+    ],
+    "mat-m3-fc22": [
+      "4fjvxdYBfYs@7:39",
+      "4fjvxdYBfYs@8:07"
+    ],
+    "mat-m3-fc23": [
+      "4fjvxdYBfYs@9:33",
+      "j0wJBEZdwLs@25:46"
+    ],
+    "mat-m3-fc24": [
+      "4fjvxdYBfYs@9:33"
+    ],
+    "mat-m3-fc25": [
+      "4fjvxdYBfYs@10:03"
+    ],
+    "mat-m3-fc26": [
+      "4fjvxdYBfYs@14:55"
+    ],
+    "mat-m3-fc27": [
+      "4fjvxdYBfYs@15:22"
+    ],
+    "mat-m3-fc28": [
+      "4fjvxdYBfYs@14:27",
+      "j0wJBEZdwLs@26:44"
+    ],
+    "mat-m3-fc29": [
+      "j0wJBEZdwLs@6:57",
+      "j0wJBEZdwLs@25:46"
+    ],
+    "mat-m3-fc30": [
+      "4fjvxdYBfYs@2:47",
+      "4fjvxdYBfYs@19:40"
+    ],
+    "mat-m3-q25": [
+      "SE0AJnuCZ3w@9:46",
+      "SE0AJnuCZ3w@10:15"
+    ],
+    "mat-m3-q26": [
+      "4fjvxdYBfYs@20:38",
+      "4fjvxdYBfYs@21:38"
+    ],
+    "mat-m3-q27": [],
+    "mat-m3-q28": [
+      "SE0AJnuCZ3w@11:13",
+      "SE0AJnuCZ3w@11:39"
+    ],
+    "mat-m3-q29": [
+      "SE0AJnuCZ3w@13:51",
+      "SE0AJnuCZ3w@14:21"
+    ],
+    "mat-m3-q30": [
+      "4fjvxdYBfYs@12:59"
+    ],
+    "mat-m3-q31": [],
+    "mat-m3-q32": [
+      "SE0AJnuCZ3w@10:15",
+      "SE0AJnuCZ3w@12:07"
+    ],
+    "mat-m3-fc31": [
+      "SE0AJnuCZ3w@5:01"
+    ],
+    "mat-m3-fc32": [
+      "SE0AJnuCZ3w@6:52",
+      "SE0AJnuCZ3w@7:17"
+    ],
+    "mat-m3-fc33": [
+      "SE0AJnuCZ3w@10:15"
+    ],
+    "mat-m3-fc34": [
+      "SE0AJnuCZ3w@10:15"
+    ],
+    "mat-m3-fc35": [
+      "SE0AJnuCZ3w@13:51",
+      "SE0AJnuCZ3w@14:21"
+    ],
+    "mat-m3-fc36": [
+      "SE0AJnuCZ3w@21:12",
+      "SE0AJnuCZ3w@25:23"
+    ],
+    "mat-m3-fc37": [
+      "4fjvxdYBfYs@11:34",
+      "4fjvxdYBfYs@12:02"
+    ],
+    "mat-m3-fc38": [],
+    "mat-m3-fc39": [],
+    "mat-m3-fc40": [
+      "SE0AJnuCZ3w@18:54"
+    ]
+  },
+  "extras": {
+    "mat-m3-q01": "O vídeo mostra a família de exponenciais. Estes números são complemento.",
+    "mat-m3-q07": "O vídeo resolve a equação. O polo e a instabilidade vêm do módulo Estabilidade, de Controle.",
+    "mat-m3-q08": "O vídeo usa o mesmo método num pêndulo. Estes números são complemento.",
+    "mat-m3-fc04": "O vídeo resolve com K positivo. O sinal de menos é complemento.",
+    "mat-m3-q09": "O vídeo resolve com 5 e 6. Este é o exemplo do módulo.",
+    "mat-m3-q10": "A conta é um exemplo criado.",
+    "mat-m3-q11": "O gráfico é um exemplo criado.",
+    "mat-m3-q12": "As quatro contas são exemplos criados.",
+    "mat-m3-q13": "O vídeo faz a mesma conta com 16 e 10.",
+    "mat-m3-q14": "O vídeo faz as contas com outros números.",
+    "mat-m3-q15": "O vídeo mostra o caso das raízes reais. O ζ vem do módulo de Controle.",
+    "mat-m3-q16": "A porta é um exemplo criado. O amortecedor vem do módulo Modelagem, de Controle.",
+    "mat-m3-fc12": "A conta é um exemplo criado.",
+    "mat-m3-fc18": "O vídeo está em inglês, com legenda.",
+    "mat-m3-fc20": "A leitura \"ninguém empurra\" é complemento.",
+    "mat-m3-q17": "A conta é um exemplo criado.",
+    "mat-m3-q18": "O vídeo faz o caso 1/(s − 4).",
+    "mat-m3-q19": "O vídeo resolve ẏ + y = 2. Estes números são complemento.",
+    "mat-m3-q20": "Os números são complemento.",
+    "mat-m3-q21": "O caso do produto é complemento.",
+    "mat-m3-q22": "O vídeo dá a regra da segunda derivada. A função de transferência vem do módulo Modelagem, de Controle.",
+    "mat-m3-fc25": "O vídeo mostra a tabela, sem ler as fórmulas em voz alta.",
+    "mat-m3-fc29": "O vídeo está em inglês, com legenda.",
+    "mat-m3-q25": "O vídeo faz a mesma técnica com outra fração.",
+    "mat-m3-q28": "A conferência em t = 0 é complemento.",
+    "mat-m3-q29": "O vídeo faz o caso do s². A volta para o tempo é complemento.",
+    "mat-m3-q30": "Completar o quadrado e as raízes complexas são complemento.",
+    "mat-m3-q32": "Os números são complemento.",
+    "mat-m3-fc33": "O vídeo usa outros fatores.",
+    "mat-m3-fc34": "A conta é um exemplo criado."
+  }
+}

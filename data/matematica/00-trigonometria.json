@@ -1,0 +1,2641 @@
+{
+  "title": "Trigonometria",
+  "questions": [
+    {
+      "id": "mat-m0-q01",
+      "code": "MAT-001",
+      "category": "Conceitual",
+      "concept": "Ângulo",
+      "interleaving": false,
+      "question": "Um ponteiro aponta para a direita e gira 270° contra o relógio. Para onde ele aponta agora?",
+      "options": [
+        "Para cima",
+        "Para a esquerda",
+        "Para baixo",
+        "Para a direita"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada 90° é um quarto de volta: cima, esquerda, baixo. São três quartos, e ele para **embaixo**. Quem gira a favor do relógio chega em cima: o sentido positivo é o contrário.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q02",
+      "code": "MAT-002",
+      "category": "Conceitual",
+      "concept": "Seno e cosseno",
+      "interleaving": false,
+      "question": "Um ponto anda num círculo de raio 1 e girou um ângulo θ. O que é o **cosseno** de θ?",
+      "options": [
+        "O quanto o ponto está para cima do centro.",
+        "O quanto o ponto está para o lado do centro.",
+        "O quanto o ponto já andou pela borda.",
+        "O quanto o ponto está longe do centro."
+      ],
+      "answerIndex": 1,
+      "explanation": "O cosseno é a medida **para o lado**. Para cima é o seno. A distância até o centro é sempre 1, em qualquer ângulo, e o caminho pela borda é o próprio ângulo em radianos.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q03",
+      "code": "MAT-003",
+      "category": "Aplicacao",
+      "concept": "Ler no círculo",
+      "interleaving": false,
+      "question": "Quanto valem o cosseno e o seno do ângulo deste ponto?",
+      "visual": {
+        "type": "plot",
+        "x": [
+          -1.25,
+          1.25
+        ],
+        "y": [
+          -1.25,
+          1.25
+        ],
+        "xTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "yTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "equal": true,
+        "title": "Círculo de raio 1",
+        "alt": "Círculo de raio 1 com um ponto na borda, acima e à esquerda do centro. O ponto está em menos 0,6 na horizontal e 0,8 na vertical.",
+        "curves": [
+          {
+            "points": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.995,
+                0.105
+              ],
+              [
+                0.978,
+                0.208
+              ],
+              [
+                0.951,
+                0.309
+              ],
+              [
+                0.914,
+                0.407
+              ],
+              [
+                0.866,
+                0.5
+              ],
+              [
+                0.809,
+                0.588
+              ],
+              [
+                0.743,
+                0.669
+              ],
+              [
+                0.669,
+                0.743
+              ],
+              [
+                0.588,
+                0.809
+              ],
+              [
+                0.5,
+                0.866
+              ],
+              [
+                0.407,
+                0.914
+              ],
+              [
+                0.309,
+                0.951
+              ],
+              [
+                0.208,
+                0.978
+              ],
+              [
+                0.105,
+                0.995
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                -0.105,
+                0.995
+              ],
+              [
+                -0.208,
+                0.978
+              ],
+              [
+                -0.309,
+                0.951
+              ],
+              [
+                -0.407,
+                0.914
+              ],
+              [
+                -0.5,
+                0.866
+              ],
+              [
+                -0.588,
+                0.809
+              ],
+              [
+                -0.669,
+                0.743
+              ],
+              [
+                -0.743,
+                0.669
+              ],
+              [
+                -0.809,
+                0.588
+              ],
+              [
+                -0.866,
+                0.5
+              ],
+              [
+                -0.914,
+                0.407
+              ],
+              [
+                -0.951,
+                0.309
+              ],
+              [
+                -0.978,
+                0.208
+              ],
+              [
+                -0.995,
+                0.105
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                -0.995,
+                -0.105
+              ],
+              [
+                -0.978,
+                -0.208
+              ],
+              [
+                -0.951,
+                -0.309
+              ],
+              [
+                -0.914,
+                -0.407
+              ],
+              [
+                -0.866,
+                -0.5
+              ],
+              [
+                -0.809,
+                -0.588
+              ],
+              [
+                -0.743,
+                -0.669
+              ],
+              [
+                -0.669,
+                -0.743
+              ],
+              [
+                -0.588,
+                -0.809
+              ],
+              [
+                -0.5,
+                -0.866
+              ],
+              [
+                -0.407,
+                -0.914
+              ],
+              [
+                -0.309,
+                -0.951
+              ],
+              [
+                -0.208,
+                -0.978
+              ],
+              [
+                -0.105,
+                -0.995
+              ],
+              [
+                -0.0,
+                -1.0
+              ],
+              [
+                0.105,
+                -0.995
+              ],
+              [
+                0.208,
+                -0.978
+              ],
+              [
+                0.309,
+                -0.951
+              ],
+              [
+                0.407,
+                -0.914
+              ],
+              [
+                0.5,
+                -0.866
+              ],
+              [
+                0.588,
+                -0.809
+              ],
+              [
+                0.669,
+                -0.743
+              ],
+              [
+                0.743,
+                -0.669
+              ],
+              [
+                0.809,
+                -0.588
+              ],
+              [
+                0.866,
+                -0.5
+              ],
+              [
+                0.914,
+                -0.407
+              ],
+              [
+                0.951,
+                -0.309
+              ],
+              [
+                0.978,
+                -0.208
+              ],
+              [
+                0.995,
+                -0.105
+              ],
+              [
+                1.0,
+                -0.0
+              ]
+            ],
+            "tone": 3
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                -0.6,
+                0.8
+              ]
+            ],
+            "tone": 3,
+            "dash": true
+          }
+        ],
+        "marks": [
+          {
+            "x": -0.6,
+            "y": 0.8,
+            "mark": "dot"
+          }
+        ]
+      },
+      "options": [
+        "cos = 0,8 e sen = −0,6",
+        "cos = 0,6 e sen = 0,8",
+        "cos = −0,8 e sen = 0,6",
+        "cos = −0,6 e sen = 0,8"
+      ],
+      "answerIndex": 3,
+      "explanation": "O ponto está 0,6 para a **esquerda** e 0,8 para cima. Para a esquerda, o cosseno é negativo: −0,6. O erro comum é trocar a ordem: primeiro o lado, que é o cosseno, depois a altura, que é o seno.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q04",
+      "code": "MAT-004",
+      "category": "Aplicacao",
+      "concept": "Valores só olhando",
+      "interleaving": false,
+      "question": "Sem calculadora: quanto valem cos 180° e sen 180°, nessa ordem?",
+      "options": [
+        "−1 e 0",
+        "0 e −1",
+        "1 e 0",
+        "0 e 1"
+      ],
+      "answerIndex": 0,
+      "explanation": "Meia volta leva o ponto para a ponta **esquerda** do círculo. Ele está 1 para a esquerda, então o cosseno é −1. Não está nem acima nem abaixo do centro, então o seno é 0.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q05",
+      "code": "MAT-005",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Sinais",
+      "interleaving": false,
+      "question": "Marque os ângulos em que o **seno** é negativo:",
+      "options": [
+        "100°",
+        "200°",
+        "310°",
+        "400°"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "O seno é negativo quando o ponto está **abaixo** do centro, entre 180° e 360°. Em 200° e em 310°, ele está embaixo. Em 100°, ainda está no alto. E 400° é uma volta e mais 40°, também no alto.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q06",
+      "code": "MAT-006",
+      "category": "Interleaving",
+      "concept": "Seno e cosseno",
+      "interleaving": true,
+      "scenario": "Um menu abre em círculo em volta do dedo. Pela lei de Fitts, alvos do mesmo tamanho e à mesma distância pedem o mesmo esforço. Por isso todos os botões ficam a 80 px do dedo.",
+      "question": "Onde fica o botão que está a 180°?",
+      "options": [
+        "80 px acima do dedo",
+        "80 px à direita do dedo",
+        "80 px abaixo do dedo",
+        "80 px à esquerda do dedo"
+      ],
+      "answerIndex": 3,
+      "explanation": "O ponto de 180° tem cosseno −1 e seno 0: fica 80 px para a **esquerda**. A altura é $80 · 0 = 0$. A lei de Fitts explica por que o círculo é bom aqui: todos os botões ficam à mesma distância.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q07",
+      "code": "MAT-007",
+      "category": "Aplicacao",
+      "concept": "Roda-gigante",
+      "interleaving": false,
+      "question": "O eixo de uma roda-gigante fica a 12 m do chão, e o braço tem 10 m. A que altura está a cabine em 270°?",
+      "options": [
+        "22 m",
+        "2 m",
+        "12 m",
+        "10 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "Em 270°, a cabine está no ponto mais baixo, e o seno é −1. A altura é $12 + 10 · (−1) = 2$ m. Quem esquece o sinal do seno responde 22 m, que é a altura em 90°.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q08",
+      "code": "MAT-008",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Sinais",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "cos 30° e cos(−30°) têm o mesmo valor.",
+        "second": "No círculo de raio 1, o cosseno nunca passa de 1."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas a II não explica a I. Um ponto a 30° e outro a −30° ficam um em cima e o outro embaixo, os dois à **mesma distância para o lado**. É essa posição que faz os cossenos serem iguais. O limite de 1 vale para qualquer ângulo.",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-q09",
+      "code": "MAT-009",
+      "category": "Conceitual",
+      "concept": "Razão entre lados",
+      "interleaving": false,
+      "question": "Num triângulo com um canto reto, um dos ângulos é 35°. Você dobra todos os lados. O que acontece com o seno de 35°?",
+      "options": [
+        "Dobra, porque a altura do triângulo também dobrou.",
+        "Fica igual, porque os dois lados da conta dobraram.",
+        "Cai à metade, porque a hipotenusa ficou maior.",
+        "Fica 4 vezes maior, porque a área quadruplicou."
+      ],
+      "answerIndex": 1,
+      "explanation": "O seno é a altura **dividida** pela hipotenusa. Se as duas dobram, a divisão dá o mesmo número. Por isso o seno depende só do ângulo, e não do tamanho do triângulo.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q10",
+      "code": "MAT-010",
+      "category": "Aplicacao",
+      "concept": "Razão entre lados",
+      "interleaving": false,
+      "question": "O ângulo é o do canto esquerdo do triângulo. Quanto vale o cosseno dele?",
+      "visual": {
+        "type": "plot",
+        "title": "Triângulo",
+        "alt": "Triângulo com um canto reto. A base vai de 0 a 4 na horizontal, e a altura vai de 0 a 3, no lado direito.",
+        "x": [
+          -0.5,
+          5
+        ],
+        "y": [
+          -0.5,
+          3.5
+        ],
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "equal": true,
+        "curves": [
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "tone": 2
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "tone": 3
+          }
+        ]
+      },
+      "options": [
+        "$\\frac{4}{5}$",
+        "$\\frac{3}{5}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{5}{4}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "A base mede 4 e a altura, 3. Por Pitágoras, a hipotenusa mede $√(16 + 9) = 5$. O cosseno é base sobre hipotenusa: $\\frac{4}{5}$. O $\\frac{3}{5}$ é o seno, e o $\\frac{3}{4}$ nem usa a hipotenusa.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q11",
+      "code": "MAT-011",
+      "category": "Aplicacao",
+      "concept": "Achar um lado",
+      "interleaving": false,
+      "question": "Uma escada de 5 m faz 60° com o chão. A que distância da parede fica o pé dela?",
+      "options": [
+        "10 m",
+        "4,3 m",
+        "3,5 m",
+        "2,5 m"
+      ],
+      "answerIndex": 3,
+      "explanation": "O pé da escada até a parede é a **base** do triângulo, e a escada é a hipotenusa. Então a conta é $5 · cos 60° = 5 · 0,5 = 2,5$ m. Os 4,3 m saem com o seno: são a altura em que a escada toca a parede.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q12",
+      "code": "MAT-012",
+      "category": "Conceitual",
+      "concept": "30°, 45° e 60°",
+      "interleaving": false,
+      "question": "De que desenho sai o valor exato do seno de 45°?",
+      "options": [
+        "De um triângulo de lados iguais, cortado ao meio.",
+        "De um círculo inteiro, cortado no diâmetro.",
+        "De um quadrado, cortado na diagonal.",
+        "De um ângulo de 90°, com o seno dividido por 2."
+      ],
+      "answerIndex": 2,
+      "explanation": "A diagonal corta o canto de 90° do quadrado em dois de 45°. Com lado 1, ela mede √2, e o seno é $\\frac{1}{√2}$, uns 0,71. Dividir o seno de 90° por 2 daria 0,5: metade do ângulo **não** dá metade do seno.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q13",
+      "code": "MAT-013",
+      "category": "Aplicacao",
+      "concept": "Pitágoras no círculo",
+      "interleaving": false,
+      "question": "O ponto está no alto e à **esquerda** do círculo de raio 1. O seno é 0,6. Quanto vale o cosseno?",
+      "options": [
+        "−0,8",
+        "0,8",
+        "−0,4",
+        "0,4"
+      ],
+      "answerIndex": 0,
+      "explanation": "De $sen^2 θ + cos^2 θ = 1$ sai $cos^2 θ = 1 − 0,36 = 0,64$. O cosseno é 0,8 ou −0,8. O ponto está à esquerda, então é **−0,8**. O 0,4 vem de fazer 1 − 0,6 sem os quadrados.",
+      "explanationVisual": {
+        "type": "plot",
+        "x": [
+          -1.25,
+          1.25
+        ],
+        "y": [
+          -1.25,
+          1.25
+        ],
+        "xTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "yTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "equal": true,
+        "title": "Os dois pontos com seno 0,6",
+        "alt": "Círculo de raio 1 cortado por uma linha na altura 0,6. Ela toca o círculo em 0,8 à direita e em 0,8 à esquerda.",
+        "curves": [
+          {
+            "points": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                0.995,
+                0.105
+              ],
+              [
+                0.978,
+                0.208
+              ],
+              [
+                0.951,
+                0.309
+              ],
+              [
+                0.914,
+                0.407
+              ],
+              [
+                0.866,
+                0.5
+              ],
+              [
+                0.809,
+                0.588
+              ],
+              [
+                0.743,
+                0.669
+              ],
+              [
+                0.669,
+                0.743
+              ],
+              [
+                0.588,
+                0.809
+              ],
+              [
+                0.5,
+                0.866
+              ],
+              [
+                0.407,
+                0.914
+              ],
+              [
+                0.309,
+                0.951
+              ],
+              [
+                0.208,
+                0.978
+              ],
+              [
+                0.105,
+                0.995
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                -0.105,
+                0.995
+              ],
+              [
+                -0.208,
+                0.978
+              ],
+              [
+                -0.309,
+                0.951
+              ],
+              [
+                -0.407,
+                0.914
+              ],
+              [
+                -0.5,
+                0.866
+              ],
+              [
+                -0.588,
+                0.809
+              ],
+              [
+                -0.669,
+                0.743
+              ],
+              [
+                -0.743,
+                0.669
+              ],
+              [
+                -0.809,
+                0.588
+              ],
+              [
+                -0.866,
+                0.5
+              ],
+              [
+                -0.914,
+                0.407
+              ],
+              [
+                -0.951,
+                0.309
+              ],
+              [
+                -0.978,
+                0.208
+              ],
+              [
+                -0.995,
+                0.105
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                -0.995,
+                -0.105
+              ],
+              [
+                -0.978,
+                -0.208
+              ],
+              [
+                -0.951,
+                -0.309
+              ],
+              [
+                -0.914,
+                -0.407
+              ],
+              [
+                -0.866,
+                -0.5
+              ],
+              [
+                -0.809,
+                -0.588
+              ],
+              [
+                -0.743,
+                -0.669
+              ],
+              [
+                -0.669,
+                -0.743
+              ],
+              [
+                -0.588,
+                -0.809
+              ],
+              [
+                -0.5,
+                -0.866
+              ],
+              [
+                -0.407,
+                -0.914
+              ],
+              [
+                -0.309,
+                -0.951
+              ],
+              [
+                -0.208,
+                -0.978
+              ],
+              [
+                -0.105,
+                -0.995
+              ],
+              [
+                -0.0,
+                -1.0
+              ],
+              [
+                0.105,
+                -0.995
+              ],
+              [
+                0.208,
+                -0.978
+              ],
+              [
+                0.309,
+                -0.951
+              ],
+              [
+                0.407,
+                -0.914
+              ],
+              [
+                0.5,
+                -0.866
+              ],
+              [
+                0.588,
+                -0.809
+              ],
+              [
+                0.669,
+                -0.743
+              ],
+              [
+                0.743,
+                -0.669
+              ],
+              [
+                0.809,
+                -0.588
+              ],
+              [
+                0.866,
+                -0.5
+              ],
+              [
+                0.914,
+                -0.407
+              ],
+              [
+                0.951,
+                -0.309
+              ],
+              [
+                0.978,
+                -0.208
+              ],
+              [
+                0.995,
+                -0.105
+              ],
+              [
+                1.0,
+                -0.0
+              ]
+            ],
+            "tone": 3
+          },
+          {
+            "points": [
+              [
+                -1.2,
+                0.6
+              ],
+              [
+                1.2,
+                0.6
+              ]
+            ],
+            "tone": 2,
+            "dash": true
+          }
+        ],
+        "marks": [
+          {
+            "x": -0.8,
+            "y": 0.6,
+            "mark": "dot"
+          },
+          {
+            "x": 0.8,
+            "y": 0.6,
+            "mark": "o"
+          }
+        ]
+      },
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q14",
+      "code": "MAT-014",
+      "category": "Aplicacao",
+      "concept": "Semelhança",
+      "interleaving": false,
+      "question": "Uma vara de 1 m, em pé, faz 1,5 m de sombra. Na mesma hora, um poste faz 9 m de sombra. Qual é a altura do poste?",
+      "options": [
+        "8,5 m",
+        "6 m",
+        "13,5 m",
+        "9,5 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "O sol está no mesmo ângulo, então os triângulos têm a mesma forma. A sombra do poste é 6 vezes a da vara, e a altura também: **6 m**. Quem multiplica 9 por 1,5 inverte a conta, e o poste ficaria mais alto que a sombra.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q15",
+      "code": "MAT-015",
+      "category": "Interleaving",
+      "concept": "Achar um lado",
+      "interleaving": true,
+      "question": "Um carrinho pesa 100 N e está numa rampa de 30°. A força que o puxa ladeira abaixo é $100 · sen 30°$. Quanto ela vale, e para onde vai se a rampa ficar quase plana?",
+      "options": [
+        "87 N, e cai para perto de 0",
+        "87 N, e sobe para perto de 100 N",
+        "50 N, e cai para perto de 0",
+        "50 N, e sobe para perto de 100 N"
+      ],
+      "answerIndex": 2,
+      "explanation": "sen 30° = 0,5, então a força é **50 N**. Numa rampa quase plana, o ângulo está perto de 0° e o seno também, e a força some. Isso bate com a vida real: no plano, o carrinho não desce sozinho. Os 87 N saem com o cosseno.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q16",
+      "code": "MAT-016",
+      "category": "Conceitual",
+      "concept": "Pitágoras no círculo",
+      "interleaving": false,
+      "question": "No círculo de raio 1, por que $sen^2 θ + cos^2 θ$ dá sempre 1?",
+      "options": [
+        "Porque são os lados de um triângulo de hipotenusa 1.",
+        "Porque um deles vale 1 sempre que o outro vale 0.",
+        "Porque nenhum dos dois passa de 1 em ângulo nenhum.",
+        "Porque a soma dos dois, sem os quadrados, também dá 1."
+      ],
+      "answerIndex": 0,
+      "explanation": "A altura (seno) e a base (cosseno) formam um triângulo de canto reto, e o raio é a **hipotenusa**. É Pitágoras com hipotenusa 1. Sem os quadrados, a soma muda com o ângulo: em 45°, por exemplo, dá uns 1,41.",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-q17",
+      "code": "MAT-017",
+      "category": "Aplicacao",
+      "concept": "Tangente",
+      "interleaving": false,
+      "question": "Uma rua sobe 2 m a cada 10 m na horizontal. Qual é a tangente do ângulo dela?",
+      "options": [
+        "5",
+        "20",
+        "0,2",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "Tangente é o que **sobe** dividido pelo que **anda** na horizontal: $\\frac{2}{10} = 0,2$. O 5 é a divisão ao contrário. Uma tangente de 5 seria um paredão, de quase 79°.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q18",
+      "code": "MAT-018",
+      "category": "Aplicacao",
+      "concept": "Quadrante",
+      "interleaving": false,
+      "question": "O alvo está à esquerda e abaixo do robô, e ele vira para o lado contrário. Qual é a causa?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "code": ">>> x, y = -1, -1\n>>> math.degrees(math.atan(y / x))\n45.0"
+      },
+      "options": [
+        "A função `atan` só recebe a divisão e perde os sinais.",
+        "A função `atan` devolve o ângulo sempre em radianos.",
+        "A tangente não existe para um alvo nesse lugar.",
+        "O y e o x estão trocados dentro da divisão."
+      ],
+      "answerIndex": 0,
+      "explanation": "$\\frac{−1}{−1}$ dá 1, o mesmo que $\\frac{1}{1}$. A função não tem como saber de que lado o alvo está. O `math.atan2(y, x)` recebe os dois números e dá −135°, o mesmo lugar que 225°. Trocar y com x daria 1 também: não resolve.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q19",
+      "code": "MAT-019",
+      "category": "Interleaving",
+      "concept": "Quadrante",
+      "interleaving": true,
+      "question": "O número complexo $−1 + j$ é o ponto 1 para a esquerda e 1 para cima. Contra o relógio, a partir da direita, qual é o ângulo dele?",
+      "options": [
+        "45°",
+        "−45°",
+        "225°",
+        "135°"
+      ],
+      "answerIndex": 3,
+      "explanation": "O ponto está no alto e à esquerda, entre 90° e 180°. A meio caminho fica **135°**. A conta do arco tangente dá −45°, que aponta para o lado oposto: some 180° ou use `atan2`. Em Complexos, você vai fazer isso o tempo todo.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q20",
+      "code": "MAT-020",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Secante e companhia",
+      "interleaving": false,
+      "question": "Marque o que está certo sobre as três funções menos usadas:",
+      "options": [
+        "A secante é 1 dividido pelo cosseno.",
+        "A cossecante é 1 dividido pelo cosseno.",
+        "A cotangente é o cosseno dividido pelo seno.",
+        "A secante é o ângulo que tem aquele cosseno."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Secante é $\\frac{1}{cos θ}$ e cotangente é $\\frac{cos θ}{sen θ}$. A **cossecante** é $\\frac{1}{sen θ}$: o nome engana. Quem devolve o ângulo é o arco cosseno, que é outra coisa: volta do número para o giro.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q21",
+      "code": "MAT-021",
+      "category": "Conceitual",
+      "concept": "Radiano",
+      "interleaving": false,
+      "question": "O que é um ângulo de 1 radiano?",
+      "options": [
+        "O que cobre exatamente metade de uma volta inteira.",
+        "O que cobre, na borda, um arco do tamanho do raio.",
+        "O que tem o seno igual a 1, no topo do círculo.",
+        "O que vale π graus, um pouco mais que 3 graus."
+      ],
+      "answerIndex": 1,
+      "explanation": "Deite um fio do tamanho do **raio** sobre a borda: o ângulo que ele cobre é 1 radiano, uns 57°. Meia volta tem π radianos, e não 1. E π graus é um ângulo fininho, quase nada.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q22",
+      "code": "MAT-022",
+      "category": "Aplicacao",
+      "concept": "Conversão",
+      "interleaving": false,
+      "question": "Quanto são 150° em radianos?",
+      "options": [
+        "$\\frac{6π}{5}$",
+        "$\\frac{5π}{3}$",
+        "$\\frac{5π}{6}$",
+        "$\\frac{2π}{3}$"
+      ],
+      "answerIndex": 2,
+      "explanation": "180° são π, então $150° = \\frac{150}{180} · π = \\frac{5π}{6}$, uns 2,62. Quem inverte a fração acha $\\frac{6π}{5}$, que é mais que meia volta. Conferir isso é rápido: 150° é menos que 180°, e a resposta tem de ser menor que π.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q23",
+      "code": "MAT-023",
+      "category": "Aplicacao",
+      "concept": "Radiano",
+      "interleaving": false,
+      "question": "Você esperava 1, porque o seno de 90° é 1. O que aconteceu?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "code": ">>> import math\n>>> math.sin(90)\n0.8939966636005579"
+      },
+      "options": [
+        "O Python leu 90 como graus e errou por arredondamento.",
+        "O Python calculou o cosseno de 90 no lugar do seno.",
+        "O Python contou o 90 como voltas inteiras do círculo.",
+        "O Python leu 90 como radianos, umas 14 voltas."
+      ],
+      "answerIndex": 3,
+      "explanation": "As funções do `math` querem **radianos**. 90 radianos são pouco mais de 14 voltas, e o ponto para num lugar qualquer. Use `math.sin(math.radians(90))`. Quando um seno sair estranho, confira a unidade antes de tudo.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q24",
+      "code": "MAT-024",
+      "category": "Interleaving",
+      "concept": "Tangente",
+      "interleaving": true,
+      "question": "A reta tracejada encosta na curva em x = 2. A derivada da curva nesse ponto é a inclinação da reta. Quanto ela vale?",
+      "visual": {
+        "type": "plot",
+        "title": "Curva e reta que encosta nela",
+        "alt": "Uma curva que sobe cada vez mais depressa e uma reta tracejada que encosta nela em x igual a 2 e y igual a 2. A reta passa por 1 no eixo vertical e por 3 em x igual a 4.",
+        "x": [
+          0,
+          4
+        ],
+        "y": [
+          0,
+          4
+        ],
+        "xLabel": "x",
+        "yLabel": "y",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                1.5
+              ],
+              [
+                0.068,
+                1.501
+              ],
+              [
+                0.136,
+                1.502
+              ],
+              [
+                0.203,
+                1.505
+              ],
+              [
+                0.271,
+                1.509
+              ],
+              [
+                0.339,
+                1.514
+              ],
+              [
+                0.407,
+                1.521
+              ],
+              [
+                0.475,
+                1.528
+              ],
+              [
+                0.542,
+                1.537
+              ],
+              [
+                0.61,
+                1.547
+              ],
+              [
+                0.678,
+                1.557
+              ],
+              [
+                0.746,
+                1.57
+              ],
+              [
+                0.814,
+                1.583
+              ],
+              [
+                0.881,
+                1.597
+              ],
+              [
+                0.949,
+                1.613
+              ],
+              [
+                1.017,
+                1.629
+              ],
+              [
+                1.085,
+                1.647
+              ],
+              [
+                1.153,
+                1.666
+              ],
+              [
+                1.22,
+                1.686
+              ],
+              [
+                1.288,
+                1.707
+              ],
+              [
+                1.356,
+                1.73
+              ],
+              [
+                1.424,
+                1.753
+              ],
+              [
+                1.492,
+                1.778
+              ],
+              [
+                1.559,
+                1.804
+              ],
+              [
+                1.627,
+                1.831
+              ],
+              [
+                1.695,
+                1.859
+              ],
+              [
+                1.763,
+                1.888
+              ],
+              [
+                1.831,
+                1.919
+              ],
+              [
+                1.898,
+                1.95
+              ],
+              [
+                1.966,
+                1.983
+              ],
+              [
+                2.034,
+                2.017
+              ],
+              [
+                2.102,
+                2.052
+              ],
+              [
+                2.169,
+                2.088
+              ],
+              [
+                2.237,
+                2.126
+              ],
+              [
+                2.305,
+                2.164
+              ],
+              [
+                2.373,
+                2.204
+              ],
+              [
+                2.441,
+                2.245
+              ],
+              [
+                2.508,
+                2.287
+              ],
+              [
+                2.576,
+                2.33
+              ],
+              [
+                2.644,
+                2.374
+              ],
+              [
+                2.712,
+                2.419
+              ],
+              [
+                2.78,
+                2.466
+              ],
+              [
+                2.847,
+                2.514
+              ],
+              [
+                2.915,
+                2.562
+              ],
+              [
+                2.983,
+                2.612
+              ],
+              [
+                3.051,
+                2.663
+              ],
+              [
+                3.119,
+                2.716
+              ],
+              [
+                3.186,
+                2.769
+              ],
+              [
+                3.254,
+                2.824
+              ],
+              [
+                3.322,
+                2.879
+              ],
+              [
+                3.39,
+                2.936
+              ],
+              [
+                3.458,
+                2.994
+              ],
+              [
+                3.525,
+                3.054
+              ],
+              [
+                3.593,
+                3.114
+              ],
+              [
+                3.661,
+                3.175
+              ],
+              [
+                3.729,
+                3.238
+              ],
+              [
+                3.797,
+                3.302
+              ],
+              [
+                3.864,
+                3.367
+              ],
+              [
+                3.932,
+                3.433
+              ],
+              [
+                4.0,
+                3.5
+              ]
+            ],
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "tone": 3,
+            "dash": true
+          }
+        ],
+        "marks": [
+          {
+            "x": 2,
+            "y": 2,
+            "mark": "dot"
+          }
+        ]
+      },
+      "options": [
+        "0,5",
+        "2",
+        "0,75",
+        "1"
+      ],
+      "answerIndex": 0,
+      "explanation": "A reta passa por (0, 1) e (4, 3): sobe 2 enquanto anda 4, e $\\frac{2}{4} = 0,5$. É a **tangente** do ângulo da reta com a horizontal. O 0,75 vem de dividir 3 por 4, só com o ponto final: assim, a reta teria de sair do zero.",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-q25",
+      "code": "MAT-025",
+      "category": "Aplicacao",
+      "concept": "Amplitude e período",
+      "interleaving": false,
+      "question": "Quais são a amplitude e o período desta onda?",
+      "visual": {
+        "type": "plot",
+        "title": "Nível de um tanque",
+        "alt": "Onda que oscila entre 1 e 5. Começa em 3 e sobe. Os topos ficam em 1 e em 5 segundos, e os fundos, em 3 e em 7 segundos.",
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          0,
+          6
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "nível",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                3.0
+              ],
+              [
+                0.136,
+                3.423
+              ],
+              [
+                0.271,
+                3.826
+              ],
+              [
+                0.407,
+                4.193
+              ],
+              [
+                0.542,
+                4.505
+              ],
+              [
+                0.678,
+                4.75
+              ],
+              [
+                0.814,
+                4.915
+              ],
+              [
+                0.949,
+                4.994
+              ],
+              [
+                1.085,
+                4.982
+              ],
+              [
+                1.22,
+                4.881
+              ],
+              [
+                1.356,
+                4.695
+              ],
+              [
+                1.492,
+                4.433
+              ],
+              [
+                1.627,
+                4.106
+              ],
+              [
+                1.763,
+                3.728
+              ],
+              [
+                1.898,
+                3.318
+              ],
+              [
+                2.034,
+                2.894
+              ],
+              [
+                2.169,
+                2.474
+              ],
+              [
+                2.305,
+                2.078
+              ],
+              [
+                2.441,
+                1.724
+              ],
+              [
+                2.576,
+                1.427
+              ],
+              [
+                2.712,
+                1.201
+              ],
+              [
+                2.847,
+                1.057
+              ],
+              [
+                2.983,
+                1.001
+              ],
+              [
+                3.119,
+                1.035
+              ],
+              [
+                3.254,
+                1.157
+              ],
+              [
+                3.39,
+                1.363
+              ],
+              [
+                3.525,
+                1.643
+              ],
+              [
+                3.661,
+                1.985
+              ],
+              [
+                3.797,
+                2.372
+              ],
+              [
+                3.932,
+                2.787
+              ],
+              [
+                4.068,
+                3.213
+              ],
+              [
+                4.203,
+                3.628
+              ],
+              [
+                4.339,
+                4.015
+              ],
+              [
+                4.475,
+                4.357
+              ],
+              [
+                4.61,
+                4.637
+              ],
+              [
+                4.746,
+                4.843
+              ],
+              [
+                4.881,
+                4.965
+              ],
+              [
+                5.017,
+                4.999
+              ],
+              [
+                5.153,
+                4.943
+              ],
+              [
+                5.288,
+                4.799
+              ],
+              [
+                5.424,
+                4.573
+              ],
+              [
+                5.559,
+                4.276
+              ],
+              [
+                5.695,
+                3.922
+              ],
+              [
+                5.831,
+                3.526
+              ],
+              [
+                5.966,
+                3.106
+              ],
+              [
+                6.102,
+                2.682
+              ],
+              [
+                6.237,
+                2.272
+              ],
+              [
+                6.373,
+                1.894
+              ],
+              [
+                6.508,
+                1.567
+              ],
+              [
+                6.644,
+                1.305
+              ],
+              [
+                6.78,
+                1.119
+              ],
+              [
+                6.915,
+                1.018
+              ],
+              [
+                7.051,
+                1.006
+              ],
+              [
+                7.186,
+                1.085
+              ],
+              [
+                7.322,
+                1.25
+              ],
+              [
+                7.458,
+                1.495
+              ],
+              [
+                7.593,
+                1.807
+              ],
+              [
+                7.729,
+                2.174
+              ],
+              [
+                7.864,
+                2.577
+              ],
+              [
+                8.0,
+                3.0
+              ]
+            ],
+            "tone": 2
+          }
+        ]
+      },
+      "options": [
+        "4 e 4 s",
+        "2 e 4 s",
+        "5 e 4 s",
+        "2 e 2 s"
+      ],
+      "answerIndex": 1,
+      "explanation": "A onda vai de 1 a 5, e o meio dela é 3. Do meio ao topo são **2**. De um topo ao outro, em 1 s e em 5 s, passam **4 s**. O 4 é a distância do fundo ao topo, o dobro da amplitude. O 5 só diz onde o topo está.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q26",
+      "code": "MAT-026",
+      "category": "Aplicacao",
+      "concept": "Omega",
+      "interleaving": false,
+      "question": "Um motor dá uma volta a cada 0,5 s. Qual é o ω dele?",
+      "options": [
+        "2 rad/s",
+        "3,1 rad/s",
+        "0,5 rad/s",
+        "12,6 rad/s"
+      ],
+      "answerIndex": 3,
+      "explanation": "$ω = \\frac{2π}{T} = \\frac{6,28}{0,5}$, uns **12,6 rad/s**. O 2 é a frequência: duas voltas por segundo. Cada volta tem 2π radianos, e por isso ω é sempre 6,28 vezes a frequência.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q27",
+      "code": "MAT-027",
+      "category": "Aplicacao",
+      "concept": "Fase",
+      "interleaving": false,
+      "question": "As duas ondas têm período de 8 s. De quantos graus é o atraso da onda B?",
+      "visual": {
+        "type": "plot",
+        "title": "Duas ondas",
+        "alt": "Duas ondas de mesma altura e mesmo ritmo. A onda A chega ao topo em 2 segundos, e a onda B, tracejada, em 3 segundos.",
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -1.5,
+          1.5
+        ],
+        "xLabel": "tempo (s)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "yTicks": [
+          -1,
+          0,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.136,
+                0.106
+              ],
+              [
+                0.271,
+                0.211
+              ],
+              [
+                0.407,
+                0.314
+              ],
+              [
+                0.542,
+                0.413
+              ],
+              [
+                0.678,
+                0.508
+              ],
+              [
+                0.814,
+                0.596
+              ],
+              [
+                0.949,
+                0.678
+              ],
+              [
+                1.085,
+                0.753
+              ],
+              [
+                1.22,
+                0.818
+              ],
+              [
+                1.356,
+                0.875
+              ],
+              [
+                1.492,
+                0.921
+              ],
+              [
+                1.627,
+                0.957
+              ],
+              [
+                1.763,
+                0.983
+              ],
+              [
+                1.898,
+                0.997
+              ],
+              [
+                2.034,
+                1.0
+              ],
+              [
+                2.169,
+                0.991
+              ],
+              [
+                2.305,
+                0.971
+              ],
+              [
+                2.441,
+                0.941
+              ],
+              [
+                2.576,
+                0.899
+              ],
+              [
+                2.712,
+                0.848
+              ],
+              [
+                2.847,
+                0.787
+              ],
+              [
+                2.983,
+                0.716
+              ],
+              [
+                3.119,
+                0.638
+              ],
+              [
+                3.254,
+                0.553
+              ],
+              [
+                3.39,
+                0.461
+              ],
+              [
+                3.525,
+                0.364
+              ],
+              [
+                3.661,
+                0.263
+              ],
+              [
+                3.797,
+                0.159
+              ],
+              [
+                3.932,
+                0.053
+              ],
+              [
+                4.068,
+                -0.053
+              ],
+              [
+                4.203,
+                -0.159
+              ],
+              [
+                4.339,
+                -0.263
+              ],
+              [
+                4.475,
+                -0.364
+              ],
+              [
+                4.61,
+                -0.461
+              ],
+              [
+                4.746,
+                -0.553
+              ],
+              [
+                4.881,
+                -0.638
+              ],
+              [
+                5.017,
+                -0.716
+              ],
+              [
+                5.153,
+                -0.787
+              ],
+              [
+                5.288,
+                -0.848
+              ],
+              [
+                5.424,
+                -0.899
+              ],
+              [
+                5.559,
+                -0.941
+              ],
+              [
+                5.695,
+                -0.971
+              ],
+              [
+                5.831,
+                -0.991
+              ],
+              [
+                5.966,
+                -1.0
+              ],
+              [
+                6.102,
+                -0.997
+              ],
+              [
+                6.237,
+                -0.983
+              ],
+              [
+                6.373,
+                -0.957
+              ],
+              [
+                6.508,
+                -0.921
+              ],
+              [
+                6.644,
+                -0.875
+              ],
+              [
+                6.78,
+                -0.818
+              ],
+              [
+                6.915,
+                -0.753
+              ],
+              [
+                7.051,
+                -0.678
+              ],
+              [
+                7.186,
+                -0.596
+              ],
+              [
+                7.322,
+                -0.508
+              ],
+              [
+                7.458,
+                -0.413
+              ],
+              [
+                7.593,
+                -0.314
+              ],
+              [
+                7.729,
+                -0.211
+              ],
+              [
+                7.864,
+                -0.106
+              ],
+              [
+                8.0,
+                -0.0
+              ]
+            ],
+            "label": "A",
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                0.0,
+                -0.707
+              ],
+              [
+                0.136,
+                -0.628
+              ],
+              [
+                0.271,
+                -0.542
+              ],
+              [
+                0.407,
+                -0.449
+              ],
+              [
+                0.542,
+                -0.352
+              ],
+              [
+                0.678,
+                -0.25
+              ],
+              [
+                0.814,
+                -0.146
+              ],
+              [
+                0.949,
+                -0.04
+              ],
+              [
+                1.085,
+                0.067
+              ],
+              [
+                1.22,
+                0.172
+              ],
+              [
+                1.356,
+                0.276
+              ],
+              [
+                1.492,
+                0.377
+              ],
+              [
+                1.627,
+                0.473
+              ],
+              [
+                1.763,
+                0.564
+              ],
+              [
+                1.898,
+                0.648
+              ],
+              [
+                2.034,
+                0.726
+              ],
+              [
+                2.169,
+                0.795
+              ],
+              [
+                2.305,
+                0.855
+              ],
+              [
+                2.441,
+                0.905
+              ],
+              [
+                2.576,
+                0.945
+              ],
+              [
+                2.712,
+                0.975
+              ],
+              [
+                2.847,
+                0.993
+              ],
+              [
+                2.983,
+                1.0
+              ],
+              [
+                3.119,
+                0.996
+              ],
+              [
+                3.254,
+                0.98
+              ],
+              [
+                3.39,
+                0.953
+              ],
+              [
+                3.525,
+                0.916
+              ],
+              [
+                3.661,
+                0.868
+              ],
+              [
+                3.797,
+                0.811
+              ],
+              [
+                3.932,
+                0.744
+              ],
+              [
+                4.068,
+                0.668
+              ],
+              [
+                4.203,
+                0.586
+              ],
+              [
+                4.339,
+                0.496
+              ],
+              [
+                4.475,
+                0.401
+              ],
+              [
+                4.61,
+                0.301
+              ],
+              [
+                4.746,
+                0.198
+              ],
+              [
+                4.881,
+                0.093
+              ],
+              [
+                5.017,
+                -0.013
+              ],
+              [
+                5.153,
+                -0.12
+              ],
+              [
+                5.288,
+                -0.224
+              ],
+              [
+                5.424,
+                -0.327
+              ],
+              [
+                5.559,
+                -0.425
+              ],
+              [
+                5.695,
+                -0.519
+              ],
+              [
+                5.831,
+                -0.607
+              ],
+              [
+                5.966,
+                -0.688
+              ],
+              [
+                6.102,
+                -0.761
+              ],
+              [
+                6.237,
+                -0.826
+              ],
+              [
+                6.373,
+                -0.881
+              ],
+              [
+                6.508,
+                -0.926
+              ],
+              [
+                6.644,
+                -0.961
+              ],
+              [
+                6.78,
+                -0.985
+              ],
+              [
+                6.915,
+                -0.998
+              ],
+              [
+                7.051,
+                -0.999
+              ],
+              [
+                7.186,
+                -0.989
+              ],
+              [
+                7.322,
+                -0.968
+              ],
+              [
+                7.458,
+                -0.936
+              ],
+              [
+                7.593,
+                -0.893
+              ],
+              [
+                7.729,
+                -0.841
+              ],
+              [
+                7.864,
+                -0.778
+              ],
+              [
+                8.0,
+                -0.707
+              ]
+            ],
+            "label": "B",
+            "tone": 2,
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "45°",
+        "90°",
+        "1°",
+        "8°"
+      ],
+      "answerIndex": 0,
+      "explanation": "A onda A chega ao topo em 2 s, e a B, em 3 s: 1 s depois. Um período inteiro, 8 s, vale 360°. Então 1 s vale $\\frac{360°}{8} = 45°$. O atraso em graus é a **parte da volta**, e não o tempo.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q28",
+      "code": "MAT-028",
+      "category": "Conceitual",
+      "concept": "Fase",
+      "interleaving": false,
+      "question": "Com t em segundos, compare a onda sen(t − 1) com sen(t). O que mudou?",
+      "options": [
+        "Está adiantada: chega ao topo 1 s antes.",
+        "Está mais baixa: o topo dela desceu 1.",
+        "Está atrasada: chega ao topo 1 s depois.",
+        "Está mais lenta: o período aumentou 1 s."
+      ],
+      "answerIndex": 2,
+      "explanation": "Com o −1, a onda precisa de **1 s a mais** para chegar ao mesmo valor: está atrasada. O sinal de menos engana, porque parece voltar no tempo. Teste com um número: sen(t) sai do zero em t = 0, e sen(t − 1), em t = 1.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q29",
+      "code": "MAT-029",
+      "category": "Conceitual",
+      "concept": "Derivada do seno",
+      "interleaving": false,
+      "question": "Em que ponto da onda sen(t) a altura cresce mais depressa?",
+      "options": [
+        "Quando ela chega ao topo, em 1.",
+        "Quando ela cruza o zero, subindo.",
+        "Quando ela chega ao fundo, em −1.",
+        "Quando ela cruza o zero, descendo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ao cruzar o zero **subindo**, a inclinação é 1, a maior de todas. No topo e no fundo, a onda para por um instante, e a inclinação é 0. Descendo, ela é −1: muda depressa, mas para baixo. Esses números são o cosseno.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q30",
+      "code": "MAT-030",
+      "category": "Aplicacao",
+      "concept": "Derivada do seno",
+      "interleaving": false,
+      "question": "Qual é a derivada de sen(3t)?",
+      "options": [
+        "$cos(3t)$",
+        "$−3 · cos(3t)$",
+        "$3 · cos(t)$",
+        "$3 · cos(3t)$"
+      ],
+      "answerIndex": 3,
+      "explanation": "A derivada do seno é o cosseno, e a **regra da cadeia** traz para fora o 3 que multiplica t. O 3 também continua dentro. O sinal de menos aparece na derivada do cosseno, e não na do seno.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q31",
+      "code": "MAT-031",
+      "category": "Interleaving",
+      "concept": "Resposta a uma onda",
+      "interleaving": true,
+      "question": "Você põe a onda 4 · sen(2t) na entrada de um sistema. A saída tem o mesmo ritmo, metade da altura e 60° de atraso. Qual é a saída?",
+      "options": [
+        "$2 · sen(2t − 60°)$",
+        "$2 · sen(2t + 60°)$",
+        "$2 · sen(t − 60°)$",
+        "$4 · sen(2t − 60°)$"
+      ],
+      "answerIndex": 0,
+      "explanation": "Metade da altura: de 4 para 2. Mesmo ritmo: o 2t não muda. Atraso: **menos** 60° dentro do seno. Em Controle, isso se chama resposta em frequência: para cada ritmo, mede-se quanto a onda encolhe e quanto ela atrasa.",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-q32",
+      "code": "MAT-032",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Interleaving",
+      "concept": "Derivada do seno",
+      "interleaving": true,
+      "question": "Um peso balança numa mola, e a posição dele é um seno do tempo. Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "No ponto mais alto do balanço, a velocidade do peso é zero.",
+        "second": "A derivada do seno é o cosseno, que vale zero quando o seno está no topo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. A velocidade é a **derivada** da posição. Se a posição é um seno, a velocidade segue o cosseno. No ponto mais alto, o seno está no topo e o cosseno vale 0: o peso para por um instante antes de voltar.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mat-m0-fc01",
+      "front": "Quantos graus tem uma volta inteira, e quantos tem um quarto de volta?",
+      "back": "360° e 90°.",
+      "tag": "Ângulo",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc02",
+      "front": "De onde começa a contagem do ângulo no círculo, e para que lado ela vai?",
+      "back": "Começa apontando para a direita e vai contra o relógio.",
+      "tag": "Ângulo",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc03",
+      "front": "O que quer dizer um ângulo de −90°?",
+      "back": "Um quarto de volta a favor do relógio. O ponto para embaixo, no mesmo lugar que em 270°.",
+      "tag": "Ângulo",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc04",
+      "front": "No círculo de raio 1, o que é o cosseno?",
+      "back": "O quanto o ponto está para o lado do centro. À esquerda, é negativo.",
+      "tag": "Cosseno",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc05",
+      "front": "No círculo de raio 1, o que é o seno?",
+      "back": "O quanto o ponto está para cima do centro. Embaixo, é negativo.",
+      "tag": "Seno",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc06",
+      "front": "Quanto valem cos 90° e sen 90°?",
+      "back": "0 e 1. O ponto está no topo: nada para o lado e 1 para cima.",
+      "tag": "Valores",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc07",
+      "front": "Quanto valem cos 270° e sen 270°?",
+      "back": "0 e −1. O ponto está bem embaixo.",
+      "tag": "Valores",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc08",
+      "front": "O ponto está em 120°. Qual é o sinal do cosseno e o do seno?",
+      "back": "Cosseno negativo, porque ele está à esquerda. Seno positivo, porque está no alto.",
+      "tag": "Sinais",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc09",
+      "front": "Se o raio é 5, a que distância para o lado e para cima do centro está o ponto de ângulo θ?",
+      "back": "$5 · cos θ$ para o lado e $5 · sen θ$ para cima.",
+      "tag": "Círculo maior",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc10",
+      "front": "Quanto valem o cosseno e o seno de 360°?",
+      "back": "1 e 0, iguais aos de 0°. Uma volta inteira deixa o ponto no mesmo lugar.",
+      "tag": "Valores",
+      "week": 1
+    },
+    {
+      "id": "mat-m0-fc11",
+      "front": "Qual lado do triângulo é a hipotenusa?",
+      "back": "O que fica em frente ao canto reto. É sempre o maior dos três.",
+      "tag": "Hipotenusa",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc12",
+      "front": "Num triângulo de canto reto, o seno é que divisão?",
+      "back": "O lado em frente ao ângulo (cateto oposto) dividido pela hipotenusa.",
+      "tag": "Seno",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc13",
+      "front": "Num triângulo de canto reto, o cosseno é que divisão?",
+      "back": "O lado encostado no ângulo (cateto adjacente) dividido pela hipotenusa.",
+      "tag": "Cosseno",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc14",
+      "front": "Você tem a hipotenusa e o ângulo. Como acha a altura?",
+      "back": "Hipotenusa vezes o seno do ângulo.",
+      "tag": "Achar um lado",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc15",
+      "front": "Uma rampa de 10 m sobe com 30°. Que altura ela alcança?",
+      "back": "5 m, porque $10 · sen 30° = 10 · 0,5$.",
+      "tag": "Achar um lado",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc16",
+      "front": "Lados 6 e 8, com canto reto entre eles. Quanto mede a hipotenusa?",
+      "back": "10, porque $36 + 64 = 100$ e a raiz de 100 é 10.",
+      "tag": "Pitágoras",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc17",
+      "front": "De onde sai o seno de 45°, e quanto ele vale?",
+      "back": "De um quadrado cortado na diagonal. Vale $\\frac{1}{√2}$, uns 0,71, igual ao cosseno.",
+      "tag": "45°",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc18",
+      "front": "Que figura cortada ao meio dá os valores de 30° e de 60°?",
+      "back": "O triângulo de três lados iguais. O corte faz um canto reto e divide um ângulo de 60° em dois de 30°.",
+      "tag": "30° e 60°",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc19",
+      "front": "Quanto valem sen 60° e cos 60°?",
+      "back": "$\\frac{√3}{2}$, uns 0,87, e 0,5.",
+      "tag": "30° e 60°",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc20",
+      "front": "O que liga o seno e o cosseno do mesmo ângulo?",
+      "back": "$sen^2 θ + cos^2 θ = 1$. É Pitágoras num triângulo de hipotenusa 1.",
+      "tag": "Pitágoras no círculo",
+      "week": 2
+    },
+    {
+      "id": "mat-m0-fc21",
+      "front": "O que a tangente de um ângulo diz?",
+      "back": "Quanto se sobe para cada 1 que se anda na horizontal. É a inclinação.",
+      "tag": "Tangente",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc22",
+      "front": "Como sair do seno e do cosseno para a tangente?",
+      "back": "Divida o seno pelo cosseno.",
+      "tag": "Tangente",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc23",
+      "front": "Qual é a tangente de 45°, e por quê?",
+      "back": "1. Nesse ângulo, o que se sobe é igual ao que se anda.",
+      "tag": "Tangente",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc24",
+      "front": "O que o arco tangente faz?",
+      "back": "O caminho de volta: recebe a inclinação e devolve um ângulo.",
+      "tag": "Arco tangente",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc25",
+      "front": "Por que `atan2(y, x)` é melhor que `atan(y / x)`?",
+      "back": "Recebe os dois sinais e sabe de que lado o ponto está. A divisão sozinha perde essa informação.",
+      "tag": "Quadrante",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc26",
+      "front": "O que é a secante, e o que é a cossecante?",
+      "back": "Secante é 1 dividido pelo cosseno. Cossecante é 1 dividido pelo seno.",
+      "tag": "Secante e companhia",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc27",
+      "front": "O que é 1 radiano?",
+      "back": "O ângulo que cobre, na borda, um arco do tamanho do raio. São uns 57°.",
+      "tag": "Radiano",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc28",
+      "front": "Quantos radianos tem uma volta inteira?",
+      "back": "2π, uns 6,28. Meia volta tem π.",
+      "tag": "Radiano",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc29",
+      "front": "Quanto são 90° em radianos?",
+      "back": "$\\frac{π}{2}$, uns 1,57. É metade de meia volta.",
+      "tag": "Conversão",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc30",
+      "front": "Quanto é $\\frac{π}{6}$ em graus?",
+      "back": "30°, porque é 180° dividido por 6.",
+      "tag": "Conversão",
+      "week": 3
+    },
+    {
+      "id": "mat-m0-fc31",
+      "front": "O que é a amplitude de uma onda?",
+      "back": "A distância do meio até o topo. Não é a do fundo até o topo.",
+      "tag": "Amplitude",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc32",
+      "front": "O que é o período de uma onda?",
+      "back": "O tempo de uma repetição inteira, como de um topo até o seguinte.",
+      "tag": "Período",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc33",
+      "front": "Uma onda se repete a cada 0,2 s. Qual é a frequência?",
+      "back": "5 vezes por segundo, ou 5 Hz: $\\frac{1}{0,2} = 5$.",
+      "tag": "Frequência",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc34",
+      "front": "O que é ω, e como sai do período?",
+      "back": "É quantos radianos o ponto gira por segundo: $ω = \\frac{2π}{T}$.",
+      "tag": "Omega",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc35",
+      "front": "Qual é o período de sen(2t), com t em segundos?",
+      "back": "π segundos, uns 3,14. O ω é 2, e $T = \\frac{2π}{2}$.",
+      "tag": "Omega",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc36",
+      "front": "O que é a fase entre duas ondas do mesmo ritmo?",
+      "back": "A diferença entre elas medida em ângulo: que parte da volta uma está adiantada ou atrasada.",
+      "tag": "Fase",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc37",
+      "front": "Numa onda de 10 s de período, um atraso de 2,5 s é de quantos graus?",
+      "back": "90°. É um quarto do período, e um quarto de 360°.",
+      "tag": "Fase",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc38",
+      "front": "sen(t + 0,5) está adiantado ou atrasado em relação a sen(t)?",
+      "back": "Adiantado. Chega a cada valor 0,5 s antes, com t em segundos.",
+      "tag": "Fase",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc39",
+      "front": "Qual é a derivada do seno, e qual é a do cosseno?",
+      "back": "A do seno é o cosseno. A do cosseno é o seno com o sinal trocado. Vale com o ângulo em radianos.",
+      "tag": "Derivada",
+      "week": 4
+    },
+    {
+      "id": "mat-m0-fc40",
+      "front": "Por que Controle usa tanto o seno para testar sistemas?",
+      "back": "Num sistema linear e estável, entra um seno e, depois de um tempo, sai um seno do mesmo ritmo. Basta medir a altura e o atraso.",
+      "tag": "Controle",
+      "week": 4
+    }
+  ]
+}

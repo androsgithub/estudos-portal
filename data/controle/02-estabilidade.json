@@ -1,0 +1,2124 @@
+{
+  "title": "Estabilidade",
+  "questions": [
+    {
+      "id": "ctl-m2-q01",
+      "code": "CTL-201",
+      "category": "Aplicacao",
+      "concept": "Integracao numerica",
+      "interleaving": false,
+      "question": "Você simula $ẋ = −2x$, com $x(0) = 1$. O método é o mais simples: valor de agora mais inclinação vezes o passo. Com passo de 0,1 s, quanto dá $x(0,1)$?",
+      "options": [
+        "0,8",
+        "1,2",
+        "0,98",
+        "−0,2"
+      ],
+      "answerIndex": 0,
+      "explanation": "A inclinação no começo é $−2 \\cdot 1 = −2$. Um passo: $1 + (−2) \\cdot 0,1 = 0,8$. O valor exato é uns 0,82: o método simples erra um pouco a cada passo. Quem responde −0,2 deu só a variação. Quem responde 1,2 perdeu o sinal.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q02",
+      "code": "CTL-202",
+      "category": "Aplicacao",
+      "concept": "Integracao numerica",
+      "interleaving": false,
+      "question": "Em $ẍ + 5ẋ + 4x = f$, chame $x_1 = x$ e $x_2 = ẋ$. A primeira equação é $ẋ_1 = x_2$. Qual é a segunda?",
+      "options": [
+        "$ẋ_2 = f + 5x_2 + 4x_1$",
+        "$ẋ_2 = f − 5x_1 − 4x_2$",
+        "$ẋ_2 = f − 5x_2 − 4x_1$",
+        "$ẋ_2 = 5x_2 + 4x_1 − f$"
+      ],
+      "answerIndex": 2,
+      "explanation": "$ẋ_2$ é $ẍ$. Isole: $ẍ = f − 5ẋ − 4x$, e troque $ẋ$ por $x_2$ e $x$ por $x_1$. Os dois tropeços são esquecer que os termos mudam de sinal ao passar para o outro lado e trocar o 5 com o 4.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q03",
+      "code": "CTL-203",
+      "category": "Aplicacao",
+      "concept": "Integracao numerica",
+      "interleaving": false,
+      "question": "A função abaixo deveria descrever a massa com mola e amortecedor. A simulação sai errada. O que está errado?",
+      "visual": {
+        "type": "code",
+        "title": "mecanico.py",
+        "lang": "python",
+        "code": "def mecanico(y, t, m, b, k, u):\n    x1, x2 = y  # posição, velocidade\n    return [x1, (u - b*x2 - k*x1)/m]"
+      },
+      "options": [
+        "A divisão por `m`: ela só vale para a velocidade.",
+        "A ordem de `y`: a velocidade vem sempre primeiro.",
+        "O sinal de `u`: a força entra com sinal negativo.",
+        "O primeiro item: a derivada da posição é `x2`."
+      ],
+      "answerIndex": 3,
+      "explanation": "A função devolve **derivadas**, na ordem de `y`. A derivada da posição $x_1$ é a velocidade $x_2$, e o código devolve a própria posição. O certo é `return [x2, (u - b*x2 - k*x1)/m]`. A segunda linha já estava certa.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q04",
+      "code": "CTL-204",
+      "category": "Aplicacao",
+      "concept": "Integracao numerica",
+      "interleaving": false,
+      "question": "A curva A é a resposta exata de uma planta estável. A curva B é a mesma planta, simulada com passo fixo de 0,55 s, sempre pela inclinação do começo do passo. O que explica a diferença?",
+      "visual": {
+        "type": "plot",
+        "title": "Fórmula e simulação",
+        "alt": "A curva A sobe até 0,25 e fica. A curva B começa parecida e passa a subir e descer em volta da A, cada vez mais longe",
+        "x": [
+          0,
+          5
+        ],
+        "y": [
+          -0.3,
+          0.7
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "posição (m)",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "yTicks": [
+          -0.2,
+          0,
+          0.2,
+          0.4,
+          0.6
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.1,
+                0.004
+              ],
+              [
+                0.2,
+                0.015
+              ],
+              [
+                0.3,
+                0.028
+              ],
+              [
+                0.4,
+                0.043
+              ],
+              [
+                0.5,
+                0.059
+              ],
+              [
+                0.6,
+                0.075
+              ],
+              [
+                0.7,
+                0.09
+              ],
+              [
+                0.8,
+                0.104
+              ],
+              [
+                0.9,
+                0.117
+              ],
+              [
+                1.0,
+                0.129
+              ],
+              [
+                1.1,
+                0.14
+              ],
+              [
+                1.2,
+                0.15
+              ],
+              [
+                1.3,
+                0.16
+              ],
+              [
+                1.4,
+                0.168
+              ],
+              [
+                1.5,
+                0.176
+              ],
+              [
+                1.6,
+                0.183
+              ],
+              [
+                1.7,
+                0.189
+              ],
+              [
+                1.8,
+                0.195
+              ],
+              [
+                1.9,
+                0.2
+              ],
+              [
+                2.0,
+                0.205
+              ],
+              [
+                2.1,
+                0.209
+              ],
+              [
+                2.2,
+                0.213
+              ],
+              [
+                2.3,
+                0.217
+              ],
+              [
+                2.4,
+                0.22
+              ],
+              [
+                2.5,
+                0.223
+              ],
+              [
+                2.6,
+                0.225
+              ],
+              [
+                2.7,
+                0.228
+              ],
+              [
+                2.8,
+                0.23
+              ],
+              [
+                2.9,
+                0.232
+              ],
+              [
+                3.0,
+                0.233
+              ],
+              [
+                3.1,
+                0.235
+              ],
+              [
+                3.2,
+                0.236
+              ],
+              [
+                3.3,
+                0.238
+              ],
+              [
+                3.4,
+                0.239
+              ],
+              [
+                3.5,
+                0.24
+              ],
+              [
+                3.6,
+                0.241
+              ],
+              [
+                3.7,
+                0.242
+              ],
+              [
+                3.8,
+                0.243
+              ],
+              [
+                3.9,
+                0.243
+              ],
+              [
+                4.0,
+                0.244
+              ],
+              [
+                4.1,
+                0.244
+              ],
+              [
+                4.2,
+                0.245
+              ],
+              [
+                4.3,
+                0.245
+              ],
+              [
+                4.4,
+                0.246
+              ],
+              [
+                4.5,
+                0.246
+              ],
+              [
+                4.6,
+                0.247
+              ],
+              [
+                4.7,
+                0.247
+              ],
+              [
+                4.8,
+                0.247
+              ],
+              [
+                4.9,
+                0.248
+              ],
+              [
+                5.0,
+                0.248
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0.55,
+                0.0
+              ],
+              [
+                1.1,
+                0.303
+              ],
+              [
+                1.65,
+                0.076
+              ],
+              [
+                2.2,
+                0.409
+              ],
+              [
+                2.75,
+                0.036
+              ],
+              [
+                3.3,
+                0.496
+              ],
+              [
+                3.85,
+                -0.05
+              ],
+              [
+                4.4,
+                0.608
+              ],
+              [
+                4.95,
+                -0.18
+              ]
+            ],
+            "label": "B",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "A planta tem um polo instável, que a fórmula esconde.",
+        "O passo é grande demais para a parte rápida da planta.",
+        "A simulação partiu de uma posição inicial diferente.",
+        "O passo é pequeno demais, e o arredondamento se acumula."
+      ],
+      "answerIndex": 1,
+      "explanation": "A planta tem uma parte que cai como $e^{−4t}$, quase toda em meio segundo. Um passo de 0,55 s passa do ponto, volta demais no seguinte, e o vaivém cresce. A instabilidade é da **conta**, não da planta: com passo de 0,05 s, as curvas quase coincidem.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q05",
+      "code": "CTL-205",
+      "category": "Interleaving",
+      "concept": "Massa, Mola e Amortecedor",
+      "interleaving": true,
+      "question": "Uma força constante de 1 N puxa a massa de $ẍ + 5ẋ + 4x = f$. A simulação mostra a posição subindo e parando. Em que valor ela para?",
+      "options": [
+        "1 m",
+        "0,2 m",
+        "4 m",
+        "0,25 m"
+      ],
+      "answerIndex": 3,
+      "explanation": "Parada, a massa tem velocidade e aceleração zero. Sobra $4x = 1$, e $x = 0,25$ m: é onde a mola empata com a força. O 5 do amortecedor não entra, porque ele só age com movimento. Quem responde 4 inverteu a divisão.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q06",
+      "code": "CTL-206",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Integracao numerica",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Diminuir o passo $h$ costuma diminuir o erro do Runge-Kutta.",
+        "second": "O Runge-Kutta de quarta ordem calcula só a inclinação do começo de cada passo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: passo menor, inclinação mais atual, erro menor. Há um limite, porque passos demais custam tempo e arredondamento. A II é falsa: o Runge-Kutta clássico calcula **quatro** inclinações por passo, uma no começo, duas no meio e uma no fim.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q07",
+      "code": "CTL-207",
+      "category": "Aplicacao",
+      "concept": "Funcao de Transferencia",
+      "interleaving": false,
+      "question": "Você simula a mesma planta, com a mesma força, de dois jeitos: pela equação, com `y0 = [1, 0]`, e pela função de transferência, com `forced_response`. As curvas começam diferentes e terminam iguais. Por quê?",
+      "options": [
+        "O `odeint` erra no começo e melhora com o tempo.",
+        "A função de transferência não aceita força constante.",
+        "A função de transferência partiu do repouso, em zero.",
+        "O `forced_response` ignora o amortecedor no começo."
+      ],
+      "answerIndex": 2,
+      "explanation": "Com `y0 = [1, 0]`, a massa começa 1 m para fora. Sem outro aviso, o `forced_response` começa em zero, porque $G(s)$ supõe condições iniciais nulas. Como a planta é estável, o efeito do começo some, e as duas chegam ao mesmo lugar.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q08",
+      "code": "CTL-208",
+      "category": "Interleaving",
+      "concept": "Derivada e Integral",
+      "interleaving": true,
+      "question": "A velocidade de um carro é $2t$, em m/s. O computador soma três passos de 1 s, sempre com a velocidade do **começo** do passo. Quanto ele acha que o carro andou em 3 s?",
+      "options": [
+        "9 m",
+        "6 m",
+        "12 m",
+        "3 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "As velocidades no começo dos passos são 0, 2 e 4, e a soma é 6 m. A **área** exata sob a reta é $t^2$, que dá 9 m: são coisas diferentes. A soma de degraus fica para trás porque a velocidade cresce durante o passo. Com a do fim, daria 12.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-q09",
+      "code": "CTL-209",
+      "category": "Aplicacao",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "Quais são os polos de $G(s) = \\frac{s + 1}{s^2 + 5s + 6}$?",
+      "options": [
+        "2 e 3",
+        "−2 e −3",
+        "−1",
+        "−1 e −6"
+      ],
+      "answerIndex": 1,
+      "explanation": "Polo é raiz do **denominador**: $s^2 + 5s + 6 = (s+2)(s+3)$, que zera em −2 e em −3. Quem responde 2 e 3 leu os números dos parênteses e esqueceu o sinal. O −1 é o **zero**, raiz do numerador.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q10",
+      "code": "CTL-210",
+      "category": "Conceitual",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "Um sistema tem polos em $±3j$, isto é, em cima do eixo vertical. Você aplica um degrau. Como é a resposta?",
+      "options": [
+        "Sobe sem parar, cada vez mais depressa.",
+        "Sobe e se acomoda, sem passar do ponto.",
+        "Balança e vai parando até se acomodar.",
+        "Balança para sempre, no mesmo tamanho."
+      ],
+      "answerIndex": 3,
+      "explanation": "A parte real é zero, então o balanço nem cresce nem some: é o caso **marginalmente estável**. Para ele parar, os polos precisariam de parte real negativa. Para crescer, positiva.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q11",
+      "code": "CTL-211",
+      "category": "Aplicacao",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "O gráfico mostra a resposta de um sistema a um degrau. Que polos combinam com ela?",
+      "visual": {
+        "type": "plot",
+        "title": "Resposta ao degrau",
+        "alt": "A curva sobe, passa de 1, volta abaixo de 1 e oscila cada vez menos, até ficar em 1",
+        "x": [
+          0,
+          6
+        ],
+        "y": [
+          0,
+          1.5
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1,
+          1.5
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.109,
+                0.055
+              ],
+              [
+                0.218,
+                0.199
+              ],
+              [
+                0.327,
+                0.4
+              ],
+              [
+                0.436,
+                0.625
+              ],
+              [
+                0.545,
+                0.845
+              ],
+              [
+                0.655,
+                1.039
+              ],
+              [
+                0.764,
+                1.191
+              ],
+              [
+                0.873,
+                1.292
+              ],
+              [
+                0.982,
+                1.343
+              ],
+              [
+                1.091,
+                1.348
+              ],
+              [
+                1.2,
+                1.315
+              ],
+              [
+                1.309,
+                1.255
+              ],
+              [
+                1.418,
+                1.179
+              ],
+              [
+                1.527,
+                1.1
+              ],
+              [
+                1.636,
+                1.026
+              ],
+              [
+                1.745,
+                0.963
+              ],
+              [
+                1.855,
+                0.917
+              ],
+              [
+                1.964,
+                0.888
+              ],
+              [
+                2.073,
+                0.877
+              ],
+              [
+                2.182,
+                0.881
+              ],
+              [
+                2.291,
+                0.897
+              ],
+              [
+                2.4,
+                0.921
+              ],
+              [
+                2.509,
+                0.948
+              ],
+              [
+                2.618,
+                0.976
+              ],
+              [
+                2.727,
+                1.0
+              ],
+              [
+                2.836,
+                1.02
+              ],
+              [
+                2.945,
+                1.034
+              ],
+              [
+                3.055,
+                1.041
+              ],
+              [
+                3.164,
+                1.043
+              ],
+              [
+                3.273,
+                1.04
+              ],
+              [
+                3.382,
+                1.033
+              ],
+              [
+                3.491,
+                1.024
+              ],
+              [
+                3.6,
+                1.014
+              ],
+              [
+                3.709,
+                1.005
+              ],
+              [
+                3.818,
+                0.997
+              ],
+              [
+                3.927,
+                0.991
+              ],
+              [
+                4.036,
+                0.987
+              ],
+              [
+                4.145,
+                0.985
+              ],
+              [
+                4.255,
+                0.985
+              ],
+              [
+                4.364,
+                0.987
+              ],
+              [
+                4.473,
+                0.99
+              ],
+              [
+                4.582,
+                0.993
+              ],
+              [
+                4.691,
+                0.996
+              ],
+              [
+                4.8,
+                0.999
+              ],
+              [
+                4.909,
+                1.002
+              ],
+              [
+                5.018,
+                1.004
+              ],
+              [
+                5.127,
+                1.005
+              ],
+              [
+                5.236,
+                1.005
+              ],
+              [
+                5.345,
+                1.005
+              ],
+              [
+                5.455,
+                1.004
+              ],
+              [
+                5.564,
+                1.003
+              ],
+              [
+                5.673,
+                1.002
+              ],
+              [
+                5.782,
+                1.001
+              ],
+              [
+                5.891,
+                1.0
+              ],
+              [
+                6.0,
+                0.999
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "−3 e −1",
+        "$1 ± 3j$",
+        "$−1 ± 3j$",
+        "$±3j$"
+      ],
+      "answerIndex": 2,
+      "explanation": "A curva balança, e por isso há um par com parte imaginária: saem os polos −3 e −1. O balanço **diminui**, então a parte real é negativa. Com $1 ± 3j$ ele cresceria, e com $±3j$ ficaria do mesmo tamanho para sempre.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q12",
+      "code": "CTL-212",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "Marque os sistemas **estáveis**:",
+      "options": [
+        "$\\frac{1}{s + 5}$",
+        "$\\frac{s − 2}{(s+1)(s+2)}$",
+        "$\\frac{s + 2}{(s−1)(s+3)}$",
+        "$\\frac{1}{s^2 + 4}$"
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Só os **polos** decidem. O primeiro tem polo em −5. O segundo, em −1 e −2: o zero em +2 muda o jeito da resposta, mas não a torna instável. O terceiro tem um polo em +1. O quarto tem polos em $±2j$ e fica no limite, marginalmente estável.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q13",
+      "code": "CTL-213",
+      "category": "Aplicacao",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "O mapa mostra todos os polos de um sistema. O que acontece com a resposta a um degrau?",
+      "visual": {
+        "type": "plot",
+        "title": "Mapa dos polos",
+        "alt": "Plano com três marcas em x sobre o eixo horizontal, em menos 3, em menos 1 e em 0,5",
+        "x": [
+          -4,
+          2
+        ],
+        "y": [
+          -2,
+          2
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "yTicks": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "marks": [
+          {
+            "x": -3,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": 0.5,
+            "y": 0,
+            "mark": "x"
+          }
+        ],
+        "equal": true
+      },
+      "options": [
+        "Cresce sem parar, por causa de um polo só.",
+        "Fica limitada, porque dois polos vencem um.",
+        "Balança para sempre, no mesmo tamanho.",
+        "Fica limitada, porque nenhum polo é complexo."
+      ],
+      "answerIndex": 0,
+      "explanation": "O polo em 0,5 traz um pedaço que cresce como $e^{0,5t}$. Os outros dois somem com o tempo, mas não seguram esse. Não há votação: para ser estável, **todos** os polos precisam ter parte real negativa.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q14",
+      "code": "CTL-214",
+      "category": "Aplicacao",
+      "concept": "Polos e Zeros",
+      "interleaving": false,
+      "question": "Um colega quer um sistema com polo em −5 e escreve este código. A resposta ao degrau explode. O que ele deve mudar?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "lang": "python",
+        "code": "import control as ct\nG = ct.tf(1, [1, -5])\nt, y = ct.step_response(G)"
+      },
+      "options": [
+        "Trocar o numerador 1 por −1.",
+        "Trocar `[1, -5]` por `[1, 5]`.",
+        "Trocar `[1, -5]` por `[-5, 1]`.",
+        "Trocar o degrau por um impulso."
+      ],
+      "answerIndex": 1,
+      "explanation": "A lista guarda os números do polinômio: `[1, -5]` é $s − 5$, que zera em **+5**. Para o polo em −5, o denominador é $s + 5$. É o mesmo cuidado que a professora tem na aula com `[1, delta]`. Trocar a entrada não muda o polo.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q15",
+      "code": "CTL-215",
+      "category": "Interleaving",
+      "concept": "Massa, Mola e Amortecedor",
+      "interleaving": true,
+      "question": "Uma porta de vaivém tem $m = 1$ e $k = 4$. Que valor de $b$ dá $ζ = 1$, o ponto em que ela fecha sem balançar?",
+      "options": [
+        "2",
+        "8",
+        "4",
+        "1"
+      ],
+      "answerIndex": 2,
+      "explanation": "$ω_n = √(k/m) = 2$ rad/s, e $ζ = \\frac{b}{2mω_n} = b/4$. Para dar 1, $b = 4$. Quem responde 2 esqueceu o 2 da fórmula. Com $b$ menor que 4, a porta passa do ponto e volta.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q16",
+      "code": "CTL-216",
+      "category": "Interleaving",
+      "concept": "Numero Complexo",
+      "interleaving": true,
+      "question": "Um sistema tem polos em $−3 ± 4j$. A distância do polo ao centro do plano é $ω_n$, e $ζ$ é a parte real, sem o sinal, dividida por $ω_n$. Quanto valem?",
+      "options": [
+        "$ω_n = 5$ e $ζ = 0,6$",
+        "$ω_n = 5$ e $ζ = 0,8$",
+        "$ω_n = 4$ e $ζ = 0,75$",
+        "$ω_n = 7$ e $ζ = 0,43$"
+      ],
+      "answerIndex": 0,
+      "explanation": "A distância vem de Pitágoras: $√(3^2 + 4^2) = 5$. E $ζ = 3/5 = 0,6$. Quem acha 0,8 dividiu a parte imaginária, e quem acha 7 somou em vez de usar Pitágoras. Se a distância no plano é novidade, veja o módulo Números complexos.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-q17",
+      "code": "CTL-217",
+      "category": "Aplicacao",
+      "concept": "Realimentacao",
+      "interleaving": false,
+      "question": "O controlador é $C = 2$ e a planta é $H(s) = \\frac{1}{s+3}$. A saída volta direto e é descontada da referência. Qual é a função da malha fechada?",
+      "options": [
+        "$\\frac{2}{s+3}$",
+        "$\\frac{2}{s+5}$",
+        "$\\frac{2}{s+1}$",
+        "$\\frac{1}{s+5}$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Em cima vai $CH = \\frac{2}{s+3}$, e embaixo vai $1 + CH$. Multiplicando os dois por $s+3$: $\\frac{2}{s+3+2}$. O primeiro é a malha **aberta**. Quem acha $s+1$ usou menos no lugar de mais.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q18",
+      "code": "CTL-218",
+      "category": "Aplicacao",
+      "concept": "Equacao caracteristica",
+      "interleaving": false,
+      "question": "Um ganho $K$ controla a planta $\\frac{1}{s^2 + 5s + 4}$, com a saída voltando direto. Que equação dá os polos da malha fechada?",
+      "options": [
+        "$s^2 + 5s + 4 = 0$",
+        "$s^2 + 5s + 4 − K = 0$",
+        "$K(s^2 + 5s + 4) = 0$",
+        "$s^2 + 5s + 4 + K = 0$"
+      ],
+      "answerIndex": 3,
+      "explanation": "Os polos vêm de $1 + K \\cdot G = 0$. Multiplicando por $s^2 + 5s + 4$, sobra $s^2 + 5s + 4 + K = 0$. A primeira equação é a da malha aberta: ela só vale com $K = 0$. O sinal de menos vem de esquecer que o 1 é **somado**.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q19",
+      "code": "CTL-219",
+      "category": "Aplicacao",
+      "concept": "Fator de amortecimento",
+      "interleaving": false,
+      "question": "A malha fechada tem o denominador $s^2 + 5s + K$. Que $K$ dá $ζ = 0,5$? Compare com $s^2 + 2ζω_n s + ω_n^2$.",
+      "options": [
+        "25",
+        "5",
+        "6,25",
+        "10"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do meio: $2 \\cdot 0,5 \\cdot ω_n = 5$, então $ω_n = 5$. Do último termo: $K = ω_n^2 = 25$. Parar em 5 é o erro comum: $K$ é o **quadrado** de $ω_n$. Com 6,25, $ζ$ seria 1, sem balanço nenhum.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q20",
+      "code": "CTL-220",
+      "category": "Aplicacao",
+      "concept": "Realimentacao",
+      "interleaving": false,
+      "question": "O gráfico é a resposta a um degrau de 1, em malha fechada. No fim, a saída vale $\\frac{K}{K + 4}$. Qual é o ganho $K$?",
+      "visual": {
+        "type": "plot",
+        "title": "Malha fechada",
+        "alt": "A curva sobe, passa pouco de 0,67 e se acomoda em cerca de 0,67. Uma linha tracejada marca a referência em 1",
+        "x": [
+          0,
+          4
+        ],
+        "y": [
+          0,
+          1.2
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "saída",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yTicks": [
+          0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1,
+          1.2
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.073,
+                0.019
+              ],
+              [
+                0.145,
+                0.066
+              ],
+              [
+                0.218,
+                0.131
+              ],
+              [
+                0.291,
+                0.204
+              ],
+              [
+                0.364,
+                0.279
+              ],
+              [
+                0.436,
+                0.352
+              ],
+              [
+                0.509,
+                0.42
+              ],
+              [
+                0.582,
+                0.48
+              ],
+              [
+                0.655,
+                0.531
+              ],
+              [
+                0.727,
+                0.574
+              ],
+              [
+                0.8,
+                0.609
+              ],
+              [
+                0.873,
+                0.636
+              ],
+              [
+                0.945,
+                0.657
+              ],
+              [
+                1.018,
+                0.672
+              ],
+              [
+                1.091,
+                0.682
+              ],
+              [
+                1.164,
+                0.688
+              ],
+              [
+                1.236,
+                0.691
+              ],
+              [
+                1.309,
+                0.692
+              ],
+              [
+                1.382,
+                0.691
+              ],
+              [
+                1.455,
+                0.689
+              ],
+              [
+                1.527,
+                0.687
+              ],
+              [
+                1.6,
+                0.684
+              ],
+              [
+                1.673,
+                0.681
+              ],
+              [
+                1.745,
+                0.679
+              ],
+              [
+                1.818,
+                0.676
+              ],
+              [
+                1.891,
+                0.674
+              ],
+              [
+                1.964,
+                0.672
+              ],
+              [
+                2.036,
+                0.67
+              ],
+              [
+                2.109,
+                0.669
+              ],
+              [
+                2.182,
+                0.668
+              ],
+              [
+                2.255,
+                0.667
+              ],
+              [
+                2.327,
+                0.666
+              ],
+              [
+                2.4,
+                0.666
+              ],
+              [
+                2.473,
+                0.666
+              ],
+              [
+                2.545,
+                0.666
+              ],
+              [
+                2.618,
+                0.666
+              ],
+              [
+                2.691,
+                0.666
+              ],
+              [
+                2.764,
+                0.666
+              ],
+              [
+                2.836,
+                0.666
+              ],
+              [
+                2.909,
+                0.666
+              ],
+              [
+                2.982,
+                0.666
+              ],
+              [
+                3.055,
+                0.666
+              ],
+              [
+                3.127,
+                0.666
+              ],
+              [
+                3.2,
+                0.666
+              ],
+              [
+                3.273,
+                0.666
+              ],
+              [
+                3.345,
+                0.667
+              ],
+              [
+                3.418,
+                0.667
+              ],
+              [
+                3.491,
+                0.667
+              ],
+              [
+                3.564,
+                0.667
+              ],
+              [
+                3.636,
+                0.667
+              ],
+              [
+                3.709,
+                0.667
+              ],
+              [
+                3.782,
+                0.667
+              ],
+              [
+                3.855,
+                0.667
+              ],
+              [
+                3.927,
+                0.667
+              ],
+              [
+                4.0,
+                0.667
+              ]
+            ],
+            "label": "saída"
+          },
+          {
+            "points": [
+              [
+                0,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "label": "referência",
+            "dash": true,
+            "tone": 3
+          }
+        ]
+      },
+      "options": [
+        "2",
+        "4",
+        "8",
+        "12"
+      ],
+      "answerIndex": 2,
+      "explanation": "A curva para em uns 0,67, ou 2/3. Então $\\frac{K}{K+4} = \\frac{2}{3}$, e $3K = 2K + 8$: $K = 8$. Com 4, ela pararia em 0,5. Repare que a saída não chega a 1: só com ganho, sobra um erro.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q21",
+      "code": "CTL-221",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Diagrama de blocos",
+      "interleaving": false,
+      "question": "Marque as contas certas de diagrama de blocos:",
+      "options": [
+        "Em fila, os blocos somam: $G_1 + G_2$.",
+        "Lado a lado, com soma no fim: $G_1 + G_2$.",
+        "Com $H$ na volta e sinal de menos: $\\frac{G}{1 + GH}$.",
+        "Com $H$ na volta e sinal de menos: $\\frac{GH}{1 + GH}$."
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "Em fila, os blocos se **multiplicam**: a saída de um é a entrada do outro. Lado a lado, eles recebem o mesmo sinal, e as saídas somam. Na volta, em cima vai só o que está entre a entrada e a saída, $G$. O $H$ só entra na volta inteira, embaixo.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q22",
+      "code": "CTL-222",
+      "category": "Interleaving",
+      "concept": "Escala automatica",
+      "interleaving": true,
+      "question": "Um cluster Kubernetes cria cópias quando a CPU passa de 60% e apaga quando ela cai. A medida chega com atraso de um minuto, e o número de cópias sobe e desce sem parar. Vendo como malha, o que ajuda?",
+      "options": [
+        "Tirar a medida, para o cluster não se confundir.",
+        "Aumentar a reação, para ele corrigir mais rápido.",
+        "Baixar a meta de 60%, para sobrar mais folga.",
+        "Reagir menos por vez e esperar o efeito da mudança."
+      ],
+      "answerIndex": 3,
+      "explanation": "É uma malha fechada que corrige demais com base em medida velha: quando a informação chega, a correção já passou do ponto. Reagir com menos força, isto é, com **ganho menor**, acalma o balanço. Por isso o Kubernetes tem uma janela de espera antes de diminuir as cópias.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q23",
+      "code": "CTL-223",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Equacao caracteristica",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Mudar o ganho do controlador muda os polos da malha fechada.",
+        "second": "O controlador faz parte do denominador da função de malha fechada."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. A malha fechada tem $1 + CH$ embaixo, e o ganho do controlador está dentro do $C$. Mudou o ganho, mudaram as raízes. É assim que o projeto da aula consegue o amortecimento pedido.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q24",
+      "code": "CTL-224",
+      "category": "Aplicacao",
+      "concept": "python-control",
+      "interleaving": false,
+      "question": "No Python, `C` é o controlador e `H` é a planta. A saída volta direto para a comparação, sem bloco no caminho. Que linha dá a malha fechada?",
+      "options": [
+        "`ct.feedback(C*H, 1)`",
+        "`ct.feedback(C, H)`",
+        "`ct.feedback(1, C*H)`",
+        "`ct.series(C, H)`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O primeiro valor é o caminho de cima, da referência à saída: $CH$. O segundo é o caminho da volta, que aqui é 1. O `feedback(C, H)` põe a planta na volta, e a saída seria a do controlador. O `series` só dá a malha aberta.",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-q25",
+      "code": "CTL-225",
+      "category": "Aplicacao",
+      "concept": "Lugar das raizes",
+      "interleaving": false,
+      "question": "A malha aberta é $K \\frac{s + 3}{s(s + 2)}$. Quantos ramos do lugar das raízes vão para o infinito?",
+      "options": [
+        "Nenhum",
+        "Dois",
+        "Três",
+        "Um"
+      ],
+      "answerIndex": 3,
+      "explanation": "Cada polo da malha aberta solta um ramo, e são dois: 0 e −2. Um deles termina no zero, em −3. Falta um zero, e o outro ramo vai para o infinito. A conta é polos menos zeros: $2 − 1 = 1$.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q26",
+      "code": "CTL-226",
+      "category": "Aplicacao",
+      "concept": "Lugar das raizes",
+      "interleaving": false,
+      "question": "O gráfico mostra o caminho dos polos da malha fechada quando o ganho cresce a partir de zero. Os x são os polos da malha aberta. O que acontece com $K = 100$?",
+      "visual": {
+        "type": "plot",
+        "title": "Lugar das raízes",
+        "alt": "Três marcas em x, em menos 1, menos 2 e menos 3. Um ramo sai de menos 3 para a esquerda. Os outros dois se encontram, sobem e descem inclinados para a direita e cruzam o eixo vertical nos pontos com o rótulo K = 60",
+        "x": [
+          -6,
+          2
+        ],
+        "y": [
+          -4.5,
+          4.5
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -6,
+          -4,
+          -2,
+          0,
+          2
+        ],
+        "yTicks": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                -3.0,
+                0
+              ],
+              [
+                -3.024,
+                0
+              ],
+              [
+                -3.047,
+                0
+              ],
+              [
+                -3.088,
+                0
+              ],
+              [
+                -3.153,
+                0
+              ],
+              [
+                -3.155,
+                0
+              ],
+              [
+                -3.191,
+                0
+              ],
+              [
+                -3.276,
+                0
+              ],
+              [
+                -3.37,
+                0
+              ],
+              [
+                -3.521,
+                0
+              ],
+              [
+                -3.672,
+                0
+              ],
+              [
+                -3.904,
+                0
+              ],
+              [
+                -4.166,
+                0
+              ],
+              [
+                -4.435,
+                0
+              ],
+              [
+                -4.748,
+                0
+              ],
+              [
+                -5.038,
+                0
+              ],
+              [
+                -5.311,
+                0
+              ],
+              [
+                -5.572,
+                0
+              ],
+              [
+                -5.774,
+                0
+              ],
+              [
+                -6.0,
+                0
+              ],
+              [
+                -6.24,
+                0
+              ],
+              [
+                -6.49,
+                0
+              ],
+              [
+                -6.713,
+                0
+              ]
+            ],
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                -1.026,
+                0.0
+              ],
+              [
+                -1.054,
+                0.0
+              ],
+              [
+                -1.121,
+                0.0
+              ],
+              [
+                -1.37,
+                0.0
+              ],
+              [
+                -1.422,
+                0.025
+              ],
+              [
+                -1.404,
+                0.254
+              ],
+              [
+                -1.362,
+                0.469
+              ],
+              [
+                -1.315,
+                0.638
+              ],
+              [
+                -1.239,
+                0.858
+              ],
+              [
+                -1.164,
+                1.047
+              ],
+              [
+                -1.048,
+                1.311
+              ],
+              [
+                -0.917,
+                1.587
+              ],
+              [
+                -0.783,
+                1.856
+              ],
+              [
+                -0.626,
+                2.159
+              ],
+              [
+                -0.481,
+                2.433
+              ],
+              [
+                -0.344,
+                2.688
+              ],
+              [
+                -0.214,
+                2.927
+              ],
+              [
+                -0.113,
+                3.112
+              ],
+              [
+                -0.0,
+                3.317
+              ],
+              [
+                0.12,
+                3.533
+              ],
+              [
+                0.245,
+                3.757
+              ],
+              [
+                0.357,
+                3.958
+              ],
+              [
+                0.5,
+                4.213
+              ],
+              [
+                0.659,
+                4.495
+              ],
+              [
+                0.827,
+                4.792
+              ]
+            ],
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                -2.0,
+                -0.0
+              ],
+              [
+                -1.95,
+                -0.0
+              ],
+              [
+                -1.899,
+                -0.0
+              ],
+              [
+                -1.791,
+                -0.0
+              ],
+              [
+                -1.477,
+                -0.0
+              ],
+              [
+                -1.422,
+                -0.025
+              ],
+              [
+                -1.404,
+                -0.254
+              ],
+              [
+                -1.362,
+                -0.469
+              ],
+              [
+                -1.315,
+                -0.638
+              ],
+              [
+                -1.239,
+                -0.858
+              ],
+              [
+                -1.164,
+                -1.047
+              ],
+              [
+                -1.048,
+                -1.311
+              ],
+              [
+                -0.917,
+                -1.587
+              ],
+              [
+                -0.783,
+                -1.856
+              ],
+              [
+                -0.626,
+                -2.159
+              ],
+              [
+                -0.481,
+                -2.433
+              ],
+              [
+                -0.344,
+                -2.688
+              ],
+              [
+                -0.214,
+                -2.927
+              ],
+              [
+                -0.113,
+                -3.112
+              ],
+              [
+                -0.0,
+                -3.317
+              ],
+              [
+                0.12,
+                -3.533
+              ],
+              [
+                0.245,
+                -3.757
+              ],
+              [
+                0.357,
+                -3.958
+              ],
+              [
+                0.5,
+                -4.213
+              ],
+              [
+                0.659,
+                -4.495
+              ],
+              [
+                0.827,
+                -4.792
+              ]
+            ],
+            "tone": 1
+          }
+        ],
+        "marks": [
+          {
+            "x": -1,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": -2,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": -3,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": 0,
+            "y": 3.317,
+            "mark": "dot",
+            "label": "K = 60"
+          },
+          {
+            "x": 0,
+            "y": -3.317,
+            "mark": "dot",
+            "label": "K = 60"
+          }
+        ],
+        "equal": true
+      },
+      "options": [
+        "A malha é estável: um dos três polos segue à esquerda.",
+        "A malha é instável: dois polos passaram para a direita.",
+        "A malha é estável: a planta sozinha já era estável.",
+        "A malha é instável: os três polos foram para a direita."
+      ],
+      "answerIndex": 1,
+      "explanation": "Em $K = 60$, dois ramos cruzam o eixo vertical, onde a parte real é zero: é o **ganho crítico**. Daí em diante, eles ficam do lado direito. O terceiro ramo segue para a esquerda, mas não salva a malha: basta um polo do lado errado.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q27",
+      "code": "CTL-227",
+      "category": "Aplicacao",
+      "concept": "Routh-Hurwitz",
+      "interleaving": false,
+      "question": "A equação característica é $s^3 + 4s^2 + 5s + K = 0$. Na tabela de Routh, a primeira coluna fica 1, 4, $\\frac{20 − K}{4}$ e $K$. Que ganhos deixam a malha estável?",
+      "options": [
+        "$0 < K < 20$",
+        "$K > 20$",
+        "$0 < K < 5$",
+        "$K > 0$"
+      ],
+      "answerIndex": 0,
+      "explanation": "A coluna não pode trocar de sinal. Os dois primeiros números são positivos, então $\\frac{20−K}{4} > 0$ pede $K < 20$, e o último pede $K > 0$. Quem marca só $K > 0$ olhou os coeficientes e esqueceu a terceira linha.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q28",
+      "code": "CTL-228",
+      "category": "Aplicacao",
+      "concept": "Routh-Hurwitz",
+      "interleaving": false,
+      "question": "A primeira coluna de uma tabela de Routh é 1, 4, −3 e 8. Quantos polos têm parte real positiva?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "3"
+      ],
+      "answerIndex": 2,
+      "explanation": "Conte as **trocas** de sinal, e não os números negativos: de 4 para −3 é uma, de −3 para 8 é outra. Duas trocas, dois polos do lado direito. Quem responde 1 contou só o −3.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q29",
+      "code": "CTL-229",
+      "category": "Aplicacao",
+      "concept": "Ganho critico",
+      "interleaving": false,
+      "question": "A equação característica de uma malha é $(1 + K)s^2 + (8 − 2K)s + 5 + 3K = 0$. Para que ganho positivo ela fica no limite da estabilidade?",
+      "options": [
+        "8",
+        "4",
+        "2",
+        "5"
+      ],
+      "answerIndex": 1,
+      "explanation": "No segundo grau, a primeira coluna de Routh são os próprios coeficientes. Com $K$ positivo, só $8 − 2K$ pode mudar de sinal, e ele zera em $K = 4$. Nesse ponto, a parte real dos polos é zero. O método é o mesmo que dá 1,5 no exemplo da aula.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q30",
+      "code": "CTL-230",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Routh-Hurwitz",
+      "interleaving": false,
+      "question": "Marque as equações características que já reprovam só de olhar os coeficientes, sem montar a tabela:",
+      "options": [
+        "$s^3 + 2s^2 − s + 4 = 0$",
+        "$s^3 + 10s^2 + 31s + 1030 = 0$",
+        "$s^3 + 3s + 1 = 0$",
+        "$s^2 + 5s + 4 = 0$"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Para ser estável, todos os coeficientes precisam ter o mesmo sinal, e nenhum pode faltar. A primeira tem um negativo, e na terceira falta o $s^2$. A do 1030 passa nesse teste e é **instável**, como a aula mostra: do terceiro grau em diante, sinais iguais não bastam.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q31",
+      "code": "CTL-231",
+      "category": "Aplicacao",
+      "concept": "Ganho critico",
+      "interleaving": false,
+      "question": "Num ensaio, alguém aumenta aos poucos o volume da caixa de som. De repente o microfone, que está perto dela, começa a apitar cada vez mais alto. O que aconteceu?",
+      "options": [
+        "O volume baixou o ganho, e a malha perdeu a referência.",
+        "O som abriu a malha, e a saída deixou de voltar.",
+        "O ganho da malha passou do limite de estabilidade.",
+        "A caixa ficou sem entrada, e o ruído tomou conta."
+      ],
+      "answerIndex": 2,
+      "explanation": "O microfone ouve a caixa, e a caixa toca o que ele ouve: é uma malha fechada, e o volume é o ganho. Até certo ponto, o som que volta some. Passando do **ganho crítico**, cada volta sai mais forte que a anterior. Baixar o volume ou afastar o microfone resolve.",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-q32",
+      "code": "CTL-232",
+      "category": "Interleaving",
+      "concept": "Numero Complexo",
+      "interleaving": true,
+      "question": "O que esta saída diz sobre a malha?",
+      "visual": {
+        "type": "code",
+        "title": "Python",
+        "lang": "python",
+        "code": ">>> np.roots([1, 10, 31, 1030])\narray([-13.4+0.j , 1.7+8.6j, 1.7-8.6j])"
+      },
+      "options": [
+        "É instável: um par de raízes tem parte real positiva.",
+        "É estável: a maior raiz, em tamanho, é negativa.",
+        "É instável: há raízes com parte imaginária.",
+        "É estável: os quatro coeficientes são positivos."
+      ],
+      "answerIndex": 0,
+      "explanation": "As raízes da equação característica são os polos. O par $1,7 ± 8,6j$ tem a parte **real** positiva, e a resposta cresce. A parte imaginária sozinha não condena: ela só diz que há balanço. E coeficientes positivos não garantem nada no terceiro grau.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ctl-m2-fc01",
+      "front": "O que é **integração numérica**?",
+      "back": "Calcular a resposta aos passos: usa a inclinação de agora para achar o valor um pouco à frente, e repete. Não precisa de fórmula.",
+      "tag": "Simulação",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc02",
+      "front": "O que é o **passo** $h$?",
+      "back": "Quanto o tempo anda a cada conta. Passo menor costuma errar menos, e exige mais contas.",
+      "tag": "Simulação",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc03",
+      "front": "Quantas inclinações o **Runge-Kutta** clássico calcula em cada passo, e onde?",
+      "back": "Quatro: uma no começo, duas no meio e uma no fim. O passo usa uma média delas, com peso maior nas do meio.",
+      "tag": "Runge-Kutta",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc04",
+      "front": "Na massa com mola, o que são $x_1$ e $x_2$?",
+      "back": "$x_1$ é a posição e $x_2$ é a velocidade. Juntas, elas descrevem o estado da massa em cada instante.",
+      "tag": "Segunda ordem",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc05",
+      "front": "Em $mẍ + bẋ + kx = f$, com $x_1 = x$ e $x_2 = ẋ$, quanto é $ẋ_2$?",
+      "back": "$ẋ_2 = \\frac{f − bx_2 − kx_1}{m}$",
+      "tag": "Segunda ordem",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc06",
+      "front": "O que o `odeint` precisa receber?",
+      "back": "A função que devolve as derivadas, os valores iniciais e o vetor de tempo. Os parâmetros da função vão em `args`.",
+      "tag": "Python",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc07",
+      "front": "Que comando do `control` simula a resposta a uma entrada qualquer, a partir de $G(s)$?",
+      "back": "`forced_response`. Para o degrau, há o `step_response`.",
+      "tag": "Python",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc08",
+      "front": "Que função do SciPy usa Runge-Kutta se você não escolher outro método?",
+      "back": "A `solve_ivp`, com o método `RK45`. O `odeint` escolhe entre outros dois tipos de método, pelo LSODA.",
+      "tag": "Python",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc09",
+      "front": "Você aplica um degrau na massa com mola. Para onde vai a velocidade, no fim?",
+      "back": "Para zero: a massa para onde a mola empata com a força. A posição fica em $f/k$.",
+      "tag": "Simulação",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc10",
+      "front": "A simulação de uma planta estável explode em zigue-zague. O que testar primeiro?",
+      "back": "Um passo bem menor. Se o zigue-zague some, o problema era a conta, e não a planta.",
+      "tag": "Simulação",
+      "week": 1
+    },
+    {
+      "id": "ctl-m2-fc11",
+      "front": "O que são os **polos** de $G(s)$?",
+      "back": "As raízes do denominador: os valores de $s$ que o tornam zero.",
+      "tag": "Polos e zeros",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc12",
+      "front": "O que são os **zeros** de $G(s)$?",
+      "back": "As raízes do numerador. Um sistema pode não ter nenhum, como o massa-mola-amortecedor.",
+      "tag": "Polos e zeros",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc13",
+      "front": "Como saber, pelos polos, se um sistema é estável?",
+      "back": "Todos precisam ter a parte real negativa. Basta um com parte real positiva para ele ser instável.",
+      "tag": "Estabilidade",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc14",
+      "front": "Quando um sistema é **marginalmente estável**?",
+      "back": "Quando há polo com parte real zero, sem repetir, e nenhum com parte real positiva. O balanço não cresce nem some.",
+      "tag": "Estabilidade",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc15",
+      "front": "O que um sistema estável faz com uma entrada limitada?",
+      "back": "Dá uma saída limitada. Um degrau, por exemplo, não faz a resposta explodir.",
+      "tag": "Estabilidade",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc16",
+      "front": "O que é a **frequência natural**, $ω_n$, e como achá-la na massa com mola?",
+      "back": "É o que diz se a resposta é rápida. $ω_n = √(k/m)$: mola dura e massa leve respondem mais depressa.",
+      "tag": "Segunda ordem",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc17",
+      "front": "O que é o **fator de amortecimento**, $ζ$?",
+      "back": "Diz quanto a resposta balança. Perto de 0, balança muito. Em 1, não balança. $ζ = \\frac{b}{2mω_n}$.",
+      "tag": "Segunda ordem",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc18",
+      "front": "Com $m = 1$ e $k = 9$, quanto vale $ω_n$?",
+      "back": "$√(9/1) = 3$ rad/s.",
+      "tag": "Segunda ordem",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc19",
+      "front": "No plano dos polos, o que vai para os lados e o que vai para cima?",
+      "back": "A parte real vai na horizontal, e a imaginária, com o $j$, na vertical. O $j$ é o número que ao quadrado dá −1.",
+      "tag": "Plano complexo",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc20",
+      "front": "Por que os polos complexos aparecem em pares, como $−1 ± 3j$?",
+      "back": "Eles saem de Bhaskara, com o \"mais ou menos\" na raiz. Um é o espelho do outro no eixo horizontal.",
+      "tag": "Plano complexo",
+      "week": 2
+    },
+    {
+      "id": "ctl-m2-fc21",
+      "front": "Dois blocos em fila, $C$ e depois $H$: qual é o bloco único que faz o mesmo?",
+      "back": "O produto $CH$. A saída do primeiro é a entrada do segundo.",
+      "tag": "Blocos",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc22",
+      "front": "Dois blocos recebem o mesmo sinal, e as saídas se somam. Qual é o bloco único?",
+      "back": "A soma: $G_2 + G_3$.",
+      "tag": "Blocos",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc23",
+      "front": "Qual é a função da **malha fechada**, com controlador $C$, planta $H$ e volta direta?",
+      "back": "$\\frac{CH}{1 + CH}$: o caminho de cima, dividido por 1 mais a volta inteira.",
+      "tag": "Malha fechada",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc24",
+      "front": "E se houver um sensor $H$ na volta, com $K$ e $G$ em cima?",
+      "back": "$\\frac{KG}{1 + KGH}$. O sensor entra só embaixo.",
+      "tag": "Malha fechada",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc25",
+      "front": "O que é a **malha aberta** $L$, dentro da malha fechada?",
+      "back": "O produto de todos os blocos da volta. É o que aparece somado ao 1 no denominador, $1 + L$.",
+      "tag": "Malha fechada",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc26",
+      "front": "De onde vem o sinal de **mais** em $1 + CH$?",
+      "back": "Do erro, que desconta a saída: $E = X_s − X$. Ao juntar os termos em $X$ do mesmo lado, o menos vira mais.",
+      "tag": "Malha fechada",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc27",
+      "front": "O que é a **equação característica**?",
+      "back": "O denominador da função de transferência igualado a zero. As raízes dela são os polos.",
+      "tag": "Equação característica",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc28",
+      "front": "No projeto da aula, o denominador fica $s^2 + 5s + K$. Que $K$ dá $ζ = 0,6$?",
+      "back": "$ω_n = 5 / 1,2 \\approx 4,17$, e $K = ω_n^2 \\approx 17,36$.",
+      "tag": "Projeto",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc29",
+      "front": "O que faz `ct.feedback(L, 1)`?",
+      "back": "Fecha a malha: devolve $\\frac{L}{1 + L}$. O segundo valor é o que está no caminho da volta.",
+      "tag": "Python",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc30",
+      "front": "A malha fechada é $\\frac{4}{s^2 + 5s + 8}$, e a referência é 1. Onde a saída para?",
+      "back": "Com tudo parado, $s = 0$: a saída fica em $4/8 = 0,5$. Só com ganho, costuma sobrar erro.",
+      "tag": "Erro",
+      "week": 3
+    },
+    {
+      "id": "ctl-m2-fc31",
+      "front": "O que o **lugar das raízes** mostra?",
+      "back": "O caminho dos polos da malha fechada enquanto o ganho $K$ cresce de zero ao infinito.",
+      "tag": "Lugar das raízes",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc32",
+      "front": "Onde começam os ramos do lugar das raízes?",
+      "back": "Nos polos da malha **aberta**. É onde os polos da malha fechada estão com $K = 0$.",
+      "tag": "Lugar das raízes",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc33",
+      "front": "Onde terminam os ramos do lugar das raízes?",
+      "back": "Nos zeros da malha aberta. Os que não têm zero vão para o infinito.",
+      "tag": "Lugar das raízes",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc34",
+      "front": "O que o comando `root_locus` precisa receber, a malha aberta ou a fechada?",
+      "back": "A **aberta**. Quem fecha a malha e varia o ganho é o próprio comando.",
+      "tag": "Lugar das raízes",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc35",
+      "front": "O que é o **ganho crítico**?",
+      "back": "O que leva os polos para cima do eixo vertical, com parte real zero. Passando dele, a malha fica instável.",
+      "tag": "Ganho crítico",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc36",
+      "front": "Como é a resposta ao degrau de uma malha com o ganho crítico?",
+      "back": "Balança para sempre, no mesmo tamanho: marginalmente estável.",
+      "tag": "Ganho crítico",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc37",
+      "front": "Que parte da tabela de Routh diz se o sistema é estável?",
+      "back": "A **primeira coluna** de números. Se não há troca de sinal, ele é estável.",
+      "tag": "Routh-Hurwitz",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc38",
+      "front": "O que o número de **trocas de sinal** conta?",
+      "back": "Quantos polos têm parte real positiva. Duas trocas, dois polos.",
+      "tag": "Routh-Hurwitz",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc39",
+      "front": "Todos os coeficientes são positivos. O sistema é estável?",
+      "back": "Até o segundo grau, sim. Do terceiro em diante, é preciso montar a tabela: $s^3 + 10s^2 + 31s + 1030$ é instável.",
+      "tag": "Routh-Hurwitz",
+      "week": 4
+    },
+    {
+      "id": "ctl-m2-fc40",
+      "front": "Em $s^3 + as^2 + cs + d$, com tudo positivo, qual é o atalho de Routh?",
+      "back": "É estável quando $a \\cdot c > d$. No exemplo da aula, $10 \\cdot 31 = 310$ é menor que 1030: instável.",
+      "tag": "Routh-Hurwitz",
+      "week": 4
+    }
+  ]
+}

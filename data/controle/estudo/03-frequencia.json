@@ -1,0 +1,298 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: amplitude, fase, Bode e Nyquist",
+      "detail": "Diga o que sai quando entra um seno, e leia isso em dois gráficos. Aulas 10 e 11"
+    },
+    {
+      "title": "Semana 2: critério de Nyquist",
+      "detail": "Olhe a malha aberta e diga se a fechada é estável. Aula 12"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "waves",
+      "title": "Entra seno, sai seno",
+      "text": "**Seno** é uma onda lisa que se repete. Num sistema linear estável, sai outro seno na mesma frequência. Mudam a **amplitude**, que é o tamanho, e a **fase**, que é o atraso. Para lembrar de seno e grau, veja Trigonometria, em Matemática.",
+      "week": 1,
+      "from": "10@2:48",
+      "examples": [
+        {
+          "title": "O começo bagunçado",
+          "text": "No início a saída se acomoda. Passado o transiente, sobra só a onda.",
+          "from": "10@3:18"
+        },
+        {
+          "title": "Mais baixa e atrasada",
+          "text": "A saída sobe menos que a entrada e chega ao topo depois dela.",
+          "from": "10@3:43"
+        },
+        {
+          "title": "Noventa graus é um quarto",
+          "text": "Uma volta tem 360°. Atrasar 90° é atrasar um quarto da onda."
+        },
+        {
+          "title": "Um número, duas informações",
+          "text": "O tamanho do número complexo é a razão de amplitudes. O ângulo é a fase.",
+          "from": "10@9:42"
+        }
+      ]
+    },
+    {
+      "icon": "chart-line",
+      "title": "Bode e Nyquist",
+      "text": "Dois desenhos da mesma informação. O **Bode** mostra o módulo e a fase contra a frequência. O **Nyquist** junta os dois numa curva no plano complexo. Nos dois, troca-se s por jω e varia-se ω.",
+      "week": 1,
+      "from": "11@2:47",
+      "examples": [
+        {
+          "title": "A régua do decibel",
+          "text": "0 dB vale 1. Cada 20 dB para baixo divide por 10.",
+          "from": "14@11:02"
+        },
+        {
+          "title": "Uma frequência, duas leituras",
+          "text": "Escolha a frequência e leia o módulo em cima e a fase embaixo.",
+          "from": "11@3:35"
+        },
+        {
+          "title": "A frequência do pico",
+          "text": "Com pouco amortecimento, uma frequência responde muito mais que as outras.",
+          "from": "11@4:21"
+        },
+        {
+          "title": "O mesmo ponto nos dois",
+          "text": "A altura no Bode é a distância até a origem no Nyquist.",
+          "from": "11@6:02"
+        }
+      ]
+    },
+    {
+      "icon": "orbit",
+      "title": "Contar voltas",
+      "text": "Leve um caminho fechado de s para a função e conte as voltas. Em **Z = N + P**, N são as voltas **horárias** da malha aberta em torno do −1, P são os polos instáveis dela, e Z, os da malha fechada. Estável é Z = 0.",
+      "week": 2,
+      "from": "12@12:19",
+      "examples": [
+        {
+          "title": "Caminho em volta de nada",
+          "text": "Sem polo nem zero dentro, a curva de G não envolve a origem.",
+          "from": "12@3:45"
+        },
+        {
+          "title": "Um polo dentro",
+          "text": "O caminho gira no horário. A curva de G dá a volta ao contrário.",
+          "from": "12@6:47"
+        },
+        {
+          "title": "Um zero dentro",
+          "text": "A curva de G dá a volta na origem no mesmo sentido do caminho.",
+          "from": "12@7:47"
+        },
+        {
+          "title": "Dois ganhos, duas curvas",
+          "text": "A malha aberta é estável. Com ganho 1, a curva deixa o −1 de fora. Com 2,5, ela o envolve.",
+          "from": "12@17:37"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Resumo do diagrama de Bode",
+        "by": "Prof. Dr. Bruno Lopes",
+        "youtube": "ps3s4enfkNo",
+        "length": "5:31",
+        "why": "Curto, bom para rever os dois gráficos depois da aula 11.",
+        "week": 1
+      },
+      {
+        "title": "O critério de Nyquist, parte 1",
+        "by": "Brian Douglas, em inglês",
+        "youtube": "sof3meN96MA",
+        "length": "16:40",
+        "captions": true,
+        "why": "Outra explicação do critério, para quando a aula 12 parecer rápida demais.",
+        "week": 2
+      },
+      {
+        "title": "O critério de Nyquist, parte 2",
+        "by": "Brian Douglas, em inglês",
+        "youtube": "tsgOstfoNhk",
+        "length": "18:49",
+        "captions": true,
+        "why": "Continua a parte 1. Assista depois de fazer o laboratório da semana.",
+        "week": 2
+      }
+    ],
+    "books": [
+      {
+        "title": "Diagrama de Bode",
+        "by": "Erik Cheever, Swarthmore College, em inglês",
+        "url": "https://lpsa.swarthmore.edu/Bode/Bode.html",
+        "why": "Como desenhar o Bode à mão, pedaço por pedaço.",
+        "week": 1,
+        "kind": "artigo",
+        "open": "Ler o artigo"
+      },
+      {
+        "title": "Diagrama de Bode",
+        "by": "Wikipédia",
+        "url": "https://pt.wikipedia.org/wiki/Diagrama_de_Bode",
+        "why": "Para consultar definições e termos em português.",
+        "week": 1,
+        "kind": "artigo",
+        "open": "Ler o artigo"
+      }
+    ]
+  },
+  "sources": {
+    "ctl-m3-q01": [
+      "10@3:18",
+      "10@3:43"
+    ],
+    "ctl-m3-q02": [
+      "10@3:43",
+      "10@10:33"
+    ],
+    "ctl-m3-q03": [
+      "11@1:26",
+      "11@1:50"
+    ],
+    "ctl-m3-q04": [
+      "11@2:47",
+      "11@3:14"
+    ],
+    "ctl-m3-q05": [
+      "14@11:02"
+    ],
+    "ctl-m3-q06": [
+      "11@4:21",
+      "11@5:05"
+    ],
+    "ctl-m3-q07": [
+      "11@1:26",
+      "11@1:50"
+    ],
+    "ctl-m3-q08": [
+      "11@6:02",
+      "11@6:54"
+    ],
+    "ctl-m3-q09": [
+      "12@6:47",
+      "12@9:08"
+    ],
+    "ctl-m3-q10": [
+      "12@9:08"
+    ],
+    "ctl-m3-q11": [
+      "12@13:43",
+      "12@15:19",
+      "12@17:37"
+    ],
+    "ctl-m3-q12": [
+      "12@12:48",
+      "12@13:13"
+    ],
+    "ctl-m3-q13": [
+      "12@11:29",
+      "12@11:57"
+    ],
+    "ctl-m3-q14": [
+      "12@15:19",
+      "14@9:27"
+    ],
+    "ctl-m3-q15": [
+      "12@12:19",
+      "12@12:48"
+    ],
+    "ctl-m3-q16": [
+      "12@17:37",
+      "12@16:39"
+    ],
+    "ctl-m3-fc01": [
+      "10@3:18"
+    ],
+    "ctl-m3-fc02": [
+      "10@3:18",
+      "10@8:19"
+    ],
+    "ctl-m3-fc03": [
+      "10@10:33"
+    ],
+    "ctl-m3-fc04": [
+      "10@13:23"
+    ],
+    "ctl-m3-fc05": [],
+    "ctl-m3-fc06": [
+      "11@1:26",
+      "11@1:50"
+    ],
+    "ctl-m3-fc07": [
+      "14@11:02"
+    ],
+    "ctl-m3-fc08": [
+      "14@11:02"
+    ],
+    "ctl-m3-fc09": [
+      "11@4:21",
+      "11@5:05"
+    ],
+    "ctl-m3-fc10": [
+      "11@5:34",
+      "11@6:02"
+    ],
+    "ctl-m3-fc11": [
+      "12@9:08"
+    ],
+    "ctl-m3-fc12": [
+      "12@6:47",
+      "12@7:18"
+    ],
+    "ctl-m3-fc13": [
+      "12@7:47",
+      "12@8:20"
+    ],
+    "ctl-m3-fc14": [
+      "12@2:54",
+      "12@3:45"
+    ],
+    "ctl-m3-fc15": [
+      "12@12:19",
+      "12@12:48"
+    ],
+    "ctl-m3-fc16": [
+      "12@11:57",
+      "12@12:19"
+    ],
+    "ctl-m3-fc17": [
+      "12@13:43"
+    ],
+    "ctl-m3-fc18": [
+      "12@12:48"
+    ],
+    "ctl-m3-fc19": [
+      "12@13:13"
+    ],
+    "ctl-m3-fc20": [
+      "12@15:19",
+      "12@17:37"
+    ]
+  },
+  "extras": {
+    "ctl-m3-q02": "As aulas dizem o que comparar. A leitura com estes números é complemento.",
+    "ctl-m3-q03": "As aulas mostram a troca de s por jω. A conta com este sistema é complemento.",
+    "ctl-m3-q05": "A aula diz que 0 dB vale 1. A regra dos 20 dB e a conta são complemento.",
+    "ctl-m3-q06": "A aula mostra o pico e por que fugir dele. A troca das peças é complemento.",
+    "ctl-m3-q10": "A aula dá a fórmula. A conta com estes números é complemento.",
+    "ctl-m3-q12": "A aula dá a regra. O caso resolvido é complemento.",
+    "ctl-m3-q14": "As aulas mostram a curva crescer com o ganho. A conta com −0,4 é complemento.",
+    "ctl-m3-fc03": "A aula define o módulo. A conta é complemento.",
+    "ctl-m3-fc04": "A aula compara duas ondas atrasadas. A conta em quartos de volta é complemento.",
+    "ctl-m3-fc08": "A aula diz que 0 dB vale 1. A regra dos 20 dB é complemento.",
+    "ctl-m3-fc18": "A aula dá a regra. A conta é complemento.",
+    "ctl-m3-fc19": "A aula dá a regra. O caso é complemento."
+  }
+}

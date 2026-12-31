@@ -1,0 +1,2304 @@
+{
+  "title": "Resposta em Frequência",
+  "questions": [
+    {
+      "id": "ctl-m3-q01",
+      "code": "CTL-301",
+      "category": "Conceitual",
+      "concept": "Entrada senoidal",
+      "interleaving": false,
+      "scenario": "Lembrete: seno é uma onda lisa que se repete. A frequência em rad/s diz o ritmo dela: uma volta tem 2π, cerca de 6,28 rad.",
+      "question": "Você empurra um sistema linear e estável com um seno de 3 rad/s. Passado o começo, o que sai?",
+      "options": [
+        "Um seno de 3 rad/s, sempre idêntico ao que entrou.",
+        "Um seno mais lento, que vai sumindo com o tempo.",
+        "Um seno de 3 rad/s, com outra amplitude e outra fase.",
+        "Um valor parado, igual à média do seno de entrada."
+      ],
+      "answerIndex": 2,
+      "explanation": "O sistema linear não inventa frequência nova: entra 3 rad/s, sai 3 rad/s. Mudam só o tamanho da onda e o atraso dela. A parte que some é o **transiente**, a acomodação do começo.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q02",
+      "code": "CTL-302",
+      "category": "Aplicacao",
+      "concept": "Amplitude e fase",
+      "interleaving": false,
+      "scenario": "Lembrete: seno é uma onda lisa que se repete. Uma volta completa da onda vale 360°.",
+      "question": "No gráfico, já em regime, qual é a razão de amplitudes (saída sobre entrada) e qual é a fase da saída?",
+      "visual": {
+        "type": "plot",
+        "title": "Entrada e saída no tempo",
+        "alt": "Duas ondas com período de 4 segundos. A entrada vai de −2 a 2. A saída vai de −1 a 1, e os topos dela não coincidem com os da entrada",
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -2.5,
+          2.5
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "sinal",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "yTicks": [
+          -2,
+          -1,
+          0,
+          1,
+          2
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.136,
+                0.423
+              ],
+              [
+                0.271,
+                0.826
+              ],
+              [
+                0.407,
+                1.193
+              ],
+              [
+                0.542,
+                1.505
+              ],
+              [
+                0.678,
+                1.75
+              ],
+              [
+                0.814,
+                1.915
+              ],
+              [
+                0.949,
+                1.994
+              ],
+              [
+                1.085,
+                1.982
+              ],
+              [
+                1.22,
+                1.881
+              ],
+              [
+                1.356,
+                1.695
+              ],
+              [
+                1.492,
+                1.433
+              ],
+              [
+                1.627,
+                1.106
+              ],
+              [
+                1.763,
+                0.728
+              ],
+              [
+                1.898,
+                0.318
+              ],
+              [
+                2.034,
+                -0.106
+              ],
+              [
+                2.169,
+                -0.526
+              ],
+              [
+                2.305,
+                -0.922
+              ],
+              [
+                2.441,
+                -1.276
+              ],
+              [
+                2.576,
+                -1.573
+              ],
+              [
+                2.712,
+                -1.799
+              ],
+              [
+                2.847,
+                -1.943
+              ],
+              [
+                2.983,
+                -1.999
+              ],
+              [
+                3.119,
+                -1.965
+              ],
+              [
+                3.254,
+                -1.843
+              ],
+              [
+                3.39,
+                -1.637
+              ],
+              [
+                3.525,
+                -1.357
+              ],
+              [
+                3.661,
+                -1.015
+              ],
+              [
+                3.797,
+                -0.628
+              ],
+              [
+                3.932,
+                -0.213
+              ],
+              [
+                4.068,
+                0.213
+              ],
+              [
+                4.203,
+                0.628
+              ],
+              [
+                4.339,
+                1.015
+              ],
+              [
+                4.475,
+                1.357
+              ],
+              [
+                4.61,
+                1.637
+              ],
+              [
+                4.746,
+                1.843
+              ],
+              [
+                4.881,
+                1.965
+              ],
+              [
+                5.017,
+                1.999
+              ],
+              [
+                5.153,
+                1.943
+              ],
+              [
+                5.288,
+                1.799
+              ],
+              [
+                5.424,
+                1.573
+              ],
+              [
+                5.559,
+                1.276
+              ],
+              [
+                5.695,
+                0.922
+              ],
+              [
+                5.831,
+                0.526
+              ],
+              [
+                5.966,
+                0.106
+              ],
+              [
+                6.102,
+                -0.318
+              ],
+              [
+                6.237,
+                -0.728
+              ],
+              [
+                6.373,
+                -1.106
+              ],
+              [
+                6.508,
+                -1.433
+              ],
+              [
+                6.644,
+                -1.695
+              ],
+              [
+                6.78,
+                -1.881
+              ],
+              [
+                6.915,
+                -1.982
+              ],
+              [
+                7.051,
+                -1.994
+              ],
+              [
+                7.186,
+                -1.915
+              ],
+              [
+                7.322,
+                -1.75
+              ],
+              [
+                7.458,
+                -1.505
+              ],
+              [
+                7.593,
+                -1.193
+              ],
+              [
+                7.729,
+                -0.826
+              ],
+              [
+                7.864,
+                -0.423
+              ],
+              [
+                8.0,
+                -0.0
+              ]
+            ],
+            "label": "entrada"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                -1.0
+              ],
+              [
+                0.136,
+                -0.977
+              ],
+              [
+                0.271,
+                -0.911
+              ],
+              [
+                0.407,
+                -0.803
+              ],
+              [
+                0.542,
+                -0.659
+              ],
+              [
+                0.678,
+                -0.485
+              ],
+              [
+                0.814,
+                -0.289
+              ],
+              [
+                0.949,
+                -0.08
+              ],
+              [
+                1.085,
+                0.133
+              ],
+              [
+                1.22,
+                0.339
+              ],
+              [
+                1.356,
+                0.53
+              ],
+              [
+                1.492,
+                0.698
+              ],
+              [
+                1.627,
+                0.833
+              ],
+              [
+                1.763,
+                0.931
+              ],
+              [
+                1.898,
+                0.987
+              ],
+              [
+                2.034,
+                0.999
+              ],
+              [
+                2.169,
+                0.965
+              ],
+              [
+                2.305,
+                0.887
+              ],
+              [
+                2.441,
+                0.77
+              ],
+              [
+                2.576,
+                0.618
+              ],
+              [
+                2.712,
+                0.437
+              ],
+              [
+                2.847,
+                0.237
+              ],
+              [
+                2.983,
+                0.027
+              ],
+              [
+                3.119,
+                -0.185
+              ],
+              [
+                3.254,
+                -0.389
+              ],
+              [
+                3.39,
+                -0.575
+              ],
+              [
+                3.525,
+                -0.735
+              ],
+              [
+                3.661,
+                -0.862
+              ],
+              [
+                3.797,
+                -0.949
+              ],
+              [
+                3.932,
+                -0.994
+              ],
+              [
+                4.068,
+                -0.994
+              ],
+              [
+                4.203,
+                -0.949
+              ],
+              [
+                4.339,
+                -0.862
+              ],
+              [
+                4.475,
+                -0.735
+              ],
+              [
+                4.61,
+                -0.575
+              ],
+              [
+                4.746,
+                -0.389
+              ],
+              [
+                4.881,
+                -0.185
+              ],
+              [
+                5.017,
+                0.027
+              ],
+              [
+                5.153,
+                0.237
+              ],
+              [
+                5.288,
+                0.437
+              ],
+              [
+                5.424,
+                0.618
+              ],
+              [
+                5.559,
+                0.77
+              ],
+              [
+                5.695,
+                0.887
+              ],
+              [
+                5.831,
+                0.965
+              ],
+              [
+                5.966,
+                0.999
+              ],
+              [
+                6.102,
+                0.987
+              ],
+              [
+                6.237,
+                0.931
+              ],
+              [
+                6.373,
+                0.833
+              ],
+              [
+                6.508,
+                0.698
+              ],
+              [
+                6.644,
+                0.53
+              ],
+              [
+                6.78,
+                0.339
+              ],
+              [
+                6.915,
+                0.133
+              ],
+              [
+                7.051,
+                -0.08
+              ],
+              [
+                7.186,
+                -0.289
+              ],
+              [
+                7.322,
+                -0.485
+              ],
+              [
+                7.458,
+                -0.659
+              ],
+              [
+                7.593,
+                -0.803
+              ],
+              [
+                7.729,
+                -0.911
+              ],
+              [
+                7.864,
+                -0.977
+              ],
+              [
+                8.0,
+                -1.0
+              ]
+            ],
+            "label": "saída",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "0,5 e −90°",
+        "2 e −90°",
+        "0,5 e +90°",
+        "2 e −180°"
+      ],
+      "answerIndex": 0,
+      "explanation": "A entrada chega a 2, e a saída, a 1: razão 1/2 = 0,5. O topo da saída vem 1 s depois do topo da entrada, e a onda repete a cada 4 s: um quarto de volta, 90°. É **atraso**, por isso o sinal é negativo. O erro comum é dividir ao contrário e achar 2.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q03",
+      "code": "CTL-303",
+      "category": "Aplicacao",
+      "concept": "Função de resposta em frequência",
+      "interleaving": false,
+      "scenario": "Lembrete: j é a unidade imaginária, com j² = −1. O módulo de um número complexo é o tamanho dele, a distância até a origem.",
+      "question": "Para $G(s) = \\frac{1}{s^2 + 5s + 4}$, qual é o módulo na frequência ω = 2 rad/s?",
+      "options": [
+        "0,06",
+        "0,25",
+        "0,2",
+        "0,1"
+      ],
+      "answerIndex": 3,
+      "explanation": "Troque s por j2. Como j² = −1, o s² vira −4 e cancela o 4: sobra $\\frac{1}{10j}$, de módulo 0,1. Quem esquece que j² = −1 soma 4 + 10 + 4 = 18 e acha 0,06. O 0,25 é o módulo em ω = 0.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q04",
+      "code": "CTL-304",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Diagrama de Bode",
+      "interleaving": false,
+      "scenario": "Lembrete: fase é o quanto a onda da saída está adiantada ou atrasada, em graus. Uma volta tem 360°.",
+      "question": "Marque o que o diagrama de Bode mostra:",
+      "options": [
+        "O valor da saída a cada instante",
+        "A razão de amplitudes em cada frequência",
+        "O sentido da volta em torno do −1",
+        "A fase da saída em cada frequência"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "O Bode são dois gráficos com a frequência no eixo x: em cima, o **módulo**; embaixo, a **fase**. O valor a cada instante é a resposta no tempo, com segundos no eixo x. A volta em torno do −1 se vê no Nyquist.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q05",
+      "code": "CTL-305",
+      "category": "Aplicacao",
+      "concept": "Decibel",
+      "interleaving": false,
+      "question": "No Bode, o módulo em 2 rad/s é −20 dB. Entra um seno de 2 rad/s com amplitude 5. Qual é a amplitude da saída?",
+      "options": [
+        "0,05",
+        "0,5",
+        "4",
+        "−100"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada 20 dB a menos divide por 10: −20 dB é 0,1. Então 5 × 0,1 = 0,5. O decibel não multiplica a amplitude direto, e amplitude não fica negativa: o sinal de menos só diz que a saída é menor que a entrada.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q06",
+      "code": "CTL-306",
+      "category": "Interleaving",
+      "concept": "Ressonância",
+      "interleaving": true,
+      "question": "A curva A é de uma massa com mola e amortecedor. Alguém trocou **uma** peça, e a curva virou B. O que ele fez?",
+      "visual": {
+        "type": "plot",
+        "title": "Razão de amplitudes por frequência",
+        "alt": "Duas curvas que começam em 0,25. A curva A sobe até perto de 1 em 2 rad/s e desce. A curva B sobe pouco, até 0,29, e desce",
+        "x": [
+          0,
+          5
+        ],
+        "y": [
+          0,
+          1.1
+        ],
+        "xLabel": "frequência (rad/s)",
+        "yLabel": "saída ÷ entrada",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "yTicks": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.25
+              ],
+              [
+                0.085,
+                0.25
+              ],
+              [
+                0.169,
+                0.252
+              ],
+              [
+                0.254,
+                0.254
+              ],
+              [
+                0.339,
+                0.257
+              ],
+              [
+                0.424,
+                0.261
+              ],
+              [
+                0.508,
+                0.267
+              ],
+              [
+                0.593,
+                0.273
+              ],
+              [
+                0.678,
+                0.281
+              ],
+              [
+                0.763,
+                0.291
+              ],
+              [
+                0.847,
+                0.302
+              ],
+              [
+                0.932,
+                0.316
+              ],
+              [
+                1.017,
+                0.332
+              ],
+              [
+                1.102,
+                0.352
+              ],
+              [
+                1.186,
+                0.376
+              ],
+              [
+                1.271,
+                0.405
+              ],
+              [
+                1.356,
+                0.441
+              ],
+              [
+                1.441,
+                0.487
+              ],
+              [
+                1.525,
+                0.544
+              ],
+              [
+                1.61,
+                0.617
+              ],
+              [
+                1.695,
+                0.709
+              ],
+              [
+                1.78,
+                0.821
+              ],
+              [
+                1.864,
+                0.935
+              ],
+              [
+                1.949,
+                1.005
+              ],
+              [
+                2.034,
+                0.975
+              ],
+              [
+                2.119,
+                0.857
+              ],
+              [
+                2.203,
+                0.717
+              ],
+              [
+                2.288,
+                0.594
+              ],
+              [
+                2.373,
+                0.496
+              ],
+              [
+                2.458,
+                0.42
+              ],
+              [
+                2.542,
+                0.361
+              ],
+              [
+                2.627,
+                0.314
+              ],
+              [
+                2.712,
+                0.276
+              ],
+              [
+                2.797,
+                0.246
+              ],
+              [
+                2.881,
+                0.22
+              ],
+              [
+                2.966,
+                0.199
+              ],
+              [
+                3.051,
+                0.181
+              ],
+              [
+                3.136,
+                0.166
+              ],
+              [
+                3.22,
+                0.152
+              ],
+              [
+                3.305,
+                0.14
+              ],
+              [
+                3.39,
+                0.13
+              ],
+              [
+                3.475,
+                0.121
+              ],
+              [
+                3.559,
+                0.113
+              ],
+              [
+                3.644,
+                0.106
+              ],
+              [
+                3.729,
+                0.099
+              ],
+              [
+                3.814,
+                0.093
+              ],
+              [
+                3.898,
+                0.088
+              ],
+              [
+                3.983,
+                0.083
+              ],
+              [
+                4.068,
+                0.079
+              ],
+              [
+                4.153,
+                0.075
+              ],
+              [
+                4.237,
+                0.071
+              ],
+              [
+                4.322,
+                0.067
+              ],
+              [
+                4.407,
+                0.064
+              ],
+              [
+                4.492,
+                0.061
+              ],
+              [
+                4.576,
+                0.058
+              ],
+              [
+                4.661,
+                0.056
+              ],
+              [
+                4.746,
+                0.054
+              ],
+              [
+                4.831,
+                0.051
+              ],
+              [
+                4.915,
+                0.049
+              ],
+              [
+                5.0,
+                0.047
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.25
+              ],
+              [
+                0.085,
+                0.25
+              ],
+              [
+                0.169,
+                0.251
+              ],
+              [
+                0.254,
+                0.252
+              ],
+              [
+                0.339,
+                0.254
+              ],
+              [
+                0.424,
+                0.256
+              ],
+              [
+                0.508,
+                0.258
+              ],
+              [
+                0.593,
+                0.261
+              ],
+              [
+                0.678,
+                0.264
+              ],
+              [
+                0.763,
+                0.267
+              ],
+              [
+                0.847,
+                0.271
+              ],
+              [
+                0.932,
+                0.274
+              ],
+              [
+                1.017,
+                0.278
+              ],
+              [
+                1.102,
+                0.282
+              ],
+              [
+                1.186,
+                0.285
+              ],
+              [
+                1.271,
+                0.287
+              ],
+              [
+                1.356,
+                0.288
+              ],
+              [
+                1.441,
+                0.289
+              ],
+              [
+                1.525,
+                0.287
+              ],
+              [
+                1.61,
+                0.285
+              ],
+              [
+                1.695,
+                0.28
+              ],
+              [
+                1.78,
+                0.274
+              ],
+              [
+                1.864,
+                0.266
+              ],
+              [
+                1.949,
+                0.256
+              ],
+              [
+                2.034,
+                0.246
+              ],
+              [
+                2.119,
+                0.234
+              ],
+              [
+                2.203,
+                0.223
+              ],
+              [
+                2.288,
+                0.211
+              ],
+              [
+                2.373,
+                0.199
+              ],
+              [
+                2.458,
+                0.188
+              ],
+              [
+                2.542,
+                0.177
+              ],
+              [
+                2.627,
+                0.167
+              ],
+              [
+                2.712,
+                0.157
+              ],
+              [
+                2.797,
+                0.148
+              ],
+              [
+                2.881,
+                0.139
+              ],
+              [
+                2.966,
+                0.131
+              ],
+              [
+                3.051,
+                0.124
+              ],
+              [
+                3.136,
+                0.117
+              ],
+              [
+                3.22,
+                0.11
+              ],
+              [
+                3.305,
+                0.104
+              ],
+              [
+                3.39,
+                0.099
+              ],
+              [
+                3.475,
+                0.094
+              ],
+              [
+                3.559,
+                0.089
+              ],
+              [
+                3.644,
+                0.085
+              ],
+              [
+                3.729,
+                0.081
+              ],
+              [
+                3.814,
+                0.077
+              ],
+              [
+                3.898,
+                0.073
+              ],
+              [
+                3.983,
+                0.07
+              ],
+              [
+                4.068,
+                0.067
+              ],
+              [
+                4.153,
+                0.064
+              ],
+              [
+                4.237,
+                0.061
+              ],
+              [
+                4.322,
+                0.059
+              ],
+              [
+                4.407,
+                0.056
+              ],
+              [
+                4.492,
+                0.054
+              ],
+              [
+                4.576,
+                0.052
+              ],
+              [
+                4.661,
+                0.05
+              ],
+              [
+                4.746,
+                0.048
+              ],
+              [
+                4.831,
+                0.046
+              ],
+              [
+                4.915,
+                0.045
+              ],
+              [
+                5.0,
+                0.043
+              ]
+            ],
+            "label": "B",
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "Pôs uma massa mais pesada.",
+        "Pôs uma mola mais dura.",
+        "Pôs um amortecedor mais fraco.",
+        "Pôs um amortecedor mais forte."
+      ],
+      "answerIndex": 3,
+      "explanation": "As duas curvas começam no mesmo valor, 1/k = 0,25: a mola é a mesma. O pico é a **ressonância**, e quem segura o pico é o amortecedor. Com massa maior, o pico iria para uma frequência mais baixa e ficaria ainda mais alto.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q07",
+      "code": "CTL-307",
+      "category": "Interleaving",
+      "concept": "Números complexos",
+      "interleaving": true,
+      "question": "Para achar a resposta em frequência, a aula troca s por jω. Que parte do plano complexo essa troca percorre?",
+      "options": [
+        "O eixo real",
+        "O eixo imaginário",
+        "O lado esquerdo",
+        "O lado direito"
+      ],
+      "answerIndex": 1,
+      "explanation": "Em s = σ + jω, a troca faz σ = 0. Sobra só a parte imaginária: o ponto anda em cima do eixo vertical. É o lugar das ondas que nem crescem nem somem. O lado esquerdo é o das respostas que somem.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q08",
+      "code": "CTL-308",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Diagrama de Nyquist",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Num diagrama de Nyquist sem marcas de frequência, não dá para dizer em que frequência a resposta é maior.",
+        "second": "No Nyquist, os eixos são a parte real e a parte imaginária, e a frequência não tem eixo próprio."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. No Nyquist, cada ponto é um número complexo, com parte real e imaginária. A frequência é só o caminho andado ao longo da curva, sem régua. No Bode, ela tem um eixo só dela, e o pico salta aos olhos.",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-q09",
+      "code": "CTL-309",
+      "category": "Aplicacao",
+      "concept": "Princípio do argumento",
+      "interleaving": false,
+      "question": "A função é $G(s) = \\frac{s + 2}{s + 1}$. O s percorre o círculo do gráfico uma vez, no sentido **horário**. O que a curva de G faz em torno da origem?",
+      "visual": {
+        "type": "plot",
+        "title": "Plano s",
+        "alt": "Um círculo de raio 0,5 em volta do ponto −1, marcado com um X. O ponto −2, marcado com uma bolinha vazia, fica fora do círculo",
+        "x": [
+          -3,
+          1
+        ],
+        "y": [
+          -1,
+          1
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -3,
+          -2,
+          -1,
+          0,
+          1
+        ],
+        "yTicks": [
+          -1,
+          0,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                -0.5,
+                -0.0
+              ],
+              [
+                -0.503,
+                -0.053
+              ],
+              [
+                -0.511,
+                -0.106
+              ],
+              [
+                -0.525,
+                -0.157
+              ],
+              [
+                -0.545,
+                -0.207
+              ],
+              [
+                -0.569,
+                -0.254
+              ],
+              [
+                -0.599,
+                -0.298
+              ],
+              [
+                -0.633,
+                -0.339
+              ],
+              [
+                -0.671,
+                -0.376
+              ],
+              [
+                -0.713,
+                -0.409
+              ],
+              [
+                -0.758,
+                -0.437
+              ],
+              [
+                -0.806,
+                -0.461
+              ],
+              [
+                -0.856,
+                -0.479
+              ],
+              [
+                -0.907,
+                -0.491
+              ],
+              [
+                -0.96,
+                -0.498
+              ],
+              [
+                -1.013,
+                -0.5
+              ],
+              [
+                -1.066,
+                -0.496
+              ],
+              [
+                -1.119,
+                -0.486
+              ],
+              [
+                -1.17,
+                -0.47
+              ],
+              [
+                -1.219,
+                -0.45
+              ],
+              [
+                -1.265,
+                -0.424
+              ],
+              [
+                -1.309,
+                -0.393
+              ],
+              [
+                -1.349,
+                -0.358
+              ],
+              [
+                -1.385,
+                -0.319
+              ],
+              [
+                -1.417,
+                -0.276
+              ],
+              [
+                -1.444,
+                -0.231
+              ],
+              [
+                -1.466,
+                -0.182
+              ],
+              [
+                -1.482,
+                -0.132
+              ],
+              [
+                -1.494,
+                -0.08
+              ],
+              [
+                -1.499,
+                -0.027
+              ],
+              [
+                -1.499,
+                0.027
+              ],
+              [
+                -1.494,
+                0.08
+              ],
+              [
+                -1.482,
+                0.132
+              ],
+              [
+                -1.466,
+                0.182
+              ],
+              [
+                -1.444,
+                0.231
+              ],
+              [
+                -1.417,
+                0.276
+              ],
+              [
+                -1.385,
+                0.319
+              ],
+              [
+                -1.349,
+                0.358
+              ],
+              [
+                -1.309,
+                0.393
+              ],
+              [
+                -1.265,
+                0.424
+              ],
+              [
+                -1.219,
+                0.45
+              ],
+              [
+                -1.17,
+                0.47
+              ],
+              [
+                -1.119,
+                0.486
+              ],
+              [
+                -1.066,
+                0.496
+              ],
+              [
+                -1.013,
+                0.5
+              ],
+              [
+                -0.96,
+                0.498
+              ],
+              [
+                -0.907,
+                0.491
+              ],
+              [
+                -0.856,
+                0.479
+              ],
+              [
+                -0.806,
+                0.461
+              ],
+              [
+                -0.758,
+                0.437
+              ],
+              [
+                -0.713,
+                0.409
+              ],
+              [
+                -0.671,
+                0.376
+              ],
+              [
+                -0.633,
+                0.339
+              ],
+              [
+                -0.599,
+                0.298
+              ],
+              [
+                -0.569,
+                0.254
+              ],
+              [
+                -0.545,
+                0.207
+              ],
+              [
+                -0.525,
+                0.157
+              ],
+              [
+                -0.511,
+                0.106
+              ],
+              [
+                -0.503,
+                0.053
+              ],
+              [
+                -0.5,
+                0.0
+              ]
+            ]
+          }
+        ],
+        "marks": [
+          {
+            "x": -1,
+            "y": 0,
+            "mark": "x"
+          },
+          {
+            "x": -2,
+            "y": 0,
+            "mark": "o"
+          }
+        ],
+        "equal": true
+      },
+      "options": [
+        "Nenhuma volta",
+        "Uma volta horária",
+        "Uma volta anti-horária",
+        "Duas voltas anti-horárias"
+      ],
+      "answerIndex": 2,
+      "explanation": "O círculo envolve só o polo em −1. Pela aula, N = Z − P = 0 − 1 = −1, e N conta voltas no sentido horário. O sinal negativo é uma volta ao contrário: **anti-horária**. O erro comum é achar que todo giro mantém o sentido: isso vale para o zero.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q10",
+      "code": "CTL-310",
+      "category": "Aplicacao",
+      "concept": "Princípio do argumento",
+      "interleaving": false,
+      "question": "Um caminho fechado, no sentido horário, envolve 3 zeros e 1 polo de uma função. Quantas voltas a curva dela dá em torno da origem?",
+      "options": [
+        "Duas, no sentido horário",
+        "Duas, no anti-horário",
+        "Quatro, no sentido horário",
+        "Três, no sentido horário"
+      ],
+      "answerIndex": 0,
+      "explanation": "N = Z − P = 3 − 1 = 2, positivo: duas voltas no mesmo sentido do caminho. Cada zero dentro soma uma volta horária, e cada polo desfaz uma. Quem soma em vez de subtrair acha quatro.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q11",
+      "code": "CTL-311",
+      "category": "Aplicacao",
+      "concept": "Critério de Nyquist",
+      "interleaving": false,
+      "question": "As curvas A e B são da mesma malha aberta, com ganhos diferentes. O ✕ marca o ponto −1. A malha aberta não tem polos no lado direito. O que se conclui das malhas **fechadas**?",
+      "visual": {
+        "type": "plot",
+        "title": "Nyquist da malha aberta",
+        "alt": "Duas curvas fechadas. A curva A cruza o eixo real à esquerda em −0,67. A curva B cruza em −1,67. O ponto −1 está marcado com um X",
+        "x": [
+          -3,
+          7
+        ],
+        "y": [
+          -5,
+          5
+        ],
+        "xLabel": "parte real",
+        "yLabel": "parte imaginária",
+        "xTicks": [
+          -3,
+          -1,
+          1,
+          3,
+          5,
+          7
+        ],
+        "yTicks": [
+          -4,
+          -2,
+          0,
+          2,
+          4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                1.0,
+                -0.0
+              ],
+              [
+                0.951,
+                -0.257
+              ],
+              [
+                0.812,
+                -0.478
+              ],
+              [
+                0.603,
+                -0.635
+              ],
+              [
+                0.353,
+                -0.713
+              ],
+              [
+                0.092,
+                -0.707
+              ],
+              [
+                -0.156,
+                -0.624
+              ],
+              [
+                -0.371,
+                -0.474
+              ],
+              [
+                -0.54,
+                -0.273
+              ],
+              [
+                -0.654,
+                -0.038
+              ],
+              [
+                -0.711,
+                0.218
+              ],
+              [
+                -0.712,
+                0.481
+              ],
+              [
+                -0.657,
+                0.737
+              ],
+              [
+                -0.554,
+                0.978
+              ],
+              [
+                -0.406,
+                1.195
+              ],
+              [
+                -0.222,
+                1.382
+              ],
+              [
+                -0.007,
+                1.533
+              ],
+              [
+                0.23,
+                1.645
+              ],
+              [
+                0.483,
+                1.716
+              ],
+              [
+                0.743,
+                1.745
+              ],
+              [
+                1.006,
+                1.731
+              ],
+              [
+                1.262,
+                1.677
+              ],
+              [
+                1.507,
+                1.583
+              ],
+              [
+                1.735,
+                1.452
+              ],
+              [
+                1.94,
+                1.289
+              ],
+              [
+                2.119,
+                1.096
+              ],
+              [
+                2.266,
+                0.879
+              ],
+              [
+                2.379,
+                0.642
+              ],
+              [
+                2.456,
+                0.391
+              ],
+              [
+                2.495,
+                0.131
+              ],
+              [
+                2.495,
+                -0.131
+              ],
+              [
+                2.456,
+                -0.391
+              ],
+              [
+                2.379,
+                -0.642
+              ],
+              [
+                2.266,
+                -0.879
+              ],
+              [
+                2.119,
+                -1.096
+              ],
+              [
+                1.94,
+                -1.289
+              ],
+              [
+                1.735,
+                -1.452
+              ],
+              [
+                1.507,
+                -1.583
+              ],
+              [
+                1.262,
+                -1.677
+              ],
+              [
+                1.006,
+                -1.731
+              ],
+              [
+                0.743,
+                -1.745
+              ],
+              [
+                0.483,
+                -1.716
+              ],
+              [
+                0.23,
+                -1.645
+              ],
+              [
+                -0.007,
+                -1.533
+              ],
+              [
+                -0.222,
+                -1.382
+              ],
+              [
+                -0.406,
+                -1.195
+              ],
+              [
+                -0.554,
+                -0.978
+              ],
+              [
+                -0.657,
+                -0.737
+              ],
+              [
+                -0.712,
+                -0.481
+              ],
+              [
+                -0.711,
+                -0.218
+              ],
+              [
+                -0.654,
+                0.038
+              ],
+              [
+                -0.54,
+                0.273
+              ],
+              [
+                -0.371,
+                0.474
+              ],
+              [
+                -0.156,
+                0.624
+              ],
+              [
+                0.092,
+                0.707
+              ],
+              [
+                0.353,
+                0.713
+              ],
+              [
+                0.603,
+                0.635
+              ],
+              [
+                0.812,
+                0.478
+              ],
+              [
+                0.951,
+                0.257
+              ],
+              [
+                1.0,
+                0.0
+              ]
+            ],
+            "label": "A"
+          },
+          {
+            "points": [
+              [
+                2.5,
+                -0.0
+              ],
+              [
+                2.377,
+                -0.641
+              ],
+              [
+                2.029,
+                -1.194
+              ],
+              [
+                1.508,
+                -1.588
+              ],
+              [
+                0.884,
+                -1.783
+              ],
+              [
+                0.23,
+                -1.768
+              ],
+              [
+                -0.391,
+                -1.559
+              ],
+              [
+                -0.928,
+                -1.185
+              ],
+              [
+                -1.35,
+                -0.684
+              ],
+              [
+                -1.636,
+                -0.094
+              ],
+              [
+                -1.779,
+                0.546
+              ],
+              [
+                -1.779,
+                1.201
+              ],
+              [
+                -1.644,
+                1.843
+              ],
+              [
+                -1.385,
+                2.445
+              ],
+              [
+                -1.016,
+                2.988
+              ],
+              [
+                -0.555,
+                3.455
+              ],
+              [
+                -0.018,
+                3.832
+              ],
+              [
+                0.575,
+                4.113
+              ],
+              [
+                1.206,
+                4.29
+              ],
+              [
+                1.859,
+                4.362
+              ],
+              [
+                2.514,
+                4.328
+              ],
+              [
+                3.156,
+                4.192
+              ],
+              [
+                3.769,
+                3.957
+              ],
+              [
+                4.338,
+                3.631
+              ],
+              [
+                4.851,
+                3.222
+              ],
+              [
+                5.297,
+                2.74
+              ],
+              [
+                5.665,
+                2.197
+              ],
+              [
+                5.948,
+                1.605
+              ],
+              [
+                6.141,
+                0.977
+              ],
+              [
+                6.238,
+                0.328
+              ],
+              [
+                6.238,
+                -0.328
+              ],
+              [
+                6.141,
+                -0.977
+              ],
+              [
+                5.948,
+                -1.605
+              ],
+              [
+                5.665,
+                -2.197
+              ],
+              [
+                5.297,
+                -2.74
+              ],
+              [
+                4.851,
+                -3.222
+              ],
+              [
+                4.338,
+                -3.631
+              ],
+              [
+                3.769,
+                -3.957
+              ],
+              [
+                3.156,
+                -4.192
+              ],
+              [
+                2.514,
+                -4.328
+              ],
+              [
+                1.859,
+                -4.362
+              ],
+              [
+                1.206,
+                -4.29
+              ],
+              [
+                0.575,
+                -4.113
+              ],
+              [
+                -0.018,
+                -3.832
+              ],
+              [
+                -0.555,
+                -3.455
+              ],
+              [
+                -1.016,
+                -2.988
+              ],
+              [
+                -1.385,
+                -2.445
+              ],
+              [
+                -1.644,
+                -1.843
+              ],
+              [
+                -1.779,
+                -1.201
+              ],
+              [
+                -1.779,
+                -0.546
+              ],
+              [
+                -1.636,
+                0.094
+              ],
+              [
+                -1.35,
+                0.684
+              ],
+              [
+                -0.928,
+                1.185
+              ],
+              [
+                -0.391,
+                1.559
+              ],
+              [
+                0.23,
+                1.768
+              ],
+              [
+                0.884,
+                1.783
+              ],
+              [
+                1.508,
+                1.588
+              ],
+              [
+                2.029,
+                1.194
+              ],
+              [
+                2.377,
+                0.641
+              ],
+              [
+                2.5,
+                0.0
+              ]
+            ],
+            "label": "B",
+            "dash": true
+          }
+        ],
+        "marks": [
+          {
+            "x": -1,
+            "y": 0,
+            "mark": "x"
+          }
+        ],
+        "equal": true
+      },
+      "options": [
+        "As duas são estáveis.",
+        "A é instável, e B é estável.",
+        "As duas são instáveis.",
+        "A é estável, e B é instável."
+      ],
+      "answerIndex": 3,
+      "explanation": "Com P = 0, sobra Z = N: qualquer volta horária em torno do −1 é polo instável na malha fechada. A curva A passa à direita do −1, sem envolver. A curva B envolve. As duas passam em volta da origem, mas não é ali que se conta.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q12",
+      "code": "CTL-312",
+      "category": "Aplicacao",
+      "concept": "Critério de Nyquist",
+      "interleaving": false,
+      "question": "A malha aberta tem **um** polo no lado direito. A curva de Nyquist dela dá **uma** volta em torno do −1, no sentido anti-horário. Quantos polos instáveis a malha fechada tem?",
+      "options": [
+        "Nenhum",
+        "Um",
+        "Dois",
+        "Três"
+      ],
+      "answerIndex": 0,
+      "explanation": "N conta voltas horárias, então uma volta ao contrário é N = −1. Com P = 1, dá Z = N + P = −1 + 1 = 0: a malha fechada é estável. Quem esquece o sinal da volta soma 1 + 1 e acha dois.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q13",
+      "code": "CTL-313",
+      "category": "Aplicacao",
+      "concept": "Critério de Nyquist",
+      "interleaving": false,
+      "question": "Um colega desenha a malha **aberta**, vê a curva dar uma volta em torno da origem e diz que a malha fechada é instável. Onde está o erro?",
+      "options": [
+        "A volta só conta com ganho maior que 1.",
+        "A volta que conta é em torno do −1.",
+        "A volta só conta no sentido anti-horário.",
+        "A volta que conta é a dos zeros de G."
+      ],
+      "answerIndex": 1,
+      "explanation": "Contar em torno da **origem** serve para a curva de 1 + L. Quando se desenha só L, a malha aberta, a curva inteira está deslocada de 1 para a esquerda, e a contagem passa para o −1.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q14",
+      "code": "CTL-314",
+      "category": "Interleaving",
+      "concept": "Margem de ganho",
+      "interleaving": true,
+      "question": "A malha aberta é estável. Com ganho 1, a curva de Nyquist cruza o eixo real negativo só em −0,4. Até que ganho a malha fechada aguenta?",
+      "options": [
+        "0,4",
+        "0,6",
+        "2,5",
+        "1,4"
+      ],
+      "answerIndex": 2,
+      "explanation": "O ganho estica a curva inteira. O cruzamento chega no −1 quando 0,4 × K = 1, ou seja, K = 1 ÷ 0,4 = 2,5. O 0,6 é a distância que falta, mas o ganho multiplica, não soma. No módulo de PID, esse número se chama **margem de ganho**.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q15",
+      "code": "CTL-315",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Critério de Nyquist",
+      "interleaving": false,
+      "question": "Você quer saber se a malha fechada é estável. Marque do que o critério de Nyquist precisa:",
+      "options": [
+        "A curva da malha fechada",
+        "A curva da malha aberta",
+        "Os polos da malha fechada",
+        "Os polos instáveis da malha aberta"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "A curva da malha aberta dá **N**, as voltas em torno do −1. Os polos dela no lado direito dão **P**. Somando, sai **Z**, os polos instáveis da malha fechada. Se você já tivesse os polos da malha fechada, não precisaria do critério.",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-q16",
+      "code": "CTL-316",
+      "category": "Interleaving",
+      "concept": "Lugar das raízes",
+      "interleaving": true,
+      "question": "Com ganho 1,5, a curva de Nyquist da aula passa bem em cima do −1. Onde estão dois dos polos da malha fechada?",
+      "options": [
+        "No eixo real, à esquerda.",
+        "Juntos, em cima da origem.",
+        "No lado direito do plano.",
+        "Em cima do eixo imaginário."
+      ],
+      "answerIndex": 3,
+      "explanation": "Passar em cima do −1 quer dizer que 1 + L vale zero para algum s = jω. Esse s é um polo da malha fechada, e ele está no **eixo imaginário**. É o limite: a resposta oscila sem crescer nem sumir, a mesma conclusão do lugar das raízes e de Routh.",
+      "week": 2
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ctl-m3-fc01",
+      "front": "Entra um seno num sistema linear estável. Depois do começo, o que **não** muda?",
+      "back": "A **frequência**. A saída é um seno do mesmo ritmo; mudam a amplitude e a fase.",
+      "tag": "Seno",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc02",
+      "front": "O que é o **transiente**?",
+      "back": "A parte da resposta que aparece no começo e some. Num sistema estável, sobra o **regime permanente**.",
+      "tag": "Seno",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc03",
+      "front": "Entra um seno de amplitude 4 e sai um de amplitude 1. Qual é o módulo da função de transferência nessa frequência?",
+      "back": "1 ÷ 4 = **0,25**. O módulo é a amplitude da saída dividida pela da entrada.",
+      "tag": "Amplitude",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc04",
+      "front": "Uma volta tem 360°. O que quer dizer uma fase de **−90°**?",
+      "back": "A saída está atrasada um **quarto de volta**: quando a entrada chega ao topo, a saída ainda está no meio da subida.",
+      "tag": "Fase",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc05",
+      "front": "Quanto dura uma volta de um seno de 2 rad/s?",
+      "back": "2π ÷ 2 = π, cerca de **3,14 s**. Uma volta tem 2π rad, uns 6,28.",
+      "tag": "Seno",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc06",
+      "front": "Que troca transforma $G(s)$ na resposta em frequência?",
+      "back": "Trocar **s por jω**. Para cada ω, o resultado é um número complexo, com módulo e fase.",
+      "tag": "Bode",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc07",
+      "front": "Quanto vale **0 dB**?",
+      "back": "Vale **1**: a saída tem o mesmo tamanho da entrada.",
+      "tag": "Decibel",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc08",
+      "front": "Quanto vale **−40 dB**?",
+      "back": "**0,01**. São dois passos de 20 dB para baixo, e cada um divide por 10.",
+      "tag": "Decibel",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc09",
+      "front": "O que é a **ressonância** no gráfico de amplitude?",
+      "back": "O **pico**: a frequência em que a mesma força dá a maior resposta. Para evitar vibração, fuja dela.",
+      "tag": "Bode",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc10",
+      "front": "Quais são os eixos do diagrama de **Nyquist**?",
+      "back": "A **parte real** e a **parte imaginária** de $G(jω)$. A frequência não tem eixo: ela corre ao longo da curva.",
+      "tag": "Nyquist",
+      "week": 1
+    },
+    {
+      "id": "ctl-m3-fc11",
+      "front": "No princípio do argumento, o que é $N = Z − P$?",
+      "back": "As voltas **horárias** da curva em torno da origem: zeros menos polos envolvidos por um caminho também horário.",
+      "tag": "Argumento",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc12",
+      "front": "O caminho de s gira no horário e envolve só um **polo**. Para que lado a curva de G gira em torno da origem?",
+      "back": "No sentido **anti-horário**. O polo inverte o giro.",
+      "tag": "Argumento",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc13",
+      "front": "O caminho de s gira no horário e envolve só um **zero**. O que faz a curva de G?",
+      "back": "Dá uma volta em torno da origem no mesmo sentido, **horário**.",
+      "tag": "Argumento",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc14",
+      "front": "O caminho de s não envolve polo nem zero. E a curva de G?",
+      "back": "Ela fecha **sem envolver** a origem: zero voltas.",
+      "tag": "Argumento",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc15",
+      "front": "Em $Z = N + P$, o que é cada letra?",
+      "back": "**Z**: polos instáveis da malha fechada. **N**: voltas horárias em torno do −1. **P**: polos instáveis da malha aberta.",
+      "tag": "Critério",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc16",
+      "front": "O critério de Nyquist desenha qual malha, e fala de qual?",
+      "back": "Desenha a malha **aberta** e diz se a **fechada** é estável.",
+      "tag": "Critério",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc17",
+      "front": "A malha aberta é estável. O que a curva de Nyquist não pode fazer?",
+      "back": "Dar a volta no **−1**. Com P = 0, qualquer volta horária é polo instável na malha fechada.",
+      "tag": "Critério",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc18",
+      "front": "P = 0 e a curva dá duas voltas horárias no −1. Quantos polos instáveis tem a malha fechada?",
+      "back": "Z = 2 + 0 = **2**.",
+      "tag": "Critério",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc19",
+      "front": "P = 1 e a curva não dá nenhuma volta no −1. A malha fechada é estável?",
+      "back": "**Não**. Z = 0 + 1 = 1 polo instável. Faltou uma volta anti-horária.",
+      "tag": "Critério",
+      "week": 2
+    },
+    {
+      "id": "ctl-m3-fc20",
+      "front": "A curva de Nyquist passa bem em cima do **−1**. O que isso diz?",
+      "back": "A malha fechada está no **limite**: oscila sem crescer nem sumir.",
+      "tag": "Critério",
+      "week": 2
+    }
+  ]
+}

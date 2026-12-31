@@ -1,0 +1,2674 @@
+{
+  "title": "EDO e Laplace",
+  "questions": [
+    {
+      "id": "mat-m3-q01",
+      "code": "MAT-301",
+      "category": "Aplicacao",
+      "concept": "Solução exponencial",
+      "interleaving": false,
+      "question": "Que função obedece a `ẋ = −2x`, com x(0) = 5?",
+      "options": [
+        "$5e^{2t}$",
+        "$5e^{−2t}$",
+        "$−2e^{5t}$",
+        "$5 − 2t$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Derive e confira: a derivada de $5e^{−2t}$ é $−10e^{−2t}$, que é −2 vezes ela mesma. Em t = 0, dá 5. A reta 5 − 2t tem inclinação sempre igual, mas aqui a inclinação depende do valor de x.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q02",
+      "code": "MAT-302",
+      "category": "Aplicacao",
+      "concept": "Constante de tempo",
+      "interleaving": false,
+      "question": "Em `ẋ = −0,5x`, qual é a constante de tempo?",
+      "options": [
+        "0,5 s",
+        "−0,5 s",
+        "2 s",
+        "5 s"
+      ],
+      "answerIndex": 2,
+      "explanation": "A solução é $x(0)e^{−0{,}5t}$. A constante de tempo é o t que deixa o expoente em −1: 1/0,5 = 2 s. Quem responde 0,5 leu o **ritmo**, e não o tempo.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q03",
+      "code": "MAT-303",
+      "category": "Aplicacao",
+      "concept": "Ler a constante de tempo",
+      "interleaving": false,
+      "question": "A curva começa em 8 e cai para zero. Qual é a constante de tempo?",
+      "visual": {
+        "type": "plot",
+        "title": "Descarga",
+        "alt": "Curva que cai de 8 até perto de zero em 15 segundos. Passa por 3 em 3 segundos e por 1 em 6 segundos",
+        "x": [
+          0,
+          15
+        ],
+        "y": [
+          0,
+          8.5
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "x",
+        "xTicks": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15
+        ],
+        "yTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                8.0
+              ],
+              [
+                0.254,
+                7.35
+              ],
+              [
+                0.508,
+                6.753
+              ],
+              [
+                0.763,
+                6.204
+              ],
+              [
+                1.017,
+                5.7
+              ],
+              [
+                1.271,
+                5.237
+              ],
+              [
+                1.525,
+                4.811
+              ],
+              [
+                1.78,
+                4.42
+              ],
+              [
+                2.034,
+                4.061
+              ],
+              [
+                2.288,
+                3.731
+              ],
+              [
+                2.542,
+                3.428
+              ],
+              [
+                2.797,
+                3.149
+              ],
+              [
+                3.051,
+                2.894
+              ],
+              [
+                3.305,
+                2.658
+              ],
+              [
+                3.559,
+                2.442
+              ],
+              [
+                3.814,
+                2.244
+              ],
+              [
+                4.068,
+                2.062
+              ],
+              [
+                4.322,
+                1.894
+              ],
+              [
+                4.576,
+                1.74
+              ],
+              [
+                4.831,
+                1.599
+              ],
+              [
+                5.085,
+                1.469
+              ],
+              [
+                5.339,
+                1.35
+              ],
+              [
+                5.593,
+                1.24
+              ],
+              [
+                5.847,
+                1.139
+              ],
+              [
+                6.102,
+                1.047
+              ],
+              [
+                6.356,
+                0.962
+              ],
+              [
+                6.61,
+                0.883
+              ],
+              [
+                6.864,
+                0.812
+              ],
+              [
+                7.119,
+                0.746
+              ],
+              [
+                7.373,
+                0.685
+              ],
+              [
+                7.627,
+                0.629
+              ],
+              [
+                7.881,
+                0.578
+              ],
+              [
+                8.136,
+                0.531
+              ],
+              [
+                8.39,
+                0.488
+              ],
+              [
+                8.644,
+                0.448
+              ],
+              [
+                8.898,
+                0.412
+              ],
+              [
+                9.153,
+                0.379
+              ],
+              [
+                9.407,
+                0.348
+              ],
+              [
+                9.661,
+                0.32
+              ],
+              [
+                9.915,
+                0.294
+              ],
+              [
+                10.169,
+                0.27
+              ],
+              [
+                10.424,
+                0.248
+              ],
+              [
+                10.678,
+                0.228
+              ],
+              [
+                10.932,
+                0.209
+              ],
+              [
+                11.186,
+                0.192
+              ],
+              [
+                11.441,
+                0.177
+              ],
+              [
+                11.695,
+                0.162
+              ],
+              [
+                11.949,
+                0.149
+              ],
+              [
+                12.203,
+                0.137
+              ],
+              [
+                12.458,
+                0.126
+              ],
+              [
+                12.712,
+                0.116
+              ],
+              [
+                12.966,
+                0.106
+              ],
+              [
+                13.22,
+                0.098
+              ],
+              [
+                13.475,
+                0.09
+              ],
+              [
+                13.729,
+                0.082
+              ],
+              [
+                13.983,
+                0.076
+              ],
+              [
+                14.237,
+                0.07
+              ],
+              [
+                14.492,
+                0.064
+              ],
+              [
+                14.746,
+                0.059
+              ],
+              [
+                15.0,
+                0.054
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "3 s",
+        "1 s",
+        "6 s",
+        "8 s"
+      ],
+      "answerIndex": 0,
+      "explanation": "Depois de uma constante de tempo, sobram 37% do começo: 0,37 · 8 é perto de 3. A curva passa por 3 em t = 3 s. O 8 é o valor inicial, não um tempo.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q04",
+      "code": "MAT-304",
+      "category": "Aplicacao",
+      "concept": "Café esfriando",
+      "interleaving": false,
+      "question": "O café está a 80 °C, e a sala, a 20 °C. A constante de tempo é 10 min. A quantos graus ele está depois de 10 min?",
+      "options": [
+        "30 °C",
+        "22 °C",
+        "50 °C",
+        "42 °C"
+      ],
+      "answerIndex": 3,
+      "explanation": "O que cai para 37% é a **diferença** para a sala: 60 vira 22. Somando a sala, 20 + 22 = 42 °C. Quem acha 30 tirou 37% de 80 e esqueceu a sala. Quem acha 22 parou na diferença.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q05",
+      "code": "MAT-305",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Ordem da equação",
+      "interleaving": false,
+      "question": "Marque as equações diferenciais de **primeira ordem**:",
+      "options": [
+        "`ẋ = −3x`",
+        "`ẍ + x = 0`",
+        "`ẋ = 2t`",
+        "`x² = 4t`"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "A ordem é a da maior derivada. `ẋ = 2t` também conta: ela dá a derivada, e resolver é integrar. `ẍ + x = 0` é de segunda ordem. `x² = 4t` tem um quadrado, mas nenhuma derivada, então não é diferencial.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q06",
+      "code": "MAT-306",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Condição inicial",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "A equação `ẋ = −3x`, sozinha, tem infinitas soluções.",
+        "second": "Dada uma condição inicial, só uma das soluções passa por ela."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras. Mas a II não explica a I: ela diz como **escolher** uma solução. O motivo da I é que $Ce^{−3t}$ serve para qualquer valor de C.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q07",
+      "code": "MAT-307",
+      "category": "Interleaving",
+      "concept": "Crescer ou sumir",
+      "interleaving": true,
+      "question": "Um sistema obedece a `ẋ = 2x` e está quase parado, com x(0) = 0,01. O que acontece com ele?",
+      "options": [
+        "Volta devagar para zero e para ali.",
+        "Fica em 0,01, porque o valor é pequeno.",
+        "Cresce cada vez mais rápido, sem limite.",
+        "Balança em volta de zero sem parar."
+      ],
+      "answerIndex": 2,
+      "explanation": "A solução é $0{,}01e^{2t}$: em 5 s, já passa de 200. Em Controle, isso é um polo em +2, do lado direito, e o sistema é **instável**. Começar perto de zero só atrasa a explosão.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q08",
+      "code": "MAT-308",
+      "category": "Aplicacao",
+      "concept": "Um passo de Euler",
+      "interleaving": false,
+      "question": "O código dá um passo na simulação de `ẋ = −2x`. Quanto vale `x` no fim?",
+      "visual": {
+        "type": "code",
+        "title": "Método de Euler",
+        "lang": "python",
+        "code": "a, h = 2, 0.1\nx = 10\nx = x + h * (-a * x)"
+      },
+      "options": [
+        "9,8",
+        "8",
+        "12",
+        "8,19"
+      ],
+      "answerIndex": 1,
+      "explanation": "A inclinação em x = 10 é −20. Em 0,1 s, x anda −20 · 0,1 = −2, e chega a 8. O 8,19 é o valor da solução exata. A diferença é o erro do método, e ela diminui com um passo menor.",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-q09",
+      "code": "MAT-309",
+      "category": "Aplicacao",
+      "concept": "Raízes reais",
+      "interleaving": false,
+      "question": "Qual é a solução geral de `ẍ + 5ẋ + 4x = 0`?",
+      "options": [
+        "$C_1e^{−t} + C_2e^{−4t}$",
+        "$C_1e^{t} + C_2e^{4t}$",
+        "$C_1e^{−5t} + C_2e^{−4t}$",
+        "$C_1e^{−2t} + C_2e^{−3t}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "A equação característica é r² + 5r + 4 = 0, ou (r + 1)(r + 4) = 0. As raízes são −1 e −4. O −2 com −3 soma −5, mas multiplica 6, e não 4. Trocar o sinal das raízes faz a resposta explodir.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q10",
+      "code": "MAT-310",
+      "category": "Aplicacao",
+      "concept": "Raízes complexas",
+      "interleaving": false,
+      "question": "Quais são as raízes da equação característica de `ẍ + 2ẋ + 5x = 0`?",
+      "options": [
+        "1 ± 2j",
+        "−1 ± 4j",
+        "−2 ± 4j",
+        "−1 ± 2j"
+      ],
+      "answerIndex": 3,
+      "explanation": "O discriminante é 4 − 20 = −16, e a raiz dele é 4j. Então r = (−2 ± 4j)/2 = −1 ± 2j. O erro comum é dividir só uma das partes por 2. Raiz com j está no módulo Números complexos.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q11",
+      "code": "MAT-311",
+      "category": "Aplicacao",
+      "concept": "Da curva às raízes",
+      "interleaving": false,
+      "question": "A curva é a solução de uma equação de segunda ordem. Que raízes combinam com ela?",
+      "visual": {
+        "type": "plot",
+        "title": "Solução no tempo",
+        "alt": "Curva que começa em 1, cruza o zero várias vezes e fica cada vez menor até sumir perto de 8 segundos",
+        "x": [
+          0,
+          8
+        ],
+        "y": [
+          -1,
+          1.1
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "x",
+        "xTicks": [
+          0,
+          2,
+          4,
+          6,
+          8
+        ],
+        "yTicks": [
+          -1,
+          -0.5,
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.136,
+                0.858
+              ],
+              [
+                0.271,
+                0.6
+              ],
+              [
+                0.407,
+                0.28
+              ],
+              [
+                0.542,
+                -0.043
+              ],
+              [
+                0.678,
+                -0.318
+              ],
+              [
+                0.814,
+                -0.509
+              ],
+              [
+                0.949,
+                -0.595
+              ],
+              [
+                1.085,
+                -0.578
+              ],
+              [
+                1.22,
+                -0.472
+              ],
+              [
+                1.356,
+                -0.305
+              ],
+              [
+                1.492,
+                -0.112
+              ],
+              [
+                1.627,
+                0.075
+              ],
+              [
+                1.763,
+                0.226
+              ],
+              [
+                1.898,
+                0.322
+              ],
+              [
+                2.034,
+                0.356
+              ],
+              [
+                2.169,
+                0.329
+              ],
+              [
+                2.305,
+                0.255
+              ],
+              [
+                2.441,
+                0.15
+              ],
+              [
+                2.576,
+                0.034
+              ],
+              [
+                2.712,
+                -0.072
+              ],
+              [
+                2.847,
+                -0.153
+              ],
+              [
+                2.983,
+                -0.2
+              ],
+              [
+                3.119,
+                -0.21
+              ],
+              [
+                3.254,
+                -0.185
+              ],
+              [
+                3.39,
+                -0.135
+              ],
+              [
+                3.525,
+                -0.07
+              ],
+              [
+                3.661,
+                -0.002
+              ],
+              [
+                3.797,
+                0.058
+              ],
+              [
+                3.932,
+                0.101
+              ],
+              [
+                4.068,
+                0.122
+              ],
+              [
+                4.203,
+                0.122
+              ],
+              [
+                4.339,
+                0.103
+              ],
+              [
+                4.475,
+                0.07
+              ],
+              [
+                4.61,
+                0.03
+              ],
+              [
+                4.746,
+                -0.009
+              ],
+              [
+                4.881,
+                -0.042
+              ],
+              [
+                5.017,
+                -0.064
+              ],
+              [
+                5.153,
+                -0.074
+              ],
+              [
+                5.288,
+                -0.07
+              ],
+              [
+                5.424,
+                -0.056
+              ],
+              [
+                5.559,
+                -0.035
+              ],
+              [
+                5.695,
+                -0.011
+              ],
+              [
+                5.831,
+                0.011
+              ],
+              [
+                5.966,
+                0.029
+              ],
+              [
+                6.102,
+                0.04
+              ],
+              [
+                6.237,
+                0.044
+              ],
+              [
+                6.373,
+                0.04
+              ],
+              [
+                6.508,
+                0.03
+              ],
+              [
+                6.644,
+                0.017
+              ],
+              [
+                6.78,
+                0.003
+              ],
+              [
+                6.915,
+                -0.01
+              ],
+              [
+                7.051,
+                -0.02
+              ],
+              [
+                7.186,
+                -0.025
+              ],
+              [
+                7.322,
+                -0.026
+              ],
+              [
+                7.458,
+                -0.022
+              ],
+              [
+                7.593,
+                -0.016
+              ],
+              [
+                7.729,
+                -0.008
+              ],
+              [
+                7.864,
+                0.001
+              ],
+              [
+                8.0,
+                0.008
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "0,5 ± 3j",
+        "−0,5 ± 3j",
+        "−0,5 e −3",
+        "± 3j"
+      ],
+      "answerIndex": 1,
+      "explanation": "Ela balança, então as raízes têm **parte imaginária**. E diminui, então a parte real é negativa. Com +0,5, cresceria. Com ± 3j puro, balançaria sempre igual. Com −0,5 e −3, cairia sem balançar.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q12",
+      "code": "MAT-312",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Oscila ou não",
+      "interleaving": false,
+      "question": "Marque as equações cuja solução **oscila**:",
+      "options": [
+        "`ẍ + 4x = 0`",
+        "`ẍ + 5ẋ + 4x = 0`",
+        "`ẍ + 2ẋ + 10x = 0`",
+        "`ẍ + 4ẋ + 4x = 0`"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Oscila quando o discriminante é negativo. Os quatro valem −16, 9, −36 e 0. O caso do zero dá raízes reais iguais: é a volta mais rápida **sem** oscilar.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q13",
+      "code": "MAT-313",
+      "category": "Aplicacao",
+      "concept": "Oscilação pura",
+      "interleaving": false,
+      "question": "Uma massa obedece a `ẍ + 9x = 0`. Ela é solta, parada, em x = 2. Qual é o movimento?",
+      "options": [
+        "2·cos(9t)",
+        "3·cos(2t)",
+        "2·cos(3t)",
+        "2·sen(3t)"
+      ],
+      "answerIndex": 2,
+      "explanation": "De r² + 9 = 0 sai r = ± 3j: o 3 entra dentro do cosseno. O 9 é o quadrado dele. O 2 é a altura do começo. O seno começaria em zero, e a massa não começa lá. Lembrete: seno e cosseno são ondas entre −1 e 1. O cosseno começa no 1, e o seno, no 0. Estão no módulo Trigonometria.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q14",
+      "code": "MAT-314",
+      "category": "Aplicacao",
+      "concept": "Achar as constantes",
+      "interleaving": false,
+      "question": "Em $x = C_1e^{−t} + C_2e^{−4t}$, com x(0) = 3 e ẋ(0) = 0, quanto valem as constantes?",
+      "options": [
+        "$C_1 = −1$ e $C_2 = 4$",
+        "$C_1 = 3$ e $C_2 = 0$",
+        "$C_1 = 2$ e $C_2 = 1$",
+        "$C_1 = 4$ e $C_2 = −1$"
+      ],
+      "answerIndex": 3,
+      "explanation": "De x(0): C₁ + C₂ = 3. De ẋ(0): −C₁ − 4C₂ = 0, então C₁ = −4C₂. Juntando, −3C₂ = 3, e C₂ = −1. Todos os pares somam 3, mas só um deixa a velocidade inicial em zero.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q15",
+      "code": "MAT-315",
+      "category": "Interleaving",
+      "concept": "Amortecimento",
+      "interleaving": true,
+      "question": "Em Controle, $s^2 + 2ζω_ns + ω_n^2$ é o denominador padrão. Quanto vale ζ em $s^2 + 5s + 4$?",
+      "options": [
+        "1,25",
+        "0,8",
+        "2,5",
+        "5"
+      ],
+      "answerIndex": 0,
+      "explanation": "De ωₙ² = 4 sai ωₙ = 2. De 2ζ · 2 = 5 sai ζ = 1,25. Passou de 1: raízes reais, sem oscilar. Quem acha 2,5 dividiu só por ωₙ e esqueceu o 2 da fórmula.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q16",
+      "code": "MAT-316",
+      "category": "Interleaving",
+      "concept": "Porta que bate",
+      "interleaving": true,
+      "question": "Uma porta de mola obedece a `ẍ + bẋ + 4x = 0`. Ela passa do ponto e volta várias vezes. Qual é o menor freio b que acaba com isso?",
+      "options": [
+        "b = 2",
+        "b = 4",
+        "b = 8",
+        "b = 16"
+      ],
+      "answerIndex": 1,
+      "explanation": "O limite é o discriminante zero: b² − 4 · 4 = 0, então b = 4. Parar em 16 é esquecer de tirar a raiz. Com b = 8 também não oscila, mas a porta fecha mais devagar.",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-q17",
+      "code": "MAT-317",
+      "category": "Aplicacao",
+      "concept": "Usar a tabela",
+      "interleaving": false,
+      "question": "Qual é a transformada de $5e^{−2t}$?",
+      "options": [
+        "$\\frac{5}{s−2}$",
+        "$\\frac{2}{s+5}$",
+        "$\\frac{5}{s+2}$",
+        "$\\frac{1}{5s+2}$"
+      ],
+      "answerIndex": 2,
+      "explanation": "A tabela diz que $e^{at}$ vira $\\frac{1}{s−a}$. Com a = −2, o denominador é s + 2. O 5 só multiplica. O erro comum é copiar o sinal do expoente para o denominador.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q18",
+      "code": "MAT-318",
+      "category": "Aplicacao",
+      "concept": "Ler a tabela ao contrário",
+      "interleaving": false,
+      "question": "Que função do tempo tem transformada $\\frac{4}{s+3}$?",
+      "options": [
+        "$4e^{3t}$",
+        "$4e^{−3t}$",
+        "$3e^{−4t}$",
+        "$e^{−12t}$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Leia a tabela da direita para a esquerda: $\\frac{1}{s+3}$ veio de $e^{−3t}$, e o 4 multiplica. Um polo em −3 é uma exponencial que **some**. O $e^{3t}$ viria de s − 3.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q19",
+      "code": "MAT-319",
+      "category": "Aplicacao",
+      "concept": "Transformar a equação",
+      "interleaving": false,
+      "question": "Transforme `ẏ + 2y = 6`, com y(0) = 1. Que equação aparece?",
+      "options": [
+        "$sY − 1 + 2Y = \\frac{6}{s}$",
+        "$sY + 1 + 2Y = \\frac{6}{s}$",
+        "$sY − 1 + 2Y = 6$",
+        "$sY + 2Y = \\frac{6}{s}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "A derivada vira sY menos o valor inicial, que é 1. A constante 6 vira 6/s, porque é uma função que vale 6 o tempo todo. Esquecer de transformar o lado direito é o erro mais comum.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q20",
+      "code": "MAT-320",
+      "category": "Aplicacao",
+      "concept": "Segunda derivada",
+      "interleaving": false,
+      "question": "Com x(0) = 2 e ẋ(0) = 3, qual é a transformada de `ẍ`?",
+      "options": [
+        "$s^2X − 3s − 2$",
+        "$s^2X + 2s + 3$",
+        "$s^2X − 2 − 3$",
+        "$s^2X − 2s − 3$"
+      ],
+      "answerIndex": 3,
+      "explanation": "A regra é $s^2X − s·x(0) − ẋ(0)$. A posição inicial leva um s, e a velocidade, não. A troca dos dois é fácil de fazer: aplique a regra da primeira derivada duas vezes, e a ordem aparece sozinha.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q21",
+      "code": "MAT-321",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Linearidade",
+      "interleaving": false,
+      "question": "F e G são as transformadas de f e g. Marque o que é **sempre** verdade:",
+      "options": [
+        "A de f + g é F + G.",
+        "A de f · g é F · G.",
+        "A de 3f é 3F.",
+        "A de f + 1 é F + 1."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "A transformada respeita soma e multiplicação por número. **Não** respeita produto de funções. E a constante 1 também é uma função: a dela é 1/s, então f + 1 vira F + 1/s.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q22",
+      "code": "MAT-322",
+      "category": "Interleaving",
+      "concept": "Do objeto à fração",
+      "interleaving": true,
+      "question": "O objeto `ẍ + 5ẋ + 4x = f` começa parado em zero. Qual é a função de transferência $\\frac{X}{F}$?",
+      "options": [
+        "$\\frac{1}{s^2−5s−4}$",
+        "$\\frac{1}{s^2+5s+4}$",
+        "$\\frac{s^2+5s+4}{1}$",
+        "$\\frac{s}{s^2+5s+4}$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Com tudo zerado no começo, `ẍ` vira s²X e `ẋ` vira sX. Então (s² + 5s + 4)X = F. Dividindo, sai a fração: **saída em cima**, entrada embaixo. Invertida, ela diria quanta força dá cada posição.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q23",
+      "code": "MAT-323",
+      "category": "Aplicacao",
+      "concept": "Área e transformada",
+      "interleaving": false,
+      "question": "A transformada do 1, em s = 2, é a área embaixo de $e^{−2t}$, de zero a infinito. Quanto ela vale?",
+      "visual": {
+        "type": "plot",
+        "title": "Curva de e elevado a −2t",
+        "alt": "Curva que começa em 1 e cai depressa, quase zero em 2 segundos",
+        "x": [
+          0,
+          3
+        ],
+        "y": [
+          0,
+          1.1
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "altura",
+        "xTicks": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ],
+        "yTicks": [
+          0,
+          0.5,
+          1
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.061,
+                0.885
+              ],
+              [
+                0.122,
+                0.783
+              ],
+              [
+                0.184,
+                0.693
+              ],
+              [
+                0.245,
+                0.613
+              ],
+              [
+                0.306,
+                0.542
+              ],
+              [
+                0.367,
+                0.48
+              ],
+              [
+                0.429,
+                0.424
+              ],
+              [
+                0.49,
+                0.375
+              ],
+              [
+                0.551,
+                0.332
+              ],
+              [
+                0.612,
+                0.294
+              ],
+              [
+                0.673,
+                0.26
+              ],
+              [
+                0.735,
+                0.23
+              ],
+              [
+                0.796,
+                0.204
+              ],
+              [
+                0.857,
+                0.18
+              ],
+              [
+                0.918,
+                0.159
+              ],
+              [
+                0.98,
+                0.141
+              ],
+              [
+                1.041,
+                0.125
+              ],
+              [
+                1.102,
+                0.11
+              ],
+              [
+                1.163,
+                0.098
+              ],
+              [
+                1.224,
+                0.086
+              ],
+              [
+                1.286,
+                0.076
+              ],
+              [
+                1.347,
+                0.068
+              ],
+              [
+                1.408,
+                0.06
+              ],
+              [
+                1.469,
+                0.053
+              ],
+              [
+                1.531,
+                0.047
+              ],
+              [
+                1.592,
+                0.041
+              ],
+              [
+                1.653,
+                0.037
+              ],
+              [
+                1.714,
+                0.032
+              ],
+              [
+                1.776,
+                0.029
+              ],
+              [
+                1.837,
+                0.025
+              ],
+              [
+                1.898,
+                0.022
+              ],
+              [
+                1.959,
+                0.02
+              ],
+              [
+                2.02,
+                0.018
+              ],
+              [
+                2.082,
+                0.016
+              ],
+              [
+                2.143,
+                0.014
+              ],
+              [
+                2.204,
+                0.012
+              ],
+              [
+                2.265,
+                0.011
+              ],
+              [
+                2.327,
+                0.01
+              ],
+              [
+                2.388,
+                0.008
+              ],
+              [
+                2.449,
+                0.007
+              ],
+              [
+                2.51,
+                0.007
+              ],
+              [
+                2.571,
+                0.006
+              ],
+              [
+                2.633,
+                0.005
+              ],
+              [
+                2.694,
+                0.005
+              ],
+              [
+                2.755,
+                0.004
+              ],
+              [
+                2.816,
+                0.004
+              ],
+              [
+                2.878,
+                0.003
+              ],
+              [
+                2.939,
+                0.003
+              ],
+              [
+                3.0,
+                0.002
+              ]
+            ]
+          }
+        ]
+      },
+      "options": [
+        "2",
+        "1",
+        "0,5",
+        "Infinito"
+      ],
+      "answerIndex": 2,
+      "explanation": "A transformada do 1 é 1/s, e em s = 2 dá 0,5. A área é finita porque a curva cai rápido. Responder infinito é pensar no comprimento do eixo, e não na altura, que some.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q24",
+      "code": "MAT-324",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Por que transformar",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "A transformada de Laplace troca uma equação diferencial linear, de coeficientes constantes, por uma equação algébrica.",
+        "second": "A transformada de uma função é uma integral de zero a infinito."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras. Mas ser uma integral não explica, sozinho, a troca. O que faz a derivada sumir é a **regra da derivada**, que a transforma numa conta com s e com os valores iniciais.",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-q25",
+      "code": "MAT-325",
+      "category": "Aplicacao",
+      "concept": "Cobrir o fator",
+      "interleaving": false,
+      "question": "Em $\\frac{1}{(s+1)(s+4)} = \\frac{A}{s+1} + \\frac{B}{s+4}$, quanto vale B?",
+      "options": [
+        "$\\frac{1}{3}$",
+        "$−\\frac{1}{4}$",
+        "$\\frac{1}{5}$",
+        "$−\\frac{1}{3}$"
+      ],
+      "answerIndex": 3,
+      "explanation": "Cubra o fator (s + 4) e ponha s = −4 no que sobrou: 1/(−4 + 1) = −1/3. O +1/3 é o A. Quem acha 1/5 usou s = +4: o valor certo é o que **zera** o fator coberto.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q26",
+      "code": "MAT-326",
+      "category": "Aplicacao",
+      "concept": "Voltar para o tempo",
+      "interleaving": false,
+      "question": "Depois das frações parciais, $Y = \\frac{2}{s} + \\frac{7}{s+1}$. Qual é y(t)?",
+      "options": [
+        "$2 + 7e^{−t}$",
+        "$2 + 7e^{t}$",
+        "$2t + 7e^{−t}$",
+        "$7 + 2e^{−t}$"
+      ],
+      "answerIndex": 0,
+      "explanation": "O 2/s vem da constante 2, e o 7/(s + 1), de $7e^{−t}$. Confira na partida: 2 + 7 = 9, que é o valor inicial do problema. O 2t viria de 2/s², e não de 2/s.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q27",
+      "code": "MAT-327",
+      "category": "Aplicacao",
+      "concept": "Reconhecer a resposta",
+      "interleaving": false,
+      "question": "O objeto `ẍ + 5ẋ + 4x = 1` começa parado em zero. Qual curva é a posição dele?",
+      "keepOptionOrder": true,
+      "visual": {
+        "type": "plot",
+        "title": "Quatro curvas",
+        "alt": "A sobe e volta a zero. B sobe balançando em volta de 0,25. C sobe sem balançar até perto de 0,25. D começa em 0,25 e cai",
+        "x": [
+          0,
+          6
+        ],
+        "y": [
+          0,
+          0.4
+        ],
+        "xLabel": "tempo (s)",
+        "yLabel": "posição",
+        "xTicks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "yTicks": [
+          0,
+          0.1,
+          0.2,
+          0.25,
+          0.3,
+          0.4
+        ],
+        "curves": [
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.102,
+                0.079
+              ],
+              [
+                0.203,
+                0.124
+              ],
+              [
+                0.305,
+                0.147
+              ],
+              [
+                0.407,
+                0.156
+              ],
+              [
+                0.508,
+                0.157
+              ],
+              [
+                0.61,
+                0.152
+              ],
+              [
+                0.712,
+                0.144
+              ],
+              [
+                0.814,
+                0.135
+              ],
+              [
+                0.915,
+                0.125
+              ],
+              [
+                1.017,
+                0.115
+              ],
+              [
+                1.119,
+                0.105
+              ],
+              [
+                1.22,
+                0.096
+              ],
+              [
+                1.322,
+                0.087
+              ],
+              [
+                1.424,
+                0.079
+              ],
+              [
+                1.525,
+                0.072
+              ],
+              [
+                1.627,
+                0.065
+              ],
+              [
+                1.729,
+                0.059
+              ],
+              [
+                1.831,
+                0.053
+              ],
+              [
+                1.932,
+                0.048
+              ],
+              [
+                2.034,
+                0.044
+              ],
+              [
+                2.136,
+                0.039
+              ],
+              [
+                2.237,
+                0.036
+              ],
+              [
+                2.339,
+                0.032
+              ],
+              [
+                2.441,
+                0.029
+              ],
+              [
+                2.542,
+                0.026
+              ],
+              [
+                2.644,
+                0.024
+              ],
+              [
+                2.746,
+                0.021
+              ],
+              [
+                2.847,
+                0.019
+              ],
+              [
+                2.949,
+                0.017
+              ],
+              [
+                3.051,
+                0.016
+              ],
+              [
+                3.153,
+                0.014
+              ],
+              [
+                3.254,
+                0.013
+              ],
+              [
+                3.356,
+                0.012
+              ],
+              [
+                3.458,
+                0.011
+              ],
+              [
+                3.559,
+                0.009
+              ],
+              [
+                3.661,
+                0.009
+              ],
+              [
+                3.763,
+                0.008
+              ],
+              [
+                3.864,
+                0.007
+              ],
+              [
+                3.966,
+                0.006
+              ],
+              [
+                4.068,
+                0.006
+              ],
+              [
+                4.169,
+                0.005
+              ],
+              [
+                4.271,
+                0.005
+              ],
+              [
+                4.373,
+                0.004
+              ],
+              [
+                4.475,
+                0.004
+              ],
+              [
+                4.576,
+                0.003
+              ],
+              [
+                4.678,
+                0.003
+              ],
+              [
+                4.78,
+                0.003
+              ],
+              [
+                4.881,
+                0.003
+              ],
+              [
+                4.983,
+                0.002
+              ],
+              [
+                5.085,
+                0.002
+              ],
+              [
+                5.186,
+                0.002
+              ],
+              [
+                5.288,
+                0.002
+              ],
+              [
+                5.39,
+                0.002
+              ],
+              [
+                5.492,
+                0.001
+              ],
+              [
+                5.593,
+                0.001
+              ],
+              [
+                5.695,
+                0.001
+              ],
+              [
+                5.797,
+                0.001
+              ],
+              [
+                5.898,
+                0.001
+              ],
+              [
+                6.0,
+                0.001
+              ]
+            ],
+            "label": "A",
+            "tone": 1
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.102,
+                0.012
+              ],
+              [
+                0.203,
+                0.043
+              ],
+              [
+                0.305,
+                0.09
+              ],
+              [
+                0.407,
+                0.146
+              ],
+              [
+                0.508,
+                0.205
+              ],
+              [
+                0.61,
+                0.261
+              ],
+              [
+                0.712,
+                0.31
+              ],
+              [
+                0.814,
+                0.347
+              ],
+              [
+                0.915,
+                0.372
+              ],
+              [
+                1.017,
+                0.383
+              ],
+              [
+                1.119,
+                0.38
+              ],
+              [
+                1.22,
+                0.366
+              ],
+              [
+                1.322,
+                0.343
+              ],
+              [
+                1.424,
+                0.315
+              ],
+              [
+                1.525,
+                0.283
+              ],
+              [
+                1.627,
+                0.253
+              ],
+              [
+                1.729,
+                0.225
+              ],
+              [
+                1.831,
+                0.203
+              ],
+              [
+                1.932,
+                0.188
+              ],
+              [
+                2.034,
+                0.18
+              ],
+              [
+                2.136,
+                0.179
+              ],
+              [
+                2.237,
+                0.185
+              ],
+              [
+                2.339,
+                0.196
+              ],
+              [
+                2.441,
+                0.211
+              ],
+              [
+                2.542,
+                0.227
+              ],
+              [
+                2.644,
+                0.244
+              ],
+              [
+                2.746,
+                0.259
+              ],
+              [
+                2.847,
+                0.272
+              ],
+              [
+                2.949,
+                0.281
+              ],
+              [
+                3.051,
+                0.286
+              ],
+              [
+                3.153,
+                0.288
+              ],
+              [
+                3.254,
+                0.286
+              ],
+              [
+                3.356,
+                0.281
+              ],
+              [
+                3.458,
+                0.273
+              ],
+              [
+                3.559,
+                0.265
+              ],
+              [
+                3.661,
+                0.256
+              ],
+              [
+                3.763,
+                0.247
+              ],
+              [
+                3.864,
+                0.24
+              ],
+              [
+                3.966,
+                0.235
+              ],
+              [
+                4.068,
+                0.231
+              ],
+              [
+                4.169,
+                0.23
+              ],
+              [
+                4.271,
+                0.23
+              ],
+              [
+                4.373,
+                0.233
+              ],
+              [
+                4.475,
+                0.236
+              ],
+              [
+                4.576,
+                0.241
+              ],
+              [
+                4.678,
+                0.245
+              ],
+              [
+                4.78,
+                0.25
+              ],
+              [
+                4.881,
+                0.254
+              ],
+              [
+                4.983,
+                0.257
+              ],
+              [
+                5.085,
+                0.26
+              ],
+              [
+                5.186,
+                0.261
+              ],
+              [
+                5.288,
+                0.261
+              ],
+              [
+                5.39,
+                0.26
+              ],
+              [
+                5.492,
+                0.258
+              ],
+              [
+                5.593,
+                0.256
+              ],
+              [
+                5.695,
+                0.253
+              ],
+              [
+                5.797,
+                0.251
+              ],
+              [
+                5.898,
+                0.248
+              ],
+              [
+                6.0,
+                0.247
+              ]
+            ],
+            "label": "B",
+            "tone": 2
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.102,
+                0.004
+              ],
+              [
+                0.203,
+                0.015
+              ],
+              [
+                0.305,
+                0.029
+              ],
+              [
+                0.407,
+                0.044
+              ],
+              [
+                0.508,
+                0.06
+              ],
+              [
+                0.61,
+                0.076
+              ],
+              [
+                0.712,
+                0.091
+              ],
+              [
+                0.814,
+                0.105
+              ],
+              [
+                0.915,
+                0.119
+              ],
+              [
+                1.017,
+                0.131
+              ],
+              [
+                1.119,
+                0.142
+              ],
+              [
+                1.22,
+                0.152
+              ],
+              [
+                1.322,
+                0.162
+              ],
+              [
+                1.424,
+                0.17
+              ],
+              [
+                1.525,
+                0.178
+              ],
+              [
+                1.627,
+                0.185
+              ],
+              [
+                1.729,
+                0.191
+              ],
+              [
+                1.831,
+                0.197
+              ],
+              [
+                1.932,
+                0.202
+              ],
+              [
+                2.034,
+                0.206
+              ],
+              [
+                2.136,
+                0.211
+              ],
+              [
+                2.237,
+                0.214
+              ],
+              [
+                2.339,
+                0.218
+              ],
+              [
+                2.441,
+                0.221
+              ],
+              [
+                2.542,
+                0.224
+              ],
+              [
+                2.644,
+                0.226
+              ],
+              [
+                2.746,
+                0.229
+              ],
+              [
+                2.847,
+                0.231
+              ],
+              [
+                2.949,
+                0.233
+              ],
+              [
+                3.051,
+                0.234
+              ],
+              [
+                3.153,
+                0.236
+              ],
+              [
+                3.254,
+                0.237
+              ],
+              [
+                3.356,
+                0.238
+              ],
+              [
+                3.458,
+                0.239
+              ],
+              [
+                3.559,
+                0.241
+              ],
+              [
+                3.661,
+                0.241
+              ],
+              [
+                3.763,
+                0.242
+              ],
+              [
+                3.864,
+                0.243
+              ],
+              [
+                3.966,
+                0.244
+              ],
+              [
+                4.068,
+                0.244
+              ],
+              [
+                4.169,
+                0.245
+              ],
+              [
+                4.271,
+                0.245
+              ],
+              [
+                4.373,
+                0.246
+              ],
+              [
+                4.475,
+                0.246
+              ],
+              [
+                4.576,
+                0.247
+              ],
+              [
+                4.678,
+                0.247
+              ],
+              [
+                4.78,
+                0.247
+              ],
+              [
+                4.881,
+                0.247
+              ],
+              [
+                4.983,
+                0.248
+              ],
+              [
+                5.085,
+                0.248
+              ],
+              [
+                5.186,
+                0.248
+              ],
+              [
+                5.288,
+                0.248
+              ],
+              [
+                5.39,
+                0.248
+              ],
+              [
+                5.492,
+                0.249
+              ],
+              [
+                5.593,
+                0.249
+              ],
+              [
+                5.695,
+                0.249
+              ],
+              [
+                5.797,
+                0.249
+              ],
+              [
+                5.898,
+                0.249
+              ],
+              [
+                6.0,
+                0.249
+              ]
+            ],
+            "label": "C",
+            "tone": 1,
+            "dash": true
+          },
+          {
+            "points": [
+              [
+                0.0,
+                0.25
+              ],
+              [
+                0.102,
+                0.226
+              ],
+              [
+                0.203,
+                0.204
+              ],
+              [
+                0.305,
+                0.184
+              ],
+              [
+                0.407,
+                0.166
+              ],
+              [
+                0.508,
+                0.15
+              ],
+              [
+                0.61,
+                0.136
+              ],
+              [
+                0.712,
+                0.123
+              ],
+              [
+                0.814,
+                0.111
+              ],
+              [
+                0.915,
+                0.1
+              ],
+              [
+                1.017,
+                0.09
+              ],
+              [
+                1.119,
+                0.082
+              ],
+              [
+                1.22,
+                0.074
+              ],
+              [
+                1.322,
+                0.067
+              ],
+              [
+                1.424,
+                0.06
+              ],
+              [
+                1.525,
+                0.054
+              ],
+              [
+                1.627,
+                0.049
+              ],
+              [
+                1.729,
+                0.044
+              ],
+              [
+                1.831,
+                0.04
+              ],
+              [
+                1.932,
+                0.036
+              ],
+              [
+                2.034,
+                0.033
+              ],
+              [
+                2.136,
+                0.03
+              ],
+              [
+                2.237,
+                0.027
+              ],
+              [
+                2.339,
+                0.024
+              ],
+              [
+                2.441,
+                0.022
+              ],
+              [
+                2.542,
+                0.02
+              ],
+              [
+                2.644,
+                0.018
+              ],
+              [
+                2.746,
+                0.016
+              ],
+              [
+                2.847,
+                0.014
+              ],
+              [
+                2.949,
+                0.013
+              ],
+              [
+                3.051,
+                0.012
+              ],
+              [
+                3.153,
+                0.011
+              ],
+              [
+                3.254,
+                0.01
+              ],
+              [
+                3.356,
+                0.009
+              ],
+              [
+                3.458,
+                0.008
+              ],
+              [
+                3.559,
+                0.007
+              ],
+              [
+                3.661,
+                0.006
+              ],
+              [
+                3.763,
+                0.006
+              ],
+              [
+                3.864,
+                0.005
+              ],
+              [
+                3.966,
+                0.005
+              ],
+              [
+                4.068,
+                0.004
+              ],
+              [
+                4.169,
+                0.004
+              ],
+              [
+                4.271,
+                0.003
+              ],
+              [
+                4.373,
+                0.003
+              ],
+              [
+                4.475,
+                0.003
+              ],
+              [
+                4.576,
+                0.003
+              ],
+              [
+                4.678,
+                0.002
+              ],
+              [
+                4.78,
+                0.002
+              ],
+              [
+                4.881,
+                0.002
+              ],
+              [
+                4.983,
+                0.002
+              ],
+              [
+                5.085,
+                0.002
+              ],
+              [
+                5.186,
+                0.001
+              ],
+              [
+                5.288,
+                0.001
+              ],
+              [
+                5.39,
+                0.001
+              ],
+              [
+                5.492,
+                0.001
+              ],
+              [
+                5.593,
+                0.001
+              ],
+              [
+                5.695,
+                0.001
+              ],
+              [
+                5.797,
+                0.001
+              ],
+              [
+                5.898,
+                0.001
+              ],
+              [
+                6.0,
+                0.001
+              ]
+            ],
+            "label": "D",
+            "tone": 2,
+            "dash": true
+          }
+        ]
+      },
+      "options": [
+        "A curva A",
+        "A curva B",
+        "A curva C",
+        "A curva D"
+      ],
+      "answerIndex": 2,
+      "explanation": "A solução é $\\frac{1}{4} − \\frac{1}{3}e^{−t} + \\frac{1}{12}e^{−4t}$. Ela sai de zero, sobe sem balançar e para em 0,25. A curva A volta a zero, como depois de um empurrão curto. A B balança, e aqui as raízes são reais. A D já começa em 0,25.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q28",
+      "code": "MAT-328",
+      "category": "Aplicacao",
+      "concept": "Achar o erro",
+      "interleaving": false,
+      "question": "O objeto começa parado em zero. Um colega chegou a $x(t) = \\frac{1}{3}e^{−t} + \\frac{1}{3}e^{−4t}$. Como mostrar que está errado sem refazer tudo?",
+      "options": [
+        "Pôr t = 0: dá 1/3, e devia dar 1.",
+        "Pôr t = 0: dá 2/3, e devia dar 0.",
+        "Olhar o fim: a soma cresce sem parar.",
+        "Olhar os expoentes: deviam ser positivos."
+      ],
+      "answerIndex": 1,
+      "explanation": "Em t = 0, cada exponencial vale 1, e a soma dá 1/3 + 1/3 = 2/3. Mas x(0) é zero. O sinal da segunda fração se perdeu. Essa conferência leva segundos e pega quase todo erro de sinal.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q29",
+      "code": "MAT-329",
+      "category": "Conceitual",
+      "concept": "Raiz repetida",
+      "interleaving": false,
+      "question": "Como se separa uma fração com denominador $(s+2)^2$?",
+      "options": [
+        "$\\frac{A}{s+2} + \\frac{B}{s+2}$",
+        "$\\frac{A}{s+2} + \\frac{B}{s−2}$",
+        "$\\frac{A}{s+2} + \\frac{B}{(s+2)^2}$",
+        "$\\frac{A}{s^2} + \\frac{B}{4}$"
+      ],
+      "answerIndex": 2,
+      "explanation": "Fator ao quadrado pede uma fração para cada potência. Duas frações iguais, com s + 2, se juntam numa só e não alcançam o quadrado. No tempo, a parcela com o quadrado traz um t na frente: $Bte^{−2t}$.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q30",
+      "code": "MAT-330",
+      "category": "Interleaving",
+      "concept": "Raízes com i",
+      "interleaving": true,
+      "question": "A tabela diz que $e^{at}sen(bt)$ vira $\\frac{b}{(s−a)^2+b^2}$. De onde veio $\\frac{2}{s^2+2s+5}$?",
+      "options": [
+        "$e^{−t}sen(2t)$",
+        "$e^{t}sen(2t)$",
+        "$e^{−2t}sen(t)$",
+        "$e^{−t}sen(5t)$"
+      ],
+      "answerIndex": 0,
+      "explanation": "Complete o quadrado: s² + 2s + 5 = (s + 1)² + 4. Então a = −1 e b = 2. As raízes são −1 ± 2j: a parte real vai para a exponencial, e a imaginária, para o seno. Lembrete: seno e cosseno são ondas entre −1 e 1. O cosseno começa no 1, e o seno, no 0. Estão no módulo Trigonometria.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q31",
+      "code": "MAT-331",
+      "category": "Interleaving",
+      "concept": "Quem some por último",
+      "interleaving": true,
+      "question": "A resposta é $x = \\frac{1}{4} − \\frac{1}{3}e^{−t} + \\frac{1}{12}e^{−4t}$. Em Controle, que polo **domina** o tempo de acomodação?",
+      "options": [
+        "O −4, que tem módulo maior.",
+        "O zero, que dá o valor final.",
+        "Os dois, por igual, até o fim.",
+        "O −1, que some mais devagar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Em t = 1, a parcela do −4 já caiu a menos de 2%, e a do −1 ainda está em 37%. Quem demora é o polo **mais perto** do eixo vertical. O 1/4 vem do polo em zero e não some: é onde a saída para.",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-q32",
+      "code": "MAT-332",
+      "category": "Aplicacao",
+      "concept": "Separar e voltar",
+      "interleaving": false,
+      "question": "Qual é a transformada inversa de $\\frac{6}{(s+1)(s+4)}$?",
+      "options": [
+        "$2e^{−t} + 2e^{−4t}$",
+        "$2e^{−t} − 2e^{−4t}$",
+        "$6e^{−t} − 6e^{−4t}$",
+        "$2e^{t} − 2e^{4t}$"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cubra s + 1 e ponha s = −1: 6/3 = 2. Cubra s + 4 e ponha s = −4: 6/(−3) = −2. Cada fração volta como uma exponencial. Confira: em t = 0, dá 2 − 2 = 0.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mat-m3-fc01",
+      "front": "O que se procura ao resolver uma equação diferencial?",
+      "back": "Uma **função**, e não um número.",
+      "tag": "Equação diferencial",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc02",
+      "front": "O que diz a **ordem** de uma equação diferencial?",
+      "back": "Qual é a maior derivada que aparece nela.",
+      "tag": "Ordem",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc03",
+      "front": "O que quer dizer `ẋ`? E `ẍ`?",
+      "back": "`ẋ` é a derivada de x no tempo. `ẍ` é a derivada dela, ou seja, a segunda derivada.",
+      "tag": "Notação",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc04",
+      "front": "Qual é a solução de `ẋ = −ax`?",
+      "back": "$x(t) = x(0)e^{−at}$.",
+      "tag": "Primeira ordem",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc05",
+      "front": "Em `ẋ = −ax`, qual é a constante de tempo?",
+      "back": "τ = 1/a. É o tempo para o valor cair a 37% do começo.",
+      "tag": "Constante de tempo",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc06",
+      "front": "Quanto sobra depois de 1, 2 e 3 constantes de tempo?",
+      "back": "37%, 14% e 5%.",
+      "tag": "Constante de tempo",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc07",
+      "front": "`ẋ = −4x`: em quanto tempo sobra 37%?",
+      "back": "0,25 s, que é 1/4.",
+      "tag": "Constante de tempo",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc08",
+      "front": "Para que serve a **condição inicial**?",
+      "back": "Escolhe uma curva só, entre as infinitas que obedecem à equação.",
+      "tag": "Condição inicial",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc09",
+      "front": "Como se escreve \"cresce em proporção ao próprio tamanho\"?",
+      "back": "`ẋ = kx`, com k positivo.",
+      "tag": "Modelagem",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc10",
+      "front": "Qual é a conta de um passo de Euler?",
+      "back": "Valor novo = valor atual + inclinação · tamanho do passo.",
+      "tag": "Euler",
+      "week": 1
+    },
+    {
+      "id": "mat-m3-fc11",
+      "front": "Como se monta a **equação característica**?",
+      "back": "Troque a segunda derivada por r², a primeira por r e a função por 1.",
+      "tag": "Equação característica",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc12",
+      "front": "Qual é a equação característica de `ẍ + 7ẋ + 10x = 0`, e quais as raízes?",
+      "back": "r² + 7r + 10 = 0. As raízes são −2 e −5.",
+      "tag": "Equação característica",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc13",
+      "front": "Quantas condições iniciais pede uma equação de segunda ordem?",
+      "back": "Duas: o valor e a velocidade no começo.",
+      "tag": "Condição inicial",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc14",
+      "front": "Duas raízes reais e diferentes: que forma tem a solução?",
+      "back": "$C_1e^{r_1t} + C_2e^{r_2t}$.",
+      "tag": "Raízes",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc15",
+      "front": "Duas raízes reais **iguais** a r: que forma tem a solução?",
+      "back": "$C_1e^{rt} + C_2te^{rt}$. A segunda parcela ganha um t.",
+      "tag": "Raízes",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc16",
+      "front": "O que é uma raiz **complexa**, como −1 + 2j?",
+      "back": "Um número com parte real, −1, e parte imaginária, 2. O j é a raiz de −1; muitos livros escrevem i. Veja o módulo Números complexos.",
+      "tag": "Raízes",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc17",
+      "front": "Raízes −1 ± 2j: que forma tem a solução?",
+      "back": "$e^{−t}(C_1cos 2t + C_2sen 2t)$. Seno e cosseno são ondas: módulo Trigonometria.",
+      "tag": "Raízes",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc18",
+      "front": "Na raiz α ± βj, o que cada parte controla?",
+      "back": "A parte real α diz se cresce ou some. A imaginária β diz com que rapidez balança.",
+      "tag": "Raízes",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc19",
+      "front": "O que a fórmula de Euler diz de $e^{jθ}$?",
+      "back": "Que é cos θ + j·sen θ: um ponto que gira num círculo. Veja Complexos e Trigonometria.",
+      "tag": "Euler",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc20",
+      "front": "O que é uma equação **homogênea**?",
+      "back": "A que tem zero do lado direito: ninguém empurra o sistema de fora.",
+      "tag": "Segunda ordem",
+      "week": 2
+    },
+    {
+      "id": "mat-m3-fc21",
+      "front": "Qual é a definição da transformada de Laplace de f(t)?",
+      "back": "A integral de $f(t)e^{−st}$, de zero a infinito.",
+      "tag": "Laplace",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc22",
+      "front": "Qual é a transformada da constante 1?",
+      "back": "1/s, para s maior que zero.",
+      "tag": "Tabela",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc23",
+      "front": "Qual é a transformada de $e^{at}$?",
+      "back": "$\\frac{1}{s−a}$. O polo fica em s = a.",
+      "tag": "Tabela",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc24",
+      "front": "Qual é a transformada de t? E de t²?",
+      "back": "1/s² e 2/s³. A regra é $\\frac{n!}{s^{n+1}}$.",
+      "tag": "Tabela",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc25",
+      "front": "Quais são as transformadas de sen(bt) e cos(bt)?",
+      "back": "$\\frac{b}{s^2+b^2}$ e $\\frac{s}{s^2+b^2}$. Seno e cosseno são ondas: módulo Trigonometria.",
+      "tag": "Tabela",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc26",
+      "front": "Qual é a transformada de `ẏ`?",
+      "back": "sY − y(0).",
+      "tag": "Derivada",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc27",
+      "front": "Qual é a transformada de `ẍ`?",
+      "back": "$s^2X − s·x(0) − ẋ(0)$.",
+      "tag": "Derivada",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc28",
+      "front": "O que quer dizer que a transformada é **linear**?",
+      "back": "A da soma é a soma das transformadas, e um número que multiplica sai para fora.",
+      "tag": "Linearidade",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc29",
+      "front": "O que um polo de X(s) conta sobre x(t)?",
+      "back": "Que existe um pedaço exponencial com aquele expoente. Polo em −3: um pedaço $e^{−3t}$.",
+      "tag": "Polos",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc30",
+      "front": "Quais são os três passos para resolver uma EDO por Laplace?",
+      "back": "Transformar a equação, isolar Y(s) com álgebra e voltar para o tempo.",
+      "tag": "Método",
+      "week": 3
+    },
+    {
+      "id": "mat-m3-fc31",
+      "front": "Qual é o primeiro passo das frações parciais?",
+      "back": "Fatorar o denominador, achando as raízes dele.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc32",
+      "front": "Como se separa $\\frac{1}{(s−2)(s+1)}$?",
+      "back": "$\\frac{A}{s−2} + \\frac{B}{s+1}$: uma fração para cada fator.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc33",
+      "front": "Que valor de s se usa para achar o número em cima de s + 4?",
+      "back": "s = −4, o que zera esse fator. Todas as outras parcelas somem.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc34",
+      "front": "$\\frac{3}{(s+1)(s+4)}$: quanto valem A, em cima de s + 1, e B, em cima de s + 4?",
+      "back": "A = 1 e B = −1.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc35",
+      "front": "O denominador tem s². Que frações entram?",
+      "back": "A/s e B/s²: uma para cada potência.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc36",
+      "front": "O denominador tem s² + 1, que não se fatora com números reais. O que vai em cima?",
+      "back": "$\\frac{Bs+C}{s^2+1}$. No tempo, vira cosseno e seno, que são ondas: módulo Trigonometria.",
+      "tag": "Frações parciais",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc37",
+      "front": "O que é a **transformada inversa**?",
+      "back": "O caminho de volta: dada Y(s), achar a função y(t).",
+      "tag": "Transformada inversa",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc38",
+      "front": "Como conferir x(t) sem refazer a conta?",
+      "back": "Ponha t = 0 e compare com o valor inicial. Depois veja se o fim faz sentido.",
+      "tag": "Conferir",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc39",
+      "front": "O objeto `ẍ + 5ẋ + 4x = 1` para em que posição?",
+      "back": "Em 1/4. Parado, `ẍ` e `ẋ` são zero, e sobra 4x = 1.",
+      "tag": "Resposta",
+      "week": 4
+    },
+    {
+      "id": "mat-m3-fc40",
+      "front": "De onde vem uma fração como $\\frac{1}{s^2}$?",
+      "back": "De t, uma reta que sobe 1 por segundo.",
+      "tag": "Transformada inversa",
+      "week": 4
+    }
+  ]
+}

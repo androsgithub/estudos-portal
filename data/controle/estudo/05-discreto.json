@@ -1,0 +1,581 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: avanço e atraso",
+      "detail": "Escolha o compensador pelo que falta no sistema"
+    },
+    {
+      "title": "Semana 2: do requisito ao projeto",
+      "detail": "Siga quatro passos até a margem de fase que você quer"
+    },
+    {
+      "title": "Semana 3: controle discreto",
+      "detail": "Escreva um PID que roda num laço de tempo fixo"
+    },
+    {
+      "title": "Semana 4: o curso inteiro",
+      "detail": "Leve um objeto da equação até o código, e confira os números"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "gauge",
+      "title": "Margem de fase e corte",
+      "text": "A malha aberta é o controlador vezes o objeto. No **corte**, o módulo dela vale 1. É ali que se mede a **margem de fase**: quantos graus faltam para −180°. Fase é o atraso da onda: está em Trigonometria, de Matemática.",
+      "week": 1,
+      "from": "17@1:01",
+      "examples": [
+        {
+          "title": "Onde se mede",
+          "text": "Ache onde o módulo vale 1. Desça até a fase e veja quanto falta para −180°.",
+          "from": "17@1:01"
+        },
+        {
+          "title": "Uma onda atrasada",
+          "text": "A saída repete a entrada, um quarto de volta depois. Uma volta tem 360°: são 90° de atraso."
+        },
+        {
+          "title": "Margem curta ou larga",
+          "text": "As duas chegam ao mesmo lugar. A de margem curta balança muito antes.",
+          "from": "17@1:33"
+        },
+        {
+          "title": "O formato que se quer",
+          "text": "Alto à esquerda, para seguir a referência. Baixo à direita, para o ruído não passar.",
+          "from": "17@2:51"
+        }
+      ]
+    },
+    {
+      "icon": "git-compare-arrows",
+      "title": "Avanço e atraso",
+      "text": "Os dois usam a mesma fórmula, $\\frac{Ts+1}{αTs+1}$. No **avanço**, o zero age antes do polo: a fase sobe, e a margem melhora. No **atraso**, o polo age antes: o ganho cresce nas frequências baixas, e o erro final cai.",
+      "week": 1,
+      "from": "17@4:43",
+      "examples": [
+        {
+          "title": "Quem está mais perto",
+          "text": "No avanço, o zero está mais perto da origem. No atraso, o polo.",
+          "from": "17@8:45"
+        },
+        {
+          "title": "O calombo de fase",
+          "text": "Com T = 1 e α = 0,1, a fase sobe entre 1 e 10 rad/s. Fora dali, quase nada muda.",
+          "from": "17@6:54"
+        },
+        {
+          "title": "O preço do avanço",
+          "text": "O módulo cresce à direita, e o ruído mora ali.",
+          "from": "17@4:43"
+        },
+        {
+          "title": "O preço do atraso",
+          "text": "O módulo cresce à esquerda, e isso é bom. A fase cai no meio, e isso custa margem.",
+          "from": "17@8:20"
+        }
+      ]
+    },
+    {
+      "icon": "list-checks",
+      "title": "Um projeto em quatro passos",
+      "text": "Primeiro, um **PI**, para acabar com o erro final. Depois, confira a **margem de fase**, porque o PI tira fase. Se faltar, some um **avanço** no corte. Por último, um **filtro**, se houver ruído. Confira a resposta a cada passo.",
+      "week": 2,
+      "from": "18@0:22",
+      "examples": [
+        {
+          "title": "Antes do controlador",
+          "text": "A referência é 1. A saída balança por 200 segundos e para em 0,5.",
+          "from": "18@3:39"
+        },
+        {
+          "title": "Só com o PI",
+          "text": "O erro final sairia, mas a fase caiu demais: a saída cresce sem parar.",
+          "from": "18@6:24"
+        },
+        {
+          "title": "Somar as fases",
+          "text": "A planta e o PI passam de −180°. O avanço devolve 55° e sobra margem.",
+          "from": "18@7:10"
+        },
+        {
+          "title": "Com o avanço",
+          "text": "Mesma planta: agora ela chega a 1 em poucos segundos.",
+          "from": "18@9:53"
+        }
+      ]
+    },
+    {
+      "icon": "circuit-board",
+      "title": "Filtro e placa",
+      "text": "O sensor treme, e o **filtro** segura o que é rápido, uma década acima do corte. O controlador pronto ainda é uma fórmula: ela roda num **circuito** ou num **programa**, com conversores para falar com o mundo.",
+      "week": 2,
+      "from": "18@11:04",
+      "examples": [
+        {
+          "title": "O filtro alisa",
+          "text": "O sensor treme. O filtro deixa passar o que é lento e segura o que é rápido.",
+          "from": "18@11:04"
+        },
+        {
+          "title": "Uma década acima",
+          "text": "Corte em 1 rad/s, filtro em 10. Longe o bastante para custar pouca fase.",
+          "from": "18@11:54"
+        },
+        {
+          "title": "Circuito ou programa",
+          "text": "Os ganhos são peças soldadas, ou são números numa variável.",
+          "from": "18@14:52"
+        },
+        {
+          "title": "Duas portas",
+          "text": "O A/D traz a medida para dentro do programa. O D/A leva a ação para fora.",
+          "from": "18@16:52"
+        }
+      ]
+    },
+    {
+      "icon": "timer",
+      "title": "Amostrar e segurar",
+      "text": "O computador só vê a saída de tempos em tempos, a cada **período de amostragem**. Entre uma leitura e outra, o valor fica parado, e o sinal vira uma escada. Período longo atrasa a malha.",
+      "week": 3,
+      "from": "19@5:42",
+      "examples": [
+        {
+          "title": "Pega e segura",
+          "text": "O conversor lê um valor e o repete até a próxima leitura.",
+          "from": "19@5:59"
+        },
+        {
+          "title": "Quatro ou dezesseis",
+          "text": "A mesma curva, com 4 amostras e com 16."
+        },
+        {
+          "title": "Quatro passos por volta",
+          "text": "Ler, calcular, escrever e esperar o relógio. A volta inteira cabe num período.",
+          "from": "19@3:40"
+        },
+        {
+          "title": "Um motor na malha",
+          "text": "O programa manda, o motor gira, e o sensor conta a posição.",
+          "from": "19@2:50"
+        }
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "Do Laplace ao código",
+      "text": "Multiplicar por $z^{−1}$ é olhar **uma amostra atrás**. Com isso, C(z) vira uma **equação de diferenças**: uma soma de valores de agora e do passado, que cabe numa linha de código.",
+      "week": 3,
+      "from": "19@4:06",
+      "examples": [
+        {
+          "title": "Uma amostra atrás",
+          "text": "É o mesmo vetor, com o índice deslocado em 1.",
+          "from": "19@8:16"
+        },
+        {
+          "title": "O polo muda de mapa",
+          "text": "O polo −2 e o zero −1 vão para dentro do círculo de raio 1.",
+          "from": "19@11:24"
+        },
+        {
+          "title": "Da fração à soma",
+          "text": "Multiplique em cruz, divida por z e troque cada z⁻¹ pelo valor anterior.",
+          "from": "19@13:41"
+        },
+        {
+          "title": "O que o PID lembra",
+          "text": "A última ação e os dois últimos erros. Com o erro de agora, ele tem tudo.",
+          "from": "19@16:51"
+        }
+      ]
+    },
+    {
+      "icon": "route",
+      "title": "O curso inteiro",
+      "text": "O caminho é sempre o mesmo: escrever a **equação**, passar para a **função de transferência**, ver se é **estável**, escolher o **controlador**, simular e passar para **código**. Cada semana anterior é um passo dele.",
+      "week": 4,
+      "from": "20@1:15",
+      "examples": [
+        {
+          "title": "Um objeto, três retratos",
+          "text": "O desenho, a equação e a função de transferência contam a mesma coisa.",
+          "from": "20@1:44"
+        },
+        {
+          "title": "Dois polos, dois ritmos",
+          "text": "O polo −4 some logo. O polo −1 demora mais.",
+          "from": "20@3:07"
+        },
+        {
+          "title": "Limitada ou não",
+          "text": "As duas recebem o mesmo degrau. Uma acomoda, a outra cresce sem fim.",
+          "from": "20@4:33"
+        },
+        {
+          "title": "Dois caminhos de projeto",
+          "text": "Um mede a oscilação no tempo. O outro molda a curva na frequência.",
+          "from": "20@9:38"
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "week": 1,
+        "title": "Designing a Lag Compensator with Root Locus",
+        "by": "Brian Douglas, em inglês",
+        "youtube": "vXwOzDs5xKY",
+        "length": "11:16",
+        "captions": true,
+        "why": "O atraso de fase projetado pelo lugar das raízes, que você viu em Estabilidade."
+      },
+      {
+        "week": 3,
+        "title": "Controle Digital: Transformada Z, parte 1",
+        "by": "Andre Dias",
+        "youtube": "s0IaTCBJCI0",
+        "length": "17:09",
+        "why": "A transformada Z com mais calma que na aula."
+      },
+      {
+        "week": 3,
+        "title": "Transformada Z: aplicações e conceitos básicos",
+        "by": "Me Salva! Engenharia",
+        "youtube": "_cwMggmruPw",
+        "length": "10:25",
+        "why": "Para ver onde ela é usada, antes de entrar na conta."
+      },
+      {
+        "week": 3,
+        "title": "Método das equações de diferenças",
+        "by": "Engenheiro de Plantão",
+        "youtube": "TvoFXifm6d8",
+        "length": "3:33",
+        "why": "Curto. Revise o passo que transforma C(z) em código."
+      }
+    ],
+    "books": [
+      {
+        "week": 2,
+        "kind": "documentação",
+        "title": "python-control",
+        "by": "Documentação oficial, em inglês",
+        "url": "https://python-control.readthedocs.io/en/latest/intro.html",
+        "open": "Abrir a documentação",
+        "why": "A biblioteca dos laboratórios: `margin`, `feedback` e `step_response`."
+      },
+      {
+        "week": 4,
+        "kind": "livro",
+        "title": "Feedback Systems",
+        "by": "Åström e Murray, em inglês",
+        "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers",
+        "open": "Abrir a página do livro",
+        "why": "O curso inteiro num livro aberto. Use para rever o passo em que você travou."
+      }
+    ]
+  },
+  "sources": {
+    "ctl-m5-q01": [
+      "17@1:01",
+      "17@1:27"
+    ],
+    "ctl-m5-q02": [
+      "17@6:28",
+      "17@6:54"
+    ],
+    "ctl-m5-q03": [
+      "17@5:32",
+      "17@6:01"
+    ],
+    "ctl-m5-q04": [
+      "17@4:43",
+      "17@5:32"
+    ],
+    "ctl-m5-q05": [
+      "17@1:33",
+      "17@5:07"
+    ],
+    "ctl-m5-q06": [
+      "17@6:54",
+      "17@7:23"
+    ],
+    "ctl-m5-q07": [
+      "17@8:20",
+      "17@10:48"
+    ],
+    "ctl-m5-q08": [
+      "17@1:01",
+      "17@1:58"
+    ],
+    "ctl-m5-fc01": [
+      "17@1:01"
+    ],
+    "ctl-m5-fc02": [
+      "17@1:27",
+      "17@1:33"
+    ],
+    "ctl-m5-fc03": [
+      "17@1:27"
+    ],
+    "ctl-m5-fc04": [
+      "17@1:33"
+    ],
+    "ctl-m5-fc05": [
+      "17@2:51",
+      "17@3:19"
+    ],
+    "ctl-m5-fc06": [
+      "17@6:01"
+    ],
+    "ctl-m5-fc07": [
+      "17@8:45",
+      "17@9:14"
+    ],
+    "ctl-m5-fc08": [
+      "17@4:43",
+      "17@5:32"
+    ],
+    "ctl-m5-fc09": [
+      "17@8:20"
+    ],
+    "ctl-m5-fc10": [
+      "17@6:54",
+      "17@7:23"
+    ],
+    "ctl-m5-q09": [
+      "17@13:34",
+      "17@14:20"
+    ],
+    "ctl-m5-q10": [
+      "18@3:39",
+      "18@4:29"
+    ],
+    "ctl-m5-q11": [
+      "18@7:10",
+      "18@9:28"
+    ],
+    "ctl-m5-q12": [
+      "18@11:34",
+      "18@11:54"
+    ],
+    "ctl-m5-q13": [
+      "18@12:21"
+    ],
+    "ctl-m5-q14": [
+      "18@1:13",
+      "18@1:42"
+    ],
+    "ctl-m5-q15": [
+      "18@5:56"
+    ],
+    "ctl-m5-q16": [
+      "18@2:46",
+      "18@9:28"
+    ],
+    "ctl-m5-fc11": [
+      "17@13:34"
+    ],
+    "ctl-m5-fc12": [
+      "17@14:00"
+    ],
+    "ctl-m5-fc13": [
+      "18@4:47"
+    ],
+    "ctl-m5-fc14": [
+      "18@4:47",
+      "18@5:10"
+    ],
+    "ctl-m5-fc15": [
+      "18@5:56"
+    ],
+    "ctl-m5-fc16": [
+      "18@5:56",
+      "18@10:19"
+    ],
+    "ctl-m5-fc17": [
+      "18@11:04",
+      "18@12:21"
+    ],
+    "ctl-m5-fc18": [
+      "17@14:41",
+      "18@12:21"
+    ],
+    "ctl-m5-fc19": [
+      "18@14:52",
+      "18@16:16"
+    ],
+    "ctl-m5-fc20": [
+      "18@16:52"
+    ],
+    "ctl-m5-q17": [
+      "19@4:51",
+      "19@5:15"
+    ],
+    "ctl-m5-q18": [
+      "19@12:45",
+      "19@13:41",
+      "19@14:10"
+    ],
+    "ctl-m5-q19": [
+      "19@5:42",
+      "19@5:59"
+    ],
+    "ctl-m5-q20": [
+      "19@7:26",
+      "19@9:59"
+    ],
+    "ctl-m5-q21": [
+      "19@7:26",
+      "19@12:21"
+    ],
+    "ctl-m5-q22": [
+      "19@17:18"
+    ],
+    "ctl-m5-q23": [
+      "19@16:51",
+      "19@17:46"
+    ],
+    "ctl-m5-q24": [
+      "19@3:40",
+      "19@5:59"
+    ],
+    "ctl-m5-fc21": [
+      "19@3:40"
+    ],
+    "ctl-m5-fc22": [
+      "19@5:59",
+      "19@6:28"
+    ],
+    "ctl-m5-fc23": [
+      "19@4:06"
+    ],
+    "ctl-m5-fc24": [
+      "19@8:16",
+      "19@14:10"
+    ],
+    "ctl-m5-fc25": [
+      "19@7:26",
+      "19@10:28"
+    ],
+    "ctl-m5-fc26": [],
+    "ctl-m5-fc27": [
+      "19@4:51",
+      "19@5:15"
+    ],
+    "ctl-m5-fc28": [
+      "19@16:23"
+    ],
+    "ctl-m5-fc29": [
+      "19@16:51",
+      "19@17:18"
+    ],
+    "ctl-m5-fc30": [
+      "19@11:52",
+      "19@12:21"
+    ],
+    "ctl-m5-q25": [
+      "20@3:07",
+      "20@1:44"
+    ],
+    "ctl-m5-q26": [
+      "20@5:26"
+    ],
+    "ctl-m5-q27": [
+      "20@7:36",
+      "20@8:26"
+    ],
+    "ctl-m5-q28": [
+      "20@7:15"
+    ],
+    "ctl-m5-q29": [
+      "20@5:56",
+      "20@5:26"
+    ],
+    "ctl-m5-q30": [
+      "20@3:36",
+      "20@4:06"
+    ],
+    "ctl-m5-q31": [
+      "20@0:00",
+      "20@0:45"
+    ],
+    "ctl-m5-q32": [
+      "20@11:28",
+      "19@3:40"
+    ],
+    "ctl-m5-fc31": [
+      "20@0:45"
+    ],
+    "ctl-m5-fc32": [
+      "20@1:15",
+      "20@1:44"
+    ],
+    "ctl-m5-fc33": [
+      "20@3:36"
+    ],
+    "ctl-m5-fc34": [
+      "20@4:33"
+    ],
+    "ctl-m5-fc35": [
+      "20@5:26"
+    ],
+    "ctl-m5-fc36": [
+      "20@6:47"
+    ],
+    "ctl-m5-fc37": [
+      "20@7:15"
+    ],
+    "ctl-m5-fc38": [
+      "20@7:59",
+      "20@8:26"
+    ],
+    "ctl-m5-fc39": [
+      "20@9:38",
+      "20@10:05"
+    ],
+    "ctl-m5-fc40": [
+      "20@12:24"
+    ]
+  },
+  "extras": {
+    "ctl-m5-q01": "O gráfico é um exemplo criado.",
+    "ctl-m5-q02": "A aula faz a conta com T = 1. Estes números são complemento.",
+    "ctl-m5-q05": "O caso é um exemplo criado.",
+    "ctl-m5-q06": "A comparação das quatro curvas juntas é complemento.",
+    "ctl-m5-q07": "A aula mostra o ganho em baixa frequência. A conta do erro vem do módulo Desempenho e PID.",
+    "ctl-m5-fc03": "A conta é um exemplo criado.",
+    "ctl-m5-fc10": "Em 11:58, a fala da aula dá a entender o contrário. A conta e o gráfico do slide mostram a faixa crescer quando α diminui.",
+    "ctl-m5-q11": "A aula dá só o resultado, 51°. As três parcelas foram calculadas com os números dela.",
+    "ctl-m5-q12": "A aula usa corte em 1 rad/s. Este número é complemento.",
+    "ctl-m5-q13": "A aula mostra a queda de 51° para 45°. O motivo é complemento.",
+    "ctl-m5-q14": "A regra de Ziegler-Nichols vem do módulo Desempenho e PID.",
+    "ctl-m5-q15": "A aula diz que o ganho muda só o módulo. O caso do zero do PI é complemento.",
+    "ctl-m5-q16": "Os comandos do python-control são complemento.",
+    "ctl-m5-fc11": "Só o PI zera o erro ao degrau. O atraso diminui.",
+    "ctl-m5-fc14": "Na fala, a aula diz 10 Hz. Pela fórmula 1/Ti do slide, dá 0,1 rad/s.",
+    "ctl-m5-fc16": "Refazendo a conta com os números da aula, dá 6 segundos na faixa de 5% e 12 na de 2%.",
+    "ctl-m5-q17": "A equação é a da aula. Os valores são complemento.",
+    "ctl-m5-q18": "A aula faz o mesmo caminho com outros números.",
+    "ctl-m5-q19": "O gráfico é um exemplo criado.",
+    "ctl-m5-q20": "A aula mapeia os polos −1 e −2. Este número é complemento.",
+    "ctl-m5-q21": "A aula mostra os dois mapas de polos. A regra do círculo de raio 1 é complemento.",
+    "ctl-m5-q22": "A fórmula está no slide desse trecho. Os números são complemento.",
+    "ctl-m5-q23": "O defeito foi criado. A aula mostra o pseudocódigo certo.",
+    "ctl-m5-q24": "A parte do Kubernetes é complemento.",
+    "ctl-m5-fc28": "A aula escreve com k + 1 e k. É a mesma conta, uma amostra depois.",
+    "ctl-m5-q26": "A aula lembra a tabela de Routh. Esta conta vem do módulo Estabilidade.",
+    "ctl-m5-q27": "A conta é um exemplo criado.",
+    "ctl-m5-q28": "O gráfico é um exemplo criado, com valor final diferente do da aula.",
+    "ctl-m5-q29": "O caso da medição em laboratório é complemento.",
+    "ctl-m5-q30": "A regra do tempo discreto é complemento.",
+    "ctl-m5-q31": "A parte do Kubernetes é complemento.",
+    "ctl-m5-q32": "A simulação e o motivo são complemento.",
+    "ctl-m5-fc32": "A aula fala em leis da física. Os dois nomes são complemento.",
+    "ctl-m5-fc36": "A aula diz só \"chega na faixa\". O \"não sai mais\" é complemento.",
+    "ctl-m5-fc37": "A conta é um exemplo criado."
+  }
+}
