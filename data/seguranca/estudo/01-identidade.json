@@ -1,0 +1,337 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: senhas e login",
+      "detail": "Guarde senhas que resistem a um vazamento, e segure quem tenta adivinhar"
+    },
+    {
+      "title": "Semana 2: a sessão a fundo",
+      "detail": "Perceba quando um token foi copiado, e corte o acesso de verdade"
+    },
+    {
+      "title": "Semana 3: segundo fator e recuperação",
+      "detail": "Peça mais uma prova, e feche a porta de quem esqueceu a senha"
+    },
+    {
+      "title": "Semana 4: o que cada um pode",
+      "detail": "Confira o objeto, a função e o campo, e deixe rastro de quem agiu"
+    },
+    {
+      "title": "Semana 5: entre sistemas",
+      "detail": "Saiba qual programa está chamando, e deixe a pessoa entrar com outra conta"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "lock",
+      "title": "Senha que aguenta um vazamento",
+      "text": "**A tabela de usuários vazou. As senhas estavam com SHA-256, e no dia seguinte metade já era conhecida.** Para procurar: sal, PBKDF2, Argon2 e limite de tentativas. Diga por que um hash sem volta não bastou.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Um palpite barato ou caro",
+          "text": "No SHA-256, um núcleo testa milhões de senhas por segundo. No PBKDF2 com 600 mil voltas, umas treze."
+        },
+        {
+          "title": "O relógio conta o segredo",
+          "text": "A mensagem é a mesma. Mas a conta que não existe responde na hora, e a que existe demora."
+        },
+        {
+          "title": "O bloqueio contra o dono",
+          "text": "Travar a conta inteira deixa um estranho trancar você para fora. Travar conta mais IP tranca só ele."
+        }
+      ]
+    },
+    {
+      "icon": "refresh-cw",
+      "title": "O token copiado",
+      "text": "**Um programa malicioso copiou o cookie do gerente. Dois meses depois, a cópia ainda renovava o acesso, e ninguém notou.** Para procurar: giro do token de renovação, família de tokens, `SameSite` e antifalsificação. Diga o que mostraria a cópia.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O token usado que voltou",
+          "text": "Cada token vale uma vez. Se um já trocado aparece de novo, há duas pessoas com ele. A família toda cai."
+        },
+        {
+          "title": "Duas abas pedem juntas",
+          "text": "Quem lê e depois grava deixa as duas passarem. Marcar em um comando só escolhe uma."
+        },
+        {
+          "title": "Sair daqui ou sair de todos",
+          "text": "Apagar o cookie limpa um aparelho. A cópia para de valer quando o banco marca a sessão como revogada."
+        }
+      ]
+    },
+    {
+      "icon": "smartphone",
+      "title": "A porta de quem esqueceu a senha",
+      "text": "**Três semanas depois, alguém achou o e-mail de redefinir a senha, clicou e trocou. O link ainda valia.** Para procurar: TOTP, código de reserva, link de uso único e passkey. Diga o que deveria ter matado esse link.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "A mesma conta nos dois lados",
+          "text": "Celular e servidor têm o mesmo segredo e o mesmo relógio. Fazem a mesma conta, sem conversar."
+        },
+        {
+          "title": "O link que alguém abriu antes",
+          "text": "Um filtro de e-mail abre o link para examinar. Se só abrir já gasta, a pessoa chega e não consegue."
+        },
+        {
+          "title": "O site falso",
+          "text": "A pessoa digita a senha e o código em qualquer página. A passkey só funciona no endereço certo."
+        }
+      ]
+    },
+    {
+      "icon": "shield-check",
+      "title": "Este pedido é seu?",
+      "text": "**A Bia trocou 1042 por 1043 no endereço e viu o pedido de outra pessoa da mesma loja. O login e a loja estavam certos.** Para procurar: negar por padrão, BOLA, mass assignment e menor privilégio. Diga qual pergunta a API esqueceu.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Três perguntas, não uma",
+          "text": "Este objeto é seu? Esta função é sua? Este campo é seu? Acertar uma não responde às outras."
+        },
+        {
+          "title": "O campo que veio a mais",
+          "text": "Quem recebe a entidade inteira grava até o papel. Quem recebe só o nome não tem como."
+        },
+        {
+          "title": "Quem estava no teclado",
+          "text": "O suporte age em nome da cliente. A auditoria guarda os dois nomes, e não só o dela."
+        }
+      ]
+    },
+    {
+      "icon": "key-round",
+      "title": "Quem mandou este aviso?",
+      "text": "**Um cliente descobriu o endereço dos avisos de entrega e passou a mandar os dele. Para a API, eram iguais aos da transportadora.** Para procurar: HMAC, webhook, PKCE, escopo e giro de chave. Diga o que o aviso falso não teria.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "A assinatura no aviso",
+          "text": "A transportadora e a loja têm o mesmo segredo. Quem não tem não consegue assinar, e um corpo mudado não bate."
+        },
+        {
+          "title": "Duas chaves por um tempo",
+          "text": "Aceite a antiga e a nova. Quem manda troca. Quando a antiga parar de ser usada, retire."
+        },
+        {
+          "title": "O código sozinho não serve",
+          "text": "O código passa pelo navegador e pode ser visto. O verificador nunca passa por lá, e sem ele não há token."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "seguranca-m1-q01": [],
+    "seguranca-m1-q02": [],
+    "seguranca-m1-q03": [],
+    "seguranca-m1-q04": [],
+    "seguranca-m1-q05": [],
+    "seguranca-m1-q06": [],
+    "seguranca-m1-q07": [],
+    "seguranca-m1-q08": [],
+    "seguranca-m1-q09": [],
+    "seguranca-m1-q10": [],
+    "seguranca-m1-q11": [],
+    "seguranca-m1-q12": [],
+    "seguranca-m1-q13": [],
+    "seguranca-m1-q14": [],
+    "seguranca-m1-q15": [],
+    "seguranca-m1-q16": [],
+    "seguranca-m1-q17": [],
+    "seguranca-m1-q18": [],
+    "seguranca-m1-q19": [],
+    "seguranca-m1-q20": [],
+    "seguranca-m1-q21": [],
+    "seguranca-m1-q22": [],
+    "seguranca-m1-q23": [],
+    "seguranca-m1-q24": [],
+    "seguranca-m1-q25": [],
+    "seguranca-m1-q26": [],
+    "seguranca-m1-q27": [],
+    "seguranca-m1-q28": [],
+    "seguranca-m1-q29": [],
+    "seguranca-m1-q30": [],
+    "seguranca-m1-q31": [],
+    "seguranca-m1-fc01": [],
+    "seguranca-m1-fc02": [],
+    "seguranca-m1-fc03": [],
+    "seguranca-m1-fc04": [],
+    "seguranca-m1-fc05": [],
+    "seguranca-m1-fc06": [],
+    "seguranca-m1-fc07": [],
+    "seguranca-m1-fc08": [],
+    "seguranca-m1-fc09": [],
+    "seguranca-m1-fc10": [],
+    "seguranca-m1-fc11": [],
+    "seguranca-m1-fc12": [],
+    "seguranca-m1-fc13": [],
+    "seguranca-m1-fc14": [],
+    "seguranca-m1-fc15": [],
+    "seguranca-m1-fc16": [],
+    "seguranca-m1-fc17": [],
+    "seguranca-m1-fc18": [],
+    "seguranca-m1-fc19": [],
+    "seguranca-m1-fc20": [],
+    "seguranca-m1-fc21": [],
+    "seguranca-m1-fc22": [],
+    "seguranca-m1-fc23": [],
+    "seguranca-m1-fc24": [],
+    "seguranca-m1-fc25": [],
+    "seguranca-m1-fc26": [],
+    "seguranca-m1-fc27": [],
+    "seguranca-m1-fc28": [],
+    "seguranca-m1-fc29": [],
+    "seguranca-m1-fc30": [],
+    "seguranca-m1-fc31": [],
+    "seguranca-m1-fc32": [],
+    "seguranca-m1-fc33": [],
+    "seguranca-m1-fc34": [],
+    "seguranca-m1-fc35": [],
+    "seguranca-m1-fc36": [],
+    "seguranca-m1-fc37": [],
+    "seguranca-m1-fc38": [],
+    "seguranca-m1-fc39": [],
+    "seguranca-m1-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "O que ninguém te ensinou sobre armazenar senhas no banco de dados",
+        "by": "Renato Augusto",
+        "youtube": "VW2mywTTz80",
+        "length": "38:33",
+        "why": "Conta como o jeito de guardar senhas mudou, desde o texto puro. É de 2026.",
+        "week": 1
+      },
+      {
+        "title": "ASP.NET WebApi JWT Refresh Token",
+        "by": "balta",
+        "youtube": "HsypCNm56zs",
+        "length": "20:24",
+        "why": "Em 3:51 ele explica o processo de renovação. É de 2021. Repare no que falta: o que acontece se o token antigo voltar?",
+        "week": 2,
+        "at": "3:51"
+      },
+      {
+        "title": "Autenticação de 2 fatores: TOTP",
+        "by": "Codeminer42, por Douglas Marques",
+        "youtube": "vAE-xBYE_Qg",
+        "length": "22:23",
+        "why": "De onde vem e como funciona a senha de uso único baseada no tempo. É de 2024.",
+        "week": 3
+      },
+      {
+        "title": "Vulnerabilidades Web: IDOR",
+        "by": "GRIS - UFRJ",
+        "youtube": "WfFr0vbDUys",
+        "length": "13:56",
+        "why": "A falha de trocar o id no endereço: a teoria, o impacto e um exemplo de código com o erro. É de 2026.",
+        "week": 4
+      },
+      {
+        "title": "O que você deveria saber sobre OAuth 2.0 e OpenID",
+        "by": "Giuliana Bezerra",
+        "youtube": "68azMcqPpyo",
+        "length": "23:40",
+        "why": "Os conceitos dos dois protocolos, em português. É de 2022.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Configurar o ASP.NET Core Identity",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/identity-configuration?view=aspnetcore-10.0",
+        "why": "Os valores de fábrica de senha e bloqueio. Compare cada um com a recomendação do NIST que está na aula.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Guardar senhas",
+        "by": "OWASP, em inglês",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+        "why": "Os números mínimos de cada algoritmo. É aqui que você confere se eles subiram.",
+        "open": "Ler o artigo",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Trabalhar com cookies SameSite",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/samesite?view=aspnetcore-10.0",
+        "why": "O que `Lax`, `Strict` e `None` mudam, e como configurar no ASP.NET Core.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Cookies HTTP",
+        "by": "MDN, em português",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Cookies",
+        "why": "Leia a parte de segurança, com `HttpOnly`, `Secure` e `SameSite`.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Autenticação multifator no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/mfa?view=aspnetcore-10.0",
+        "why": "Compara SMS, aplicativo e passkey, e mostra como exigir o segundo fator.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Esqueci a senha",
+        "by": "OWASP, em inglês",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+        "why": "Curto. Confira a sua tela de recuperação item por item.",
+        "open": "Ler o artigo",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Autorização baseada em recursos",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/resource-based?view=aspnetcore-10.0",
+        "why": "Como perguntar \"esta pessoa pode mexer neste objeto?\" com o serviço de autorização do ASP.NET Core.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "API1:2023, acesso ao objeto",
+        "by": "OWASP, em inglês",
+        "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "why": "A falha número 1 em APIs, com cenários e como prevenir. Compare com as suas rotas.",
+        "open": "Ler o artigo",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Fluxo de código de autorização",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/entra/identity-platform/v2-oauth2-auth-code-flow",
+        "why": "Siga o desenho e ache onde entram o desafio e o verificador do PKCE.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Validar entregas de webhook",
+        "by": "GitHub Docs, em português",
+        "url": "https://docs.github.com/pt/webhooks/using-webhooks/validating-webhook-deliveries",
+        "why": "Um caso real de aviso assinado com HMAC, com exemplos em várias linguagens.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}

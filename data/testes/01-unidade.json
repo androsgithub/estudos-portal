@@ -1,0 +1,963 @@
+{
+  "title": "Testes de unidade",
+  "questions": [
+    {
+      "id": "testes-m1-q01",
+      "code": "TSU-101",
+      "category": "Aplicacao",
+      "concept": "Conferência fraca",
+      "interleaving": false,
+      "question": "Este teste está verde há oito meses. O que ele prova?",
+      "visual": {
+        "type": "code",
+        "title": "FreteTestes.cs",
+        "code": "[Fact]\npublic void FreteGratis()\n{\n    var frete = calculadora.Calcular(250m);\n    Assert.NotNull(frete);\n}"
+      },
+      "options": [
+        "Que o frete é grátis acima de 200.",
+        "Que o frete nunca fica negativo.",
+        "Só que o cálculo não lança um erro.",
+        "Que o frete é um número pequeno."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um `decimal` nunca é nulo. O teste passa com frete 0, 20 ou 9000. Escreva o valor que você espera: `Assert.Equal(0m, frete)`.",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q02",
+      "code": "TSU-102",
+      "category": "Aplicacao",
+      "concept": "Motivo da falha",
+      "interleaving": false,
+      "question": "Você escreveu o teste antes da regra, rodou, e veio esta mensagem. O que fazer primeiro?",
+      "visual": {
+        "type": "code",
+        "title": "dotnet test",
+        "code": "Calcular_AcimaDe200_NaoCobraFrete [FAIL]\n\nSystem.NullReferenceException :\n  Object reference not set to an instance\n  of an object."
+      },
+      "options": [
+        "Consertar o preparo e rodar de novo.",
+        "Escrever a regra: já está vermelho.",
+        "Trocar o valor esperado por nulo.",
+        "Pôr um `try` em volta da conferência."
+      ],
+      "answerIndex": 0,
+      "explanation": "O vermelho veio do **preparo**: algum objeto não foi criado. O teste nem chegou à regra. Um bom vermelho fala dela, como \"esperava 0, veio 20\".",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q03",
+      "code": "TSU-103",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Conferência fraca",
+      "interleaving": false,
+      "question": "A lista `atrasados` veio vazia por engano. Marque as conferências que passam assim mesmo:",
+      "options": [
+        "`Assert.All(atrasados, p => ...)`",
+        "`Assert.NotEmpty(atrasados)`",
+        "`foreach` com um `Assert` dentro",
+        "`Assert.Single(atrasados, p => ...)`"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Sem nenhum item, não há o que conferir, e as duas primeiras passam **caladas**. Confira antes quantos vieram. O `Single` exige exatamente um, e o `NotEmpty`, pelo menos um.",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q04",
+      "code": "TSU-104",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Uma razão para falhar",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um teste pode ter mais de um `Assert`.",
+        "second": "O xUnit para no primeiro `Assert` que falha."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, e uma não explica a outra. Vários `Assert` cabem quando descrevem **o mesmo comportamento**. Como o xUnit para no primeiro, use o `Assert.Multiple` para ver todas as falhas.",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q05",
+      "code": "TSU-105",
+      "category": "Interleaving",
+      "concept": "Pirâmide de testes",
+      "interleaving": true,
+      "question": "A consulta em SQL esqueceu o filtro da loja. Os testes de unidade passam. Qual teste pega isso com o menor custo?",
+      "options": [
+        "O de unidade, com um dublê da consulta.",
+        "O de ponta a ponta, com o navegador.",
+        "O de unidade, com mais valores de entrada.",
+        "O de integração, com um banco de verdade."
+      ],
+      "answerIndex": 3,
+      "explanation": "O teste de unidade não roda o SQL, e um dublê responde o que você mandar. O de ponta a ponta até pode achar, mas demora mais e não diz **onde** está. Use o menor nível que enxerga o defeito.",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q06",
+      "code": "TSU-106",
+      "category": "Aplicacao",
+      "concept": "Esperado e obtido",
+      "interleaving": false,
+      "question": "A regra pede frete 0. Quanto o código devolveu?",
+      "visual": {
+        "type": "code",
+        "title": "FreteTestes.cs",
+        "code": "var frete = calculadora.Calcular(250m);\nAssert.Equal(frete, 0m);\n\n// Expected: 20\n// Actual:   0"
+      },
+      "options": [
+        "0, porque é o que está em `Actual`.",
+        "20, porque os dois estão trocados.",
+        "0, e o teste está com defeito.",
+        "Nada, porque falhou antes da conta."
+      ],
+      "answerIndex": 1,
+      "explanation": "O primeiro lugar é o do **esperado**. Quem escreveu pôs ali o resultado do código, e a mensagem saiu invertida. Quem for consertar vai procurar o defeito ao contrário.",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-q07",
+      "code": "TSU-201",
+      "category": "Aplicacao",
+      "concept": "Valor-limite",
+      "interleaving": false,
+      "question": "A regra é 10% **a partir de** R$ 500. Qual destes totais mostra o defeito?",
+      "visual": {
+        "type": "code",
+        "title": "Desconto.cs",
+        "code": "public static decimal Percentual(decimal total) =>\n    total > 500m ? 10m : 0m;"
+      },
+      "options": [
+        "R$ 499,99",
+        "R$ 500,01",
+        "R$ 500,00",
+        "R$ 800,00"
+      ],
+      "answerIndex": 2,
+      "explanation": "O código usa `>` no lugar de `>=`. Só o valor **em cima da fronteira** separa um do outro. Os vizinhos servem para mostrar que ela está em 500, e não em 499 ou 501.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q08",
+      "code": "TSU-202",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Valor-limite",
+      "interleaving": false,
+      "question": "Até 1 kg, o frete é R$ 15. Acima disso e até 5 kg, R$ 25. Acima de 5 kg, a loja não envia. Marque os pesos que testam uma fronteira:",
+      "options": [
+        "3,00 kg",
+        "1,00 kg",
+        "5,01 kg",
+        "0,40 kg"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "As fronteiras são 1 e 5, e os casos bons ficam **nelas e logo ao lado**. O 0,40 e o 3,00 estão no meio das suas classes. Servem para mostrar o valor de cada uma, mas não acham um `<` trocado por `<=`.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q09",
+      "code": "TSU-203",
+      "category": "Aplicacao",
+      "concept": "Erro em método assíncrono",
+      "interleaving": false,
+      "question": "O serviço esqueceu de recusar o pedido vazio. O que acontece com este teste?",
+      "visual": {
+        "type": "code",
+        "title": "PedidosTestes.cs",
+        "code": "[Fact]\npublic void Confirmar_SemItens_DaErro()\n{\n    var t = Assert.ThrowsAsync<PedidoVazioException>(\n        () => servico.ConfirmarAsync(pedidoVazio));\n}"
+      },
+      "options": [
+        "Passa: ninguém esperou a tarefa.",
+        "Falha: nenhum erro foi lançado.",
+        "Falha: o tipo do erro é outro.",
+        "Não compila: falta um `await`."
+      ],
+      "answerIndex": 0,
+      "explanation": "A conferência acontece **dentro da tarefa**. Sem `await`, o teste termina antes. O analisador do xUnit barra a chamada solta, mas não a guardada em uma variável. Faça o teste `async Task` e ponha o `await`.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q10",
+      "code": "TSU-204",
+      "category": "Conceitual",
+      "concept": "Tipo da exceção",
+      "interleaving": false,
+      "question": "O código lança `ArgumentOutOfRangeException`, que é filha de `ArgumentException`. O que faz o `Assert.Throws<ArgumentException>`?",
+      "options": [
+        "Passa: a filha conta como a mãe.",
+        "Passa: ele só olha a mensagem.",
+        "Não compila: o tipo é diferente.",
+        "Falha: ele exige o tipo exato."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `Throws` compara o tipo **exato**. Quem aceita as filhas é o `ThrowsAny`. O exato costuma ser melhor: um erro parecido, vindo de outro lugar, não engana o teste.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q11",
+      "code": "TSU-205",
+      "category": "Interleaving",
+      "concept": "Conferir o conjunto",
+      "interleaving": true,
+      "question": "O código divide R$ 100 em 3 parcelas com `Math.Round(100m / 3, 2)` e grava em uma coluna `numeric(12,2)`. Que conferência mostra o defeito?",
+      "options": [
+        "Cada uma das parcelas é maior que 0.",
+        "A soma das três parcelas dá 100,00.",
+        "O banco devolve o 33,33 que gravou.",
+        "A lista volta do banco com 3 linhas."
+      ],
+      "answerIndex": 1,
+      "explanation": "Três vezes 33,33 dá **99,99**. O banco guardou direito, a quantidade está certa e nenhuma parcela é estranha. Só olhando o conjunto o centavo aparece. Uma saída é a última parcela levar a diferença.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q12",
+      "code": "TSU-206",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Arredondamento",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "`Math.Round(0.125m, 2)` devolve `0.12`.",
+        "second": "O `Math.Round` corta as casas que sobram, sem arredondar."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira, e a II é falsa. No meio exato, o padrão do .NET vai para o vizinho **par**: 0,125 vira 0,12, e 0,135 vira 0,14. Para o arredondamento da escola, use `MidpointRounding.AwayFromZero`.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q13",
+      "code": "TSU-207",
+      "category": "Conceitual",
+      "concept": "Tabela de decisão",
+      "interleaving": false,
+      "question": "O frete depende de três perguntas de sim ou não. Quantas linhas tem a tabela de decisão completa?",
+      "options": [
+        "3 linhas",
+        "8 linhas",
+        "6 linhas",
+        "9 linhas"
+      ],
+      "answerIndex": 1,
+      "explanation": "Cada pergunta dobra as combinações: 2 × 2 × 2 = **8**. Depois você junta as linhas em que uma resposta não muda nada. Com dez perguntas seriam 1024, sinal de que a regra precisa ser quebrada.",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-q14",
+      "code": "TSU-301",
+      "category": "Aplicacao",
+      "concept": "Verify que aceita tudo",
+      "interleaving": false,
+      "question": "O serviço manda o aviso para o e-mail **da loja**, e não para o do cliente. O que acontece com este teste?",
+      "visual": {
+        "type": "code",
+        "title": "ExpedirTestes.cs",
+        "code": "await servico.ExecutarAsync(pedidoDaAna);\n\nemail.Verify(\n    e => e.EnviarAsync(\n        It.IsAny<string>(), It.IsAny<string>()),\n    Times.Once);"
+      },
+      "options": [
+        "Falha: o endereço é o da loja.",
+        "Falha: faltou fazer o `Setup`.",
+        "Passa: qualquer endereço serve.",
+        "Passa: o e-mail não foi enviado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `It.IsAny` aceita **qualquer valor**. O teste só pergunta se alguém mandou algo a alguém. Escreva o que importa: `EnviarAsync(\"ana@exemplo.com\", It.IsAny<string>())`.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q15",
+      "code": "TSU-302",
+      "category": "Aplicacao",
+      "concept": "Mock sem Setup",
+      "interleaving": false,
+      "question": "O código pergunta o frete pelo CEP `13000-000`, com traço. O que o mock devolve?",
+      "visual": {
+        "type": "code",
+        "title": "TotalTestes.cs",
+        "code": "var frete = new Mock<ITransportadora>();\nfrete.Setup(t => t.Cotar(\"13000000\", 2m))\n     .Returns(20m);"
+      },
+      "options": [
+        "20, pois o CEP é o mesmo.",
+        "Um erro, pois falta o `Setup`.",
+        "20, na primeira chamada.",
+        "0, sem dar nenhum aviso."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `Setup` só vale para o valor **exato**. Fora dele, o Moq devolve o valor vazio do tipo, e aqui o frete sai grátis. Com `MockBehavior.Strict`, ele lança um erro no lugar.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q16",
+      "code": "TSU-303",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Resultado ou chamada",
+      "interleaving": false,
+      "question": "Em quais casos faz sentido conferir a **chamada**, e não só o resultado?",
+      "options": [
+        "A cobrança enviada ao cartão",
+        "A soma dos itens do pedido",
+        "O preço que se lê do catálogo",
+        "O aviso que sai para o cliente"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O aviso e a cobrança **saem** do seu código, e a chamada é o próprio resultado. A soma e o preço voltam para ele: se o total está certo, a pergunta foi feita. Conferir essa chamada só prende o teste ao jeito do código.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q17",
+      "code": "TSU-304",
+      "category": "Aplicacao",
+      "concept": "Fake generoso",
+      "interleaving": false,
+      "question": "O `Cancelar` muda o status e esquece de chamar `Salvar`. O teste lê o pedido do fake e vê \"Cancelado\". Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "PedidosFalsos.cs",
+        "code": "Dictionary<Guid, Pedido> _pedidos = [];\n\npublic Pedido? Obter(Guid id) =>\n    _pedidos.GetValueOrDefault(id);\n\npublic void Salvar(Pedido p) => _pedidos[p.Id] = p;"
+      },
+      "options": [
+        "O fake devolve o objeto que guardou.",
+        "O fake grava quando o teste termina.",
+        "O `Salvar` é chamado pelo próprio xUnit.",
+        "O status é o mesmo em todo pedido."
+      ],
+      "answerIndex": 0,
+      "explanation": "Quem mudou o pedido mudou **o próprio objeto** que está no dicionário. No banco, nada teria mudado. Faça o fake devolver uma cópia, `pedido with { }`, e o teste fica vermelho.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q18",
+      "code": "TSU-305",
+      "category": "Interleaving",
+      "concept": "Dado impossível",
+      "interleaving": true,
+      "question": "No banco, um `CHECK` só aceita CEP com oito números. O teste passa com um cliente de CEP `13000-000`. O que esse teste prova?",
+      "options": [
+        "Que o código aceita os dois formatos.",
+        "Que a regra do banco está errada.",
+        "Que o CEP é corrigido antes de gravar.",
+        "Nada sobre um cliente que possa existir."
+      ],
+      "answerIndex": 3,
+      "explanation": "O dado do teste nunca passaria pela porta do banco. O código pode falhar com `13000000`, que é o que existe, e o teste continuar verde. Monte o dado **pelo caminho que o programa usa** para gravar.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q19",
+      "code": "TSU-306",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Mock demais",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Arrumar o código por dentro pode quebrar um teste cheio de `Verify`.",
+        "second": "O `Verify` confere como o código trabalhou, e não o que ele entregou."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Se você junta dois métodos e o total continua certo, o teste do total segue verde. O das chamadas quebra **sem achar defeito**.",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-q20",
+      "code": "TSU-401",
+      "category": "Aplicacao",
+      "concept": "Estado estático",
+      "interleaving": false,
+      "question": "Cada teste passa sozinho. Juntos, o segundo a rodar falha: esperava 1, veio 2. Qual é a causa?",
+      "visual": {
+        "type": "code",
+        "title": "CarrinhoTestes.cs",
+        "code": "static readonly List<string> Itens = [];\n\n[Fact] public void UmCafe()\n{ Itens.Add(\"café\"); Assert.Equal(1, Itens.Count); }\n\n[Fact] public void UmMoedor()\n{ Itens.Add(\"moedor\"); Assert.Equal(1, Itens.Count); }"
+      },
+      "options": [
+        "Os dois rodam no mesmo instante.",
+        "A lista é a mesma nos dois testes.",
+        "O xUnit repete o teste que falha.",
+        "O construtor não limpa os campos."
+      ],
+      "answerIndex": 1,
+      "explanation": "O xUnit cria um objeto novo da classe a cada teste, e um campo comum nasceria vazio. O `static` é **um só para o programa inteiro**. Testes da mesma classe não rodam ao mesmo tempo, então não é corrida: é sobra.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q21",
+      "code": "TSU-402",
+      "category": "Conceitual",
+      "concept": "Paralelismo do xUnit",
+      "interleaving": false,
+      "question": "Sem nenhuma configuração, o que o xUnit roda ao mesmo tempo?",
+      "options": [
+        "Testes de classes diferentes.",
+        "Testes de uma mesma classe.",
+        "Só os marcados com `[Theory]`.",
+        "Nada: roda um de cada vez."
+      ],
+      "answerIndex": 0,
+      "explanation": "Por padrão, **cada classe é uma coleção**. Dentro dela, um teste por vez. Entre elas, ao mesmo tempo. Com `[Collection(\"banco\")]` em duas classes, uma passa a esperar a outra.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q22",
+      "code": "TSU-403",
+      "category": "Aplicacao",
+      "concept": "Fuso",
+      "interleaving": false,
+      "question": "O cupom vale até 31/12. São 23h30 desse dia em São Paulo, três horas atrás do UTC. O que este código responde?",
+      "visual": {
+        "type": "code",
+        "title": "Cupons.cs",
+        "code": "public bool Vale(DateOnly ate) =>\n    DateOnly.FromDateTime(\n        relogio.GetUtcNow().UtcDateTime) <= ate;"
+      },
+      "options": [
+        "`true`: ainda é o dia 31 no Brasil.",
+        "`true`: a comparação ignora a hora.",
+        "`false`: em UTC já é outro dia.",
+        "`false`: o cupom venceu no dia 30."
+      ],
+      "answerIndex": 2,
+      "explanation": "Em UTC são **2h30 do dia 1º**. O cupom morre às 21h, e um teste ao meio-dia nunca mostra. Converta para o fuso da loja antes de tirar a data, e teste perto da virada.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q23",
+      "code": "TSU-404",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Preparo dividido",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre o xUnit:",
+      "options": [
+        "`IClassFixture` cria um objeto por teste",
+        "`IClassFixture` divide um objeto na classe",
+        "`ICollectionFixture` divide entre classes",
+        "A classe de teste é criada uma vez só"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "A classe de teste nasce **de novo a cada teste**, e o construtor dela serve de preparo. A fixture é o contrário: nasce uma vez e é dividida. Divida só o que ninguém altera.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q24",
+      "code": "TSU-405",
+      "category": "Interleaving",
+      "concept": "Cultura no servidor",
+      "interleaving": true,
+      "question": "O código faz `decimal.Parse(\"10.50\")`. O teste passa na CI, em um contêiner Linux em inglês. No seu Windows em português, vem 1050. Qual é o conserto?",
+      "options": [
+        "Rodar os testes somente na CI.",
+        "Dizer a cultura na própria chamada.",
+        "Trocar o idioma do seu Windows.",
+        "Aceitar os dois valores no teste."
+      ],
+      "answerIndex": 1,
+      "explanation": "A cultura da máquina é uma **entrada escondida**. Em português, o ponto separa milhar. Passe `CultureInfo.InvariantCulture`, e o resultado não depende mais de onde roda. O defeito é do código, e não do teste.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q25",
+      "code": "TSU-406",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "AsyncLocal",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um `AsyncLocal` preenchido em um `InitializeAsync` com `async` chega vazio ao teste.",
+        "second": "O valor de um `AsyncLocal` desce para os métodos chamados, mas não volta de um método `async`."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O `InitializeAsync` termina e a mudança se perde. Preencha no **construtor**, ou dentro do teste.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q26",
+      "code": "TSU-407",
+      "category": "Aplicacao",
+      "concept": "Teste instável",
+      "interleaving": false,
+      "question": "Um teste falha uma vez a cada dez. O time aperta \"rodar de novo\" e segue. O que fazer primeiro?",
+      "options": [
+        "Repetir até falhar e ver o que mudou.",
+        "Aumentar a espera antes de conferir.",
+        "Fazer a CI repetir até três vezes.",
+        "Apagar o teste, que só atrapalha."
+      ],
+      "answerIndex": 0,
+      "explanation": "Algo muda e não aparece no teste: hora, ordem, dado dividido. **Reproduzir** é o que mostra qual. Repetir na CI ou esperar mais esconde a causa, que pode ser um defeito do programa. Se não der para ver hoje, isole com dono e prazo.",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-q27",
+      "code": "TSU-501",
+      "category": "Aplicacao",
+      "concept": "Conta e efeito",
+      "interleaving": false,
+      "question": "Para testar o desconto sem nenhum dublê, o que você tira deste método?",
+      "visual": {
+        "type": "code",
+        "title": "Fechar.cs",
+        "code": "var pedido = await banco.ObterAsync(id);\nif (DateTime.Now.DayOfWeek == DayOfWeek.Tuesday\n    && pedido.Total >= 500m)\n    pedido.Desconto = pedido.Total * 0.10m;\nawait banco.SalvarAsync(pedido);\nawait email.EnviarAsync(pedido.EmailDoCliente);"
+      },
+      "options": [
+        "O e-mail, que vai para outra classe.",
+        "O banco, que vira uma interface.",
+        "A classe, que passa a ser estática.",
+        "A conta, que recebe o total e o dia."
+      ],
+      "answerIndex": 3,
+      "explanation": "A **conta** decide, e uma função `Desconto(total, dia)` se testa em uma linha. Ler, gravar e enviar são **efeitos**: ficam no método de fora, quase sem `if`, com um ou dois testes de integração.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q28",
+      "code": "TSU-502",
+      "category": "Conceitual",
+      "concept": "TDD",
+      "interleaving": false,
+      "question": "No TDD, o teste novo acabou de passar, com um código feio. Qual é o próximo passo?",
+      "options": [
+        "Escrever os outros testes de uma vez.",
+        "Publicar, porque a regra está pronta.",
+        "Arrumar o código, com tudo verde.",
+        "Apagar o teste, que já fez o papel."
+      ],
+      "answerIndex": 2,
+      "explanation": "A volta tem três passos: vermelho, verde, **arrumar**. Com os testes verdes, dá para mudar os nomes e tirar a repetição sem medo. Pular esse passo deixa um código que funciona e ninguém lê.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q29",
+      "code": "TSU-503",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Caracterização",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre um teste de caracterização:",
+      "options": [
+        "Ele só serve depois de refatorar",
+        "O valor esperado vem do código atual",
+        "Ele prova que a regra está certa",
+        "Ele pode guardar um defeito antigo"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "Ele anota o que o código **faz hoje**, para você poder arrumar por dentro. Não julga: se há um defeito, ele também fica guardado. Por isso vem antes de mexer, e sai quando a regra for escrita de verdade.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q30",
+      "code": "TSU-504",
+      "category": "Interleaving",
+      "concept": "Método privado",
+      "interleaving": true,
+      "question": "Você quer testar um método privado de 40 linhas, com uma regra própria. Lembrando da responsabilidade única, o que esse método pede?",
+      "options": [
+        "Virar público, só para o teste ver.",
+        "Ser chamado por reflexão no teste.",
+        "Virar uma classe, com a regra dela.",
+        "Ficar como está, e sem teste algum."
+      ],
+      "answerIndex": 2,
+      "explanation": "A vontade de testar o que está escondido mostra um **segundo assunto** dentro da classe. Com classe própria, a regra tem uma porta de entrada e se testa pela frente. Privados simples são cobertos pelos métodos públicos.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q31",
+      "code": "TSU-505",
+      "category": "Aplicacao",
+      "concept": "Montador de dados",
+      "interleaving": false,
+      "question": "O que o preparo deste teste conta a quem lê?",
+      "visual": {
+        "type": "code",
+        "title": "CancelarTestes.cs",
+        "code": "var pedido = UmPedido.Novo()\n    .Expedido()\n    .Montar();\n\nAssert.Throws<PedidoExpedidoException>(\n    () => pedido.Cancelar());"
+      },
+      "options": [
+        "Que o pedido tem apenas o status.",
+        "Que o pedido está sem nenhum item.",
+        "Que os outros campos estão nulos.",
+        "Que só o status importa neste caso."
+      ],
+      "answerIndex": 3,
+      "explanation": "O montador preenche o resto com valores **válidos**, e o teste mostra só o que faz diferença. Quando o pedido ganhar um campo, você muda um lugar. Se o resultado depende de um valor padrão, escreva-o no teste.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q32",
+      "code": "TSU-506",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "TDD",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "O TDD garante que a regra da loja foi bem entendida.",
+        "second": "No TDD, o teste é escrito antes do código que o faz passar."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa, e a II é verdadeira. Se você entendeu a regra errado, vai escrever o teste errado e um código que combina com ele. O teste mostra que o código faz o que **você** pensou. A regra se confere com quem a decidiu.",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-q33",
+      "code": "TSU-507",
+      "category": "Aplicacao",
+      "concept": "Corrigir um defeito",
+      "interleaving": false,
+      "question": "Um cliente relata: com um cupom de R$ 50 em um pedido de R$ 30, o total fica −20. O que vem primeiro?",
+      "options": [
+        "O conserto, e o teste se der tempo.",
+        "Um teste que mostra o total de −20.",
+        "Um limite no campo do cupom na tela.",
+        "Um teste com um cupom de valor menor."
+      ],
+      "answerIndex": 1,
+      "explanation": "O teste vermelho com os números do relato **reproduz** o defeito. Se ele nascer verde, você ainda não entendeu o que houve. Depois do conserto, ele impede a volta.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "testes-m1-fc01",
+      "front": "Como saber se um teste prova alguma coisa?",
+      "back": "Estrague o código de propósito e rode. Se ele continuar verde, não prova nada sobre aquela linha.",
+      "tag": "Teste que prova",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc02",
+      "front": "O que é um teste **falhar pelo motivo certo**?",
+      "back": "A mensagem fala da regra: esperava 0, veio 20. Se fala de um objeto nulo, quem quebrou foi o preparo.",
+      "tag": "Motivo da falha",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc03",
+      "front": "Por que o valor esperado é escrito à mão?",
+      "back": "Se o teste repete a conta do código, repete também o defeito. Os dois erram juntos, e o teste passa.",
+      "tag": "Conferir",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc04",
+      "front": "Um comportamento por teste quer dizer um `Assert` por teste?",
+      "back": "Não. Desconto e total da mesma conta cabem juntos. Desconto e envio de e-mail são dois comportamentos.",
+      "tag": "Conferir",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc05",
+      "front": "O que faz o `Assert.Multiple`?",
+      "back": "Roda todas as conferências e mostra todas as falhas. Sem ele, o xUnit para na primeira.",
+      "tag": "xUnit",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc06",
+      "front": "Em `Assert.Equal(a, b)`, qual é o esperado?",
+      "back": "O primeiro. Com os dois trocados, a mensagem mostra o defeito ao contrário.",
+      "tag": "xUnit",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc07",
+      "front": "Por que preferir `Assert.Equal(a, b)` a `Assert.True(a == b)`?",
+      "back": "O `Equal` mostra os dois valores quando falha. O `True` só diz que esperava verdadeiro e veio falso.",
+      "tag": "xUnit",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc08",
+      "front": "O que a **pirâmide de testes** recomenda?",
+      "back": "Muitos testes de unidade, menos de integração, poucos de ponta a ponta. Os de cima veem mais, mas demoram e dizem menos sobre o lugar do defeito.",
+      "tag": "Pirâmide",
+      "week": 1
+    },
+    {
+      "id": "testes-m1-fc09",
+      "front": "O que é uma **classe de entrada**?",
+      "back": "Um grupo de valores que a regra trata igual. Um valor de cada classe basta. Também se chama classe de equivalência.",
+      "tag": "Casos",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc10",
+      "front": "O que é um **valor-limite**?",
+      "back": "O valor em cima da fronteira entre duas classes, e os vizinhos dele. É onde se troca `>` por `>=`.",
+      "tag": "Casos",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc11",
+      "front": "Por que `[InlineData(499.99m)]` não compila?",
+      "back": "O C# não aceita `decimal` em atributo. Escreva `499.99`, que o xUnit converte, ou use `MemberData`.",
+      "tag": "xUnit",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc12",
+      "front": "Quando usar `MemberData` em vez de `InlineData`?",
+      "back": "Quando o dado não cabe em um atributo: um `decimal` exato, um objeto, uma lista montada por código.",
+      "tag": "xUnit",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc13",
+      "front": "Para que serve uma **tabela de decisão**?",
+      "back": "Listar as combinações de condições e a resposta de cada uma. Mostra a combinação que ninguém decidiu.",
+      "tag": "Casos",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc14",
+      "front": "Qual a diferença entre `Assert.Throws` e `Assert.ThrowsAny`?",
+      "back": "O `Throws` exige o tipo exato. O `ThrowsAny` aceita também as classes filhas.",
+      "tag": "Exceção",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc15",
+      "front": "Por que pôr só uma linha dentro do `Assert.Throws`?",
+      "back": "Se o preparo estiver lá dentro e lançar o mesmo erro, o teste passa sem chegar ao que você quer testar.",
+      "tag": "Exceção",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc16",
+      "front": "Quanto é 0,125 com duas casas, no padrão do .NET?",
+      "back": "0,12. O meio exato vai para o vizinho par. Com `MidpointRounding.AwayFromZero`, dá 0,13.",
+      "tag": "Dinheiro",
+      "week": 2
+    },
+    {
+      "id": "testes-m1-fc17",
+      "front": "Como escolher entre stub e espião?",
+      "back": "Veja o caminho da informação. Se a peça responde ao seu código, stub. Se ela recebe algo dele, espião.",
+      "tag": "Dublê",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc18",
+      "front": "O que é um **espião**?",
+      "back": "Um dublê que anota o que recebeu. No fim, o teste lê as anotações e confere o que importa.",
+      "tag": "Dublê",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc19",
+      "front": "Qual o risco do `It.IsAny` no `Verify`?",
+      "back": "Ele aceita qualquer valor, até o errado. Use só no argumento que não importa para o teste.",
+      "tag": "Moq",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc20",
+      "front": "O que um mock do Moq devolve sem `Setup`?",
+      "back": "O valor vazio do tipo: 0, nulo, lista vazia ou tarefa pronta. Não avisa. Com `MockBehavior.Strict`, lança um erro.",
+      "tag": "Moq",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc21",
+      "front": "O que o Moq não consegue trocar?",
+      "back": "Um método comum de uma classe. Ele precisa de uma interface, ou de um método `virtual`.",
+      "tag": "Moq",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc22",
+      "front": "De onde tirar a resposta de um dublê da transportadora?",
+      "back": "De uma resposta real, guardada em arquivo e sem dados pessoais. O formato que você imagina pode nunca chegar.",
+      "tag": "Dublê",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc23",
+      "front": "Como saber se um fake ainda se comporta como a peça de verdade?",
+      "back": "Rode o mesmo grupo de testes contra os dois. Se um passa e o outro falha, eles se separaram.",
+      "tag": "Dublê",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc24",
+      "front": "Quais sinais mostram que há mock demais?",
+      "back": "O preparo é maior que o código testado, um mock devolve outro mock, ou uma conta só é conferida com `Verify`.",
+      "tag": "Dublê",
+      "week": 3
+    },
+    {
+      "id": "testes-m1-fc25",
+      "front": "O que é uma **entrada escondida** de um teste?",
+      "back": "Algo que muda a resposta e não aparece nele: a hora, o sorteio, a cultura, um campo estático, outro teste rodando junto.",
+      "tag": "Instável",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc26",
+      "front": "Para que serve o `TimeProvider`?",
+      "back": "Entregar a hora de fora. Em produção, `TimeProvider.System`. No teste, um relógio que você acerta e adianta.",
+      "tag": "Tempo",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc27",
+      "front": "Quando um relógio falso feito à mão não basta?",
+      "back": "Quando o código espera com `Task.Delay` ou um timer. O `FakeTimeProvider`, do pacote da Microsoft, dispara as esperas ao avançar.",
+      "tag": "Tempo",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc28",
+      "front": "Como testar um código que sorteia ou cria um `Guid`?",
+      "back": "Receba o valor de fora, ou um `Random` com semente. Se o valor não importa, não confira.",
+      "tag": "Acaso",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc29",
+      "front": "Quantas vezes o xUnit cria a classe de teste?",
+      "back": "Uma vez para cada teste. Campos comuns não passam de um para outro. Campos `static` passam.",
+      "tag": "xUnit",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc30",
+      "front": "Onde pôr o preparo e a limpeza de cada teste?",
+      "back": "Preparo no construtor, limpeza no `Dispose` (`IDisposable`). Se precisar de `await`, use `IAsyncLifetime`.",
+      "tag": "xUnit",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc31",
+      "front": "Qual a diferença entre `IClassFixture` e `ICollectionFixture`?",
+      "back": "O primeiro cria um objeto para os testes de uma classe. O segundo, para as classes de uma mesma coleção.",
+      "tag": "xUnit",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc32",
+      "front": "Por que aumentar o `Task.Delay` não conserta o teste?",
+      "back": "Ele falha menos e demora sempre. Espere pela condição que você quer, com um limite de tempo.",
+      "tag": "Instável",
+      "week": 4
+    },
+    {
+      "id": "testes-m1-fc33",
+      "front": "Qual a diferença entre **conta** e **efeito**?",
+      "back": "A conta recebe valores e devolve um valor. O efeito lê, grava, envia ou vê as horas. Separados, a conta se testa sem dublê.",
+      "tag": "Desenho",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc34",
+      "front": "O que quer dizer quando testar uma classe dói?",
+      "back": "Que ela mistura assuntos. Um preparo de 40 linhas para uma multiplicação fala do código, e não do teste.",
+      "tag": "Desenho",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc35",
+      "front": "Quais são os três passos do **TDD**?",
+      "back": "Vermelho: um teste que falha. Verde: o menor código que passa. Arrumar: melhorar o código com tudo verde.",
+      "tag": "TDD",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc36",
+      "front": "Quando o TDD não ajuda?",
+      "back": "Quando você ainda não sabe o que quer, como ao experimentar uma tela ou uma biblioteca. Explore, jogue fora e recomece com testes.",
+      "tag": "TDD",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc37",
+      "front": "Como se escreve um **teste de caracterização**?",
+      "back": "Ponha um palpite absurdo, rode, e copie o valor que a falha mostra. Repita para cada caminho do código.",
+      "tag": "Caracterização",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc38",
+      "front": "Para que serve um **montador** de dados de teste?",
+      "back": "Criar um objeto válido e deixar no teste só o que importa. Um campo novo muda um lugar, e não cem testes.",
+      "tag": "Montador",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc39",
+      "front": "Como provar que o teste novo guarda mesmo o conserto?",
+      "back": "Desfaça só o conserto e rode. Se ficar vermelho, ele guarda. Depois refaça o conserto.",
+      "tag": "Defeito",
+      "week": 5
+    },
+    {
+      "id": "testes-m1-fc40",
+      "front": "Por que não testar um método privado direto?",
+      "back": "Ele é um detalhe e muda quando você arruma o código. Teste pelo método público, ou tire a regra para uma classe.",
+      "tag": "Privado",
+      "week": 5
+    }
+  ]
+}

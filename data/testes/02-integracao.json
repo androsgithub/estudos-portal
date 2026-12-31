@@ -1,0 +1,880 @@
+{
+  "title": "Integração e ponta a ponta",
+  "questions": [
+    {
+      "id": "testes-m2-q01",
+      "code": "TSI-201",
+      "category": "Aplicacao",
+      "concept": "Transação esquecida",
+      "interleaving": false,
+      "question": "Falta o `CommitAsync`. Que teste mostra o defeito?",
+      "visual": {
+        "type": "code",
+        "title": "PedidoServico.cs",
+        "code": "await using var t = await banco.Database\n    .BeginTransactionAsync();\nbanco.Pedidos.Add(pedido);\nawait banco.SaveChangesAsync();\nreturn pedido.Id;"
+      },
+      "options": [
+        "O que lê de outra conexão, em um banco com transação.",
+        "O que usa o banco InMemory, com o aviso desligado.",
+        "O que confere só se o método devolveu um número.",
+        "O que troca o banco por um dublê e conta chamadas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem a confirmação, o banco **desfaz** a gravação no fim do método. O InMemory não tem transação: guarda a linha e o teste passa. O número volta certo dos dois jeitos, e o dublê só repete o que você mandou. É preciso um banco com transação e uma leitura de fora.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q02",
+      "code": "TSI-202",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Transação desfeita",
+      "interleaving": false,
+      "question": "Cada teste abre uma transação e a desfaz no fim. Marque o que essa forma **esconde**:",
+      "options": [
+        "A regra que o banco só confere ao confirmar.",
+        "O índice único que recusa o código repetido.",
+        "O texto que passa do tamanho da coluna.",
+        "O dado que outra conexão deveria enxergar."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "Como nunca há `COMMIT`, o que é conferido nele nunca é conferido, e as outras conexões não veem nada. Já o tamanho da coluna e o índice único comum são conferidos **no comando**, e o erro aparece mesmo dentro da transação.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q03",
+      "code": "TSI-203",
+      "category": "Aplicacao",
+      "concept": "Leitura do rastreado",
+      "interleaving": false,
+      "question": "Este teste passa até sem o `SaveChanges`. Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "PedidosTestes.cs",
+        "code": "var pedido = new Pedido { Id = 7, Cliente = \"Ana\" };\nbanco.Pedidos.Add(pedido);\n\nvar lido = await banco.Pedidos.FindAsync(7);\n\nAssert.Equal(\"Ana\", lido!.Cliente);"
+      },
+      "options": [
+        "O `Find` grava sozinho o que ainda está pendente.",
+        "O `Find` devolve o objeto da memória, sem ir ao banco.",
+        "O `Assert` compara só o tipo dos dois, e não os dados.",
+        "O `Add` já manda o comando para o banco na hora."
+      ],
+      "answerIndex": 1,
+      "explanation": "O contexto **lembra** do objeto que você acabou de adicionar e o devolve. O teste compara o objeto com ele mesmo. Abra outro `DbContext` para ler: aí a resposta vem do banco.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q04",
+      "code": "TSI-204",
+      "category": "Aplicacao",
+      "concept": "Migrations no teste",
+      "interleaving": false,
+      "question": "O índice único foi escrito à mão na migration. O banco do teste nasce com `EnsureCreated` e aceita o repetido. O que houve?",
+      "options": [
+        "O `EnsureCreated` cria os índices só depois da primeira carga.",
+        "O índice único só vale quando há mais de uma conexão.",
+        "O banco de teste desliga os índices para ficar mais rápido.",
+        "O `EnsureCreated` monta pelas classes e pula as migrations."
+      ],
+      "answerIndex": 3,
+      "explanation": "Ele olha só o modelo do EF Core. O que existe apenas na migration, como um índice escrito em SQL, não vai para esse banco. Com `MigrateAsync`, o teste usa **o mesmo caminho da produção**, e de quebra testa as próprias migrations.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q05",
+      "code": "TSI-205",
+      "category": "Interleaving",
+      "concept": "Versão da imagem",
+      "interleaving": true,
+      "question": "A produção usa o PostgreSQL 17. O teste sobe a imagem `postgres:latest`. Qual é o risco?",
+      "options": [
+        "A imagem sem número de versão não aceita senha nem usuário.",
+        "O Docker baixa a imagem inteira de novo a cada teste da suíte.",
+        "Um dia o teste roda em outra versão sem ninguém mudar nada.",
+        "O contêiner do teste passa a usar os dados que são da produção."
+      ],
+      "answerIndex": 2,
+      "explanation": "No Docker, `latest` é só um nome que muda de dono. Quando sair a próxima versão, o teste muda de banco sozinho, e pode passar com algo que a produção recusa. Escreva `postgres:17` e troque as duas juntas.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q06",
+      "code": "TSI-206",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Banco por teste",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Com um banco por teste, dois testes podem rodar ao mesmo tempo sem se atrapalhar.",
+        "second": "O PostgreSQL consegue criar um banco copiando outro já pronto."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, e uma não explica a outra. Eles não se atrapalham porque **não dividem dados**. A cópia do molde explica outra coisa: por que isso sai barato, já que ninguém roda as migrations de novo a cada teste.",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-q07",
+      "code": "TSI-207",
+      "category": "Conceitual",
+      "concept": "Varrer as rotas",
+      "interleaving": false,
+      "question": "Uma rota nova nasceu sem login. Que teste a pega **sem** ninguém ter pensado nela?",
+      "options": [
+        "O que repete os quatro casos em cada rota já conhecida.",
+        "O que chama a rota principal cem vezes seguidas.",
+        "O que confere se o token vencido é sempre recusado.",
+        "O que pede à API a lista de rotas e chama cada uma."
+      ],
+      "answerIndex": 3,
+      "explanation": "Um teste escrito à mão só cobre o que alguém lembrou. A API ligada **sabe** as rotas que tem, e a varredura chama até a que nasceu hoje. Quem quiser abrir uma rota escreve o nome dela em uma lista, e isso aparece na revisão.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q08",
+      "code": "TSI-208",
+      "category": "Aplicacao",
+      "concept": "Login de teste",
+      "interleaving": false,
+      "question": "A API trocou o nome do campo `sub` ao ler o token. O teste usa um login falso que já traz `sub`. O que acontece?",
+      "options": [
+        "O teste falha, e em produção o nome vem certo.",
+        "Os dois falham, porque o token não é aceito.",
+        "O teste passa, e em produção o nome vem vazio.",
+        "Os dois passam, porque o campo é o mesmo."
+      ],
+      "answerIndex": 2,
+      "explanation": "O login falso entrega a pessoa pronta e **pula a leitura** do token. O defeito mora justamente ali. Um token de verdade, assinado com uma chave só de teste, passa por todo o caminho e mostra o vazio.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q09",
+      "code": "TSI-209",
+      "category": "Aplicacao",
+      "concept": "Isolamento em toda rota",
+      "interleaving": false,
+      "question": "No teste das duas lojas, por que a loja B recebe **todas** as permissões?",
+      "visual": {
+        "type": "code",
+        "title": "IsolamentoTestes.cs",
+        "code": "var pedido = await CriarPedidoAsync(api.ClienteDe(_lojaA));\nvar intrusa = api.ClienteDe(_lojaB,\n    \"pedidos.aprovar\", \"relatorios.ver\");"
+      },
+      "options": [
+        "Sem elas viria 401, e o pedido não seria criado.",
+        "Sem elas viria 403, e a loja nem seria conferida.",
+        "Com elas, o teste roda sem precisar de um token.",
+        "Com elas, a loja B passa a ser dona do pedido."
+      ],
+      "answerIndex": 1,
+      "explanation": "A pergunta é \"a API confere **de quem** é o pedido?\". Se a loja B for barrada antes, por falta de permissão, o teste passa sem chegar a essa pergunta. Com tudo liberado, só a loja errada explica o 404.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q10",
+      "code": "TSI-210",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Tabela de permissão",
+      "interleaving": false,
+      "question": "O teste compara a permissão **marcada** em cada rota com uma tabela. Marque o que ele pega:",
+      "options": [
+        "Pedido de uma loja lido por outra.",
+        "Filtro quebrado, que deixa todos passarem.",
+        "Rota nova que ninguém pôs na tabela.",
+        "Rota que passou a exigir outra permissão."
+      ],
+      "answerIndices": [
+        2,
+        3
+      ],
+      "explanation": "Ele lê a marca, e não o comportamento. Se o **filtro** estiver quebrado, as marcas continuam certas. Por isso mantenha um teste que chama a rota sem a permissão e recebe 403. O vazamento entre lojas é outra pergunta, com outro teste.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q11",
+      "code": "TSI-211",
+      "category": "Interleaving",
+      "concept": "Trocar um serviço",
+      "interleaving": true,
+      "question": "A API registra `FreteReal` como `IFrete`. O teste registra `FreteFixo` depois, sem remover o primeiro. O que recebe quem pede `IEnumerable<IFrete>`?",
+      "options": [
+        "Os dois, porque a lista junta todos os registros.",
+        "Só o `FreteFixo`, porque o último sempre vence.",
+        "Só o `FreteReal`, porque ele chegou primeiro.",
+        "Nenhum, porque o contêiner recusa o repetido."
+      ],
+      "answerIndex": 0,
+      "explanation": "Na injeção de dependência, quem pede **um** recebe o último. Quem pede a **lista** recebe todos, e o serviço de verdade continua sendo chamado no teste. Use `RemoveAll<IFrete>()` antes de registrar o dublê.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q12",
+      "code": "TSI-212",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Fechado por padrão",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Com uma `FallbackPolicy` que exige login, a rota esquecida responde 401.",
+        "second": "Com essa política ligada, o teste que varre as rotas perde a utilidade."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: a política vale para toda rota que não diz nada. A II é falsa. O teste avisa se um dia alguém **tirar** a política, ou abrir uma rota com `AllowAnonymous` sem combinar com ninguém.",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-q13",
+      "code": "TSI-213",
+      "category": "Aplicacao",
+      "concept": "Campo com outro nome",
+      "interleaving": false,
+      "question": "A transportadora manda `prazo_dias`. O que chega em `PrazoDias`?",
+      "visual": {
+        "type": "code",
+        "title": "Frete.cs",
+        "code": "record Frete(decimal Valor, int PrazoDias);\n\n// corpo: { \"valor\": 21.90, \"prazo_dias\": 3 }\nvar frete = await resposta.Content\n    .ReadFromJsonAsync<Frete>();"
+      },
+      "options": [
+        "Zero, e o programa segue sem nenhum erro.",
+        "Três, porque o leitor ignora o sublinhado.",
+        "Nulo, e a tela mostra o campo em branco.",
+        "Nada, porque a leitura lança uma exceção."
+      ],
+      "answerIndex": 0,
+      "explanation": "O leitor de JSON não acha o campo e deixa o **valor padrão** do `int`, que é 0. Um teste escrito com `prazoDias` passa, porque imagina o mesmo formato do código. Uma resposta real guardada em arquivo mostra o zero na hora.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q14",
+      "code": "TSI-214",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Dublê e servidor falso",
+      "interleaving": false,
+      "question": "O dublê fica no lugar do `HttpMessageHandler`. Marque o que **só** o servidor falso mostra:",
+      "options": [
+        "O corpo do pedido montado com campo errado.",
+        "O redirecionamento seguido pelo cliente.",
+        "A resposta comprimida que o cliente não abre.",
+        "A recusa que chegou com o status 422."
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "O dublê ocupa o lugar da peça que cuida da rede, e então **o trabalho dela não acontece**: descompactar, seguir o redirecionamento, perceber a conexão cortada. Endereço, corpo e status o dublê também vê, e muito mais rápido.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q15",
+      "code": "TSI-215",
+      "category": "Aplicacao",
+      "concept": "Não repetir a cobrança",
+      "interleaving": false,
+      "question": "`ContratarAsync` faz um `POST` que contrata o frete. O dublê responde sempre 503. O que o teste deve conferir?",
+      "options": [
+        "Que o erro sumiu e que saíram três pedidos.",
+        "Que o erro subiu e que saiu um só pedido.",
+        "Que o erro subiu, e nada sobre os pedidos.",
+        "Que a resposta demorou menos de um segundo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Um 503 não garante que nada foi feito do outro lado. Repetir um `POST` pode contratar **duas vezes**. Conferir só o erro deixaria passar três tentativas. Por isso o dublê anota cada pedido que recebe, e o teste conta.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q16",
+      "code": "TSI-216",
+      "category": "Aplicacao",
+      "concept": "Teste pulado",
+      "interleaving": false,
+      "question": "Sem a variável, como este teste aparece no relatório?",
+      "visual": {
+        "type": "code",
+        "title": "ContratoTestes.cs",
+        "code": "[Fact]\npublic async Task FormatoDaTransportadora()\n{\n    var url = Environment.GetEnvironmentVariable(\"URL\");\n    if (url is null) return;\n    // compara o formato da resposta real\n}"
+      },
+      "options": [
+        "Como pulado, com o motivo ao lado dele.",
+        "Como falha, porque faltou a variável.",
+        "Não aparece, porque saiu logo no início.",
+        "Como aprovado, sem ter conferido nada."
+      ],
+      "answerIndex": 3,
+      "explanation": "Para o xUnit, um método que termina sem exceção **passou**. Um relatório cheio de verdes assim engana todo mundo. Preencha o `Skip` com o motivo, e garanta um horário na CI em que a variável existe.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q17",
+      "code": "TSI-217",
+      "category": "Interleaving",
+      "concept": "Contrato na CI",
+      "interleaving": true,
+      "question": "O teste de contrato chama o ambiente de teste da transportadora, que às vezes cai. Onde ele roda na esteira?",
+      "options": [
+        "Em todo envio de código, travando a junção se ele falhar.",
+        "Só na máquina de quem escreveu, antes de cada entrega.",
+        "Em um horário próprio, avisando sem travar a publicação.",
+        "Dentro da API publicada, a cada pedido de frete recebido."
+      ],
+      "answerIndex": 2,
+      "explanation": "Se ele travasse a esteira, a queda **do outro** pararia a sua publicação. Se rodasse só na máquina de alguém, ninguém veria. Um horário fixo na CI, com aviso para a equipe, mostra a mudança de formato sem parar o trabalho.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q18",
+      "code": "TSI-218",
+      "category": "Conceitual",
+      "concept": "Esperar a condição",
+      "interleaving": false,
+      "question": "O teste espera `Task.Delay(3000)` pelo serviço de fundo. Qual é a troca certa?",
+      "options": [
+        "Aumentar a espera para dez segundos, por garantia.",
+        "Repetir o teste até três vezes quando ele falhar.",
+        "Conferir a condição de tempo em tempo, com um limite.",
+        "Tirar a espera, porque o serviço roda na hora."
+      ],
+      "answerIndex": 2,
+      "explanation": "A espera fixa gasta três segundos **sempre** e ainda falha no dia em que a máquina está lenta. Perguntar \"já foi?\" a cada 20 ms termina logo que dá certo, e o limite impede que o teste fique preso.",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-q19",
+      "code": "TSI-219",
+      "category": "Aplicacao",
+      "concept": "Achar o botão",
+      "interleaving": false,
+      "question": "A classe mudou para `btn-main`, e a tela ficou igual. Qual busca **continua** achando o botão?",
+      "options": [
+        "`getByRole('button', { name: 'Aprovar' })`",
+        "`locator('.btn-primary >> text=Aprovar')`",
+        "`locator('div.acoes > .btn-primary')`",
+        "`locator('button[class=btn-primary]')`"
+      ],
+      "answerIndex": 0,
+      "explanation": "A pessoa procura um **botão escrito Aprovar**, e isso não mudou. As outras três dependem da classe, que é um detalhe de quem escreveu a tela. O teste deve quebrar quando a tela muda para a pessoa, e só então.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q20",
+      "code": "TSI-220",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Espera automática",
+      "interleaving": false,
+      "question": "O `click()` do Playwright espera algumas coisas antes de clicar. Marque quais:",
+      "options": [
+        "O botão ficar aceso e parado.",
+        "A pessoa ter lido o aviso.",
+        "Nada estar por cima do botão.",
+        "A API responder com sucesso."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Ele espera o elemento estar visível, parado, aceso e **descoberto**, até o limite de tempo. O que acontece depois do clique é outra pergunta: confira com um `expect`, que também espera a tela mudar.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q21",
+      "code": "TSI-221",
+      "category": "Aplicacao",
+      "concept": "Conferir sem esperar",
+      "interleaving": false,
+      "question": "Este teste falha às vezes com \"Carregando\". O que consertar?",
+      "visual": {
+        "type": "code",
+        "title": "pedido.spec.ts",
+        "code": "const aviso = page.getByRole('status')\n\nawait page.goto(`/pedido?id=${id}`)\nconst texto = await aviso.textContent()\nexpect(texto).toBe('Aguardando')"
+      },
+      "options": [
+        "Usar `await page.waitForTimeout(5000)` antes de ler.",
+        "Usar `await expect(aviso).toHaveText('Aguardando')`.",
+        "Trocar o texto esperado do teste por \"Carregando\".",
+        "Rodar o mesmo teste de novo até ele ficar verde."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `textContent()` lê **uma vez**, no instante em que passa. O `expect` com o elemento repete a conferência até dar certo ou acabar o prazo. A espera fixa é lenta sempre, e ainda falha no dia em que a API demora mais.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q22",
+      "code": "TSI-222",
+      "category": "Conceitual",
+      "concept": "API simulada",
+      "interleaving": false,
+      "question": "Quando faz mais sentido simular a resposta da API no teste de tela?",
+      "options": [
+        "Para provar que a tela combina com a API.",
+        "Para conferir se o pedido foi gravado.",
+        "Para medir quanto a API leva a responder.",
+        "Para mostrar a tela diante de um erro 500."
+      ],
+      "answerIndex": 3,
+      "explanation": "Um erro 500 é difícil de provocar de propósito, e simulado sai em uma linha. As outras três perguntas são sobre a **API de verdade**. Uma resposta inventada passa até com um status que a API nunca manda.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q23",
+      "code": "TSI-223",
+      "category": "Interleaving",
+      "concept": "Botão que não é botão",
+      "interleaving": true,
+      "question": "O `getByRole(\"button\")` não acha o \"Aprovar\", que está na tela e funciona com o mouse. O que isso revela?",
+      "options": [
+        "Que o contraste do texto está abaixo do mínimo.",
+        "Que o Playwright só enxerga a tela em inglês.",
+        "Que o teste rodou antes de a página abrir.",
+        "Que ele não é um botão para o leitor de tela."
+      ],
+      "answerIndex": 3,
+      "explanation": "É uma `div` com clique. O `getByRole` usa a mesma informação que o **leitor de tela**, e para ele ali só há um texto. Quem navega pelo teclado também não chega nela. O conserto é usar `<button>`, e o teste passa junto.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q24",
+      "code": "TSI-224",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Imagem de referência",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Atualizar todas as imagens de referência de uma vez pode esconder um defeito.",
+        "second": "O comando que atualiza grava o que está na tela, certo ou errado."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. O comando não sabe o que é certo: ele **aceita** a tela de agora. Atualize só o que você quis mudar, e abra cada imagem na revisão do código.",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-q25",
+      "code": "TSI-225",
+      "category": "Aplicacao",
+      "concept": "Cobertura por projeto",
+      "interleaving": false,
+      "question": "O mínimo é 80%, e o relatório mostra 86%. Um projeto sem **nenhum** teste não aparece nele. Como evitar a surpresa?",
+      "options": [
+        "Um mínimo de 95%, para sobrar folga nos projetos fracos.",
+        "Um teste sem conferência que passe por todas as linhas.",
+        "Um mínimo por projeto, e falha se um deles sumir da lista.",
+        "Uma média que dê mais peso ao projeto que é o maior."
+      ],
+      "answerIndex": 2,
+      "explanation": "O relatório só lista o que algum teste **carregou**. O projeto sem teste não puxa a média para baixo: ele some. Uma lista escrita, com um mínimo para cada um, transforma a ausência em falha.",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-q26",
+      "code": "TSI-226",
+      "category": "Aplicacao",
+      "concept": "Teste de mutação",
+      "interleaving": false,
+      "question": "Os testes usam 100 e 300 reais. Trocaram `>=` por `>`, e tudo ficou verde. Que caso **faltava**?",
+      "visual": {
+        "type": "code",
+        "title": "Frete.cs",
+        "code": "decimal Calcular(decimal total) =>\n    total >= 200m ? 0m : 20m;"
+      },
+      "options": [
+        "Um pedido de exatos 200 reais.",
+        "Um pedido de 250 reais e frete.",
+        "Um pedido sem nenhum item nele.",
+        "Um pedido de 1.000 reais ou mais."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas versões só discordam **no limite**. Em 100, 250 e 1.000 elas dão a mesma resposta. É para isso que serve quebrar o código de propósito: a troca que ninguém percebe aponta o caso que falta.",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-q27",
+      "code": "TSI-227",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Regras em testes",
+      "interleaving": false,
+      "question": "Marque as combinações da equipe que um teste automático consegue guardar:",
+      "options": [
+        "Toda tela é clara para quem está chegando.",
+        "Toda tabela com loja tem filtro de loja.",
+        "Toda permissão tem um texto para a tela.",
+        "Todo nome de classe é fácil de entender."
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "As duas primeiras têm **de onde tirar a lista**: as constantes do código e o modelo do banco. O teste compara e diz quem ficou de fora. Clareza de nome e de tela pede o julgamento de uma pessoa.",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-q28",
+      "code": "TSI-228",
+      "category": "Aplicacao",
+      "concept": "Quarentena",
+      "interleaving": false,
+      "question": "Um teste instável foi desligado \"por enquanto\" há oito meses. Que forma de desligar evita isso?",
+      "options": [
+        "Com um comentário no código, que explica o defeito.",
+        "Com motivo e data, depois da qual ele volta a rodar.",
+        "Com três repetições na CI, até uma delas dar certo.",
+        "Com uma pasta só para eles, que não entra na conta."
+      ],
+      "answerIndex": 1,
+      "explanation": "A data transforma o esquecimento em um **vermelho** no dia marcado. Comentário e pasta ninguém lê. Repetir até passar esconde a falha, que às vezes é do programa, e não do teste.",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-q29",
+      "code": "TSI-229",
+      "category": "Interleaving",
+      "concept": "Banco pronto na CI",
+      "interleaving": true,
+      "question": "Na CI, o contêiner do banco liga, e o primeiro teste às vezes falha com \"conexão recusada\". Qual é o conserto?",
+      "options": [
+        "Trocar o banco por um provedor que fica só na memória.",
+        "Rodar o primeiro teste duas vezes e ignorar a primeira.",
+        "Esperar a verificação de saúde do banco antes de testar.",
+        "Dar mais memória à máquina em que a CI roda os testes."
+      ],
+      "answerIndex": 2,
+      "explanation": "Contêiner **ligado** não é banco **pronto**: ele ainda leva alguns segundos para aceitar conexões. No GitHub Actions, as opções de saúde do serviço seguram os passos até ele responder. É a mesma ideia de vivo e pronto.",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-q30",
+      "code": "TSI-230",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Teste instável",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um teste que falha às vezes pode ser ignorado sem investigar.",
+        "second": "Uma falha que aparece às vezes pode ser um defeito do programa."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa por causa da II. Dois pedidos ao mesmo tempo, uma ordem que ninguém garantiu: o programa também falha **às vezes**. Se você ignorar o teste, o cliente encontra o defeito. Tire do caminho com prazo e descubra de quem é a culpa.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "testes-m2-fc01",
+      "front": "Por que o provedor InMemory não mostra que faltou confirmar a transação?",
+      "back": "Ele não tem transação. O que você salva fica salvo na hora, e não há o que desfazer.",
+      "tag": "Banco no teste",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc02",
+      "front": "Que pergunta decide em qual banco um teste deve rodar?",
+      "back": "\"O defeito que eu temo aparece neste banco?\" Conta não precisa de banco. Transação, índice único e SQL à mão precisam do real.",
+      "tag": "Banco no teste",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc03",
+      "front": "Quais são três formas de um teste não ver os dados do outro?",
+      "back": "Um banco por teste, uma transação desfeita no fim, ou limpar as tabelas entre eles.",
+      "tag": "Isolamento",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc04",
+      "front": "O teste desfaz a transação no fim. O que acontece se o seu código também abre uma?",
+      "back": "Dá erro: a conexão já está em uma transação. Esse código pede um banco por teste, ou limpeza.",
+      "tag": "Isolamento",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc05",
+      "front": "O que é um banco **molde**?",
+      "back": "Um banco com as tabelas prontas, que o PostgreSQL copia para cada teste com `create database x template molde`.",
+      "tag": "Isolamento",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc06",
+      "front": "Qual a diferença entre `EnsureCreated` e `Migrate` no teste?",
+      "back": "`EnsureCreated` monta pelas classes e ignora as migrations. `Migrate` roda as migrations, como em produção.",
+      "tag": "Migrations",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc07",
+      "front": "O que `HasPendingModelChanges` conta?",
+      "back": "Se alguma classe mudou e ninguém gerou a migration. Vira um teste de uma linha.",
+      "tag": "Migrations",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc08",
+      "front": "O que faz a biblioteca Testcontainers?",
+      "back": "Liga um contêiner para os testes, entrega o endereço dele e apaga no fim. Precisa de Docker em quem roda.",
+      "tag": "Testcontainers",
+      "week": 1
+    },
+    {
+      "id": "testes-m2-fc09",
+      "front": "Como um teste descobre todas as rotas da API?",
+      "back": "Pede o `EndpointDataSource` aos serviços da API ligada. Ele traz endereço, verbo e as marcas de cada rota.",
+      "tag": "Rotas",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc10",
+      "front": "Para que serve a lista de rotas abertas no teste que varre todas?",
+      "back": "Para que abrir uma rota seja uma decisão escrita. Quem revisa vê o nome novo na lista.",
+      "tag": "Rotas",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc11",
+      "front": "O teste que varre as rotas está verde. O que mais ele precisa conferir?",
+      "back": "Que a lista não veio vazia. Sem rota nenhuma, ele passa sem ter olhado nada.",
+      "tag": "Rotas",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc12",
+      "front": "O que faz a `FallbackPolicy` do ASP.NET Core?",
+      "back": "Vale para as rotas que não dizem nada. Se ela exige login, a rota esquecida nasce fechada, e abrir pede `AllowAnonymous`.",
+      "tag": "Fechado por padrão",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc13",
+      "front": "O que um login de teste deixa de fora?",
+      "back": "A assinatura, o vencimento e a leitura do token, inclusive a troca de nome dos campos.",
+      "tag": "Login no teste",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc14",
+      "front": "Com que chave assinar o token de verdade usado no teste?",
+      "back": "Uma chave só de teste, passada na configuração da API de teste. Nunca a de produção.",
+      "tag": "Login no teste",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc15",
+      "front": "Quando `ConfigureTestServices` roda?",
+      "back": "Depois do código da API. Por isso o registro do teste é o último, e vence para quem pede um só.",
+      "tag": "Trocar peças",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc16",
+      "front": "Por que não basta registrar o SQLite por cima do PostgreSQL no teste?",
+      "back": "O EF Core guarda as duas configurações e recusa dois provedores juntos. Remova as opções antigas antes.",
+      "tag": "Trocar peças",
+      "week": 2
+    },
+    {
+      "id": "testes-m2-fc17",
+      "front": "Por que um dublê escrito à mão não prova o formato da resposta?",
+      "back": "Quem escreveu o dublê imaginou o mesmo formato que o código. Os dois podem errar juntos.",
+      "tag": "Bordas",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc18",
+      "front": "O que fazer antes de guardar uma resposta real no repositório?",
+      "back": "Tirar nome, telefone, documento e chave. O arquivo vai para o Git e fica no histórico.",
+      "tag": "Bordas",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc19",
+      "front": "Que peça do `HttpClient` você troca para testar sem rede?",
+      "back": "O `HttpMessageHandler`. Ele recebe o pedido e devolve a resposta que o teste escolheu.",
+      "tag": "Dublê de HTTP",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc20",
+      "front": "Como testar que o código tentou de novo?",
+      "back": "O dublê responde em sequência, 503 e depois 200, e anota os pedidos. O teste confere que foram dois.",
+      "tag": "Dublê de HTTP",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc21",
+      "front": "Como testar a demora sem esperar de verdade?",
+      "back": "O dublê espera para sempre, olhando o token de cancelamento. O teste usa um prazo curto e confere que ele cortou.",
+      "tag": "Dublê de HTTP",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc22",
+      "front": "O que é um **teste de contrato**?",
+      "back": "Compara o formato da resposta real com o que o seu código espera. Olha nomes e tipos dos campos, e não os valores.",
+      "tag": "Contrato",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc23",
+      "front": "O outro serviço ganhou um campo novo. O teste de contrato deve falhar?",
+      "back": "Não. Ele confere só os campos que você usa. Campo a mais não quebra ninguém.",
+      "tag": "Contrato",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc24",
+      "front": "Como testar um serviço que acorda a cada minuto?",
+      "back": "Ponha uma passada em um método e chame direto. Deixe só um teste com o serviço ligado, para provar que ele acorda.",
+      "tag": "Segundo plano",
+      "week": 3
+    },
+    {
+      "id": "testes-m2-fc25",
+      "front": "Por que procurar o botão pelo papel e pelo nome, e não pela classe?",
+      "back": "A pessoa vê um botão escrito Aprovar. A classe pode mudar sem que nada mude para ela.",
+      "tag": "Localizar",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc26",
+      "front": "Há dois botões \"Aprovar\" na página. O que o Playwright faz no clique?",
+      "back": "Falha e diz que achou dois. Diga antes em qual linha ou região procurar.",
+      "tag": "Localizar",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc27",
+      "front": "Quando usar `getByTestId`?",
+      "back": "Só quando papel, rótulo e texto não servem, como em um gráfico. A pessoa não vê esse código.",
+      "tag": "Localizar",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc28",
+      "front": "Qual a diferença entre `expect(await x.textContent())` e `await expect(x).toHaveText()`?",
+      "back": "O primeiro lê uma vez. O segundo confere de novo até dar certo ou acabar o prazo.",
+      "tag": "Esperar",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc29",
+      "front": "De onde vêm os dados de um teste de tela?",
+      "back": "O próprio teste cria, em geral pela API, que é mais rápida. Nunca de um registro que \"sempre existe\".",
+      "tag": "Dados",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc30",
+      "front": "Como escolher as poucas jornadas que ganham teste de tela?",
+      "back": "Pelo prejuízo: se esta parar, a loja para de vender? Entrar, criar, aprovar e expedir um pedido.",
+      "tag": "Jornadas",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc31",
+      "front": "O que é um **teste de componente**?",
+      "back": "Monta um pedaço da tela sozinho, sem servidor. É o lugar das combinações, como cinco status e três permissões.",
+      "tag": "Componente",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc32",
+      "front": "Por que a imagem de referência feita no Windows não serve na CI com Linux?",
+      "back": "As letras saem diferentes em cada sistema. Gere a referência no mesmo ambiente em que ela será comparada.",
+      "tag": "Imagem",
+      "week": 4
+    },
+    {
+      "id": "testes-m2-fc33",
+      "front": "Por que transformar uma combinação da equipe em teste?",
+      "back": "Quem chega não conhece a combinação, e quem conhece esquece na pressa. O teste avisa os dois na hora.",
+      "tag": "Regras em testes",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc34",
+      "front": "Como um teste acha as tabelas sem o filtro de loja?",
+      "back": "Percorre o modelo do EF Core. Pega as que têm `LojaId` e confere se há filtro em cada uma.",
+      "tag": "Regras em testes",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc35",
+      "front": "O NetArchTest não vê a troca de `UtcNow` por `Now`. Como guardar essa regra?",
+      "back": "Com uma busca de texto nos arquivos `.cs`, dentro de um teste. Confira antes que a pasta não veio vazia.",
+      "tag": "Regras em testes",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc36",
+      "front": "Qual o melhor uso do número de cobertura?",
+      "back": "Ao contrário: ver onde ninguém passou. Ele aponta buracos, e não garante o que está coberto.",
+      "tag": "Cobertura",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc37",
+      "front": "O que tirar da conta da cobertura?",
+      "back": "Migrations, código gerado e os próprios testes. Eles mudam o número sem dizer nada sobre o seu código.",
+      "tag": "Cobertura",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc38",
+      "front": "Que pergunta o **teste de mutação** responde?",
+      "back": "\"Se eu quebrar esta linha, alguém percebe?\" Ele troca um sinal, roda os testes e espera uma falha.",
+      "tag": "Mutação",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc39",
+      "front": "Por que não rodar mutação no projeto inteiro a cada envio?",
+      "back": "Ele roda os testes de novo para cada troca, e demora muito. Use em poucas classes, uma vez por semana.",
+      "tag": "Mutação",
+      "week": 5
+    },
+    {
+      "id": "testes-m2-fc40",
+      "front": "A suíte está lenta. Qual é o primeiro passo?",
+      "back": "Medir o tempo de cada teste. O culpado pode ser uma espera fixa ou uma conexão lenta, e não a quantidade.",
+      "tag": "Suíte",
+      "week": 5
+    }
+  ]
+}

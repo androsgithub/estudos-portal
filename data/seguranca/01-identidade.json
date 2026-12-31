@@ -1,0 +1,897 @@
+{
+  "title": "Identidade e acesso",
+  "questions": [
+    {
+      "id": "seguranca-m1-q01",
+      "code": "SGI-101",
+      "category": "Conceitual",
+      "concept": "Sal",
+      "interleaving": false,
+      "question": "Na tabela de usuários, a Bia e o Caio têm o hash igual. O que dá para concluir?",
+      "visual": {
+        "type": "code",
+        "title": "usuario",
+        "code": "nome | senha_hash\n-----+---------------------------\nBia  | 5f1c09...e7\nCaio | 5f1c09...e7"
+      },
+      "options": [
+        "Os dois têm senhas sem nenhum acento.",
+        "O algoritmo usado tem poucas voltas.",
+        "O hash foi cortado ao ser gravado.",
+        "Os dois têm a mesma senha, sem sal."
+      ],
+      "answerIndex": 3,
+      "explanation": "Sem **sal**, a mesma senha dá sempre o mesmo hash. Quem descobre a da Bia já tem a do Caio. Com um sal sorteado por pessoa, os dois hashes seriam diferentes, e cada palpite serviria para uma conta só.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q02",
+      "code": "SGI-102",
+      "category": "Aplicacao",
+      "concept": "Conta que não existe",
+      "interleaving": false,
+      "question": "A mensagem de erro é igual nos dois casos. Como um estranho ainda descobre quem tem conta?",
+      "visual": {
+        "type": "code",
+        "title": "Login.cs",
+        "code": "var usuario = await AcharAsync(dados.Email);\nif (usuario is null)\n    return Results.Unauthorized();\n\nreturn Conferir(dados.Senha, usuario.Hash)\n    ? await EntrarAsync(usuario)\n    : Results.Unauthorized();"
+      },
+      "options": [
+        "Pelo tamanho da senha enviada.",
+        "Pelo código de status, que muda.",
+        "Pelo tempo que a resposta leva.",
+        "Pelo hash devolvido na resposta."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quando não há ninguém, o método volta na hora. Quando há, faz a conta lenta: aqui foram 0,02 ms contra 68 ms. A saída é conferir a senha contra um **hash de mentira**, com o mesmo número de voltas.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q03",
+      "code": "SGI-103",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Regra da senha",
+      "interleaving": false,
+      "question": "Marque o que a recomendação atual do NIST (SP 800-63B-4) pede:",
+      "options": [
+        "Aceitar senhas longas, com espaço.",
+        "Recusar senhas que já vazaram.",
+        "Trocar a senha a cada 90 dias.",
+        "Exigir maiúscula, número e símbolo."
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Regras de símbolo e troca marcada produzem `Senha@2026` e depois `Senha@2027`. Tamanho e a lista de senhas **já vazadas** protegem mais. A troca é obrigatória quando há sinal de que a senha foi descoberta.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q04",
+      "code": "SGI-104",
+      "category": "Aplicacao",
+      "concept": "Bloqueio de conta",
+      "interleaving": false,
+      "question": "Após 5 erros, a conta fica bloqueada por 24 horas. O que um estranho consegue com isso?",
+      "options": [
+        "Ver o hash guardado da senha.",
+        "Deixar o dono da conta de fora.",
+        "Entrar assim que o prazo acabar.",
+        "Trocar a senha enquanto espera."
+      ],
+      "answerIndex": 1,
+      "explanation": "Basta saber o e-mail e errar de propósito. O bloqueio vira arma **contra o dono**. Conte por conta e IP juntos, com espera crescente e curta, e no total da conta peça mais uma prova em vez de fechar.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q05",
+      "code": "SGI-105",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Hash lento",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Uma senha deve ser guardada com um hash feito para ser lento.",
+        "second": "Quem roubou a tabela testa muitos palpites por conta própria, sem passar pelo login."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Com a tabela na mão, o **limite de tentativas** do login não existe mais. O que sobra é o preço de cada palpite, e quem decide esse preço é o hash.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q06",
+      "code": "SGI-106",
+      "category": "Interleaving",
+      "concept": "Contador em várias cópias",
+      "interleaving": true,
+      "question": "O limite é de 5 erros, contados na memória da API. O Kubernetes roda 3 cópias dela. Quantos erros passam?",
+      "options": [
+        "Até 15, porque cada uma conta sozinha.",
+        "Só 5, porque o serviço soma as cópias.",
+        "Nenhum, porque a memória é a mesma.",
+        "Até 8, porque a terceira fica de reserva."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada cópia só vê as tentativas que caíram nela. E reiniciar a cópia zera a conta. O contador precisa morar **fora** da API, em um lugar que todas consultem, como o banco ou um Redis.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-q07",
+      "code": "SGI-201",
+      "category": "Aplicacao",
+      "concept": "Reuso do token",
+      "interleaving": false,
+      "question": "O token de renovação R1 foi trocado por R2 de manhã. À tarde, R1 aparece de novo. O que fazer?",
+      "options": [
+        "Recusar o R1 e manter o R2 valendo.",
+        "Derrubar todos os tokens daquele login.",
+        "Entregar o R2 de novo, que é o atual.",
+        "Entregar um R3 e apagar o R1 do banco."
+      ],
+      "answerIndex": 1,
+      "explanation": "Um token usado que volta diz que **duas pessoas** o têm. O servidor não sabe qual delas é a dona, e a cópia pode ser justamente a que está com o R2. Caindo a família, só quem tem a senha volta.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q08",
+      "code": "SGI-202",
+      "category": "Conceitual",
+      "concept": "Hash do token",
+      "interleaving": false,
+      "question": "O token de renovação é guardado com SHA-256, que é rápido. Por que aqui isso basta?",
+      "options": [
+        "O token vence antes de a conta acabar.",
+        "O token fica em um cookie protegido.",
+        "O token é sorteado, com 32 bytes.",
+        "O token já chega cifrado pelo HTTPS."
+      ],
+      "answerIndex": 2,
+      "explanation": "Hash lento protege o que dá para **adivinhar**, como uma senha escolhida por gente. Um valor sorteado de 32 bytes não se acha por tentativa, em velocidade nenhuma. O prazo e o cookie ajudam em outras coisas.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q09",
+      "code": "SGI-203",
+      "category": "Interleaving",
+      "concept": "Dois pedidos juntos",
+      "interleaving": true,
+      "question": "Duas abas mandam o mesmo token ao mesmo tempo. Este comando roda uma vez para cada uma, no PostgreSQL. Quantas linhas a segunda recebe?",
+      "visual": {
+        "type": "code",
+        "title": "renovar.sql",
+        "code": "update sessao set usado_em = now()\nwhere hash_do_token = $1\n  and usado_em is null\nreturning usuario_id, familia;"
+      },
+      "options": [
+        "Uma, igual à primeira, com a mesma hora.",
+        "Uma, com a hora da segunda por cima.",
+        "Nenhuma, porque o banco devolve um erro.",
+        "Nenhuma, porque ela espera e reconfere."
+      ],
+      "answerIndex": 3,
+      "explanation": "A segunda **espera** a primeira confirmar, reconfere o `where` e vê que `usado_em` já tem valor. Conferir e gravar no mesmo comando é o que garante um só vencedor. Com um `select` antes do `update`, as duas passariam.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q10",
+      "code": "SGI-204",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "SameSite",
+      "interleaving": false,
+      "question": "O cookie de sessão usa `SameSite=Lax`. Em quais casos ele **vai junto** com a requisição?",
+      "options": [
+        "Um `POST` vindo de outro site.",
+        "Uma imagem carregada em outro site.",
+        "Um link clicado em outro site.",
+        "Um `POST` vindo de `promo.loja.exemplo`."
+      ],
+      "answerIndices": [
+        2,
+        3
+      ],
+      "explanation": "O `Lax` abre uma exceção para **navegar**: clicar em um link. Por isso um `GET` nunca deve mudar dados. E `promo.loja.exemplo` é o mesmo site que `api.loja.exemplo`, então nem o `Strict` separa os dois.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q11",
+      "code": "SGI-205",
+      "category": "Aplicacao",
+      "concept": "Antifalsificação",
+      "interleaving": false,
+      "question": "A API usa cookie e pede um token no cabeçalho `X-CSRF`. Por que outro site não consegue passar?",
+      "options": [
+        "Ele não lê o token nem manda o cabeçalho.",
+        "Ele não sabe o endereço certo da API.",
+        "Ele não consegue mandar nenhum `POST`.",
+        "Ele não recebe a resposta da requisição."
+      ],
+      "answerIndex": 0,
+      "explanation": "O navegador manda o cookie sozinho, mas **não** inventa o cabeçalho. Só a sua página recebeu o token e pode devolvê-lo. Um `POST` de outro site chega ao servidor sem o cabeçalho e recebe 400.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q12",
+      "code": "SGI-206",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Sair",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Clicar em Sair e apagar o cookie basta para parar quem copiou o token.",
+        "second": "O servidor aceita um token enquanto ele não vence nem é marcado como revogado."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: apagar o cookie limpa só **aquele** navegador. A II é verdadeira, e mostra o que falta: gravar a revogação no banco. Para \"sair de todos\", revogue todas as famílias do usuário.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-q13",
+      "code": "SGI-301",
+      "category": "Aplicacao",
+      "concept": "Código repetido",
+      "interleaving": false,
+      "question": "Alguém espiou o celular da Ana e digitou o mesmo código 15 segundos depois dela. O que deveria acontecer?",
+      "options": [
+        "Ser aceito, pois o bloco não acabou.",
+        "Ser aceito, pois os relógios variam.",
+        "Ser recusado, porque já foi usado.",
+        "Ser recusado, se o IP for diferente."
+      ],
+      "answerIndex": 2,
+      "explanation": "O código fica na janela por uns 90 segundos, e por isso o servidor precisa **lembrar** do último bloco aceito. A RFC 6238 proíbe aceitar o mesmo código duas vezes. O conferidor do ASP.NET Core Identity não faz isso sozinho.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q14",
+      "code": "SGI-302",
+      "category": "Aplicacao",
+      "concept": "Tentativas do código",
+      "interleaving": false,
+      "question": "O login pede o código de 6 números sem limitar as tentativas. Quem já tem a senha testa 100 por segundo. O que esperar?",
+      "options": [
+        "Chance de metade em 39 minutos.",
+        "Chance de metade em 39 semanas.",
+        "Nenhuma chance, pois o código muda.",
+        "Acerto certo em 90 segundos."
+      ],
+      "answerIndex": 0,
+      "explanation": "O código muda, mas a cada tentativa **três** em 1 milhão estão valendo. Mudar não zera a sorte acumulada. O que segura é o limite: com 5 tentativas, a chance é de 0,0015%.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q15",
+      "code": "SGI-303",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Link de senha",
+      "interleaving": false,
+      "question": "Marque o que o link de redefinir a senha precisa ter:",
+      "options": [
+        "Um aviso se não houver uma conta.",
+        "Prazo de até 1 hora, e um uso só.",
+        "O id do usuário como o token.",
+        "Só o hash dele gravado no banco."
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "O link **vale como a senha** enquanto está vivo. Por isso o banco guarda só o hash, e ele morre depressa. O id do usuário se adivinha. E a mensagem diferente conta a um estranho quem tem conta.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q16",
+      "code": "SGI-304",
+      "category": "Aplicacao",
+      "concept": "GET que gasta",
+      "interleaving": false,
+      "question": "Clientes de uma empresa dizem que o link de senha já chega vencido. Só acontece com eles. Qual é a causa provável?",
+      "visual": {
+        "type": "code",
+        "title": "Senha.cs",
+        "code": "app.MapGet(\"/senha/nova\", async (string token) =>\n{\n    if (!await links.GastarAsync(token))\n        return Results.BadRequest(\"Link vencido.\");\n    return MostrarTela();\n});"
+      },
+      "options": [
+        "O relógio do celular está adiantado.",
+        "O hash do link foi gravado cortado.",
+        "O e-mail deles demora mais a chegar.",
+        "O filtro de e-mail abriu o link antes."
+      ],
+      "answerIndex": 3,
+      "explanation": "Há filtros que abrem todo link para examinar. A sua rota gastava o link no `GET`. Deixe o `GET` só **mostrar** a tela, e gaste no `POST` que grava a senha nova.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q17",
+      "code": "SGI-305",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Segredo do TOTP",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "O segredo do segundo fator deve ficar cifrado no banco, e não como hash.",
+        "second": "O código de seis números muda a cada 30 segundos."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas a II não explica a I. O segredo fica cifrado porque o servidor precisa **lê-lo de volta** para fazer a conta, e de um hash nada volta. A chave da cifra mora fora do banco.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q18",
+      "code": "SGI-306",
+      "category": "Interleaving",
+      "concept": "E-mail em segundo plano",
+      "interleaving": true,
+      "question": "\"Esqueci a senha\" responde igual para todos. Mas com conta leva 900 ms, e sem conta, 20 ms. O que resolve?",
+      "options": [
+        "Usar `await` no envio do e-mail.",
+        "Pôr o envio do e-mail em uma fila.",
+        "Mandar um e-mail para os dois casos.",
+        "Subir o `timeout` do envio de e-mail."
+      ],
+      "answerIndex": 1,
+      "explanation": "A diferença é a **espera pelo envio**. Com o pedido em uma fila, a resposta sai antes, e um serviço de segundo plano manda depois. O `await` libera a thread, mas a pessoa continua esperando. E de quebra a tela não falha se o e-mail cair.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-q19",
+      "code": "SGI-401",
+      "category": "Aplicacao",
+      "concept": "Acesso ao objeto",
+      "interleaving": false,
+      "question": "Quem consegue ler o pedido 1043, que é do cliente 2 da loja 7?",
+      "visual": {
+        "type": "code",
+        "title": "Pedidos.cs",
+        "code": "app.MapGet(\"/pedidos/{id:int}\", async (int id,\n        ContextoDaLoja loja, BancoDaLoja banco) =>\n    await banco.Pedidos.SingleOrDefaultAsync(p =>\n        p.Id == id && p.LojaId == loja.LojaId)\n    is { } pedido ? Results.Ok(pedido) : Results.NotFound())\n   .RequireAuthorization();"
+      },
+      "options": [
+        "Só o cliente 2, porque ele é o dono.",
+        "Qualquer pessoa, com ou sem o login.",
+        "Só quem tem o papel de gerente na loja.",
+        "Qualquer cliente que entrou pela loja 7."
+      ],
+      "answerIndex": 3,
+      "explanation": "A consulta filtra a loja, e **não** filtra o dono. Dois clientes da mesma loja têm o mesmo `loja_id`. Falta comparar o `ClienteId`, ou a permissão de ver todos. É a falha número 1 da lista da OWASP para APIs.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q20",
+      "code": "SGI-402",
+      "category": "Conceitual",
+      "concept": "Negar por padrão",
+      "interleaving": false,
+      "question": "Uma rota nova foi ao ar sem nenhuma linha de autorização. O programa tem esta política. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "builder.Services.AddAuthorizationBuilder()\n    .SetFallbackPolicy(new AuthorizationPolicyBuilder()\n        .RequireAuthenticatedUser()\n        .Build());"
+      },
+      "options": [
+        "Quem não entrou lê os dados dela.",
+        "Quem entrou recebe 403, até liberar.",
+        "Quem não entrou recebe 401 da API.",
+        "O programa não sobe, e mostra a rota."
+      ],
+      "answerIndex": 2,
+      "explanation": "A política de reserva vale para toda rota que **não diz nada**. Ela exige o login, mas não a permissão certa: um cliente que entrou ainda passa. Por isso ela é o piso, e cada rota pede a sua permissão.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q21",
+      "code": "SGI-403",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Mass assignment",
+      "interleaving": false,
+      "question": "A pessoa edita o próprio perfil. Marque os campos que o pedido **não** deve aceitar:",
+      "options": [
+        "`LojaId`, que diz de onde ela é.",
+        "`Telefone`, para falar da entrega.",
+        "`Nome`, que aparece na tela dela.",
+        "`Papel`, que diz o que ela pode."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "Tudo o que decide **poder** vem do servidor. Se o corpo preenche a entidade inteira, basta acrescentar um campo ao JSON para virar dona. Um tipo só com o que se pode mudar resolve sem nenhum `if`.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q22",
+      "code": "SGI-404",
+      "category": "Conceitual",
+      "concept": "Id difícil de adivinhar",
+      "interleaving": false,
+      "question": "A equipe trocou o número do pedido por um `Guid` e tirou a conferência do dono. Qual é o problema?",
+      "options": [
+        "O endereço circula, e quem o tem lê.",
+        "O `Guid` se repete depois de um tempo.",
+        "O `Guid` se descobre em alguns minutos.",
+        "O endereço fica longo e o site o corta."
+      ],
+      "answerIndex": 0,
+      "explanation": "Adivinhar um `Guid` sorteado é inviável. Mas ele aparece no histórico, no log e no print que alguém manda. Saber o endereço **não prova** que o pedido é seu. Use o `Guid` e confira o dono.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q23",
+      "code": "SGI-405",
+      "category": "Aplicacao",
+      "concept": "Agir em nome de outro",
+      "interleaving": false,
+      "question": "O Carlos, do suporte, entrou na conta da Bia e cancelou um pedido. O que a auditoria deve guardar?",
+      "options": [
+        "A Bia, que é a dona da conta usada.",
+        "O Carlos, em nome da Bia, e o motivo.",
+        "O Carlos, sem citar a conta da Bia.",
+        "O suporte, sem o nome de ninguém."
+      ],
+      "answerIndex": 1,
+      "explanation": "Com um nome só, a história fica errada. Sem o Carlos, a Bia parece culpada. Sem a Bia, ninguém sabe **em que conta** foi. O token leva os dois, com prazo curto, e as ações mais sensíveis ficam proibidas.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q24",
+      "code": "SGI-406",
+      "category": "Interleaving",
+      "concept": "Segunda camada",
+      "interleaving": true,
+      "question": "Alguém escreve um relatório novo e esquece o filtro da loja. O que no PostgreSQL ainda segura o vazamento?",
+      "options": [
+        "Uma política de linha (RLS) na tabela.",
+        "Um índice por loja e data na tabela.",
+        "Uma chave estrangeira para a loja.",
+        "Uma transação com nível mais alto."
+      ],
+      "answerIndex": 0,
+      "explanation": "A **RLS** faz o próprio banco esconder as linhas das outras lojas, mesmo quando a consulta esquece. Índice e chave estrangeira não limitam quem lê. É uma segunda camada: a primeira continua no código.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-q25",
+      "code": "SGI-501",
+      "category": "Aplicacao",
+      "concept": "Corpo da assinatura",
+      "interleaving": false,
+      "question": "A assinatura da transportadora nunca bate, mas o segredo está certo. O que há de errado?",
+      "visual": {
+        "type": "code",
+        "title": "Avisos.cs",
+        "code": "app.MapPost(\"/avisos/entrega\", (Aviso aviso, HttpRequest q) =>\n{\n    var corpo = JsonSerializer.SerializeToUtf8Bytes(aviso);\n    var esperada = Assinar(chave, HoraDe(q), corpo);\n    return Iguais(esperada, AssinaturaDe(q))\n        ? Results.Accepted() : Results.Unauthorized();\n});"
+      },
+      "options": [
+        "O HMAC não aceita corpo em JSON.",
+        "O aviso precisa ser cifrado antes.",
+        "A comparação deveria usar o `==`.",
+        "O corpo assinado não é o que chegou."
+      ],
+      "answerIndex": 3,
+      "explanation": "Ler o JSON e escrever de novo muda espaços e ordem, e **um byte** diferente muda a assinatura inteira. Leia os bytes que chegaram, confira, e só depois transforme em objeto.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q26",
+      "code": "SGI-502",
+      "category": "Aplicacao",
+      "concept": "Aviso repetido",
+      "interleaving": false,
+      "question": "Alguém copiou um aviso verdadeiro, com a assinatura, e o mandou de novo um mês depois. O que o barra?",
+      "options": [
+        "O segredo, que só vale por um mês.",
+        "O HTTPS, que não aceita repetição.",
+        "A hora, que faz parte da assinatura.",
+        "O corpo, que o banco já apagou."
+      ],
+      "answerIndex": 2,
+      "explanation": "A assinatura continua certa, porque nada mudou. Com a **hora** dentro da conta, um aviso de mais de cinco minutos é recusado, e trocar a hora quebra a assinatura. Para repetição rápida, guarde o número do evento.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q27",
+      "code": "SGI-503",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "PKCE",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre o PKCE:",
+      "options": [
+        "Ele dispensa o HTTPS no caminho.",
+        "O desafio é um hash do verificador.",
+        "O verificador vai no primeiro pedido.",
+        "Quem rouba só o código não entra."
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "O app manda antes só o **desafio**. O verificador aparece no fim, na conversa direta para trocar o código por tokens. Quem viu o código passar pelo navegador não tem o verificador. O HTTPS continua obrigatório.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q28",
+      "code": "SGI-504",
+      "category": "Aplicacao",
+      "concept": "Giro de chave",
+      "interleaving": false,
+      "question": "A chave que assina os avisos vai ser trocada, e nenhum aviso pode se perder. Qual é o primeiro passo?",
+      "options": [
+        "A transportadora assinar com a nova.",
+        "A loja aceitar a antiga e a nova.",
+        "A loja apagar a antiga do cofre.",
+        "Os dois trocarem à meia-noite."
+      ],
+      "answerIndex": 1,
+      "explanation": "Primeiro quem **confere** aprende a nova. Depois quem assina muda. Por fim, com a antiga sem uso, ela sai. Se a transportadora mudar antes, os avisos são recusados até você acompanhar.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q29",
+      "code": "SGI-505",
+      "category": "Conceitual",
+      "concept": "Dois tokens",
+      "interleaving": false,
+      "question": "Depois de \"entrar com outra conta\", o app recebe um ID token e um access token. Para que serve o ID token?",
+      "options": [
+        "Para o app chamar a API em nome dela.",
+        "Para a API saber o que o app pode fazer.",
+        "Para renovar o acesso quando ele vencer.",
+        "Para o app saber quem acabou de entrar."
+      ],
+      "answerIndex": 3,
+      "explanation": "O **ID token** é um recado para o app. Quem vai para a API é o access token, com o escopo. Mandar o ID token para a API funciona em alguns testes, e deixa a API aceitar um token que não foi feito para ela.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q30",
+      "code": "SGI-506",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Ligar contas",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Ao entrar com outra conta, o melhor jeito de achar o usuário é pelo e-mail que veio no token.",
+        "second": "O par `iss` e `sub` identifica a mesma pessoa sempre, mesmo que ela troque de e-mail."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: o e-mail muda, pode passar a ser de outra pessoa, e nem sempre foi confirmado. A II é verdadeira: `iss` diz **qual serviço** respondeu, e `sub` é o código da pessoa lá dentro. Guarde os dois.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-q31",
+      "code": "SGI-507",
+      "category": "Interleaving",
+      "concept": "Evento repetido",
+      "interleaving": true,
+      "question": "A transportadora não recebeu a resposta e mandou o mesmo aviso 1 minuto depois, com hora e assinatura novas. O que evita processar duas vezes?",
+      "options": [
+        "Uma folga menor na hora do aviso.",
+        "Um índice único no número do evento.",
+        "Uma transação em volta do aviso.",
+        "Uma chave secreta nova a cada aviso."
+      ],
+      "answerIndex": 1,
+      "explanation": "O aviso é legítimo: a assinatura e a hora estão certas. Quem repete assim é todo mundo que usa **outbox** ou nova tentativa. O índice único faz o segundo não gravar nada, e a resposta continua sendo 202.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "seguranca-m1-fc01",
+      "front": "Por que o SHA-256 é ruim para guardar senha?",
+      "back": "Ele é rápido demais. Um núcleo testa milhões de palpites por segundo. Senha pede um hash lento: Argon2id, bcrypt ou PBKDF2.",
+      "tag": "Hash de senha",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc02",
+      "front": "O **sal** precisa ficar em segredo?",
+      "back": "Não. Ele fica ao lado do hash. O que importa é ser sorteado e diferente em cada usuário, para um palpite não servir para todos.",
+      "tag": "Sal",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc03",
+      "front": "Por que gravar o número de voltas junto com o hash?",
+      "back": "Para poder aumentar depois. O hash antigo ainda confere com o número dele, e o próximo login grava o novo.",
+      "tag": "Voltas",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc04",
+      "front": "Quantas voltas a OWASP pede para o PBKDF2 com SHA-256?",
+      "back": "600 mil, no mínimo (conferido em dezembro de 2026). Com SHA-512, 220 mil. O número sobe com os anos: confira na página.",
+      "tag": "PBKDF2",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc05",
+      "front": "Qual é o limite escondido do bcrypt?",
+      "back": "Ele lê até 72 **bytes**. O que passa disso costuma ser ignorado, sem aviso. Letra com acento gasta 2 bytes em UTF-8.",
+      "tag": "bcrypt",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc06",
+      "front": "Como perguntar se uma senha já vazou sem contar qual é?",
+      "back": "Mande só as 5 primeiras letras do SHA-1 dela ao Have I Been Pwned. Volta uma lista, e você procura o resto na sua máquina.",
+      "tag": "Senha vazada",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc07",
+      "front": "Por que não limitar tentativas só por IP?",
+      "back": "Quem ataca usa muitas máquinas, e um escritório inteiro pode dividir um IP. Combine com o limite por conta.",
+      "tag": "Limite",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc08",
+      "front": "Por que o limite vem antes de conferir a senha?",
+      "back": "Conferir custa caro de propósito. Sem o limite na frente, muitas tentativas ocupam o processador e derrubam o login de todos.",
+      "tag": "Limite",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m1-fc09",
+      "front": "O que é o **giro** do token de renovação?",
+      "back": "Cada token vale uma vez. Ao ser usado, ele é trocado por outro. Se o antigo reaparecer, alguém tem uma cópia.",
+      "tag": "Giro",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc10",
+      "front": "O que é a **família** de um token de renovação?",
+      "back": "Todos os tokens que nasceram do mesmo login, um trocado pelo outro. Quando há reuso, a família cai inteira.",
+      "tag": "Família",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc11",
+      "front": "O giro impede que copiem o token?",
+      "back": "Não. Ele faz a cópia aparecer, porque os dois donos acabam mostrando o mesmo token. E limita por quanto tempo ela serve.",
+      "tag": "Giro",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc12",
+      "front": "Por que dar uns 10 segundos de folga para um token recém-trocado?",
+      "back": "Duas abas podem renovar juntas. Na folga, o servidor recusa sem derrubar a família, e a aba tenta de novo com o cookie novo.",
+      "tag": "Duas abas",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc13",
+      "front": "O que o nome `__Host-` exige de um cookie?",
+      "back": "Vir com `Secure`, `Path=/` e sem `Domain`. Sem isso o navegador recusa. Um endereço vizinho não consegue plantar um igual.",
+      "tag": "Cookie",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc14",
+      "front": "`promo.loja.exemplo` e `api.loja.exemplo` são o mesmo site para o `SameSite`?",
+      "back": "Sim. Ele compara o domínio principal, não o endereço inteiro. Uma falha no primeiro alcança o segundo.",
+      "tag": "SameSite",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc15",
+      "front": "O que \"sair de todos os aparelhos\" precisa fazer no servidor?",
+      "back": "Revogar todas as famílias do usuário e somar 1 na versão da sessão, que derruba os tokens de acesso já emitidos.",
+      "tag": "Sair",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc16",
+      "front": "O `UseAntiforgery()` confere uma rota que recebe JSON?",
+      "back": "Não. Na API mínima, ele só confere rotas que recebem formulário. Em JSON com cookie, confira você, com um filtro.",
+      "tag": "Antifalsificação",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m1-fc17",
+      "front": "O que o celular e o servidor têm em comum no TOTP?",
+      "back": "O segredo, trocado uma vez pelo QR code, e a hora. Cada um faz a conta sozinho. Por isso funciona sem internet.",
+      "tag": "TOTP",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc18",
+      "front": "Por que aceitar também o código do bloco anterior e do seguinte?",
+      "back": "Os relógios não batem certinho, e a pessoa demora a digitar. A RFC 6238 recomenda no máximo um bloco de folga pelo atraso.",
+      "tag": "TOTP",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc19",
+      "front": "Como guardar os códigos de reserva?",
+      "back": "Mostre uma vez, guarde só o hash e risque cada um ao usar. O NIST pede pelo menos 64 bits sorteados em cada código.",
+      "tag": "Código de reserva",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc20",
+      "front": "Como lembrar de um aparelho sem pedir o código toda vez?",
+      "back": "Um token sorteado no cookie, com o hash no banco, prazo e botão de revogar. Um `confiavel=1` qualquer um escreve.",
+      "tag": "Aparelho confiável",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc21",
+      "front": "Por que não montar o link de senha com o `Host` da requisição?",
+      "back": "Quem chama escolhe o `Host`. O e-mail sairia com o endereço de um estranho e entregaria o token a ele. Use um endereço da configuração.",
+      "tag": "Recuperação",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc22",
+      "front": "O que fazer logo depois de a senha ser redefinida?",
+      "back": "Derrubar as sessões, avisar o dono por e-mail e pedir o login. O segundo fator continua ligado.",
+      "tag": "Recuperação",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc23",
+      "front": "Por que avisar o e-mail **antigo** quando ele é trocado?",
+      "back": "Quem controla o e-mail controla a recuperação da conta. O aviso no antigo é a chance de o dono perceber.",
+      "tag": "Troca de e-mail",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc24",
+      "front": "O que o site guarda de uma **passkey**?",
+      "back": "Só a chave pública. A privada não sai do aparelho ou do cofre de senhas da pessoa. Um vazamento da tabela não deixa ninguém entrar.",
+      "tag": "Passkey",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m1-fc25",
+      "front": "O que é **BOLA**, também chamada de IDOR?",
+      "back": "A API confere o login e esquece de conferir se aquele objeto é da pessoa. Trocar o id no endereço mostra o dado de outro.",
+      "tag": "BOLA",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc26",
+      "front": "O que é **BFLA**?",
+      "back": "A pessoa usa uma função que não é dela, como um cliente chamando a rota de importar produtos. O botão escondido não impede.",
+      "tag": "BFLA",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc27",
+      "front": "O que quer dizer **negar por padrão**?",
+      "back": "Sem uma linha que libere, está fechado. Assim o esquecimento vira um 401 que alguém reclama, e não um vazamento calado.",
+      "tag": "Negar por padrão",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc28",
+      "front": "Por que pôr o dono dentro da consulta, e não conferir depois?",
+      "back": "Um filtro único serve para a lista, o detalhe e a exportação. Conferir depois depende de lembrar em cada rota.",
+      "tag": "Acesso ao objeto",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc29",
+      "front": "A tela não mostra o custo do produto. Por que ainda assim é um vazamento?",
+      "back": "A API mandou o campo. Quem abre as ferramentas do navegador lê a resposta inteira. Devolva um tipo só com o que a tela usa.",
+      "tag": "Dado a mais",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc30",
+      "front": "Por que o papel fica no vínculo, e não no usuário?",
+      "back": "A mesma pessoa pode ser gerente em uma loja e vendedora em outra. O papel só faz sentido junto com a loja.",
+      "tag": "Papel por loja",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc31",
+      "front": "Que regra impede alguém de se promover na tela de papéis?",
+      "back": "Ninguém dá uma permissão que não tem. E o último dono da loja não pode ser removido.",
+      "tag": "Papel por loja",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc32",
+      "front": "O que é **menor privilégio**?",
+      "back": "Dar a cada pessoa ou programa só o necessário para o trabalho. Se a conta for tomada, o estrago fica do tamanho dela.",
+      "tag": "Menor privilégio",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m1-fc33",
+      "front": "Como guardar uma chave de serviço no banco?",
+      "back": "Só o SHA-256 dela. A chave é sorteada, então o hash rápido basta. Mostre a chave uma vez, na criação.",
+      "tag": "Chave de serviço",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc34",
+      "front": "Por que a chave não vai no endereço, como `?chave=...`?",
+      "back": "O endereço fica no log do servidor, do proxy e no histórico. O cabeçalho não costuma ser gravado.",
+      "tag": "Chave de serviço",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc35",
+      "front": "O que o `FixedTimeEquals` faz de diferente do `==`?",
+      "back": "Ele olha todos os bytes, mesmo depois de achar uma diferença. Assim o tempo da resposta não conta quantos estavam certos.",
+      "tag": "Tempo constante",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc36",
+      "front": "O que um **HMAC** prova?",
+      "back": "Que quem mandou conhece o segredo e que o conteúdo não mudou no caminho. Ele não esconde o conteúdo.",
+      "tag": "HMAC",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc37",
+      "front": "O que é um **webhook**?",
+      "back": "O outro sistema chama a sua API quando algo acontece, em vez de você ficar perguntando. É um endereço público, então confira quem chama.",
+      "tag": "Webhook",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc38",
+      "front": "O que é o **escopo** em um token?",
+      "back": "O que o app pode fazer em nome da pessoa. Ele não aumenta o que ela pode: a API confere os dois, e vale o menor.",
+      "tag": "Escopo",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc39",
+      "front": "Qual é a diferença entre OAuth 2.0 e OIDC?",
+      "back": "O OAuth deixa um app agir sem conhecer a senha da pessoa. O OIDC usa o mesmo caminho e diz também quem ela é.",
+      "tag": "OAuth e OIDC",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m1-fc40",
+      "front": "Uma chave de parceiro vazou. O giro com calma serve?",
+      "back": "Não. Retire a vazada já, mesmo que algo pare, e entregue outra. O giro calmo é para a troca de rotina.",
+      "tag": "Giro de chave",
+      "week": 5
+    }
+  ]
+}

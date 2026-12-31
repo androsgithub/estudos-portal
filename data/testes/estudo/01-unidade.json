@@ -1,0 +1,347 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: o teste que falha pelo motivo certo",
+      "detail": "Escreva um teste que só passa quando a regra está certa"
+    },
+    {
+      "title": "Semana 2: escolher os casos",
+      "detail": "Ache os poucos valores que mostram o defeito"
+    },
+    {
+      "title": "Semana 3: dublês",
+      "detail": "Troque a peça de fora sem deixar o teste mentir"
+    },
+    {
+      "title": "Semana 4: tempo, acaso e estado dividido",
+      "detail": "Descubra por que um teste falha só às vezes"
+    },
+    {
+      "title": "Semana 5: código fácil de testar",
+      "detail": "Separe a conta do efeito e conserte começando pelo teste"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "test-tube",
+      "title": "O teste que falha",
+      "text": "**O teste do frete grátis está verde há oito meses. A regra está errada há oito meses.** Para procurar: `Assert.Equal`, preparar, executar e conferir, pirâmide de testes. Estrague uma linha do seu código: algum teste reclama?",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O verde que aceita tudo",
+          "text": "`NotNull` passa com frete 0, 20 ou 9000. O valor exato só passa com 0."
+        },
+        {
+          "title": "Dois tipos de vermelho",
+          "text": "Um fala de um objeto nulo: o preparo quebrou. O outro fala da regra: esperava 0, veio 20."
+        },
+        {
+          "title": "Cada nível vê uma coisa",
+          "text": "Embaixo, muitos testes de contas. No meio, a consulta e a rota. Em cima, poucos, com a compra inteira."
+        }
+      ]
+    },
+    {
+      "icon": "crosshair",
+      "title": "Escolher os casos",
+      "text": "**Dois testes verdes, com R$ 300 e R$ 800. Quem compra R$ 500 exatos fica sem o desconto.** Para procurar: valor-limite, `Theory`, `InlineData`, tabela de decisão e `ThrowsAsync`. Que valor você testaria antes de todos?",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O defeito mora na fronteira",
+          "text": "No meio de cada lado, o código acerta. Em cima dos 500, ele erra."
+        },
+        {
+          "title": "A tabela das combinações",
+          "text": "Cada linha é uma situação, e vira um caso do teste. Traço quer dizer que tanto faz."
+        },
+        {
+          "title": "O teste que não esperou",
+          "text": "Sem `await`, o teste acaba antes da resposta e fica verde. Com `await`, ele espera e vê a falha."
+        }
+      ]
+    },
+    {
+      "icon": "puzzle",
+      "title": "Dublês",
+      "text": "**O teste confere que o e-mail foi enviado. Foi mesmo: para a loja, e não para o cliente.** Para procurar: stub, fake, espião, Moq, `Verify` e `It.IsAny`. De onde veio o valor que o seu dublê devolve?",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Entra ou sai?",
+          "text": "A cotação entra no seu código: o dublê responde. O aviso sai dele: o dublê anota."
+        },
+        {
+          "title": "Qualquer um serve",
+          "text": "Com `It.IsAny`, o aviso para a loja passa. Com o e-mail da Ana escrito, o teste acusa."
+        },
+        {
+          "title": "O formato que ninguém manda",
+          "text": "O teste usa uma palavra que você imaginou. A transportadora manda outra, e o código não reconhece."
+        }
+      ]
+    },
+    {
+      "icon": "timer",
+      "title": "Tempo, acaso e estado",
+      "text": "**O teste falha às 21h30. De manhã, sem mudar nada, passa.** Para procurar: `TimeProvider`, UTC, `static`, `AsyncLocal`, `IClassFixture` e coleção do xUnit. O que muda a resposta e não aparece no teste?",
+      "week": 4,
+      "examples": [
+        {
+          "title": "O cupom que vence às 21h",
+          "text": "No mesmo instante, é dia 31 em São Paulo e dia 1º em UTC."
+        },
+        {
+          "title": "Sozinho passa, junto falha",
+          "text": "A lista estática é uma só: o segundo teste encontra o café do primeiro. Com uma para cada, não."
+        },
+        {
+          "title": "Quem espera quem",
+          "text": "Na mesma classe, um depois do outro. Classes diferentes, ao mesmo tempo. Na mesma coleção, em fila."
+        }
+      ]
+    },
+    {
+      "icon": "split",
+      "title": "Código fácil de testar",
+      "text": "**Quarenta linhas de preparo para testar uma multiplicação, e só funciona às terças.** Para procurar: conta e efeito, TDD, teste de caracterização e montador. O que no seu código é só conta?",
+      "week": 5,
+      "examples": [
+        {
+          "title": "A conta sai do meio",
+          "text": "Junto do banco, do relógio e do e-mail, pede três dublês. Sozinha, pede dois números."
+        },
+        {
+          "title": "Vermelho, verde, arrumar",
+          "text": "Um teste novo falha. O menor código o faz passar. Aí você arruma, e recomeça."
+        },
+        {
+          "title": "O conserto que se prova",
+          "text": "Com o defeito, vermelho. Com o conserto, verde. Tire o conserto: tem de voltar o vermelho."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "testes-m1-q01": [],
+    "testes-m1-q02": [],
+    "testes-m1-q03": [],
+    "testes-m1-q04": [],
+    "testes-m1-q05": [],
+    "testes-m1-q06": [],
+    "testes-m1-q07": [],
+    "testes-m1-q08": [],
+    "testes-m1-q09": [],
+    "testes-m1-q10": [],
+    "testes-m1-q11": [],
+    "testes-m1-q12": [],
+    "testes-m1-q13": [],
+    "testes-m1-q14": [],
+    "testes-m1-q15": [],
+    "testes-m1-q16": [],
+    "testes-m1-q17": [],
+    "testes-m1-q18": [],
+    "testes-m1-q19": [],
+    "testes-m1-q20": [],
+    "testes-m1-q21": [],
+    "testes-m1-q22": [],
+    "testes-m1-q23": [],
+    "testes-m1-q24": [],
+    "testes-m1-q25": [],
+    "testes-m1-q26": [],
+    "testes-m1-q27": [],
+    "testes-m1-q28": [],
+    "testes-m1-q29": [],
+    "testes-m1-q30": [],
+    "testes-m1-q31": [],
+    "testes-m1-q32": [],
+    "testes-m1-q33": [],
+    "testes-m1-fc01": [],
+    "testes-m1-fc02": [],
+    "testes-m1-fc03": [],
+    "testes-m1-fc04": [],
+    "testes-m1-fc05": [],
+    "testes-m1-fc06": [],
+    "testes-m1-fc07": [],
+    "testes-m1-fc08": [],
+    "testes-m1-fc09": [],
+    "testes-m1-fc10": [],
+    "testes-m1-fc11": [],
+    "testes-m1-fc12": [],
+    "testes-m1-fc13": [],
+    "testes-m1-fc14": [],
+    "testes-m1-fc15": [],
+    "testes-m1-fc16": [],
+    "testes-m1-fc17": [],
+    "testes-m1-fc18": [],
+    "testes-m1-fc19": [],
+    "testes-m1-fc20": [],
+    "testes-m1-fc21": [],
+    "testes-m1-fc22": [],
+    "testes-m1-fc23": [],
+    "testes-m1-fc24": [],
+    "testes-m1-fc25": [],
+    "testes-m1-fc26": [],
+    "testes-m1-fc27": [],
+    "testes-m1-fc28": [],
+    "testes-m1-fc29": [],
+    "testes-m1-fc30": [],
+    "testes-m1-fc31": [],
+    "testes-m1-fc32": [],
+    "testes-m1-fc33": [],
+    "testes-m1-fc34": [],
+    "testes-m1-fc35": [],
+    "testes-m1-fc36": [],
+    "testes-m1-fc37": [],
+    "testes-m1-fc38": [],
+    "testes-m1-fc39": [],
+    "testes-m1-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "O AAA nos testes de unidade em .NET",
+        "by": "Giaretta",
+        "youtube": "RwLJaAzbGHI",
+        "length": "10:59",
+        "why": "É de 2025. Mostra como organizar o teste em preparar, executar e conferir, que em inglês se chama AAA.",
+        "week": 1
+      },
+      {
+        "title": "O que é partição de equivalência",
+        "by": "Julio de Lima",
+        "youtube": "-IdzE1GoC-g",
+        "length": "22:01",
+        "why": "A técnica de dividir os valores em classes, com exemplos e passo a passo. Não depende de linguagem.",
+        "week": 2
+      },
+      {
+        "title": "Dublês de teste: mock, stub, fake e espião",
+        "by": "Otavio Lemos",
+        "youtube": "9w4GpaOeX7M",
+        "length": "10:40",
+        "why": "Descreve cada tipo com base no artigo do Martin Fowler que está nas leituras desta semana.",
+        "week": 3
+      },
+      {
+        "title": "Flaky tests: o que comem, onde vivem, e como reproduzem",
+        "by": "Dev Eficiente",
+        "youtube": "NE0Hf4HsH7o",
+        "length": "10:21",
+        "why": "O que são testes instáveis, as causas, como lidar e como evitar. Os capítulos seguem essa ordem.",
+        "week": 4
+      },
+      {
+        "title": "Red, Green e Refactor no C#",
+        "by": "Giaretta",
+        "youtube": "qGzJjvZ9K9U",
+        "length": "17:53",
+        "why": "É de 2025, em C#. Vai do primeiro teste vermelho até o verde, com exemplos simples.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Melhores práticas para testes de unidade",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-best-practices",
+        "open": "Abrir a página",
+        "why": "Compare os nomes e os exemplos dela com um teste seu. Procure o que evitar no preparo.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "The Practical Test Pyramid",
+        "by": "Ham Vocke, no site de Martin Fowler",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+        "open": "Ler o artigo",
+        "why": "A pirâmide com exemplos de cada nível. Longo e em inglês: comece pelos testes de unidade.",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Teste de unidade com xUnit",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-csharp-with-xunit",
+        "open": "Abrir a página",
+        "why": "Do projeto vazio ao `[Theory]` com `[InlineData]`. Faça junto, no terminal.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "MidpointRounding",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.midpointrounding",
+        "open": "Abrir a página",
+        "why": "As opções de arredondamento do .NET, com tabelas. Ache a linha em que elas discordam.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Mocks Aren't Stubs",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/articles/mocksArentStubs.html",
+        "open": "Ler o artigo",
+        "why": "De onde vêm os nomes, e a diferença entre conferir o estado e conferir a chamada.",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Guia rápido do Moq",
+        "by": "Documentação do Moq, em inglês",
+        "url": "https://github.com/devlooped/moq/wiki/Quickstart",
+        "open": "Abrir a página",
+        "why": "Uma página para consultar: `Setup`, `Returns`, `Throws`, `Verify` e as condições com `It.Is`.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "O que é o TimeProvider",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/datetime/timeprovider-overview",
+        "open": "Abrir a página",
+        "why": "O relógio que se recebe de fora. Leia também a parte do `FakeTimeProvider`.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testes em paralelo",
+        "by": "Documentação do xUnit, em inglês",
+        "url": "https://xunit.net/docs/running-tests-in-parallel",
+        "open": "Abrir a página",
+        "why": "O que roda junto, o que é uma coleção e como mudar o padrão.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Contexto compartilhado",
+        "by": "Documentação do xUnit, em inglês",
+        "url": "https://xunit.net/docs/shared-context",
+        "open": "Abrir a página",
+        "why": "Quando usar o construtor, a fixture de classe e a de coleção, com um exemplo de cada.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testes",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap8.html",
+        "open": "Ler o capítulo",
+        "why": "Livro aberto. Leia a parte de TDD e a de testabilidade.",
+        "week": 5,
+        "kind": "livro"
+      },
+      {
+        "title": "Test Driven Development",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+        "open": "Ler o artigo",
+        "why": "Uma página. Repare no passo que ele diz ser o mais esquecido.",
+        "week": 5,
+        "kind": "artigo"
+      }
+    ]
+  }
+}

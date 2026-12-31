@@ -88,8 +88,11 @@ describe('aulas, resumo e exemplos', () => {
     const known = Object.entries(outside).flatMap(([m, ids]) => ids.split(' ').map((id) => `${m}-${id}`))
     // Nos módulos de aula escrita, a aula está no cofre e nenhum item aponta para vídeo ou página.
     const written = modules.filter((m) => !Object.values(m.sources).some((r) => r.length)).map((m) => m.key.split('/')[0])
-    expect([...new Set(written)]).toEqual(['csharp', 'banco-de-dados', 'padroes-de-codigo'].filter((id) => subjects.some((x) => x.id === id)))
+    expect([...new Set(written)]).toEqual(['csharp', 'banco-de-dados', 'padroes-de-codigo', 'testes', 'seguranca'].filter((id) => subjects.some((x) => x.id === id)))
     expect(modules.filter((m) => !written.includes(m.key.split('/')[0])).flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length)).sort()).toEqual(known.sort())
+  })
+  it('toda leitura tem um tipo que o site sabe mostrar', () => {
+    for (const m of modules) for (const b of m.shelf?.books ?? []) if (b.kind) expect(['livro', 'pdf', 'artigo', 'documentação'], b.title).toContain(b.kind)
   })
   it('todo trecho citado tem nome e cabe na duração da aula', () => {
     for (const m of modules) {

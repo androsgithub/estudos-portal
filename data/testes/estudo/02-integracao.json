@@ -1,0 +1,337 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: banco de verdade no teste",
+      "detail": "Escolha o banco em que o defeito que você teme aparece"
+    },
+    {
+      "title": "Semana 2: a API inteira na memória",
+      "detail": "Pergunte à API quais rotas ela tem e confira todas"
+    },
+    {
+      "title": "Semana 3: bordas",
+      "detail": "Teste a conversa com o que não é seu"
+    },
+    {
+      "title": "Semana 4: telas",
+      "detail": "Teste a tela do jeito que a pessoa a usa"
+    },
+    {
+      "title": "Semana 5: testes que guardam o projeto",
+      "detail": "Transforme as combinações da equipe em testes e cuide da própria suíte"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "database",
+      "title": "O banco que o teste usa",
+      "text": "**A API respondeu 201, e o pedido não está na lista. O teste que cria e lê de volta está verde.** Para procurar: `BeginTransaction`, InMemory, Testcontainers e `MigrateAsync`. Diga por que o teste não viu.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O pedido que some",
+          "text": "Faltou confirmar a transação. O banco na memória não tem transação e guarda o pedido assim mesmo."
+        },
+        {
+          "title": "Um molde para cada teste",
+          "text": "Um banco pronto serve de molde. Cada teste recebe a sua cópia, e ninguém vê os dados do outro."
+        },
+        {
+          "title": "A mesma busca, outro resultado",
+          "text": "A busca por BIA acha a bia no SQLite. No PostgreSQL, não acha ninguém, e não dá erro."
+        }
+      ]
+    },
+    {
+      "icon": "door-open",
+      "title": "A rota que ninguém testou",
+      "text": "**Uma rota nova ficou três semanas aberta, sem login. Os duzentos testes da API estavam verdes.** Para procurar: `EndpointDataSource`, `FallbackPolicy` e `ConfigureTestServices`. Diga por que nenhum teste reclamou.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "A rota que ninguém lembrou",
+          "text": "A API ligada conhece todas as suas rotas. O teste bate em cada uma sem login e acha a que abriu."
+        },
+        {
+          "title": "O que o login falso pula",
+          "text": "O login de teste entrega a pessoa pronta. O token de verdade passa pela assinatura, pelo prazo e pela leitura."
+        },
+        {
+          "title": "Quem pode o quê",
+          "text": "Uma tabela diz a permissão de cada rota. A rota nova que não está nela faz o teste falhar."
+        }
+      ]
+    },
+    {
+      "icon": "plug",
+      "title": "A resposta que você imaginou",
+      "text": "**A tela mostra \"Entrega em 0 dias\" para todo mundo, e o teste de leitura do frete está verde.** Para procurar: `HttpMessageHandler`, teste de contrato, `Skip` e `BackgroundService`. Diga de onde saiu o formato usado no teste.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O nome que não bate",
+          "text": "O teste usa o campo que você imaginou. A transportadora manda outro nome, e o prazo vira zero sem erro."
+        },
+        {
+          "title": "Falso por dentro ou por fora",
+          "text": "O dublê dentro do programa responde na hora e não usa a rede. O servidor falso passa pela rede e mostra mais defeitos."
+        },
+        {
+          "title": "Aprovado ou pulado",
+          "text": "Sair do teste no começo conta como aprovado. Pular com um motivo mostra que nada foi conferido."
+        }
+      ]
+    },
+    {
+      "icon": "monitor",
+      "title": "Clicar como a pessoa clica",
+      "text": "**Trocar a classe do botão quebrou 23 testes. Um aviso cobriu a tela inteira, e nenhum quebrou.** Para procurar: `getByRole`, espera automática, `page.route` e `toHaveScreenshot`. Diga o que a pessoa veria em cada caso.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Achar pelo que está escrito",
+          "text": "A classe do botão mudou, e quem procura por ela se perde. Quem procura o botão Aprovar continua achando."
+        },
+        {
+          "title": "Poucas jornadas no alto",
+          "text": "Muitos testes de regra, alguns de componente e poucos de tela. Quanto mais alto, mais lento."
+        },
+        {
+          "title": "A referência com defeito",
+          "text": "Atualizar a imagem de referência sem olhar grava o erro como se fosse o certo."
+        }
+      ]
+    },
+    {
+      "icon": "gauge",
+      "title": "Quem vigia os testes",
+      "text": "**O relatório mostra 86% de cobertura. O módulo que somou errado tinha zero testes e nem aparecia nele.** Para procurar: cobertura, teste de mutação, `Trait` e quarentena. Diga por que o número enganou.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "O projeto fora da conta",
+          "text": "Dois projetos bem testados fazem uma média bonita. O terceiro não tem teste e some do relatório."
+        },
+        {
+          "title": "Quebrar de propósito",
+          "text": "Alguém troca um sinal no código. Se nenhum teste falha, falta um caso: o pedido de exatos 200 reais."
+        },
+        {
+          "title": "Quarentena tem prazo",
+          "text": "Sem data, o teste desligado fica esquecido. Com data, ele volta a rodar e cobra o conserto."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "testes-m2-q01": [],
+    "testes-m2-q02": [],
+    "testes-m2-q03": [],
+    "testes-m2-q04": [],
+    "testes-m2-q05": [],
+    "testes-m2-q06": [],
+    "testes-m2-q07": [],
+    "testes-m2-q08": [],
+    "testes-m2-q09": [],
+    "testes-m2-q10": [],
+    "testes-m2-q11": [],
+    "testes-m2-q12": [],
+    "testes-m2-q13": [],
+    "testes-m2-q14": [],
+    "testes-m2-q15": [],
+    "testes-m2-q16": [],
+    "testes-m2-q17": [],
+    "testes-m2-q18": [],
+    "testes-m2-q19": [],
+    "testes-m2-q20": [],
+    "testes-m2-q21": [],
+    "testes-m2-q22": [],
+    "testes-m2-q23": [],
+    "testes-m2-q24": [],
+    "testes-m2-q25": [],
+    "testes-m2-q26": [],
+    "testes-m2-q27": [],
+    "testes-m2-q28": [],
+    "testes-m2-q29": [],
+    "testes-m2-q30": [],
+    "testes-m2-fc01": [],
+    "testes-m2-fc02": [],
+    "testes-m2-fc03": [],
+    "testes-m2-fc04": [],
+    "testes-m2-fc05": [],
+    "testes-m2-fc06": [],
+    "testes-m2-fc07": [],
+    "testes-m2-fc08": [],
+    "testes-m2-fc09": [],
+    "testes-m2-fc10": [],
+    "testes-m2-fc11": [],
+    "testes-m2-fc12": [],
+    "testes-m2-fc13": [],
+    "testes-m2-fc14": [],
+    "testes-m2-fc15": [],
+    "testes-m2-fc16": [],
+    "testes-m2-fc17": [],
+    "testes-m2-fc18": [],
+    "testes-m2-fc19": [],
+    "testes-m2-fc20": [],
+    "testes-m2-fc21": [],
+    "testes-m2-fc22": [],
+    "testes-m2-fc23": [],
+    "testes-m2-fc24": [],
+    "testes-m2-fc25": [],
+    "testes-m2-fc26": [],
+    "testes-m2-fc27": [],
+    "testes-m2-fc28": [],
+    "testes-m2-fc29": [],
+    "testes-m2-fc30": [],
+    "testes-m2-fc31": [],
+    "testes-m2-fc32": [],
+    "testes-m2-fc33": [],
+    "testes-m2-fc34": [],
+    "testes-m2-fc35": [],
+    "testes-m2-fc36": [],
+    "testes-m2-fc37": [],
+    "testes-m2-fc38": [],
+    "testes-m2-fc39": [],
+    "testes-m2-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "Testcontainers + .NET: primeiros passos e boas práticas",
+        "by": "Canal dotNET",
+        "youtube": "BJfBH7i-0VE",
+        "length": "19:13",
+        "why": "De 2025, em português. Mostra a biblioteca com o SQL Server e boas práticas com um exemplo em PostgreSQL.",
+        "week": 1
+      },
+      {
+        "title": "Testes Unitários, Integração e E2E: Você realmente sabe a diferença?",
+        "by": "Full Cycle",
+        "youtube": "5HBS5M97wXo",
+        "length": "14:01",
+        "why": "De 2025, em português. Compara os três níveis de teste e diz quando usar cada um.",
+        "week": 2
+      },
+      {
+        "title": "Testes de API Rest: Mocando Serviços Externos com Mountebank",
+        "by": "Julio de Lima",
+        "youtube": "rjKAYxFg4eI",
+        "length": "11:42",
+        "why": "De 2020, em português. Cria um servidor falso no lugar de uma API externa. A ferramenta é outra, e a ideia é a mesma.",
+        "week": 3
+      },
+      {
+        "title": "Tutorial de Testes E2E com Playwright",
+        "by": "Mago Academico",
+        "youtube": "iXDkQPcYnso",
+        "length": "44:19",
+        "why": "De 2025, em português. Comece em 8:33, nos localizadores. Em 35:25 ele chega à comparação de imagens.",
+        "week": 4,
+        "at": "8:33"
+      },
+      {
+        "title": "Testes no .NET que quebram o build: unidade a arquitetura",
+        "by": "Diego Modesto",
+        "youtube": "gEOZSkk3FLo",
+        "length": "15:20",
+        "why": "De dezembro de 2026, em português. Em 10:52 começam os testes de arquitetura. Antes, a fábrica da API e um servidor falso.",
+        "week": 5,
+        "at": "10:52"
+      }
+    ],
+    "books": [
+      {
+        "title": "Escolher uma estratégia de teste",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/testing/choosing-a-testing-strategy",
+        "why": "Compare o banco real, o SQLite e o InMemory. Procure o motivo de o InMemory ser desaconselhado.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testar com o banco de produção",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/testing/testing-with-the-database",
+        "why": "Mostra a transação desfeita e a limpeza entre os testes, com código.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testes de integração no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
+        "why": "Leia as partes de personalizar a fábrica e de simular a autenticação. Compare com o token de verdade.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Autorização baseada em política",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/policies?view=aspnetcore-10.0",
+        "why": "Como uma política é montada e aplicada em rotas e em grupos.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Teste de contrato",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/ContractTest.html",
+        "why": "Curto. Explica por que o dublê precisa ser conferido contra o serviço de verdade, e em que ritmo.",
+        "open": "Ler o artigo",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Resiliência em chamadas HTTP",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/resilience/http-resilience",
+        "why": "Repetição, prazo e disjuntor prontos para o `HttpClient`. Pense em como você testaria cada um.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Boas práticas do Playwright",
+        "by": "Playwright, em inglês",
+        "url": "https://playwright.dev/docs/best-practices",
+        "why": "Uma página. Veja o que eles chamam de comportamento visível para a pessoa.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Comparação de imagens",
+        "by": "Playwright, em inglês",
+        "url": "https://playwright.dev/docs/test-snapshots",
+        "why": "Como a referência nasce, como é atualizada e por que o nome do arquivo traz o sistema.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Cobertura de código em testes",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-code-coverage",
+        "why": "Como gerar o relatório e abri-lo no navegador.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Teste de mutação",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/mutation-testing",
+        "why": "Mostra o Stryker.NET em um projeto pequeno. Rode no frete da aula e veja o que sobrevive.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}

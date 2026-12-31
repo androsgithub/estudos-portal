@@ -366,6 +366,50 @@
           "videos": []
         }
       ]
+    },
+    {
+      "id": "testes",
+      "title": "Testes automatizados",
+      "modules": [
+        {
+          "key": "testes/01-unidade",
+          "title": "Testes de unidade",
+          "cover": "./capas/testes-unidade.svg",
+          "color": "#c9e6dc",
+          "coverAlt": "uma pessoa na bancada com três peças coloridas, e um quadro com dois certos e um X",
+          "videos": []
+        },
+        {
+          "key": "testes/02-integracao",
+          "title": "Integração e ponta a ponta",
+          "cover": "./capas/testes-integracao.svg",
+          "color": "#c5ddf2",
+          "coverAlt": "um carrinho cruza uma ponte feita de duas metades",
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "seguranca",
+      "title": "Segurança de APIs",
+      "modules": [
+        {
+          "key": "seguranca/01-identidade",
+          "title": "Identidade e acesso",
+          "cover": "./capas/seguranca-identidade.svg",
+          "color": "#eccfe0",
+          "coverAlt": "uma pessoa mostra o crachá em uma porta com leitor",
+          "videos": []
+        },
+        {
+          "key": "seguranca/02-defesas",
+          "title": "Defesas da API",
+          "cover": "./capas/seguranca-defesas.svg",
+          "color": "#f4d9bd",
+          "coverAlt": "um castelo com muros, torres e o portão fechado",
+          "videos": []
+        }
+      ]
     }
   ]
 }

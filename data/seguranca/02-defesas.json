@@ -1,0 +1,937 @@
+{
+  "title": "Defesas da API",
+  "questions": [
+    {
+      "id": "seguranca-m2-q01",
+      "code": "SGD-201",
+      "category": "Conceitual",
+      "concept": "Fronteira de confiança",
+      "interleaving": false,
+      "question": "Só um destes valores a API pode usar sem conferir de novo. Qual?",
+      "visual": {
+        "type": "code",
+        "title": "CriarPedido.cs",
+        "code": "var total  = corpo.Total;\nvar origem = http.Headers[\"X-Origem\"];\nvar loja   = http.User.FindFirst(\"loja_id\");\nvar frete  = await transportadora.CotarAsync(corpo.Cep);"
+      },
+      "options": [
+        "`total`, porque a tela já fez essa conta.",
+        "`origem`, porque o cabeçalho é do sistema.",
+        "`frete`, porque veio de empresa parceira.",
+        "`loja`, porque a própria API assinou o token."
+      ],
+      "answerIndex": 3,
+      "explanation": "A tela e os cabeçalhos são escritos por quem chama. A transportadora é parceira, mas também está **do lado de fora**: pode errar, mudar ou ser invadida. O token foi assinado pela API, e a assinatura acabou de ser conferida.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q02",
+      "code": "SGD-202",
+      "category": "Aplicacao",
+      "concept": "Inventário de rotas",
+      "interleaving": false,
+      "question": "Os clientes vazaram por `/v1/clientes/exportar`, uma rota antiga e sem login. O time só vigiava a versão 2. O que teria evitado?",
+      "options": [
+        "Um teste de carga maior na versão 2, antes de lançar.",
+        "Uma lista do que está no ar, com dono e data de saída.",
+        "Uma senha mais longa para as contas da versão nova.",
+        "Um nome mais difícil de adivinhar para a rota antiga."
+      ],
+      "answerIndex": 1,
+      "explanation": "Não dá para defender o que ninguém lembra que existe. É o item 9 da lista da OWASP para APIs. Esconder o endereço só adia: um link, um log ou um aplicativo antigo o revela.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q03",
+      "code": "SGD-203",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "STRIDE",
+      "interleaving": false,
+      "question": "Marque os pares certos entre a letra do STRIDE e o caso:",
+      "options": [
+        "**R**: ele nega que aprovou, e não há registro",
+        "**T**: mil pedidos por segundo param a API",
+        "**D**: o preço foi trocado no corpo do pedido",
+        "**I**: a mensagem de erro mostra a tabela"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "**R** é negar o que fez (repúdio), e **I** é informação que escapa. Os outros dois estão trocados: derrubar com volume é **D**, de negar o serviço, e alterar um dado é **T**, de adulterar.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q04",
+      "code": "SGD-204",
+      "category": "Aplicacao",
+      "concept": "Menor privilégio",
+      "interleaving": false,
+      "question": "Uma busca da API tem uma falha de SQL. A API entra no banco com este usuário. O que o invasor consegue?",
+      "visual": {
+        "type": "code",
+        "title": "permissoes.sql",
+        "code": "create role app_loja login;\ngrant select, insert, update on pedido    to app_loja;\ngrant select, insert         on auditoria to app_loja;"
+      },
+      "options": [
+        "Ler e alterar pedidos, sem apagar nenhum.",
+        "Apagar pedidos, mas não ler o conteúdo.",
+        "Apagar a auditoria, mas não os pedidos.",
+        "Nada, porque o usuário não é o dono."
+      ],
+      "answerIndex": 0,
+      "explanation": "O invasor herda o que a API pode, e **só** isso. O `DELETE` é recusado com `permission denied`, e a auditoria não pode ser reescrita. A falha continua sendo grave, mas o estrago tem limite.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q05",
+      "code": "SGD-205",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Conferência na tela",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Se a tela já confere o desconto máximo, a API não precisa conferir de novo.",
+        "second": "A tela roda no computador de quem compra, e essa pessoa pode chamar a API sem ela."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A II é verdadeira, e é ela que derruba a I. A conferência da tela serve para avisar cedo quem errou sem querer. Quem protege é a conferência do lado de dentro da fronteira.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q06",
+      "code": "SGD-206",
+      "category": "Interleaving",
+      "concept": "Menor privilégio no contêiner",
+      "interleaving": true,
+      "question": "O contêiner da API roda como root e com a pasta inteira do servidor montada. Que ideia desta semana foi ignorada?",
+      "options": [
+        "Repúdio: ninguém sabe quem ligou o contêiner.",
+        "Inventário: a imagem não está em nenhuma lista.",
+        "Menor privilégio: ele pode mais do que precisa.",
+        "Fronteira: o contêiner ficou fora da rede."
+      ],
+      "answerIndex": 2,
+      "explanation": "A API só precisa ler os próprios arquivos e gravar em uma pasta. Com root e o disco do servidor à mão, uma falha na API vira uma falha no **servidor inteiro**. A regra é a mesma do usuário do banco.",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-q07",
+      "code": "SGD-207",
+      "category": "Aplicacao",
+      "concept": "SQL montado com texto",
+      "interleaving": false,
+      "question": "O projeto compila sem nenhum aviso. O que dizer deste trecho?",
+      "visual": {
+        "type": "code",
+        "title": "Vitrine.cs",
+        "code": "var sql = $\"SELECT * FROM produto WHERE nome LIKE '%{busca}'\";\nvar lista = banco.Produtos.FromSqlRaw(sql).ToList();"
+      },
+      "options": [
+        "O EF Core troca `busca` por um parâmetro ao rodar.",
+        "Sem aviso do compilador, o texto já é seguro.",
+        "A busca vira parte do comando, mesmo sem aviso.",
+        "Só haveria risco em um comando que grava dados."
+      ],
+      "answerIndex": 2,
+      "explanation": "O aviso EF1002 aparece quando o texto é montado **dentro** da chamada. Guardado antes em uma variável, o compilador não vê. Ler também é grave: a busca pode trazer linhas que ninguém devia ver. O conserto é `FromSql` ou uma consulta LINQ.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q08",
+      "code": "SGD-208",
+      "category": "Conceitual",
+      "concept": "Parâmetro no ORDER BY",
+      "interleaving": false,
+      "question": "`ordem` vale `\"preco\"`. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "Vitrine.cs",
+        "code": "banco.Produtos.FromSql(\n    $\"SELECT * FROM produto ORDER BY {ordem}\");"
+      },
+      "options": [
+        "A lista vem na ordem de preço, como esperado.",
+        "A lista vem fora da ordem de preço, e sem erro.",
+        "O banco recusa o comando, por erro de sintaxe.",
+        "O EF Core lança uma exceção antes de enviar."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `FromSql` manda `ordem` como **valor**. O banco ordena pelo texto \"preco\", que é igual em todas as linhas, e a ordem não muda. Nome de coluna não vai por parâmetro: escolha de uma lista sua, com um `switch`.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q09",
+      "code": "SGD-209",
+      "category": "Aplicacao",
+      "concept": "Caminho de arquivo",
+      "interleaving": false,
+      "question": "Que valor de `nome` ainda passa por esta conferência?",
+      "visual": {
+        "type": "code",
+        "title": "Manuais.cs",
+        "code": "var pasta = \"/dados/manuais\";\nvar caminho = Path.GetFullPath(Path.Combine(pasta, nome));\nif (!caminho.StartsWith(pasta)) return Results.NotFound();"
+      },
+      "options": [
+        "`../manuais-internos/custos.txt`",
+        "`../../sistema/manuais/lista.txt`",
+        "`/sistema/manuais/custos.txt`",
+        "`../segredos/manuais-api.txt`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O caminho final é `/dados/manuais-internos/custos.txt`, que **também começa** com `/dados/manuais`. Falta o separador no fim da pasta: compare com `/dados/manuais/`. Os outros três saem da pasta e são recusados.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q10",
+      "code": "SGD-210",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Upload",
+      "interleaving": false,
+      "question": "Uma rota recebe fotos de produto. Marque as conferências que protegem de verdade:",
+      "options": [
+        "Barrar só `.exe` e `.bat` pelo nome",
+        "Olhar os primeiros bytes do arquivo",
+        "Confiar no `Content-Type` do envio",
+        "Gravar com um nome criado pela API"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "O nome e o `Content-Type` são escritos por quem envia. Uma lista de proibidos sempre esquece alguém: um `.svg` ou um `.html` leva script. Aceite só o que precisa, olhando o **conteúdo**, e escolha você o nome.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q11",
+      "code": "SGD-211",
+      "category": "Aplicacao",
+      "concept": "SSRF",
+      "interleaving": false,
+      "question": "A API baixa a foto de um endereço colado pelo lojista. Só `https://fotos.exemplo` vale. Qual conferência está certa?",
+      "options": [
+        "Ver se o texto começa com o endereço aceito.",
+        "Ver se o texto tem `fotos.exemplo` no meio.",
+        "Recusar só o texto que contenha `localhost`.",
+        "Comparar o `Host` inteiro, sem seguir desvios."
+      ],
+      "answerIndex": 3,
+      "explanation": "`https://fotos.exemplo@outro.exemplo` começa certo, contém o nome certo e vai para `outro.exemplo`. Peça ao `Uri` o `Host` e compare inteiro. E desligue o redirecionamento: o site aceito pode mandar a API para a rede interna.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q12",
+      "code": "SGD-212",
+      "category": "Interleaving",
+      "concept": "Dado lido como instrução",
+      "interleaving": true,
+      "question": "O `rm` reclama que não achou `foto` nem `velha.png`. O que isso tem em comum com a falha de SQL?",
+      "visual": {
+        "type": "code",
+        "title": "terminal",
+        "code": "nome=\"foto velha.png\"\nrm $nome"
+      },
+      "options": [
+        "O `rm` e o SQL não aceitam espaço em nomes.",
+        "Os dois rodam com mais permissão que o certo.",
+        "A variável só guarda a primeira das palavras.",
+        "Sem as aspas, o dado muda a forma do comando."
+      ],
+      "answerIndex": 3,
+      "explanation": "Você quis dizer **um** nome, e o terminal leu **dois** argumentos. No SQL, um apóstrofo faz o mesmo. A saída também é igual: separar dado e instrução. No terminal, com `\"$nome\"`. No SQL, com um parâmetro.",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-q13",
+      "code": "SGD-213",
+      "category": "Aplicacao",
+      "concept": "XSS e innerHTML",
+      "interleaving": false,
+      "question": "Alguém testou esta linha com `<script>` e nada rodou. Ela está segura?",
+      "visual": {
+        "type": "code",
+        "title": "avaliacoes.js",
+        "code": "caixa.innerHTML = avaliacao.texto"
+      },
+      "options": [
+        "Não: uma imagem com `onerror` ainda roda script.",
+        "Sim: o navegador tira os scripts do `innerHTML`.",
+        "Sim: só quem escreveu o texto vê o resultado.",
+        "Não: o `<script>` rodaria ao recarregar a tela."
+      ],
+      "answerIndex": 0,
+      "explanation": "De fato, `<script>` posto por `innerHTML` não roda. Mas outras marcas têm eventos, e esses rodam. **Um caso testado não prova a defesa.** Com `textContent`, tudo vira texto, e não há caso a lembrar.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q14",
+      "code": "SGD-214",
+      "category": "Aplicacao",
+      "concept": "Origem refletida",
+      "interleaving": false,
+      "question": "O cookie de login desta API é `SameSite=None`. O que esta linha permite?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "politica.SetIsOriginAllowed(_ => true).AllowCredentials();"
+      },
+      "options": [
+        "Só os subdomínios da loja lerem as respostas.",
+        "Qualquer site chamar a API, mas sem o cookie.",
+        "Qualquer site ler a resposta de quem está logado.",
+        "Nada: o ASP.NET Core recusa e lança exceção."
+      ],
+      "answerIndex": 2,
+      "explanation": "A API devolve no cabeçalho a origem de quem chamou, seja qual for, e ainda libera o cookie. O ASP.NET Core recusa `AllowAnyOrigin` com `AllowCredentials`, mas **não percebe** este desvio. Use `WithOrigins`, com a lista.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q15",
+      "code": "SGD-215",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "CSP",
+      "interleaving": false,
+      "question": "Marque o que esta política impede no navegador:",
+      "visual": {
+        "type": "code",
+        "title": "cabeçalho",
+        "code": "Content-Security-Policy:\n  default-src 'self'; frame-ancestors 'none'"
+      },
+      "options": [
+        "Chamar a API por um programa de terminal",
+        "Outro site pôr esta página em uma moldura",
+        "Rodar um script escrito no meio da página",
+        "Gravar no banco um texto com marcação"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "A CSP é uma lista que o **navegador** cumpre. Ela não limpa o que chega à API nem barra quem não usa navegador. É a segunda camada: a primeira é mostrar texto como texto.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q16",
+      "code": "SGD-216",
+      "category": "Aplicacao",
+      "concept": "HTML de fora",
+      "interleaving": false,
+      "question": "A tela mostra o e-mail que o cliente mandou e precisa manter negrito e links. Qual é a saída?",
+      "options": [
+        "Tirar a palavra `script` do texto antes de mostrar.",
+        "Limpar com uma biblioteca, por lista do que pode.",
+        "Mostrar como veio, porque é e-mail de cliente.",
+        "Mostrar como veio e confiar no cookie `HttpOnly`."
+      ],
+      "answerIndex": 1,
+      "explanation": "Uma lista do que **pode** recusa o que você nem imaginou. Uma lista do que não pode sempre esquece algo. Use uma biblioteca mantida, como a DOMPurify, e não mexa no texto depois de limpar.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q17",
+      "code": "SGD-217",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "HSTS",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Sozinho, o cabeçalho do HSTS não protege a primeira visita a um site.",
+        "second": "O navegador só passa a exigir HTTPS depois de receber esse cabeçalho em uma resposta HTTPS."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Na primeira visita, o navegador ainda não conhece a regra. Da segunda em diante, ele nem tenta HTTP, até o prazo acabar. No ASP.NET Core, o prazo padrão é de 30 dias.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q18",
+      "code": "SGD-218",
+      "category": "Interleaving",
+      "concept": "Cabeçalhos e a fila",
+      "interleaving": true,
+      "question": "A primeira etapa da fila escreve o `nosniff`. As respostas normais saem com ele, e as de erro 500 saem sem. Por quê?",
+      "options": [
+        "O tratador de erros limpou a resposta já montada.",
+        "A primeira etapa não roda quando a rota falha.",
+        "O navegador esconde os cabeçalhos do erro 500.",
+        "O `nosniff` só pode ir em resposta com imagem."
+      ],
+      "answerIndex": 0,
+      "explanation": "A etapa rodou na ida. Quando veio o erro, o `UseExceptionHandler` **zerou** a resposta para escrever a dele, e o cabeçalho foi junto. Com `Response.OnStarting`, ele é posto no último instante, nos dois casos.",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-q19",
+      "code": "SGD-219",
+      "category": "Aplicacao",
+      "concept": "Hash, cifra ou assinatura",
+      "interleaving": false,
+      "question": "O token da transportadora fica no banco, e a API o envia a ela em cada chamada. Como guardar?",
+      "options": [
+        "Em hash lento com sal, como senha.",
+        "Em Base64, na mesma tabela de antes.",
+        "Assinado, para ninguém poder ler.",
+        "Cifrado, com a chave fora do banco."
+      ],
+      "answerIndex": 3,
+      "explanation": "A API precisa **ler o token de volta**, e hash não volta. Base64 qualquer um desfaz. A assinatura prova quem escreveu, mas não esconde nada. E a chave ao lado do dado não protege: quem leva o banco leva as duas.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q20",
+      "code": "SGD-220",
+      "category": "Aplicacao",
+      "concept": "Segredo no Git",
+      "interleaving": false,
+      "question": "A chave saiu no commit seguinte, mas o histórico ainda a mostra. Ela **já foi trocada e cancelada**. Qual é o próximo passo?",
+      "visual": {
+        "type": "code",
+        "title": "terminal",
+        "code": "$ git show HEAD~1:appsettings.json\n{ \"Token\": \"chave-falsa-123\" }"
+      },
+      "options": [
+        "Pedir ao time para não abrir aquele commit.",
+        "Apagar o repositório e criar outro com o nome.",
+        "Ver no serviço se alguém usou a chave antiga.",
+        "Encerrar o caso, porque a chave não vale mais."
+      ],
+      "answerIndex": 2,
+      "explanation": "Trocar impede o **próximo** uso. Falta saber o que foi feito enquanto ela valia: pedidos, leituras, contas criadas. Limpar o histórico vem depois, e não alcança quem já copiou o repositório.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q21",
+      "code": "SGD-221",
+      "category": "Interleaving",
+      "concept": "Chaveiro no contêiner",
+      "interleaving": true,
+      "question": "A cada versão nova do contêiner, todos são deslogados, e o log mostra este erro. O que faltou?",
+      "visual": {
+        "type": "code",
+        "title": "log",
+        "code": "CryptographicException: The key {6d702525-...}\nwas not found in the key ring."
+      },
+      "options": [
+        "Uma porta publicada para o serviço de chaves.",
+        "Um volume para guardar a pasta das chaves.",
+        "Uma rede só para a versão nova e a antiga.",
+        "Uma imagem menor, feita em várias etapas."
+      ],
+      "answerIndex": 1,
+      "explanation": "O chaveiro do Data Protection estava **dentro** do contêiner, e sumiu com ele. O cookie de login usa essas chaves. Com `PersistKeysToFileSystem` em um volume, a versão nova encontra o chaveiro da antiga.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q22",
+      "code": "SGD-222",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "AES-GCM",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre cifrar com AES-GCM:",
+      "options": [
+        "O número inicial precisa ser guardado em segredo",
+        "Um texto cifrado alterado é recusado ao abrir",
+        "O número inicial não pode se repetir na chave",
+        "O mesmo texto cifrado de novo dá o mesmo valor"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "O GCM cifra **e confere**: um bit mudado gera exceção. O número de 12 bytes pode ficar junto do texto cifrado, mas tem de ser novo a cada vez. É ele que faz o mesmo texto sair diferente.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q23",
+      "code": "SGD-223",
+      "category": "Aplicacao",
+      "concept": "Propósito no Data Protection",
+      "interleaving": false,
+      "question": "Os dois protetores usam o mesmo chaveiro. O que a última linha faz?",
+      "visual": {
+        "type": "code",
+        "title": "Convites.cs",
+        "code": "var convite = provedor.CreateProtector(\"convite.v1\");\nvar senha   = provedor.CreateProtector(\"senha.v1\");\n\nvar texto = convite.Protect(\"ana\");\nsenha.Unprotect(texto);"
+      },
+      "options": [
+        "Lança uma exceção, porque o propósito é outro.",
+        "Devolve `ana`, porque o chaveiro é o mesmo.",
+        "Devolve um texto vazio, porque já foi usado.",
+        "Devolve um texto embaralhado, sem avisar."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **propósito** entra na conta da chave. O que foi protegido para convite não abre como redefinição de senha, mesmo no mesmo programa. Assim, um link de um tipo não serve para outro.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q24",
+      "code": "SGD-224",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Dependências com falha",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "As dependências das suas dependências também precisam ser conferidas.",
+        "second": "O `dotnet restore` avisa falhas conhecidas com códigos de `NU1901` a `NU1904`."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, mas a II não explica a I. O motivo da I é outro: o código delas roda **dentro** do seu programa, com o mesmo poder. Os códigos da II só dizem a gravidade, de baixa a crítica.",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-q25",
+      "code": "SGD-225",
+      "category": "Aplicacao",
+      "concept": "Limite atrás do proxy",
+      "interleaving": false,
+      "question": "A API fica atrás de um proxy, e o limite de login é por IP. O que acontece com esta ordem?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "app.UseRateLimiter();\napp.UseForwardedHeaders();"
+      },
+      "options": [
+        "Cada cliente recebe o dobro do seu limite.",
+        "O limite deixa de valer para todo mundo.",
+        "Todos os clientes dividem um único limite.",
+        "Nenhum pedido consegue chegar ao limitador."
+      ],
+      "answerIndex": 2,
+      "explanation": "O limitador roda antes de alguém descobrir o IP de verdade, e só enxerga o do **proxy**. Com 10 por janela, a 11ª pessoa é recusada. O `UseForwardedHeaders` precisa vir primeiro.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q26",
+      "code": "SGD-226",
+      "category": "Aplicacao",
+      "concept": "Cabeçalho inventado",
+      "interleaving": false,
+      "question": "Alguém liga direto na API, sem passar pelo proxy conhecido. Que IP ela usa para o limite?",
+      "visual": {
+        "type": "code",
+        "title": "requisição",
+        "code": "conexão de:        203.0.113.7\nX-Forwarded-For:   1.2.3.4\nKnownProxies:      10.0.0.9"
+      },
+      "options": [
+        "`1.2.3.4`, o que veio no cabeçalho.",
+        "`203.0.113.7`, o de quem se conectou.",
+        "`10.0.0.9`, o do proxy conhecido.",
+        "Nenhum: ela recusa com status 400."
+      ],
+      "answerIndex": 1,
+      "explanation": "O cabeçalho só vale quando quem **entrega** é um proxy da lista. Como não é, ele é ignorado. Se a lista fosse esvaziada, a API acreditaria em `1.2.3.4`, e bastaria inventar um IP por tentativa.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q27",
+      "code": "SGD-227",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "O que registrar",
+      "interleaving": false,
+      "question": "Marque o que pode ir para o log sem susto:",
+      "options": [
+        "A rota chamada e o status",
+        "O corpo da rota de login",
+        "O número interno do cliente",
+        "O endereço do banco com a senha"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O corpo do login leva a **senha** junto, e o texto de conexão leva a do banco. O número do cliente acha o caso tão bem quanto o nome e o CPF, e não identifica ninguém para quem só tem o log.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q28",
+      "code": "SGD-228",
+      "category": "Conceitual",
+      "concept": "Quem registra a exceção",
+      "interleaving": false,
+      "question": "No .NET 10, uma rota lança uma exceção, e este tratador responde. O que vai para o log?",
+      "visual": {
+        "type": "code",
+        "title": "Erros.cs",
+        "code": "public async ValueTask<bool> TryHandleAsync(\n    HttpContext http, Exception erro, CancellationToken ct)\n{\n    http.Response.StatusCode = 500;\n    await http.Response.WriteAsync(\"Algo deu errado.\", ct);\n    return true;\n}"
+      },
+      "options": [
+        "A exceção inteira, escrita pelo ASP.NET Core.",
+        "Só a mensagem da exceção, sem a pilha dela.",
+        "A exceção, mas só se o status for até 499.",
+        "Nada: o tratador é que precisava registrar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Desde o .NET 10, devolver `true` diz \"já cuidei\", e o ASP.NET Core **não registra** mais por conta própria. Sem um `log.LogError(erro, ...)`, o cliente liga, e não há nada para procurar.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q29",
+      "code": "SGD-229",
+      "category": "Aplicacao",
+      "concept": "Primeira resposta",
+      "interleaving": false,
+      "question": "Às 9h a loja confirma: uma conta roubada está baixando a lista de clientes agora. O que vem primeiro?",
+      "options": [
+        "Cancelar as sessões e as chaves dessa conta.",
+        "Formatar o servidor para limpar o invasor.",
+        "Esperar o laudo completo antes de mexer.",
+        "Descobrir quem do time causou a falha."
+      ],
+      "answerIndex": 0,
+      "explanation": "Primeiro se **corta** o acesso, mesmo sem entender tudo. Formatar apaga a prova de que você vai precisar para saber quem foi atingido e desde quando. O aviso às pessoas vem logo depois, e a busca por culpado não vem.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q30",
+      "code": "SGD-230",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Log e auditoria",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "O usuário do banco que a API usa deve poder inserir na auditoria, mas não alterar nem apagar.",
+        "second": "O log e a auditoria são o mesmo registro, com o mesmo leitor e o mesmo prazo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: quem invade a API não consegue reescrever o que fez. A II é falsa. O **log** ajuda o time a consertar e dura pouco. A **auditoria** prova quem fez o quê e fica guardada.",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-q31",
+      "code": "SGD-231",
+      "category": "Interleaving",
+      "concept": "Limite em várias cópias",
+      "interleaving": true,
+      "question": "A API roda em 3 cópias no Kubernetes, cada uma com o limitador do ASP.NET Core em 10 logins por minuto. Quantos podem passar?",
+      "options": [
+        "Até 10, porque o código é o mesmo nas 3.",
+        "Até 3, porque o limite é dividido por 3.",
+        "Quantos vierem, porque elas se anulam.",
+        "Até 30, porque cada cópia conta sozinha."
+      ],
+      "answerIndex": 3,
+      "explanation": "A contagem fica na **memória** de cada cópia, e uma não sabe da outra. Para um teto exato, conte em um lugar comum, como o banco ou o próprio proxy. Lembre disso quando alguém aumentar as réplicas.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "seguranca-m2-fc01",
+      "front": "O que é a **fronteira de confiança**?",
+      "back": "O ponto em que um dado passa de quem não obedece a você para quem obedece. É ali que se confere tudo.",
+      "tag": "Fronteira",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc02",
+      "front": "Quais são as quatro perguntas da **modelagem de ameaças**?",
+      "back": "O que estamos construindo? O que pode dar errado? O que vamos fazer sobre isso? Ficou bom o suficiente?",
+      "tag": "Modelagem de ameaças",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc03",
+      "front": "O que perguntam as letras **S**, **T** e **R** do STRIDE?",
+      "back": "**S**: dá para fingir ser outro? **T**: dá para alterar o que não devia? **R**: dá para negar que fez?",
+      "tag": "STRIDE",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc04",
+      "front": "E as letras **I**, **D** e **E** do STRIDE?",
+      "back": "**I**: dá para ver o que não devia? **D**: dá para derrubar? **E**: dá para ganhar mais poder do que se tem?",
+      "tag": "STRIDE",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc05",
+      "front": "O que é o **OWASP API Security Top 10**?",
+      "back": "Uma lista das falhas mais importantes em APIs, feita por uma fundação aberta. A edição atual é de 2023. Serve de roteiro, e não de prova.",
+      "tag": "OWASP",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc06",
+      "front": "Por que a API não deve entrar no banco com o usuário dono das tabelas?",
+      "back": "Uma falha na API passa a poder apagar tabelas. Com um usuário limitado, o estrago para onde a permissão termina.",
+      "tag": "Menor privilégio",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc07",
+      "front": "Quando duas defesas contam como **uma camada só**?",
+      "back": "Quando dependem da mesma peça. Se a mesma função faz as duas conferências, uma falha nela derruba as duas.",
+      "tag": "Camadas",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc08",
+      "front": "Um texto digitado por um cliente está há um ano no seu banco. Já é confiável?",
+      "back": "Não. Guardar não limpa. Ele continua vindo de fora, e precisa do mesmo cuidado na hora de usar.",
+      "tag": "Fronteira",
+      "week": 1
+    },
+    {
+      "id": "seguranca-m2-fc09",
+      "front": "O que têm em comum as falhas de SQL, de comando e de caminho?",
+      "back": "Um **dado** de fora foi lido como **instrução**. A defesa é mandar cada um por um caminho separado.",
+      "tag": "Injeção",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc10",
+      "front": "Qual a diferença entre `FromSql` e `FromSqlRaw` com um texto interpolado?",
+      "back": "O `FromSql` transforma cada valor em parâmetro. O `FromSqlRaw` cola o texto pronto no comando.",
+      "tag": "SQL",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc11",
+      "front": "Como deixar a pessoa escolher a ordem da lista com segurança?",
+      "back": "Ela escolhe de uma lista sua: um `switch` com as colunas aceitas. Parâmetro não serve para nome de coluna.",
+      "tag": "SQL",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc12",
+      "front": "O que `Path.Combine(pasta, nome)` faz se `nome` for um caminho inteiro, como `/etc/hosts`?",
+      "back": "Ignora a pasta e devolve só o `nome`. Por isso procurar `..` no texto não basta.",
+      "tag": "Arquivo",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc13",
+      "front": "Quais os três passos para conferir um caminho de arquivo?",
+      "back": "Resolver com `Path.GetFullPath`, comparar com a pasta **terminada em separador**, e responder 404 se saiu dela.",
+      "tag": "Arquivo",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc14",
+      "front": "Por que aceitar SVG de um cliente é arriscado?",
+      "back": "Um SVG pode ter script. Aberto no endereço da loja, ele roda como se fosse da loja.",
+      "tag": "Upload",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc15",
+      "front": "O que é **SSRF**?",
+      "back": "Alguém faz o **seu servidor** buscar um endereço escolhido por ele. O servidor enxerga a rede interna, e a pessoa não.",
+      "tag": "SSRF",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc16",
+      "front": "O que é uma **entidade externa** no XML, e o que fazer com ela?",
+      "back": "Um pedido para incluir um arquivo ou endereço de fora. Não dê um `XmlResolver` a um XML que veio de fora: o .NET atual já não busca por padrão.",
+      "tag": "XML",
+      "week": 2
+    },
+    {
+      "id": "seguranca-m2-fc17",
+      "front": "O que é **XSS**?",
+      "back": "Um texto escrito por alguém de fora roda como código dentro da sua página, com a sessão de quem está olhando.",
+      "tag": "XSS",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc18",
+      "front": "`innerHTML` ou `textContent` para mostrar o nome de um cliente?",
+      "back": "`textContent`. Ele trata tudo como texto. O `innerHTML` interpreta marcas, e uma delas pode rodar código.",
+      "tag": "XSS",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc19",
+      "front": "Codificar o texto ao **gravar** ou ao **mostrar**?",
+      "back": "Ao mostrar. Só ali se sabe onde ele vai entrar: no HTML, em um atributo, em um PDF. Grave o texto como veio.",
+      "tag": "XSS",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc20",
+      "front": "O cookie é `HttpOnly`. Um XSS ainda causa estrago?",
+      "back": "Sim. O script não lê o cookie, mas faz pedidos da própria página, e o navegador manda o cookie junto.",
+      "tag": "XSS",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc21",
+      "front": "O que faz o `Content-Security-Policy-Report-Only`?",
+      "back": "Avisa o que seria barrado, sem barrar. Serve para acertar a política de um site que já existe.",
+      "tag": "CSP",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc22",
+      "front": "Para que serve `X-Content-Type-Options: nosniff`?",
+      "back": "Manda o navegador respeitar o tipo declarado. Um arquivo de texto não passa a valer como script.",
+      "tag": "Cabeçalhos",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc23",
+      "front": "Se o CORS recusa a origem, o método da API roda?",
+      "back": "Em um pedido simples, sim. O navegador só não deixa o outro site **ler** a resposta. O CORS abre exceções, não protege.",
+      "tag": "CORS",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc24",
+      "front": "Como impedir que outro site ponha a sua página dentro da dele?",
+      "back": "Com `frame-ancestors 'none'` na CSP. O `X-Frame-Options: DENY` é a versão antiga da mesma ideia.",
+      "tag": "Moldura",
+      "week": 3
+    },
+    {
+      "id": "seguranca-m2-fc25",
+      "front": "Hash, cifra e assinatura: o que cada um responde?",
+      "back": "**Hash**: isto mudou? **Cifra**: como esconder e ler depois? **Assinatura**: foi mesmo ele quem escreveu?",
+      "tag": "Criptografia",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc26",
+      "front": "O disco do servidor é cifrado. Isso protege de uma falha de SQL na API?",
+      "back": "Não. Protege de quem leva o disco. A API recebe o dado já aberto, e quem entra por ela também.",
+      "tag": "Criptografia",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc27",
+      "front": "Por que um hash publicado ao lado do arquivo não prova quem o fez?",
+      "back": "Quem troca o arquivo recalcula o hash. Só a assinatura exige uma chave que o outro não tem.",
+      "tag": "Criptografia",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc28",
+      "front": "De quanto em quanto tempo o Data Protection cria uma chave nova? E a antiga?",
+      "back": "A cada 90 dias, por padrão. A antiga fica no chaveiro, porque ainda abre o que foi protegido com ela.",
+      "tag": "Data Protection",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc29",
+      "front": "O que acontece quando **você** escolhe a pasta do chaveiro?",
+      "back": "O ASP.NET Core deixa de cifrar as chaves guardadas. Peça de volta com `ProtectKeysWithCertificate`.",
+      "tag": "Data Protection",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc30",
+      "front": "O `dotnet user-secrets` cifra o valor?",
+      "back": "Não. Ele só guarda fora da pasta do projeto, para não ir ao Git. Serve no seu computador, e não em produção.",
+      "tag": "Segredos",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc31",
+      "front": "Como trocar uma chave sem parar o site?",
+      "back": "Aceite as duas por um tempo. A nova assina ou cifra, e a antiga só confere ou abre. Depois, tire a antiga.",
+      "tag": "Segredos",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc32",
+      "front": "Um segredo foi para o Git. Qual é a ordem?",
+      "back": "Trocar e cancelar, ver o que foi feito com ele, limpar o histórico se valer a pena, e impedir o próximo.",
+      "tag": "Segredos",
+      "week": 4
+    },
+    {
+      "id": "seguranca-m2-fc33",
+      "front": "O que há de confiável no cabeçalho `X-Forwarded-For`?",
+      "back": "Só o fim da lista, que o **seu** proxy escreveu. O começo pode ter sido inventado por quem chamou.",
+      "tag": "Proxy",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc34",
+      "front": "Por que não esvaziar a lista de proxies conhecidos?",
+      "back": "A API passa a aceitar o cabeçalho de qualquer um. Quem quiser escapar do limite inventa um IP por tentativa.",
+      "tag": "Proxy",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc35",
+      "front": "Qual o tamanho máximo de corpo que o Kestrel aceita por padrão?",
+      "back": "30.000.000 bytes, cerca de 28,6 MB. Acima disso, responde 413. Baixe o geral e aumente só na rota de arquivo.",
+      "tag": "Teto",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc36",
+      "front": "`GET /produtos?porPagina=1000000`: como responder?",
+      "back": "Com um teto: `Math.Clamp(porPagina, 1, 100)`. E o corte vai no banco, com `Take`, e não na memória.",
+      "tag": "Teto",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc37",
+      "front": "Como uma quebra de linha engana o log, e o que evita isso?",
+      "back": "Um login com quebra de linha cria uma linha falsa. Registre com campos e saia em JSON, onde a quebra vira `\\n`.",
+      "tag": "Registro",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc38",
+      "front": "Qual a primeira pergunta antes de guardar um dado pessoal?",
+      "back": "\"Preciso disto?\" O que não foi guardado não vaza. A segunda é: por quanto tempo?",
+      "tag": "LGPD",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc39",
+      "front": "Um vazamento pode causar dano relevante às pessoas. Quem avisar, e em quanto tempo?",
+      "back": "A ANPD **e** as pessoas atingidas, em 3 dias úteis (Resolução CD/ANPD nº 15/2024, conferida em 12/2026).",
+      "tag": "LGPD",
+      "week": 5
+    },
+    {
+      "id": "seguranca-m2-fc40",
+      "front": "Quais são os cinco passos quando vaza?",
+      "back": "Cortar o acesso, guardar as provas, medir o que saiu, avisar, e consertar contando o que houve.",
+      "tag": "Resposta",
+      "week": 5
+    }
+  ]
+}

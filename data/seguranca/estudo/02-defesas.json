@@ -1,0 +1,337 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: pensar como quem ataca",
+      "detail": "Ache a porta que o time esqueceu antes de outra pessoa"
+    },
+    {
+      "title": "Semana 2: entrada perigosa",
+      "detail": "Impeça que um texto de fora vire instrução"
+    },
+    {
+      "title": "Semana 3: o navegador",
+      "detail": "Proteja quem abre a sua página"
+    },
+    {
+      "title": "Semana 4: segredos e criptografia",
+      "detail": "Guarde, troque e conserte um segredo que vazou"
+    },
+    {
+      "title": "Semana 5: abuso, registro e resposta",
+      "detail": "Ponha teto em tudo e saiba contar o que houve"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "shield",
+      "title": "Pensar como quem ataca",
+      "text": "**O time testou a versão nova por semanas. Os clientes vazaram pela versão antiga, que ninguém lembrava.** Para procurar: fronteira de confiança, STRIDE, OWASP API Top 10 e menor privilégio. Diga que rota sua ninguém vigia.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "A porta que ninguém olhou",
+          "text": "A versão 2 tem login e testes. A versão 1 continua no ar, sem nenhum dos dois."
+        },
+        {
+          "title": "De que lado da linha",
+          "text": "A tela, o arquivo e a transportadora estão do lado de fora. Tudo o que cruza a linha é conferido."
+        },
+        {
+          "title": "Quanto a falha alcança",
+          "text": "Com o usuário dono, a falha apaga tudo. Com um usuário limitado, ela para onde a permissão termina."
+        }
+      ]
+    },
+    {
+      "icon": "triangle-alert",
+      "title": "O texto que virou instrução",
+      "text": "**A busca por \"garrafa d'água\" dava erro 500. Parecia defeito de tela, e era uma porta aberta.** Para procurar: `FromSql`, `Path.GetFullPath`, upload e SSRF. Diga onde um texto de fora vira comando no seu sistema.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Colado ou separado",
+          "text": "Colado, o texto da pessoa muda o comando. Separado, ele é só um valor."
+        },
+        {
+          "title": "A pasta que começa igual",
+          "text": "Sem a barra no fim, `manuais-internos` passa por `manuais`. Com a barra, não passa."
+        },
+        {
+          "title": "A etiqueta e o conteúdo",
+          "text": "Quem envia escreve a etiqueta. Os primeiros bytes mostram o que o arquivo é."
+        }
+      ]
+    },
+    {
+      "icon": "monitor",
+      "title": "O que o navegador faz por você",
+      "text": "**Um cliente escreveu uma avaliação. No dia seguinte, ela criou um usuário com a sessão da gerente.** Para procurar: XSS, `textContent`, CSP, CORS e HSTS. Diga por que a API achou que estava tudo certo.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Texto ou marca",
+          "text": "O `innerHTML` lê o texto como página, e ele pode rodar. O `textContent` só mostra."
+        },
+        {
+          "title": "O que o CORS não segura",
+          "text": "O outro site chama, a API grava, e só a leitura da resposta é barrada."
+        },
+        {
+          "title": "A moldura invisível",
+          "text": "A pessoa vê o brinde e clica na loja, que está por cima, transparente. O `frame-ancestors` proíbe a moldura."
+        }
+      ]
+    },
+    {
+      "icon": "lock",
+      "title": "Segredos que vazam e se trocam",
+      "text": "**A chave foi para o Git, e alguém a apagou no commit seguinte. Uma semana depois, chegou a conta.** Para procurar: hash e cifra, Data Protection, `user-secrets` e giro de chave. Diga em quanto tempo você troca uma chave.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Três ferramentas",
+          "text": "O hash diz se mudou. A cifra esconde e devolve. A assinatura prova quem escreveu."
+        },
+        {
+          "title": "O chaveiro que foi junto",
+          "text": "Dentro do contêiner, as chaves somem com ele. Em um volume, a versão nova encontra as mesmas."
+        },
+        {
+          "title": "Apagar não troca",
+          "text": "O commit novo tira a chave da pasta. O histórico guarda, e só trocar resolve."
+        }
+      ]
+    },
+    {
+      "icon": "bell",
+      "title": "Teto, registro e resposta",
+      "text": "**Um proxy entrou na frente da API. A 11ª pessoa a fazer login foi recusada, e todas depois dela.** Para procurar: `ForwardedHeaders`, 413, auditoria e LGPD. Diga o que o seu log contaria sobre ontem.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Todos com o mesmo IP",
+          "text": "Sem configurar, a API só vê o IP do proxy. Configurada, ela vê o de cada cliente."
+        },
+        {
+          "title": "Quem escreveu o endereço",
+          "text": "O começo da lista pode ser inventado. O fim foi escrito pelo seu proxy."
+        },
+        {
+          "title": "As primeiras horas",
+          "text": "Corte o acesso, guarde as provas, meça o que saiu e avise. Nesta ordem."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "seguranca-m2-q01": [],
+    "seguranca-m2-q02": [],
+    "seguranca-m2-q03": [],
+    "seguranca-m2-q04": [],
+    "seguranca-m2-q05": [],
+    "seguranca-m2-q06": [],
+    "seguranca-m2-q07": [],
+    "seguranca-m2-q08": [],
+    "seguranca-m2-q09": [],
+    "seguranca-m2-q10": [],
+    "seguranca-m2-q11": [],
+    "seguranca-m2-q12": [],
+    "seguranca-m2-q13": [],
+    "seguranca-m2-q14": [],
+    "seguranca-m2-q15": [],
+    "seguranca-m2-q16": [],
+    "seguranca-m2-q17": [],
+    "seguranca-m2-q18": [],
+    "seguranca-m2-q19": [],
+    "seguranca-m2-q20": [],
+    "seguranca-m2-q21": [],
+    "seguranca-m2-q22": [],
+    "seguranca-m2-q23": [],
+    "seguranca-m2-q24": [],
+    "seguranca-m2-q25": [],
+    "seguranca-m2-q26": [],
+    "seguranca-m2-q27": [],
+    "seguranca-m2-q28": [],
+    "seguranca-m2-q29": [],
+    "seguranca-m2-q30": [],
+    "seguranca-m2-q31": [],
+    "seguranca-m2-fc01": [],
+    "seguranca-m2-fc02": [],
+    "seguranca-m2-fc03": [],
+    "seguranca-m2-fc04": [],
+    "seguranca-m2-fc05": [],
+    "seguranca-m2-fc06": [],
+    "seguranca-m2-fc07": [],
+    "seguranca-m2-fc08": [],
+    "seguranca-m2-fc09": [],
+    "seguranca-m2-fc10": [],
+    "seguranca-m2-fc11": [],
+    "seguranca-m2-fc12": [],
+    "seguranca-m2-fc13": [],
+    "seguranca-m2-fc14": [],
+    "seguranca-m2-fc15": [],
+    "seguranca-m2-fc16": [],
+    "seguranca-m2-fc17": [],
+    "seguranca-m2-fc18": [],
+    "seguranca-m2-fc19": [],
+    "seguranca-m2-fc20": [],
+    "seguranca-m2-fc21": [],
+    "seguranca-m2-fc22": [],
+    "seguranca-m2-fc23": [],
+    "seguranca-m2-fc24": [],
+    "seguranca-m2-fc25": [],
+    "seguranca-m2-fc26": [],
+    "seguranca-m2-fc27": [],
+    "seguranca-m2-fc28": [],
+    "seguranca-m2-fc29": [],
+    "seguranca-m2-fc30": [],
+    "seguranca-m2-fc31": [],
+    "seguranca-m2-fc32": [],
+    "seguranca-m2-fc33": [],
+    "seguranca-m2-fc34": [],
+    "seguranca-m2-fc35": [],
+    "seguranca-m2-fc36": [],
+    "seguranca-m2-fc37": [],
+    "seguranca-m2-fc38": [],
+    "seguranca-m2-fc39": [],
+    "seguranca-m2-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "Modelagem de Ameaças: exemplo prático",
+        "by": "Codefólio",
+        "youtube": "m61eXniGjGY",
+        "length": "15:58",
+        "why": "De agosto de 2026, em português. O título promete um exemplo prático: compare com o desenho que você fez.",
+        "week": 1
+      },
+      {
+        "title": "SQL Injection, do ataque à prevenção",
+        "by": "Codigo Fonte TV",
+        "youtube": "jN8QGOxdhvM",
+        "length": "16:27",
+        "why": "De 2021, em português. Mostra as formas mais comuns do ataque e como se proteger delas.",
+        "week": 2
+      },
+      {
+        "title": "XSS: como funciona e como prevenir",
+        "by": "Codigo Fonte TV",
+        "youtube": "2LYPyUk-L0k",
+        "length": "9:27",
+        "why": "De 2022, em português. Explica como o ataque funciona e o que fazer na aplicação.",
+        "week": 3
+      },
+      {
+        "title": "Segredo vazado no Git: apagar não resolve",
+        "by": "Pedro Pereira",
+        "youtube": "3bUJVfRfpTE",
+        "length": "16:12",
+        "why": "De dezembro de 2026. Em 8:38 ele começa a resposta: revogar, investigar, limpar o histórico e prevenir.",
+        "week": 4,
+        "at": "8:38"
+      },
+      {
+        "title": "O que é um Rate Limiter?",
+        "by": "Augusto Galego",
+        "youtube": "H8gOOqC1WDQ",
+        "length": "6:09",
+        "why": "De 2023, curto e em português. Fala do limite de requisições em geral, sem depender de linguagem.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Ameaças e o modelo STRIDE",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/azure/security/develop/threat-modeling-tool-threats",
+        "why": "As seis letras, uma por uma. Leia com uma rota sua na cabeça.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "OWASP API Security Top 10, 2023",
+        "by": "OWASP, em inglês",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+        "why": "A lista oficial. Cada item abre uma página com exemplos e como prevenir.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Consultas SQL no EF Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/querying/sql-queries",
+        "why": "Leia a parte de parâmetros e a de SQL dinâmico, que trata do nome de coluna.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Carregar arquivos no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0",
+        "why": "Comece pelas considerações de segurança. Procure a conferência da assinatura do arquivo.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Content Security Policy",
+        "by": "MDN, em português",
+        "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/CSP",
+        "why": "O que é a política e como escrever a sua, com exemplos.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "CORS no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/cors?view=aspnetcore-10.0",
+        "why": "Logo no começo ela diz que o CORS não é um recurso de segurança. Leia também sobre credenciais.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Configurar o Data Protection",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-10.0",
+        "why": "Procure a parte sobre contêineres e a que explica como proteger as chaves guardadas.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Remover dados confidenciais de um repositório",
+        "by": "GitHub Docs, em português",
+        "url": "https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+        "why": "O que a limpeza do histórico alcança, e o que ela não alcança.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Servidores proxy e balanceadores de carga",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0",
+        "why": "Como dizer à API quais proxies são seus. Leia as opções do `ForwardedHeaders`.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Comunicação de incidente de segurança",
+        "by": "ANPD",
+        "url": "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis",
+        "why": "Quem precisa ser avisado, em que prazo e com quais informações.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}
