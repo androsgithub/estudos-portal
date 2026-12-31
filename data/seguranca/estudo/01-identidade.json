@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "Um palpite barato ou caro",
-          "text": "No SHA-256, um núcleo testa milhões de senhas por segundo. No PBKDF2 com 600 mil voltas, umas treze."
+          "text": "No SHA-256, um núcleo testa milhões de senhas por segundo. No PBKDF2 com 600 mil voltas, umas treze.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Diagnostics;\nusing System.Security.Cryptography;\nusing System.Text;\n\nvar senha = Encoding.UTF8.GetBytes(\"caneta2026\");\nvar sal = RandomNumberGenerator.GetBytes(16);\n\nvar rapido = PorSegundo(() => SHA256.HashData(senha));\n\nvar lento = PorSegundo(() => Rfc2898DeriveBytes.Pbkdf2(\n    senha, sal, 600_000, HashAlgorithmName.SHA256, 32));\n\nConsole.WriteLine($\"SHA-256: {Faixa(rapido)} por segundo\");\nConsole.WriteLine($\"PBKDF2:  {Faixa(lento)} por segundo\");\n\n// Quantos palpites um núcleo faz em um segundo?\nstatic long PorSegundo(Action palpite)\n{\n    var relogio = Stopwatch.StartNew();\n    long feitos = 0;\n    while (relogio.ElapsedMilliseconds < 1000)\n    {\n        palpite();\n        feitos++;\n    }\n    return feitos;\n}\n\n// O número exato muda com a máquina. A faixa, não.\nstatic string Faixa(long n) =>\n    n > 1_000_000 ? \"mais de 1 milhão\"\n    : n < 100 ? \"menos de 100\"\n    : $\"{n}\";",
+            "out": "SHA-256: mais de 1 milhão por segundo\nPBKDF2:  menos de 100 por segundo"
+          }
         },
         {
           "title": "O relógio conta o segredo",
-          "text": "A mensagem é a mesma. Mas a conta que não existe responde na hora, e a que existe demora."
+          "text": "A mensagem é a mesma. Mas a conta que não existe responde na hora, e a que existe demora.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Diagnostics;\nusing System.Security.Cryptography;\n\nvar sal = RandomNumberGenerator.GetBytes(16);\nvar hashDaAna = Hash(\"caneta azul\");   // a única conta\nvar hashDeMentira = Hash(\"ninguém usa esta\");\n\nConsole.WriteLine(\"sai mais cedo:\");\nMedir((email, senha) =>\n    email == \"ana@\" && Bate(senha, hashDaAna));\n\nConsole.WriteLine(\"faz a conta sempre:\");\nMedir((email, senha) => email == \"ana@\"\n    ? Bate(senha, hashDaAna)\n    : Bate(senha, hashDeMentira) && false);\n\nbyte[] Hash(string senha) => Rfc2898DeriveBytes.Pbkdf2(\n    senha, sal, 600_000, HashAlgorithmName.SHA256, 32);\nbool Bate(string senha, byte[] certo) =>\n    CryptographicOperations.FixedTimeEquals(\n        Hash(senha), certo);\n\nvoid Medir(Func<string, string, bool> entrar)\n{\n    foreach (var email in new[] { \"ana@\", \"zeca@\" })\n    {\n        var relogio = Stopwatch.StartNew();\n        var ok = entrar(email, \"chute\");\n        var ms = relogio.ElapsedMilliseconds;\n        var msg = ok ? \"entrou\" : \"e-mail ou senha errados\";\n        var tempo = ms < 20 ? \"na hora\" : \"demorou\";\n        Console.WriteLine($\"  {email,-5} {msg}, {tempo}\");\n    }\n}",
+            "out": "sai mais cedo:\n  ana@  e-mail ou senha errados, demorou\n  zeca@ e-mail ou senha errados, na hora\nfaz a conta sempre:\n  ana@  e-mail ou senha errados, demorou\n  zeca@ e-mail ou senha errados, demorou"
+          }
         },
         {
           "title": "O bloqueio contra o dono",
-          "text": "Travar a conta inteira deixa um estranho trancar você para fora. Travar conta mais IP tranca só ele."
+          "text": "Travar a conta inteira deixa um estranho trancar você para fora. Travar conta mais IP tranca só ele.",
+          "code": {
+            "lang": "csharp",
+            "text": "Console.WriteLine(\"Trava a conta\");\nAtacar(new Porta((conta, ip) => conta));\n\nConsole.WriteLine(\"Trava conta + IP\");\nAtacar(new Porta((conta, ip) => conta + ip));\n\nstatic void Atacar(Porta porta)\n{\n    const string longe = \"203.0.113.9\";\n    const string casa = \"198.51.100.7\";\n    for (var i = 1; i <= 5; i++)\n        porta.Entrar(\"ana@\", \"chute\", longe);\n\n    var estranho = porta.Entrar(\"ana@\", \"chute\", longe);\n    var dona = porta.Entrar(\"ana@\", \"caneta azul\", casa);\n    Console.WriteLine($\"  estranho: {estranho}\");\n    Console.WriteLine($\"  dona:     {dona}\");\n}\n\n// A função diz por qual chave contar os erros.\nclass Porta(Func<string, string, string> chave)\n{\n    readonly Dictionary<string, int> _erros = [];\n    public string Entrar(\n        string conta, string senha, string ip)\n    {\n        var k = chave(conta, ip);\n        var erros = _erros.GetValueOrDefault(k);\n        if (erros == 5) return \"espere\";\n        if (senha == \"caneta azul\") return \"entrou\";\n        _erros[k] = erros + 1;\n        return \"senha errada\";\n    }\n}",
+            "out": "Trava a conta\n  estranho: espere\n  dona:     espere\nTrava conta + IP\n  estranho: espere\n  dona:     entrou"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "O token usado que voltou",
-          "text": "Cada token vale uma vez. Se um já trocado aparece de novo, há duas pessoas com ele. A família toda cai."
+          "text": "Cada token vale uma vez. Se um já trocado aparece de novo, há duas pessoas com ele. A família toda cai.",
+          "code": {
+            "lang": "csharp",
+            "text": "var r1 = new Token(new Familia());   // o gerente fez login\nvar copia = r1;                      // o cookie foi copiado\n\nvar r2 = r1.Trocar();\nMostrar(\"gerente com R1\", r2);\nMostrar(\"cópia com R1\", copia.Trocar());\nMostrar(\"gerente com R2\", r2!.Trocar());\n\nvoid Mostrar(string quem, Token? novo)\n{\n    var fim = novo is null ? \"recusado\" : \"ganhou outro\";\n    Console.WriteLine($\"{quem}: {fim}\");\n}\n\n// Todos os tokens nascidos do mesmo login.\nclass Familia { public bool Revogada; }\n\nclass Token(Familia familia)\n{\n    bool _usado;\n\n    public Token? Trocar()\n    {\n        // Voltou depois de usado: há duas pessoas com ele.\n        if (_usado) familia.Revogada = true;\n        if (familia.Revogada) return null;\n\n        _usado = true;\n        return new Token(familia);\n    }\n}",
+            "out": "gerente com R1: ganhou outro\ncópia com R1: recusado\ngerente com R2: recusado"
+          }
         },
         {
           "title": "Duas abas pedem juntas",
-          "text": "Quem lê e depois grava deixa as duas passarem. Marcar em um comando só escolhe uma."
+          "text": "Quem lê e depois grava deixa as duas passarem. Marcar em um comando só escolhe uma.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Banco (apoio): SQLite na memória, com o token R1 livre.\nawait DuasAbas(\"lê, depois grava\", LerDepoisGravar);\nawait DuasAbas(\"um comando só\", UmComandoSo);\n\nasync Task<bool> LerDepoisGravar(Banco banco)\n{\n    var livre = banco.Ler(\n        \"select usado = 0 from token where id = 'R1'\");\n    await Task.Delay(50);   // a outra aba lê agora\n    if (!livre) return false;\n    banco.Executar(\n        \"update token set usado = 1 where id = 'R1'\");\n    return true;\n}\n\nasync Task<bool> UmComandoSo(Banco banco)\n{\n    await Task.Delay(50);\n    var linhas = banco.Executar(\"\"\"\n        update token set usado = 1\n        where id = 'R1' and usado = 0\n        \"\"\");\n    return linhas == 1;   // 0: a outra aba já marcou\n}\n\nasync Task DuasAbas(\n    string nome, Func<Banco, Task<bool>> aba)\n{\n    var banco = new Banco();\n    var ganhou = await Task.WhenAll(aba(banco), aba(banco));\n    var total = ganhou.Count(g => g);\n    Console.WriteLine($\"{nome}: {total} de 2 ganharam\");\n}",
+            "out": "lê, depois grava: 2 de 2 ganharam\num comando só: 1 de 2 ganharam"
+          }
         },
         {
           "title": "Sair daqui ou sair de todos",
-          "text": "Apagar o cookie limpa um aparelho. A cópia para de valer quando o banco marca a sessão como revogada."
+          "text": "Apagar o cookie limpa um aparelho. A cópia para de valer quando o banco marca a sessão como revogada.",
+          "code": {
+            "lang": "csharp",
+            "text": "var banco = new List<Sessao> { new(\"S1\"), new(\"S2\") };\n\nvar notebook = new Aparelho(\"notebook\", \"S1\");\nvar celular = new Aparelho(\"celular\", \"S2\");\nvar copia = new Aparelho(\"cópia\", \"S1\");   // o mesmo S1\n\nConsole.WriteLine(\"Só apaga o cookie do notebook:\");\nnotebook.Cookie = null;\nAbrir(notebook);\nAbrir(copia);\n\nConsole.WriteLine(\"Revoga no banco:\");\nforeach (var sessao in banco) sessao.Revogada = true;\nAbrir(celular);\nAbrir(copia);\n\nvoid Abrir(Aparelho a)\n{\n    var sessao = banco.Find(s => s.Codigo == a.Cookie);\n    var vale = sessao is not null && !sessao.Revogada;\n    var fim = vale ? \"entra\" : \"não entra\";\n    Console.WriteLine($\"  {a.Nome}: {fim}\");\n}\n\nrecord Sessao(string Codigo)\n{\n    public bool Revogada { get; set; }\n}\n\nclass Aparelho(string nome, string cookie)\n{\n    public string Nome => nome;\n    public string? Cookie = cookie;\n}",
+            "out": "Só apaga o cookie do notebook:\n  notebook: não entra\n  cópia: entra\nRevoga no banco:\n  celular: não entra\n  cópia: não entra"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "A mesma conta nos dois lados",
-          "text": "Celular e servidor têm o mesmo segredo e o mesmo relógio. Fazem a mesma conta, sem conversar."
+          "text": "Celular e servidor têm o mesmo segredo e o mesmo relógio. Fazem a mesma conta, sem conversar.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Buffers.Binary;\nusing System.Security.Cryptography;\nusing System.Text;\n\n// Combinado uma vez só, pelo QR code.\nvar segredo = Encoding.ASCII.GetBytes(\n    \"segredo-da-bia-2917926\");\nvar agora = DateTimeOffset.Parse(\n    \"2026-12-31T10:00:30-03:00\");\n\nvar noCelular = Codigo(segredo, agora);\nvar noServidor = Codigo(segredo, agora);\n\nConsole.WriteLine($\"celular:  {noCelular:000 000}\");\nConsole.WriteLine($\"servidor: {noServidor:000 000}\");\nConsole.WriteLine($\"entra? {noCelular == noServidor}\");\n\nvar depois = Codigo(segredo, agora.AddSeconds(30));\nConsole.WriteLine($\"30 s depois: {depois:000 000}\");\n\n// O TOTP, da RFC 6238.\nstatic int Codigo(byte[] segredo, DateTimeOffset hora)\n{\n    var passo = hora.ToUnixTimeSeconds() / 30;\n    var contador = new byte[8];\n    BinaryPrimitives.WriteInt64BigEndian(contador, passo);\n\n    var hash = HMACSHA1.HashData(segredo, contador);\n    var inicio = hash[^1] & 0x0F;   // onde cortar\n    var numero = BinaryPrimitives.ReadInt32BigEndian(\n        hash.AsSpan(inicio, 4)) & 0x7FFFFFFF;\n    return numero % 1_000_000;\n}",
+            "out": "celular:  492 039\nservidor: 492 039\nentra? True\n30 s depois: 508 863"
+          }
         },
         {
           "title": "O link que alguém abriu antes",
-          "text": "Um filtro de e-mail abre o link para examinar. Se só abrir já gasta, a pessoa chega e não consegue."
+          "text": "Um filtro de e-mail abre o link para examinar. Se só abrir já gasta, a pessoa chega e não consegue.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Em um projeto web (dotnet new web).\nvar gastos = new HashSet<string>();\nvar app = WebApplication.CreateBuilder().Build();\n\n// Errado: abrir o link já gasta.\napp.MapGet(\"/errado/{id}\", (string id) => Gastar(id));\n\n// Certo: abrir só mostra a tela. Salvar é que gasta.\napp.MapGet(\"/certo/{id}\", (string id) =>\n    gastos.Contains(id) ? \"não vale mais\" : \"vê a tela\");\napp.MapPost(\"/certo/{id}\", (string id) => Gastar(id));\nawait app.StartAsync();\n\nvar http = new HttpClient();\nhttp.BaseAddress = new Uri(app.Urls.First());\n\nConsole.WriteLine(\"Abrir gasta\");\nawait Mostrar(\"filtro abre\", http.GetAsync(\"/errado/7\"));\nawait Mostrar(\"pessoa abre\", http.GetAsync(\"/errado/7\"));\nConsole.WriteLine(\"Salvar gasta\");\nawait Mostrar(\"filtro abre\", http.GetAsync(\"/certo/8\"));\nawait Mostrar(\"pessoa abre\", http.GetAsync(\"/certo/8\"));\nawait Mostrar(\"e salva\", http.PostAsync(\"/certo/8\", null));\nawait Mostrar(\"abre depois\", http.GetAsync(\"/certo/8\"));\n\nstring Gastar(string id) =>\n    gastos.Add(id) ? \"gastou o link\" : \"não vale mais\";\n\nasync Task Mostrar(string o, Task<HttpResponseMessage> ida)\n{\n    var volta = await ida;\n    var texto = await volta.Content.ReadAsStringAsync();\n    Console.WriteLine($\"  {o}: {texto}\");\n}",
+            "out": "Abrir gasta\n  filtro abre: gastou o link\n  pessoa abre: não vale mais\nSalvar gasta\n  filtro abre: vê a tela\n  pessoa abre: vê a tela\n  e salva: gastou o link\n  abre depois: não vale mais"
+          }
         },
         {
           "title": "O site falso",
-          "text": "A pessoa digita a senha e o código em qualquer página. A passkey só funciona no endereço certo."
+          "text": "A pessoa digita a senha e o código em qualquer página. A passkey só funciona no endereço certo.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\n\n// Senha e código: a pessoa digita na página falsa,\n// e o golpista usa os dois na loja de verdade.\nvar digitado = (Senha: \"caneta azul\", Codigo: \"492 039\");\nConsole.WriteLine($\"golpista na loja: {Entrar(digitado)}\");\n\n// Passkey: o aparelho guarda uma chave por endereço.\nvar aparelho = new Dictionary<string, ECDsa>\n{\n    [\"loja.exemplo\"] = ECDsa.Create(),\n};\nUsarPasskey(\"l0ja.exemplo\");   // zero no lugar do \"o\"\nUsarPasskey(\"loja.exemplo\");\n\nstatic string Entrar((string Senha, string Codigo) d) =>\n    d is (\"caneta azul\", \"492 039\") ? \"entrou\" : \"recusado\";\n\nvoid UsarPasskey(string endereco)\n{\n    Console.Write($\"passkey em {endereco}: \");\n    if (!aparelho.TryGetValue(endereco, out var chave))\n    {\n        Console.WriteLine(\"nenhuma chave aparece\");\n        return;\n    }\n    // A loja sorteia, a chave assina, a loja confere.\n    var desafio = RandomNumberGenerator.GetBytes(32);\n    var sha = HashAlgorithmName.SHA256;\n    var assinatura = chave.SignData(desafio, sha);\n    var ok = chave.VerifyData(desafio, assinatura, sha);\n    Console.WriteLine(ok ? \"entrou\" : \"recusado\");\n}",
+            "out": "golpista na loja: entrou\npasskey em l0ja.exemplo: nenhuma chave aparece\npasskey em loja.exemplo: entrou"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Três perguntas, não uma",
-          "text": "Este objeto é seu? Esta função é sua? Este campo é seu? Acertar uma não responde às outras."
+          "text": "Este objeto é seu? Esta função é sua? Este campo é seu? Acertar uma não responde às outras.",
+          "code": {
+            "lang": "csharp",
+            "text": "var bia = new Pessoa(\"Bia\", Papel: \"Cliente\");\n\nConsole.WriteLine(\"O objeto: este pedido é seu?\");\nMostrar(\"ver o 1042\", bia.PodeVer(new(1042, \"Bia\")));\nMostrar(\"ver o 1043\", bia.PodeVer(new(1043, \"Davi\")));\n\nConsole.WriteLine(\"A função: esta tarefa é sua?\");\nMostrar(\"comprar\", bia.PodeUsar(\"comprar\"));\nMostrar(\"importar\", bia.PodeUsar(\"importar\"));\n\nConsole.WriteLine(\"O campo: este dado é seu?\");\nMostrar(\"mudar o nome\", bia.PodeMudar(\"nome\"));\nMostrar(\"mudar o papel\", bia.PodeMudar(\"papel\"));\n\nvoid Mostrar(string o, bool pode) =>\n    Console.WriteLine($\"  {o}: {(pode ? \"sim\" : \"não\")}\");\n\nrecord Pedido(int Numero, string Dono);\n\nrecord Pessoa(string Nome, string Papel)\n{\n    public bool PodeVer(Pedido p) => p.Dono == Nome;\n\n    public bool PodeUsar(string funcao) => funcao switch\n    {\n        \"comprar\" => true,\n        \"importar\" => Papel == \"Gerente\",\n        _ => false,   // o que ninguém listou é negado\n    };\n\n    public bool PodeMudar(string campo) => campo is \"nome\";\n}",
+            "out": "O objeto: este pedido é seu?\n  ver o 1042: sim\n  ver o 1043: não\nA função: esta tarefa é sua?\n  comprar: sim\n  importar: não\nO campo: este dado é seu?\n  mudar o nome: sim\n  mudar o papel: não"
+          }
         },
         {
           "title": "O campo que veio a mais",
-          "text": "Quem recebe a entidade inteira grava até o papel. Quem recebe só o nome não tem como."
+          "text": "Quem recebe a entidade inteira grava até o papel. Quem recebe só o nome não tem como.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Em um projeto web (dotnet new web).\nvar bia = new Usuario(\"Bia\", \"Cliente\");\nvar app = WebApplication.CreateBuilder().Build();\n\n// Errado: recebe a entidade inteira, com o papel.\napp.MapPut(\"/errado\", (Usuario veio) => bia = veio);\n\n// Certo: só o nome tem como chegar.\napp.MapPut(\"/certo\", (MudarNome veio) =>\n    bia = bia with { Nome = veio.Nome });\n\nawait app.StartAsync();\nvar http = new HttpClient();\nhttp.BaseAddress = new Uri(app.Urls.First());\n\n// A Bia manda um campo a mais.\nvar corpo = new { nome = \"Bia Lima\", papel = \"Dono\" };\n\nforeach (var rota in new[] { \"/errado\", \"/certo\" })\n{\n    bia = new Usuario(\"Bia\", \"Cliente\");\n    await http.PutAsJsonAsync(rota, corpo);\n    Console.WriteLine($\"{rota}: {bia.Nome}, {bia.Papel}\");\n}\n\nrecord Usuario(string Nome, string Papel);\nrecord MudarNome(string Nome);",
+            "out": "/errado: Bia Lima, Dono\n/certo: Bia Lima, Cliente"
+          }
         },
         {
           "title": "Quem estava no teclado",
-          "text": "O suporte age em nome da cliente. A auditoria guarda os dois nomes, e não só o dela."
+          "text": "O suporte age em nome da cliente. A auditoria guarda os dois nomes, e não só o dela.",
+          "code": {
+            "lang": "csharp",
+            "text": "var auditoria = new List<string>();\n\n// O Carlos, do suporte, abriu a conta da Bia.\nvar sessao = new Sessao(Conta: \"Bia\", Agente: \"Carlos\");\nCancelar(1042, sessao);\n\n// Outro dia, a própria Bia cancelou.\nCancelar(1050, new Sessao(Conta: \"Bia\"));\n\nforeach (var linha in auditoria)\n    Console.WriteLine(linha);\n\nvoid Cancelar(int pedido, Sessao s)\n{\n    // Errado: só o dono da conta. A Bia leva a culpa.\n    auditoria.Add($\"um nome: {s.Conta} cancelou {pedido}\");\n\n    // Certo: quem estava no teclado, e por quem.\n    var quem = s.Agente is null\n        ? s.Conta\n        : $\"{s.Agente}, pela {s.Conta},\";\n    auditoria.Add($\"os dois: {quem} cancelou {pedido}\");\n}\n\nrecord Sessao(string Conta, string? Agente = null);",
+            "out": "um nome: Bia cancelou 1042\nos dois: Carlos, pela Bia, cancelou 1042\num nome: Bia cancelou 1050\nos dois: Bia cancelou 1050"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "A assinatura no aviso",
-          "text": "A transportadora e a loja têm o mesmo segredo. Quem não tem não consegue assinar, e um corpo mudado não bate."
+          "text": "A transportadora e a loja têm o mesmo segredo. Quem não tem não consegue assinar, e um corpo mudado não bate.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\nusing System.Text;\n\n// Só a transportadora e a loja conhecem este segredo.\nvar segredo = RandomNumberGenerator.GetBytes(32);\n\nvar corpo = \"pedido 1042 entregue\";\nvar assinatura = Assinar(segredo, corpo);\nMostrar(\"transportadora\", corpo, assinatura);\n\n// Um cliente não tem o segredo, e assina com outro.\nvar outro = RandomNumberGenerator.GetBytes(32);\nMostrar(\"um cliente\", corpo, Assinar(outro, corpo));\n\n// Copiou a assinatura boa e trocou o pedido.\nMostrar(\"corpo mudado\", \"pedido 1043 entregue\", assinatura);\n\n// A loja refaz a conta e compara.\nvoid Mostrar(string quem, string corpo, byte[] veio)\n{\n    var esperada = Assinar(segredo, corpo);\n    var bate = CryptographicOperations.FixedTimeEquals(\n        esperada, veio);\n    var fim = bate ? \"aceito\" : \"recuso\";\n    Console.WriteLine($\"{quem}: {fim}\");\n}\n\nstatic byte[] Assinar(byte[] chave, string corpo) =>\n    HMACSHA256.HashData(\n        chave, Encoding.UTF8.GetBytes(corpo));",
+            "out": "transportadora: aceito\num cliente: recuso\ncorpo mudado: recuso"
+          }
         },
         {
           "title": "Duas chaves por um tempo",
-          "text": "Aceite a antiga e a nova. Quem manda troca. Quando a antiga parar de ser usada, retire."
+          "text": "Aceite a antiga e a nova. Quem manda troca. Quando a antiga parar de ser usada, retire.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\nusing System.Text;\n\nvar antiga = RandomNumberGenerator.GetBytes(32);\nvar nova = RandomNumberGenerator.GetBytes(32);\n\nEtapa(\"antes\", [antiga]);\nEtapa(\"por um tempo\", [antiga, nova]);\nEtapa(\"depois\", [nova]);\n\n// Em cada etapa, chega um aviso de cada chave.\nvoid Etapa(string nome, byte[][] aceitas)\n{\n    var a = Conferir(aceitas, Assinar(antiga));\n    var n = Conferir(aceitas, Assinar(nova));\n    Console.WriteLine($\"{nome}: antiga {a}, nova {n}\");\n}\n\n// Basta bater com uma das chaves aceitas.\nstatic string Conferir(byte[][] aceitas, byte[] veio)\n{\n    foreach (var chave in aceitas)\n        if (CryptographicOperations.FixedTimeEquals(\n            Assinar(chave), veio)) return \"sim\";\n    return \"não\";\n}\n\nstatic byte[] Assinar(byte[] chave) => HMACSHA256.HashData(\n    chave, Encoding.UTF8.GetBytes(\"pedido 1042 entregue\"));",
+            "out": "antes: antiga sim, nova não\npor um tempo: antiga sim, nova sim\ndepois: antiga não, nova sim"
+          }
         },
         {
           "title": "O código sozinho não serve",
-          "text": "O código passa pelo navegador e pode ser visto. O verificador nunca passa por lá, e sem ele não há token."
+          "text": "O código passa pelo navegador e pode ser visto. O verificador nunca passa por lá, e sem ele não há token.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\n\nvar login = new ServicoDeLogin();\n\n// O app sorteia o verificador e manda só o hash dele.\nvar verificador = RandomNumberGenerator.GetBytes(32);\nvar desafio = SHA256.HashData(verificador);\nvar codigo = login.Autorizar(desafio);\n\n// O ladrão viu o código, e inventa o verificador.\nvar inventado = RandomNumberGenerator.GetBytes(32);\nvar ladrao = login.Trocar(codigo, inventado);\nvar app = login.Trocar(codigo, verificador);\nConsole.WriteLine($\"ladrão: {ladrao}\");\nConsole.WriteLine($\"app: {app}\");\n\nclass ServicoDeLogin\n{\n    readonly Dictionary<string, byte[]> _desafios = [];\n\n    public string Autorizar(byte[] desafio)\n    {\n        var codigo = Guid.NewGuid().ToString();\n        _desafios[codigo] = desafio;\n        return codigo;\n    }\n\n    public string Trocar(string codigo, byte[] verificador)\n    {\n        var hash = SHA256.HashData(verificador);\n        var bate = hash.SequenceEqual(_desafios[codigo]);\n        return bate ? \"recebe o token\" : \"recusado\";\n    }\n}",
+            "out": "ladrão: recusado\napp: recebe o token"
+          }
         }
       ]
     }

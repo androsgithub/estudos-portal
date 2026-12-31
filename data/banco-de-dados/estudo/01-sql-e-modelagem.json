@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "O centavo que sobra",
-          "text": "Em `float8`, 0,1 + 0,2 não dá 0,3. Em `numeric`, dá."
+          "text": "Em `float8`, 0,1 + 0,2 não dá 0,3. Em `numeric`, dá.",
+          "code": {
+            "lang": "sql",
+            "text": "create table caixa (\n  em_float   float8,\n  em_numeric numeric\n);\n\ninsert into caixa values (0.1, 0.1), (0.2, 0.2);\n\n-- Mostra o float com todos os dígitos (é o padrão).\nset extra_float_digits = 1;\n\nselect sum(em_float)   as float8,\n       sum(em_numeric) as numeric\nfrom caixa;\n\nselect sum(em_float)   = 0.3 as float8_deu_0_3,\n       sum(em_numeric) = 0.3 as numeric_deu_0_3\nfrom caixa;",
+            "out": "       float8        | numeric\n---------------------+---------\n 0.30000000000000004 |     0.3\n(1 row)\n\n float8_deu_0_3 | numeric_deu_0_3\n----------------+-----------------\n f              | t\n(1 row)"
+          }
         },
         {
           "title": "Uma venda, dois meses",
-          "text": "É 1º de abril em UTC e 31 de março em Brasília. O instante é o mesmo."
+          "text": "É 1º de abril em UTC e 31 de março em Brasília. O instante é o mesmo.",
+          "code": {
+            "lang": "sql",
+            "text": "create table venda (\n  id     int primary key,\n  feita  timestamptz not null   -- um instante\n);\n\n-- O +00 diz que esta hora é em UTC.\ninsert into venda values (1, '2026-04-01 00:30+00');\n\n-- A mesma venda, vista em dois relógios.\nselect feita at time zone 'UTC' as utc,\n       feita at time zone 'America/Sao_Paulo' as brasilia\nfrom venda;\n\n-- 21h30 em Brasília (-03) é o mesmo instante?\nselect feita = '2026-03-31 21:30-03' as mesmo_instante\nfrom venda;",
+            "out": "         utc         |      brasilia\n---------------------+---------------------\n 2026-04-01 00:30:00 | 2026-03-31 21:30:00\n(1 row)\n\n mesmo_instante\n----------------\n t\n(1 row)"
+          }
         },
         {
           "title": "O banco diz não",
-          "text": "Valor negativo, pedido que não existe, código repetido: cada um cai numa regra."
+          "text": "Valor negativo, pedido que não existe, código repetido: cada um cai numa regra.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (id int primary key);\n\ncreate table pagamento (\n  codigo     text not null unique,\n  pedido_id  int not null references pedido (id),\n  valor      numeric(12,2) not null check (valor > 0)\n);\n\ninsert into pedido values (2);\ninsert into pagamento values ('PIX-1', 2, 93.90);\n\n-- As três de baixo são recusadas.\ninsert into pagamento values ('PIX-2', 2, -5);\ninsert into pagamento values ('PIX-3', 99, 10);\ninsert into pagamento values ('PIX-1', 2, 10);\n\nselect * from pagamento;",
+            "out": "ERROR:  new row for relation \"pagamento\" violates check constraint \"pagamento_valor_check\"\nDETAIL:  Failing row contains (PIX-2, 2, -5.00).\nERROR:  insert or update on table \"pagamento\" violates foreign key constraint \"pagamento_pedido_id_fkey\"\nDETAIL:  Key (pedido_id)=(99) is not present in table \"pedido\".\nERROR:  duplicate key value violates unique constraint \"pagamento_codigo_key\"\nDETAIL:  Key (codigo)=(PIX-1) already exists.\n codigo | pedido_id | valor\n--------+-----------+-------\n PIX-1  |         2 | 93.90\n(1 row)"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Quem some no JOIN",
-          "text": "A Carla não tem pedido. O `join` a deixa de fora, e o `left join` a mantém, com zero."
+          "text": "A Carla não tem pedido. O `join` a deixa de fora, e o `left join` a mantém, com zero.",
+          "code": {
+            "lang": "sql",
+            "text": "create table cliente (id int primary key, nome text);\ncreate table pedido (\n  id          int primary key,\n  cliente_id  int references cliente (id)\n);\n\ninsert into cliente values\n  (1, 'Ana'), (2, 'Bruno'), (3, 'Carla'), (4, 'Davi');\ninsert into pedido values   -- nenhum é da 3, a Carla\n  (1, 2), (2, 1), (3, 2), (4, 1), (5, 4), (6, 1);\n\nselect c.nome, count(p.id) as com_join\nfrom cliente c\njoin pedido p on p.cliente_id = c.id\ngroup by c.nome order by c.nome;\n\nselect c.nome, count(p.id) as com_left_join\nfrom cliente c\nleft join pedido p on p.cliente_id = c.id\ngroup by c.nome order by c.nome;",
+            "out": " nome  | com_join\n-------+----------\n Ana   |        3\n Bruno |        2\n Davi  |        1\n(3 rows)\n\n nome  | com_left_join\n-------+---------------\n Ana   |             3\n Bruno |             2\n Carla |             0\n Davi  |             1\n(4 rows)"
+          }
         },
         {
           "title": "O filtro no lugar errado",
-          "text": "No `where`, o filtro derruba quem não tem par. No `on`, ele só escolhe os pedidos."
+          "text": "No `where`, o filtro derruba quem não tem par. No `on`, ele só escolhe os pedidos.",
+          "code": {
+            "lang": "sql",
+            "text": "create table cliente (id int primary key, nome text);\ncreate table pedido (cliente_id int, status text);\n\ninsert into cliente values\n  (1, 'Ana'), (2, 'Bruno'), (3, 'Carla'), (4, 'Davi');\ninsert into pedido values\n  (1, 'Confirmado'), (1, 'Expedido'),\n  (2, 'Confirmado'), (2, 'Expedido'),\n  (4, 'Rascunho');   -- a Carla não tem pedido\n\nselect c.nome, count(p.status) as filtro_no_where\nfrom cliente c\nleft join pedido p on p.cliente_id = c.id\nwhere p.status = 'Confirmado'\ngroup by c.nome order by c.nome;\n\nselect c.nome, count(p.status) as filtro_no_on\nfrom cliente c\nleft join pedido p on p.cliente_id = c.id\n                  and p.status = 'Confirmado'\ngroup by c.nome order by c.nome;",
+            "out": " nome  | filtro_no_where\n-------+-----------------\n Ana   |               1\n Bruno |               1\n(2 rows)\n\n nome  | filtro_no_on\n-------+--------------\n Ana   |            1\n Bruno |            1\n Carla |            0\n Davi  |            0\n(4 rows)"
+          }
         },
         {
           "title": "A ordem de verdade",
-          "text": "O `select` vem primeiro no texto e quase por último na execução."
+          "text": "O `select` vem primeiro no texto e quase por último na execução.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (loja text, status text, total int);\n\ninsert into pedido values\n  ('Sul',   'Confirmado', 90),\n  ('Sul',   'Confirmado', 60),\n  ('Norte', 'Confirmado', 40),\n  ('Norte', 'Cancelado', 300),\n  ('Leste', 'Confirmado', 200);\n\n-- Os números são a ordem em que o banco trabalha.\nselect loja, sum(total) as vendas   -- 5\nfrom pedido                         -- 1\nwhere status = 'Confirmado'         -- 2\ngroup by loja                       -- 3\nhaving sum(total) > 100             -- 4\norder by vendas desc;               -- 6\n\n-- O where (2) não conhece um nome criado no select (5).\nselect total * 2 as dobro\nfrom pedido\nwhere dobro > 100;",
+            "out": " loja  | vendas\n-------+--------\n Leste |    200\n Sul   |    150\n(2 rows)\n\nERROR:  column \"dobro\" does not exist\nLINE 3: where dobro > 100;\n              ^"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Cinco vezes dois",
-          "text": "5 movimentos e 2 reservas viram 10 linhas. A soma conta tudo repetido."
+          "text": "5 movimentos e 2 reservas viram 10 linhas. A soma conta tudo repetido.",
+          "code": {
+            "lang": "sql",
+            "text": "create table movimento (produto text, quantidade int);\ncreate table reserva   (produto text, quantidade int);\n\ninsert into movimento values\n  ('Café', 50), ('Café', -1), ('Café', -10),\n  ('Café', 10), ('Café', 30);\ninsert into reserva values ('Café', 2), ('Café', 1);\n\n-- Cada movimento encontra as duas reservas.\nselect count(*)          as linhas,\n       sum(m.quantidade) as saldo,\n       sum(r.quantidade) as reservado\nfrom movimento m\njoin reserva r on r.produto = m.produto;\n\n-- Cada lista sozinha dá o valor certo.\nselect sum(quantidade) as saldo_certo from movimento;\nselect sum(quantidade) as reservado_certo from reserva;",
+            "out": " linhas | saldo | reservado\n--------+-------+-----------\n     10 |   158 |        15\n(1 row)\n\n saldo_certo\n-------------\n          79\n(1 row)\n\n reservado_certo\n-----------------\n               3\n(1 row)"
+          }
         },
         {
           "title": "Some antes de juntar",
-          "text": "Cada lista vira um total. Só então os dois totais se encontram."
+          "text": "Cada lista vira um total. Só então os dois totais se encontram.",
+          "code": {
+            "lang": "sql",
+            "text": "create table movimento (produto text, quantidade int);\ncreate table reserva   (produto text, quantidade int);\n\ninsert into movimento values\n  ('Café', 50), ('Café', -1), ('Café', -10),\n  ('Café', 10), ('Café', 30);\ninsert into reserva values ('Café', 2), ('Café', 1);\n\nwith saldo as (\n  select produto, sum(quantidade) as total\n  from movimento group by produto        -- 5 linhas em 1\n), reservado as (\n  select produto, sum(quantidade) as total\n  from reserva group by produto          -- 2 linhas em 1\n)\nselect s.produto,\n       s.total           as saldo,\n       r.total           as reservado,\n       s.total - r.total as disponivel\nfrom saldo s\njoin reservado r on r.produto = s.produto;",
+            "out": " produto | saldo | reservado | disponivel\n---------+-------+-----------+------------\n Café    |    79 |         3 |         76\n(1 row)"
+          }
         },
         {
           "title": "Resumir ou acompanhar",
-          "text": "O `group by` deixa uma linha. A janela mantém todas e mostra o saldo andando."
+          "text": "O `group by` deixa uma linha. A janela mantém todas e mostra o saldo andando.",
+          "code": {
+            "lang": "sql",
+            "text": "create table movimento (\n  dia         date,\n  produto     text,\n  quantidade  int\n);\n\ninsert into movimento values\n  ('2025-12-01', 'Café',  50),\n  ('2025-12-21', 'Café',  -1),\n  ('2026-01-10', 'Café', -10),\n  ('2026-02-10', 'Café',  30);\n\n-- Resumir: uma linha por produto.\nselect produto, sum(quantidade) as saldo\nfrom movimento\ngroup by produto;\n\n-- Acompanhar: soma do começo até a linha atual.\nselect dia, quantidade,\n       sum(quantidade) over (order by dia) as saldo\nfrom movimento\norder by dia;",
+            "out": " produto | saldo\n---------+-------\n Café    |    69\n(1 row)\n\n    dia     | quantidade | saldo\n------------+------------+-------\n 2025-12-01 |         50 |    50\n 2025-12-21 |         -1 |    49\n 2026-01-10 |        -10 |    39\n 2026-02-10 |         30 |    69\n(4 rows)"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Retrato ou referência",
-          "text": "O cadastro muda para 189. O item do pedido continua em 179, o preço daquele dia."
+          "text": "O cadastro muda para 189. O item do pedido continua em 179, o preço daquele dia.",
+          "code": {
+            "lang": "sql",
+            "text": "create table produto (\n  id     int primary key,\n  nome   text,\n  preco  numeric(12,2)\n);\ncreate table item_pedido (\n  pedido_id       int,\n  produto_id      int,            -- referência\n  preco_unitario  numeric(12,2)   -- retrato\n);\n\ninsert into produto values (1, 'Moedor', 179);\n\n-- Março: o pedido copia o preço daquele dia.\ninsert into item_pedido\nselect 3, id, preco from produto where id = 1;\n\n-- Abril: o cadastro muda.\nupdate produto set preco = 189 where id = 1;\n\nselect p.nome,\n       p.preco          as no_cadastro,\n       i.preco_unitario as no_pedido\nfrom item_pedido i\njoin produto p on p.id = i.produto_id;",
+            "out": "  nome  | no_cadastro | no_pedido\n--------+-------------+-----------\n Moedor |      189.00 |    179.00\n(1 row)"
+          }
         },
         {
           "title": "Livro ou saldo",
-          "text": "O saldo diz quanto há. O livro diz também como se chegou lá."
+          "text": "O saldo diz quanto há. O livro diz também como se chegou lá.",
+          "code": {
+            "lang": "sql",
+            "text": "-- Saldo: um número só, que cada mudança apaga.\ncreate table saldo (produto text, quantidade int);\ninsert into saldo values ('Café', 0);\nupdate saldo set quantidade = quantidade + 50;\nupdate saldo set quantidade = quantidade - 1;\nupdate saldo set quantidade = quantidade - 10;\nupdate saldo set quantidade = quantidade + 30;\n\n-- Livro: cada mudança é uma linha nova.\ncreate table livro (id int, motivo text, quantidade int);\ninsert into livro values\n  (1, 'compra', 50),\n  (2, 'venda', -1),\n  (3, 'transferência', -10),\n  (4, 'compra', 30);\n\nselect quantidade as saldo_guardado from saldo;\n\nselect motivo, quantidade,\n       sum(quantidade) over (order by id) as saldo\nfrom livro\norder by id;",
+            "out": " saldo_guardado\n----------------\n             69\n(1 row)\n\n    motivo     | quantidade | saldo\n---------------+------------+-------\n compra        |         50 |    50\n venda         |         -1 |    49\n transferência |        -10 |    39\n compra        |         30 |    69\n(4 rows)"
+          }
         },
         {
           "title": "O e-mail de quem saiu",
-          "text": "A regra vale só para os ativos. Quem saiu não prende o e-mail."
+          "text": "A regra vale só para os ativos. Quem saiu não prende o e-mail.",
+          "code": {
+            "lang": "sql",
+            "text": "create table cliente (\n  id           int primary key,\n  email        text not null,\n  excluido_em  date\n);\n\n-- O e-mail só não repete entre os ativos.\ncreate unique index email_ativo on cliente (email)\nwhere excluido_em is null;\n\ninsert into cliente values (1, 'ana@exemplo.com');\nupdate cliente set excluido_em = '2026-04-20'\nwhere id = 1;\n\n-- A segunda Ana entra. A terceira é recusada.\ninsert into cliente values (2, 'ana@exemplo.com');\ninsert into cliente values (3, 'ana@exemplo.com');\n\nselect * from cliente order by id;",
+            "out": "ERROR:  duplicate key value violates unique constraint \"email_ativo\"\nDETAIL:  Key (email)=(ana@exemplo.com) already exists.\n id |      email      | excluido_em\n----+-----------------+-------------\n  1 | ana@exemplo.com | 2026-04-20\n  2 | ana@exemplo.com |\n(2 rows)"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Quantas linhas?",
-          "text": "Esperava 1 e vieram 6. Dentro de `begin`, ainda dá para voltar."
+          "text": "Esperava 1 e vieram 6. Dentro de `begin`, ainda dá para voltar.",
+          "code": {
+            "lang": "sql",
+            "text": "create table produto (nome text, preco numeric(12,2));\ninsert into produto values\n  ('Café', 42), ('Filtro', 9.90), ('Moedor', 189),\n  ('Xícara', 24.50), ('Caderno', 31.90),\n  ('Caneta', 4.50);\n\n-- Faz o psql dizer quantas linhas cada comando mudou:\n\\set QUIET off\n\nbegin;\nupdate produto set preco = 7.90;   -- faltou o where\nrollback;   -- com commit, os 6 ficariam em 7.90\n\nbegin;\nupdate produto set preco = 7.90 where nome = 'Filtro';\ncommit;\n\nselect * from produto order by nome;",
+            "out": "BEGIN\nUPDATE 6\nROLLBACK\nBEGIN\nUPDATE 1\nCOMMIT\n  nome   | preco\n---------+--------\n Caderno |  31.90\n Café    |  42.00\n Caneta  |   4.50\n Filtro  |   7.90\n Moedor  | 189.00\n Xícara  |  24.50\n(6 rows)"
+          }
         },
         {
           "title": "Já existe ou não",
-          "text": "Se a chave é nova, insere. Se já existe, atualiza. Um comando só."
+          "text": "Se a chave é nova, insere. Se já existe, atualiza. Um comando só.",
+          "code": {
+            "lang": "sql",
+            "text": "create table sequencia (\n  loja_id  int,\n  ano      int,\n  ultimo   int,\n  primary key (loja_id, ano)\n);\n\n-- A chave (1, 2026) é nova: insere.\ninsert into sequencia values (1, 2026, 5)\non conflict (loja_id, ano)\ndo update set ultimo = excluded.ultimo\nreturning *;\n\n-- O mesmo comando, e agora a chave existe: atualiza.\n-- excluded é a linha que tentou entrar.\ninsert into sequencia values (1, 2026, 6)\non conflict (loja_id, ano)\ndo update set ultimo = excluded.ultimo\nreturning *;\n\nselect count(*) as linhas_na_tabela from sequencia;",
+            "out": " loja_id | ano  | ultimo\n---------+------+--------\n       1 | 2026 |      5\n(1 row)\n\n loja_id | ano  | ultimo\n---------+------+--------\n       1 | 2026 |      6\n(1 row)\n\n linhas_na_tabela\n------------------\n                1\n(1 row)"
+          }
         },
         {
           "title": "Rodar duas vezes",
-          "text": "Com `not exists`, a segunda vez pula o que já foi feito."
+          "text": "Com `not exists`, a segunda vez pula o que já foi feito.",
+          "code": {
+            "lang": "sql",
+            "text": "create table loja (id int primary key);\ncreate table armazem (loja_id int);\ninsert into loja values (1), (2);\n\n-- Sem conferir, duas vezes:\ninsert into armazem select id from loja;\ninsert into armazem select id from loja;\nselect count(*) as sem_conferir from armazem;\n\ndelete from armazem;   -- esvazia e recomeça\n\n-- Faz o psql dizer quantas linhas cada comando gravou:\n\\set QUIET off\n\ninsert into armazem\nselect id from loja l where not exists\n  (select 1 from armazem a where a.loja_id = l.id);\n\ninsert into armazem\nselect id from loja l where not exists\n  (select 1 from armazem a where a.loja_id = l.id);\n\nselect count(*) as com_not_exists from armazem;",
+            "out": " sem_conferir\n--------------\n            4\n(1 row)\n\nINSERT 0 2\nINSERT 0 0\n com_not_exists\n----------------\n              2\n(1 row)"
+          }
         }
       ]
     }

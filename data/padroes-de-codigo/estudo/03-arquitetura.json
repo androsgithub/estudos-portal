@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "A seta aponta para a regra",
-          "text": "O banco e a tela conhecem a regra da loja. A regra não conhece nenhum dos dois."
+          "text": "O banco e a tela conhecem a regra da loja. A regra não conhece nenhum dos dois.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedido = new Pedido(total: 300);\nvar banco = new Banco();\nvar tela = new Tela();\n\nbanco.Gravar(pedido);\nConsole.WriteLine(tela.Mostrar(pedido));\n\n// Quem conhece quem? Olhe o que cada método pede.\nforeach (var tipo in new[] { typeof(Banco), typeof(Tela),\n    typeof(Transportadora), typeof(Pedido) })\n    Console.WriteLine($\"{tipo.Name} -> {Conhece(tipo)}\");\n\nstring Conhece(Type tipo) => tipo.GetMethods()\n    .SelectMany(metodo => metodo.GetParameters())\n    .Select(parametro => parametro.ParameterType)\n    .FirstOrDefault(t => t.Assembly == tipo.Assembly)\n    ?.Name ?? \"ninguém\";\n\nclass Pedido(decimal total)   // a regra da loja\n{\n    public decimal Total => total;\n    public bool PrecisaAprovar(decimal limite) =>\n        total > limite;\n}\n\nclass Banco { public void Gravar(Pedido p) { } }\nclass Transportadora { public void Levar(Pedido p) { } }\nclass Tela\n{\n    public string Mostrar(Pedido p) =>\n        $\"tela: aprovar? {p.PrecisaAprovar(200)}\";\n}",
+            "out": "tela: aprovar? True\nBanco -> Pedido\nTela -> Pedido\nTransportadora -> Pedido\nPedido -> ninguém"
+          }
         },
         {
           "title": "Trocar a transportadora",
-          "text": "Com o HTTP dentro da regra, a troca mexe em tudo. Com um adaptador, mexe em uma peça."
+          "text": "Com o HTTP dentro da regra, a troca mexe em tudo. Com um adaptador, mexe em uma peça.",
+          "code": {
+            "lang": "csharp",
+            "text": "// A troca é só aqui. A classe Regra não muda.\nUsar(\"antiga\", new Regra(new AdaptadorAntigo()));\nUsar(\"nova\", new Regra(new AdaptadorNovo()));\n\nvoid Usar(string nome, Regra regra)\n{\n    Console.WriteLine($\"{nome}:\");\n    regra.Confirmar();\n    regra.Cancelar();\n    regra.Expedir();\n}\n\n// Com a mensagem montada aqui dentro, a troca\n// mexeria nos três métodos.\nclass Regra(ITransportadora porta)\n{\n    public void Confirmar() => porta.Avisar(\"confirmado\");\n    public void Cancelar() => porta.Avisar(\"cancelado\");\n    public void Expedir() => porta.Avisar(\"expedido\");\n}\n\ninterface ITransportadora { void Avisar(string fato); }\n\n// Faz de conta que o Console é a internet.\nclass AdaptadorAntigo : ITransportadora\n{\n    public void Avisar(string fato) =>\n        Console.WriteLine($\"  status;{fato}\");\n}\nclass AdaptadorNovo : ITransportadora\n{\n    public void Avisar(string fato) =>\n        Console.WriteLine($\"  {{ \\\"status\\\": \\\"{fato}\\\" }}\");\n}",
+            "out": "antiga:\n  status;confirmado\n  status;cancelado\n  status;expedido\nnova:\n  { \"status\": \"confirmado\" }\n  { \"status\": \"cancelado\" }\n  { \"status\": \"expedido\" }"
+          }
         },
         {
           "title": "Testar sem internet",
-          "text": "A mesma tomada aceita a transportadora de verdade e uma de mentira, só para o teste."
+          "text": "A mesma tomada aceita a transportadora de verdade e uma de mentira, só para o teste.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Este endereço não existe: é como estar sem internet.\nvar http = new HttpClient();\nhttp.BaseAddress = new(\"http://transportadora.invalid\");\n\nvar naLoja = new AgendarColeta(new TransportadoraHttp(http));\nConsole.WriteLine($\"de verdade: {await naLoja.Rodar(12)}\");\n\nvar noTeste = new AgendarColeta(new TransportadoraFalsa());\nConsole.WriteLine($\"de mentira: {await noTeste.Rodar(12)}\");\n\nclass AgendarColeta(ITransportadora tomada)\n{\n    public async Task<string> Rodar(int pedido)\n    {\n        try { return await tomada.Agendar(pedido); }\n        catch (HttpRequestException) { return \"sem rede\"; }\n    }\n}\n\ninterface ITransportadora\n{\n    Task<string> Agendar(int pedido);\n}\nclass TransportadoraHttp(HttpClient http) : ITransportadora\n{\n    public Task<string> Agendar(int pedido) =>\n        http.GetStringAsync($\"/coletas/{pedido}\");\n}\nclass TransportadoraFalsa : ITransportadora\n{\n    public Task<string> Agendar(int pedido) =>\n        Task.FromResult($\"coleta do pedido {pedido}\");\n}",
+            "out": "de verdade: sem rede\nde mentira: coleta do pedido 12"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Por camada ou por assunto",
-          "text": "A mesma mudança passa por quatro pastas, ou fica em uma."
+          "text": "A mesma mudança passa por quatro pastas, ou fica em uma.",
+          "code": {
+            "lang": "sh",
+            "text": "# A mudança: o pedido passa a ter peso.\n# touch só cria o arquivo; o git lista o que mudou.\n\n# Projeto cortado por camada\ngit init -q por-camada\ncd por-camada\nmkdir telas regras dados modelos\ntouch telas/PesoDoPedido.cs regras/PesoDoPedido.cs\ntouch dados/PesoDoPedido.cs modelos/PesoDoPedido.cs\ngit add .\necho \"por camada:\"\ngit diff --cached --name-only\ncd ..\n\n# O mesmo projeto, cortado por assunto\ngit init -q por-assunto\ncd por-assunto\nmkdir pedidos estoque clientes\ntouch pedidos/PesoTela.cs pedidos/PesoRegra.cs\ntouch pedidos/PesoDados.cs pedidos/PesoModelo.cs\ngit add .\necho \"por assunto:\"\ngit diff --cached --name-only",
+            "out": "por camada:\ndados/PesoDoPedido.cs\nmodelos/PesoDoPedido.cs\nregras/PesoDoPedido.cs\ntelas/PesoDoPedido.cs\npor assunto:\npedidos/PesoDados.cs\npedidos/PesoModelo.cs\npedidos/PesoRegra.cs\npedidos/PesoTela.cs"
+          }
         },
         {
           "title": "Pergunte no balcão",
-          "text": "Pedidos não abre a gaveta do estoque. Ele pergunta, e o estoque responde."
+          "text": "Pedidos não abre a gaveta do estoque. Ele pergunta, e o estoque responde.",
+          "code": {
+            "lang": "csharp",
+            "text": "var estoque = new Estoque();\nvar gaveta = new PedidosNaGaveta(estoque.Tabela);\nvar balcao = new PedidosNoBalcao(estoque);\nConsole.WriteLine($\"gaveta: tem 3? {gaveta.Tem(3)}\");\nConsole.WriteLine($\"balcão: tem 3? {balcao.Tem(3)}\");\n\nConsole.WriteLine(\"o estoque mudou a tabela dele\");\nestoque.SepararPorArmazem();\nConsole.WriteLine($\"gaveta: tem 3? {gaveta.Tem(3)}\");\nConsole.WriteLine($\"balcão: tem 3? {balcao.Tem(3)}\");\n\nclass PedidosNaGaveta(Dictionary<string, int> tabela)\n{\n    public bool Tem(int n) =>\n        tabela.GetValueOrDefault(\"total\") >= n;\n}\nclass PedidosNoBalcao(IEstoque estoque)\n{\n    public bool Tem(int n) => estoque.Tem(n);\n}\n\ninterface IEstoque { bool Tem(int n); }\nclass Estoque : IEstoque   // guarda 4 canecas\n{\n    public Dictionary<string, int> Tabela = new()\n        { [\"total\"] = 4 };\n    public void SepararPorArmazem()\n    {\n        Tabela.Remove(\"total\");\n        Tabela[\"sul\"] = 3;\n        Tabela[\"norte\"] = 1;\n    }\n    public bool Tem(int n) => Tabela.Values.Sum() >= n;\n}",
+            "out": "gaveta: tem 3? True\nbalcão: tem 3? True\no estoque mudou a tabela dele\ngaveta: tem 3? False\nbalcão: tem 3? True"
+          }
         },
         {
           "title": "Verde sem olhar nada",
-          "text": "O teste olhou o projeto errado, achou zero classes e passou. Conte antes de confiar."
+          "text": "O teste olhou o projeto errado, achou zero classes e passou. Conte antes de confiar.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Reflection;\n\nvar errado = ClassesDe(typeof(Console).Assembly);\nvar certo = ClassesDe(typeof(Loja.Pedidos.Pedido).Assembly);\n\nConsole.WriteLine($\"{errado.Count} classes: {Teste(errado)}\");\nConsole.WriteLine($\"{certo.Count} classes: {Teste(certo)}\");\nConsole.WriteLine($\"contando antes: {TesteQueConta(errado)}\");\n\nList<Type> ClassesDe(Assembly projeto) => projeto.GetTypes()\n    .Where(t => t.Namespace == \"Loja.Pedidos\").ToList();\n\n// A regra: nenhuma classe de Pedidos herda de Tabela.\n// Numa lista vazia, All responde que sim.\nstring Teste(List<Type> classes) =>\n    classes.All(c => c.BaseType?.Name != \"Tabela\")\n        ? \"passou\" : \"falhou\";\n\nstring TesteQueConta(List<Type> classes) =>\n    classes.Count == 0 ? \"falhou, vazio\" : Teste(classes);\n\nnamespace Loja.Pedidos\n{\n    class Pedido; class Item; class Reserva; class Cupom;\n    class Total; class Desconto; class Prazo; class Nota;\n    class Confirmar; class Cancelar; class Expedir;\n    class Listar;\n}",
+            "out": "0 classes: passou\n12 classes: passou\ncontando antes: falhou, vazio"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Três caminhos, uma regra",
-          "text": "Com a regra em um caminho só, dois esquecem. Dentro do pedido, ninguém esquece."
+          "text": "Com a regra em um caminho só, dois esquecem. Dentro do pedido, ninguém esquece.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Cada caminho do seu jeito:\nvar tela = new PedidoAberto();\ntela.Status = \"Cancelado\";\ntela.Presas = 0;   // só a tela soltou o estoque\nvar job = new PedidoAberto();\njob.Status = \"Cancelado\";\nvar exclusao = new PedidoAberto();\nexclusao.Status = \"Excluído\";\nConsole.WriteLine($\"do seu jeito: tela {tela.Presas}, \"\n    + $\"job {job.Presas}, exclusão {exclusao.Presas}\");\n\n// Com a regra dentro do pedido, o caminho é um só:\nvar a = new Pedido(); a.Cancelar();\nvar b = new Pedido(); b.Cancelar();\nvar c = new Pedido(); c.Cancelar();\nConsole.WriteLine($\"dentro do pedido: tela {a.Presas}, \"\n    + $\"job {b.Presas}, exclusão {c.Presas}\");\n\nclass PedidoAberto\n{\n    public string Status = \"Confirmado\";\n    public int Presas = 5;   // canecas reservadas\n}\n\nclass Pedido\n{\n    public string Status { get; private set; } = \"Confirmado\";\n    public int Presas { get; private set; } = 5;\n    public void Cancelar()\n    {\n        Status = \"Cancelado\";\n        Presas = 0;   // ninguém consegue esquecer\n    }\n}",
+            "out": "do seu jeito: tela 0, job 5, exclusão 5\ndentro do pedido: tela 0, job 0, exclusão 0"
+          }
         },
         {
           "title": "Dentro e fora do pedido",
-          "text": "Itens e reservas mudam junto com ele. Cliente e produto têm vida própria."
+          "text": "Itens e reservas mudam junto com ele. Cliente e produto têm vida própria.",
+          "code": {
+            "lang": "csharp",
+            "text": "var ana = new Cliente { Id = 7, Telefone = \"1111\" };\nvar caneca = new Produto { Id = 3 };\n\n// O pedido só guarda os números deles.\nvar pedido = new Pedido(ana.Id);\npedido.Adicionar(caneca.Id);\nConsole.WriteLine($\"pôs a caneca: {pedido}\");\n\nana.Telefone = \"2222\";   // vida própria\nConsole.WriteLine($\"Ana mudou de telefone: {pedido}\");\n\npedido.Remover(caneca.Id);\nConsole.WriteLine($\"tirou a caneca: {pedido}\");\n\nclass Pedido(int clienteId)\n{\n    private readonly List<int> _itens = [], _reservas = [];\n\n    public void Adicionar(int produtoId)\n    {\n        _itens.Add(produtoId);\n        _reservas.Add(produtoId);   // mudam juntos\n    }\n    public void Remover(int produtoId)\n    {\n        _itens.Remove(produtoId);\n        _reservas.Remove(produtoId);\n    }\n    public override string ToString() =>\n        $\"cliente {clienteId}, itens {_itens.Count}, \"\n        + $\"reservas {_reservas.Count}\";\n}\nclass Cliente { public int Id; public string Telefone = \"\"; }\nclass Produto { public int Id; }",
+            "out": "pôs a caneca: cliente 7, itens 1, reservas 1\nAna mudou de telefone: cliente 7, itens 1, reservas 1\ntirou a caneca: cliente 7, itens 0, reservas 0"
+          }
         },
         {
           "title": "Estado sem saída",
-          "text": "Pedido com endereço errado, parado na aprovação. Sem um caminho de volta, ele fica ali."
+          "text": "Pedido com endereço errado, parado na aprovação. Sem um caminho de volta, ele fica ali.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedido = new Pedido(\"Rua Errada, 1\");\npedido.Enviar();\nCorrigir();   // na aprovação, não deixa\n\n// Sem este método, ele ficaria preso aqui.\npedido.DevolverParaCorrigir();\nCorrigir();\n\npedido.Enviar();\npedido.Aprovar();\nConsole.WriteLine($\"fim: {pedido.Status}\");\n\nvoid Corrigir()\n{\n    pedido.MudarEndereco(\"Rua Certa, 10\");\n    Console.WriteLine($\"{pedido.Status}: {pedido.Endereco}\");\n}\n\nclass Pedido(string endereco)\n{\n    public string Endereco { get; private set; } = endereco;\n    public string Status { get; private set; } = \"rascunho\";\n\n    public void MudarEndereco(string novo)\n    { if (Status == \"rascunho\") Endereco = novo; }\n\n    public void Enviar() => Mudar(\"rascunho\", \"aprovação\");\n    public void DevolverParaCorrigir() =>\n        Mudar(\"aprovação\", \"rascunho\");\n    public void Aprovar() => Mudar(\"aprovação\", \"confirmado\");\n\n    private void Mudar(string de, string para)\n    { if (Status == de) Status = para; }\n}",
+            "out": "aprovação: Rua Errada, 1\nrascunho: Rua Certa, 10\nfim: confirmado"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Mudar e perguntar",
-          "text": "O comando passa pela regra. A consulta vai direto ao banco e volta com o resumo."
+          "text": "O comando passa pela regra. A consulta vai direto ao banco e volta com o resumo.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Faz de conta que esta lista é o banco.\nList<Pedido> banco = [new(\"Ana\", 105), new(\"Bia\", 0)];\n\n// Comando: muda, e por isso passa pela regra.\nvar confirmar = new ConfirmarPedido(banco);\nconfirmar.Executar(\"Ana\");\nconfirmar.Executar(\"Bia\");   // vazio: a regra recusa\n\n// Consulta: só lê, e volta com o resumo.\nvar listar = new ListarPedidos(banco);\nforeach (var r in listar.Executar())\n    Console.WriteLine($\"{r.Cliente}: {r.Status}\");\n\nclass ConfirmarPedido(List<Pedido> banco)\n{\n    public void Executar(string cliente) =>\n        banco.Single(p => p.Cliente == cliente).Confirmar();\n}\nclass ListarPedidos(List<Pedido> banco)\n{\n    public IEnumerable<Resumo> Executar() => banco\n        .Select(p => new Resumo(p.Cliente, p.Status));\n}\nrecord Resumo(string Cliente, string Status);\n\nclass Pedido(string cliente, decimal total)\n{\n    public string Cliente => cliente;\n    public string Status { get; private set; } = \"rascunho\";\n    public void Confirmar()\n    {\n        if (total > 0) Status = \"confirmado\";\n    }\n}",
+            "out": "Ana: confirmado\nBia: rascunho"
+          }
         },
         {
           "title": "51 idas ou uma",
-          "text": "Buscar os itens de cada pedido custa uma ida por pedido. A projeção pede tudo de uma vez."
+          "text": "Buscar os itens de cada pedido custa uma ida por pedido. A projeção pede tudo de uma vez.",
+          "code": {
+            "lang": "csharp",
+            "text": "// LojaDb: 50 pedidos em um SQLite, com EF Core.\n// Idas soma 1 a cada comando enviado ao banco.\nusing var db = new LojaDb();\n\n// Pedido por pedido: uma ida para a lista...\nvar pedidos = db.Pedidos.ToList();\nvar soma = 0;\nforeach (var p in pedidos)\n{\n    // ...e mais uma para os itens de cada um.\n    var itens = db.Itens.Where(i => i.PedidoId == p.Id);\n    soma += itens.ToList().Sum(i => i.Valor);\n}\nConsole.WriteLine($\"um por um: {db.Idas} idas\");\n\n// Projeção: o banco soma e devolve só o resumo.\ndb.Idas = 0;\nvar resumo = db.Pedidos\n    .OrderBy(p => p.Id)\n    .Select(p => new Resumo(p.Cliente,\n        p.Itens.Sum(i => i.Valor)))\n    .ToList();\nConsole.WriteLine($\"projeção: {db.Idas} ida\");\n\nforeach (var r in resumo.Take(2))\n    Console.WriteLine($\"  {r.Cliente}: {r.Total}\");\nConsole.WriteLine(\n    $\"mesma soma? {soma == resumo.Sum(r => r.Total)}\");\n\nrecord Resumo(string Cliente, int Total);",
+            "out": "um por um: 51 idas\nprojeção: 1 ida\n  Ana: 105\n  Bia: 50\nmesma soma? True"
+          }
         },
         {
           "title": "A tela que apagou",
-          "text": "A consulta esqueceu a observação. A tela salvou o vazio por cima dela."
+          "text": "A consulta esqueceu a observação. A tela salvou o vazio por cima dela.",
+          "code": {
+            "lang": "csharp",
+            "text": "var banco = new Pedido { Cliente = \"Ana\", Obs = \"frágil\" };\n\n// A tela lê, a pessoa corrige o nome e salva.\nvar tela = Consultar();\ntela.Cliente = \"Ana Lima\";\nSalvarTudo(tela);\nConsole.WriteLine($\"salvou tudo: {Ver()}\");\n\n// O comando que só leva o nome não apaga nada.\nbanco = new Pedido { Cliente = \"Ana\", Obs = \"frágil\" };\nCorrigirCliente(\"Ana Lima\");\nConsole.WriteLine($\"só o nome:   {Ver()}\");\n\nPedido Consultar() => new()\n{\n    Cliente = banco.Cliente,\n    // Esqueceram: Obs = banco.Obs\n};\n\nvoid SalvarTudo(Pedido daTela)\n{\n    banco.Cliente = daTela.Cliente;\n    banco.Obs = daTela.Obs;   // grava o vazio\n}\n\nvoid CorrigirCliente(string nome) => banco.Cliente = nome;\n\nstring Ver() => $\"{banco.Cliente}, obs. \\\"{banco.Obs}\\\"\";\n\nclass Pedido\n{\n    public string Cliente { get; set; } = \"\";\n    public string Obs { get; set; } = \"\";\n}",
+            "out": "salvou tudo: Ana Lima, obs. \"\"\nsó o nome:   Ana Lima, obs. \"frágil\""
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Os dois ou nenhum",
-          "text": "O aviso na memória some na queda. Escrito junto com o pedido, ele espera."
+          "text": "O aviso na memória some na queda. Escrito junto com o pedido, ele espera.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// Aviso na memória: o programa cai antes de entregar.\nvar programa = new Programa();\nprograma.Avisos.Add(\"avisar o pedido 11\");\nprograma = new Programa();   // caiu e voltou\nConsole.WriteLine($\"memória: avisos {programa.Avisos.Count}\");\n\n// Aviso no banco, junto com o pedido.\nGravar(12);\nContar();   // abre o banco de novo, como quem voltou\n\ntry { Gravar(12); }   // número repetido\ncatch (DbUpdateException)\n{ Console.WriteLine(\"o banco recusou o segundo 12\"); }\nContar();   // não entrou nem o pedido, nem o aviso\n\nvoid Gravar(int numero)\n{\n    using var db = new LojaDb();\n    db.Pedidos.Add(new Pedido { Id = numero });\n    db.Saida.Add(new Aviso { Texto = $\"avisar {numero}\" });\n    db.SaveChanges();   // os dois, ou nenhum\n}\n\nvoid Contar()\n{\n    using var db = new LojaDb();\n    Console.WriteLine($\"banco: pedidos {db.Pedidos.Count()}, \"\n        + $\"avisos {db.Saida.Count()}\");\n}\n\nclass Programa { public List<string> Avisos = []; }\n// Em outro arquivo: Pedido, Aviso e LojaDb (EF Core).",
+            "out": "memória: avisos 0\nbanco: pedidos 1, avisos 1\no banco recusou o segundo 12\nbanco: pedidos 1, avisos 1"
+          }
         },
         {
           "title": "Chegou duas vezes",
-          "text": "A mensagem 7 chega de novo. O receptor já anotou a 7, e há uma coleta só."
+          "text": "A mensagem 7 chega de novo. O receptor já anotou a 7, e há uma coleta só.",
+          "code": {
+            "lang": "csharp",
+            "text": "var receptor = new Receptor();\n\nreceptor.Receber(mensagem: 7, pedido: 12);\nreceptor.Receber(mensagem: 7, pedido: 12);   // de novo\n\nConsole.WriteLine($\"coletas: {receptor.Coletas.Count}\");\n\nclass Receptor\n{\n    // O caderno: as mensagens que já chegaram.\n    private readonly HashSet<int> _recebidas = [5, 6];\n    public List<int> Coletas { get; } = [];\n\n    public void Receber(int mensagem, int pedido)\n    {\n        // Add devolve false se o número já estava lá.\n        if (!_recebidas.Add(mensagem))\n        {\n            Console.WriteLine($\"msg. {mensagem}: já recebi\");\n            return;\n        }\n        Coletas.Add(pedido);\n        Console.WriteLine($\"msg. {mensagem}: coleta marcada\");\n    }\n}",
+            "out": "msg. 7: coleta marcada\nmsg. 7: já recebi\ncoletas: 1"
+          }
         },
         {
           "title": "Esperar cada vez mais",
-          "text": "A cada falha, a espera dobra, até o teto de 60 segundos."
+          "text": "A cada falha, a espera dobra, até o teto de 60 segundos.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Fora do ar: vai falhar sete vezes antes de voltar.\nvar transportadora = new Transportadora(falhas: 7);\nvar falhas = 0;\n\nwhile (!transportadora.Avisar())\n{\n    falhas++;\n    // O programa de verdade pararia este tempo aqui.\n    Console.WriteLine($\"{falhas}ª falha: {Espera(falhas)} s\");\n}\nConsole.WriteLine(\"entregue\");\n\n// Dobra a cada falha, até o teto de 60 segundos.\ndouble Espera(int falhas) =>\n    Math.Min(60, Math.Pow(2, falhas));\n\nclass Transportadora(int falhas)\n{\n    private int _faltam = falhas;\n\n    public bool Avisar()\n    {\n        if (_faltam == 0) return true;\n        _faltam--;\n        return false;\n    }\n}",
+            "out": "1ª falha: 2 s\n2ª falha: 4 s\n3ª falha: 8 s\n4ª falha: 16 s\n5ª falha: 32 s\n6ª falha: 60 s\n7ª falha: 60 s\nentregue"
+          }
         }
       ]
     }

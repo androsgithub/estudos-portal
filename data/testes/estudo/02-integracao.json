@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "O pedido que some",
-          "text": "Faltou confirmar a transação. O banco na memória não tem transação e guarda o pedido assim mesmo."
+          "text": "Faltou confirmar a transação. O banco na memória não tem transação e guarda o pedido assim mesmo.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\npublic class PedidoServicoTestes\n{\n    // Bancos.Novo, no apoio, cria um banco vazio do tipo\n    // pedido. No InMemory, o aviso de transação foi calado.\n    [Theory]\n    [InlineData(\"InMemory\")]\n    [InlineData(\"PostgreSQL\")]\n    public async Task Criar_GravaOPedido(string tipo)\n    {\n        var opcoes = Bancos.Novo(tipo);\n        await using (var banco = new BancoDaLoja(opcoes))\n            await new PedidoServico(banco).CriarAsync(\"Ana\");\n\n        await using var outro = new BancoDaLoja(opcoes);\n        Assert.Equal(1, await outro.Pedidos.CountAsync());\n    }\n}\n\npublic class PedidoServico(BancoDaLoja banco)\n{\n    public async Task CriarAsync(string cliente)\n    {\n        await using var transacao =\n            await banco.Database.BeginTransactionAsync();\n        banco.Add(new Pedido { Cliente = cliente });\n        await banco.SaveChangesAsync();\n        // faltou: await transacao.CommitAsync();\n    }\n}",
+            "out": "passou: Criar_GravaOPedido(tipo: \"InMemory\")\nfalhou: Criar_GravaOPedido(tipo: \"PostgreSQL\")\n  Assert.Equal() Failure: Values differ\n  Expected: 1\n  Actual:   0"
+          }
         },
         {
           "title": "Um molde para cada teste",
-          "text": "Um banco pronto serve de molde. Cada teste recebe a sua cópia, e ninguém vê os dados do outro."
+          "text": "Um banco pronto serve de molde. Cada teste recebe a sua cópia, e ninguém vê os dados do outro.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\npublic class PedidosTestes : BancoPorTeste\n{\n    // Três testes gravam. Cada um vê só o seu pedido.\n    [Theory, InlineData(\"Ana\"), InlineData(\"Rui\"),\n        InlineData(\"Bia\")]\n    public async Task Lista_TemSoUmPedido(string cliente)\n    {\n        await using var banco = Abrir();\n        banco.Add(new Pedido { Cliente = cliente });\n        await banco.SaveChangesAsync();\n\n        var pedido = await banco.Pedidos.SingleAsync();\n        Assert.Equal(cliente, pedido.Cliente);\n    }\n}\n\n// O xUnit chama o começo e o fim em volta de cada teste.\n// No apoio: o Servidor, que cria o molde com as tabelas.\npublic abstract class BancoPorTeste : IAsyncLifetime\n{\n    readonly string _nome = $\"teste_{Guid.NewGuid():N}\";\n\n    public BancoDaLoja Abrir() => Servidor.Abrir(_nome);\n\n    public Task InitializeAsync() => Servidor.ComandoAsync(\n        $\"create database {_nome} template molde\");\n\n    public Task DisposeAsync() => Servidor.ComandoAsync(\n        $\"drop database {_nome} with (force)\");\n}",
+            "out": "passou: Lista_TemSoUmPedido(cliente: \"Ana\")\npassou: Lista_TemSoUmPedido(cliente: \"Rui\")\npassou: Lista_TemSoUmPedido(cliente: \"Bia\")\ncópias que sobraram: 0"
+          }
         },
         {
           "title": "A mesma busca, outro resultado",
-          "text": "A busca por BIA acha a bia no SQLite. No PostgreSQL, não acha ninguém, e não dá erro."
+          "text": "A busca por BIA acha a bia no SQLite. No PostgreSQL, não acha ninguém, e não dá erro.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// Nos dois bancos, o apoio já gravou o cliente \"bia\".\nforeach (var tipo in new[] { \"SQLite\", \"PostgreSQL\" })\n{\n    using var banco = Bancos.Abrir(tipo);\n\n    var busca = banco.Clientes.Where(c =>\n        EF.Functions.Like(c.Nome, \"%BIA%\"));\n\n    Console.WriteLine($\"{tipo}: achou {busca.Count()}\");\n}\n\n// No PostgreSQL, ILIKE ignora maiúsculas.\nusing var postgres = Bancos.Abrir(\"PostgreSQL\");\nvar certa = postgres.Clientes.FromSql(\n    $\"SELECT * FROM cliente WHERE nome ILIKE '%BIA%'\");\nConsole.WriteLine($\"com ILIKE: achou {certa.Count()}\");\n\nclass Cliente\n{\n    public int Id { get; set; }\n    public string Nome { get; set; } = \"\";\n}",
+            "out": "SQLite: achou 1\nPostgreSQL: achou 0\ncom ILIKE: achou 1"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "A rota que ninguém lembrou",
-          "text": "A API ligada conhece todas as suas rotas. O teste bate em cada uma sem login e acha a que abriu."
+          "text": "A API ligada conhece todas as suas rotas. O teste bate em cada uma sem login e acha a que abriu.",
+          "code": {
+            "lang": "csharp",
+            "text": "var builder = WebApplication.CreateBuilder();\nbuilder.Services.AddAuthentication().AddJwtBearer();\nbuilder.Services.AddAuthorization();\nawait using var api = builder.Build();\n\napi.MapGet(\"/pedidos\", () => \"ok\").RequireAuthorization();\napi.MapGet(\"/clientes\", () => \"ok\").RequireAuthorization();\napi.MapGet(\"/relatorios\", () => \"ok\");   // esqueceram\napi.MapGet(\"/estoque\", () => \"ok\").RequireAuthorization();\nawait api.StartAsync();\n\n// O teste pergunta à API quais rotas ela tem.\nvar rotas = api.Services\n    .GetRequiredService<EndpointDataSource>()\n    .Endpoints.OfType<RouteEndpoint>();\n\nusing var semLogin = new HttpClient\n{\n    BaseAddress = new Uri(api.Urls.First())\n};\n\nforeach (var rota in rotas)\n{\n    var endereco = rota.RoutePattern.RawText;\n    var resposta = await semLogin.GetAsync(endereco);\n    var status = (int)resposta.StatusCode;\n    var aviso = status == 401 ? \"\" : \" aberta!\";\n    Console.WriteLine($\"{endereco}: {status}{aviso}\");\n}",
+            "out": "/pedidos: 401\n/clientes: 401\n/relatorios: 200 aberta!\n/estoque: 401"
+          }
         },
         {
           "title": "O que o login falso pula",
-          "text": "O login de teste entrega a pessoa pronta. O token de verdade passa pela assinatura, pelo prazo e pela leitura."
+          "text": "O login de teste entrega a pessoa pronta. O token de verdade passa pela assinatura, pelo prazo e pela leitura.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Claims;\nusing Microsoft.AspNetCore.Authentication;\n\n// No apoio: a Api, com uma rota que devolve o \"sub\" de\n// quem entrou, e o Token.Criar, que assina o token.\nawait Testar(\"login falso\", s =>\n    s.AddScheme<AuthenticationSchemeOptions, LoginFalso>(\n        \"Teste\", null));\n\n// Esqueceu o MapInboundClaims = false: \"sub\" muda de nome.\nawait Testar(\"token de verdade\", s => s.AddJwtBearer(o =>\n    o.TokenValidationParameters = Token.Regras));\n\nasync Task Testar(\n    string nome, Action<AuthenticationBuilder> login)\n{\n    await using var api = await Api.LigarAsync(login);\n    Console.WriteLine($\"{nome}:\");\n    Console.WriteLine(\"  chave errada: \"\n        + await api.EntrarAsync(Token.Criar(chave: \"outra\")));\n    Console.WriteLine(\"  vencido: \"\n        + await api.EntrarAsync(Token.Criar(dias: -1)));\n    Console.WriteLine(\"  bom: \"\n        + await api.EntrarAsync(Token.Criar()));\n}\n\n// Não olha o token: sempre diz que é a Ana.\npartial class LoginFalso\n{\n    protected override Task<AuthenticateResult>\n        HandleAuthenticateAsync() =>\n        Task.FromResult(Entrou(new Claim(\"sub\", \"ana\")));\n}",
+            "out": "login falso:\n  chave errada: 200, sub = \"ana\"\n  vencido: 200, sub = \"ana\"\n  bom: 200, sub = \"ana\"\ntoken de verdade:\n  chave errada: 401\n  vencido: 401\n  bom: 200, sub = \"\""
+          }
         },
         {
           "title": "Quem pode o quê",
-          "text": "Uma tabela diz a permissão de cada rota. A rota nova que não está nela faz o teste falhar."
+          "text": "Uma tabela diz a permissão de cada rota. A rota nova que não está nela faz o teste falhar.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class PermissoesTestes\n{\n    static readonly Dictionary<string, string> Tabela = new()\n    {\n        [\"GET /pedidos/{id}\"] = \"só o login\",\n        [\"POST /pedidos/{id}/aprovar\"] = \"pedidos.aprovar\",\n        [\"GET /relatorios\"] = \"relatorios.ver\",\n    };\n    // No apoio: o Rotas.Da pergunta à API o que ela tem.\n    readonly Dictionary<string, string> _rotas =\n        Rotas.Da(Api.Mapear);\n\n    [Fact]\n    public void Permissao_IgualADaTabela() =>\n        Assert.All(Tabela, x =>\n            Assert.Equal(x.Value, _rotas[x.Key]));\n\n    [Fact]\n    public void TodaRota_EstaNaTabela() =>\n        Assert.Empty(_rotas.Keys.Except(Tabela.Keys));\n}\n\nstatic class Api\n{\n    public static void Mapear(WebApplication api)\n    {\n        api.MapGet(\"/pedidos/{id}\", () => \"ok\");\n        api.MapPost(\"/pedidos/{id}/aprovar\", () => \"ok\")\n            .Exigir(\"pedidos.aprovar\");\n        api.MapGet(\"/relatorios\", () => \"ok\")\n            .Exigir(\"relatorios.ver\");\n        api.MapDelete(\"/pedidos/{id}\", () => \"ok\"); // nova\n    }\n}",
+            "out": "passou: Permissao_IgualADaTabela\nfalhou: TodaRota_EstaNaTabela\n  Assert.Empty() Failure: Collection was not empty\n  Collection: [\"DELETE /pedidos/{id}\"]"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "O nome que não bate",
-          "text": "O teste usa o campo que você imaginou. A transportadora manda outro nome, e o prazo vira zero sem erro."
+          "text": "O teste usa o campo que você imaginou. A transportadora manda outro nome, e o prazo vira zero sem erro.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\nusing System.Text.Json.Serialization;\n\n// O que você imaginou, e o que a transportadora manda.\nvar doTeste = \"\"\"{ \"valor\": 21.90, \"prazoDias\": 3 }\"\"\";\nvar deVerdade = \"\"\"{ \"valor\": 21.90, \"prazo_dias\": 3 }\"\"\";\n\nMostrar(\"o teste manda\", Ler<Frete>(doTeste).PrazoDias);\nMostrar(\"ela manda\", Ler<Frete>(deVerdade).PrazoDias);\nMostrar(\"consertado\", Ler<FreteCerto>(deVerdade).PrazoDias);\n\nT Ler<T>(string json) => JsonSerializer.Deserialize<T>(\n    json, JsonSerializerOptions.Web)!;\n\nvoid Mostrar(string caso, int dias) =>\n    Console.WriteLine($\"{caso}: {dias} dias\");\n\nrecord Frete(decimal Valor, int PrazoDias);\n\nrecord FreteCerto(\n    decimal Valor,\n    [property: JsonPropertyName(\"prazo_dias\")]\n    int PrazoDias);",
+            "out": "o teste manda: 3 dias\nela manda: 0 dias\nconsertado: 3 dias"
+          }
         },
         {
           "title": "Falso por dentro ou por fora",
-          "text": "O dublê dentro do programa responde na hora e não usa a rede. O servidor falso passa pela rede e mostra mais defeitos."
+          "text": "O dublê dentro do programa responde na hora e não usa a rede. O servidor falso passa pela rede e mostra mais defeitos.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\n\n// Por dentro: o Duble, no apoio, responde sem a rede.\nawait Cotar(\"http://frete.test\", new Duble());\n\n// Por fora: um servidor falso, em uma porta livre.\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddResponseCompression();\nawait using var falso = builder.Build();\nfalso.UseResponseCompression();\nfalso.MapGet(\"/fretes\", () => new Frete(21.90m, 3));\nawait falso.StartAsync();\nawait Cotar(falso.Urls.First(), new HttpClientHandler());\n\n// O defeito: pede comprimido e não sabe descomprimir.\nasync Task Cotar(string url, HttpMessageHandler canal)\n{\n    using var http = new HttpClient(canal);\n    http.DefaultRequestHeaders.Add(\"Accept-Encoding\", \"gzip\");\n    Console.Write(canal is Duble ? \"dentro: \" : \"fora: \");\n    try\n    {\n        Console.WriteLine(await http\n            .GetFromJsonAsync<Frete>($\"{url}/fretes\"));\n    }\n    catch (JsonException)\n    {\n        Console.WriteLine(\"veio comprimido, não leu\");\n    }\n}\n\nrecord Frete(decimal Valor, int PrazoDias);",
+            "out": "dentro: Frete { Valor = 21,90, PrazoDias = 3 }\nfora: veio comprimido, não leu"
+          }
         },
         {
           "title": "Aprovado ou pulado",
-          "text": "Sair do teste no começo conta como aprovado. Pular com um motivo mostra que nada foi conferido."
+          "text": "Sair do teste no começo conta como aprovado. Pular com um motivo mostra que nada foi conferido.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class ContratoTestes\n{\n    // Neste computador, ninguém definiu o endereço.\n    static readonly string? Url = Environment\n        .GetEnvironmentVariable(\"TRANSPORTADORA_URL\");\n\n    [Fact]\n    public async Task SaiNoComeco()\n    {\n        if (Url is null) return;\n        await ConferirAsync();\n    }\n\n    [FactComAmbiente(\"TRANSPORTADORA_URL\")]\n    public async Task PulaEDizPorQue() =>\n        await ConferirAsync();\n\n    static async Task ConferirAsync()\n    {\n        using var http = new HttpClient();\n        var resposta = await http.GetStringAsync(Url);\n        Assert.Contains(\"prazo_dias\", resposta);\n    }\n}\n\npublic class FactComAmbienteAttribute : FactAttribute\n{\n    public FactComAmbienteAttribute(string variavel)\n    {\n        if (Environment.GetEnvironmentVariable(variavel)\n            is null) Skip = $\"Falta definir {variavel}.\";\n    }\n}",
+            "out": "passou: SaiNoComeco\npulado: PulaEDizPorQue\n  Falta definir TRANSPORTADORA_URL."
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Achar pelo que está escrito",
-          "text": "A classe do botão mudou, e quem procura por ela se perde. Quem procura o botão Aprovar continua achando."
+          "text": "A classe do botão mudou, e quem procura por ela se perde. Quem procura o botão Aprovar continua achando.",
+          "code": {
+            "lang": "ts",
+            "text": "import { test, expect } from '@playwright/test'\n\n// A classe era btn-primary. Hoje é btn-main.\nconst tela = `\n  <button class=\"btn-main\"\n    onclick=\"this.textContent = 'Aprovado'\">\n    Aprovar\n  </button>`\n\ntest.beforeEach(({ page }) => page.setContent(tela))\n\ntest('procura pela classe', async ({ page }) => {\n  await page.locator('.btn-primary').click({ timeout: 1000 })\n})\n\ntest('procura o botão Aprovar', async ({ page }) => {\n  await page.getByRole('button', { name: 'Aprovar' }).click()\n\n  await expect(page.getByRole('button'))\n    .toHaveText('Aprovado')\n})",
+            "out": "falhou: procura pela classe\n  TimeoutError: locator.click: Timeout 1000ms exceeded.\n  - waiting for locator('.btn-primary')\npassou: procura o botão Aprovar"
+          }
         },
         {
           "title": "Poucas jornadas no alto",
-          "text": "Muitos testes de regra, alguns de componente e poucos de tela. Quanto mais alto, mais lento."
+          "text": "Muitos testes de regra, alguns de componente e poucos de tela. Quanto mais alto, mais lento.",
+          "code": {
+            "lang": "ts",
+            "text": "import { test, expect } from '@playwright/test'\n\nconst podeAprovar = (status: string) =>\n  status === 'Aguardando'\nconst acoes = (status: string) =>\n  podeAprovar(status) ? '<button>Aprovar</button>' : ''\n\n// Muitos: só a regra.\nfor (const [status, pode] of Object.entries({\n  Rascunho: false, Aguardando: true, Confirmado: false,\n  Expedido: false, Entregue: false, Cancelado: false }))\n  test(`regra: ${status}`, () =>\n    expect(podeAprovar(status)).toBe(pode))\n\n// Alguns: um pedaço da tela, sozinho.\nfor (const [status, botoes] of Object.entries({\n  Aguardando: 1, Cancelado: 0 }))\n  test(`componente: ${status}`, async ({ page }) => {\n    await page.setContent(acoes(status))\n    await expect(page.getByRole('button'))\n      .toHaveCount(botoes)\n  })\n\n// Poucos: a jornada, na loja que leva 0,7 s para abrir.\ntest('tela: aprovar um pedido', async ({ page, request }) => {\n  const criado = await request.post('/api/pedidos',\n    { data: { cliente: 'Bia' } })\n  const { id } = await criado.json()\n  await page.goto(`/pedido?id=${id}`)\n  await page.getByRole('button', { name: 'Aprovar' }).click()\n  await expect(page.getByRole('status'))\n    .toHaveText('Confirmado')\n})",
+            "out": "regra: 6 testes, milésimos de segundo cada\ncomponente: 2 testes, décimos de segundo cada\ntela: 1 teste, cerca de 1 s"
+          }
         },
         {
           "title": "A referência com defeito",
-          "text": "Atualizar a imagem de referência sem olhar grava o erro como se fosse o certo."
+          "text": "Atualizar a imagem de referência sem olhar grava o erro como se fosse o certo.",
+          "code": {
+            "lang": "ts",
+            "text": "import { test, expect } from '@playwright/test'\n\n// A referência de ontem foi gravada com \"Aprovar\".\n// Hoje alguém trocou duas letras sem querer.\nconst tela = `<button>Aprovra</button>`\n\ntest('a tela é igual à referência', async ({ page }) => {\n  await page.setContent(tela)\n  await expect(page).toHaveScreenshot('pedido.png')\n})",
+            "out": "$ npx playwright test\nfalhou: a tela é igual à referência\n  Error: expect(page).toHaveScreenshot(expected) failed\n  34 pixels (ratio 0.01 of all image pixels) are different.\n$ npx playwright test --update-snapshots\npassou: a tela é igual à referência\n$ npx playwright test\npassou: a tela é igual à referência"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "O projeto fora da conta",
-          "text": "Dois projetos bem testados fazem uma média bonita. O terceiro não tem teste e some do relatório."
+          "text": "Dois projetos bem testados fazem uma média bonita. O terceiro não tem teste e some do relatório.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Xml.Linq;\n\n// Um pedaço do relatório que a cobertura gera.\nvar relatorio = XDocument.Parse(\"\"\"\n    <coverage>\n      <package name=\"Pedidos\" line-rate=\"0.90\" />\n      <package name=\"Clientes\" line-rate=\"0.82\" />\n    </coverage>\n    \"\"\");\n\n// A lista que alguém escreveu à mão.\nstring[] projetos = [\"Pedidos\", \"Clientes\", \"Relatórios\"];\n\nvar cobertura = relatorio.Descendants(\"package\")\n    .ToDictionary(\n        p => p.Attribute(\"name\")!.Value,\n        p => (decimal)p.Attribute(\"line-rate\")!);\n\nConsole.WriteLine($\"média: {cobertura.Values.Average():P0}\");\n\nforeach (var projeto in projetos)\n    Console.WriteLine(\n        cobertura.TryGetValue(projeto, out var linhas)\n            ? $\"{projeto}: {linhas:P0}\"\n            : $\"{projeto}: fora da conta, sem teste\");",
+            "out": "média: 86%\nPedidos: 90%\nClientes: 82%\nRelatórios: fora da conta, sem teste"
+          }
         },
         {
           "title": "Quebrar de propósito",
-          "text": "Alguém troca um sinal no código. Se nenhum teste falha, falta um caso: o pedido de exatos 200 reais."
+          "text": "Alguém troca um sinal no código. Se nenhum teste falha, falta um caso: o pedido de exatos 200 reais.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class FreteTestes\n{\n    [Theory]\n    [InlineData(100, 20)]\n    [InlineData(300, 0)]\n    [InlineData(200, 0)]   // o limite: o caso que faltava\n    public void Calcular_DependeDoTotal(\n        decimal total, decimal esperado) =>\n        Assert.Equal(esperado, Frete.Calcular(total));\n}\n\npublic static class Frete\n{\n    // A linha certa. Com ela, os três testes passam:\n    //   total >= 200m ? 0m : 20m;\n    // Trocada de propósito, para ver se alguém acusa:\n    public static decimal Calcular(decimal total) =>\n        total > 200m ? 0m : 20m;\n}",
+            "out": "passou: Calcular_DependeDoTotal(total: 100, esperado: 20)\npassou: Calcular_DependeDoTotal(total: 300, esperado: 0)\nfalhou: Calcular_DependeDoTotal(total: 200, esperado: 0)\n  Assert.Equal() Failure: Values differ\n  Expected: 0\n  Actual:   20"
+          }
         },
         {
           "title": "Quarentena tem prazo",
-          "text": "Sem data, o teste desligado fica esquecido. Com data, ele volta a rodar e cobra o conserto."
+          "text": "Sem data, o teste desligado fica esquecido. Com data, ele volta a rodar e cobra o conserto.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class AvisosTestes\n{\n    [Fact(Skip = \"instável\")]\n    public void SemData() => Conferir();\n\n    [FactEmQuarentena(\"2027-01-15\", \"instável\")]\n    public void ComData() => Conferir();\n\n    // O defeito continua aqui, esperando o conserto.\n    static void Conferir() =>\n        Assert.Fail(\"o aviso chegou fora de ordem\");\n}\n\npublic class FactEmQuarentenaAttribute : FactAttribute\n{\n    // O apoio roda tudo em dois dias: 15 e 16 de janeiro.\n    // No seu projeto, use DateTime.Today.\n    public static DateTime Hoje;\n\n    public FactEmQuarentenaAttribute(\n        string ate, string motivo)\n    {\n        if (Hoje <= DateTime.Parse(ate))\n            Skip = $\"Quarentena até {ate}: {motivo}\";\n    }\n}",
+            "out": "hoje é 15/01:\npulado: SemData\n  instável\npulado: ComData\n  Quarentena até 2027-01-15: instável\nhoje é 16/01:\npulado: SemData\n  instável\nfalhou: ComData\n  o aviso chegou fora de ordem"
+          }
         }
       ]
     }

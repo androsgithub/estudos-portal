@@ -49,6 +49,7 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
 - **Botão flutuante:** fica no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. "Nova nota" abre numa janela, já no módulo em que você está.
 - **Exemplos:** todos têm desenho, que se entende sem ler o texto. Quando dá, compara o errado (✗ vermelho) com o certo (✓ verde). Com minuto, vieram da aula; sem minuto, foram criados para o site.
+- **Código no exemplo:** em matéria de programação, o exemplo traz também o código inteiro e em uso: cria o objeto, chama e mostra a saída real, copiada de quando ele rodou. Até 34 linhas e 62 colunas. O uso vem primeiro, os tipos embaixo. Só fica sem código o exemplo que não tem código natural.
 - **Notas:** salvas sozinhas enquanto se escreve. A nota nova só existe depois da primeira letra. `[[` liga a outra nota ou a um assunto do resumo, e cria a nota se ela não existir. Embaixo, "Citada em" mostra quem liga para ela. Se dois aparelhos mudaram a mesma nota sem sincronizar, ficam as duas: a outra ganha "(outro aparelho)" no título.
 - **Publicar:** toda nota nasce particular. Publicar é por nota, abre só para quem tem o link e pode ser desfeito a qualquer hora. O que se escreve depois só vai ao ar com "Publicar mudanças". Ligação para nota particular vira texto comum na página publicada. Apagar a nota também a tira do ar.
 - **Se um pedaço do site não baixar,** a tela avisa e oferece "Tentar de novo".
@@ -73,7 +74,7 @@ Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que 
 | Início | 1500px | Destaque e capas lado a lado, até caberem na altura; daí em diante, no centro |
 | Estudar | janela de 768px | As semanas viram blocos de uns 320px ou mais, lado a lado; dentro da semana, cada passo é um bloco, ou uma linha ao lado do vídeo |
 | Resumo | 1500, 2016 e 2720px | Assuntos em duas, três e quatro colunas |
-| Exemplos | sempre | O desenho cresce até onde a altura da tela deixa, sem empurrar o "Próximo" para fora |
+| Exemplos | sempre | O desenho cresce até onde a altura da tela deixa, sem empurrar o "Próximo" para fora. Com código, o desenho encolhe: os dois ficam lado a lado em tela larga e um embaixo do outro na estreita |
 | Materiais | 990 e 2016px | Aulas e leitura, ou vídeos e livros, lado a lado; depois, as aulas em duas colunas |
 | Notas do módulo | janela de 768px | Cartões que dividem a largura toda |
 | Minhas notas | janela de 1024px | Lista de um lado; do outro, a nota aberta ou as mais recentes em cartões. Abaixo disso, uma tela de cada vez |

@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "O número que mudou de nome",
-          "text": "A coluna guardava 2. O status novo empurrou a lista, e o 2 passou a ser outro."
+          "text": "A coluna guardava 2. O status novo empurrou a lista, e o 2 passou a ser outro.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\nusing var banco = new Banco();\nbanco.Database.EnsureDeleted();\nbanco.Database.EnsureCreated();\nbanco.Add(new Pedido { Status = Antes.Expedido });\nbanco.SaveChanges();\n\n// Sem escolha no mapeamento, o enum vira número.\nint gravado = banco.Database\n    .SqlQuery<int>($\"SELECT Status AS Value FROM Pedidos\")\n    .Single();\n\nConsole.WriteLine($\"gravado: {gravado}\");\nConsole.WriteLine($\"antes:   {(Antes)gravado}\");\nConsole.WriteLine($\"depois:  {(Depois)gravado}\");\n\nenum Antes { Rascunho, Confirmado, Expedido }\nenum Depois { Rascunho, Aguardando, Confirmado, Expedido }\n\nclass Pedido\n{\n    public int Id { get; set; }\n    public Antes Status { get; set; }\n}\n\nclass Banco : DbContext\n{\n    public DbSet<Pedido> Pedidos => Set<Pedido>();\n    protected override void OnConfiguring(\n        DbContextOptionsBuilder o) =>\n        o.UseSqlite(\"Data Source=status.db\");\n}",
+            "out": "gravado: 2\nantes:   Expedido\ndepois:  Confirmado"
+          }
         },
         {
           "title": "Cada parte tem um destino",
-          "text": "O tipo próprio vira texto. O enum vira o nome. O endereço vira duas colunas da mesma tabela."
+          "text": "O tipo próprio vira texto. O enum vira o nome. O endereço vira duas colunas da mesma tabela.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: as classes (o Codigo tira os espaços e usa\n// maiúsculas) e o MostrarTabela, que lê com SQL puro.\nusing var banco = Banco.Novo();\nbanco.Add(new Pedido\n{\n    Codigo = new Codigo(\" cad-1 \"),\n    Status = Status.Confirmado,\n    Endereco = new Endereco(\"Rua A, 10\", \"Campinas\")\n});\nbanco.SaveChanges();\nbanco.MostrarTabela(\"pedido\");\n\npartial class Banco : DbContext\n{\n    protected override void OnModelCreating(ModelBuilder m)\n    {\n        var e = m.Entity<Pedido>().ToTable(\"pedido\");\n        e.Property(p => p.Codigo)\n            .HasColumnName(\"codigo\")\n            .HasConversion(c => c.Valor, v => new Codigo(v));\n        e.Property(p => p.Status)\n            .HasColumnName(\"status\")\n            .HasConversion<string>();\n        e.ComplexProperty(p => p.Endereco, x =>\n        {\n            x.Property(p => p.Rua).HasColumnName(\"rua\");\n            x.Property(p => p.Cidade).HasColumnName(\"cidade\");\n        });\n    }\n}",
+            "out": "codigo: CAD-1\nstatus: Confirmado\nrua: Rua A, 10\ncidade: Campinas"
+          }
         },
         {
           "title": "Levar, recusar ou soltar",
-          "text": "Ao apagar o pai: Cascade leva os filhos, Restrict recusa, SetNull solta a ligação."
+          "text": "Ao apagar o pai: Cascade leva os filhos, Restrict recusa, SetNull solta a ligação.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// Já gravado, no apoio: um cliente, um vendedor\n// e um pedido dos dois, com 2 itens.\nusing var banco = Banco.Novo();\n\nbanco.Vendedores.ExecuteDelete();\nvar pedido = banco.Pedidos.Single();\nvar vendedor = pedido.VendedorId?.ToString() ?? \"nenhum\";\nConsole.WriteLine($\"SetNull: vendedor do pedido: {vendedor}\");\n\ntry { banco.Clientes.ExecuteDelete(); }\ncatch (Exception erro)\n{\n    Console.WriteLine($\"Restrict: {erro.Message}\");\n}\n\nbanco.Pedidos.ExecuteDelete();\nConsole.WriteLine(\n    $\"Cascade: sobraram {banco.Itens.Count()} itens\");\n\npartial class Banco : DbContext\n{\n    protected override void OnModelCreating(ModelBuilder m)\n    {\n        var e = m.Entity<Pedido>();\n        e.HasMany(p => p.Itens).WithOne()\n            .OnDelete(DeleteBehavior.Cascade);\n        e.HasOne(p => p.Cliente).WithMany()\n            .OnDelete(DeleteBehavior.Restrict);\n        e.HasOne(p => p.Vendedor).WithMany()\n            .OnDelete(DeleteBehavior.SetNull);\n    }\n}",
+            "out": "SetNull: vendedor do pedido: nenhum\nRestrict: SQLite Error 19: 'FOREIGN KEY constraint failed'.\nCascade: sobraram 0 itens"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Filtrar aqui ou lá",
-          "text": "Com o ToList antes, vem tudo, e o programa filtra. Com o Where antes, só vem o que serve."
+          "text": "Com o ToList antes, vem tudo, e o programa filtra. Com o Where antes, só vem o que serve.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\nusing (var banco = Banco.Novo())   // no apoio: 32 pedidos\n{\n    var achados = banco.Pedidos.ToList()\n        .Where(p => p.Numero == 10);\n    Mostrar(\"ToList antes\", achados.Count(), banco);\n}\n\nusing (var banco = new Banco())\n{\n    var achados = banco.Pedidos\n        .Where(p => p.Numero == 10).ToList();\n    Mostrar(\"Where antes\", achados.Count, banco);\n}\n\n// O contexto guarda cada linha que veio do banco.\nvoid Mostrar(string caso, int achados, Banco banco)\n{\n    var vieram = banco.ChangeTracker.Entries().Count();\n    Console.WriteLine(\n        $\"{caso}: vieram {vieram}, serviu {achados}\");\n}\n\nclass Pedido\n{\n    public int Id { get; set; }\n    public int Numero { get; set; }\n}",
+            "out": "ToList antes: vieram 32, serviu 1\nWhere antes: vieram 1, serviu 1"
+          }
         },
         {
           "title": "Só as colunas da tela",
-          "text": "A entidade inteira traz o que ninguém vê. A projeção traz três colunas, com a soma pronta."
+          "text": "A entidade inteira traz o que ninguém vê. A projeção traz três colunas, com a soma pronta.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: o pedido (7 colunas), com 3 itens (4 colunas),\n// e um medidor que mostra o que chega em cada consulta.\nusing var banco = Banco.Novo();\n\nvar inteiro = banco.Pedidos.Include(p => p.Itens).Single();\nConsole.WriteLine($\"no contexto: {NoContexto()} objetos\");\nConsole.WriteLine();\nbanco.ChangeTracker.Clear();\n\nvar linha = banco.Pedidos\n    .Select(p => new Linha(\n        p.Numero,\n        p.Cliente,\n        p.Itens.Sum(i => i.Quantidade * i.Preco)))\n    .Single();\nConsole.WriteLine($\"no contexto: {NoContexto()} objetos\");\nConsole.WriteLine($\"{linha.Numero}, {linha.Cliente}, \"\n    + $\"{linha.Total:0.00}\");\n\nint NoContexto() => banco.ChangeTracker.Entries().Count();\n\nrecord Linha(int Numero, string Cliente, decimal Total);",
+            "out": "vieram 11 colunas, 3 linhas\nno contexto: 4 objetos\n\nvieram 3 colunas, 1 linha\nno contexto: 0 objetos\n10, Ana, 50,00"
+          }
         },
         {
           "title": "O banco não fala C#",
-          "text": "Um método seu não tem tradução. Uma comparação de datas tem."
+          "text": "Um método seu não tem tradução. Uma comparação de datas tem.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\nusing var banco = new Banco();\nvar limite = new DateTime(2026, 12, 27);\n\ntry\n{\n    // Compila. Só dá erro ao executar.\n    banco.Pedidos\n        .Where(p => Regras.EstaAtrasado(p, limite))\n        .ToList();\n}\ncatch (InvalidOperationException erro)\n{\n    var traduziu = !erro.Message\n        .Contains(\"could not be translated\");\n    Console.WriteLine($\"meu método virou SQL? {traduziu}\");\n}\n\nvar consulta = banco.Pedidos.Where(p => p.CriadoEm < limite);\nConsole.WriteLine(consulta.ToQueryString());\n\nstatic class Regras\n{\n    public static bool EstaAtrasado(\n        Pedido p, DateTime limite) => p.CriadoEm < limite;\n}",
+            "out": "meu método virou SQL? False\n.param set @limite '2026-12-27 00:00:00'\n\nSELECT \"p\".\"id\", \"p\".\"criado_em\"\nFROM \"pedido\" AS \"p\"\nWHERE \"p\".\"criado_em\" < @limite"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Cento e uma viagens",
-          "text": "Uma viagem traz a lista, e cada pedido faz mais uma. Com a projeção, vai tudo em uma."
+          "text": "Uma viagem traz a lista, e cada pedido faz mais uma. Com a projeção, vai tudo em uma.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\nusing Microsoft.EntityFrameworkCore.Diagnostics;\n\n// No apoio: 100 pedidos, cada um de um cliente.\nusing var banco = Banco.Novo();\n\nforeach (var p in banco.Pedidos.ToList())\n    banco.Entry(p).Reference(x => x.Cliente).Load();\nConsole.WriteLine($\"no laço:  {banco.Viagens} viagens\");\n\nbanco.Viagens = 0;\nvar lista = banco.Pedidos\n    .Select(p => new { p.Numero, Cliente = p.Cliente.Nome })\n    .ToList();\nConsole.WriteLine($\"projeção: {banco.Viagens} viagem\");\nConsole.WriteLine($\"as duas trouxeram {lista.Count} nomes\");\n\npartial class Banco : DbContext\n{\n    public int Viagens;\n\n    // Soma 1 a cada comando que vai ao banco.\n    protected override void OnConfiguring(\n        DbContextOptionsBuilder o) => o\n        .UseSqlite(\"Data Source=viagens.db\")\n        .LogTo(_ => Viagens++,\n            [RelationalEventId.CommandExecuted]);\n}",
+            "out": "no laço:  101 viagens\nprojeção: 1 viagem\nas duas trouxeram 100 nomes"
+          }
         },
         {
           "title": "O contexto anota tudo",
-          "text": "Lido, mudado, novo, apagado. Ao salvar, cada anotação vira um comando, todos na mesma transação."
+          "text": "Lido, mudado, novo, apagado. Ao salvar, cada anotação vira um comando, todos na mesma transação.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: os pedidos 1, 2 e 3 já gravados,\n// e um diário que mostra o que vai ao banco.\nusing var banco = Banco.Novo();\n\nvar pedidos = banco.Pedidos.ToList();   // leu os três\npedidos[1].Status = \"Expedido\";         // mudou o 2\nbanco.Remove(pedidos[2]);               // apagou o 3\nbanco.Add(new Pedido { Id = 4 });       // criou o 4\n\nvar anotacoes = banco.ChangeTracker.Entries<Pedido>()\n    .OrderBy(a => a.Entity.Id);\nforeach (var a in anotacoes)\n    Console.WriteLine($\"pedido {a.Entity.Id}: {a.State}\");\n\nConsole.WriteLine(\"SaveChanges:\");\nbanco.SaveChanges();\n\nclass Pedido\n{\n    public int Id { get; set; }\n    public string Status { get; set; } = \"Rascunho\";\n}",
+            "out": "pedido 1: Unchanged\npedido 2: Modified\npedido 3: Deleted\npedido 4: Added\nSaveChanges:\n  BEGIN\n  DELETE FROM \"Pedidos\"\n  UPDATE \"Pedidos\" SET \"Status\" = @p0\n  INSERT INTO \"Pedidos\" (\"Id\", \"Status\")\n  COMMIT"
+          }
         },
         {
           "title": "Duas listas se multiplicam",
-          "text": "10 itens e 10 avisos juntos dão 100 linhas. Separados, dão 21, em três consultas."
+          "text": "10 itens e 10 avisos juntos dão 100 linhas. Separados, dão 21, em três consultas.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: um pedido com 10 itens e 10 avisos, e um\n// medidor que conta as linhas de cada consulta.\nusing var banco = Banco.Novo();\n\nvar consulta = banco.Pedidos\n    .Include(p => p.Itens)\n    .Include(p => p.Avisos);\n\nConsole.WriteLine(\"uma consulta:\");\nconsulta.AsSingleQuery().ToList();\n\nbanco.ChangeTracker.Clear();\nConsole.WriteLine(\"separadas:\");\nvar pedido = consulta.AsSplitQuery().ToList().Single();\n\n// O resultado é o mesmo. O que muda é o caminho.\nConsole.WriteLine($\"{pedido.Itens.Count} itens e \"\n    + $\"{pedido.Avisos.Count} avisos\");\n\nclass Pedido\n{\n    public int Id { get; set; }\n    public List<Item> Itens { get; } = [];\n    public List<Aviso> Avisos { get; } = [];\n}",
+            "out": "uma consulta:\n  100 linhas\nseparadas:\n  1 linha\n  10 linhas\n  10 linhas\n10 itens e 10 avisos"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "O filtro entra sozinho",
-          "text": "À mão, um dia alguém esquece. No mapeamento, a loja entra em toda consulta."
+          "text": "À mão, um dia alguém esquece. No mapeamento, a loja entra em toda consulta.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// Gravados, no apoio: 2 pedidos da loja A e 1 da loja B.\nBanco.Preparar();\n\nConsole.WriteLine(\"à mão, loja A:\");\nusing var aMao = new Banco(\"A\");\nMostrar(\"lista\", aMao.Pedidos.Where(p => p.Loja == \"A\"));\nMostrar(\"relatório\", aMao.Pedidos);   // alguém esqueceu\n\nConsole.WriteLine(\"no mapeamento, loja A:\");\nusing var comFiltro = new BancoComFiltro(\"A\");\nMostrar(\"lista\", comFiltro.Pedidos);\nMostrar(\"relatório\", comFiltro.Pedidos);\n\nvoid Mostrar(string tela, IQueryable<Pedido> consulta) =>\n    Console.WriteLine($\"  {tela}: \" + string.Join(\", \",\n        consulta.Select(p => $\"{p.Cliente} ({p.Loja})\")));\n\nclass BancoComFiltro(string loja) : Banco(loja)\n{\n    protected override void OnModelCreating(ModelBuilder m) =>\n        m.Entity<Pedido>().HasQueryFilter(\n            \"Loja\", p => p.Loja == LojaAtual);\n}",
+            "out": "à mão, loja A:\n  lista: Ana (A), Rui (A)\n  relatório: Ana (A), Rui (A), Bia (B)\nno mapeamento, loja A:\n  lista: Ana (A), Rui (A)\n  relatório: Ana (A), Rui (A)"
+          }
         },
         {
           "title": "Apagar vira marcar",
-          "text": "O interceptador troca o DELETE por uma data. A linha some da tela e fica na tabela."
+          "text": "O interceptador troca o DELETE por uma data. A linha some da tela e fica na tabela.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\nusing var banco = Banco.Novo();   // pedidos 6, 7 e 8\n\nbanco.Remove(banco.Pedidos.Single(p => p.Id == 7));\nbanco.SaveChanges();\n\nConsole.WriteLine(\"na tela:\");\nforeach (var p in banco.Pedidos)\n    Console.WriteLine($\"  {p.Id}\");\n\nConsole.WriteLine(\"na tabela:\");\nforeach (var p in banco.Pedidos.IgnoreQueryFilters())\n    Console.WriteLine(p.ExcluidoEm is null\n        ? $\"  {p.Id}\"\n        : $\"  {p.Id}, saiu em {p.ExcluidoEm:dd/MM}\");\n\npartial class Banco : DbContext\n{\n    // A ExclusaoLogica está no apoio: troca o DELETE por\n    // uma data. Escrever o miolo dela é o passo 3 do lab.\n    protected override void OnConfiguring(\n        DbContextOptionsBuilder o) => o\n        .UseSqlite(\"Data Source=marcar.db\")\n        .AddInterceptors(new ExclusaoLogica());\n\n    protected override void OnModelCreating(ModelBuilder m) =>\n        m.Entity<Pedido>().HasQueryFilter(\n            \"Excluido\", p => p.ExcluidoEm == null);\n}",
+            "out": "na tela:\n  6\n  8\nna tabela:\n  6\n  7, saiu em 30/12\n  8"
+          }
         },
         {
           "title": "Quem olha primeiro",
-          "text": "Antes da troca, a auditoria anota \"apagado\". Depois dela, anota o que aconteceu."
+          "text": "Antes da troca, a auditoria anota \"apagado\". Depois dela, anota o que aconteceu.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\nusing Microsoft.EntityFrameworkCore.Diagnostics;\n\n// No apoio: a ExclusaoLogica, que troca o apagar por uma\n// data, e o Excluir, que apaga um cliente nesta ordem.\nConsole.Write(\"auditoria antes:  \");\nBanco.Excluir(new Auditoria(), new ExclusaoLogica());\n\nConsole.Write(\"auditoria depois: \");\nBanco.Excluir(new ExclusaoLogica(), new Auditoria());\n\nclass Auditoria : SaveChangesInterceptor\n{\n    public override InterceptionResult<int> SavingChanges(\n        DbContextEventData dados, InterceptionResult<int> r)\n    {\n        var mudanca = dados.Context!.ChangeTracker\n            .Entries<Cliente>().Single();\n\n        var data = mudanca.Entity.ExcluidoEm;\n        Console.WriteLine(\n            mudanca.State == EntityState.Deleted\n                ? \"apagado\"\n                : $\"ganhou data ({data:dd/MM})\");\n        return r;\n    }\n}",
+            "out": "auditoria antes:  apagado\nauditoria depois: ganhou data (30/12)"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Copiar antes de apagar",
-          "text": "Apagar e criar perde os dados. Criar, copiar e só então apagar mantém todos."
+          "text": "Apagar e criar perde os dados. Criar, copiar e só então apagar mantém todos.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore.Migrations;\n\n// O Testar, no apoio, cria um banco com dois clientes,\n// roda os passos da migration e lê a coluna telefone.\nBanco.Testar(\"apagar e criar\", ApagarECriar);\nBanco.Testar(\"criar, copiar, apagar\", CriarCopiarApagar);\n\nvoid ApagarECriar(MigrationBuilder m)\n{\n    m.DropColumn(\"fone\", \"cliente\");\n    m.AddColumn<int>(\"telefone\", \"cliente\",\n        defaultValue: 0);\n}\n\nvoid CriarCopiarApagar(MigrationBuilder m)\n{\n    m.AddColumn<int>(\"telefone\", \"cliente\",\n        nullable: true);\n    m.Sql(\"UPDATE cliente SET telefone = fone::int\");\n    m.AlterColumn<int>(\"telefone\", \"cliente\",\n        nullable: false, oldNullable: true);\n    m.DropColumn(\"fone\", \"cliente\");\n}",
+            "out": "apagar e criar: 0, 0\ncriar, copiar, apagar: 9123, 9456"
+          }
         },
         {
           "title": "Rui salvou depois",
-          "text": "Os dois leram a versão 1. Ana gravou a 2. A gravação de Rui procura a 1 e não acha."
+          "text": "Os dois leram a versão 1. Ana gravou a 2. A gravação de Rui procura a 1 e não acha.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: o pedido 10, na versão 1.\nusing var banco = Banco.Novo();\n\nint anaLeu = banco.Pedidos.Single(p => p.Id == 10).Versao;\nint ruiLeu = banco.Pedidos.Single(p => p.Id == 10).Versao;\n\nGravar(\"Ana\", anaLeu, \"Cancelado\");\nGravar(\"Rui\", ruiLeu, \"Confirmado\");\n\nbanco.ChangeTracker.Clear();\nvar final = banco.Pedidos.Single(p => p.Id == 10);\nConsole.WriteLine(\n    $\"no banco: {final.Status}, versão {final.Versao}\");\n\n// Com IsRowVersion, o EF Core põe este Where sozinho e\n// lança DbUpdateConcurrencyException se achar 0 linhas.\nvoid Gravar(string quem, int leu, string status)\n{\n    int linhas = banco.Pedidos\n        .Where(p => p.Id == 10 && p.Versao == leu)\n        .ExecuteUpdate(s => s\n            .SetProperty(p => p.Status, status)\n            .SetProperty(p => p.Versao, leu + 1));\n    Console.WriteLine(\n        $\"{quem} procurou a {leu}: {linhas} linha(s)\");\n}",
+            "out": "Ana procurou a 1: 1 linha(s)\nRui procurou a 1: 0 linha(s)\nno banco: Cancelado, versão 2"
+          }
         },
         {
           "title": "O verde que engana",
-          "text": "O InMemory aceita o código repetido. O PostgreSQL recusa. Só um deles é o da produção."
+          "text": "O InMemory aceita o código repetido. O PostgreSQL recusa. Só um deles é o da produção.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.EntityFrameworkCore;\n\n// No apoio: o endereço do PostgreSQL de teste.\nGravarDois(\"InMemory\", new DbContextOptionsBuilder()\n    .UseInMemoryDatabase(\"loja\").Options);\nGravarDois(\"PostgreSQL\", new DbContextOptionsBuilder()\n    .UseNpgsql(Servidor.Conexao).Options);\n\nvoid GravarDois(string nome, DbContextOptions opcoes)\n{\n    using var banco = new Banco(opcoes);\n    banco.Database.EnsureDeleted();\n    banco.Database.EnsureCreated();\n    banco.Add(new Produto { Codigo = \"CAD-1\" });\n    banco.Add(new Produto { Codigo = \"CAD-1\" });\n    try\n    {\n        var gravou = banco.SaveChanges();\n        Console.WriteLine($\"{nome}: aceitou {gravou}\");\n    }\n    catch (DbUpdateException)\n    {\n        Console.WriteLine($\"{nome}: recusou o repetido\");\n    }\n}\n\nclass Banco(DbContextOptions o) : DbContext(o)\n{\n    protected override void OnModelCreating(ModelBuilder m) =>\n        m.Entity<Produto>()\n            .HasIndex(p => p.Codigo).IsUnique();\n}",
+            "out": "InMemory: aceitou 2\nPostgreSQL: recusou o repetido"
+          }
         }
       ]
     }

@@ -24,6 +24,7 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.
 - `public/capas/`: capas em voxel (SVG, 360 × 640) e quadros dos vídeos.
 - `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.
+- `code` em um exemplo do JSON de estudo: `lang`, `text` e `out`, o código em uso e a saída real. Quem pinta é `src/lib/paint.ts`.
 - `src/ui/presets.tsx`: desenhos citados por `"type": "svg", "preset": "…"`.
 
 **Semanas:** com `weeks`, todo item de `topics`, `questions`, `flashcards` e `videos` precisa de `"week": 1`, 2, 3… (os testes conferem). **Assunto novo entra no fim de `topics`:** a posição é o endereço dele, usado nas notas; a tela ordena pela semana.

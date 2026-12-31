@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "A porta que ninguém olhou",
-          "text": "A versão 2 tem login e testes. A versão 1 continua no ar, sem nenhum dos dois."
+          "text": "A versão 2 tem login e testes. A versão 1 continua no ar, sem nenhum dos dois.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.AspNetCore.Authorization;\n\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddAuthentication().AddBearerToken();\nbuilder.Services.AddAuthorization();\nawait using var app = builder.Build();\n\napp.MapGet(\"/v1/clientes/exportar\", () => \"Ana, Beto\");\napp.MapGet(\"/v2/clientes/exportar\", () => \"Ana, Beto\")\n    .RequireAuthorization();\nawait app.StartAsync();\n\n// Alguém de fora, sem login, tenta as duas portas.\nawait TentarAsync(\"/v2/clientes/exportar\");\nawait TentarAsync(\"/v1/clientes/exportar\");\n\n// A defesa: listar toda rota no ar que não pede login.\nvar noAr = app.Services\n    .GetRequiredService<EndpointDataSource>();\nforeach (var rota in noAr.Endpoints)\n    if (rota.Metadata.GetMetadata<IAuthorizeData>() is null)\n        Console.WriteLine($\"sem login: {rota.DisplayName}\");\n\nasync Task TentarAsync(string rota)\n{\n    var url = app.Urls.First() + rota;\n    var r = await new HttpClient().GetAsync(url);\n    var corpo = await r.Content.ReadAsStringAsync();\n    Console.WriteLine($\"{rota}: {(int)r.StatusCode} {corpo}\");\n}",
+            "out": "/v2/clientes/exportar: 401 \n/v1/clientes/exportar: 200 Ana, Beto\nsem login: HTTP: GET /v1/clientes/exportar"
+          }
         },
         {
           "title": "De que lado da linha",
-          "text": "A tela, o arquivo e a transportadora estão do lado de fora. Tudo o que cruza a linha é conferido."
+          "text": "A tela, o arquivo e a transportadora estão do lado de fora. Tudo o que cruza a linha é conferido.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\n\n// Cada texto foi escrito por alguém do lado de fora.\nReceber(\"tela\", \"\"\"{\"item\":\"caneta\",\"valor\":5}\"\"\");\nReceber(\"tela\", \"\"\"{\"item\":\"caneta\",\"valor\":-5}\"\"\");\nReceber(\"arquivo\", \"\"\"{\"item\":\"lápis\",\"valor\":2}\"\"\");\nReceber(\"arquivo\", \"item;valor\");\nReceber(\"transportadora\", \"\"\"{\"item\":\"frete\",\"valor\":20}\"\"\");\nReceber(\"transportadora\", \"\"\"{\"mensagem\":\"manutenção\"}\"\"\");\n\n// A linha: só passa para dentro o que foi conferido.\nvoid Receber(string deOnde, string texto)\n{\n    var linha = Conferir(texto);\n    Console.WriteLine(linha is null\n        ? $\"{deOnde}: barrado\"\n        : $\"{deOnde}: gravou {linha.Item}, {linha.Valor}\");\n}\n\nLinha? Conferir(string texto)\n{\n    try\n    {\n        var linha = JsonSerializer.Deserialize<Linha>(\n            texto, JsonSerializerOptions.Web);\n        return linha is { Item: not null, Valor: > 0 }\n            ? linha : null;\n    }\n    catch (JsonException) { return null; }\n}\n\nrecord Linha(string? Item, decimal Valor);",
+            "out": "tela: gravou caneta, 5\ntela: barrado\narquivo: gravou lápis, 2\narquivo: barrado\ntransportadora: gravou frete, 20\ntransportadora: barrado"
+          }
         },
         {
           "title": "Quanto a falha alcança",
-          "text": "Com o usuário dono, a falha apaga tudo. Com um usuário limitado, ela para onde a permissão termina."
+          "text": "Com o usuário dono, a falha apaga tudo. Com um usuário limitado, ela para onde a permissão termina.",
+          "code": {
+            "lang": "sql",
+            "text": "\\pset tuples_only on\ncreate table pedido (id int, total int);\ninsert into pedido values (1, 50), (2, 80);\n\ncreate role limitado;\ngrant select, insert, update on pedido to limitado;\n\n\\echo 'A falha com o usuário dono:'\nbegin;\ndelete from pedido;\nselect 'sobraram ' || count(*) from pedido;\nrollback;   -- desfaz, para testar o outro\n\n\\echo 'A mesma falha com o usuário limitado:'\nset role limitado;\nupdate pedido set total = 0 where id = 1\nreturning 'alterou o pedido ' || id;\ndelete from pedido;\nselect 'sobraram ' || count(*) from pedido;\n\n-- Limpeza do exemplo.\nreset role;\ndrop owned by limitado;\ndrop role limitado;",
+            "out": "A falha com o usuário dono:\n sobraram 0\n\nA mesma falha com o usuário limitado:\n alterou o pedido 1\n\nERROR:  permission denied for table pedido\n sobraram 2"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Colado ou separado",
-          "text": "Colado, o texto da pessoa muda o comando. Separado, ele é só um valor."
+          "text": "Colado, o texto da pessoa muda o comando. Separado, ele é só um valor.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.Data.Sqlite;\n\nvar banco = new SqliteConnection(\"Data Source=:memory:\");\nbanco.Open();\nnew SqliteCommand(\"\"\"\n    CREATE TABLE produto (nome TEXT, publicado INTEGER);\n    INSERT INTO produto VALUES\n        ('caneca', 1), ('garrafa', 1), ('rascunho', 0);\n    \"\"\", banco).ExecuteNonQuery();\n\nvar busca = \"' OR 1=1 --\";   // o que a pessoa digitou\n\n// Colado: o texto vira pedaço do comando.\nvar colado = new SqliteCommand(\n    \"SELECT nome FROM produto WHERE publicado = 1 \" +\n    $\"AND nome LIKE '%{busca}%'\", banco);\nMostrar(\"colado\", colado);\n\n// Separado: o comando tem um lugar, e o texto vai ao lado.\nvar separado = new SqliteCommand(\n    \"SELECT nome FROM produto WHERE publicado = 1 \" +\n    \"AND nome LIKE @p0\", banco);\nseparado.Parameters.AddWithValue(\"@p0\", $\"%{busca}%\");\nMostrar(\"separado\", separado);\n\nvoid Mostrar(string caso, SqliteCommand comando)\n{\n    var nomes = new List<string>();\n    using var linhas = comando.ExecuteReader();\n    while (linhas.Read()) nomes.Add(linhas.GetString(0));\n    Console.WriteLine($\"{caso}: achou {nomes.Count}. \"\n        + string.Join(\", \", nomes));\n}",
+            "out": "colado: achou 3. caneca, garrafa, rascunho\nseparado: achou 0."
+          }
         },
         {
           "title": "A pasta que começa igual",
-          "text": "Sem a barra no fim, `manuais-internos` passa por `manuais`. Com a barra, não passa."
+          "text": "Sem a barra no fim, `manuais-internos` passa por `manuais`. Com a barra, não passa.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pasta = Path.GetFullPath(\"/dados/manuais\");\n\nforeach (var pedido in new[]\n{\n    \"garantia.txt\",\n    \"../manuais-internos/custos.txt\",\n})\n{\n    // Resolve os \"..\" e chega ao caminho de verdade.\n    var caminho = Path.GetFullPath(pedido, pasta);\n\n    var semBarra = caminho.StartsWith(\n        pasta, StringComparison.Ordinal);\n    var comBarra = caminho.StartsWith(\n        pasta + Path.DirectorySeparatorChar,\n        StringComparison.Ordinal);\n\n    Console.WriteLine(pedido);\n    Console.WriteLine($\"  sem a barra: {Dizer(semBarra)}\");\n    Console.WriteLine($\"  com a barra: {Dizer(comBarra)}\");\n}\n\nstring Dizer(bool passou) => passou ? \"passou\" : \"barrado\";",
+            "out": "garantia.txt\n  sem a barra: passou\n  com a barra: passou\n../manuais-internos/custos.txt\n  sem a barra: passou\n  com a barra: barrado"
+          }
         },
         {
           "title": "A etiqueta e o conteúdo",
-          "text": "Quem envia escreve a etiqueta. Os primeiros bytes mostram o que o arquivo é."
+          "text": "Quem envia escreve a etiqueta. Os primeiros bytes mostram o que o arquivo é.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text;\n\n// Todo PNG começa com estes oito bytes.\nbyte[] marcaPng = [0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10];\n\n// Quem envia escreve o nome, o tipo e o conteúdo.\nvar foto = new Envio(\"caneca.png\", \"image/png\",\n    [.. marcaPng, 0, 0, 0, 13]);\nvar falsa = new Envio(\"foto.png\", \"image/png\",\n    Encoding.UTF8.GetBytes(\"<script>alert(1)</script>\"));\n\nReceber(foto);\nReceber(falsa);\n\nvoid Receber(Envio e)\n{\n    Console.WriteLine($\"{e.Nome}, etiqueta {e.Tipo}\");\n    var ehPng = e.Bytes.AsSpan().StartsWith(marcaPng);\n    Console.WriteLine(ehPng\n        ? \"  o conteúdo é PNG: aceita\"\n        : \"  o conteúdo não é PNG: recusa\");\n}\n\nrecord Envio(string Nome, string Tipo, byte[] Bytes);",
+            "out": "caneca.png, etiqueta image/png\n  o conteúdo é PNG: aceita\nfoto.png, etiqueta image/png\n  o conteúdo não é PNG: recusa"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Texto ou marca",
-          "text": "O `innerHTML` lê o texto como página, e ele pode rodar. O `textContent` só mostra."
+          "text": "O `innerHTML` lê o texto como página, e ele pode rodar. O `textContent` só mostra.",
+          "code": {
+            "lang": "html",
+            "text": "<!-- Abra no navegador e olhe o console (F12). -->\n<h1>Avaliações</h1>\n<p id=\"marca\"></p>\n<p id=\"letras\"></p>\n\n<script>\n  // Quem comprou a caneca escreveu isto como avaliação.\n  const avaliacao = '<img src=x onerror=\"rodou()\">'\n\n  function rodou() {\n    console.log('o código da avaliação rodou')\n  }\n\n  const marca = document.querySelector('#marca')\n  marca.innerHTML = avaliacao       // errado: vira imagem\n\n  const letras = document.querySelector('#letras')\n  letras.textContent = avaliacao    // certo: só letras\n\n  console.log('innerHTML criou:', marca.children.length)\n  console.log('textContent criou:', letras.children.length)\n  console.log('na tela:', letras.innerText)\n</script>",
+            "out": "innerHTML criou: 1\ntextContent criou: 0\nna tela: <img src=x onerror=\"rodou()\">\no código da avaliação rodou"
+          }
         },
         {
           "title": "O que o CORS não segura",
-          "text": "O outro site chama, a API grava, e só a leitura da resposta é barrada."
+          "text": "O outro site chama, a API grava, e só a leitura da resposta é barrada.",
+          "code": {
+            "lang": "csharp",
+            "text": "var builder = WebApplication.CreateBuilder();\nbuilder.Services.AddCors(o => o.AddDefaultPolicy(p =>\n    p.WithOrigins(\"https://loja.exemplo\")));\nawait using var app = builder.Build();\napp.UseCors();\n\nvar gravados = 0;\napp.MapPost(\"/pedidos\", () => $\"pedido {++gravados}\");\nawait app.StartAsync();\n\nawait ChamarAsync(\"https://loja.exemplo\");\nawait ChamarAsync(\"https://outro.exemplo\");\nConsole.WriteLine($\"a API gravou {gravados} pedidos\");\n\n// O navegador escreve a origem e olha o cabeçalho que volta.\nasync Task ChamarAsync(string origem)\n{\n    var api = new HttpClient();\n    api.DefaultRequestHeaders.Add(\"Origin\", origem);\n    var url = app.Urls.First() + \"/pedidos\";\n    var r = await api.PostAsync(url, null);\n\n    var podeLer = r.Headers.Contains(\n        \"Access-Control-Allow-Origin\");\n    Console.WriteLine($\"{origem}: {(int)r.StatusCode}, \" +\n        (podeLer ? \"pode ler\" : \"o navegador barra\"));\n}",
+            "out": "https://loja.exemplo: 200, pode ler\nhttps://outro.exemplo: 200, o navegador barra\na API gravou 2 pedidos"
+          }
         },
         {
           "title": "A moldura invisível",
-          "text": "A pessoa vê o brinde e clica na loja, que está por cima, transparente. O `frame-ancestors` proíbe a moldura."
+          "text": "A pessoa vê o brinde e clica na loja, que está por cima, transparente. O `frame-ancestors` proíbe a moldura.",
+          "code": {
+            "lang": "csharp",
+            "text": "await using var app = WebApplication.Create();\n\n// Toda rota sai com a proibição, menos a esquecida.\napp.Use((http, proximo) =>\n{\n    if (http.Request.Path != \"/esquecida\")\n        http.Response.Headers.ContentSecurityPolicy =\n            \"frame-ancestors 'none'\";\n    return proximo(http);\n});\napp.MapGet(\"/esquecida\", () => \"botão confirmar\");\napp.MapGet(\"/confirmar\", () => \"botão confirmar\");\nawait app.StartAsync();\n\nawait VerAsync(\"/esquecida\");\nawait VerAsync(\"/confirmar\");\n\n// O navegador lê este cabeçalho antes de abrir a moldura.\nasync Task VerAsync(string rota)\n{\n    var url = app.Urls.First() + rota;\n    var r = await new HttpClient().GetAsync(url);\n\n    var regra = r.Headers.TryGetValues(\n        \"Content-Security-Policy\", out var valores)\n        ? valores.First()\n        : \"nenhuma regra, abre em qualquer moldura\";\n    Console.WriteLine($\"{rota}: {regra}\");\n}",
+            "out": "/esquecida: nenhuma regra, abre em qualquer moldura\n/confirmar: frame-ancestors 'none'"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Três ferramentas",
-          "text": "O hash diz se mudou. A cifra esconde e devolve. A assinatura prova quem escreveu."
+          "text": "O hash diz se mudou. A cifra esconde e devolve. A assinatura prova quem escreveu.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\nusing System.Text;\n\nvar texto = Encoding.UTF8.GetBytes(\"frete 20\");\nvar alterado = Encoding.UTF8.GetBytes(\"frete 90\");\nvar chave = RandomNumberGenerator.GetBytes(32);\n\n// Hash: diz se mudou. Não usa chave e não volta.\nConsole.WriteLine($\"hash do original: {Hash(texto)}\");\nConsole.WriteLine($\"hash do alterado: {Hash(alterado)}\");\n\n// Cifra: esconde, e volta com a chave.\nvar numero = RandomNumberGenerator.GetBytes(12);\nvar escondido = new byte[texto.Length];\nvar selo = new byte[16];\nusing var aes = new AesGcm(chave, tagSizeInBytes: 16);\naes.Encrypt(numero, texto, escondido, selo);\nvar volta = new byte[texto.Length];\naes.Decrypt(numero, escondido, selo, volta);\nvar lido = Encoding.UTF8.GetString(volta);\nConsole.WriteLine($\"cifra aberta com a chave: {lido}\");\n\n// Assinatura: todos leem, e só quem tem a chave assina.\nvar assinatura = HMACSHA256.HashData(chave, texto);\nConsole.WriteLine($\"original confere? {Confere(texto)}\");\nConsole.WriteLine($\"alterado confere? {Confere(alterado)}\");\n\nstring Hash(byte[] dados) =>\n    Convert.ToHexString(SHA256.HashData(dados))[..12];\n\nbool Confere(byte[] recebido) =>\n    CryptographicOperations.FixedTimeEquals(\n        assinatura, HMACSHA256.HashData(chave, recebido));",
+            "out": "hash do original: BE575357FB6A\nhash do alterado: CA822AD69783\ncifra aberta com a chave: frete 20\noriginal confere? True\nalterado confere? False"
+          }
         },
         {
           "title": "O chaveiro que foi junto",
-          "text": "Dentro do contêiner, as chaves somem com ele. Em um volume, a versão nova encontra as mesmas."
+          "text": "Dentro do contêiner, as chaves somem com ele. Em um volume, a versão nova encontra as mesmas.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Cryptography;\nusing Microsoft.AspNetCore.DataProtection;\n\n// Cada contêiner nasce com uma pasta só dele.\nPublicar(\"dentro do contêiner\", NovaPasta(), NovaPasta());\n\n// O volume fica de fora, e os dois usam o mesmo.\nvar volume = NovaPasta();\nPublicar(\"em um volume\", volume, volume);\n\nvoid Publicar(string caso, string doVelho, string doNovo)\n{\n    // O contêiner velho protege o token e sai do ar.\n    var guardado = Protetor(doVelho).Protect(\"token-123\");\n    try\n    {\n        var lido = Protetor(doNovo).Unprotect(guardado);\n        Console.WriteLine($\"{caso}: o novo abriu {lido}\");\n    }\n    catch (CryptographicException)\n    {\n        Console.WriteLine($\"{caso}: o novo não abre mais\");\n    }\n}\n\nIDataProtector Protetor(string pastaDasChaves) =>\n    DataProtectionProvider\n        .Create(new DirectoryInfo(pastaDasChaves))\n        .CreateProtector(\"Loja.Frete.Token.v1\");\n\nstring NovaPasta() =>\n    Directory.CreateTempSubdirectory(\"chaves\").FullName;",
+            "out": "dentro do contêiner: o novo não abre mais\nem um volume: o novo abriu token-123"
+          }
         },
         {
           "title": "Apagar não troca",
-          "text": "O commit novo tira a chave da pasta. O histórico guarda, e só trocar resolve."
+          "text": "O commit novo tira a chave da pasta. O histórico guarda, e só trocar resolve.",
+          "code": {
+            "lang": "sh",
+            "text": "git init -q loja\ncd loja\n\n# Primeiro commit: a chave entrou sem ninguém ver.\necho '{ \"Token\": \"chave-falsa-123\" }' > appsettings.json\ngit add .\ngit commit -qm \"liga a transportadora\"\n\n# Segundo commit: alguém apagou o arquivo.\ngit rm -q appsettings.json\ngit commit -qm \"tira a chave\"\n\necho \"arquivos na pasta: $(ls | wc -l)\"\necho \"no histórico:\"\ngit show HEAD~1:appsettings.json\n\n# O que resolve: criar outra chave na transportadora\n# e cancelar esta. Limpar o histórico vem depois.",
+            "out": "arquivos na pasta: 0\nno histórico:\n{ \"Token\": \"chave-falsa-123\" }"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Todos com o mesmo IP",
-          "text": "Sem configurar, a API só vê o IP do proxy. Configurada, ela vê o de cada cliente."
+          "text": "Sem configurar, a API só vê o IP do proxy. Configurada, ela vê o de cada cliente.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Net;\nusing Microsoft.AspNetCore.HttpOverrides;\n\nawait ContarAsync(\"sem configurar\", configurar: false);\nawait ContarAsync(\"configurada\", configurar: true);\n\nasync Task ContarAsync(string caso, bool configurar)\n{\n    await using var app = WebApplication.Create();\n    if (configurar)\n        app.UseForwardedHeaders(new()\n        {\n            ForwardedHeaders = ForwardedHeaders.XForwardedFor,\n            // O endereço do seu proxy. Aqui, esta máquina.\n            KnownProxies = { IPAddress.Loopback },\n        });\n    var ips = new HashSet<IPAddress?>();\n    app.MapGet(\"/\", (HttpContext http) =>\n        { ips.Add(http.Connection.RemoteIpAddress); });\n    await app.StartAsync();\n\n    // Três clientes, e o proxy anota o IP de cada um.\n    foreach (var cliente in new[]\n        { \"203.0.113.5\", \"203.0.113.6\", \"203.0.113.7\" })\n    {\n        var proxy = new HttpClient();\n        proxy.DefaultRequestHeaders.Add(\n            \"X-Forwarded-For\", cliente);\n        await proxy.GetAsync(app.Urls.First());\n    }\n    Console.WriteLine($\"{caso}, a API vê {ips.Count}:\");\n    foreach (var ip in ips) Console.WriteLine($\"  {ip}\");\n}",
+            "out": "sem configurar, a API vê 1:\n  127.0.0.1\nconfigurada, a API vê 3:\n  203.0.113.5\n  203.0.113.6\n  203.0.113.7"
+          }
         },
         {
           "title": "Quem escreveu o endereço",
-          "text": "O começo da lista pode ser inventado. O fim foi escrito pelo seu proxy."
+          "text": "O começo da lista pode ser inventado. O fim foi escrito pelo seu proxy.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.AspNetCore.HttpOverrides;\n\nawait using var app = WebApplication.Create();\n\n// Errado: acredita no começo da lista.\napp.Use((http, proximo) =>\n{\n    var lista = http.Request.Headers[\"X-Forwarded-For\"];\n    var comeco = $\"{lista}\".Split(',')[0];\n    Console.WriteLine($\"o cabeçalho: {lista}\");\n    Console.WriteLine($\"o começo: {comeco}\");\n    return proximo(http);\n});\n\n// Certo: lê uma entrada, a do fim, que é a do proxy.\napp.UseForwardedHeaders(new()\n{\n    ForwardedHeaders = ForwardedHeaders.XForwardedFor,\n    ForwardLimit = 1,\n});\napp.MapGet(\"/\", (HttpContext http) => Console.WriteLine(\n    $\"o fim: {http.Connection.RemoteIpAddress}\"));\nawait app.StartAsync();\n\n// Quem chama inventa o começo. O proxy anota o fim.\nvar inventado = \"1.2.3.4\";\nvar real = \"203.0.113.5\";\nvar proxy = new HttpClient();\nproxy.DefaultRequestHeaders.Add(\n    \"X-Forwarded-For\", $\"{inventado}, {real}\");\nawait proxy.GetAsync(app.Urls.First());",
+            "out": "o cabeçalho: 1.2.3.4, 203.0.113.5\no começo: 1.2.3.4\no fim: 203.0.113.5"
+          }
         },
         {
           "title": "As primeiras horas",
-          "text": "Corte o acesso, guarde as provas, meça o que saiu e avise. Nesta ordem."
+          "text": "Corte o acesso, guarde as provas, meça o que saiu e avise. Nesta ordem.",
+          "code": {
+            "lang": "sql",
+            "text": "\\pset tuples_only on\ncreate table sessao (usuario text, ativa boolean);\ninsert into sessao values ('bia', true), ('caio', true);\ncreate table registro (em time, usuario text, viu text);\ninsert into registro values ('02:10', 'bia', 'Ana'),\n  ('02:11', 'bia', 'Beto'), ('09:00', 'caio', 'Ana');\n\n\\echo '1. cortar a sessão roubada, a da bia'\nupdate sessao set ativa = false where usuario = 'bia'\nreturning usuario, 'ativa: ' || ativa;\n\n\\echo '2. guardar uma cópia do registro, a prova'\ncreate table prova as select * from registro;\nselect count(*) || ' linhas guardadas' from prova;\n\n\\echo '3. medir quem e desde quando'\nselect 'desde ' || min(em), count(distinct viu) || ' pessoas'\nfrom prova where usuario = 'bia';\n\n\\echo '4. avisar as pessoas e a ANPD'\nselect string_agg(distinct viu, ', ')\nfrom prova where usuario = 'bia';",
+            "out": "1. cortar a sessão roubada, a da bia\n bia     | ativa: false\n\n2. guardar uma cópia do registro, a prova\n 3 linhas guardadas\n\n3. medir quem e desde quando\n desde 02:10:00 | 2 pessoas\n\n4. avisar as pessoas e a ANPD\n Ana, Beto"
+          }
         }
       ]
     }

@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "Falhar no início",
-          "text": "Sem conferir, o erro espera o primeiro pedido. Conferindo, o programa nem sobe, e você vê na hora."
+          "text": "Sem conferir, o erro espera o primeiro pedido. Conferindo, o programa nem sobe, e você vê na hora.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.Extensions.Options;\n\nawait SubirAsync(\"sem conferir\", conferir: false);\nawait SubirAsync(\"conferindo\", conferir: true);\n\nasync Task SubirAsync(string caso, bool conferir)\n{\n    var builder = WebApplication.CreateBuilder();\n    var frete = builder.Services.AddOptions<Frete>()\n        .BindConfiguration(\"Frete\")\n        .Validate(f => f.Url != \"\", \"falta Frete:Url\");\n    if (conferir) frete.ValidateOnStart();\n\n    await using var app = builder.Build();\n    app.MapPost(\"/pedidos\", (IOptions<Frete> f) =>\n        f.Value.Url);\n    try\n    {\n        await app.StartAsync();\n        Console.WriteLine($\"{caso}, 18h: subiu\");\n    }\n    catch (OptionsValidationException e)\n    {\n        Console.WriteLine($\"{caso}, 18h: {e.Message}\");\n        return;\n    }\n\n    // De madrugada, chega o primeiro pedido.\n    var url = app.Urls.First() + \"/pedidos\";\n    var r = await new HttpClient().PostAsync(url, null);\n    Console.WriteLine($\"{caso}, 3h: {(int)r.StatusCode}\");\n}\n\nclass Frete { public string Url { get; set; } = \"\"; }",
+            "out": "sem conferir, 18h: subiu\nsem conferir, 3h: 500\nconferindo, 18h: falta Frete:Url"
+          }
         },
         {
           "title": "Três vidas",
-          "text": "Transient: um novo a cada uso. Scoped: um por requisição. Singleton: um só para todos."
+          "text": "Transient: um novo a cada uso. Scoped: um por requisição. Singleton: um só para todos.",
+          "code": {
+            "lang": "csharp",
+            "text": "var builder = WebApplication.CreateBuilder();\nbuilder.Services.AddTransient<Calculadora>();\nbuilder.Services.AddScoped<ContextoDaLoja>();\nbuilder.Services.AddSingleton<Feriados>();\nawait using var app = builder.Build();\n\n// Cada requisição pede dois objetos de cada tipo.\napp.MapGet(\"/\", (\n    Calculadora t1, Calculadora t2,\n    ContextoDaLoja c1, ContextoDaLoja c2,\n    Feriados s1, Feriados s2) => $\"\"\"\n      Transient: objetos {t1.Numero} e {t2.Numero}\n      Scoped:    objetos {c1.Numero} e {c2.Numero}\n      Singleton: objetos {s1.Numero} e {s2.Numero}\n    \"\"\");\n\nawait app.StartAsync();\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nConsole.WriteLine(\"1ª requisição\");\nConsole.WriteLine(await api.GetStringAsync(\"/\"));\nConsole.WriteLine(\"2ª requisição\");\nConsole.WriteLine(await api.GetStringAsync(\"/\"));\n\n// Cada objeto criado ganha o próximo número do seu tipo.\nclass Calculadora : Numerado<Calculadora>;\nclass ContextoDaLoja : Numerado<ContextoDaLoja>;\nclass Feriados : Numerado<Feriados>;\nclass Numerado<T>\n{\n    private static int _criados;\n    public int Numero { get; } = ++_criados;\n}",
+            "out": "1ª requisição\n  Transient: objetos 1 e 2\n  Scoped:    objetos 1 e 1\n  Singleton: objetos 1 e 1\n2ª requisição\n  Transient: objetos 3 e 4\n  Scoped:    objetos 2 e 2\n  Singleton: objetos 1 e 1"
+          }
         },
         {
           "title": "Preso no singleton",
-          "text": "O singleton segura o contexto da primeira loja. A segunda loja recebe o dado da primeira."
+          "text": "O singleton segura o contexto da primeira loja. A segunda loja recebe o dado da primeira.",
+          "code": {
+            "lang": "csharp",
+            "text": "Console.WriteLine(\"Painel como singleton\");\nawait AtenderAsync(s => s.AddSingleton<Painel>());\nConsole.WriteLine(\"Painel como scoped\");\nawait AtenderAsync(s => s.AddScoped<Painel>());\n\nasync Task AtenderAsync(Action<IServiceCollection> registrar)\n{\n    // Em desenvolvimento, o .NET confere e nem deixa subir.\n    var builder = WebApplication.CreateBuilder(\n        [\"--environment=Production\"]);\n    builder.Services.AddHttpContextAccessor();\n    builder.Services.AddScoped<ContextoDaLoja>();\n    registrar(builder.Services);\n    await using var app = builder.Build();\n    app.MapGet(\"/painel\", (Painel p) => p.Titulo);\n    await app.StartAsync();\n    var api = new HttpClient();\n    var url = app.Urls.First() + \"/painel?loja=\";\n    var deA = await api.GetStringAsync(url + \"A\");\n    var deB = await api.GetStringAsync(url + \"B\");\n    Console.WriteLine($\"  A recebe {deA}, B recebe {deB}\");\n}\n\nclass Painel(ContextoDaLoja loja)\n{\n    public string Titulo => $\"dados de {loja.Nome}\";\n}\n\n// Lê a loja uma vez, quando é criado.\nclass ContextoDaLoja(IHttpContextAccessor acesso)\n{\n    public string? Nome { get; } =\n        acesso.HttpContext!.Request.Query[\"loja\"];\n}",
+            "out": "Painel como singleton\n  A recebe dados de A, B recebe dados de A\nPainel como scoped\n  A recebe dados de A, B recebe dados de B"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "O campo que sumiu",
-          "text": "A leitura esqueceu o telefone. A tela devolveu vazio, e o PUT gravou o vazio."
+          "text": "A leitura esqueceu o telefone. A tela devolveu vazio, e o PUT gravou o vazio.",
+          "code": {
+            "lang": "csharp",
+            "text": "var banco = new Cliente(\"Ana\", \"99999-1234\");\n\nawait using var app = WebApplication.Create();\n// O defeito: a leitura esqueceu o telefone.\napp.MapGet(\"/cliente\", () => new { banco.Nome });\napp.MapPut(\"/cliente\", (Cliente novo) => { banco = novo; });\nawait app.StartAsync();\n\nMostrar(\"no banco\", banco);\n\n// A tela lê, a pessoa não mexe em nada e salva.\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nvar tela = await api.GetFromJsonAsync<Cliente>(\"/cliente\");\nMostrar(\"na tela\", tela!);\nawait api.PutAsJsonAsync(\"/cliente\", tela);\n\nMostrar(\"depois de salvar\", banco);\n\nvoid Mostrar(string onde, Cliente c) => Console.WriteLine(\n    $\"{onde}: {c.Nome}, {c.Telefone ?? \"sem telefone\"}\");\n\nrecord Cliente(string Nome, string? Telefone);",
+            "out": "no banco: Ana, 99999-1234\nna tela: Ana, sem telefone\ndepois de salvar: Ana, sem telefone"
+          }
         },
         {
           "title": "O status conta o que houve",
-          "text": "Os de 200 dizem que deu certo. Os de 400, que quem chamou precisa mudar algo. Os de 500, que o defeito é seu."
+          "text": "Os de 200 dizem que deu certo. Os de 400, que quem chamou precisa mudar algo. Os de 500, que o defeito é seu.",
+          "code": {
+            "lang": "csharp",
+            "text": "await using var app = WebApplication.Create();\napp.MapGet(\"/pedidos/{id}\", (int id) =>\n    id == 1 ? Results.Ok(\"caneta\") : Results.NotFound());\napp.MapPost(\"/pedidos\", (string? item) =>\n    item is null\n        ? Results.BadRequest(\"falta o item\")\n        : Results.Created(\"/pedidos/2\", item));\napp.MapPost(\"/pedidos/1/cancelar\", () =>\n    Results.Conflict(\"o pedido já saiu\"));\napp.MapGet(\"/total\", () => int.Parse(\"doze\"));   // defeito\nawait app.StartAsync();\n\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nawait ChamarAsync(\"GET\", \"/pedidos/1\");\nawait ChamarAsync(\"POST\", \"/pedidos?item=lápis\");\nawait ChamarAsync(\"POST\", \"/pedidos\");\nawait ChamarAsync(\"GET\", \"/pedidos/9\");\nawait ChamarAsync(\"POST\", \"/pedidos/1/cancelar\");\nawait ChamarAsync(\"GET\", \"/total\");\n\nasync Task ChamarAsync(string verbo, string rota)\n{\n    var pedido = new HttpRequestMessage(new(verbo), rota);\n    var resposta = await api.SendAsync(pedido);\n    var status = (int)resposta.StatusCode;\n    var grupo = status switch\n    {\n        < 300 => \"deu certo\",\n        < 500 => \"mude e repita\",\n        _     => \"defeito meu\",\n    };\n    Console.WriteLine($\"{verbo} {rota}: {status}, {grupo}\");\n}",
+            "out": "GET /pedidos/1: 200, deu certo\nPOST /pedidos?item=lápis: 201, deu certo\nPOST /pedidos: 400, mude e repita\nGET /pedidos/9: 404, mude e repita\nPOST /pedidos/1/cancelar: 409, mude e repita\nGET /total: 500, defeito meu"
+          }
         },
         {
           "title": "Cada assunto traz as suas rotas",
-          "text": "O início do programa só chama. Quem sabe das rotas de pedidos é a pasta de pedidos."
+          "text": "O início do programa só chama. Quem sabe das rotas de pedidos é a pasta de pedidos.",
+          "code": {
+            "lang": "csharp",
+            "text": "await using var app = WebApplication.Create();\napp.MapPedidos();\napp.MapClientes();\napp.MapEstoque();\nawait app.StartAsync();\n\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nConsole.WriteLine(await api.GetStringAsync(\"/pedidos/812\"));\nConsole.WriteLine(await api.GetStringAsync(\"/clientes/ana\"));\nConsole.WriteLine(await api.GetStringAsync(\"/estoque/fita\"));\n\n// Cada classe mora na pasta do seu assunto.\nstatic class PedidosModulo\n{\n    public static void MapPedidos(this WebApplication app) =>\n        app.MapGet(\"/pedidos/{id}\",\n            (int id) => $\"pedido {id}: confirmado\");\n}\n\nstatic class ClientesModulo\n{\n    public static void MapClientes(this WebApplication app) =>\n        app.MapGet(\"/clientes/{nome}\",\n            (string nome) => $\"cliente {nome}: ativo\");\n}\n\nstatic class EstoqueModulo\n{\n    public static void MapEstoque(this WebApplication app) =>\n        app.MapGet(\"/estoque/{item}\",\n            (string item) => $\"{item}: 40 no estoque\");\n}",
+            "out": "pedido 812: confirmado\ncliente ana: ativo\nfita: 40 no estoque"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Entrar e voltar",
-          "text": "A requisição passa por cada etapa na ida. A resposta volta por elas, na ordem contrária."
+          "text": "A requisição passa por cada etapa na ida. A resposta volta por elas, na ordem contrária.",
+          "code": {
+            "lang": "csharp",
+            "text": "await using var app = WebApplication.Create();\nEtapa(\"erros\");\nEtapa(\"login\");\nEtapa(\"loja\");\napp.MapGet(\"/pedidos\", () =>\n{\n    Console.WriteLine(\"      rota responde\");\n    return \"pronto\";\n});\nawait app.StartAsync();\n\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nawait api.GetAsync(\"/pedidos\");\nawait app.StopAsync();   // espera a fila terminar\n\nvoid Etapa(string nome) => app.Use(async (http, proximo) =>\n{\n    Console.WriteLine($\"entra em {nome}\");\n    await proximo(http);      // o resto da fila inteira\n    Console.WriteLine($\"volta por {nome}\");\n});",
+            "out": "entra em erros\nentra em login\nentra em loja\n      rota responde\nvolta por loja\nvolta por login\nvolta por erros"
+          }
         },
         {
           "title": "Trocar duas linhas",
-          "text": "Quem lê a loja antes do login encontra um usuário vazio. Depois do login, encontra a loja."
+          "text": "Quem lê a loja antes do login encontra um usuário vazio. Depois do login, encontra a loja.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Claims;\n\nawait TestarAsync(\"loja antes do login\", Loja, Login);\nawait TestarAsync(\"login antes da loja\", Login, Loja);\n\n// Faz o papel do UseAuthentication: descobre quem é.\nTask Login(HttpContext http, RequestDelegate proximo)\n{\n    var loja = new Claim(\"loja\", \"loja da Ana\");\n    http.User = new(new ClaimsIdentity([loja], \"token\"));\n    return proximo(http);\n}\n\nTask Loja(HttpContext http, RequestDelegate proximo)\n{\n    if (http.User.HasClaim(c => c.Type == \"loja\"))\n        return proximo(http);\n    http.Response.StatusCode = 403;   // usuário vazio\n    return http.Response.WriteAsync(\"sem loja\");\n}\n\nasync Task TestarAsync(string caso,\n    params Func<HttpContext, RequestDelegate, Task>[] fila)\n{\n    await using var app = WebApplication.Create();\n    foreach (var etapa in fila) app.Use(etapa);\n    app.MapGet(\"/\", (HttpContext http) =>\n        http.User.FindFirstValue(\"loja\"));\n    await app.StartAsync();\n    var r = await new HttpClient().GetAsync(app.Urls.First());\n    var corpo = await r.Content.ReadAsStringAsync();\n    Console.WriteLine($\"{caso}: {(int)r.StatusCode} {corpo}\");\n}",
+            "out": "loja antes do login: 403 sem loja\nlogin antes da loja: 200 loja da Ana"
+          }
         },
         {
           "title": "O erro de fora e o de dentro",
-          "text": "O cliente recebe uma frase curta e um número. O log guarda o detalhe, com o mesmo número."
+          "text": "O cliente recebe uma frase curta e um número. O log guarda o detalhe, com o mesmo número.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.AspNetCore.Diagnostics;\n\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddExceptionHandler<TratarErros>();\nbuilder.Services.AddProblemDetails();\nawait using var app = builder.Build();\napp.UseExceptionHandler();\n\n// O defeito: Single() exige um, e aqui há dois.\nint[] pedidos = [812, 812];\napp.MapGet(\"/pedidos/{id}\",\n    (int id) => pedidos.Single(p => p == id));\nawait app.StartAsync();\n\nvar api = new HttpClient();\napi.BaseAddress = new(app.Urls.First());\nvar resposta = await api.GetAsync(\"/pedidos/812\");\nvar corpo = await resposta.Content.ReadAsStringAsync();\nConsole.WriteLine($\"cliente: {corpo}\");\n\nclass TratarErros : IExceptionHandler\n{\n    public async ValueTask<bool> TryHandleAsync(\n        HttpContext http, Exception erro, CancellationToken c)\n    {\n        // Fixo para o exemplo. Use http.TraceIdentifier.\n        var numero = \"7f3a\";\n        // Aqui, a tela faz o papel do log.\n        Console.WriteLine($\"log: {numero}, {erro.Message}\");\n        await http.Response.WriteAsync(\n            $\"Não foi possível concluir. nº {numero}\", c);\n        return true;\n    }\n}",
+            "out": "log: 7f3a, Sequence contains more than one matching element\ncliente: Não foi possível concluir. nº 7f3a"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "401 ou 403",
-          "text": "No 401, a API não sabe quem é você. No 403, ela sabe, e você não pode."
+          "text": "No 401, a API não sabe quem é você. No 403, ela sabe, e você não pode.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Claims;\nusing Microsoft.AspNetCore.Authorization;\n\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddAuthentication().AddJwtBearer(\n    o => o.TokenValidationParameters = Token.Regras);\nbuilder.Services.AddAuthorizationBuilder().AddPolicy(\n    \"aprovar\", p => p.RequireClaim(\"pode\", \"aprovar\"));\nawait using var app = builder.Build();\n\napp.MapPost(\"/aprovar\", () => \"aprovado\")\n    .RequireAuthorization(\"aprovar\");\nawait app.StartAsync();\n\n// Token (não aparece aqui) assina com uma chave de teste.\nvar ana = Token.Criar(new Claim(\"nome\", \"Ana\"));\nvar bia = Token.Criar(\n    new Claim(\"nome\", \"Bia\"), new Claim(\"pode\", \"aprovar\"));\n\nawait AprovarAsync(\"sem token\", null);\nawait AprovarAsync(\"Ana, sem permissão\", ana);\nawait AprovarAsync(\"Bia, com permissão\", bia);\n\nasync Task AprovarAsync(string quem, string? token)\n{\n    var api = new HttpClient();\n    if (token is not null)\n        api.DefaultRequestHeaders.Authorization =\n            new(\"Bearer\", token);\n    var url = app.Urls.First() + \"/aprovar\";\n    var resposta = await api.PostAsync(url, null);\n    Console.WriteLine($\"{quem}: {(int)resposta.StatusCode}\");\n}",
+            "out": "sem token: 401\nAna, sem permissão: 403\nBia, com permissão: 200"
+          }
         },
         {
           "title": "A loja vem do token",
-          "text": "O corpo é escrito por quem chama, que pode mentir. O token foi assinado pelo servidor."
+          "text": "O corpo é escrito por quem chama, que pode mentir. O token foi assinado pelo servidor.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Claims;\n\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddAuthentication().AddJwtBearer(\n    o => o.TokenValidationParameters = Token.Regras);\nbuilder.Services.AddAuthorization();\nawait using var app = builder.Build();\nvar rotas = app.MapGroup(\"\").RequireAuthorization();\nrotas.MapPost(\"/pelo-corpo\", (Pedido p) =>\n    $\"gravou na loja {p.Loja}\");\nrotas.MapPost(\"/pelo-token\", (Pedido p, ClaimsPrincipal eu) =>\n    $\"gravou na loja {eu.FindFirstValue(\"loja\")}\");\nawait app.StartAsync();\n\n// Token (não aparece aqui) assina com uma chave de teste.\nvar daLojaA = Token.Criar(new Claim(\"loja\", \"A\"));\n\nawait PedirAsync(\"/pelo-corpo\", daLojaA);\nawait PedirAsync(\"/pelo-token\", daLojaA);\nawait PedirAsync(\"/pelo-token\", daLojaA + \"x\");   // alterado\n\nasync Task PedirAsync(string rota, string token)\n{\n    var api = new HttpClient();\n    api.DefaultRequestHeaders.Add(\n        \"Authorization\", $\"Bearer {token}\");\n    var url = app.Urls.First() + rota;\n    var mentira = new Pedido(\"caneta\", Loja: \"B\");\n    var r = await api.PostAsJsonAsync(url, mentira);\n    var corpo = await r.Content.ReadAsStringAsync();\n    Console.WriteLine($\"{rota}: {(int)r.StatusCode} {corpo}\");\n}\n\nrecord Pedido(string Item, string Loja);",
+            "out": "/pelo-corpo: 200 gravou na loja B\n/pelo-token: 200 gravou na loja A\n/pelo-token: 401"
+          }
         },
         {
           "title": "O crachá cancelado",
-          "text": "O token diz versão 3. O banco já está na 4. A API compara e recusa."
+          "text": "O token diz versão 3. O banco já está na 4. A API compara e recusa.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Security.Claims;\nusing Microsoft.AspNetCore.Authentication.JwtBearer;\n\nvar noBanco = 3;   // a versão, na tabela de usuários\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddAuthentication().AddJwtBearer(o =>\n{\n    o.TokenValidationParameters = Token.Regras;\n    o.Events = new() { OnTokenValidated = Comparar };\n});\nbuilder.Services.AddAuthorization();\nvar app = builder.Build();\napp.MapGet(\"/\", () => \"ok\").RequireAuthorization();\nawait app.StartAsync();\n\n// Token (não aparece aqui) assina. Vale por 8 horas.\nvar token = \"Bearer \" + Token.Criar(new Claim(\"versao\", \"3\"));\nawait PedirAsync();\nnoBanco = 4;       // o usuário foi bloqueado\nawait PedirAsync();\n\nTask Comparar(TokenValidatedContext c)\n{\n    var noToken = c.Principal!.FindFirstValue(\"versao\");\n    if (noToken != $\"{noBanco}\") c.Fail(\"cancelada\");\n    return Task.CompletedTask;\n}\nasync Task PedirAsync()\n{\n    var api = new HttpClient();\n    api.DefaultRequestHeaders.Add(\"Authorization\", token);\n    var r = (await api.GetAsync(app.Urls.First())).StatusCode;\n    Console.WriteLine($\"token 3, banco {noBanco}: {(int)r}\");\n}",
+            "out": "token 3, banco 3: 200\ntoken 3, banco 4: 401"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Pela porta ou pela janela",
-          "text": "Chamar o método pula a fila. Chamar o endereço passa por tudo, como em produção."
+          "text": "Chamar o método pula a fila. Chamar o endereço passa por tudo, como em produção.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.AspNetCore.Http.HttpResults;\n\nawait using var app = WebApplication.Create();\napp.Use(ExigirLoja);          // a fila\napp.MapPost(\"/avisos/entrega\", ReceberAviso);\nawait app.StartAsync();\nvar aviso = new Aviso(\"BR123\");\n\n// Pela janela: chama o método e pula a fila.\nvar direto = ReceberAviso(aviso);\nConferir(\"chama o método\", direto.StatusCode);\n\n// Pela porta: chama o endereço, como em produção.\nvar url = app.Urls.First() + \"/avisos/entrega\";\nvar r = await new HttpClient().PostAsJsonAsync(url, aviso);\nConferir(\"chama o endereço\", (int)r.StatusCode);\n\nvoid Conferir(string teste, int status)\n{\n    var cor = status == 200 ? \"verde\" : \"vermelho\";\n    Console.WriteLine($\"{teste}: {status}, {cor}\");\n}\n\nOk ReceberAviso(Aviso aviso) => TypedResults.Ok();\n\n// Quem chama aqui não é de nenhuma loja, e é barrado.\nasync Task ExigirLoja(HttpContext http, RequestDelegate ir)\n{\n    var temLoja = http.User.HasClaim(c => c.Type == \"loja\");\n    if (temLoja) await ir(http);\n    else http.Response.StatusCode = 403;\n}\n\nrecord Aviso(string Codigo);",
+            "out": "chama o método: 200, verde\nchama o endereço: 403, vermelho"
+          }
         },
         {
           "title": "Um dublê no lugar da transportadora",
-          "text": "A de verdade demora e às vezes cai. O dublê responde na hora o que o teste pediu."
+          "text": "A de verdade demora e às vezes cai. O dublê responde na hora o que o teste pediu.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Diagnostics;\n\nawait TestarAsync(\"de verdade\", new Transportadora());\nawait TestarAsync(\"dublê\", new FreteFixo(20));\n\nasync Task TestarAsync(string caso, IFrete frete)\n{\n    var relogio = Stopwatch.StartNew();\n    var total = await new Caixa(frete).TotalAsync(100);\n    var tempo = relogio.Elapsed.TotalSeconds;\n    Console.WriteLine($\"{caso}: total {total}, {tempo:0} s\");\n}\n\n// O testado. Nem sabe quem calcula o frete.\nclass Caixa(IFrete frete)\n{\n    public async Task<decimal> TotalAsync(int itens) =>\n        itens + await frete.CalcularAsync();\n}\n\ninterface IFrete { Task<decimal> CalcularAsync(); }\nclass Transportadora : IFrete\n{\n    public async Task<decimal> CalcularAsync()\n    {\n        await Task.Delay(8000);   // a rede, quando não cai\n        return 20;\n    }\n}\n\nclass FreteFixo(decimal valor) : IFrete\n{\n    public async Task<decimal> CalcularAsync() => valor;\n}",
+            "out": "de verdade: total 120, 8 s\ndublê: total 120, 0 s"
+          }
         },
         {
           "title": "Vivo não é pronto",
-          "text": "Sem o banco, a API está viva, mas não está pronta. Reiniciar não ajuda."
+          "text": "Sem o banco, a API está viva, mas não está pronta. Reiniciar não ajuda.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.Extensions.Diagnostics.HealthChecks;\n\nvar bancoNoAr = true;\n\nvar builder = WebApplication.CreateBuilder();\nbuilder.Services.AddHealthChecks().AddCheck(\"banco\", () =>\n    bancoNoAr\n        ? HealthCheckResult.Healthy()\n        : HealthCheckResult.Unhealthy());\nawait using var app = builder.Build();\n\n// Vivo não confere nada: basta responder.\napp.MapHealthChecks(\"/saude/vivo\",\n    new() { Predicate = _ => false });\n// Pronto confere o banco.\napp.MapHealthChecks(\"/saude/pronto\");\nawait app.StartAsync();\n\nawait PerguntarAsync(\"com o banco\");\nbancoNoAr = false;\nawait PerguntarAsync(\"sem o banco\");\n\nasync Task PerguntarAsync(string caso)\n{\n    var url = app.Urls.First() + \"/saude/\";\n    var api = new HttpClient();\n    var vivo = await api.GetAsync(url + \"vivo\");\n    var pronto = await api.GetAsync(url + \"pronto\");\n    Console.WriteLine($\"{caso}: vivo {(int)vivo.StatusCode}, \"\n        + $\"pronto {(int)pronto.StatusCode}\");\n}",
+            "out": "com o banco: vivo 200, pronto 200\nsem o banco: vivo 200, pronto 503"
+          }
         }
       ]
     }

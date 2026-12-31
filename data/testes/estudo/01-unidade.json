@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "O verde que aceita tudo",
-          "text": "`NotNull` passa com frete 0, 20 ou 9000. O valor exato só passa com 0."
+          "text": "`NotNull` passa com frete 0, 20 ou 9000. O valor exato só passa com 0.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class FreteDe250Testes\n{\n    // Comprou R$ 250: devia ser grátis.\n    // Só a primeira loja está certa. A 2ª e a 3ª têm defeito.\n    [Theory]\n    [InlineData(200, 20)]     // o frete dá 0\n    [InlineData(300, 20)]     // o frete dá 20\n    [InlineData(300, 9000)]   // o frete dá 9000\n    public void NaoENulo(decimal minimo, decimal valor)\n    {\n        var loja = new CalculadoraDeFrete(minimo, valor);\n        // O compilador já avisa: decimal nunca é nulo.\n        Assert.NotNull(loja.Calcular(250m));\n    }\n\n    [Theory]\n    [InlineData(200, 20)]\n    [InlineData(300, 20)]\n    [InlineData(300, 9000)]\n    public void EIgualAZero(decimal minimo, decimal valor)\n    {\n        var loja = new CalculadoraDeFrete(minimo, valor);\n        Assert.Equal(0m, loja.Calcular(250m));\n    }\n}\n\npublic class CalculadoraDeFrete(decimal minimo, decimal valor)\n{\n    public decimal Calcular(decimal total) =>\n        total >= minimo ? 0m : valor;\n}",
+            "out": "Aprovado  NaoENulo(minimo: 200, valor: 20)\nAprovado  NaoENulo(minimo: 300, valor: 20)\nAprovado  NaoENulo(minimo: 300, valor: 9000)\nAprovado  EIgualAZero(minimo: 200, valor: 20)\nReprovado EIgualAZero(minimo: 300, valor: 20)\n   Expected: 0\n   Actual:   20\nReprovado EIgualAZero(minimo: 300, valor: 9000)\n   Expected: 0\n   Actual:   9000"
+          }
         },
         {
           "title": "Dois tipos de vermelho",
-          "text": "Um fala de um objeto nulo: o preparo quebrou. O outro fala da regra: esperava 0, veio 20."
+          "text": "Um fala de um objeto nulo: o preparo quebrou. O outro fala da regra: esperava 0, veio 20.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class FreteTestes\n{\n    [Fact]\n    public void QuebrouOPreparo()\n    {\n        var carrinho = new Carrinho();\n        carrinho.Itens.Add(250m);   // Itens é nulo: para aqui\n\n        var frete = Frete.Calcular(carrinho.Itens.Sum());\n\n        Assert.Equal(0m, frete);\n    }\n\n    [Fact]\n    public void FalhouARegra()\n    {\n        var carrinho = new Carrinho { Itens = [250m] };\n\n        var frete = Frete.Calcular(carrinho.Itens.Sum());\n\n        Assert.Equal(0m, frete);\n    }\n}\n\npublic class Carrinho\n{\n    public List<decimal> Itens { get; set; } = null!;\n}\n\npublic static class Frete\n{\n    public static decimal Calcular(decimal total) =>\n        total >= 300m ? 0m : 20m;   // devia ser 200\n}",
+            "out": "Reprovado QuebrouOPreparo\n   System.NullReferenceException : Object reference not set to an instance of an object.\nReprovado FalhouARegra\n   Assert.Equal() Failure: Values differ\n   Expected: 0\n   Actual:   20"
+          }
         },
         {
           "title": "Cada nível vê uma coisa",
-          "text": "Embaixo, muitos testes de contas. No meio, a consulta e a rota. Em cima, poucos, com a compra inteira."
+          "text": "Embaixo, muitos testes de contas. No meio, a consulta e a rota. Em cima, poucos, com a compra inteira.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Net;\npublic class Unidade   // muitos: só a conta\n{\n    [Theory]\n    [InlineData(199.99, 20)]\n    [InlineData(200, 0)]\n    [InlineData(250, 0)]\n    public void AConta(decimal total, decimal frete) =>\n        Assert.Equal(frete, Loja.Frete(total));\n}\n\npublic class Integracao   // alguns: a rota também\n{\n    [Fact]\n    public async Task ARota()\n    {\n        await using var loja = await Loja.Abrir();\n        var veio = await loja.Pedir(\"/frete?total=250\");\n        Assert.Equal(HttpStatusCode.OK, veio);\n    }\n}\n\npublic class PontaAPonta   // poucos: a compra inteira\n{\n    [Fact]\n    public async Task ACompra()\n    {\n        await using var loja = await Loja.Abrir();\n        await loja.ComprarPelaTela(250m);\n        Assert.Equal(1, loja.PedidosFeitos);\n    }\n}\n// Loja (apoio) sobe a API. A conta está certa, mas a rota\n// /frete espera \"valor\", e a tela manda \"total\".",
+            "out": "Aprovado  Unidade.AConta(total: 199,99, frete: 20)\nAprovado  Unidade.AConta(total: 200, frete: 0)\nAprovado  Unidade.AConta(total: 250, frete: 0)\nReprovado Integracao.ARota\n   Expected: OK\n   Actual:   BadRequest\nReprovado PontaAPonta.ACompra\n   Expected: 1\n   Actual:   0"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "O defeito mora na fronteira",
-          "text": "No meio de cada lado, o código acerta. Em cima dos 500, ele erra."
+          "text": "No meio de cada lado, o código acerta. Em cima dos 500, ele erra.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class DescontoTestes\n{\n    // A regra: a partir de R$ 500, 10% de desconto.\n    [Theory]\n    [InlineData(300, 0)]\n    [InlineData(500, 10)]   // a fronteira\n    [InlineData(800, 10)]\n    public void Percentual(decimal total, decimal esperado)\n    {\n        var veio = Desconto.Percentual(total);\n        Assert.Equal(esperado, veio);\n    }\n}\n\npublic static class Desconto\n{\n    // O defeito: devia ser total >= 500m\n    public static decimal Percentual(decimal total) =>\n        total > 500m ? 10m : 0m;\n}",
+            "out": "Aprovado  Percentual(total: 300, esperado: 0)\nReprovado Percentual(total: 500, esperado: 10)\n   Assert.Equal() Failure: Values differ\n   Expected: 10\n   Actual:   0\nAprovado  Percentual(total: 800, esperado: 10)"
+          }
         },
         {
           "title": "A tabela das combinações",
-          "text": "Cada linha é uma situação, e vira um caso do teste. Traço quer dizer que tanto faz."
+          "text": "Cada linha é uma situação, e vira um caso do teste. Traço quer dizer que tanto faz.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class FreteTestes\n{\n    public static TheoryData<decimal, bool, bool, decimal>\n        Tabela => new()\n    {\n        // total  expressa  assinante  frete\n        {   50m,  false,    false,      20m },\n        {  200m,  false,    false,       0m },\n        {   50m,  false,    true,        0m },\n        {  200m,  false,    true,        0m },\n        {   50m,  true,     true,       40m },   // tanto faz\n    };\n\n    [Theory]\n    [MemberData(nameof(Tabela))]\n    public void SegueATabela(\n        decimal total, bool expressa, bool assinante,\n        decimal frete)\n    {\n        var veio = Frete.Calcular(total, expressa, assinante);\n        Assert.Equal(frete, veio);\n    }\n}\n\npublic static class Frete\n{\n    public static decimal Calcular(\n        decimal total, bool expressa, bool assinante)\n    {\n        if (expressa) return 40m;\n        return total >= 200m || assinante ? 0m : 20m;\n    }\n}",
+            "out": "Aprovado  SegueATabela(total: 50, expressa: False, assinante: False, frete: 20)\nAprovado  SegueATabela(total: 200, expressa: False, assinante: False, frete: 0)\nAprovado  SegueATabela(total: 50, expressa: False, assinante: True, frete: 0)\nAprovado  SegueATabela(total: 200, expressa: False, assinante: True, frete: 0)\nAprovado  SegueATabela(total: 50, expressa: True, assinante: True, frete: 40)"
+          }
         },
         {
           "title": "O teste que não esperou",
-          "text": "Sem `await`, o teste acaba antes da resposta e fica verde. Com `await`, ele espera e vê a falha."
+          "text": "Sem `await`, o teste acaba antes da resposta e fica verde. Com `await`, ele espera e vê a falha.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class PedidoVazioTestes\n{\n    [Fact]\n    public void SemAwait()\n    {\n        // Ficou guardada em uma variável. Ninguém esperou.\n        var tarefa = Assert.ThrowsAsync<PedidoVazio>(\n            () => new Loja().ConfirmarAsync(itens: 0));\n    }\n\n    [Fact]\n    public async Task ComAwait()\n    {\n        await Assert.ThrowsAsync<PedidoVazio>(\n            () => new Loja().ConfirmarAsync(itens: 0));\n    }\n}\n\npublic class Loja\n{\n    public async Task ConfirmarAsync(int itens)\n    {\n        await Task.Delay(100);   // vai até o banco\n\n        // O defeito: falta recusar o pedido vazio.\n        // if (itens == 0) throw new PedidoVazio();\n    }\n}\n\npublic class PedidoVazio : Exception;",
+            "out": "Aprovado  SemAwait\nReprovado ComAwait\n   Assert.Throws() Failure: No exception was thrown\n   Expected: typeof(PedidoVazio)"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Entra ou sai?",
-          "text": "A cotação entra no seu código: o dublê responde. O aviso sai dele: o dublê anota."
+          "text": "A cotação entra no seu código: o dublê responde. O aviso sai dele: o dublê anota.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Xunit.Abstractions;\npublic class LojaTestes(ITestOutputHelper saida)\n{\n    [Fact]\n    public void Entra_OStubResponde()\n    {\n        var email = new EmailEspiao();\n        var loja = new Loja(new FreteStub(), email);\n        var total = loja.Total(100m);\n        saida.WriteLine($\"100 + 20 do stub = {total}\");\n        Assert.Equal(120m, total);\n    }\n\n    [Fact]\n    public void Sai_OEspiaoAnota()\n    {\n        var email = new EmailEspiao();\n        var loja = new Loja(new FreteStub(), email);\n        loja.Expedir(\"ana@exemplo.com\");\n        saida.WriteLine($\"anotou: {email.Enviados[0]}\");\n        Assert.Equal([\"ana@exemplo.com\"], email.Enviados);\n    }\n}\n\nclass FreteStub : ITransportadora\n{\n    public decimal Cotar() => 20m;   // resposta pronta\n}\nclass EmailEspiao : IEmail\n{\n    public List<string> Enviados = [];\n    public void Enviar(string para) => Enviados.Add(para);\n}\n// Loja (apoio): Total soma o frete, Expedir avisa.",
+            "out": "Aprovado  Entra_OStubResponde\n   100 + 20 do stub = 120\nAprovado  Sai_OEspiaoAnota\n   anotou: ana@exemplo.com"
+          }
         },
         {
           "title": "Qualquer um serve",
-          "text": "Com `It.IsAny`, o aviso para a loja passa. Com o e-mail da Ana escrito, o teste acusa."
+          "text": "Com `It.IsAny`, o aviso para a loja passa. Com o e-mail da Ana escrito, o teste acusa.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Moq;\n\npublic class AvisoTestes\n{\n    [Fact]\n    public void QualquerUmServe()\n    {\n        var email = new Mock<IEmail>();\n        var loja = new Expedicao(email.Object);\n        loja.Avisar(\"ana@exemplo.com\");\n\n        email.Verify(e => e.Enviar(It.IsAny<string>()));\n    }\n\n    [Fact]\n    public void SoAAna()\n    {\n        var email = new Mock<IEmail>();\n        var loja = new Expedicao(email.Object);\n        loja.Avisar(\"ana@exemplo.com\");\n\n        email.Verify(e => e.Enviar(\"ana@exemplo.com\"));\n    }\n}\n\npublic interface IEmail { void Enviar(string para); }\n\npublic class Expedicao(IEmail email)\n{\n    public void Avisar(string cliente) =>\n        email.Enviar(\"loja@exemplo.com\");   // o defeito\n}",
+            "out": "Aprovado  QualquerUmServe\nReprovado SoAAna\n   Moq.MockException :\n   Expected invocation on the mock at least once, but was never performed: e => e.Enviar(\"ana@exemplo.com\")\n   Performed invocations:\n      Mock<IEmail:2> (e):\n         IEmail.Enviar(\"loja@exemplo.com\")"
+          }
         },
         {
           "title": "O formato que ninguém manda",
-          "text": "O teste usa uma palavra que você imaginou. A transportadora manda outra, e o código não reconhece."
+          "text": "O teste usa uma palavra que você imaginou. A transportadora manda outra, e o código não reconhece.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\n\npublic class RastreioTestes\n{\n    [Fact]\n    public void ComAPalavraQueImaginei()\n    {\n        var aviso = \"\"\"{ \"status\": \"Entregue\" }\"\"\";\n        Assert.True(Rastreio.FoiEntregue(aviso));\n    }\n\n    [Fact]\n    public void ComAPalavraDeVerdade()\n    {\n        // Copiada de uma resposta da transportadora.\n        var aviso = \"\"\"{ \"status\": \"DELIVERED\" }\"\"\";\n        Assert.True(Rastreio.FoiEntregue(aviso));\n    }\n}\n\npublic static class Rastreio\n{\n    public static bool FoiEntregue(string aviso)\n    {\n        using var json = JsonDocument.Parse(aviso);\n        var status = json.RootElement.GetProperty(\"status\");\n        return status.GetString() == \"Entregue\";\n    }\n}",
+            "out": "Aprovado  ComAPalavraQueImaginei\nReprovado ComAPalavraDeVerdade\n   Assert.True() Failure\n   Expected: True\n   Actual:   False"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "O cupom que vence às 21h",
-          "text": "No mesmo instante, é dia 31 em São Paulo e dia 1º em UTC."
+          "text": "No mesmo instante, é dia 31 em São Paulo e dia 1º em UTC.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Xunit.Abstractions;\n\npublic class CupomTestes(ITestOutputHelper saida)\n{\n    // 31 de dezembro, 23h30 em São Paulo.\n    readonly DateTimeOffset _agora =\n        new(2026, 12, 31, 23, 30, 0, TimeSpan.FromHours(-3));\n    readonly Cupom _cupom = new(Ate: new(2026, 12, 31));\n\n    [Fact]\n    public void ComADataDeSaoPaulo()\n    {\n        var fuso = TimeZoneInfo.FindSystemTimeZoneById(\n            \"America/Sao_Paulo\");\n        var aqui = TimeZoneInfo.ConvertTime(_agora, fuso);\n        saida.WriteLine($\"dia {aqui:dd}, {aqui:HH:mm}\");\n        Assert.True(_cupom.ValeEm(aqui.DateTime));\n    }\n\n    [Fact]\n    public void ComADataEmUtc()   // o defeito\n    {\n        var utc = _agora.UtcDateTime;\n        saida.WriteLine($\"dia {utc:dd}, {utc:HH:mm}\");\n        Assert.True(_cupom.ValeEm(utc));\n    }\n}\n\npublic record Cupom(DateOnly Ate)\n{\n    public bool ValeEm(DateTime quando) =>\n        DateOnly.FromDateTime(quando) <= Ate;\n}",
+            "out": "Aprovado  ComADataDeSaoPaulo\n   dia 31, 23:30\nReprovado ComADataEmUtc\n   Assert.True() Failure\n   Expected: True\n   Actual:   False\n   dia 01, 02:30"
+          }
         },
         {
           "title": "Sozinho passa, junto falha",
-          "text": "A lista estática é uma só: o segundo teste encontra o café do primeiro. Com uma para cada, não."
+          "text": "A lista estática é uma só: o segundo teste encontra o café do primeiro. Com uma para cada, não.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class ListaEstatica\n{\n    static readonly List<string> _itens = [];   // uma só\n\n    [Fact]\n    public void Primeiro() => PorUmCafe();\n\n    [Fact]\n    public void Segundo() => PorUmCafe();\n\n    void PorUmCafe()\n    {\n        _itens.Add(\"café\");\n        Assert.Single(_itens);\n    }\n}\n\npublic class ListaDeCadaUm\n{\n    // Sem static. O xUnit cria um objeto novo por teste.\n    readonly List<string> _itens = [];\n\n    [Fact]\n    public void Primeiro() => PorUmCafe();\n\n    [Fact]\n    public void Segundo() => PorUmCafe();\n\n    void PorUmCafe()\n    {\n        _itens.Add(\"café\");\n        Assert.Single(_itens);\n    }\n}",
+            "out": "Rodando só o Segundo:\nAprovado  ListaEstatica.Segundo\nRodando todos:\nAprovado  ListaEstatica.Primeiro\nReprovado ListaEstatica.Segundo\n   Assert.Single() Failure: The collection contained 2 items\n   Collection: [\"café\", \"café\"]\nAprovado  ListaDeCadaUm.Primeiro\nAprovado  ListaDeCadaUm.Segundo"
+          }
         },
         {
           "title": "Quem espera quem",
-          "text": "Na mesma classe, um depois do outro. Classes diferentes, ao mesmo tempo. Na mesma coleção, em fila."
+          "text": "Na mesma classe, um depois do outro. Classes diferentes, ao mesmo tempo. Na mesma coleção, em fila.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class ClasseA\n{\n    [Fact] public Task A1() => Diario.Anotar(\"A1\");\n    [Fact] public Task A2() => Diario.Anotar(\"A2\");\n}\n\npublic class ClasseB\n{\n    [Fact] public Task B1() => Diario.Anotar(\"B1\");\n    [Fact] public Task B2() => Diario.Anotar(\"B2\");\n}\n\n[Collection(\"banco\")]\npublic class ClasseC\n{\n    [Fact] public Task C1() => Diario.Anotar(\"C1\");\n}\n\n[Collection(\"banco\")]\npublic class ClasseD\n{\n    [Fact] public Task D1() => Diario.Anotar(\"D1\");\n}\n\n// Anotar (apoio) espera um pouco e guarda quando o teste\n// começou e acabou. O fim da saída compara esses horários.",
+            "out": "Aprovado  ClasseA.A1\nAprovado  ClasseA.A2\nAprovado  ClasseB.B1\nAprovado  ClasseB.B2\nAprovado  ClasseC.C1\nAprovado  ClasseD.D1\nA1 e A2, mesma classe: um espera o outro\nA e B, classes diferentes: ao mesmo tempo\nC1 e D1, mesma coleção: um espera o outro"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "A conta sai do meio",
-          "text": "Junto do banco, do relógio e do e-mail, pede três dublês. Sozinha, pede dois números."
+          "text": "Junto do banco, do relógio e do e-mail, pede três dublês. Sozinha, pede dois números.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Moq;\n\npublic class DescontoTestes\n{\n    [Fact]\n    public void ContaNoMeio_PedeTresDubles()\n    {\n        var banco = new Mock<IBanco>();\n        var relogio = new Mock<IRelogio>();\n        var email = new Mock<IEmail>();\n        banco.Setup(b => b.TotalDe(1042)).Returns(500m);\n        relogio.Setup(r => r.Hora).Returns(18);\n\n        new Fechamento(banco.Object, relogio.Object,\n            email.Object).Fechar(1042);\n\n        email.Verify(e => e.Enviar(\"desconto: 50\"));\n    }\n\n    [Theory]   // a mesma regra, com dois números\n    [InlineData(500, 18, 50)]\n    [InlineData(500, 17, 0)]\n    [InlineData(499, 18, 0)]\n    public void ContaSozinha(int total, int hora, int certo)\n        => Assert.Equal(certo, Desconto.De(total, hora));\n}\n\npublic static class Desconto\n{\n    // Das 18h em diante, R$ 500 ou mais ganha 10%.\n    public static decimal De(decimal total, int hora) =>\n        total >= 500m && hora >= 18 ? total * 0.10m : 0m;\n}\n// Fechamento (apoio) lê, vê a hora, faz a conta e avisa.",
+            "out": "Aprovado  ContaNoMeio_PedeTresDubles\nAprovado  ContaSozinha(total: 500, hora: 18, certo: 50)\nAprovado  ContaSozinha(total: 500, hora: 17, certo: 0)\nAprovado  ContaSozinha(total: 499, hora: 18, certo: 0)"
+          }
         },
         {
           "title": "Vermelho, verde, arrumar",
-          "text": "Um teste novo falha. O menor código o faz passar. Aí você arruma, e recomeça."
+          "text": "Um teste novo falha. O menor código o faz passar. Aí você arruma, e recomeça.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class FretePorPesoTestes\n{\n    // O mesmo teste, em três momentos: 3 kg custam R$ 16.\n    [Fact]\n    public void Vermelho() =>\n        Assert.Equal(16m, Momento1.Frete(kg: 3));\n\n    [Fact]\n    public void Verde() =>\n        Assert.Equal(16m, Momento2.Frete(kg: 3));\n\n    [Fact]\n    public void Arrumado() =>\n        Assert.Equal(16m, Momento3.Frete(kg: 3));\n}\n\n// No projeto é um método só, que você vai mudando.\nstatic class Momento1   // bastava para o teste de 1 kg\n{\n    public static decimal Frete(int kg) => 12m;\n}\n\nstatic class Momento2   // o menor código que passa\n{\n    public static decimal Frete(int kg) => 10m + 2m * kg;\n}\n\nstatic class Momento3   // o mesmo resultado, com nomes\n{\n    const decimal Base = 10m, PorQuilo = 2m;\n    public static decimal Frete(int kg) =>\n        Base + PorQuilo * kg;\n}",
+            "out": "Reprovado Vermelho\n   Assert.Equal() Failure: Values differ\n   Expected: 16\n   Actual:   12\nAprovado  Verde\nAprovado  Arrumado"
+          }
         },
         {
           "title": "O conserto que se prova",
-          "text": "Com o defeito, vermelho. Com o conserto, verde. Tire o conserto: tem de voltar o vermelho."
+          "text": "Com o defeito, vermelho. Com o conserto, verde. Tire o conserto: tem de voltar o vermelho.",
+          "code": {
+            "lang": "csharp",
+            "text": "public class CupomTestes\n{\n    [Fact]\n    public void CupomMaiorQueOPedido_DaZero()\n    {\n        var pedido = new Pedido(valor: 30m);\n\n        var total = pedido.TotalCom(cupom: 50m);\n\n        Assert.Equal(0m, total);\n    }\n}\n\npublic class Pedido(decimal valor)\n{\n    public decimal TotalCom(decimal cupom)\n    {\n        var total = valor - cupom;\n        total = Math.Max(0m, total);   // o conserto\n        return total;\n    }\n}\n// Rode três vezes: sem a linha do conserto, com ela,\n// e sem ela de novo. A saída mostra as três.",
+            "out": "1. sem o conserto\nReprovado CupomMaiorQueOPedido_DaZero\n   Expected: 0\n   Actual:   -20\n2. com o conserto\nAprovado  CupomMaiorQueOPedido_DaZero\n3. sem ele de novo\nReprovado CupomMaiorQueOPedido_DaZero\n   Expected: 0\n   Actual:   -20"
+          }
         }
       ]
     }

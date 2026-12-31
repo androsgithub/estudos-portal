@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "Tudo ou nada",
-          "text": "O pedido entrou e a baixa falhou. Nenhum dos dois fica."
+          "text": "O pedido entrou e a baixa falhou. Nenhum dos dois fica.",
+          "code": {
+            "lang": "sql",
+            "text": "create table estoque (\n  produto     text primary key,\n  quantidade  int not null check (quantidade >= 0)\n);\ncreate table pedido (id int, produto text, quantidade int);\ninsert into estoque values ('Moedor', 10);\n\n-- Soltos: o pedido 1 entra, e a baixa de 11 falha.\ninsert into pedido values (1, 'Moedor', 11);\nupdate estoque set quantidade = quantidade - 11;\n\n-- Juntos: a baixa falha, e o pedido 2 é desfeito.\nbegin;\ninsert into pedido values (2, 'Moedor', 11);\nupdate estoque set quantidade = quantidade - 11;\ncommit;   -- depois de um erro, vira rollback\n\nselect * from pedido;    -- só o 1, pela metade\nselect * from estoque;",
+            "out": "ERROR:  new row for relation \"estoque\" violates check constraint \"estoque_quantidade_check\"\nDETAIL:  Failing row contains (Moedor, -1).\nERROR:  new row for relation \"estoque\" violates check constraint \"estoque_quantidade_check\"\nDETAIL:  Failing row contains (Moedor, -1).\n id | produto | quantidade\n----+---------+------------\n  1 | Moedor  |         11\n(1 row)\n\n produto | quantidade\n---------+------------\n Moedor  |         10\n(1 row)"
+          }
         },
         {
           "title": "A venda que sumiu",
-          "text": "As duas leem 50. Uma grava 45, a outra grava 47. Deviam sobrar 42."
+          "text": "As duas leem 50. Uma grava 45, a outra grava 47. Deviam sobrar 42.",
+          "code": {
+            "lang": "sql",
+            "text": "create table estoque (quantidade int);\ninsert into estoque values (50);\n\n-- janela A\nbegin;\nselect quantidade as a_leu from estoque;\n-- janela B\nbegin;\nselect quantidade as b_leu from estoque;\n-- janela A\nupdate estoque set quantidade = 45;   -- 50 - 5\ncommit;\n-- janela B\nupdate estoque set quantidade = 47;   -- 50 - 3\ncommit;\nselect quantidade as ficou from estoque;\n\n-- O conserto: deixar a conta com o banco.\n-- janela A\nbegin;\nupdate estoque set quantidade = 50;   -- recomeça\nupdate estoque set quantidade = quantidade - 5;\n-- janela B: espera a A e desconta do valor novo\nupdate estoque set quantidade = quantidade - 3\nreturning quantidade as agora_ficou;\n-- janela A\ncommit;",
+            "out": "-- janela A\n a_leu\n-------\n    50\n(1 row)\n-- janela B\n b_leu\n-------\n    50\n(1 row)\n-- janela B\n ficou\n-------\n    47\n(1 row)\n-- janela B\n(esperando...)\n-- janela B andou\n agora_ficou\n-------------\n          42\n(1 row)"
+          }
         },
         {
           "title": "Quem lê não espera",
-          "text": "Enquanto uma janela muda o preço, a outra lê o antigo, na hora."
+          "text": "Enquanto uma janela muda o preço, a outra lê o antigo, na hora.",
+          "code": {
+            "lang": "sql",
+            "text": "create table produto (nome text, preco numeric(12,2));\ninsert into produto values ('Moedor', 189);\n\n-- janela 1\nbegin;\nupdate produto set preco = 199;\nselect preco as janela_1_ve from produto;\n\n-- janela 2: lê na hora, sem esperar o commit\nselect preco as janela_2_ve from produto;\n\n-- janela 1\ncommit;\n\n-- janela 2\nselect preco as depois_do_commit from produto;",
+            "out": "-- janela 1\n janela_1_ve\n-------------\n      199.00\n(1 row)\n-- janela 2\n janela_2_ve\n-------------\n      189.00\n(1 row)\n-- janela 2\n depois_do_commit\n------------------\n           199.00\n(1 row)"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Um número para cada um",
-          "text": "Somar e devolver num comando só. A segunda pessoa espera e recebe o seguinte."
+          "text": "Somar e devolver num comando só. A segunda pessoa espera e recebe o seguinte.",
+          "code": {
+            "lang": "sql",
+            "text": "create table sequencia (ultimo int);\ninsert into sequencia values (41);\n\n-- Ler e somar por fora: as duas acham o mesmo número.\n-- janela A\nselect ultimo + 1 as a_vai_usar from sequencia;\n-- janela B\nselect ultimo + 1 as b_vai_usar from sequencia;\n\n-- Somar e devolver num comando só.\n-- janela A\nbegin;\nupdate sequencia set ultimo = ultimo + 1\nreturning ultimo as a_recebeu;\n-- janela B: espera a A terminar\nupdate sequencia set ultimo = ultimo + 1\nreturning ultimo as b_recebeu;\n-- janela A\ncommit;",
+            "out": "-- janela A\n a_vai_usar\n------------\n         42\n(1 row)\n-- janela B\n b_vai_usar\n------------\n         42\n(1 row)\n-- janela A\n a_recebeu\n-----------\n        42\n(1 row)\n-- janela B\n(esperando...)\n-- janela B andou\n b_recebeu\n-----------\n        43\n(1 row)"
+          }
         },
         {
           "title": "Cada um pega o seu",
-          "text": "Com `skip locked`, um programa pula o que já está na mão do outro."
+          "text": "Com `skip locked`, um programa pula o que já está na mão do outro.",
+          "code": {
+            "lang": "sql",
+            "text": "create table mensagem (id int, status text);\ninsert into mensagem\nselect n, 'Pendente' from generate_series(1, 6) as n;\n\n-- janela A: programa A\nbegin;\nselect id as programa_a_pegou from mensagem\nwhere status = 'Pendente'\norder by id limit 3\nfor update skip locked;\n\n-- janela B: programa B, com a A ainda aberta\nbegin;\nselect id as programa_b_pegou from mensagem\nwhere status = 'Pendente'\norder by id limit 3\nfor update skip locked;\n\n-- janela A\nupdate mensagem set status = 'Enviada'\nwhere id in (1, 2, 3);\ncommit;\n-- janela B\nupdate mensagem set status = 'Enviada'\nwhere id in (4, 5, 6);\ncommit;",
+            "out": "-- janela A\n programa_a_pegou\n------------------\n                1\n                2\n                3\n(3 rows)\n-- janela B\n programa_b_pegou\n------------------\n                4\n                5\n                6\n(3 rows)"
+          }
         },
         {
           "title": "O abraço mortal",
-          "text": "Uma segura o 1 e quer o 3. A outra segura o 3 e quer o 1."
+          "text": "Uma segura o 1 e quer o 3. A outra segura o 3 e quer o 1.",
+          "code": {
+            "lang": "sql",
+            "text": "create table estoque (produto int, quantidade int);\ninsert into estoque values (1, 10), (3, 8);\n\n-- janela A: a venda A segura o produto 1\nbegin;\nupdate estoque set quantidade = quantidade - 1\nwhere produto = 1;\n-- janela B: a venda B segura o produto 3\nbegin;\nupdate estoque set quantidade = quantidade - 1\nwhere produto = 3;\n\n-- janela B: quer o 1, que está com a A\nupdate estoque set quantidade = quantidade - 1\nwhere produto = 1;\n-- janela A: quer o 3, que está com a B\nupdate estoque set quantidade = quantidade - 1\nwhere produto = 3;\n\n-- O banco cancela a A, e a B anda.\n-- janela A\nrollback;\n-- janela B\ncommit;\nselect * from estoque order by produto;\n\n-- O conserto: as duas mexem primeiro no menor número.",
+            "out": "-- janela B\n(esperando...)\n-- janela A\nERROR:  deadlock detected\n-- janela B andou\n-- janela B\n produto | quantidade\n---------+------------\n       1 |          9\n       3 |          7\n(2 rows)"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "Ler tudo ou ir direto",
-          "text": "Sem índice, 1667 páginas lidas. Com ele, 69. O resultado é o mesmo."
+          "text": "Sem índice, 1667 páginas lidas. Com ele, 69. O resultado é o mesmo.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (\n  id int, loja_id int, cliente_id int, status text,\n  total numeric(12,2), criado_em timestamptz\n);\ninsert into pedido\nselect n, 1 + n % 3, 1 + n % 3000, 'Expedido', 10 + n % 500,\n       timestamptz '2025-01-01' + n * interval '4 min'\nfrom generate_series(1, 200000) as n;\nanalyze pedido;\n-- Um trabalhador só, para o plano ficar curto.\nset max_parallel_workers_per_gather = 0;\n\n-- Buffers conta as páginas lidas: aqui, a tabela toda.\nexplain (analyze, buffers, costs off,\n         timing off, summary off)\nselect * from pedido where cliente_id = 31;\n\ncreate index pedido_cliente on pedido (cliente_id);\n\n-- Agora, 67 páginas da tabela e 2 do índice: 69.\nexplain (analyze, buffers, costs off,\n         timing off, summary off)\nselect * from pedido where cliente_id = 31;",
+            "out": "                 QUERY PLAN\n---------------------------------------------\n Seq Scan on pedido (actual rows=67 loops=1)\n   Filter: (cliente_id = 31)\n   Rows Removed by Filter: 199933\n   Buffers: shared hit=1667\n\n                             QUERY PLAN\n--------------------------------------------------------------------\n Bitmap Heap Scan on pedido (actual rows=67 loops=1)\n   Recheck Cond: (cliente_id = 31)\n   Heap Blocks: exact=67\n   Buffers: shared hit=67 read=2\n   ->  Bitmap Index Scan on pedido_cliente (actual rows=67 loops=1)\n         Index Cond: (cliente_id = 31)\n         Buffers: shared read=2"
+          }
         },
         {
           "title": "A ordem das colunas",
-          "text": "A lista está por loja, depois status, depois data. Só a data não acha nada."
+          "text": "A lista está por loja, depois status, depois data. Só pela data, o índice quase não ajuda.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (\n  id int, loja_id int, status text, criado_em timestamptz\n);\ninsert into pedido\nselect n, 1 + n % 3,\n       case when n % 100 = 0 then 'Confirmado'\n            else 'Expedido' end,\n       timestamptz '2025-01-01' + n * interval '4 min'\nfrom generate_series(1, 200000) as n;\n\ncreate index pedido_lista\non pedido (loja_id, status, criado_em);\nanalyze pedido;\n\n-- Loja e status, o começo da lista: usa o índice.\nexplain (costs off) select * from pedido\nwhere loja_id = 1 and status = 'Confirmado';\n\n-- Só a data: lê a tabela inteira (Seq Scan).\nexplain (costs off) select * from pedido\nwhere criado_em >= '2026-07-09';",
+            "out": "                              QUERY PLAN\n-----------------------------------------------------------------------\n Bitmap Heap Scan on pedido\n   Recheck Cond: ((loja_id = 1) AND (status = 'Confirmado'::text))\n   ->  Bitmap Index Scan on pedido_lista\n         Index Cond: ((loja_id = 1) AND (status = 'Confirmado'::text))\n(4 rows)\n\n                                 QUERY PLAN\n-----------------------------------------------------------------------------\n Seq Scan on pedido\n   Filter: (criado_em >= '2026-07-09 00:00:00+00'::timestamp with time zone)\n(2 rows)"
+          }
         },
         {
           "title": "Só a parte que importa",
-          "text": "De cada 100 pedidos, 1 está a expedir. O índice guarda só esse."
+          "text": "De cada 100 pedidos, 1 está a expedir. O índice guarda só esse.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (\n  id int, loja_id int, status text, criado_em timestamptz\n);\ninsert into pedido\nselect n, 1 + n % 3,\n       case n % 100 when 0 then 'Confirmado'\n                    when 1 then 'Rascunho'\n                    when 2 then 'Cancelado'\n                    else 'Expedido' end,\n       timestamptz '2025-01-01' + n * interval '4 min'\nfrom generate_series(1, 200000) as n;\n\ncreate index inteiro\non pedido (loja_id, status, criado_em);\n\ncreate index parcial\non pedido (loja_id, criado_em)\nwhere status = 'Confirmado';   -- só os a expedir\n\nselect pg_relation_size('inteiro') / 1024 as inteiro_kb,\n       pg_relation_size('parcial') / 1024 as parcial_kb;\n\nanalyze pedido;\nexplain (costs off) select * from pedido\nwhere loja_id = 1 and status = 'Confirmado';",
+            "out": " inteiro_kb | parcial_kb\n------------+------------\n       7960 |         80\n(1 row)\n\n                            QUERY PLAN\n-------------------------------------------------------------------\n Bitmap Heap Scan on pedido\n   Recheck Cond: ((loja_id = 1) AND (status = 'Confirmado'::text))\n   ->  Bitmap Index Scan on parcial\n         Index Cond: (loja_id = 1)\n(4 rows)"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "Coluna ou ficha",
-          "text": "O preço, que se soma, é coluna. O detalhe, que varia, vai na ficha."
+          "text": "O preço, que se soma, é coluna. O detalhe, que varia, vai na ficha.",
+          "code": {
+            "lang": "sql",
+            "text": "create table produto (\n  nome   text,\n  preco  numeric(12,2) not null,   -- todos têm\n  ficha  jsonb                     -- cada um tem a sua\n);\n\ninsert into produto values\n  ('Moedor', 189, '{\"voltagem\": 220}'),\n  ('Café',    42, '{\"torra\": \"média\"}');\n\n-- ->> tira um detalhe da ficha. Quem não tem fica vazio.\nselect nome, preco,\n       ficha ->> 'voltagem' as voltagem,\n       ficha ->> 'torra'    as torra\nfrom produto;\n\nselect sum(preco) as soma from produto;",
+            "out": "  nome  | preco  | voltagem | torra\n--------+--------+----------+-------\n Moedor | 189.00 | 220      |\n Café   |  42.00 |          | média\n(2 rows)\n\n  soma\n--------\n 231.00\n(1 row)"
+          }
         },
         {
           "title": "Cafe acha Café",
-          "text": "Sem tirar o acento, a busca volta vazia. Tirando dos dois lados, acha."
+          "text": "Sem tirar o acento, a busca volta vazia. Tirando dos dois lados, acha.",
+          "code": {
+            "lang": "sql",
+            "text": "create extension unaccent;   -- já vem com o PostgreSQL\n\ncreate table produto (nome text);\ninsert into produto values\n  ('Café em grãos'), ('Moedor'), ('Xícara');\n\nselect nome as como_foi_escrito\nfrom produto\nwhere nome ilike '%cafe%';\n\nselect nome as sem_acentos\nfrom produto\nwhere unaccent(nome) ilike unaccent('%cafe%');",
+            "out": " como_foi_escrito\n------------------\n(0 rows)\n\n  sem_acentos\n---------------\n Café em grãos\n(1 row)"
+          }
         },
         {
           "title": "Texto não é número",
-          "text": "Como texto, 500 vem depois de 1000. Como número, vem antes."
+          "text": "Como texto, 500 vem depois de 1000. Como número, vem antes.",
+          "code": {
+            "lang": "sql",
+            "text": "create table produto (nome text, ficha jsonb);\ninsert into produto values\n  ('Café 500 g', '{\"peso_g\": 500}'),\n  ('Café 1 kg',  '{\"peso_g\": 1000}');\n\n-- O ->> devolve texto, e texto compara letra a letra.\nselect nome, ficha ->> 'peso_g' as como_texto\nfrom produto\norder by ficha ->> 'peso_g';\n\n-- O ::int converte antes de comparar.\nselect nome, (ficha ->> 'peso_g')::int as como_numero\nfrom produto\norder by (ficha ->> 'peso_g')::int;",
+            "out": "    nome    | como_texto\n------------+------------\n Café 1 kg  | 1000\n Café 500 g | 500\n(2 rows)\n\n    nome    | como_numero\n------------+-------------\n Café 500 g |         500\n Café 1 kg  |        1000\n(2 rows)"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Abrir, preencher, fechar",
-          "text": "A coluna nova nasce ao lado da velha. A velha só sai no fim."
+          "text": "A coluna nova nasce ao lado da velha. A velha só sai no fim.",
+          "code": {
+            "lang": "sql",
+            "text": "-- Antes, o pedido dizia o cargo que aprova.\n-- Agora, precisa dizer a permissão.\ncreate table pedido (id int, cargo text);\ninsert into pedido values (1, 'gerente'), (2, 'diretor');\n\n-- 1. Abrir: a coluna nova nasce vazia.\nalter table pedido add column permissao text;\nselect * from pedido order by id;\n\n-- 2. Preencher as linhas antigas.\nupdate pedido\nset permissao = case cargo\n                  when 'gerente' then 'aprovar'\n                  when 'diretor' then 'aprovar_tudo'\n                end\nwhere permissao is null;\nselect * from pedido order by id;\n\n-- 3. Fechar: só aqui não há mais volta.\nalter table pedido drop column cargo;\nselect * from pedido order by id;",
+            "out": " id |  cargo  | permissao\n----+---------+-----------\n  1 | gerente |\n  2 | diretor |\n(2 rows)\n\n id |  cargo  |  permissao\n----+---------+--------------\n  1 | gerente | aprovar\n  2 | diretor | aprovar_tudo\n(2 rows)\n\n id |  permissao\n----+--------------\n  1 | aprovar\n  2 | aprovar_tudo\n(2 rows)"
+          }
         },
         {
           "title": "Cada loja, as suas linhas",
-          "text": "O programa esqueceu o filtro. O banco mostra só a loja 2 assim mesmo."
+          "text": "O programa esqueceu o filtro. O banco mostra só a loja 2 assim mesmo.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (id int, loja_id int);\ninsert into pedido\nvalues (1, 1), (2, 2), (3, 3), (4, 2), (5, 1);\n\nbegin;\ncreate role programa_da_loja;\ngrant select on pedido to programa_da_loja;\n\n-- A regra fica no banco, não no programa.\nalter table pedido enable row level security;\ncreate policy so_da_loja on pedido using\n  (loja_id = current_setting('app.loja_id')::int);\n\n-- O programa entra e diz de que loja é.\nset local role programa_da_loja;\nset local app.loja_id = '2';\n\nselect * from pedido;   -- esqueceu o where\n\nrollback;   -- desfaz o teste, até o papel criado",
+            "out": " id | loja_id\n----+---------\n  2 |       2\n  4 |       2\n(2 rows)"
+          }
         },
         {
           "title": "A foto das três da manhã",
-          "text": "A cópia é das 3h, e o disco morre às 17h. O intervalo se perde."
+          "text": "A cópia é das 3h, e o disco morre às 17h. O intervalo se perde.",
+          "code": {
+            "lang": "sql",
+            "text": "create table pedido (id int, hora time);\ninsert into pedido values (1, '01:30');\n\n-- 3h: a cópia sai do banco para um arquivo.\n-- (Numa loja de verdade, quem faz isso é o pg_dump.)\n\\copy pedido to 'pedido-3h.csv'\n\n-- O dia segue, e a cópia não sabe.\ninsert into pedido values (2, '09:15'), (3, '16:40');\nselect * from pedido;\n\n-- 17h: o disco morre.\ndelete from pedido;\n\n-- Volta o que estava na cópia.\n\\copy pedido from 'pedido-3h.csv'\nselect * from pedido;",
+            "out": " id |   hora\n----+----------\n  1 | 01:30:00\n  2 | 09:15:00\n  3 | 16:40:00\n(3 rows)\n\n id |   hora\n----+----------\n  1 | 01:30:00\n(1 row)"
+          }
         }
       ]
     }

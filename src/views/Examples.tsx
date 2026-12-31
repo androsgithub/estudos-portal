@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { inOrder, type Module } from '@/lib/content'
 import { ButtonLink } from '@/ui/bits'
+import { ExampleCode } from '@/ui/Code'
 import { ExampleArt } from '@/ui/ExampleArt'
 import { ModulePage, TopicIcon } from '@/ui/ModulePage'
 import { Line } from '@/ui/Rich'
@@ -57,9 +58,15 @@ export function Examples({ module: m }: { module: Module }) {
             <p className="mt-1 text-ink2 md:mt-1.5 md:text-[1.0625rem]"><Line text={e.text} /></p>
             {e.from && <div className="mt-3"><LessonLink module={m} from={e.from} name={e.title} /></div>}
           </div>
-          <Suspense fallback={<div className="aspect-3/2 rounded-lg border border-line" />}>
-            <ExampleArt module={m.key} title={e.title} />
-          </Suspense>
+          <div className="@container">
+            {/* Com espaço, o desenho e o código ficam lado a lado. */}
+            <div className={`grid gap-3.5 @2xl:gap-4.5 ${e.code ? '@4xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @4xl:items-start' : ''}`}>
+              <Suspense fallback={<div className="aspect-3/2 rounded-lg border border-line" />}>
+                <ExampleArt module={m.key} title={e.title} small={!!e.code} />
+              </Suspense>
+              {e.code && <ExampleCode key={e.path} code={e.code} />}
+            </div>
+          </div>
           <div className="mt-auto flex items-center justify-between gap-4 pt-1 @2xl:mt-0">
             {before ? <ButtonLink to={before.path} aria-label="Exemplo anterior" className="px-3 md:pr-4.5"><ChevronLeft strokeWidth={1.75} /><span className="hidden md:inline">Anterior</span></ButtonLink> : <span className="w-12 md:w-28" />}
             <span className="text-[0.9375rem] text-mute tabular-nums">{e.n + 1} de {topic.examples.length}</span>

@@ -14,6 +14,7 @@ import { search } from './search'
 import { days, mostCommon, passed, session, type Tally } from './training'
 import { oldLink } from './oldLinks'
 import type { Drawings } from '../drawings/kit'
+import { paint } from './paint'
 import { PRESETS } from '../ui/presets'
 import { TOPIC_ICONS } from '../ui/topicIcons'
 
@@ -149,6 +150,22 @@ describe('desenhos dos exemplos', () => {
       expect(Object.keys(drawings).sort(), m.key).toEqual(m.topics.flatMap((t) => t.examples.map((e) => e.title)).sort())
       for (const [title, d] of Object.entries(drawings)) expect(d.alt.length, title).toBeGreaterThan(10)
     }
+  })
+})
+
+describe('código dos exemplos', () => {
+  const coded = modules.flatMap((m) => m.topics.flatMap((t) => t.examples.flatMap((e) => (e.code ? [{ at: `${m.key}: ${e.title}`, ...e.code }] : []))))
+  it('é curto o bastante para ler na página, e a saída nunca é vazia', () => {
+    for (const { at, text, out } of coded) {
+      expect(text.trim(), at).toBe(text)
+      expect(Math.max(...text.split('\n').map((l) => l.length)), at).toBeLessThanOrEqual(62)
+      expect(text.split('\n').length, at).toBeLessThanOrEqual(34)
+      if (out !== undefined) expect(out.trim(), at).not.toBe('')
+    }
+  })
+  it('a pintura não perde nem troca letra', () => {
+    for (const { at, text, lang } of coded) expect(paint(text, lang).map((x) => x.text).join(''), at).toBe(text)
+    expect(paint('Diga($"a: {F(", ", x)}"); // fim', 'csharp').filter((x) => x.kind).map((x) => x.text)).toEqual(['$"a: {F(", ", x)}"', '// fim'])
   })
 })
 

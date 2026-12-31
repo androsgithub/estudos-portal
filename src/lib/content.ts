@@ -48,6 +48,15 @@ export interface Video {
 /** "5@8:25" é a aula 5 aos 8 minutos e 25 segundos. Em matéria sem aulas, o id do vídeo da `shelf` no lugar do número. */
 export type Ref = string
 
+export interface Example {
+  title: string
+  text: string
+  /** Exemplo com `from` veio da aula; sem ele, foi criado para o site. */
+  from?: Ref
+  /** O mesmo exemplo em código, inteiro e em uso. `out` é a saída real, copiada de quando ele rodou. */
+  code?: { lang: 'csharp' | 'sql' | 'ts' | 'html' | 'sh' | 'json' | 'yaml' | 'txt'; text: string; out?: string }
+}
+
 export interface Topic {
   /** Nome em src/ui/topicIcons.ts. */
   icon: string
@@ -57,8 +66,7 @@ export interface Topic {
   from?: Ref
   image?: string
   imageAlt?: string
-  /** Exemplo com `from` veio da aula; sem ele, foi criado para o site. */
-  examples: { title: string; text: string; from?: Ref }[]
+  examples: Example[]
   /** Começa em 1. A posição do assunto no arquivo é o endereço dele e não muda: assunto novo entra no fim, e a tela ordena pela semana. */
   week?: number
 }

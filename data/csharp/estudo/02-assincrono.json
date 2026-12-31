@@ -26,15 +26,30 @@
       "examples": [
         {
           "title": "O garçom não espera na cozinha",
-          "text": "Com `await`, a thread entrega o pedido e atende outra mesa. Com `.Result`, ela fica parada na porta."
+          "text": "Com `await`, a thread entrega o pedido e atende outra mesa. Com `.Result`, ela fica parada na porta.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Um garçom só, que é a sua thread, e duas mesas.\nConsole.WriteLine(\"com .Result:\");\nServirParado(1);\nServirParado(2);\n\nConsole.WriteLine(\"com await:\");\nvar mesa1 = ServirAsync(1);\nvar mesa2 = ServirAsync(2);\nawait Task.WhenAll(mesa1, mesa2);\n\nvoid ServirParado(int mesa)\n{\n    Console.WriteLine($\"  mesa {mesa} pediu\");\n    var prato = CozinharAsync(mesa).Result;   // fica parado\n    Console.WriteLine($\"  mesa {mesa} recebeu {prato}\");\n}\n\nasync Task ServirAsync(int mesa)\n{\n    Console.WriteLine($\"  mesa {mesa} pediu\");\n    var prato = await CozinharAsync(mesa);    // vai atender\n    Console.WriteLine($\"  mesa {mesa} recebeu {prato}\");\n}\n\nasync Task<string> CozinharAsync(int mesa)\n{\n    await Task.Delay(mesa * 200);   // faz o papel da cozinha\n    return \"sopa\";\n}",
+            "out": "com .Result:\n  mesa 1 pediu\n  mesa 1 recebeu sopa\n  mesa 2 pediu\n  mesa 2 recebeu sopa\ncom await:\n  mesa 1 pediu\n  mesa 2 pediu\n  mesa 1 recebeu sopa\n  mesa 2 recebeu sopa"
+          }
         },
         {
           "title": "Uma de cada vez ou juntas",
-          "text": "Três cotações em fila levam 3 segundos. Começando juntas, levam 1."
+          "text": "Três cotações em fila levam 3 segundos. Começando juntas, levam 1.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Diagnostics;\n\nvar relogio = Stopwatch.StartNew();\nawait CotarAsync(\"Rapida\");\nawait CotarAsync(\"Barata\");\nawait CotarAsync(\"Verde\");\nConsole.WriteLine($\"uma de cada vez: {Segundos()} s\");\n\nrelogio.Restart();\nvar a = CotarAsync(\"Rapida\");   // chamar já começa\nvar b = CotarAsync(\"Barata\");\nvar c = CotarAsync(\"Verde\");\ndecimal[] precos = await Task.WhenAll(a, b, c);\nConsole.WriteLine($\"juntas: {Segundos()} s\");\nConsole.WriteLine($\"preços: {string.Join(\", \", precos)}\");\n\nstring Segundos() => $\"{relogio.Elapsed.TotalSeconds:0}\";\n\nasync Task<decimal> CotarAsync(string transportadora)\n{\n    await Task.Delay(1000);     // faz o papel da rede\n    return transportadora switch\n    {\n        \"Rapida\" => 32,\n        \"Barata\" => 18,\n        _        => 25,\n    };\n}",
+            "out": "uma de cada vez: 3 s\njuntas: 1 s\npreços: 32, 18, 25"
+          }
         },
         {
           "title": "A tarefa sem dono",
-          "text": "Sem `await`, o erro acontece e ninguém vê. O programa segue como se tivesse dado certo."
+          "text": "Sem `await`, o erro acontece e ninguém vê. O programa segue como se tivesse dado certo.",
+          "code": {
+            "lang": "csharp",
+            "text": "// O _ = diz \"não quero saber desta tarefa\".\n_ = EnviarEmailAsync();\nawait Task.Delay(300);   // tempo de sobra para falhar\nConsole.WriteLine(\"sem await: tudo certo!\");\n\n// Com await, o erro chega aqui, e dá para agir.\ntry\n{\n    await EnviarEmailAsync();\n    Console.WriteLine(\"com await: tudo certo!\");\n}\ncatch (InvalidOperationException e)\n{\n    Console.WriteLine($\"com await: {e.Message}\");\n    Console.WriteLine(\"anotar no log e tentar de novo\");\n}\n\nasync Task EnviarEmailAsync()\n{\n    await Task.Delay(50);\n    throw new InvalidOperationException(\"o e-mail falhou\");\n}",
+            "out": "sem await: tudo certo!\ncom await: o e-mail falhou\nanotar no log e tentar de novo"
+          }
         }
       ]
     },
@@ -46,15 +61,30 @@
       "examples": [
         {
           "title": "O pedido de parar",
-          "text": "A pessoa fecha a aba. Se o token chega à consulta, ela para. Se não chega, ela roda até o fim."
+          "text": "A pessoa fecha a aba. Se o token chega à consulta, ela para. Se não chega, ela roda até o fim.",
+          "code": {
+            "lang": "csharp",
+            "text": "await FecharAbaNoMeio(\"token esquecido\", passar: false);\nawait FecharAbaNoMeio(\"token passado\", passar: true);\n\nasync Task FecharAbaNoMeio(string caso, bool passar)\n{\n    // Aos 250 ms, a pessoa fecha a aba.\n    using var aba = new CancellationTokenSource(250);\n    var ct = passar ? aba.Token : CancellationToken.None;\n    try\n    {\n        var paginas = await ConsultarAsync(ct);\n        Console.WriteLine($\"{caso}: leu {paginas} páginas\");\n    }\n    catch (OperationCanceledException)\n    {\n        Console.WriteLine($\"{caso}: parou no meio\");\n    }\n}\n\n// Faz o papel do banco: 10 páginas, 100 ms cada uma.\nasync Task<int> ConsultarAsync(CancellationToken ct)\n{\n    var lidas = 0;\n    while (lidas < 10)\n    {\n        await Task.Delay(100, ct);   // aqui ele ouve o pedido\n        lidas++;\n    }\n    return lidas;\n}",
+            "out": "token esquecido: leu 10 páginas\ntoken passado: parou no meio"
+          }
         },
         {
           "title": "O motivo estava no corpo",
-          "text": "O código 422 diz que recusou. O corpo da resposta diz por quê."
+          "text": "O código 422 diz que recusou. O corpo da resposta diz por quê.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Net;\n\nvar http = new HttpClient(new TransportadoraDeMentira())\n{\n    BaseAddress = new(\"https://api.transportadora.example/\"),\n};\n\n// GetStringAsync joga o corpo fora quando dá erro.\ntry { await http.GetStringAsync(\"tabela\"); }\ncatch (HttpRequestException e)\n{\n    Console.WriteLine($\"só o status: {(int)e.StatusCode!}\");\n}\n\n// GetAsync deixa você ler o corpo antes de decidir.\nusing var resposta = await http.GetAsync(\"tabela\");\nvar corpo = await resposta.Content.ReadAsStringAsync();\nif (!resposta.IsSuccessStatusCode)\n    Console.WriteLine(\n        $\"com o corpo: {(int)resposta.StatusCode}, {corpo}\");\n\n// Responde no lugar da rede, sempre recusando.\nclass TransportadoraDeMentira : HttpMessageHandler\n{\n    protected override Task<HttpResponseMessage> SendAsync(\n        HttpRequestMessage pedido, CancellationToken ct) =>\n        Task.FromResult(new HttpResponseMessage\n        {\n            StatusCode = HttpStatusCode.UnprocessableEntity,\n            Content = new StringContent(\n                \"limite de 10 consultas por hora\"),\n        });\n}",
+            "out": "só o status: 422\ncom o corpo: 422, limite de 10 consultas por hora"
+          }
         },
         {
           "title": "200 com um não dentro",
-          "text": "O status diz que deu certo, e o corpo diz que está em manutenção. Confira os dois."
+          "text": "O status diz que deu certo, e o corpo diz que está em manutenção. Confira os dois.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Net.Http.Json;\n\nvar http = new HttpClient(new TransportadoraDeMentira());\nvar url = \"https://api.transportadora.example/frete\";\n\nusing var resposta = await http.GetAsync(url);\nConsole.WriteLine($\"status: {(int)resposta.StatusCode}\");\nvar frete = await resposta.Content\n    .ReadFromJsonAsync<Frete>();\n\n// Só por fora: o preço não veio, e virou zero.\nif (resposta.IsSuccessStatusCode)\n    Console.WriteLine($\"gravou frete {frete?.Preco ?? 0}\");\n\n// Por dentro: sem preço, não é um frete.\nif (frete?.Preco is null)\n    Console.WriteLine($\"o corpo diz: {frete?.Mensagem}\");\n\nrecord Frete(decimal? Preco, string? Mensagem);\n\n// Responde no lugar da rede: 200, com um não dentro.\nclass TransportadoraDeMentira : HttpMessageHandler\n{\n    protected override Task<HttpResponseMessage> SendAsync(\n        HttpRequestMessage pedido, CancellationToken ct)\n    {\n        var corpo = new { mensagem = \"Em manutenção.\" };\n        return Task.FromResult(new HttpResponseMessage\n        {\n            Content = JsonContent.Create(corpo),\n        });\n    }\n}",
+            "out": "status: 200\ngravou frete 0\no corpo diz: Em manutenção."
+          }
         }
       ]
     },
@@ -66,15 +96,30 @@
       "examples": [
         {
           "title": "A torneira que se fecha",
-          "text": "O `using` fecha o arquivo na saída do bloco, mesmo quando dá erro no meio."
+          "text": "O `using` fecha o arquivo na saída do bloco, mesmo quando dá erro no meio.",
+          "code": {
+            "lang": "csharp",
+            "text": "Testar(\"sem using\", SemUsing);\nTestar(\"com using\", ComUsing);\n\nvoid SemUsing(string nome)\n{\n    var arquivo = File.Create(nome);\n    Escrever(arquivo);     // dá erro aqui\n    arquivo.Dispose();     // e nunca chega aqui\n}\n\nvoid ComUsing(string nome)\n{\n    using var arquivo = File.Create(nome);\n    Escrever(arquivo);     // dá erro, e o using fecha\n}\n\nvoid Escrever(FileStream arquivo) =>\n    throw new InvalidOperationException(\"erro no meio\");\n\nvoid Testar(string caso, Action<string> gravar)\n{\n    var pasta = Path.GetTempPath();\n    var nome = Path.Combine(pasta, $\"{caso}.txt\");\n    try { gravar(nome); }\n    catch (InvalidOperationException) { }\n    var estado = EstaAberto(nome) ? \"ficou aberto\" : \"fechou\";\n    Console.WriteLine($\"{caso}: deu erro e {estado}\");\n}\n\nbool EstaAberto(string nome)\n{\n    try { File.OpenRead(nome).Dispose(); return false; }\n    catch (IOException) { return true; }\n}",
+            "out": "sem using: deu erro e ficou aberto\ncom using: deu erro e fechou"
+          }
         },
         {
           "title": "Um por vez na impressora",
-          "text": "Sem trava, duas etiquetas saem na mesma folha. Com a trava, a segunda espera a primeira."
+          "text": "Sem trava, duas etiquetas saem na mesma folha. Com a trava, a segunda espera a primeira.",
+          "code": {
+            "lang": "csharp",
+            "text": "var trava = new SemaphoreSlim(1, 1);   // uma vaga só\n\nConsole.WriteLine(\"sem trava:\");\nawait Task.WhenAll(\n    ImprimirAsync(\"Ana\", \"Rua A\"),\n    ImprimirAsync(\"Beto\", \"Rua B\"));\n\nConsole.WriteLine(\"com trava:\");\nawait Task.WhenAll(\n    UmPorVezAsync(\"Ana\", \"Rua A\"),\n    UmPorVezAsync(\"Beto\", \"Rua B\"));\n\nasync Task UmPorVezAsync(string nome, string rua)\n{\n    await trava.WaitAsync();          // espera a vaga\n    try { await ImprimirAsync(nome, rua); }\n    finally { trava.Release(); }      // devolve sempre\n}\n\n// Imprime em duas partes. Nome maior demora mais.\nasync Task ImprimirAsync(string nome, string rua)\n{\n    Console.WriteLine($\"  {nome}\");\n    await Task.Delay(nome.Length * 100);\n    Console.WriteLine($\"  {rua}\");\n}",
+            "out": "sem trava:\n  Ana\n  Beto\n  Rua A\n  Rua B\ncom trava:\n  Ana\n  Rua A\n  Beto\n  Rua B"
+          }
         },
         {
           "title": "A chave ficou lá dentro",
-          "text": "Quem já está com a trava pede a trava de novo. Ele espera por ele mesmo, para sempre."
+          "text": "Quem já está com a trava pede a trava de novo. Ele espera por ele mesmo, para sempre.",
+          "code": {
+            "lang": "csharp",
+            "text": "var trava = new SemaphoreSlim(1, 1);   // uma chave só\n\ntry { await LoteErradoAsync(\"Ana\", \"Beto\"); }\ncatch (TimeoutException e) { Console.WriteLine(e.Message); }\n\nawait LoteCertoAsync(\"Ana\", \"Beto\");\n\nasync Task LoteErradoAsync(params string[] nomes)\n{\n    await trava.WaitAsync();   // pega a chave\n    try { foreach (var n in nomes) await ImprimirAsync(n); }\n    finally { trava.Release(); }\n}\n\nasync Task ImprimirAsync(string nome)\n{\n    // Pede a chave de novo. Sem o limite de 500 ms,\n    // esperaria por ela para sempre.\n    if (!await trava.WaitAsync(500))\n        throw new TimeoutException(\"a chave não veio\");\n    try { Escrever(nome); }\n    finally { trava.Release(); }\n}\n\nasync Task LoteCertoAsync(params string[] nomes)\n{\n    await trava.WaitAsync();\n    try { foreach (var n in nomes) Escrever(n); }\n    finally { trava.Release(); }\n}\n\n// Não pede a chave: quem chama já tem.\nvoid Escrever(string nome) =>\n    Console.WriteLine($\"{nome}: saiu\");",
+            "out": "a chave não veio\nAna: saiu\nBeto: saiu"
+          }
         }
       ]
     },
@@ -86,15 +131,30 @@
       "examples": [
         {
           "title": "Um erro não encerra o turno",
-          "text": "Sem `try` no laço, um erro para o programa inteiro. Com `try`, ele anota e tenta na próxima volta."
+          "text": "Sem `try` no laço, um erro para o programa inteiro. Com `try`, ele anota e tenta na próxima volta.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Hosting;\n\nConsole.Write(\"sem try: \");\nawait LigarAsync(new Carteiro(comTry: false));\nConsole.Write(\"com try: \");\nawait LigarAsync(new Carteiro(comTry: true));\n\nasync Task LigarAsync(Carteiro carteiro)\n{\n    var builder = Host.CreateApplicationBuilder();\n    builder.Services.AddHostedService(_ => carteiro);\n    // O RunAsync só termina quando o programa para.\n    var fim = builder.Build().RunAsync();\n    await Task.WhenAny(fim, Task.Delay(1000));\n    Console.WriteLine(fim.IsCompleted ? \"parou\" : \"segue\");\n}\n\nclass Carteiro(bool comTry) : BackgroundService\n{\n    protected override async Task ExecuteAsync(\n        CancellationToken ct)\n    {\n        for (var volta = 1; volta <= 4; volta++)\n        {\n            Console.Write(volta == 2 ? \"erro, \" : \"ok, \");\n            try { if (volta == 2) throw new Exception(); }\n            catch when (comTry) { }   // aqui, anote no log\n            await Task.Delay(50, ct);\n        }\n    }\n}",
+            "out": "sem try: ok, erro, parou\ncom try: ok, erro, ok, ok, segue"
+          }
         },
         {
           "title": "Acordou cedo demais",
-          "text": "O job chega 160 ms antes da hora, desiste sem avisar, e o painel marca sucesso."
+          "text": "O job chega 160 ms antes da hora, desiste sem avisar, e o painel marca sucesso.",
+          "code": {
+            "lang": "csharp",
+            "text": "var dezHoras = new DateTime(2026, 3, 10, 10, 0, 0);\nvar acordou = dezHoras.AddMilliseconds(-160);\nConsole.WriteLine($\"o job acorda às {acordou:HH:mm:ss.fff}\");\n\nRodar(\"sem folga\", folga: TimeSpan.Zero);\nRodar(\"com folga\", folga: TimeSpan.FromSeconds(5));\n\n// Faz o papel da fila: para ela, sem erro é sucesso.\nvoid Rodar(string caso, TimeSpan folga)\n{\n    var email = new Email { EnviarEm = dezHoras };\n    var painel = \"sucesso\";\n    try { Enviar(email, acordou, folga); }\n    catch { painel = \"falha\"; }\n    Console.WriteLine(\n        $\"{caso}: painel {painel}, e-mail {email.Estado}\");\n}\n\nvoid Enviar(Email email, DateTime agora, TimeSpan folga)\n{\n    if (agora < email.EnviarEm - folga)\n        return;                  // desiste sem avisar\n    email.Estado = \"enviado\";\n}\n\nclass Email\n{\n    public DateTime EnviarEm { get; init; }\n    public string Estado { get; set; } = \"parado\";\n}",
+            "out": "o job acorda às 09:59:59.840\nsem folga: painel sucesso, e-mail parado\ncom folga: painel sucesso, e-mail enviado"
+          }
         },
         {
           "title": "Quatro horas de quem?",
-          "text": "O cron diz 4h, em UTC. Em Brasília é 1h, bem na manutenção da transportadora."
+          "text": "O cron diz 4h, em UTC. Em Brasília é 1h, bem na manutenção da transportadora.",
+          "code": {
+            "lang": "csharp",
+            "text": "var brasilia = TimeZoneInfo.FindSystemTimeZoneById(\n    \"America/Sao_Paulo\");\n\nConferir(\"0 4 * * *\", horaUtc: 4);\nConferir(\"0 7 * * *\", horaUtc: 7);\n\n// O segundo número do cron é a hora, e aqui ela é em UTC.\nvoid Conferir(string cron, int horaUtc)\n{\n    var utc = new DateTimeOffset(\n        2026, 3, 10, horaUtc, 0, 0, TimeSpan.Zero);\n    var local = TimeZoneInfo.ConvertTime(utc, brasilia);\n    var hora = TimeOnly.FromDateTime(local.DateTime);\n\n    // A transportadora para das 0h30 às 2h, em Brasília.\n    var parada = hora.IsBetween(new(0, 30), new(2, 0));\n\n    Console.WriteLine($\"{cron}: {hora:HH:mm} em Brasília, \" +\n        (parada ? \"em manutenção\" : \"no ar\"));\n}",
+            "out": "0 4 * * *: 01:00 em Brasília, em manutenção\n0 7 * * *: 04:00 em Brasília, no ar"
+          }
         }
       ]
     }

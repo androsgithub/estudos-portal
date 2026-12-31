@@ -26,15 +26,30 @@
       "examples": [
         {
           "title": "Três caminhos, três cópias",
-          "text": "A tela, a rotina da noite e a exclusão têm cada uma a sua regra. Uma ficou para trás, e a reserva não foi liberada."
+          "text": "A tela, a rotina da noite e a exclusão têm cada uma a sua regra. Uma ficou para trás, e a reserva não foi liberada.",
+          "code": {
+            "lang": "csharp",
+            "text": "var tela = new Pedido();\nvar noite = new Pedido();\nvar exclusao = new Pedido();\n\nCancelarNaTela(tela);\nLimparDeNoite(noite);\nExcluir(exclusao);\n\nConsole.WriteLine($\"tela:     {tela.Presas} presas\");\nConsole.WriteLine($\"noite:    {noite.Presas} presas\");\nConsole.WriteLine($\"exclusão: {exclusao.Presas} presas\");\n\n// Três cópias da mesma regra:\nvoid CancelarNaTela(Pedido p)\n{\n    p.Status = \"Cancelado\";\n    p.Presas = 0;\n}\nvoid LimparDeNoite(Pedido p)\n{\n    p.Status = \"Cancelado\";   // faltou soltar a reserva\n}\nvoid Excluir(Pedido p)\n{\n    p.Status = \"Cancelado\";\n    p.Presas = 0;\n}\n\nclass Pedido\n{\n    public string Status = \"Confirmado\";\n    public int Presas = 5;   // unidades reservadas\n}",
+            "out": "tela:     0 presas\nnoite:    5 presas\nexclusão: 0 presas"
+          }
         },
         {
           "title": "Parecido não é igual",
-          "text": "O desconto e a multa são de 10%. Juntos numa função, mudar a multa muda o desconto."
+          "text": "O desconto e a multa são de 10%. Juntos numa função, mudar a multa muda o desconto.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Pediram: a multa cai de 10% para 8%. Só a multa.\nvar valor = 100m;\n\nConsole.WriteLine(\"Uma função para as duas:\");\nConsole.WriteLine($\"  desconto: {Taxa(valor):0} reais\");\nConsole.WriteLine($\"  multa:    {Taxa(valor):0} reais\");\n\nConsole.WriteLine(\"Cada regra com a sua:\");\nConsole.WriteLine($\"  desconto: {Desconto(valor):0} reais\");\nConsole.WriteLine($\"  multa:    {Multa(valor):0} reais\");\n\ndecimal Taxa(decimal v) => v * 0.08m;      // era 0.10m\n\ndecimal Desconto(decimal v) => v * 0.10m;  // não mudou\ndecimal Multa(decimal v) => v * 0.08m;     // era 0.10m",
+            "out": "Uma função para as duas:\n  desconto: 8 reais\n  multa:    8 reais\nCada regra com a sua:\n  desconto: 10 reais\n  multa:    8 reais"
+          }
         },
         {
           "title": "Peça, não pergunte",
-          "text": "Quem pergunta tudo e decide de fora conhece a regra. Quem pede só precisa do nome da ação."
+          "text": "Quem pergunta tudo e decide de fora conhece a regra. Quem pede só precisa do nome da ação.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Perguntando: a tela tem de conhecer a regra.\nvar aberto = new PedidoAberto();\nif (aberto.Status != \"Expedido\" && aberto.Presas > 0)\n{\n    aberto.Status = \"Cancelado\";\n    aberto.Presas = 0;\n}\nConsole.WriteLine(\n    $\"perguntando: {aberto.Status}, {aberto.Presas} presas\");\n\n// Pedindo: a tela só diz a ação.\nvar pedido = new Pedido();\npedido.Cancelar();\nConsole.WriteLine(\n    $\"pedindo: {pedido.Status}, {pedido.Presas} presas\");\n\nclass PedidoAberto   // qualquer um muda tudo\n{\n    public string Status { get; set; } = \"Confirmado\";\n    public int Presas { get; set; } = 5;\n}\n\nclass Pedido         // a regra mora aqui dentro\n{\n    public string Status { get; private set; } = \"Confirmado\";\n    public int Presas { get; private set; } = 5;\n\n    public void Cancelar()\n    {\n        if (Status == \"Expedido\") return;\n        Status = \"Cancelado\";\n        Presas = 0;\n    }\n}",
+            "out": "perguntando: Cancelado, 0 presas\npedindo: Cancelado, 0 presas"
+          }
         }
       ]
     },
@@ -46,15 +61,30 @@
       "examples": [
         {
           "title": "Quem pede a mudança",
-          "text": "Vendas e financeiro pedem mudanças na mesma classe. Separadas, uma não quebra a outra."
+          "text": "Vendas e financeiro pedem mudanças na mesma classe. Separadas, uma não quebra a outra.",
+          "code": {
+            "lang": "csharp",
+            "text": "var valor = 3 * 19.90m;   // três canecas\n\n// O financeiro pediu o recibo sem centavos.\nvar junta = new PedidoServico();\nConsole.WriteLine(\"Uma classe para os dois:\");\nConsole.WriteLine($\"  cobrança: {junta.Total(valor)}\");\nConsole.WriteLine($\"  recibo:   {junta.Recibo(valor)}\");\n\nvar total = new CalculadoraDeTotal();\nvar recibo = new Recibo();\nConsole.WriteLine(\"Cada um com a sua:\");\nConsole.WriteLine($\"  cobrança: {total.Calcular(valor)}\");\nConsole.WriteLine($\"  recibo:   {recibo.Montar(valor)}\");\n\nclass PedidoServico\n{\n    // Arredondaram aqui, e a cobrança foi junto.\n    public decimal Total(decimal v) => Math.Round(v);\n    public string Recibo(decimal v) => $\"{Total(v)}\";\n}\n\nclass CalculadoraDeTotal   // muda quando vendas pede\n{\n    public decimal Calcular(decimal v) => v;\n}\n\nclass Recibo   // muda quando o financeiro pede\n{\n    public string Montar(decimal v) =>\n        $\"{Math.Round(v)}\";\n}",
+            "out": "Uma classe para os dois:\n  cobrança: 60\n  recibo:   60\nCada um com a sua:\n  cobrança: 59,70\n  recibo:   60"
+          }
         },
         {
           "title": "Peça nova, sem abrir as antigas",
-          "text": "Com o mesmo `switch` em quatro arquivos, a entrega nova pede quatro edições. Como peça, ela só é encaixada."
+          "text": "Com o mesmo `switch` em quatro arquivos, a entrega nova pede quatro edições. Como peça, ela só é encaixada.",
+          "code": {
+            "lang": "csharp",
+            "text": "// O switch se repete. Lembraram de um, e do outro não.\nConsole.WriteLine($\"no preço:     {Preco(\"expressa\")}\");\nConsole.WriteLine($\"no relatório: {Relatorio(\"expressa\")}\");\n\n// Com peças: a expressa só entra na lista.\nIEntrega[] entregas =\n    [new Retirada(), new Economica(), new Expressa()];\nforeach (var e in entregas)\n    Console.WriteLine($\"{e.GetType().Name}: {e.Preco(2):0}\");\n\ndecimal Preco(string tipo) => tipo switch\n{\n    \"economica\" => 16, \"expressa\" => 32, _ => 0,\n};\ndecimal Relatorio(string tipo) => tipo switch\n{\n    \"economica\" => 16, _ => 0,   // faltou a expressa\n};\n\ninterface IEntrega { decimal Preco(decimal kg); }\nclass Retirada : IEntrega\n{\n    public decimal Preco(decimal kg) => 0;\n}\nclass Economica : IEntrega\n{\n    public decimal Preco(decimal kg) => 12 + 2 * kg;\n}\nclass Expressa : IEntrega   // a única classe nova\n{\n    public decimal Preco(decimal kg) => 25 + 3.5m * kg;\n}",
+            "out": "no preço:     32\nno relatório: 0\nRetirada: 0\nEconomica: 16\nExpressa: 32"
+          }
         },
         {
           "title": "Uma linha na tabela",
-          "text": "Quando só os números mudam, a opção nova é uma linha de dados."
+          "text": "Quando só os números mudam, a opção nova é uma linha de dados.",
+          "code": {
+            "lang": "csharp",
+            "text": "var tabela = new Dictionary<string, Tarifa>\n{\n    [\"retirada\"]  = new(Taxa: 0, PorKg: 0, Dias: 0),\n    [\"econômica\"] = new(Taxa: 12, PorKg: 2, Dias: 8),\n    // A linha nova:\n    [\"expressa\"]  = new(Taxa: 25, PorKg: 3.5m, Dias: 2),\n};\n\nforeach (var (nome, t) in tabela)\n    Console.WriteLine(\n        $\"{nome}: {Preco(nome, 2):0} reais, {t.Dias} dias\");\n\n// A conta é uma só. A linha nova não mexeu nela.\ndecimal Preco(string nome, decimal kg)\n{\n    var t = tabela[nome];\n    return t.Taxa + t.PorKg * kg;\n}\n\nrecord Tarifa(decimal Taxa, decimal PorKg, int Dias);",
+            "out": "retirada: 0 reais, 0 dias\neconômica: 16 reais, 8 dias\nexpressa: 32 reais, 2 dias"
+          }
         }
       ]
     },
@@ -66,15 +96,30 @@
       "examples": [
         {
           "title": "A troca que ninguém percebe",
-          "text": "A versão antiga devolve vazio quando não acha a foto. A nova lança um erro, e a página cai."
+          "text": "A versão antiga devolve vazio quando não acha a foto. A nova lança um erro, e a página cai.",
+          "code": {
+            "lang": "csharp",
+            "text": "AbrirPagina(new FotosNaPasta());\nAbrirPagina(new FotosNaNuvem());   // só troquei a peça\n\nvoid AbrirPagina(IFotos fotos)\n{\n    try\n    {\n        var foto = fotos.Abrir(\"caneca\") ?? \"foto padrão\";\n        Console.WriteLine($\"no ar: caneca, 19,90, {foto}\");\n    }\n    catch (FileNotFoundException e)\n    {\n        Console.WriteLine($\"página caiu: {e.Message}\");\n    }\n}\n\ninterface IFotos\n{\n    // O combinado: null se a foto não existe.\n    string? Abrir(string produto);\n}\n\nclass FotosNaPasta : IFotos   // cumpre\n{\n    public string? Abrir(string produto) => null;\n}\n\nclass FotosNaNuvem : IFotos   // compila, mas não cumpre\n{\n    public string? Abrir(string produto) =>\n        throw new FileNotFoundException(\"foto não existe\");\n}",
+            "out": "no ar: caneca, 19,90, foto padrão\npágina caiu: foto não existe"
+          }
         },
         {
           "title": "O sucesso de mentira",
-          "text": "A fila desligada responde com um número de tarefa. Quem chamou acredita que ela vai rodar."
+          "text": "A fila desligada responde com um número de tarefa. Quem chamou acredita que ela vai rodar.",
+          "code": {
+            "lang": "csharp",
+            "text": "AvisarCliente(new FilaDeMentira());\nAvisarCliente(new FilaHonesta());\n\nvoid AvisarCliente(IFila fila)\n{\n    int? numero = fila.Agendar(\"e-mail do pedido 12\");\n    Console.WriteLine(numero is null\n        ? \"fila desligada: avisar a loja\"\n        : $\"vai rodar: tarefa nº {numero}\");\n}\n\ninterface IFila\n{\n    // O número da tarefa, ou null se não agendou.\n    int? Agendar(string tarefa);\n}\n\n// As duas estão desligadas: nada vai rodar.\nclass FilaDeMentira : IFila\n{\n    public int? Agendar(string tarefa) => 42;   // inventou\n}\n\nclass FilaHonesta : IFila\n{\n    public int? Agendar(string tarefa) => null;\n}",
+            "out": "vai rodar: tarefa nº 42\nfila desligada: avisar a loja"
+          }
         },
         {
           "title": "Só o que você usa",
-          "text": "A tela só quer saber quanto há. Com o serviço inteiro na mão, ela também pode zerar o estoque."
+          "text": "A tela só quer saber quanto há. Com o serviço inteiro na mão, ela também pode zerar o estoque.",
+          "code": {
+            "lang": "csharp",
+            "text": "var estoque = new Estoque();\nvar pequena = new TelaComPergunta(estoque);\nvar inteira = new TelaComTudo(estoque);\n\npequena.Abrir();\ninteira.Abrir();\npequena.Abrir();\n\nclass TelaComPergunta(IDisponibilidade estoque)\n{\n    // estoque.Zerar() aqui nem compila.\n    public void Abrir() => Console.WriteLine(\n        $\"disponível: {estoque.Disponivel()}\");\n}\n\nclass TelaComTudo(Estoque estoque)\n{\n    public void Abrir()\n    {\n        estoque.Zerar();   // engano, e nada impediu\n        Console.WriteLine(\"a outra tela zerou tudo\");\n    }\n}\n\ninterface IDisponibilidade { int Disponivel(); }\n\nclass Estoque : IDisponibilidade\n{\n    private int _saldo = 40;\n    public int Disponivel() => _saldo;\n    public void Transferir(int n) => _saldo -= n;\n    public void Zerar() => _saldo = 0;\n}",
+            "out": "disponível: 40\na outra tela zerou tudo\ndisponível: 0"
+          }
         }
       ]
     },
@@ -86,15 +131,30 @@
       "examples": [
         {
           "title": "A seta vira",
-          "text": "Antes, a regra depende da API de fora. Com a porta, é o detalhe que depende da regra."
+          "text": "Antes, a regra depende da API de fora. Com a porta, é o detalhe que depende da regra.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Antes: a regra cria a API por dentro. Não há troca.\nvar presa = new ConfirmarPresa();\nConsole.WriteLine($\"presa: frete {presa.Executar(2)}\");\n\n// Depois: a regra recebe quem couber na porta.\nvar regra = new Confirmar(new Adaptador(new ApiDeFora()));\nConsole.WriteLine($\"com a API: frete {regra.Executar(2)}\");\nregra = new Confirmar(new FreteFixo());\nConsole.WriteLine($\"trocada: frete {regra.Executar(2)}\");\n\nclass ConfirmarPresa   // a regra aponta para a API\n{\n    public decimal Executar(decimal kg) =>\n        new ApiDeFora().Quote((int)(kg * 1000));\n}\n\nclass Confirmar(IFrete porta)   // aponta para a porta\n{\n    public decimal Executar(decimal kg) => porta.Cotar(kg);\n}\ninterface IFrete { decimal Cotar(decimal kg); }\n\n// O detalhe também aponta para a porta:\nclass Adaptador(ApiDeFora api) : IFrete\n{\n    public decimal Cotar(decimal kg) =>\n        api.Quote((int)(kg * 1000));   // ela quer gramas\n}\nclass FreteFixo : IFrete\n{\n    public decimal Cotar(decimal kg) => 15;\n}\nclass ApiDeFora { public int Quote(int g) => g / 100; }",
+            "out": "presa: frete 20\ncom a API: frete 20\ntrocada: frete 15"
+          }
         },
         {
           "title": "Onde tudo se junta",
-          "text": "Um lugar só, no início do programa, escolhe as peças. No teste, entram outras."
+          "text": "Um lugar só, no início do programa, escolhe as peças. No teste, entram outras.",
+          "code": {
+            "lang": "csharp",
+            "text": "// No programa: as peças de verdade.\nvar loja = new Confirmar(new Transportadora(), new Email());\nloja.Executar(\"Ana\");\n\n// No teste: a mesma regra, com outras peças.\nvar caderno = new SoAnota();\nvar teste = new Confirmar(new FreteFixo(), caderno);\nteste.Executar(\"Bia\");\nConsole.WriteLine($\"no caderno do teste: {caderno.Texto}\");\n\nclass Confirmar(IFrete frete, IAviso aviso)   // a regra\n{\n    public void Executar(string cliente) =>\n        aviso.Enviar($\"{cliente}, frete {frete.Cotar()}\");\n}\n\ninterface IFrete { decimal Cotar(); }\ninterface IAviso { void Enviar(string texto); }\n\n// Faz de conta que estas duas usam a internet.\nclass Transportadora : IFrete\n{ public decimal Cotar() => 23; }\nclass Email : IAviso\n{\n    public void Enviar(string texto) =>\n        Console.WriteLine($\"e-mail enviado: {texto}\");\n}\n\nclass FreteFixo : IFrete { public decimal Cotar() => 18; }\nclass SoAnota : IAviso\n{\n    public string Texto = \"\";\n    public void Enviar(string texto) => Texto = texto;\n}",
+            "out": "e-mail enviado: Ana, frete 23\nno caderno do teste: Bia, frete 18"
+          }
         },
         {
           "title": "Porta só na borda",
-          "text": "Uma soma não precisa de interface. A rede, o disco e o relógio, sim."
+          "text": "Uma soma não precisa de interface. A rede, o disco e o relógio, sim.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Conta pura: chame direto, sem interface.\nList<int> itens = [20, 30];\nConsole.WriteLine($\"soma: {itens.Sum()}\");\n\n// Relógio: com uma porta, o teste escolhe o dia.\nvar antes = new Cupom(new RelogioParado(dia: 9));\nvar depois = new Cupom(new RelogioParado(dia: 11));\nConsole.WriteLine($\"teste, dia 9:  {antes.Situacao()}\");\nConsole.WriteLine($\"teste, dia 11: {depois.Situacao()}\");\n\n// No programa, entra o relógio de verdade.\nvar real = new Cupom(TimeProvider.System);\nConsole.WriteLine($\"hoje: {real.Situacao()}\");\n\n// TimeProvider é a porta do relógio, e já vem no .NET.\nclass Cupom(TimeProvider relogio)\n{\n    private readonly DateTime _fim = new(2026, 3, 10);\n\n    public string Situacao() =>\n        relogio.GetUtcNow().Date <= _fim ? \"vale\" : \"venceu\";\n}\n\nclass RelogioParado(int dia) : TimeProvider\n{\n    public override DateTimeOffset GetUtcNow() =>\n        new(2026, 3, dia, 12, 0, 0, TimeSpan.Zero);\n}",
+            "out": "soma: 50\nteste, dia 9:  vale\nteste, dia 11: venceu\nhoje: venceu"
+          }
         }
       ]
     }

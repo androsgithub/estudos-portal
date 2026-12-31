@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "Troque só a conta",
-          "text": "O pedido é o mesmo. A peça encaixada decide como o frete é calculado."
+          "text": "O pedido é o mesmo. A peça encaixada decide como o frete é calculado.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedido = new Pedido(pesoKg: 4);\n\npedido.Frete = new FreteFixo(15);\nConsole.WriteLine($\"fixo:     {pedido.ValorDoFrete()}\");\n\npedido.Frete = new FretePorPeso(porKg: 3);\nConsole.WriteLine($\"por peso: {pedido.ValorDoFrete()}\");\n\npedido.Frete = new FreteGratis();\nConsole.WriteLine($\"grátis:   {pedido.ValorDoFrete()}\");\n\nclass Pedido(decimal pesoKg)\n{\n    // O pedido não sabe qual peça está encaixada.\n    public IFrete Frete { get; set; } = new FreteGratis();\n    public decimal ValorDoFrete() => Frete.Calcular(pesoKg);\n}\n\ninterface IFrete { decimal Calcular(decimal kg); }\n\nclass FreteFixo(decimal valor) : IFrete\n{\n    public decimal Calcular(decimal kg) => valor;\n}\nclass FretePorPeso(decimal porKg) : IFrete\n{\n    public decimal Calcular(decimal kg) => kg * porKg;\n}\nclass FreteGratis : IFrete\n{\n    public decimal Calcular(decimal kg) => 0;\n}",
+            "out": "fixo:     15\npor peso: 12\ngrátis:   0"
+          }
         },
         {
           "title": "Nome errado na configuração",
-          "text": "A loja digitou \"pesso\". Uma fábrica dá frete grátis em silêncio. A outra recusa e mostra o nome."
+          "text": "A loja digitou \"pesso\". Uma fábrica dá frete grátis em silêncio. A outra recusa e mostra o nome.",
+          "code": {
+            "lang": "csharp",
+            "text": "var daLoja = \"pesso\";   // veio da configuração\nvar frete = FabricaCalada(daLoja);\nConsole.WriteLine($\"calada: frete {frete.Calcular(4)}\");\n\ntry { FabricaClara(daLoja); }\ncatch (ArgumentException e)\n{\n    Console.WriteLine($\"clara:  {e.Message}\");\n}\n\nfrete = FabricaClara(\"peso\");   // a loja consertou\nConsole.WriteLine($\"clara:  frete {frete.Calcular(4)}\");\n\nIFrete FabricaCalada(string tipo) => tipo switch\n{\n    \"peso\" => new FretePorPeso(3),\n    _ => new FreteGratis(),   // em silêncio\n};\nIFrete FabricaClara(string tipo) => tipo switch\n{\n    \"peso\" => new FretePorPeso(3),\n    _ => throw new ArgumentException(\n        $\"não conheço \\\"{tipo}\\\"\"),\n};\n\ninterface IFrete { decimal Calcular(decimal kg); }\nclass FreteGratis : IFrete\n{\n    public decimal Calcular(decimal kg) => 0;\n}\nclass FretePorPeso(decimal porKg) : IFrete\n{\n    public decimal Calcular(decimal kg) => kg * porKg;\n}",
+            "out": "calada: frete 0\nclara:  não conheço \"pesso\"\nclara:  frete 12"
+          }
         },
         {
           "title": "Montar em passos",
-          "text": "O builder recebe uma parte de cada vez. No fim, confere se falta o destino."
+          "text": "O builder recebe uma parte de cada vez. No fim, confere se falta o destino.",
+          "code": {
+            "lang": "csharp",
+            "text": "var etiqueta = new EtiquetaBuilder()\n    .Para(\"Recife\")\n    .Aviso(\"frágil\")\n    .Montar();\nConsole.WriteLine($\"{etiqueta.Destino}, {etiqueta.Aviso}\");\n\nvar incompleta = new EtiquetaBuilder().Aviso(\"frágil\");\ntry { incompleta.Montar(); }\ncatch (InvalidOperationException e)\n{\n    Console.WriteLine($\"recusou: {e.Message}\");\n}\n\nrecord Etiqueta(string Destino, string Aviso);\n\nclass EtiquetaBuilder\n{\n    private string? _destino;\n    private string _aviso = \"\";\n\n    public EtiquetaBuilder Para(string destino)\n    {\n        _destino = destino;\n        return this;   // deixa emendar o próximo passo\n    }\n    public EtiquetaBuilder Aviso(string aviso)\n    {\n        _aviso = aviso;\n        return this;\n    }\n    public Etiqueta Montar() => _destino is null\n        ? throw new InvalidOperationException(\"sem destino\")\n        : new Etiqueta(_destino, _aviso);\n}",
+            "out": "Recife, frágil\nrecusou: sem destino"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "O tradutor",
-          "text": "A API de fora fala em gramas e esconde o erro. O adaptador entrega quilos e um resultado claro."
+          "text": "A API de fora fala em gramas e esconde o erro. O adaptador entrega quilos e um resultado claro.",
+          "code": {
+            "lang": "csharp",
+            "text": "var api = new ApiDeFora();\nvar crua = api.Quote(\"00000-000\");\nConsole.WriteLine(\n    $\"API: {crua.Codigo}, erro {crua.Erro}, {crua.Gramas} g\");\n\nIFrete frete = new FreteAdapter(api);\nvar cotacao = frete.Cotar(\"00000-000\");\nConsole.WriteLine(\n    $\"programa: {cotacao.Situacao}, {cotacao.PesoKg} kg\");\n\n// A nossa língua: situação clara e peso em quilos.\nrecord Cotacao(string Situacao, decimal PesoKg);\ninterface IFrete { Cotacao Cotar(string cep); }\n\n// A deles: 200 até no erro, e peso em gramas.\nrecord Resposta(int Codigo, string? Erro, int Gramas);\nclass ApiDeFora\n{\n    public Resposta Quote(string cep) =>\n        new(200, cep == \"00000-000\" ? \"CEP\" : null, 1200);\n}\n\n// O tradutor: só ele conhece as duas.\nclass FreteAdapter(ApiDeFora api) : IFrete\n{\n    public Cotacao Cotar(string cep)\n    {\n        var r = api.Quote(cep);\n        var deu = r.Codigo == 200 && r.Erro is null;\n        return new(deu ? \"entrega\" : \"sem entrega\",\n            r.Gramas / 1000m);\n    }\n}",
+            "out": "API: 200, erro CEP, 1200 g\nprograma: sem entrega, 1,2 kg"
+          }
         },
         {
           "title": "A ordem das camadas",
-          "text": "Duas chamadas iguais. Com a memória por fora, o contador vê uma. Com o contador por fora, ele vê duas."
+          "text": "Duas chamadas iguais. Com a memória por fora, o contador vê uma. Com o contador por fora, ele vê duas.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Memória por fora: a segunda chamada para nela.\nvar dentro = new Contador(new Rede());\nvar memoria = new Memoria(dentro);\nmemoria.Cotar(\"Recife\");\nmemoria.Cotar(\"Recife\");\nConsole.WriteLine($\"memória por fora:  {dentro.Total}\");\n\n// Contador por fora: ele vê as duas.\nvar fora = new Contador(new Memoria(new Rede()));\nfora.Cotar(\"Recife\");\nfora.Cotar(\"Recife\");\nConsole.WriteLine($\"contador por fora: {fora.Total}\");\n\ninterface IFrete { int Cotar(string cidade); }\nclass Rede : IFrete { public int Cotar(string c) => 18; }\nclass Contador(IFrete dentro) : IFrete\n{\n    public int Total;\n    public int Cotar(string cidade)\n    {\n        Total++;\n        return dentro.Cotar(cidade);\n    }\n}\nclass Memoria(IFrete dentro) : IFrete\n{\n    private readonly Dictionary<string, int> _visto = [];\n    public int Cotar(string cidade)\n    {\n        if (_visto.TryGetValue(cidade, out var valor))\n            return valor;\n        return _visto[cidade] = dentro.Cotar(cidade);\n    }\n}",
+            "out": "memória por fora:  1\ncontador por fora: 2"
+          }
         },
         {
           "title": "Um porteiro para cada um",
-          "text": "Se cada pedido traz o seu porteiro, os dois entram juntos. Um porteiro só organiza a fila."
+          "text": "Se cada pedido traz o seu porteiro, os dois entram juntos. Um porteiro só organiza a fila.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Cada pedido trouxe o seu porteiro.\nvar a = new Impressora();\nawait Task.WhenAll(new UmaPorVez(a).Imprimir(),\n                   new UmaPorVez(a).Imprimir());\nConsole.WriteLine($\"um para cada: {a.Juntas} folhas juntas\");\n\n// Os dois pedidos usam o mesmo porteiro.\nvar b = new Impressora();\nvar porteiro = new UmaPorVez(b);\nawait Task.WhenAll(porteiro.Imprimir(),\n                   porteiro.Imprimir());\nConsole.WriteLine($\"um só: {b.Juntas} folha por vez\");\n\nclass UmaPorVez(Impressora real)\n{\n    private readonly SemaphoreSlim _vez = new(1);\n    public async Task Imprimir()\n    {\n        await _vez.WaitAsync();   // espera a vez\n        try { await real.Imprimir(); }\n        finally { _vez.Release(); }\n    }\n}\nclass Impressora\n{\n    private int _agora;\n    public int Juntas;   // o máximo que já passou junto\n    public async Task Imprimir()\n    {\n        Juntas = Math.Max(Juntas, ++_agora);\n        await Task.Delay(50);\n        _agora--;\n    }\n}",
+            "out": "um para cada: 2 folhas juntas\num só: 1 folha por vez"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "O status sem saída",
-          "text": "Num mapa, o pedido recusado não vai a lugar nenhum. No outro, ele volta para o rascunho."
+          "text": "Num mapa, o pedido recusado não vai a lugar nenhum. No outro, ele volta para o rascunho.",
+          "code": {
+            "lang": "csharp",
+            "text": "var mapa = new Dictionary<string, string[]>\n{\n    [\"rascunho\"]   = [\"aguardando\"],\n    [\"aguardando\"] = [\"recusado\"],\n    [\"recusado\"]   = [],   // ninguém escreveu a saída\n};\nvar preso = new Pedido(mapa);\npreso.MudarPara(\"aguardando\");\npreso.MudarPara(\"recusado\");\npreso.MudarPara(\"rascunho\");\nConsole.WriteLine($\"sem saída: {preso.Status}\");\n\nmapa[\"recusado\"] = [\"rascunho\"];   // a seta de volta\nvar livre = new Pedido(mapa);\nlivre.MudarPara(\"aguardando\");\nlivre.MudarPara(\"recusado\");\nlivre.MudarPara(\"rascunho\");\nConsole.WriteLine($\"com volta: {livre.Status}\");\n\nclass Pedido(Dictionary<string, string[]> mapa)\n{\n    public string Status { get; private set; } = \"rascunho\";\n\n    public void MudarPara(string novo)\n    {\n        // Só anda se houver seta de um para o outro.\n        if (mapa[Status].Contains(novo)) Status = novo;\n    }\n}",
+            "out": "sem saída: recusado\ncom volta: rascunho"
+          }
         },
         {
           "title": "Roteiro fixo, passos que mudam",
-          "text": "Conferir a permissão vem sempre primeiro. Só a frase e o link mudam de um tipo para outro."
+          "text": "Conferir a permissão vem sempre primeiro. Só a frase e o link mudam de um tipo para outro.",
+          "code": {
+            "lang": "csharp",
+            "text": "Aviso pedido = new AvisoDePedido();\nAviso produto = new AvisoDeProduto();\n\nConsole.WriteLine(pedido.Montar(12, podeVer: true));\nConsole.WriteLine(produto.Montar(7, podeVer: true));\nConsole.WriteLine(produto.Montar(7, podeVer: false));\n\nabstract class Aviso\n{\n    // O roteiro é fixo: a filha não pula a permissão.\n    public string Montar(int numero, bool podeVer)\n    {\n        if (!podeVer) return \"sem permissão\";\n        return $\"{Frase(numero)} ({Link(numero)})\";\n    }\n    // Os passos que mudam:\n    protected abstract string Frase(int numero);\n    protected abstract string Link(int numero);\n}\n\nclass AvisoDePedido : Aviso\n{\n    protected override string Frase(int n) =>\n        $\"criou o pedido {n}\";\n    protected override string Link(int n) =>\n        $\"/pedidos/{n}\";\n}\nclass AvisoDeProduto : Aviso\n{\n    protected override string Frase(int n) =>\n        \"mudou o preço\";\n    protected override string Link(int n) =>\n        $\"/produtos/{n}\";\n}",
+            "out": "criou o pedido 12 (/pedidos/12)\nmudou o preço (/produtos/7)\nsem permissão"
+          }
         },
         {
           "title": "Dez classes ou uma tabela",
-          "text": "As dez filhas só mudavam o nome e a rota. Isso é dado: uma classe e uma tabela bastam."
+          "text": "As dez filhas só mudavam o nome e a rota. Isso é dado: uma classe e uma tabela bastam.",
+          "code": {
+            "lang": "csharp",
+            "text": "// Antes: uma classe por tipo, e só o texto muda.\nILink[] antes = [new LinkDePedido(), new LinkDeProduto()];\nforeach (var link in antes)\n    Console.WriteLine($\"classe: {link.Montar(7)}\");\n\n// Depois: o que mudava virou dado.\nvar rotas = new Dictionary<string, string>\n{\n    [\"pedido\"]  = \"/pedidos\",\n    [\"produto\"] = \"/produtos\",\n    [\"cliente\"] = \"/clientes\",   // tipo novo, linha nova\n};\nvar tabela = new LinkDaTabela(rotas);\nforeach (var tipo in rotas.Keys)\n    Console.WriteLine($\"tabela: {tabela.Montar(tipo, 7)}\");\n\nclass LinkDaTabela(Dictionary<string, string> rotas)\n{\n    public string Montar(string tipo, int numero) =>\n        $\"{rotas[tipo]}/{numero}\";\n}\n\n// Duas das dez classes quase iguais:\ninterface ILink { string Montar(int numero); }\nclass LinkDePedido : ILink\n{\n    public string Montar(int numero) => $\"/pedidos/{numero}\";\n}\nclass LinkDeProduto : ILink\n{\n    public string Montar(int numero) => $\"/produtos/{numero}\";\n}",
+            "out": "classe: /pedidos/7\nclasse: /produtos/7\ntabela: /pedidos/7\ntabela: /produtos/7\ntabela: /clientes/7"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "O que precisa e o que só quer saber",
-          "text": "Com o e-mail dentro da confirmação, a queda dele para a venda. Como ouvinte, a venda segue."
+          "text": "Com o e-mail dentro da confirmação, a queda dele para a venda. Como ouvinte, a venda segue.",
+          "code": {
+            "lang": "csharp",
+            "text": "// O e-mail está dentro da confirmação.\ntry\n{\n    MandarEmail();   // cai aqui\n    Console.WriteLine(\"tudo junto: vendido\");\n}\ncatch (Exception e)\n{\n    Console.WriteLine($\"tudo junto: parou, {e.Message}\");\n}\n\n// Agora ele é só um ouvinte.\nvar loja = new Loja();\nloja.Ouvintes.Add(MandarEmail);\nloja.Ouvintes.Add(SomarPontos);\nloja.Confirmar();\n\nvoid MandarEmail() => throw new Exception(\"e-mail caiu\");\nvoid SomarPontos() => Console.WriteLine(\"pontos somados\");\n\nclass Loja\n{\n    public List<Action> Ouvintes { get; } = [];\n    public void Confirmar()\n    {\n        Console.WriteLine(\"com ouvintes: vendido\");\n        foreach (var avisar in Ouvintes)\n        {\n            try { avisar(); }\n            catch (Exception e)\n            { Console.WriteLine($\"no log: {e.Message}\"); }\n        }\n    }\n}",
+            "out": "tudo junto: parou, e-mail caiu\ncom ouvintes: vendido\nno log: e-mail caiu\npontos somados"
+          }
         },
         {
           "title": "Fila de porteiros",
-          "text": "Registro, identidade, permissão. Cada um barra ou passa adiante, e a ordem importa."
+          "text": "Registro, identidade, permissão. Cada um barra ou passa adiante, e a ordem importa.",
+          "code": {
+            "lang": "csharp",
+            "text": "var quem = \"Ana\";\n\nConsole.WriteLine(\"registro primeiro:\");\nRegistro(() => Identidade(() => Permissao(Acao)));\n\nConsole.WriteLine(\"registro por último:\");\nIdentidade(() => Permissao(() => Registro(Acao)));\n\n// Cada porteiro recebe o próximo da fila.\nvoid Registro(Action proximo)\n{\n    Console.WriteLine($\"  registro: {quem} chegou\");\n    proximo();\n}\n\nvoid Identidade(Action proximo)\n{\n    if (quem == \"\") return;   // barra quem não se diz\n    Console.WriteLine($\"  identidade: é a {quem}\");\n    proximo();\n}\n\nvoid Permissao(Action proximo)\n{\n    if (quem == \"Bia\") proximo();   // só a Bia pode\n    else Console.WriteLine(\"  permissão: não pode\");\n}\n\nvoid Acao() => Console.WriteLine(\"  ação: preço mudou\");",
+            "out": "registro primeiro:\n  registro: Ana chegou\n  identidade: é a Ana\n  permissão: não pode\nregistro por último:\n  identidade: é a Ana\n  permissão: não pode"
+          }
         },
         {
           "title": "Um objeto que dá para desfazer",
-          "text": "O comando guarda o preço antigo. Por isso, sabe voltar."
+          "text": "O comando guarda o preço antigo. Por isso, sabe voltar.",
+          "code": {
+            "lang": "csharp",
+            "text": "var precos = new Dictionary<string, decimal>\n{\n    [\"caneca\"] = 20,\n};\nvar feitos = new Stack<MudarPreco>();\n\nvar comando = new MudarPreco(precos, \"caneca\", 25);\ncomando.Executar();\nfeitos.Push(comando);   // um objeto dá para guardar\nConsole.WriteLine($\"depois de mudar: {precos[\"caneca\"]}\");\n\nfeitos.Pop().Desfazer();\nConsole.WriteLine($\"depois de desfazer: {precos[\"caneca\"]}\");\n\nclass MudarPreco(\n    Dictionary<string, decimal> precos,\n    string produto, decimal novo)\n{\n    private decimal _antigo;\n\n    public void Executar()\n    {\n        _antigo = precos[produto];   // guarda o 20\n        precos[produto] = novo;\n    }\n\n    public void Desfazer() => precos[produto] = _antigo;\n}",
+            "out": "depois de mudar: 25\ndepois de desfazer: 20"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "Um só para todos",
-          "text": "A mesma caixa serve às duas lojas. A loja 2 escreve nela, e a loja 1 lê o número errado."
+          "text": "A mesma caixa serve às duas lojas. A loja 2 escreve nela, e a loja 1 lê o número errado.",
+          "code": {
+            "lang": "csharp",
+            "text": "using Microsoft.Extensions.DependencyInjection;\n\nvar umaCaixa = new ServiceCollection()\n    .AddSingleton<Caixa>().BuildServiceProvider();\nConsole.WriteLine($\"Singleton: loja 1 lê {Ler(umaCaixa)}\");\n\nvar porVez = new ServiceCollection()\n    .AddScoped<Caixa>().BuildServiceProvider();\nConsole.WriteLine($\"Scoped:    loja 1 lê {Ler(porVez)}\");\n\n// Duas requisições abertas, uma de cada loja.\nint Ler(IServiceProvider servicos)\n{\n    using var a = servicos.CreateScope();\n    using var b = servicos.CreateScope();\n\n    var caixa1 = Pegar(a);\n    var caixa2 = Pegar(b);\n    caixa1.Loja = 1;\n    caixa2.Loja = 2;\n    return caixa1.Loja;\n}\n\nCaixa Pegar(IServiceScope requisicao) => requisicao\n    .ServiceProvider.GetRequiredService<Caixa>();\n\nclass Caixa { public int Loja { get; set; } }",
+            "out": "Singleton: loja 1 lê 2\nScoped:    loja 1 lê 1"
+          }
         },
         {
           "title": "Regras que viram árvore",
-          "text": "As folhas perguntam. Os galhos juntam as respostas. A raiz decide."
+          "text": "As folhas perguntam. Os galhos juntam as respostas. A raiz decide.",
+          "code": {
+            "lang": "csharp",
+            "text": "var regra = new Todas(\n    new ClienteNovo(),\n    new AcimaDe(500),\n    new Nao(new Retirada()));\n\nvar emCasa = new Pedido(800, Novo: true, Retira: false);\nvar noBalcao = emCasa with { Retira = true };\nConsole.WriteLine($\"entrega em casa: {regra.Vale(emCasa)}\");\nConsole.WriteLine($\"retirada: {regra.Vale(noBalcao)}\");\n\nrecord Pedido(decimal Total, bool Novo, bool Retira);\ninterface IRegra { bool Vale(Pedido p); }\n\n// Folhas: perguntam ao pedido.\nclass ClienteNovo : IRegra\n{ public bool Vale(Pedido p) => p.Novo; }\n\nclass AcimaDe(decimal limite) : IRegra\n{ public bool Vale(Pedido p) => p.Total > limite; }\n\nclass Retirada : IRegra\n{ public bool Vale(Pedido p) => p.Retira; }\n\n// Galhos: recebem regras, e também são regras.\nclass Nao(IRegra regra) : IRegra\n{ public bool Vale(Pedido p) => !regra.Vale(p); }\n\nclass Todas(params IRegra[] regras) : IRegra\n{\n    public bool Vale(Pedido p) =>\n        regras.All(regra => regra.Vale(p));\n}",
+            "out": "entrega em casa: True\nretirada: False"
+          }
         },
         {
           "title": "Recusar na hora de salvar",
-          "text": "A regra diz \"totl\". Uma tela aceita, e a regra nunca dispara. A outra recusa e mostra a palavra."
+          "text": "A regra diz \"totl\". Uma tela aceita, e a regra nunca dispara. A outra recusa e mostra a palavra.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedido = new Dictionary<string, decimal>\n{\n    [\"total\"] = 9000,\n};\nvar regra = new Regra(\"totl\", 500);   // erro de digitação\n\n// A primeira tela salva sem olhar.\nConsole.WriteLine(\"tela 1: regra salva\");\nConsole.WriteLine($\"tela 1: travou? {regra.Trava(pedido)}\");\n\n// A segunda confere o campo antes de salvar.\nConsole.WriteLine($\"tela 2: {Salvar(regra)}\");\nregra = new Regra(\"total\", 500);\nConsole.WriteLine($\"tela 2: {Salvar(regra)}\");\nConsole.WriteLine($\"tela 2: travou? {regra.Trava(pedido)}\");\n\nstring Salvar(Regra r) => pedido.ContainsKey(r.Campo)\n    ? \"regra salva\"\n    : $\"não existe \\\"{r.Campo}\\\"\";\n\nrecord Regra(string Campo, decimal Limite)\n{\n    // Campo que não existe: a regra nunca dispara.\n    public bool Trava(Dictionary<string, decimal> pedido) =>\n        pedido.TryGetValue(Campo, out var valor)\n        && valor > Limite;\n}",
+            "out": "tela 1: regra salva\ntela 1: travou? False\ntela 2: não existe \"totl\"\ntela 2: regra salva\ntela 2: travou? True"
+          }
         }
       ]
     }

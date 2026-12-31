@@ -30,15 +30,30 @@
       "examples": [
         {
           "title": "Copiar ou apontar",
-          "text": "Um `struct` é copiado: mexer na cópia não muda o original. Uma `class` tem um objeto só, com dois nomes."
+          "text": "Um `struct` é copiado: mexer na cópia não muda o original. Uma `class` tem um objeto só, com dois nomes.",
+          "code": {
+            "lang": "csharp",
+            "text": "var a = new PontoStruct { X = 10 };\nvar b = a;        // copia o valor\nb.X = 99;\nConsole.WriteLine($\"struct: a = {a.X}, b = {b.X}\");\n\nvar c = new PontoClass { X = 10 };\nvar d = c;        // copia só o endereço: é o mesmo objeto\nd.X = 99;\nConsole.WriteLine($\"class:  c = {c.X}, d = {d.X}\");\n\nstruct PontoStruct { public int X; }\nclass PontoClass { public int X; }",
+            "out": "struct: a = 10, b = 99\nclass:  c = 99, d = 99"
+          }
         },
         {
           "title": "Dez centavos, três vezes",
-          "text": "Em `double`, 0,1 é aproximado, e a soma sai torta. Em `decimal`, ela fecha."
+          "text": "Em `double`, 0,1 é aproximado, e a soma sai torta. Em `decimal`, ela fecha.",
+          "code": {
+            "lang": "csharp",
+            "text": "double d = 0.1 + 0.1 + 0.1;\ndecimal m = 0.1m + 0.1m + 0.1m;\n\nConsole.WriteLine($\"double:  {d}\");\nConsole.WriteLine($\"decimal: {m}\");\n\nConsole.WriteLine($\"double  é 0,3? {d == 0.3}\");\nConsole.WriteLine($\"decimal é 0,3? {m == 0.3m}\");",
+            "out": "double:  0,30000000000000004\ndecimal: 0,3\ndouble  é 0,3? False\ndecimal é 0,3? True"
+          }
         },
         {
           "title": "O mesmo instante, dois relógios",
-          "text": "14h em Brasília e 17h em UTC são o mesmo momento. Guarde em UTC e mostre no fuso de quem lê."
+          "text": "14h em Brasília e 17h em UTC são o mesmo momento. Guarde em UTC e mostre no fuso de quem lê.",
+          "code": {
+            "lang": "csharp",
+            "text": "var brasilia = TimeZoneInfo.FindSystemTimeZoneById(\n    \"America/Sao_Paulo\");\n\n// Guarde assim: o instante, em UTC.\nvar pedido = new DateTimeOffset(\n    2026, 3, 10, 17, 0, 0, TimeSpan.Zero);\n\n// Mostre assim: no fuso de quem lê.\nvar naTela = TimeZoneInfo.ConvertTime(pedido, brasilia);\n\nConsole.WriteLine($\"no banco: {pedido:HH:mm zzz}\");\nConsole.WriteLine($\"na tela:  {naTela:HH:mm zzz}\");\nConsole.WriteLine($\"mesmo instante? {pedido == naTela}\");",
+            "out": "no banco: 17:00 +00:00\nna tela:  14:00 -03:00\nmesmo instante? True"
+          }
         }
       ]
     },
@@ -50,15 +65,30 @@
       "examples": [
         {
           "title": "Uma porta só",
-          "text": "Com o status aberto, qualquer um muda. Com o método `Confirmar`, o pedido confere antes."
+          "text": "Com o status aberto, qualquer um muda. Com o método `Confirmar`, o pedido confere antes.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedido = new Pedido();\n\n// Não compila, porque o set é privado:\n// pedido.Status = \"Confirmado\";\n\nConsole.WriteLine(pedido.Confirmar());   // sem itens\npedido.Adicionar(\"caneta\");\nConsole.WriteLine(pedido.Confirmar());\nConsole.WriteLine($\"status: {pedido.Status}\");\n\nclass Pedido\n{\n    private readonly List<string> _itens = [];\n    public string Status { get; private set; } = \"Rascunho\";\n\n    public void Adicionar(string item) => _itens.Add(item);\n\n    public string Confirmar()\n    {\n        if (_itens.Count == 0) return \"recusado: sem itens\";\n        Status = \"Confirmado\";\n        return \"confirmado\";\n    }\n}",
+            "out": "recusado: sem itens\nconfirmado\nstatus: Confirmado"
+          }
         },
         {
           "title": "Iguais por dentro",
-          "text": "Dois objetos de uma `class` são diferentes, mesmo com dados iguais. Dois `record` iguais são iguais."
+          "text": "Dois objetos de uma `class` são diferentes, mesmo com dados iguais. Dois `record` iguais são iguais.",
+          "code": {
+            "lang": "csharp",
+            "text": "var c1 = new EnderecoClass(\"Rua A\", 10);\nvar c2 = new EnderecoClass(\"Rua A\", 10);\nConsole.WriteLine($\"class:  {c1 == c2}\");\n\nvar r1 = new EnderecoRecord(\"Rua A\", 10);\nvar r2 = new EnderecoRecord(\"Rua A\", 10);\nConsole.WriteLine($\"record: {r1 == r2}\");\nConsole.WriteLine(r1);   // o record também sabe se mostrar\n\nclass EnderecoClass(string rua, int numero)\n{\n    public string Rua => rua;\n    public int Numero => numero;\n}\n\nrecord EnderecoRecord(string Rua, int Numero);",
+            "out": "class:  False\nrecord: True\nEnderecoRecord { Rua = Rua A, Numero = 10 }"
+          }
         },
         {
           "title": "A cópia que divide a lista",
-          "text": "O `with` copia os campos, mas a lista é a mesma. Um item novo aparece nos dois."
+          "text": "O `with` copia os campos, mas a lista é a mesma. Um item novo aparece nos dois.",
+          "code": {
+            "lang": "csharp",
+            "text": "var p1 = new Pedido(\"P1\", [\"caneta\"]);\nvar p2 = p1 with { Codigo = \"P2\" };   // a lista é a mesma\n\np2.Itens.Add(\"lápis\");\nMostrar(p1);\nMostrar(p2);\n\n// Para separar, copie a lista também.\nvar p3 = p1 with { Codigo = \"P3\", Itens = [.. p1.Itens] };\np3.Itens.Add(\"régua\");\nMostrar(p1);\nMostrar(p3);\n\nvoid Mostrar(Pedido p) => Console.WriteLine(\n    $\"{p.Codigo}: {string.Join(\", \", p.Itens)}\");\n\nrecord Pedido(string Codigo, List<string> Itens);",
+            "out": "P1: caneta, lápis\nP2: caneta, lápis\nP1: caneta, lápis\nP3: caneta, lápis, régua"
+          }
         }
       ]
     },
@@ -70,15 +100,30 @@
       "examples": [
         {
           "title": "A receita e o prato",
-          "text": "O `Where` só guarda a receita. O `ToList` faz o prato, e depois ele não muda mais."
+          "text": "O `Where` só guarda a receita. O `ToList` faz o prato, e depois ele não muda mais.",
+          "code": {
+            "lang": "csharp",
+            "text": "var precos = new List<int> { 5, 20, 30 };\n\n// Ainda não filtrou: só guardou como filtrar.\nvar receita = precos.Where(p => p > 10);\n\n// O ToList filtra agora e guarda o resultado.\nvar prato = precos.Where(p => p > 10).ToList();\n\nprecos.Add(40);   // chegou depois\n\nConsole.WriteLine($\"Where:  {string.Join(\", \", receita)}\");\nConsole.WriteLine($\"ToList: {string.Join(\", \", prato)}\");",
+            "out": "Where:  20, 30, 40\nToList: 20, 30"
+          }
         },
         {
           "title": "Uma por uma ou direto",
-          "text": "Na `List`, a busca olha um por um. No `Dictionary`, a chave leva direto ao lugar."
+          "text": "Na `List`, a busca olha um por um. No `Dictionary`, a chave leva direto ao lugar.",
+          "code": {
+            "lang": "csharp",
+            "text": "var lista = new List<Produto>();\nfor (var i = 1; i <= 8; i++)\n    lista.Add(new Produto($\"C{i}\", i * 10m));\n\n// List: confere um por um até achar.\nvar olhados = 0;\nProduto? achado = null;\nforeach (var p in lista)\n{\n    olhados++;\n    if (p.Codigo == \"C7\") { achado = p; break; }\n}\nConsole.WriteLine($\"List: {achado?.Preco}, olhou {olhados}\");\n\n// Dictionary: a chave leva direto.\nvar porCodigo = lista.ToDictionary(p => p.Codigo);\nvar direto = porCodigo[\"C7\"];\nConsole.WriteLine($\"Dictionary: {direto.Preco}, olhou 1\");\n\n// Quando o código pode não existir:\nif (!porCodigo.TryGetValue(\"C9\", out _))\n    Console.WriteLine(\"C9 não existe\");\n\nrecord Produto(string Codigo, decimal Preco);",
+            "out": "List: 70, olhou 7\nDictionary: 70, olhou 1\nC9 não existe"
+          }
         },
         {
           "title": "Um monte por loja",
-          "text": "O `GroupBy` separa os pedidos em montes. Depois, cada monte vira um total."
+          "text": "O `GroupBy` separa os pedidos em montes. Depois, cada monte vira um total.",
+          "code": {
+            "lang": "csharp",
+            "text": "var pedidos = new List<Pedido>\n{\n    new(\"Sul\", 10), new(\"Norte\", 5), new(\"Leste\", 4),\n    new(\"Sul\", 7),  new(\"Leste\", 3), new(\"Leste\", 2),\n};\n\nvar montes = pedidos.GroupBy(p => p.Loja);\n\nforeach (var monte in montes)\n{\n    var valores = monte.Select(p => p.Valor);\n    var conta = string.Join(\" + \", valores);\n    var total = valores.Sum();\n    Console.WriteLine($\"{monte.Key}: {conta} = {total}\");\n}\n\nrecord Pedido(string Loja, int Valor);",
+            "out": "Sul: 10 + 7 = 17\nNorte: 5 = 5\nLeste: 4 + 3 + 2 = 9"
+          }
         }
       ]
     },
@@ -90,15 +135,30 @@
       "examples": [
         {
           "title": "A mesma caixa, outro conteúdo",
-          "text": "Um `Resultado<T>` serve para frete, pedido ou cliente. Traz o valor ou o motivo, nunca os dois."
+          "text": "Um `Resultado<T>` serve para frete, pedido ou cliente. Traz o valor ou o motivo, nunca os dois.",
+          "code": {
+            "lang": "csharp",
+            "text": "Mostrar(\"Frete\", Resultado<decimal>.Ok(25));\nMostrar(\"Pedido\", Resultado<int>.Ok(812));\nMostrar(\"Cliente\", Resultado<string>.Falha(\"não existe\"));\n\nvoid Mostrar<T>(string nome, Resultado<T> r) =>\n    Console.WriteLine(r.Deu\n        ? $\"{nome}: valor {r.Valor}\"\n        : $\"{nome}: {r.Motivo}\");\n\nclass Resultado<T>\n{\n    public bool Deu { get; private init; }\n    public T? Valor { get; private init; }\n    public string? Motivo { get; private init; }\n\n    public static Resultado<T> Ok(T valor) =>\n        new() { Deu = true, Valor = valor };\n    public static Resultado<T> Falha(string motivo) =>\n        new() { Motivo = motivo };\n}",
+            "out": "Frete: valor 25\nPedido: valor 812\nCliente: não existe"
+          }
         },
         {
           "title": "A tabela do frete",
-          "text": "O `switch` confere de cima para baixo e fica com a primeira linha que serve."
+          "text": "O `switch` confere de cima para baixo e fica com a primeira linha que serve.",
+          "code": {
+            "lang": "csharp",
+            "text": "foreach (var peso in new[] { 0.3m, 3m, 45m })\n    Console.WriteLine($\"{peso} kg: {Frete(peso)} reais\");\n\n// Lê de cima para baixo e para na primeira que serve.\ndecimal Frete(decimal peso) => peso switch\n{\n    <= 0.5m => 12,\n    <= 30m  => 25,\n    _       => 25 + (peso - 30) * 2,\n};",
+            "out": "0,3 kg: 12 reais\n3 kg: 25 reais\n45 kg: 55 reais"
+          }
         },
         {
           "title": "Vencido ou quebrado",
-          "text": "Cupom vencido é resposta normal. Banco fora do ar é exceção, e precisa aparecer no log."
+          "text": "Cupom vencido é resposta normal. Banco fora do ar é exceção, e precisa aparecer no log.",
+          "code": {
+            "lang": "csharp",
+            "text": "var hoje = new DateOnly(2026, 3, 10);\n\nConsole.WriteLine(Usar(\"VERAO\"));\nConsole.WriteLine(Usar(\"OUTONO\"));\n\ntry { Usar(null!); }\ncatch (InvalidOperationException e)\n{\n    Console.WriteLine($\"no log: {e.Message}\");\n}\n\nstring Usar(string codigo)\n{\n    var vence = Buscar(codigo);\n    return vence < hoje\n        ? $\"{codigo}: cupom vencido\"   // resposta normal\n        : $\"{codigo}: cupom aceito\";\n}\n\n// Faz de conta que é o banco; sem código, ele \"cai\".\nDateOnly Buscar(string codigo) => codigo switch\n{\n    \"VERAO\"  => new(2026, 2, 28),\n    \"OUTONO\" => new(2026, 5, 31),\n    _ => throw new InvalidOperationException(\n        \"banco fora do ar\"),\n};",
+            "out": "VERAO: cupom vencido\nOUTONO: cupom aceito\nno log: banco fora do ar"
+          }
         }
       ]
     },
@@ -110,15 +170,30 @@
       "examples": [
         {
           "title": "A etiqueta e quem lê",
-          "text": "O atributo é só uma marca na classe. Nada acontece até um código procurar por ela."
+          "text": "O atributo é só uma marca na classe. Nada acontece até um código procurar por ela.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Reflection;\n\nvar produto = new Produto { Nome = \"\" };\nConsole.WriteLine(\"criou com nome vazio, sem reclamar\");\n\n// Só agora alguém procura a etiqueta.\nforeach (var campo in typeof(Produto).GetProperties())\n{\n    var etiqueta = campo.GetCustomAttribute<Obrigatorio>();\n    var valor = (string?)campo.GetValue(produto);\n    if (etiqueta is not null && string.IsNullOrEmpty(valor))\n        Console.WriteLine($\"{campo.Name}: {etiqueta.Aviso}\");\n}\n\nclass Produto\n{\n    [Obrigatorio(\"preencha este campo\")]\n    public string Nome { get; set; } = \"\";\n    public string? Cor { get; set; }\n}\n\nclass Obrigatorio(string aviso) : Attribute\n{\n    public string Aviso => aviso;\n}",
+            "out": "criou com nome vazio, sem reclamar\nNome: preencha este campo"
+          }
         },
         {
           "title": "O campo que sumiu",
-          "text": "O JSON diz `valor`, a classe diz `Preco`. A leitura não reclama e deixa zero."
+          "text": "O JSON diz `valor`, a classe diz `Preco`. A leitura não reclama e deixa zero.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Text.Json;\nusing System.Text.Json.Serialization;\n\nvar json = \"\"\"{ \"nome\": \"caneta\", \"valor\": 4.5 }\"\"\";\nvar web = JsonSerializerOptions.Web;   // aceita nome = Nome\n\nvar errado = Ler<Errado>();\nConsole.WriteLine($\"sem etiqueta: {errado.Preco}\");\n\nvar certo = Ler<Certo>();\nConsole.WriteLine($\"com etiqueta: {certo.Preco}\");\n\nT Ler<T>() => JsonSerializer.Deserialize<T>(json, web)!;\n\nclass Errado\n{\n    public string Nome { get; set; } = \"\";\n    public decimal Preco { get; set; }\n}\n\nclass Certo\n{\n    public string Nome { get; set; } = \"\";\n    [JsonPropertyName(\"valor\")]\n    public decimal Preco { get; set; }\n}",
+            "out": "sem etiqueta: 0\ncom etiqueta: 4,5"
+          }
         },
         {
           "title": "Ponto ou vírgula",
-          "text": "O mesmo texto `1.50` vale 1,50 em inglês e 150 em português."
+          "text": "O mesmo texto `1.50` vale 1,50 em inglês e 150 em português.",
+          "code": {
+            "lang": "csharp",
+            "text": "using System.Globalization;\n\nvar texto = \"1.50\";\nvar ingles = CultureInfo.InvariantCulture;\nvar brasil = CultureInfo.GetCultureInfo(\"pt-BR\");\n\nvar a = decimal.Parse(texto, ingles);\n// No Brasil, o ponto separa os milhares.\nvar b = decimal.Parse(texto, brasil);\n\nConsole.WriteLine($\"lido em inglês:    {a:N2}\");\nConsole.WriteLine($\"lido em português: {b:N2}\");",
+            "out": "lido em inglês:    1,50\nlido em português: 150,00"
+          }
         }
       ]
     }
