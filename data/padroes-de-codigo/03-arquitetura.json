@@ -1,0 +1,887 @@
+{
+  "title": "Arquitetura",
+  "questions": [
+    {
+      "id": "padroes-m3-q01",
+      "code": "PCA-301",
+      "category": "Conceitual",
+      "concept": "Regra da dependência",
+      "interleaving": false,
+      "question": "Na Clean Architecture, qual é a única lei sobre as **dependências** no código?",
+      "options": [
+        "O código de fora conhece o de dentro, e nunca o contrário.",
+        "O código de dentro conhece o de fora, e nunca o contrário.",
+        "Cada camada conhece só a camada que foi escrita antes dela.",
+        "Todas as camadas se conhecem, mas só por meio de interfaces."
+      ],
+      "answerIndex": 0,
+      "explanation": "A regra da loja fica no meio e não sabe que existe banco, HTTP ou tela. Os detalhes, na borda, conhecem a regra. Assim, trocar um detalhe não mexe na regra.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q02",
+      "code": "PCA-302",
+      "category": "Aplicacao",
+      "concept": "Porta e adaptador",
+      "interleaving": false,
+      "question": "A transportadora mudou o nome de um campo do JSON. Neste código, o que precisa mudar?",
+      "visual": {
+        "type": "code",
+        "title": "Três peças",
+        "lang": "csharp",
+        "code": "interface ITransportadora\n{\n    Task<string> AgendarColetaAsync(Guid pedidoId);\n}\n\nclass AgendarColeta(ITransportadora transportadora) { }\n\nclass TransportadoraHttp(HttpClient http)\n    : ITransportadora { }"
+      },
+      "options": [
+        "Só `ITransportadora`, que descreve o que a loja precisa.",
+        "Só `TransportadoraHttp`, que fala com a API de fora.",
+        "`AgendarColeta` e `ITransportadora`, que usam a coleta.",
+        "As três peças, porque o dado passa por todas elas."
+      ],
+      "answerIndex": 1,
+      "explanation": "O formato do JSON é detalhe do **adaptador**. A porta fala a língua da loja: recebe um pedido e devolve um código. Enquanto isso não mudar, `AgendarColeta` nem fica sabendo.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q03",
+      "code": "PCA-303",
+      "category": "Aplicacao",
+      "concept": "Porta e adaptador",
+      "interleaving": false,
+      "question": "O que há de errado com esta porta?",
+      "visual": {
+        "type": "code",
+        "title": "Aplicação",
+        "lang": "csharp",
+        "code": "public interface ITransportadora\n{\n    Task<HttpResponseMessage> AgendarAsync(\n        StringContent json);\n}"
+      },
+      "options": [
+        "Falta um método para cada tipo de erro da rede.",
+        "Ela deveria ser uma classe, e não uma interface.",
+        "Ela traz o HTTP para dentro da regra da loja.",
+        "Ela tem um método só, e portas pedem vários."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem usar a porta vai ter de olhar código de status e ler o corpo da resposta. O HTTP **vazou** para dentro. A porta deve devolver o que a loja quer saber, como o código da coleta.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q04",
+      "code": "PCA-304",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Custo das camadas",
+      "interleaving": false,
+      "question": "Marque as situações em que vale criar uma **porta** (interface) para a peça:",
+      "options": [
+        "O serviço da transportadora, que fica em outra empresa.",
+        "Um cálculo de desconto, que só soma e multiplica.",
+        "Uma biblioteca de PDF que o time pensa em trocar.",
+        "Uma classe com três textos fixos usados na tela."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Porta vale onde existe motivo: um sistema externo, uma peça que pode ser trocada, algo que o teste não consegue usar. O cálculo e os textos rodam em qualquer teste, sem ajuda.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q05",
+      "code": "PCA-305",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Fronteira que vale",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Separar o código em pastas chamadas Dominio e Infraestrutura impede que a regra use o banco.",
+        "second": "Quando o projeto do domínio não referencia o EF Core, usar o EF ali dentro não compila."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: pasta é só organização, e qualquer arquivo pode usar qualquer classe pública do mesmo projeto. A II é verdadeira: sem a referência no `.csproj`, o nome da biblioteca nem existe para o compilador.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q06",
+      "code": "PCA-306",
+      "category": "Interleaving",
+      "concept": "Regra da dependência",
+      "interleaving": true,
+      "question": "O endereço da transportadora muda entre teste e produção, e a **mesma imagem Docker** roda nos dois. Onde esse endereço é lido?",
+      "options": [
+        "No domínio, porque a coleta faz parte da regra da loja.",
+        "No `Dockerfile`, com um valor fixo para cada ambiente.",
+        "Na porta, para que toda a aplicação saiba o endereço.",
+        "No início do programa, que entrega o valor ao adaptador."
+      ],
+      "answerIndex": 3,
+      "explanation": "Endereço é detalhe da borda. O início do programa lê a configuração do ambiente e monta o adaptador. Assim a regra não muda, e a imagem também não: ela é construída uma vez e recebe o valor ao rodar.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-q07",
+      "code": "PCA-307",
+      "category": "Conceitual",
+      "concept": "Fatia vertical",
+      "interleaving": false,
+      "question": "O que caracteriza uma **fatia vertical**?",
+      "options": [
+        "Uma pasta por camada, com todos os assuntos dentro dela.",
+        "Uma pasta por assunto, com tudo de que ele precisa.",
+        "Um programa por assunto, cada um com o seu banco.",
+        "Um arquivo por tabela, com as consultas daquela tabela."
+      ],
+      "answerIndex": 1,
+      "explanation": "Na fatia, o endpoint, a regra e a consulta de Pedidos moram juntos. O que muda junto fica junto. Isso não obriga a ter vários programas: pode ser tudo um só.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q08",
+      "code": "PCA-308",
+      "category": "Aplicacao",
+      "concept": "Contrato publicado",
+      "interleaving": false,
+      "question": "O estoque vai separar o saldo por armazém. Qual classe de Pedidos **quebra**?",
+      "visual": {
+        "type": "code",
+        "title": "Módulo Pedidos",
+        "lang": "csharp",
+        "code": "class Reserva(IEstoqueDisponivel estoque)\n{\n    Task<int> Saldo(Guid p) => estoque.ConsultarAsync(p);\n}\n\nclass Listagem(LojaDb db)\n{\n    int Saldo(Guid p) => db.MovimentosEstoque\n        .Where(m => m.ProdutoId == p).Sum(m => m.Quantidade);\n}"
+      },
+      "options": [
+        "`Listagem`, porque ela lê uma tabela que é do estoque.",
+        "`Reserva`, porque ela recebe a interface pelo construtor.",
+        "As duas, porque ambas dependem do módulo de estoque.",
+        "Nenhuma, porque as duas ficam no módulo de pedidos."
+      ],
+      "answerIndex": 0,
+      "explanation": "`Reserva` só conhece a pergunta \"qual o saldo?\", que continua valendo. `Listagem` conhece o **formato da tabela**, que é assunto interno do estoque.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q09",
+      "code": "PCA-309",
+      "category": "Aplicacao",
+      "concept": "Teste de arquitetura",
+      "interleaving": false,
+      "question": "Este teste está verde há meses. Alguém moveu `LojaDb` para outro projeto, e os módulos ficaram onde estavam. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "Teste de arquitetura",
+        "lang": "csharp",
+        "code": "var projeto = typeof(LojaDb).Assembly;\n\nvar ok = Types.InAssembly(projeto)\n    .That().ResideInNamespace(\"Loja.Modulos.Pedidos\")\n    .ShouldNot()\n    .HaveDependencyOnAny(\"Loja.Modulos.Estoque.Interno\")\n    .GetResult().IsSuccessful;\n\nAssert.True(ok);"
+      },
+      "options": [
+        "Ele não compila, porque `LojaDb` mudou de projeto.",
+        "Ele fica vermelho, porque não acha mais os módulos.",
+        "Ele fica verde, mas agora não confere módulo nenhum.",
+        "Ele continua conferindo todos os módulos, como antes."
+      ],
+      "answerIndex": 2,
+      "explanation": "O teste olha o projeto **onde `LojaDb` mora**. Lá não há nenhum tipo de Pedidos, então não há violação para achar. Use como âncora uma classe do próprio módulo e confira que a lista de tipos não está vazia.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q10",
+      "code": "PCA-310",
+      "category": "Conceitual",
+      "concept": "Conversa entre módulos",
+      "interleaving": false,
+      "question": "Pedidos precisa **perguntar** o saldo ao Estoque e usar a resposta na hora. O que combina melhor?",
+      "options": [
+        "Publicar um evento e esperar que alguém responda.",
+        "Copiar a conta do saldo para dentro de Pedidos.",
+        "Ler a tabela do estoque, que está no mesmo banco.",
+        "Chamar uma interface que o Estoque publica."
+      ],
+      "answerIndex": 3,
+      "explanation": "Pergunta com resposta pede uma chamada, com um contrato que o dono publica. Evento é para **avisar**: quem publica não espera nada de volta.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q11",
+      "code": "PCA-311",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Monólito ou microsserviços",
+      "interleaving": false,
+      "question": "Marque o que você passa a ter de resolver ao trocar um monólito modular por microsserviços:",
+      "options": [
+        "Chamadas entre módulos que podem falhar pela rede.",
+        "Módulos que misturam assuntos na mesma pasta.",
+        "Classes grandes demais, com muitas regras dentro.",
+        "Gravações em dois módulos sem uma transação só."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "A rede entra no meio de cada conversa, e cada serviço grava no seu banco. Pasta bagunçada e classe grande não se resolvem com a separação: elas só mudam de endereço.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q12",
+      "code": "PCA-312",
+      "category": "Interleaving",
+      "concept": "Teste de arquitetura",
+      "interleaving": true,
+      "question": "O teste de arquitetura existe, mas a fronteira continua sendo quebrada. Qual mudança no **CI** faz ele barrar?",
+      "options": [
+        "Exigir o teste verde para juntar a mudança à `main`.",
+        "Rodar o teste só no computador de quem escreveu.",
+        "Mandar o resultado do teste por e-mail toda semana.",
+        "Rodar o teste uma vez por mês, na `main` já pronta."
+      ],
+      "answerIndex": 0,
+      "explanation": "Teste que só avisa pode ser ignorado. Com a branch protegida, a mudança que quebra a fronteira **não entra**. É a mesma diferença entre aviso e trava das aulas de CI/CD.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-q13",
+      "code": "PCA-313",
+      "category": "Conceitual",
+      "concept": "Entidade e objeto de valor",
+      "interleaving": false,
+      "question": "O que separa uma **entidade** de um **objeto de valor**?",
+      "options": [
+        "A entidade tem regras, e o objeto de valor só tem dados.",
+        "A entidade vai para o banco, e o objeto de valor não vai.",
+        "A entidade tem identidade, e o objeto de valor só o valor.",
+        "A entidade é uma classe, e o objeto de valor é uma struct."
+      ],
+      "answerIndex": 2,
+      "explanation": "O cliente que troca de telefone continua sendo o mesmo cliente: tem identidade. Já dois `Dinheiro(10, \"BRL\")` são a mesma coisa. Os dois podem ter regras, e os dois podem ser gravados.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q14",
+      "code": "PCA-314",
+      "category": "Aplicacao",
+      "concept": "Agregado",
+      "interleaving": false,
+      "question": "A regra diz: pedido confirmado não recebe item. O que este código deixa acontecer?",
+      "visual": {
+        "type": "code",
+        "title": "Pedido.cs",
+        "lang": "csharp",
+        "code": "public class Pedido\n{\n    public StatusPedido Status { get; private set; }\n    public List<Item> Itens { get; private set; } = [];\n\n    public void Adicionar(Item item)\n    {\n        if (Status != StatusPedido.Rascunho)\n            throw new InvalidOperationException();\n        Itens.Add(item);\n    }\n}"
+      },
+      "options": [
+        "Nada de errado, porque o status não pode ser mudado.",
+        "De fora, `Itens.Add` põe um item e pula a regra.",
+        "O método `Adicionar` aceita item em pedido confirmado.",
+        "O pedido perde os itens quando o status muda."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `private set` impede trocar a lista, mas não impede **mexer nela**. `pedido.Itens.Add(...)` funciona de fora e não passa pelo `if`. Guarde a lista em um campo privado e mostre uma coleção só de leitura.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q15",
+      "code": "PCA-315",
+      "category": "Aplicacao",
+      "concept": "Invariante",
+      "interleaving": false,
+      "question": "Existem três caminhos para cancelar um pedido, e só um libera as reservas. Qual correção protege também o **quarto** caminho, que ainda vai ser escrito?",
+      "visual": {
+        "type": "code",
+        "title": "Dois dos três caminhos",
+        "lang": "csharp",
+        "code": "// botão da tela\npedido.Status = StatusPedido.Cancelado;\nforeach (var r in pedido.Reservas) r.Ativa = false;\n\n// limpeza da madrugada\npedido.Status = StatusPedido.Cancelado;"
+      },
+      "options": [
+        "Copiar a liberação das reservas para os outros dois caminhos.",
+        "Rodar um job toda noite que libera as reservas esquecidas.",
+        "Escrever na documentação que cancelar libera as reservas.",
+        "Pôr a liberação dentro de `Cancelar`, sem `set` no status."
+      ],
+      "answerIndex": 3,
+      "explanation": "Se o único jeito de cancelar é o método do agregado, todo caminho libera, inclusive o que ninguém escreveu ainda. Copiar conserta os três de hoje. O job esconde o defeito por algumas horas.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q16",
+      "code": "PCA-316",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Tamanho do agregado",
+      "interleaving": false,
+      "question": "Marque o que faz sentido ficar **dentro** do agregado `Pedido`:",
+      "options": [
+        "Os itens, que formam o total do pedido.",
+        "O cadastro completo do cliente que comprou.",
+        "As reservas que o pedido faz no estoque.",
+        "Todos os outros pedidos da mesma loja."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Itens e reservas precisam estar certos no mesmo instante que o pedido. O cliente muda por conta própria: o pedido guarda só o `ClienteId`. E um agregado com todos os pedidos faria todo mundo esperar por todo mundo.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q17",
+      "code": "PCA-317",
+      "category": "Conceitual",
+      "concept": "Quando não usar",
+      "interleaving": false,
+      "question": "Qual destes casos **não** pede um agregado?",
+      "options": [
+        "Pedido, que passa por estados e tem limite de valor.",
+        "Categoria de produto, que só tem um nome para salvar.",
+        "Transferência, que tira de um armazém e põe em outro.",
+        "Tabela de preços, que é publicada e depois não muda."
+      ],
+      "answerIndex": 1,
+      "explanation": "A categoria não tem estado nem regra entre campos. Validar o nome e salvar resolve. Um agregado sem comportamento é só mais uma classe para abrir.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q18",
+      "code": "PCA-318",
+      "category": "Interleaving",
+      "concept": "Invariante",
+      "interleaving": true,
+      "question": "A regra é: **uma só** tabela de preços publicada por loja. Duas pessoas publicam ao mesmo tempo. O que garante a regra?",
+      "options": [
+        "Um índice único no banco, só para as publicadas.",
+        "Um `if` dentro do agregado de tabela de preços.",
+        "Uma lista privada dentro da tabela de preços.",
+        "Um objeto de valor para o status da tabela."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada tabela de preços é um agregado e **não enxerga as outras**. As duas pessoas passariam pelo `if`. O índice único parcial, assunto do módulo de PostgreSQL, faz o banco recusar a segunda.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-q19",
+      "code": "PCA-319",
+      "category": "Conceitual",
+      "concept": "Comando e consulta",
+      "interleaving": false,
+      "question": "No CQRS, o que diferencia um **comando** de uma **consulta**?",
+      "options": [
+        "O comando pede uma mudança, e a consulta só responde.",
+        "O comando usa SQL direto, e a consulta usa o agregado.",
+        "O comando roda em segundo plano, e a consulta, na hora.",
+        "O comando vai a um banco, e a consulta vai a outro banco."
+      ],
+      "answerIndex": 0,
+      "explanation": "Comando muda e passa pelas regras. Consulta lê e não muda nada. Usar dois bancos é um passo a mais, que a maioria dos sistemas não precisa dar.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q20",
+      "code": "PCA-320",
+      "category": "Aplicacao",
+      "concept": "Projeção",
+      "interleaving": false,
+      "question": "Há 50 pedidos no banco. Quantos comandos SQL este trecho envia?",
+      "visual": {
+        "type": "code",
+        "title": "Listagem",
+        "lang": "csharp",
+        "code": "var pedidos = db.Pedidos.ToList();\n\nforeach (var p in pedidos)\n{\n    db.Entry(p).Collection(x => x.Itens).Load();\n    Mostrar(p.Cliente, p.Itens.Sum(i => i.Subtotal));\n}"
+      },
+      "options": [
+        "1, porque o `ToList` pede tudo de uma vez.",
+        "2, um para os pedidos e outro para os itens.",
+        "51, um para a lista e um para cada pedido.",
+        "100, dois para cada pedido que a lista tem."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um comando traz os 50 pedidos. Depois, cada volta do laço busca os itens de **um** pedido: 1 + 50. É o problema N+1. Uma projeção com `Select` faria tudo em um comando só.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q21",
+      "code": "PCA-321",
+      "category": "Aplicacao",
+      "concept": "Leitura que apaga",
+      "interleaving": false,
+      "question": "A pessoa abre a tela, corrige só o **nome do cliente** e salva. A observação do pedido some. Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Tela de edição",
+        "lang": "csharp",
+        "code": "// consulta que abre a tela\n.Select(p => new PedidoEdicao { Cliente = p.Cliente })\n\n// comando que salva a tela\npedido.Cliente = tela.Cliente;\npedido.Observacao = tela.Observacao;\nawait db.SaveChangesAsync();"
+      },
+      "options": [
+        "O `record` não aceita campos de texto que possam ser nulos.",
+        "O comando grava a observação que a consulta não trouxe.",
+        "O EF apaga os campos que ficaram fora do último `Select`.",
+        "O banco troca a observação quando o nome do cliente muda."
+      ],
+      "answerIndex": 1,
+      "explanation": "A consulta não trouxe a observação, então a tela mostrou vazio e devolveu vazio. O comando gravou o que recebeu. O defeito está na **leitura**. Um comando só para corrigir o cliente também evitaria o problema.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q22",
+      "code": "PCA-322",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Níveis de CQRS",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "No CQRS leve, a consulta enxerga logo o que o comando acabou de gravar.",
+        "second": "No CQRS leve, comandos e consultas usam classes diferentes sobre o mesmo banco."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. No CQRS leve, a separação está nas classes, e o banco é um só. Sem cópia para atualizar, não existe atraso. Ele aparece quando a leitura ganha tabelas ou banco próprios.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q23",
+      "code": "PCA-323",
+      "category": "Conceitual",
+      "concept": "Mediador",
+      "interleaving": false,
+      "question": "Um projeto tira a biblioteca de **mediador** e injeta cada handler direto no endpoint. O que muda no CQRS dele?",
+      "options": [
+        "Deixa de ser CQRS, porque o mediador é a peça central.",
+        "Passa a ser event sourcing, porque o handler fica exposto.",
+        "Passa a exigir dois bancos, um para cada tipo de handler.",
+        "Continua CQRS, porque a separação está nos handlers."
+      ],
+      "answerIndex": 3,
+      "explanation": "CQRS é separar quem muda de quem lê. O mediador é um jeito de **entregar** o pedido ao handler, útil para pôr registro e validação no caminho de todos. Sem ele, a separação continua.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q24",
+      "code": "PCA-324",
+      "category": "Interleaving",
+      "concept": "Testar consultas",
+      "interleaving": true,
+      "question": "A consulta passa em 18 testes com um **banco falso na memória** e dá erro 500 na primeira chamada de verdade. Qual é a causa provável?",
+      "options": [
+        "O CQRS não permite testar consultas sem o agregado.",
+        "O servidor de testes tem menos memória que o real.",
+        "O banco falso não precisa traduzir a consulta em SQL.",
+        "O teste rodou antes do comando que grava os dados."
+      ],
+      "answerIndex": 2,
+      "explanation": "O banco falso executa o C# direto, então aceita expressões que o PostgreSQL não sabe receber. Teste consultas no **mesmo banco** da produção, em um contêiner. O módulo de EF Core mostra como.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-q25",
+      "code": "PCA-325",
+      "category": "Conceitual",
+      "concept": "Outbox",
+      "interleaving": false,
+      "question": "O que o padrão **outbox** grava na mesma transação do pedido?",
+      "options": [
+        "A resposta que a transportadora deu sobre a coleta.",
+        "Uma cópia inteira do pedido, para o caso de queda.",
+        "O bloqueio que impede outro programa de ler o pedido.",
+        "A mensagem que ainda precisa ser enviada para fora."
+      ],
+      "answerIndex": 3,
+      "explanation": "O pedido e a **anotação do aviso** são gravados juntos, ou nenhum dos dois. Outro programa lê as anotações e entrega depois, quantas vezes precisar.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-q26",
+      "code": "PCA-326",
+      "category": "Aplicacao",
+      "concept": "Outbox",
+      "interleaving": false,
+      "question": "O programa cai exatamente entre as duas linhas marcadas. Como fica a loja?",
+      "visual": {
+        "type": "code",
+        "title": "Confirmar",
+        "lang": "csharp",
+        "code": "pedido.Confirmar();\nawait db.SaveChangesAsync();              // linha 1\nawait transportadora.AvisarAsync(pedido); // linha 2"
+      },
+      "options": [
+        "Pedido confirmado, e ninguém lembra de avisar.",
+        "Pedido em rascunho, e a coleta já foi marcada.",
+        "Pedido confirmado, e o aviso sai mais tarde.",
+        "Pedido em rascunho, e nenhum aviso foi enviado."
+      ],
+      "answerIndex": 0,
+      "explanation": "A primeira linha já gravou a confirmação. O aviso só existia na memória, e a memória se foi. Com o outbox, o aviso estaria **escrito no banco**, na mesma transação.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-q27",
+      "code": "PCA-327",
+      "category": "Aplicacao",
+      "concept": "Idempotência",
+      "interleaving": false,
+      "question": "A mesma mensagem chega duas vezes. O que este receptor faz na **segunda**?",
+      "visual": {
+        "type": "code",
+        "title": "Receptor",
+        "lang": "csharp",
+        "code": "if (await db.Recebidas.AnyAsync(r => r.Id == mensagemId))\n    return;\n\ndb.Recebidas.Add(new MensagemRecebida { Id = mensagemId });\ndb.Coletas.Add(new Coleta { PedidoId = pedidoId });\nawait db.SaveChangesAsync();"
+      },
+      "options": [
+        "Marca a segunda coleta, porque o pedido é o mesmo.",
+        "Sai na primeira linha, e nada muda no banco.",
+        "Dá erro, porque a coleta daquele pedido já existe.",
+        "Apaga a coleta antiga e marca uma nova no lugar."
+      ],
+      "answerIndex": 1,
+      "explanation": "O id da mensagem já está em `Recebidas`, então o método sai sem fazer nada. O registro e a coleta são gravados **juntos**: se a gravação falhar, nenhum fica, e a repetição faz o trabalho.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-q28",
+      "code": "PCA-328",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Entrega repetida",
+      "interleaving": false,
+      "question": "O entregador enviou a mensagem e não recebeu resposta. Marque o que é verdade:",
+      "options": [
+        "A mensagem com certeza não chegou ao outro lado da rede.",
+        "A mensagem pode ter chegado, e só a resposta se perdeu.",
+        "Repetir o envio é seguro se quem recebe é idempotente.",
+        "Repetir o envio sempre cria uma segunda coleta do pedido."
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "Sem resposta, não há como saber. Repetir evita perder, e a **idempotência** de quem recebe evita duplicar. Essa dupla é o que se chama de entrega ao menos uma vez.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-q29",
+      "code": "PCA-329",
+      "category": "Aplicacao",
+      "concept": "Repetição com espera",
+      "interleaving": false,
+      "question": "A transportadora ficou fora do ar por uma hora, e há mil mensagens na fila. Qual forma de repetir ajuda mais a **volta** dela?",
+      "options": [
+        "Tentar todas de novo a cada segundo, até uma passar.",
+        "Tentar uma vez só, e apagar as que não passarem.",
+        "Esperar cada vez mais, com um pouco de atraso aleatório.",
+        "Esperar uma hora certa e enviar as mil no mesmo instante."
+      ],
+      "answerIndex": 2,
+      "explanation": "A espera que cresce dá fôlego a quem está voltando, e o atraso aleatório evita que as mil cheguem juntas. Repetir sem parar, ou todas de uma vez, pode derrubar o serviço de novo.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-q30",
+      "code": "PCA-330",
+      "category": "Interleaving",
+      "concept": "Consistência eventual",
+      "interleaving": true,
+      "question": "O pedido está confirmado, e a coleta só aparece alguns segundos depois. O que a **tela** deve mostrar nesse meio-tempo?",
+      "options": [
+        "\"Confirmado. Coleta sendo agendada.\"",
+        "\"Erro: a coleta não foi encontrada.\"",
+        "\"Confirmado. Coleta já agendada.\"",
+        "Nada, até que a coleta fique pronta."
+      ],
+      "answerIndex": 0,
+      "explanation": "O sistema precisa contar em que pé está, como pede a primeira heurística de Nielsen, das aulas de IHC. Prometer a coleta antes da hora é falso, e o silêncio faz a pessoa clicar de novo.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "padroes-m3-fc01",
+      "front": "Qual é a **regra da dependência** da Clean Architecture?",
+      "back": "O código de fora conhece o de dentro, e o de dentro não conhece o de fora. A regra da loja não sabe que existe banco ou HTTP.",
+      "tag": "Regra da dependência",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc02",
+      "front": "O que mora na camada de **aplicação**?",
+      "back": "O passo a passo de cada ação, como confirmar um pedido, e as interfaces de que ela precisa.",
+      "tag": "Camadas",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc03",
+      "front": "Na arquitetura hexagonal, o que é uma **porta**?",
+      "back": "Uma interface que diz o que a aplicação precisa, com as palavras dela.",
+      "tag": "Porta e adaptador",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc04",
+      "front": "O que é um **adaptador**?",
+      "back": "A classe da borda que atende a uma porta. Só ela sabe falar com o banco, a API ou o e-mail.",
+      "tag": "Porta e adaptador",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc05",
+      "front": "Como perceber que uma porta **vazou** um detalhe?",
+      "back": "Ela usa tipos de fora, como `HttpResponseMessage`. Trocar o adaptador obrigaria a mudar quem usa a porta.",
+      "tag": "Porta e adaptador",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc06",
+      "front": "Que parte do programa pode conhecer todas as outras?",
+      "back": "O início do programa. É lá que se escolhe qual adaptador atende a cada porta.",
+      "tag": "Raiz de composição",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc07",
+      "front": "Quando criar uma interface é só um arquivo a mais?",
+      "back": "Quando há uma implementação só, ela roda bem nos testes e ninguém pensa em trocá-la.",
+      "tag": "Custo das camadas",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc08",
+      "front": "O que é um domínio **vazio** (anêmico)?",
+      "back": "Classes só com `get` e `set`, com a regra toda no serviço. Há camadas, mas nada protege a regra.",
+      "tag": "Domínio vazio",
+      "week": 1
+    },
+    {
+      "id": "padroes-m3-fc09",
+      "front": "O que é um **monólito modular**?",
+      "back": "Um programa só, dividido em módulos por assunto, com fronteiras que o resto do código respeita.",
+      "tag": "Monólito modular",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc10",
+      "front": "Por que cortar por assunto, e não por camada?",
+      "back": "Porque uma mudança costuma ser de um assunto. Na fatia, ela fica em uma pasta, e não em quatro.",
+      "tag": "Fatia vertical",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc11",
+      "front": "O que é o **contrato** de um módulo?",
+      "back": "A parte pequena que ele mostra aos outros, como uma interface. O resto, tabelas inclusive, é assunto interno.",
+      "tag": "Contrato publicado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc12",
+      "front": "Para perguntar algo a outro módulo e usar a resposta: evento ou interface?",
+      "back": "Interface publicada pelo dono. Evento serve para avisar que algo aconteceu, sem esperar resposta.",
+      "tag": "Conversa entre módulos",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc13",
+      "front": "O que um **teste de arquitetura** confere?",
+      "back": "Quem depende de quem no código compilado. Ele fica vermelho quando um módulo usa o interior de outro.",
+      "tag": "Teste de arquitetura",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc14",
+      "front": "Como um teste de arquitetura fica verde sem conferir nada?",
+      "back": "Quando a busca não acha tipo nenhum. Por isso, confira antes que a lista de tipos não está vazia.",
+      "tag": "Teste de arquitetura",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc15",
+      "front": "O que se perde ao pôr dois módulos em programas separados?",
+      "back": "A chamada direta e a transação única. Entram a rede, que falha, e a combinação entre dois bancos.",
+      "tag": "Monólito ou microsserviços",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc16",
+      "front": "Dois programas gravam nas mesmas tabelas. Quem cuida das migrações?",
+      "back": "Um dono só. Se cada programa tiver as suas migrações, um desfaz o que o outro fez.",
+      "tag": "Dados compartilhados",
+      "week": 2
+    },
+    {
+      "id": "padroes-m3-fc17",
+      "front": "O que é uma **entidade**?",
+      "back": "Um objeto com identidade: continua o mesmo quando os dados mudam. Exemplo: um cliente que troca de telefone.",
+      "tag": "Entidade",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc18",
+      "front": "O que é um **objeto de valor**?",
+      "back": "Um objeto que vale pelo conteúdo e não muda. Dois `Dinheiro(10, \"BRL\")` são a mesma coisa.",
+      "tag": "Objeto de valor",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc19",
+      "front": "O que é um **agregado**?",
+      "back": "Um grupo de objetos que muda junto e é salvo junto, com uma única porta de entrada: a raiz.",
+      "tag": "Agregado",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc20",
+      "front": "O que é uma **invariante**?",
+      "back": "Uma regra que nunca pode estar quebrada depois de salvar. Exemplo: pedido cancelado não tem reserva ativa.",
+      "tag": "Invariante",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc21",
+      "front": "Por que não ter um repositório para `ItemPedido`?",
+      "back": "Porque salvar um item sozinho pularia as regras do pedido. Existe um repositório por agregado.",
+      "tag": "Repositório",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc22",
+      "front": "Como o pedido aponta para o cliente, que é outro agregado?",
+      "back": "Só pelo id. Cada um é carregado e salvo por conta própria.",
+      "tag": "Tamanho do agregado",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc23",
+      "front": "Por que o item guarda uma cópia do preço?",
+      "back": "Para o total de uma venda antiga não mudar quando o preço do cadastro for reajustado.",
+      "tag": "Retrato do preço",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc24",
+      "front": "Que pergunta fazer a cada estado do desenho?",
+      "back": "Como se sai daqui? Estado sem saída, que não seja o fim, deixa o pedido preso.",
+      "tag": "Máquina de estados",
+      "week": 3
+    },
+    {
+      "id": "padroes-m3-fc25",
+      "front": "O que é **CQRS**, em uma frase?",
+      "back": "Separar o código que muda os dados do código que lê, cada um com o modelo que serve a ele.",
+      "tag": "CQRS",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc26",
+      "front": "Por que o comando passa pelo agregado?",
+      "back": "Porque ele muda dados, e é o agregado que protege as regras.",
+      "tag": "Comando",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc27",
+      "front": "Por que a consulta pode ir direto ao banco?",
+      "back": "Porque ela não muda nada, então não há regra para quebrar. Ela pede só o que a tela mostra.",
+      "tag": "Consulta",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc28",
+      "front": "O que é uma **projeção**?",
+      "back": "Um resultado com o formato da tela, e não o da tabela. Em EF Core, costuma ser um `Select` para um `record`.",
+      "tag": "Projeção",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc29",
+      "front": "Como uma consulta incompleta apaga um dado?",
+      "back": "A tela abre com o campo vazio e devolve vazio ao salvar. O comando grava o vazio por cima do valor.",
+      "tag": "Leitura que apaga",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc30",
+      "front": "O que um mediador traz, e o que ele custa?",
+      "back": "Um lugar para registro e validação de todos os pedidos. Em troca, fica mais difícil achar o código que roda.",
+      "tag": "Mediador",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc31",
+      "front": "Quando a leitura passa a ficar **atrasada**?",
+      "back": "Quando ela ganha tabelas ou banco próprios, atualizados depois. No CQRS leve, o banco é um só, sem atraso.",
+      "tag": "Níveis de CQRS",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc32",
+      "front": "O que o **event sourcing** guarda?",
+      "back": "Os acontecimentos, em ordem. O estado atual é calculado a partir deles. É uma decisão separada do CQRS.",
+      "tag": "Event sourcing",
+      "week": 4
+    },
+    {
+      "id": "padroes-m3-fc33",
+      "front": "Por que o nome de um evento fica no passado?",
+      "back": "Porque ele conta um fato que já aconteceu: `PedidoConfirmado`. Quem recebe não pode recusar, só reagir.",
+      "tag": "Evento",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc34",
+      "front": "O que muda quando um evento sai para outro sistema?",
+      "back": "Ele vira contrato. Mudar um campo quebra quem recebe, então a mudança precisa de cuidado e aviso.",
+      "tag": "Evento de integração",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc35",
+      "front": "Que problema o **outbox** resolve?",
+      "back": "O programa gravar o pedido e cair antes de avisar. O aviso fica escrito no banco, na mesma transação.",
+      "tag": "Outbox",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc36",
+      "front": "O que significa entregar **ao menos uma vez**?",
+      "back": "Na dúvida, a mensagem é enviada de novo. Ela não se perde, mas pode chegar repetida.",
+      "tag": "Entrega repetida",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc37",
+      "front": "O que é uma operação **idempotente**?",
+      "back": "Uma que, feita duas vezes, deixa o mesmo resultado que feita uma vez.",
+      "tag": "Idempotência",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc38",
+      "front": "Por que usar o id da mensagem, e não o do pedido, para achar repetidas?",
+      "back": "Porque um pedido pode ter duas coletas de verdade. O id da mensagem só se repete quando ela é a mesma.",
+      "tag": "Idempotência",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc39",
+      "front": "Por que a espera entre as tentativas cresce?",
+      "back": "Para não sufocar um serviço que está voltando. Exemplo: 2, 4, 8, 16, 32 e depois sempre 60 segundos.",
+      "tag": "Repetição com espera",
+      "week": 5
+    },
+    {
+      "id": "padroes-m3-fc40",
+      "front": "O que é **consistência eventual**?",
+      "back": "As partes ficam de acordo, só que um pouco depois. Nesse intervalo, a tela deve dizer o que ainda está em andamento.",
+      "tag": "Consistência eventual",
+      "week": 5
+    }
+  ]
+}

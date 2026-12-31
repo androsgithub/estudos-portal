@@ -1,0 +1,881 @@
+{
+  "title": "PostgreSQL na prática",
+  "questions": [
+    {
+      "id": "banco-m2-q01",
+      "code": "BDP-101",
+      "category": "Aplicacao",
+      "concept": "Transação",
+      "interleaving": false,
+      "question": "Havia 10 moedores. O segundo comando falhou, porque o saldo não pode ficar negativo. O que ficou gravado depois do `commit`?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "begin;\ninsert into pedido (…) values (…);       -- ok\nupdate saldo_estoque\n  set quantidade = quantidade - 11\n  where produto_id = 1;                  -- ERROR\ncommit;"
+      },
+      "options": [
+        "O pedido, mas sem a baixa nele.",
+        "A baixa, até o saldo chegar a zero.",
+        "Os dois, e o saldo fica em −1.",
+        "Nada: nem o pedido, nem a baixa."
+      ],
+      "answerIndex": 3,
+      "explanation": "Uma transação vale **inteira ou nada**. Depois do erro, o `commit` responde `ROLLBACK`. É isso que evita o pedido confirmado com um estoque que não sabe dele.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q02",
+      "code": "BDP-102",
+      "category": "Aplicacao",
+      "concept": "Atualização perdida",
+      "interleaving": false,
+      "question": "O saldo é 50. As duas janelas leem 50. A primeira vende 5 e grava 45. A segunda vende 3 e grava 47. Que saldo fica, no nível padrão?",
+      "options": [
+        "42, porque o banco soma as duas.",
+        "45, porque a segunda é recusada.",
+        "47, e a venda de 5 sumiu da conta.",
+        "50, porque as duas são desfeitas."
+      ],
+      "answerIndex": 2,
+      "explanation": "Estar numa transação não resolve: a segunda grava uma conta feita com um valor **velho**. Deixe a conta com o banco: `set quantidade = quantidade - 3`.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q03",
+      "code": "BDP-103",
+      "category": "Conceitual",
+      "concept": "MVCC",
+      "interleaving": false,
+      "question": "A janela 1 mudou o preço e ainda não deu `commit`. A janela 2 faz um `select` nesse produto. O que ela vê?",
+      "options": [
+        "O preço novo, na hora, sem esperar.",
+        "O preço antigo, na hora, sem esperar.",
+        "Nada, até a janela 1 dar `commit`.",
+        "Um erro: a linha está em mudança."
+      ],
+      "answerIndex": 1,
+      "explanation": "O PostgreSQL cria outra **versão** da linha (MVCC), e cada um enxerga a que vale para si. Quem lê não espera quem grava. Só duas gravações na mesma linha fazem fila.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q04",
+      "code": "BDP-104",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Nível de isolamento",
+      "interleaving": false,
+      "question": "Marque as afirmações certas sobre `REPEATABLE READ`:",
+      "options": [
+        "O programa precisa saber repetir a transação",
+        "A transação inteira vê a mesma foto dos dados",
+        "Os outros não conseguem gravar enquanto ela dura",
+        "Ela vê o que os outros confirmam no meio dela"
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Ela trabalha com uma **foto** e não trava os outros. Se alguém mudou a linha que ela quer gravar, dá erro (`could not serialize access`), e o programa repete do começo.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q05",
+      "code": "BDP-105",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Aplicacao",
+      "concept": "Transação",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um texto grande demais no registro de auditoria pode fazer a loja perder uma venda.",
+        "second": "Depois de um erro, a transação recusa os comandos seguintes e termina em `rollback`."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I, quando a auditoria e a venda estão na **mesma transação**. Corte o texto antes, separe as gravações ou use um `savepoint`.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q06",
+      "code": "BDP-106",
+      "category": "Interleaving",
+      "concept": "Transação",
+      "interleaving": true,
+      "question": "Em C#, o serviço abre a transação, tranca o pedido, faz `await transportadora.EnviarAsync()` e só depois dá `commit`. A transportadora leva 30 segundos. Qual é o problema?",
+      "options": [
+        "O pedido fica preso durante a espera.",
+        "O `await` desfaz a transação aberta.",
+        "O `await` prende a thread do servidor.",
+        "O banco dá `commit` antes da resposta."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `await` libera a **thread**, não a trava do banco. Quem quiser mudar o pedido espera os 30 segundos. Grave uma mensagem no mesmo `commit` e envie depois.",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-q07",
+      "code": "BDP-201",
+      "category": "Aplicacao",
+      "concept": "Número único",
+      "interleaving": false,
+      "question": "Duas janelas rodam isto ao mesmo tempo, com `ultimo` em 41. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "insert into sequencia\nvalues (1, 'pedido', 2026, 1)\non conflict (loja_id, tipo, ano)\ndo update set ultimo = sequencia.ultimo + 1\nreturning ultimo;"
+      },
+      "options": [
+        "As duas recebem 42 e gravam o mesmo número.",
+        "Uma recebe 42. A outra espera e recebe 43.",
+        "Uma recebe 42. A outra para com um erro.",
+        "As duas recebem 43, depois da segunda soma."
+      ],
+      "answerIndex": 1,
+      "explanation": "Somar e devolver acontecem **no mesmo comando**, e a linha fica trancada até o fim da transação. A segunda refaz a conta com o valor novo.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q08",
+      "code": "BDP-202",
+      "category": "Aplicacao",
+      "concept": "Fila com SKIP LOCKED",
+      "interleaving": false,
+      "question": "Seis mensagens pendentes, de 1 a 6. O programa A roda isto e recebe 1, 2 e 3. Antes de ele terminar, o programa B roda o mesmo. O que B recebe?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "begin;\nselect id from mensagem_saida\nwhere status = 'Pendente'\norder by criada_em limit 3\nfor update skip locked;"
+      },
+      "options": [
+        "As mensagens 1, 2 e 3, sem esperar.",
+        "Um erro, porque a fila está trancada.",
+        "As mensagens 4, 5 e 6, sem esperar.",
+        "As mensagens 1, 2 e 3, quando A acabar."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `skip locked` **pula** o que está na mão de outro. Se A cair, a trava some e as três voltam para a fila. Sem o `skip locked`, B esperaria por A.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q09",
+      "code": "BDP-203",
+      "category": "Aplicacao",
+      "concept": "Versão otimista",
+      "interleaving": false,
+      "question": "Duas pessoas abriram o pedido na versão 1. A primeira gravou. A segunda grava agora, e o banco responde `UPDATE 0`. O que o programa deve fazer?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "update pedido\nset status = 'Cancelado', versao = versao + 1\nwhere id = 100 and versao = 1;"
+      },
+      "options": [
+        "Mostrar que gravou, porque não deu erro.",
+        "Repetir o mesmo comando até dar `UPDATE 1`.",
+        "Tirar a versão do filtro e gravar por cima.",
+        "Avisar que o pedido mudou e mostrar o novo."
+      ],
+      "answerIndex": 3,
+      "explanation": "Zero linhas quer dizer que a versão não é mais aquela. O banco **não dá erro**: é o programa que precisa olhar o número. Gravar por cima apagaria o trabalho da primeira.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q10",
+      "code": "BDP-204",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Idempotência",
+      "interleaving": false,
+      "question": "A transportadora pode mandar o mesmo aviso duas vezes. Marque o que faz parte de uma solução segura:",
+      "options": [
+        "Um `select` para ver se o aviso já veio",
+        "Uma espera de um segundo entre os avisos",
+        "Um índice único sobre a chave do aviso",
+        "Gravar o aviso e o efeito dele juntos"
+      ],
+      "answerIndices": [
+        2,
+        3
+      ],
+      "explanation": "Entre o `select` e o `insert`, o segundo aviso passa. Quem garante é o **índice único**. E o efeito vai na mesma transação: se ela cair, o aviso também não ficou marcado.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q11",
+      "code": "BDP-205",
+      "category": "Conceitual",
+      "concept": "Deadlock",
+      "interleaving": false,
+      "question": "Duas vendas mexem nos produtos 1 e 3. Uma começa pelo 1, e a outra, pelo 3. De vez em quando, uma delas cai com `deadlock detected`. Qual é o conserto?",
+      "options": [
+        "Mexer sempre do menor id para o maior.",
+        "Aumentar o tempo de espera do banco.",
+        "Tirar os dois comandos da transação.",
+        "Trocar o `update` por `select` e `update`."
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada uma segura o que a outra quer. Com a **mesma ordem** em todo lugar, a segunda espera no primeiro produto, e o nó não se forma. Repetir a que caiu também faz parte.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q12",
+      "code": "BDP-206",
+      "category": "Interleaving",
+      "concept": "Trava no banco",
+      "interleaving": true,
+      "question": "O serviço usa um `SemaphoreSlim` em C# para só um pedido por vez pegar número. No Compose, ele sobe com duas cópias. Por que os números se repetem?",
+      "options": [
+        "O Compose divide a trava entre as cópias.",
+        "O `SemaphoreSlim` deixa passar dois por vez.",
+        "Cada container tem a sua própria trava.",
+        "A rede do Compose entrega pedidos em dobro."
+      ],
+      "answerIndex": 2,
+      "explanation": "A trava vive na **memória** de um processo, e cada container tem o seu. O lugar que as duas cópias enxergam é o banco: ponha a garantia lá.",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-q13",
+      "code": "BDP-301",
+      "category": "Aplicacao",
+      "concept": "EXPLAIN",
+      "interleaving": false,
+      "question": "O que este plano está dizendo?",
+      "visual": {
+        "type": "code",
+        "title": "EXPLAIN (ANALYZE)",
+        "code": "Seq Scan on pedido (actual rows=67 loops=1)\n  Filter: (cliente_id = 31)\n  Rows Removed by Filter: 199933"
+      },
+      "options": [
+        "Leu a tabela toda para achar 67 linhas.",
+        "Usou um índice para achar 67 linhas.",
+        "Achou 67 linhas e parou de procurar.",
+        "Leu 67 páginas e descartou as demais."
+      ],
+      "answerIndex": 0,
+      "explanation": "`Seq Scan` é ler do começo ao fim. O `Rows Removed by Filter` mostra o trabalho jogado fora: quase 200 mil linhas lidas e descartadas. Um índice em `cliente_id` resolve.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q14",
+      "code": "BDP-302",
+      "category": "Aplicacao",
+      "concept": "Índice composto",
+      "interleaving": false,
+      "question": "O índice é `(loja_id, status, criado_em)`. Qual filtro **não** aproveita a ordem dele?",
+      "options": [
+        "`where loja_id = 1 and status = 'x'`",
+        "`where loja_id = 1 order by status`",
+        "`where status = 'x' and loja_id = 1`",
+        "`where criado_em > '2026-07-01'`"
+      ],
+      "answerIndex": 3,
+      "explanation": "Um índice composto é como a lista telefônica: serve a quem sabe o **começo**. A data é a última coluna, e sem a loja e o status ela fica espalhada pela lista toda.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q15",
+      "code": "BDP-303",
+      "category": "Aplicacao",
+      "concept": "Índice parcial",
+      "interleaving": false,
+      "question": "Que regra este índice cria?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "create unique index um_por_vez\n  on pedido (cliente_id)\n  where status = 'Rascunho';"
+      },
+      "options": [
+        "Um pedido qualquer por cliente.",
+        "Um rascunho aberto por cliente.",
+        "Um cliente para cada rascunho.",
+        "Um status diferente por pedido."
+      ],
+      "answerIndex": 1,
+      "explanation": "Um `unique` comum em `cliente_id` proibiria o segundo pedido da vida do cliente. O **único parcial** só olha as linhas da condição: rascunhos.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q16",
+      "code": "BDP-304",
+      "category": "Aplicacao",
+      "concept": "Índice ignorado",
+      "interleaving": false,
+      "question": "Existe um índice em `cliente (email)`. Por que esta consulta lê a tabela inteira?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select id from cliente\nwhere lower(email) = 'ana@exemplo.com';"
+      },
+      "options": [
+        "O índice guarda `email`, não `lower(email)`.",
+        "O índice em texto só funciona com o `like`.",
+        "O índice parou de valer, falta um `analyze`.",
+        "O `lower` impede qualquer índice na tabela."
+      ],
+      "answerIndex": 0,
+      "explanation": "Para o banco, `lower(email)` é outro valor. Crie o índice sobre a **mesma expressão**: `on cliente (lower(email))`. Com `criado_em::date` é igual: troque por um intervalo.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q17",
+      "code": "BDP-305",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Custo do índice",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre criar mais um índice numa tabela:",
+      "options": [
+        "O banco pode preferir não usar o índice novo",
+        "Cada `insert` passa a escrever num lugar a mais",
+        "O índice deixa de ocupar espaço depois de pronto",
+        "As consultas antigas precisam citar o nome dele"
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Índice acelera a leitura e **cobra na gravação** e no disco. Quem escolhe usar é o banco. Se a consulta quer 97% das linhas, ler a tabela direto sai mais barato.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q18",
+      "code": "BDP-306",
+      "category": "Interleaving",
+      "concept": "Índice composto",
+      "interleaving": true,
+      "question": "No Dockerfile, mudar uma linha do começo invalida o cache de todas as seguintes. Que ideia parecida vale para o índice `(loja_id, status, criado_em)`?",
+      "options": [
+        "As colunas do fim decidem se ele serve.",
+        "A ordem das colunas não faz diferença.",
+        "As colunas do começo decidem se ele serve.",
+        "A coluna que mais muda vem no começo."
+      ],
+      "answerIndex": 2,
+      "explanation": "Nos dois, a **ordem** manda. Sem a primeira coluna, o resto do índice quase não ajuda. Ponha antes o que se compara com `=` e depois o intervalo ou a ordenação.",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-q19",
+      "code": "BDP-401",
+      "category": "Conceitual",
+      "concept": "Coluna ou jsonb",
+      "interleaving": false,
+      "question": "Qual destes dados da loja combina melhor com `jsonb`?",
+      "options": [
+        "O preço, somado em cada relatório.",
+        "Os detalhes técnicos de cada produto.",
+        "O status, usado em quase toda tela.",
+        "O cliente, que vem de outra tabela."
+      ],
+      "answerIndex": 1,
+      "explanation": "Moedor tem voltagem, café tem torra: a **forma muda** de item para item, e você só mostra. O que se soma, filtra ou liga a outra tabela é coluna, com tipo e regra.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q20",
+      "code": "BDP-402",
+      "category": "Aplicacao",
+      "concept": "Tipo no jsonb",
+      "interleaving": false,
+      "question": "O peso do café é 500. O que esta consulta responde?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select ficha ->> 'peso_g' > '1000'\nfrom produto where codigo = 'CAF-01';"
+      },
+      "options": [
+        "`false`, porque 500 é menor do que 1000.",
+        "`NULL`, porque o peso está em um jsonb.",
+        "Um erro, porque compara textos distintos.",
+        "`true`, porque `'5'` vem depois de `'1'`."
+      ],
+      "answerIndex": 3,
+      "explanation": "A seta dupla `->>` devolve **texto**, e texto se compara letra por letra. Converta antes: `(ficha ->> 'peso_g')::int > 1000`.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q21",
+      "code": "BDP-403",
+      "category": "Aplicacao",
+      "concept": "Índice GIN",
+      "interleaving": false,
+      "question": "A tabela tem um índice `gin (ficha)`. Qual filtro consegue usá-lo?",
+      "options": [
+        "`ficha @> '{\"cor\": \"preto\"}'`",
+        "`ficha ->> 'cor' = 'preto'`",
+        "`ficha -> 'cor' is not null`",
+        "`ficha::text like '%preto%'`"
+      ],
+      "answerIndex": 0,
+      "explanation": "O GIN indexa as partes do documento e atende o operador `@>`, \"contém isto?\". Para `->>`, seria outro índice, sobre a expressão. E para chave muito procurada, pense numa **coluna**.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q22",
+      "code": "BDP-404",
+      "category": "Aplicacao",
+      "concept": "Busca de texto",
+      "interleaving": false,
+      "question": "O produto se chama \"Café em grãos\". A pessoa digita `cafe`. O que esta busca devolve?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select nome from produto\nwhere nome ilike '%cafe%'\n  and codigo = 'CAF-01';"
+      },
+      "options": [
+        "O produto: o `ilike` ignora acentos.",
+        "Nada: o `ilike` diferencia o `C` do `c`.",
+        "Nada: o `ilike` não ignora o acento.",
+        "Um erro: falta o índice de trigramas."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `ilike` ignora maiúsculas, e só. A extensão `unaccent` tira o acento **dos dois lados**. Uma coluna já preparada, com índice `pg_trgm`, deixa a busca rápida.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q23",
+      "code": "BDP-405",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Coluna ou jsonb",
+      "interleaving": false,
+      "question": "Marque os riscos de guardar tudo num `jsonb`:",
+      "options": [
+        "Dois programas podem desfazer a mudança do outro",
+        "O banco aceita só um nível de chaves por linha",
+        "Cada chave nova pede uma migração da tabela",
+        "Um nome de chave errado devolve `NULL`, sem erro"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "Não há regra nem tipo por chave, e gravar uma parte **regrava o documento inteiro**. Quem lê tudo, muda e grava tudo perde o que o outro mudou no meio.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q24",
+      "code": "BDP-406",
+      "category": "Interleaving",
+      "concept": "Busca de texto",
+      "interleaving": true,
+      "question": "Na semana de heurísticas de IHC, uma boa busca tolera o erro da pessoa. Qual recurso do PostgreSQL acha \"Moedor\" quando alguém digita \"moedro\"?",
+      "options": [
+        "A busca por contém, do operador `@>`.",
+        "A troca de acentos, da função `unaccent`.",
+        "A comparação sem maiúsculas, do `ilike`.",
+        "A semelhança por trigramas, do `pg_trgm`."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `pg_trgm` compara pedaços de três letras e dá uma nota de **semelhança**. O erro de digitação muda poucos pedaços. É a prevenção de erro feita no banco.",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-q25",
+      "code": "BDP-501",
+      "category": "Aplicacao",
+      "concept": "Dados antigos",
+      "interleaving": false,
+      "question": "A coluna `aprovador` guardava um cargo e passou a guardar uma permissão. O código novo passou nos testes. Depois da publicação, os pedidos que já esperavam aprovação travaram. O que faltou?",
+      "options": [
+        "Apagar a coluna antes de publicar.",
+        "Converter o que já estava gravado.",
+        "Criar um índice na coluna nova.",
+        "Rodar os testes mais uma vez."
+      ],
+      "answerIndex": 1,
+      "explanation": "O esquema estava certo, e as **linhas antigas** ainda tinham o valor velho. Toda mudança tem duas perguntas: como fica a tabela, e o que acontece com o que já existe.",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-q26",
+      "code": "BDP-502",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Mudar em etapas",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Renomear uma coluna num só passo pode quebrar o sistema durante a publicação.",
+        "second": "Por alguns minutos, a versão velha e a nova do programa usam o mesmo banco."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. A versão velha procura o nome antigo. Por isso se abre a coluna nova, grava nas duas, preenche, e só no fim **fecha** a velha.",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-q27",
+      "code": "BDP-503",
+      "category": "Aplicacao",
+      "concept": "Trava na mudança",
+      "interleaving": false,
+      "question": "Um relatório lê a tabela há 2 minutos. Você roda um `alter table` sem limite de espera. O que acontece com os pedidos que chegam agora?",
+      "options": [
+        "Passam na frente, e só o `alter` fica esperando.",
+        "Esperam atrás do `alter`, que espera o relatório.",
+        "Entram na versão antiga da tabela, sem esperar.",
+        "São recusados com erro até o relatório terminar."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `alter` precisa da tabela só para ele e entra na **fila**, e quem chega depois fica atrás. Use `lock_timeout`: melhor desistir e tentar mais tarde do que parar a loja.",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-q28",
+      "code": "BDP-504",
+      "category": "Aplicacao",
+      "concept": "Segurança por linha",
+      "interleaving": false,
+      "question": "O programa esqueceu de dizer a loja. Com esta política, o que um `select` em `pedido` devolve para o papel do programa?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "create policy so_da_loja on pedido using (\n  loja_id = nullif(\n    current_setting('app.loja_id', true), '')::int\n);"
+      },
+      "options": [
+        "Todas as linhas, de todas as lojas.",
+        "Só as linhas que têm a loja vazia.",
+        "Nenhuma linha, e também nenhum erro.",
+        "Um erro dizendo que falta a loja."
+      ],
+      "answerIndex": 2,
+      "explanation": "Sem o valor, a comparação dá `NULL`, e nada passa: ela **falha fechada**. O dono da tabela e o superusuário passam por cima da política, então teste com o papel do programa.",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-q29",
+      "code": "BDP-505",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Preencher em lotes",
+      "interleaving": false,
+      "question": "São 2 milhões de linhas antigas para preencher, com a loja aberta. Marque o que ajuda:",
+      "options": [
+        "Mudar 50 mil linhas por vez, com `commit`",
+        "Fazer tudo em uma só transação longa",
+        "Filtrar por `where prioridade is null`",
+        "Criar a coluna já como `not null` vazia"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O lote solta as linhas a cada `commit`. O filtro mostra **o que falta** e deixa continuar de onde parou. A regra `not null` vem depois, quando não houver mais vazios.",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-q30",
+      "code": "BDP-506",
+      "category": "Interleaving",
+      "concept": "Backup",
+      "interleaving": true,
+      "question": "Os dados do PostgreSQL estão num volume do Docker, e o disco do servidor queima. A equipe tem um `pg_dump` das 3h, guardado em outro lugar. São 17h. O que se perde?",
+      "options": [
+        "O que entrou das 3h até as 17h.",
+        "Nada: o volume guarda uma cópia.",
+        "Tudo: o `pg_dump` lê do volume.",
+        "Só as tabelas mudadas às 17h."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **volume** sobrevive ao container, não ao disco. O `pg_dump` é uma foto das 3h. Para voltar a um minuto exato, é preciso guardar também o registro contínuo, o WAL.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "banco-m2-fc01",
+      "front": "O que é uma transação?",
+      "back": "Um grupo de comandos que vale inteiro ou não vale nada. Começa com `begin` e termina com `commit` ou `rollback`.",
+      "tag": "Transação",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc02",
+      "front": "O que quer dizer ACID?",
+      "back": "Atomicidade: tudo ou nada. Consistência: as regras valem. Isolamento: um não atrapalha o outro. Durabilidade: o confirmado não se perde.",
+      "tag": "Transação",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc03",
+      "front": "O que acontece com os comandos depois de um erro na transação?",
+      "back": "São recusados até o `rollback`. Um `savepoint` antes do trecho arriscado permite voltar só até ele.",
+      "tag": "Transação",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc04",
+      "front": "O que é MVCC?",
+      "back": "Cada mudança cria outra versão da linha. Quem lê vê a versão que vale para si, sem esperar quem grava.",
+      "tag": "MVCC",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc05",
+      "front": "Por que uma transação esquecida aberta faz mal ao banco?",
+      "back": "O `vacuum` não limpa as versões velhas que ela ainda poderia ler. As tabelas incham.",
+      "tag": "MVCC",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc06",
+      "front": "O que é uma atualização perdida?",
+      "back": "Dois leem o mesmo valor, fazem a conta fora do banco e gravam. A segunda gravação apaga a primeira, sem erro.",
+      "tag": "Atualização perdida",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc07",
+      "front": "O que o `READ COMMITTED`, o padrão, garante?",
+      "back": "Cada comando vê o que já estava confirmado quando ele começou. Duas leituras seguidas podem dar valores diferentes.",
+      "tag": "Nível de isolamento",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc08",
+      "front": "Quando usar `REPEATABLE READ`?",
+      "back": "Num relatório, em que a soma e a lista precisam sair da mesma foto. Para gravar, prepare o programa para repetir.",
+      "tag": "Nível de isolamento",
+      "week": 1
+    },
+    {
+      "id": "banco-m2-fc09",
+      "front": "Por que \"ler o último, somar um, gravar\" repete números?",
+      "back": "Entre ler e gravar, outra pessoa lê o mesmo valor. As duas usam o mesmo número.",
+      "tag": "Número único",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc10",
+      "front": "Qual o custo da tabela contadora, comparada com `nextval`?",
+      "back": "Os pedidos da loja fazem fila nela até o `commit`. Em troca, desistir não deixa buraco. O `nextval` não espera e deixa buraco.",
+      "tag": "Número único",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc11",
+      "front": "O que o `select … for update` faz?",
+      "back": "Tranca as linhas lidas até o fim da transação. Outro `for update` espera. Um `select` comum continua lendo.",
+      "tag": "Trava pessimista",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc12",
+      "front": "Para que serve o `skip locked`?",
+      "back": "Para vários programas pegarem itens de uma fila sem esperar nem repetir. Num relatório, ele esconderia linhas.",
+      "tag": "Fila com SKIP LOCKED",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc13",
+      "front": "Como funciona a trava otimista?",
+      "back": "A linha tem uma versão. Você grava com `where versao = a que eu li`. Se deu zero linhas, alguém mudou antes.",
+      "tag": "Versão otimista",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc14",
+      "front": "Trava otimista ou pessimista?",
+      "back": "Otimista: conflito raro, ou uma pessoa pensando na tela. Pessimista: conflito comum e trabalho curto.",
+      "tag": "Versão otimista",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc15",
+      "front": "O que o `INSERT 0 0` diz num `on conflict do nothing`?",
+      "back": "A chave já existia. É um aviso repetido: responda que está tudo certo e não faça o trabalho de novo.",
+      "tag": "Idempotência",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc16",
+      "front": "O que é um deadlock, e o que o PostgreSQL faz?",
+      "back": "Duas transações, cada uma segurando o que a outra quer. Depois de 1 segundo, ele percebe e cancela uma delas.",
+      "tag": "Deadlock",
+      "week": 2
+    },
+    {
+      "id": "banco-m2-fc17",
+      "front": "Qual a diferença entre `explain` e `explain analyze`?",
+      "back": "O primeiro só mostra o plano. O segundo roda a consulta de verdade. Num `delete`, use dentro de `begin` e `rollback`.",
+      "tag": "EXPLAIN",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc18",
+      "front": "O que é um `Seq Scan`? É sempre ruim?",
+      "back": "É ler a tabela inteira. Não é ruim em tabela pequena, nem quando você quer quase todas as linhas.",
+      "tag": "EXPLAIN",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc19",
+      "front": "Por que olhar `Buffers` em vez do tempo?",
+      "back": "Ele conta as páginas lidas. O tempo muda com a máquina ocupada, e a contagem quase não.",
+      "tag": "EXPLAIN",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc20",
+      "front": "Em que ordem pôr as colunas de um índice?",
+      "back": "Primeiro as comparadas com `=`, depois a do intervalo ou da ordenação. Com várias lojas, comece por `loja_id`.",
+      "tag": "Índice composto",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc21",
+      "front": "O que é um índice parcial?",
+      "back": "Um índice com `where`, que guarda só parte da tabela. Fica pequeno, e a consulta precisa repetir a condição.",
+      "tag": "Índice parcial",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc22",
+      "front": "Com um índice `(loja_id, status)`, você precisa de outro só em `loja_id`?",
+      "back": "Não. O composto já atende quem procura só pela primeira coluna.",
+      "tag": "Índice composto",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc23",
+      "front": "O PostgreSQL cria índice para a chave estrangeira?",
+      "back": "Não. Ele cria para a chave primária e para `unique`. Sem índice na estrangeira, apagar o pai lê a tabela filha inteira.",
+      "tag": "Custo do índice",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc24",
+      "front": "Três motivos para o banco ignorar o seu índice?",
+      "back": "A coluna está dentro de uma função, a consulta quer quase tudo, ou as estatísticas estão velhas (`analyze`).",
+      "tag": "Índice ignorado",
+      "week": 3
+    },
+    {
+      "id": "banco-m2-fc25",
+      "front": "Que perguntas decidem entre coluna e `jsonb`?",
+      "back": "Vou somar, filtrar ou ordenar? Existe em quase todas as linhas? Precisa de regra? Se sim para alguma, coluna.",
+      "tag": "Coluna ou jsonb",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc26",
+      "front": "Qual a diferença entre `->` e `->>`?",
+      "back": "`->` devolve `jsonb`. `->>` devolve texto. Para comparar números, converta: `(ficha ->> 'peso')::int`.",
+      "tag": "Tipo no jsonb",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc27",
+      "front": "O que volta se a chave não existe no `jsonb`?",
+      "back": "`NULL`, sem erro. Um nome escrito errado se comporta igual.",
+      "tag": "Tipo no jsonb",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc28",
+      "front": "Para que serve um índice GIN?",
+      "back": "Para valores com várias partes dentro: `jsonb`, listas e trigramas. Ele é lento para gravar.",
+      "tag": "Índice GIN",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc29",
+      "front": "Quando uma lista `text[]` basta, e quando vira tabela?",
+      "back": "Basta para etiquetas simples. Se o item ganha cor, dono ou ordem, ou precisa existir em outro lugar, vira tabela.",
+      "tag": "Listas",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc30",
+      "front": "O que faz o `unnest`?",
+      "back": "Abre a lista em linhas, uma por item. Com ele dá para contar quantos produtos têm cada etiqueta.",
+      "tag": "Listas",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc31",
+      "front": "Por que um índice comum não ajuda em `like '%cafe%'`?",
+      "back": "Ele está em ordem alfabética, e o começo é desconhecido. O `pg_trgm` indexa pedaços de três letras.",
+      "tag": "Busca de texto",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc32",
+      "front": "O que fazer com o `%` que a pessoa digitou na busca?",
+      "back": "Escapar. No `like`, `%` e `_` são curingas, e a busca por `50%` acharia coisas demais.",
+      "tag": "Busca de texto",
+      "week": 4
+    },
+    {
+      "id": "banco-m2-fc33",
+      "front": "Quais as etapas para trocar uma coluna sem parar o sistema?",
+      "back": "Abrir a nova, gravar nas duas, preencher as antigas, ler da nova, fechar a velha. Só a última não tem volta.",
+      "tag": "Mudar em etapas",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc34",
+      "front": "Uma migração já rodou e tem um erro. Você a edita?",
+      "back": "Não. Escreve a próxima. Quem já rodou a antiga nunca veria a mudança, e os bancos ficariam diferentes.",
+      "tag": "Mudar em etapas",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc35",
+      "front": "Uma coluna nova marca \"já cobrei\". O que fazer com os pedidos antigos?",
+      "back": "Preencher na mesma migração. Vazia, ela diria que ninguém foi cobrado, e o programa cobraria todos de novo.",
+      "tag": "Dados antigos",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc36",
+      "front": "Para que serve o `lock_timeout`?",
+      "back": "Para o `alter table` desistir se não conseguir a tabela logo, em vez de parar todos que chegam atrás dele.",
+      "tag": "Trava na mudança",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc37",
+      "front": "Como criar uma regra em tabela grande, sem travar?",
+      "back": "`add constraint … not valid`, que já vale para as linhas novas. Depois, `validate constraint` confere as antigas.",
+      "tag": "Trava na mudança",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc38",
+      "front": "O que é RLS?",
+      "back": "Segurança por linha: uma política no banco que filtra as linhas por papel. Protege mesmo se o programa esquecer o filtro.",
+      "tag": "Segurança por linha",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc39",
+      "front": "Quem passa por cima da RLS?",
+      "back": "O superusuário e, por padrão, o dono da tabela. O programa deve entrar com um papel próprio, com o mínimo.",
+      "tag": "Segurança por linha",
+      "week": 5
+    },
+    {
+      "id": "banco-m2-fc40",
+      "front": "Quando uma cópia de segurança existe de verdade?",
+      "back": "Depois que você a restaurou uma vez, contou as linhas e mediu quanto tempo leva.",
+      "tag": "Backup",
+      "week": 5
+    }
+  ]
+}

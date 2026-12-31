@@ -1,0 +1,886 @@
+{
+  "title": "SQL e modelagem",
+  "questions": [
+    {
+      "id": "banco-m1-q01",
+      "code": "BDS-101",
+      "category": "Conceitual",
+      "concept": "Tipos",
+      "interleaving": false,
+      "question": "A soma do caixa dá alguns centavos a mais do que o extrato, e ninguém errou a conta. Que tipo de coluna causa isso?",
+      "options": [
+        "`numeric(12,2)`, que guarda só 2 casas",
+        "`integer`, que guarda só os centavos",
+        "`float8`, que guarda um valor próximo",
+        "`text`, que guarda os dígitos lidos"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `float8` guarda em base 2, e o 0,1 não cabe exato nela. Por isso 0,1 + 0,2 dá `0.30000000000000004`. O `numeric` guarda os dígitos decimais e faz a **conta exata**.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q02",
+      "code": "BDS-102",
+      "category": "Aplicacao",
+      "concept": "Instante e fuso",
+      "interleaving": false,
+      "question": "O banco guarda tudo em UTC. O que esta consulta mostra na segunda coluna?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select criado_em,\n       criado_em at time zone 'America/Sao_Paulo'\nfrom pedido where id = 4;\n\n-- criado_em: 2026-04-01 00:30:00+00"
+      },
+      "options": [
+        "`2026-03-31 21:30:00`",
+        "`2026-04-01 03:30:00`",
+        "`2026-04-01 00:30:00`",
+        "`2026-03-31 00:30:00`"
+      ],
+      "answerIndex": 0,
+      "explanation": "É o mesmo instante. Brasília está 3 horas atrás do UTC, então ainda era **31 de março**. Um relatório por mês que ignora o fuso põe essa venda em abril.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q03",
+      "code": "BDS-103",
+      "category": "Aplicacao",
+      "concept": "Texto e limite",
+      "interleaving": false,
+      "question": "A coluna `navegador` é `varchar(40)`. Chega um texto de 120 letras num `insert`. O que o PostgreSQL faz?",
+      "options": [
+        "Grava as 40 primeiras, sem avisar.",
+        "Recusa a linha inteira, com um erro.",
+        "Grava tudo e mostra só um aviso.",
+        "Aumenta a coluna para 120 letras."
+      ],
+      "answerIndex": 1,
+      "explanation": "Ele **não corta**: dá `value too long` e nada é gravado. Um campo só informativo pode derrubar a gravação importante que está com ele. Use `text`, ou corte antes.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q04",
+      "code": "BDS-104",
+      "category": "Aplicacao",
+      "concept": "NULL",
+      "interleaving": false,
+      "question": "Seis clientes, e um deles, a Carla, sem e-mail. O e-mail da Ana aparece em duas linhas. Quantas linhas voltam?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select nome from cliente\nwhere email <> 'ana@exemplo.com';"
+      },
+      "options": [
+        "4: só as duas Anas ficam fora.",
+        "5: só uma das Anas fica fora.",
+        "0: comparar com texto dá erro.",
+        "3: a Carla também fica de fora."
+      ],
+      "answerIndex": 3,
+      "explanation": "Comparar `NULL` com qualquer coisa dá \"não sei\", e o `where` só deixa passar o que é **verdadeiro**. Para incluir a Carla, use `is distinct from`.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q05",
+      "code": "BDS-105",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Regras da tabela",
+      "interleaving": false,
+      "question": "A coluna tem só esta regra: `valor numeric(12,2) check (valor > 0)`. Marque o que o banco **aceita**:",
+      "options": [
+        "Um valor `NULL`",
+        "Um valor de `0`",
+        "Um valor de `-5`",
+        "Um valor de `0.01`"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O `CHECK` só recusa o que é **falso**. Com `NULL`, a comparação dá \"não sei\", e a linha passa. Por isso quase toda regra anda junto com `not null`.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q06",
+      "code": "BDS-106",
+      "category": "Interleaving",
+      "concept": "Regras da tabela",
+      "interleaving": true,
+      "question": "O e-mail repetido foi recusado, e a tela mostrou `violates unique constraint \"cliente_email_ativo\"`. Pensando nas heurísticas de Nielsen, o que falta?",
+      "options": [
+        "O banco aceitar a linha e avisar depois.",
+        "O programa conferir sozinho, sem a regra.",
+        "O programa traduzir a recusa para a pessoa.",
+        "O banco escrever o erro em português."
+      ],
+      "answerIndex": 2,
+      "explanation": "O banco fez a parte dele: **garantiu**. Explicar é papel do programa: \"Já existe um cliente com este e-mail\". Tirar a regra do banco deixaria o repetido entrar quando duas pessoas gravam juntas.",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-q07",
+      "code": "BDS-201",
+      "category": "Conceitual",
+      "concept": "JOIN",
+      "interleaving": false,
+      "question": "O relatório de clientes com a contagem de pedidos usa `join`. A Carla é cliente e nunca comprou. O que acontece com ela?",
+      "options": [
+        "Ela aparece com zero pedidos.",
+        "Ela aparece com o nome vazio.",
+        "A consulta para com um erro.",
+        "Ela some, sem nenhum aviso."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `join` só devolve quem tem par dos **dois lados**. Para manter todos os clientes, use `left join`. O perigo é a consulta que responde certo a outra pergunta.",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q08",
+      "code": "BDS-202",
+      "category": "Aplicacao",
+      "concept": "LEFT JOIN",
+      "interleaving": false,
+      "question": "A Carla não tem pedidos. Que número aparece para ela?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select c.nome, count(*)\nfrom cliente c\nleft join pedido p on p.cliente_id = c.id\ngroup by c.id, c.nome;"
+      },
+      "options": [
+        "1, porque a linha vazia dela conta.",
+        "0, porque ela não tem pedido algum.",
+        "Nada, porque o `left join` a retira.",
+        "`NULL`, porque o pedido está vazio."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `left join` mantém a Carla numa linha, com o pedido vazio, e o `count(*)` conta **linhas**. Use `count(p.id)`, que pula os vazios, e o resultado é 0.",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q09",
+      "code": "BDS-203",
+      "category": "Aplicacao",
+      "concept": "LEFT JOIN",
+      "interleaving": false,
+      "question": "A lista devia trazer todos os clientes, com a contagem de confirmados. Faltam os que não têm nenhum. Qual é o conserto?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select c.nome, count(p.id)\nfrom cliente c\nleft join pedido p on p.cliente_id = c.id\nwhere p.status = 'Confirmado'\ngroup by c.id, c.nome;"
+      },
+      "options": [
+        "Trocar o `left join` por `full join`.",
+        "Levar o filtro do status para o `on`.",
+        "Trocar o `where` por um `having`.",
+        "Pôr um `distinct` depois do `select`."
+      ],
+      "answerIndex": 1,
+      "explanation": "Para quem não tem pedido, `p.status` vem vazio, a comparação dá \"não sei\" e o `where` derruba a linha. **Filtro da tabela da direita vai no `on`.**",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q10",
+      "code": "BDS-204",
+      "category": "Aplicacao",
+      "concept": "Quem não tem par",
+      "interleaving": false,
+      "question": "Uma linha da loja 1 tem o e-mail vazio. Você quer os clientes cujo e-mail não aparece na loja 1. O que volta?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select nome from cliente\nwhere email not in\n  (select email from cliente where loja_id = 1);"
+      },
+      "options": [
+        "Todos, menos os da própria loja 1.",
+        "Nada, por causa do e-mail vazio.",
+        "Só os clientes sem e-mail algum.",
+        "Um erro de comparação com vazio."
+      ],
+      "answerIndex": 1,
+      "explanation": "Se a lista do `not in` tem um `NULL`, o banco nunca consegue dizer \"é diferente de todos\". O resultado é **sempre vazio**. Use `not exists`.",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q11",
+      "code": "BDS-205",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Ordem da consulta",
+      "interleaving": false,
+      "question": "Marque as afirmações certas sobre a ordem em que a consulta acontece:",
+      "options": [
+        "O `having` filtra antes de agrupar",
+        "O `where` filtra antes de agrupar",
+        "O `order by` conhece os apelidos do `select`",
+        "O `where` conhece os apelidos do `select`"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "A ordem é: junta, filtra linhas, agrupa, filtra grupos, escolhe colunas, ordena, corta. O apelido nasce no `select`, então só existe **depois** dele.",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q12",
+      "code": "BDS-206",
+      "category": "Interleaving",
+      "concept": "Ordem da consulta",
+      "interleaving": true,
+      "question": "No Linux, `sort vendas.txt | head -3` ordena e mostra três linhas. Qual consulta faz o mesmo papel?",
+      "options": [
+        "`order by total limit 3`",
+        "`where total <= 3 limit 1`",
+        "`group by total having 3`",
+        "`having count(total) = 3`"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cada parte recebe o resultado da anterior, como no **pipe**. O `order by` é o `sort`, e o `limit`, o `head`. Sem o `order by`, as três linhas seriam quaisquer três.",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-q13",
+      "code": "BDS-301",
+      "category": "Aplicacao",
+      "concept": "Soma multiplicada",
+      "interleaving": false,
+      "question": "O café tem 5 movimentos e 2 reservas. O saldo certo é 79. Que saldo esta consulta mostra?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select sum(case when m.tipo = 'Entrada'\n           then m.quantidade else -m.quantidade end)\nfrom produto p\njoin movimento_estoque m on m.produto_id = p.id\njoin reserva r on r.produto_id = p.id\nwhere p.id = 1;"
+      },
+      "options": [
+        "79: a soma ignora linhas repetidas.",
+        "395: cada reserva conta 5 vezes.",
+        "158: cada movimento conta 2 vezes.",
+        "81: as reservas entram na conta."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `join` faz cada movimento com cada reserva: 10 linhas. O saldo sai **dobrado**, e a reserva, 5 vezes maior. Some cada lista sozinha e só depois junte os totais.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q14",
+      "code": "BDS-302",
+      "category": "Conceitual",
+      "concept": "Janela",
+      "interleaving": false,
+      "question": "Você quer cada movimento do estoque **e** o saldo até ele, linha por linha. O que usar?",
+      "options": [
+        "`sum(…)` com `group by dia`",
+        "`sum(…)` com `having` no fim",
+        "`count(…)` com `distinct dia`",
+        "`sum(…) over (order by …)`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O `group by` junta as linhas numa só. A **função de janela** faz a conta e mantém todas. Com `order by` dentro do `over`, ela soma até a linha atual.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q15",
+      "code": "BDS-303",
+      "category": "Aplicacao",
+      "concept": "Janela",
+      "interleaving": false,
+      "question": "O que esta consulta devolve?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "select cliente_id, id from (\n  select cliente_id, id,\n    row_number() over (partition by cliente_id\n                       order by criado_em desc) as n\n  from pedido) x\nwhere n = 1;"
+      },
+      "options": [
+        "O pedido mais novo da loja inteira.",
+        "O pedido mais novo de cada cliente.",
+        "O pedido mais velho de cada cliente.",
+        "Os clientes que têm um pedido só."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `partition by` recomeça a numeração a cada cliente, e o `desc` põe o mais novo no número 1. O filtro fica fora porque a janela é calculada **depois** do `where`.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q16",
+      "code": "BDS-304",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Agrupar",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "A soma de nenhuma linha, em `select sum(quantidade)`, devolve `NULL`.",
+        "second": "O `sum` considera que a soma de nada é zero."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: um produto sem reservas devolve `NULL`, e o disponível também vira `NULL`. A II é falsa, e é por isso que se escreve `coalesce(sum(…), 0)`.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q17",
+      "code": "BDS-305",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "CTE",
+      "interleaving": false,
+      "question": "Marque o que uma CTE (`with`) oferece:",
+      "options": [
+        "Percorrer uma árvore, com `recursive`",
+        "Deixar a consulta sempre mais rápida",
+        "Guardar o resultado para amanhã",
+        "Dar nome a um passo da consulta"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "Ela vale só dentro daquela consulta e serve para **ler melhor**. Não acelera por si só. Com `recursive`, começa numa linha e busca os filhos até acabar.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q18",
+      "code": "BDS-306",
+      "category": "Interleaving",
+      "concept": "CTE",
+      "interleaving": true,
+      "question": "Em C#, `pedidos.Where(p => p.Total > 100)` não roda na hora: roda quando alguém percorre a lista. O que se parece com isso no banco?",
+      "options": [
+        "Uma `view`, que roda a cada leitura.",
+        "Uma tabela, que guarda as linhas.",
+        "Um índice, que guarda uma ordem.",
+        "Um `insert` feito de um `select`."
+      ],
+      "answerIndex": 0,
+      "explanation": "A **view** guarda a pergunta, não a resposta, como a execução adiada do LINQ. Nos dois casos, ler duas vezes faz o trabalho duas vezes, e o resultado pode mudar.",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-q19",
+      "code": "BDS-401",
+      "category": "Conceitual",
+      "concept": "Retrato ou referência",
+      "interleaving": false,
+      "question": "Em março o moedor custou 179. Hoje custa 189, e o pedido de março mostra 189. O que faltou no modelo?",
+      "options": [
+        "Buscar o preço no cadastro com `join`.",
+        "Impedir que o preço do produto mude.",
+        "Criar um produto novo a cada mudança.",
+        "Guardar no item o preço daquele dia."
+      ],
+      "answerIndex": 3,
+      "explanation": "O cadastro diz quanto custa **hoje**. O pedido precisa do **retrato**: quanto custou no dia. Guarde o `produto_id`, para achar o cadastro, e o `preco_unitario`, para a história.",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q20",
+      "code": "BDS-402",
+      "category": "Aplicacao",
+      "concept": "Várias lojas",
+      "interleaving": false,
+      "question": "A cliente 6 é da loja 2. As duas chaves estrangeiras são simples. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "-- pedido.loja_id    references loja (id)\n-- pedido.cliente_id references cliente (id)\n\ninsert into pedido (loja_id, cliente_id)\nvalues (1, 6);"
+      },
+      "options": [
+        "É recusado: a loja não combina.",
+        "Entra com a loja trocada para 2.",
+        "Entra: cada id existe na tabela.",
+        "É recusado: falta o status dele."
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada chave confere só o seu id. Para o banco exigir a combinação, a loja entra na chave: `foreign key (loja_id, cliente_id) references cliente (loja_id, id)`.",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q21",
+      "code": "BDS-403",
+      "category": "Aplicacao",
+      "concept": "Exclusão lógica",
+      "interleaving": false,
+      "question": "A Ana foi excluída, com `excluido_em` preenchido, e quer se cadastrar de novo. Com esta regra, o que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "create unique index cliente_email_ativo\n  on cliente (loja_id, email)\n  where excluido_em is null;"
+      },
+      "options": [
+        "É recusado: o e-mail continua ocupado.",
+        "O cadastro entra: a excluída não conta.",
+        "O cadastro antigo da Ana é apagado.",
+        "Entra, e um terceiro igual entraria."
+      ],
+      "answerIndex": 1,
+      "explanation": "O índice único **parcial** só olha as linhas ativas. Uma Ana ativa entra, e a segunda ativa é recusada. Um `unique` comum bloquearia o e-mail para sempre.",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q22",
+      "code": "BDS-404",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Livro de movimentos",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Num estoque feito de movimentos, um lançamento errado é corrigido com outro lançamento, no sentido contrário.",
+        "second": "O livro precisa mostrar por que o saldo chegou ao valor de hoje."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Mudar a linha antiga apagaria o motivo. Com o **lançamento contrário**, o erro e o conserto ficam escritos.",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q23",
+      "code": "BDS-405",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Vínculo polimórfico",
+      "interleaving": false,
+      "question": "A tabela de anexos usa `entidade_tipo` e `entidade_id`, para servir a pedido, cliente e produto. Marque os custos dessa escolha:",
+      "options": [
+        "Apagar o alvo pode deixar órfãos",
+        "É preciso uma tabela para cada alvo",
+        "O banco não confere se o alvo existe",
+        "Um alvo novo pede uma coluna nova"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Uma chave estrangeira aponta para **uma** tabela, então aqui não há como usá-la. A limpeza fica por sua conta. Os outros dois são custos das alternativas.",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q24",
+      "code": "BDS-406",
+      "category": "Interleaving",
+      "concept": "Retrato ou referência",
+      "interleaving": true,
+      "question": "No Docker, a etiqueta `latest` muda de imagem com o tempo, e o código `sha256:…` aponta sempre para a mesma. No modelo de dados, o preço gravado no item do pedido se parece com qual?",
+      "options": [
+        "Com a `latest`: segue o valor de hoje.",
+        "Com os dois: muda quando você publica.",
+        "Com o `sha256`: um valor que não muda.",
+        "Com nenhum: preço não é um endereço."
+      ],
+      "answerIndex": 2,
+      "explanation": "A etiqueta é uma **referência**: siga e veja o que está lá agora. O sha256 é um **retrato**. A mesma pergunta decide os dois: se o original mudar, isto deve mudar junto?",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-q25",
+      "code": "BDS-501",
+      "category": "Aplicacao",
+      "concept": "Conferir antes",
+      "interleaving": false,
+      "question": "São 6 produtos, e você queria mudar um. O que fazer agora?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "begin;\nBEGIN\nupdate produto set preco = 7.90;\nUPDATE 6"
+      },
+      "options": [
+        "Dar `rollback`: foram 6 linhas, não 1.",
+        "Dar `commit`: o comando não deu erro.",
+        "Rodar outro `update` nos demais.",
+        "Esperar: sem `commit`, nada mudou lá."
+      ],
+      "answerIndex": 0,
+      "explanation": "O número depois do comando é a primeira conferência. Você esperava `UPDATE 1`. O `begin` deixou **voltar atrás**, mas enquanto não decidir, as linhas ficam presas para os outros.",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-q26",
+      "code": "BDS-502",
+      "category": "Aplicacao",
+      "concept": "Upsert",
+      "interleaving": false,
+      "question": "A loja 1 já está no número 9, e a contagem dos pedidos dela deu 5. Que valor fica em `ultimo`?",
+      "visual": {
+        "type": "code",
+        "title": "psql",
+        "code": "insert into sequencia values (1, 'pedido', 2026, 5)\non conflict (loja_id, tipo, ano)\ndo update set ultimo =\n  greatest(sequencia.ultimo, excluded.ultimo);"
+      },
+      "options": [
+        "5, o valor que tentou entrar por fim.",
+        "14, a soma dos dois valores.",
+        "6, o valor que entrou mais um.",
+        "9, o maior entre os dois valores."
+      ],
+      "answerIndex": 3,
+      "explanation": "`sequencia.ultimo` é o que estava lá, e `excluded.ultimo`, o que você tentou pôr. O `greatest` fica com o maior. Voltar para 5 faria o sistema **repetir** os números de 6 a 9.",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-q27",
+      "code": "BDS-503",
+      "category": "Aplicacao",
+      "concept": "UPDATE com FROM",
+      "interleaving": false,
+      "question": "Os pedidos antigos receberam números com `update … from`. Por engano, a consulta trazia duas linhas para o pedido 7. O que o PostgreSQL faz?",
+      "options": [
+        "Usa uma delas, sem dizer qual foi.",
+        "Para, com erro de linha repetida.",
+        "Grava as duas, criando um pedido.",
+        "Usa sempre a última que foi lida."
+      ],
+      "answerIndex": 0,
+      "explanation": "Não há erro nem aviso. Garanta que a consulta do `from` tenha **uma linha por chave**. A janela com `row_number` sobre a própria tabela tem isso.",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-q28",
+      "code": "BDS-504",
+      "category": "Conceitual",
+      "concept": "RETURNING",
+      "interleaving": false,
+      "question": "O programa grava um cliente e precisa do id que o banco criou. Qual é a forma segura?",
+      "options": [
+        "`select max(id) from …`",
+        "`order by id desc limit 1`",
+        "`insert … returning id`",
+        "`select count(*) from …`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `returning` devolve a linha que **você** gravou. Nas outras formas, alguém pode gravar no meio, e você pega o id de outra pessoa.",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-q29",
+      "code": "BDS-505",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Repetível",
+      "interleaving": false,
+      "question": "Um script cria um armazém \"Principal\" para cada loja e pode parar no meio. Marque o que deixa rodá-lo de novo sem medo:",
+      "options": [
+        "`order by id` na consulta do `select`",
+        "`where not exists (…)` na consulta",
+        "`on conflict … do nothing`, com `unique`",
+        "`returning id` no fim do comando"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "Os dois primeiros pulam o que já existe. Rodar duas vezes dá o mesmo resultado que rodar uma: isso é **idempotência**. O `on conflict` precisa da chave única para agir.",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-q30",
+      "code": "BDS-506",
+      "category": "Interleaving",
+      "concept": "Repetível",
+      "interleaving": true,
+      "question": "No Kubernetes, `kubectl apply` cria o que falta e ajusta o que já existe. Rodar duas vezes não duplica nada. Qual comando SQL tem o mesmo jeito?",
+      "options": [
+        "`insert … select … from produto`",
+        "`delete … returning` seguido de `insert`",
+        "`update … from` sem um `where`",
+        "`insert … on conflict … do update`"
+      ],
+      "answerIndex": 3,
+      "explanation": "O **upsert** também diz o estado que você quer, e não o passo. Se a linha falta, ele cria. Se existe, ajusta. Apagar e criar de novo levaria junto o que aponta para ela.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "banco-m1-fc01",
+      "front": "Por que não guardar dinheiro em `float8`?",
+      "back": "Ele guarda em base 2 e fica com o vizinho mais próximo de 0,1. A soma erra centavos. Use `numeric(12,2)`.",
+      "tag": "Tipos",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc02",
+      "front": "O que quer dizer o 12 e o 2 em `numeric(12,2)`?",
+      "back": "12 é o total de dígitos, e 2, os que ficam depois da vírgula. O maior valor é 9.999.999.999,99.",
+      "tag": "Tipos",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc03",
+      "front": "O `timestamptz` guarda o fuso?",
+      "back": "Não. Ele converte o que chega para UTC e, ao mostrar, converte para o fuso da sessão. O que fica é o instante.",
+      "tag": "Instante e fuso",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc04",
+      "front": "Vencimento de um boleto: `date` ou `timestamptz`?",
+      "back": "`date`. É um dia do calendário, sem hora. Como instante, ele mudaria de dia quando muda o fuso.",
+      "tag": "Instante e fuso",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc05",
+      "front": "Quanto vale `NULL = NULL`?",
+      "back": "`NULL`, ou seja, \"não sei\". Para testar, use `is null`. Para comparar contando os vazios, `is distinct from`.",
+      "tag": "NULL",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc06",
+      "front": "Uma coluna `UNIQUE` aceita dois `NULL`?",
+      "back": "Aceita. Um \"não sei\" não é igual a outro \"não sei\". Se não pode faltar, acrescente `not null`.",
+      "tag": "Regras da tabela",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc07",
+      "front": "O que a **chave estrangeira** garante?",
+      "back": "Que o valor existe na outra tabela. E, por padrão, que ninguém apaga a linha para a qual ela aponta.",
+      "tag": "Regras da tabela",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc08",
+      "front": "O que o `uuid` dá e o que ele cobra, comparado com um número em sequência?",
+      "back": "Pode nascer fora do banco e não dá para adivinhar. Ocupa 16 bytes, em vez de 4, e se espalha no índice. Não substitui a conferência de permissão.",
+      "tag": "Identificador",
+      "week": 1
+    },
+    {
+      "id": "banco-m1-fc09",
+      "front": "Qual a diferença entre `join` e `left join`?",
+      "back": "O `join` só mantém quem tem par dos dois lados. O `left join` mantém todos da esquerda e preenche a direita com `NULL`.",
+      "tag": "JOIN",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc10",
+      "front": "Onde vai o filtro da tabela da direita num `left join`?",
+      "back": "No `on`. No `where`, ele derruba as linhas sem par, e o `left join` vira um `join`.",
+      "tag": "LEFT JOIN",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc11",
+      "front": "`count(*)` ou `count(p.id)` para contar pedidos num `left join`?",
+      "back": "`count(p.id)`. O `count(*)` conta a linha vazia de quem não tem pedido e devolve 1.",
+      "tag": "LEFT JOIN",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc12",
+      "front": "Por que preferir `not exists` a `not in`?",
+      "back": "Com um só `NULL` na lista, o `not in` não devolve nada, e sem erro. O `not exists` não tem esse problema.",
+      "tag": "Quem não tem par",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc13",
+      "front": "Em que ordem o banco processa `select`, `from`, `where`, `group by`, `having`, `order by`?",
+      "back": "`from`, `where`, `group by`, `having`, `select`, `order by`. Por isso o `where` não conhece um apelido do `select`.",
+      "tag": "Ordem da consulta",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc14",
+      "front": "Sem `order by`, em que ordem as linhas vêm?",
+      "back": "Em qualquer uma. Pode parecer estável por meses e mudar depois de um `update`.",
+      "tag": "Ordenar e paginar",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc15",
+      "front": "Por que ordenar por `criado_em, id`, e não só por `criado_em`?",
+      "back": "Para desempatar. Com empate, uma linha pode sair em duas páginas, e outra em nenhuma.",
+      "tag": "Ordenar e paginar",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc16",
+      "front": "Qual o problema de `limit 20 offset 100000`?",
+      "back": "O banco lê cem mil linhas e joga fora. Peça \"os próximos depois deste\": `(criado_em, id) > (…)`.",
+      "tag": "Ordenar e paginar",
+      "week": 2
+    },
+    {
+      "id": "banco-m1-fc17",
+      "front": "Por que juntar movimentos e reservas numa consulta só infla a soma?",
+      "back": "Cada movimento se repete para cada reserva. Some cada lista na sua CTE e depois junte os totais.",
+      "tag": "Soma multiplicada",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc18",
+      "front": "O `distinct` conserta uma soma repetida por um `join`?",
+      "back": "Não. Ele também apaga valores iguais que eram legítimos. Duas reservas de 3 viram uma.",
+      "tag": "Soma multiplicada",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc19",
+      "front": "Qual a diferença entre `where` e `having`?",
+      "back": "O `where` filtra linhas, antes de agrupar. O `having` filtra grupos prontos, como `having count(*) > 1`.",
+      "tag": "Agrupar",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc20",
+      "front": "Para que serve `count(*) filter (where …)`?",
+      "back": "Para contar só uma parte do grupo. Dá para ter o total e os cancelados na mesma linha.",
+      "tag": "Agrupar",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc21",
+      "front": "O que a função de janela tem que o `group by` não tem?",
+      "back": "Ela faz a conta e mantém todas as linhas. O `group by` troca o grupo por uma linha só.",
+      "tag": "Janela",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc22",
+      "front": "O que faz o `partition by` dentro do `over`?",
+      "back": "Recomeça a conta a cada grupo. Com ele, a numeração volta ao 1 em cada cliente.",
+      "tag": "Janela",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc23",
+      "front": "`row_number`, `rank` e `dense_rank` com os valores 10, 10, 20?",
+      "back": "`row_number`: 1, 2, 3. `rank`: 1, 1, 3. `dense_rank`: 1, 1, 2.",
+      "tag": "Janela",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc24",
+      "front": "Como agrupar vendas pelo mês brasileiro?",
+      "back": "Converta antes de cortar: `date_trunc('month', criado_em at time zone 'America/Sao_Paulo')`.",
+      "tag": "Agrupar",
+      "week": 3
+    },
+    {
+      "id": "banco-m1-fc25",
+      "front": "Um pedido tem vários produtos, e um produto está em vários pedidos. Como guardar?",
+      "back": "Com uma tabela no meio, `item_pedido`, de chave composta `(pedido_id, produto_id)`. Nela ficam a quantidade e o preço.",
+      "tag": "Muitos para muitos",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc26",
+      "front": "O que a chave composta `(pedido_id, produto_id)` impede?",
+      "back": "O mesmo produto duas vezes no mesmo pedido. Se isso for permitido no negócio, a chave precisa ser outra.",
+      "tag": "Muitos para muitos",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc27",
+      "front": "Que pergunta decide entre copiar o valor e guardar só o id?",
+      "back": "\"Se o cadastro mudar amanhã, este documento deve mudar junto?\" Se não, copie: é um retrato.",
+      "tag": "Retrato ou referência",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc28",
+      "front": "O que o livro de movimentos responde e o saldo guardado não?",
+      "back": "\"Por que está em 69?\" Cada entrada e saída fica escrita. O custo é somar tudo para saber o saldo.",
+      "tag": "Livro de movimentos",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc29",
+      "front": "Como guardar o saldo pronto sem perder o livro?",
+      "back": "Atualize os dois na mesma transação. O livro é a verdade, e o saldo é um atalho que dá para refazer.",
+      "tag": "Livro de movimentos",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc30",
+      "front": "O `on delete cascade` age na exclusão lógica?",
+      "back": "Não. Nada foi apagado, só marcado. Quem marca o pai precisa marcar os filhos.",
+      "tag": "Exclusão lógica",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc31",
+      "front": "Qual o custo de marcar `excluido_em` em vez de apagar?",
+      "back": "Toda consulta precisa filtrar, para sempre. Esqueceu uma vez, o excluído reaparece.",
+      "tag": "Exclusão lógica",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc32",
+      "front": "Como impedir no banco que um pedido da loja 1 use um cliente da loja 2?",
+      "back": "Com a loja dentro da chave estrangeira: `(loja_id, cliente_id)` aponta para `cliente (loja_id, id)`.",
+      "tag": "Várias lojas",
+      "week": 4
+    },
+    {
+      "id": "banco-m1-fc33",
+      "front": "Qual o roteiro para mudar dados importantes à mão?",
+      "back": "`select` com o mesmo `where`, `begin`, o comando, conferir o número de linhas, e só então `commit` ou `rollback`.",
+      "tag": "Conferir antes",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc34",
+      "front": "O que o `returning` faz?",
+      "back": "Devolve as linhas que o `insert`, `update` ou `delete` acabou de mexer, com o id e os valores criados pelo banco.",
+      "tag": "RETURNING",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc35",
+      "front": "No `on conflict do update`, o que é `excluded`?",
+      "back": "A linha que você tentou inserir. O nome da tabela, como `sequencia.ultimo`, é o valor que já estava lá.",
+      "tag": "Upsert",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc36",
+      "front": "De que o `on conflict (a, b)` precisa para funcionar?",
+      "back": "De uma chave única exatamente sobre `(a, b)`. Sem ela, o comando dá erro.",
+      "tag": "Upsert",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc37",
+      "front": "O que o `returning` devolve com `on conflict do nothing`, se a linha já existe?",
+      "back": "Nenhuma linha. Só volta o que foi gravado agora.",
+      "tag": "Upsert",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc38",
+      "front": "Como inserir o resultado de uma consulta?",
+      "back": "`insert into … select …`. Com `where not exists`, dá para repetir sem duplicar.",
+      "tag": "Gravar em lote",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc39",
+      "front": "Qual o risco de `lpad(numero::text, 4, '0')`?",
+      "back": "Ele também corta. O número 12345 vira `1234`, igual ao de outro pedido. Confira o tamanho.",
+      "tag": "Numeração",
+      "week": 5
+    },
+    {
+      "id": "banco-m1-fc40",
+      "front": "Uma coluna `identity` pode pular números?",
+      "back": "Pode. Um `insert` que falha ou cai no conflito já gastou o número. Para não ter buraco, use uma tabela contadora.",
+      "tag": "Numeração",
+      "week": 5
+    }
+  ]
+}

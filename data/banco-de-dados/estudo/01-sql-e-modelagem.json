@@ -1,0 +1,343 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: tabelas, tipos e regras",
+      "detail": "Escolha o tipo de cada coluna e faça o banco recusar o que não pode entrar"
+    },
+    {
+      "title": "Semana 2: SELECT e JOIN",
+      "detail": "Escreva um relatório em que ninguém some sem você perceber"
+    },
+    {
+      "title": "Semana 3: agregação, CTE e janelas",
+      "detail": "Some sem contar duas vezes e ache o mais recente de cada um"
+    },
+    {
+      "title": "Semana 4: modelar",
+      "detail": "Decida o que é retrato, o que é referência e o que nunca se apaga"
+    },
+    {
+      "title": "Semana 5: gravar",
+      "detail": "Mude muitas linhas de uma vez e consiga repetir sem estragar"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "table",
+      "title": "Tabelas, tipos e regras",
+      "text": "**A soma do caixa dá centavos a mais, e ninguém errou a conta. De onde eles vêm?** Para procurar: `numeric`, `timestamptz`, `not null`, `check` e chave estrangeira. O que o banco pode recusar sozinho?",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O centavo que sobra",
+          "text": "Em `float8`, 0,1 + 0,2 não dá 0,3. Em `numeric`, dá."
+        },
+        {
+          "title": "Uma venda, dois meses",
+          "text": "É 1º de abril em UTC e 31 de março em Brasília. O instante é o mesmo."
+        },
+        {
+          "title": "O banco diz não",
+          "text": "Valor negativo, pedido que não existe, código repetido: cada um cai numa regra."
+        }
+      ]
+    },
+    {
+      "icon": "link",
+      "title": "SELECT e JOIN",
+      "text": "**A Carla é cliente e não aparece no relatório. Não há erro nenhum. Onde ela sumiu?** Para procurar: `left join`, `on` e `where`, `not exists`, e a ordem em que a consulta acontece.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Quem some no JOIN",
+          "text": "A Carla não tem pedido. O `join` a deixa de fora, e o `left join` a mantém, com zero."
+        },
+        {
+          "title": "O filtro no lugar errado",
+          "text": "No `where`, o filtro derruba quem não tem par. No `on`, ele só escolhe os pedidos."
+        },
+        {
+          "title": "A ordem de verdade",
+          "text": "O `select` vem primeiro no texto e quase por último na execução."
+        }
+      ]
+    },
+    {
+      "icon": "sigma",
+      "title": "Agregação, CTE e janelas",
+      "text": "**O estoque tem 79 pacotes, e a consulta diz 158. Quem contou duas vezes?** Para procurar: `group by`, `with`, `over` e `partition by`. Descubra também como somar sem perder as linhas.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Cinco vezes dois",
+          "text": "5 movimentos e 2 reservas viram 10 linhas. A soma conta tudo repetido."
+        },
+        {
+          "title": "Some antes de juntar",
+          "text": "Cada lista vira um total. Só então os dois totais se encontram."
+        },
+        {
+          "title": "Resumir ou acompanhar",
+          "text": "O `group by` deixa uma linha. A janela mantém todas e mostra o saldo andando."
+        }
+      ]
+    },
+    {
+      "icon": "shapes",
+      "title": "Modelar",
+      "text": "**Em março o moedor custou 179. Hoje o pedido de março mostra 189. O que faltou guardar?** Para procurar: chave composta, retrato e referência, livro de movimentos e exclusão lógica.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Retrato ou referência",
+          "text": "O cadastro muda para 189. O item do pedido continua em 179, o preço daquele dia."
+        },
+        {
+          "title": "Livro ou saldo",
+          "text": "O saldo diz quanto há. O livro diz também como se chegou lá."
+        },
+        {
+          "title": "O e-mail de quem saiu",
+          "text": "A regra vale só para os ativos. Quem saiu não prende o e-mail."
+        }
+      ]
+    },
+    {
+      "icon": "pencil-ruler",
+      "title": "Gravar",
+      "text": "**Você esperava mudar uma linha, e o banco respondeu `UPDATE 6`. E agora?** Para procurar: `begin` e `rollback`, `returning`, `update … from` e `on conflict`. O que deixa um script rodar de novo sem estragar?",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Quantas linhas?",
+          "text": "Esperava 1 e vieram 6. Dentro de `begin`, ainda dá para voltar."
+        },
+        {
+          "title": "Já existe ou não",
+          "text": "Se a chave é nova, insere. Se já existe, atualiza. Um comando só."
+        },
+        {
+          "title": "Rodar duas vezes",
+          "text": "Com `not exists`, a segunda vez pula o que já foi feito."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "banco-m1-q01": [],
+    "banco-m1-q02": [],
+    "banco-m1-q03": [],
+    "banco-m1-q04": [],
+    "banco-m1-q05": [],
+    "banco-m1-q06": [],
+    "banco-m1-q07": [],
+    "banco-m1-q08": [],
+    "banco-m1-q09": [],
+    "banco-m1-q10": [],
+    "banco-m1-q11": [],
+    "banco-m1-q12": [],
+    "banco-m1-q13": [],
+    "banco-m1-q14": [],
+    "banco-m1-q15": [],
+    "banco-m1-q16": [],
+    "banco-m1-q17": [],
+    "banco-m1-q18": [],
+    "banco-m1-q19": [],
+    "banco-m1-q20": [],
+    "banco-m1-q21": [],
+    "banco-m1-q22": [],
+    "banco-m1-q23": [],
+    "banco-m1-q24": [],
+    "banco-m1-q25": [],
+    "banco-m1-q26": [],
+    "banco-m1-q27": [],
+    "banco-m1-q28": [],
+    "banco-m1-q29": [],
+    "banco-m1-q30": [],
+    "banco-m1-fc01": [],
+    "banco-m1-fc02": [],
+    "banco-m1-fc03": [],
+    "banco-m1-fc04": [],
+    "banco-m1-fc05": [],
+    "banco-m1-fc06": [],
+    "banco-m1-fc07": [],
+    "banco-m1-fc08": [],
+    "banco-m1-fc09": [],
+    "banco-m1-fc10": [],
+    "banco-m1-fc11": [],
+    "banco-m1-fc12": [],
+    "banco-m1-fc13": [],
+    "banco-m1-fc14": [],
+    "banco-m1-fc15": [],
+    "banco-m1-fc16": [],
+    "banco-m1-fc17": [],
+    "banco-m1-fc18": [],
+    "banco-m1-fc19": [],
+    "banco-m1-fc20": [],
+    "banco-m1-fc21": [],
+    "banco-m1-fc22": [],
+    "banco-m1-fc23": [],
+    "banco-m1-fc24": [],
+    "banco-m1-fc25": [],
+    "banco-m1-fc26": [],
+    "banco-m1-fc27": [],
+    "banco-m1-fc28": [],
+    "banco-m1-fc29": [],
+    "banco-m1-fc30": [],
+    "banco-m1-fc31": [],
+    "banco-m1-fc32": [],
+    "banco-m1-fc33": [],
+    "banco-m1-fc34": [],
+    "banco-m1-fc35": [],
+    "banco-m1-fc36": [],
+    "banco-m1-fc37": [],
+    "banco-m1-fc38": [],
+    "banco-m1-fc39": [],
+    "banco-m1-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "O modelo relacional",
+        "by": "UNIVESP, Banco de Dados",
+        "youtube": "fhe9sbu2H0E",
+        "length": "18:16",
+        "why": "Aula de base: tabela, registro, valores nulos, chaves e restrições. Compare as restrições dela com as que você escreveu.",
+        "week": 1
+      },
+      {
+        "title": "Os JOINs do SQL",
+        "by": "Cod3r Cursos",
+        "youtube": "165r4qUvp8Q",
+        "length": "14:35",
+        "why": "Passa por INNER, OUTER, FULL, SEMI e ANTI JOIN. Diga antes qual deles acha os clientes sem pedido.",
+        "week": 2
+      },
+      {
+        "title": "Funções de janela: rankings",
+        "by": "Hashtag Programação",
+        "youtube": "Uk6IQUyZ5V4",
+        "length": "13:10",
+        "why": "O que são as funções de janela, e a diferença entre RANK e DENSE_RANK. Tente prever a numeração num empate.",
+        "week": 3
+      },
+      {
+        "title": "CTE e recursividade",
+        "by": "Ronan Vico",
+        "youtube": "vaM-fLnOOfQ",
+        "length": "17:14",
+        "why": "Mostra a CTE passo a passo e gera uma tabela de datas. Ele usa SQL Server: o limite `MAXRECURSION` não existe no PostgreSQL.",
+        "week": 3
+      },
+      {
+        "title": "Entidades, atributos e chaves",
+        "by": "UNIVESP, Banco de Dados",
+        "youtube": "IpFn-KsWPW0",
+        "length": "18:48",
+        "why": "Parte I do modelo entidade-relacionamento: como passar de um cenário para o desenho. Desenhe a loja antes de ver o exemplo.",
+        "week": 4
+      },
+      {
+        "title": "UPDATE, DELETE e TRUNCATE",
+        "by": "Gustavo Guanabara, Curso em Vídeo",
+        "youtube": "wXViczeTr6Q",
+        "length": "27:01",
+        "why": "Mudar e apagar linhas, com calma. O curso é de MySQL, e nem tudo é igual: no PostgreSQL, o `update` não aceita `limit`.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Tipos de dados",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/datatype.html",
+        "open": "Abrir a página",
+        "why": "A tabela do começo já resolve. Leia as partes de números e de data e hora.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Restrições",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+        "open": "Abrir a página",
+        "why": "`check`, `not null`, `unique` e chaves, com um exemplo de cada. Veja o que acontece ao apagar o pai.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Tabelas e JOIN na consulta",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/queries-table-expressions.html",
+        "open": "Abrir a página",
+        "why": "Veja o exemplo do filtro no `on` e depois no `where`: é o caso da Carla.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Paginação sem OFFSET",
+        "by": "Markus Winand, Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/no-offset",
+        "open": "Ler o artigo",
+        "why": "Por que a página 5000 demora, e como pedir \"os próximos depois deste\". Em inglês.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Funções de janela",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/tutorial-window.html",
+        "open": "Abrir a página",
+        "why": "Tutorial curto, com a tabela de salários por setor. Refaça trocando setor por loja.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Consultas WITH",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/queries-with.html",
+        "open": "Abrir a página",
+        "why": "Leia a parte recursiva e a que mostra como evitar um círculo.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Contabilidade para programadores",
+        "by": "Martin Fowler",
+        "url": "https://martinfowler.com/eaaDev/AccountingNarrative.html",
+        "open": "Ler o artigo",
+        "why": "Por que guardar os lançamentos, e não só o saldo. Em inglês.",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Noções de normalização",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/office/troubleshoot/access/database-normalization-description",
+        "open": "Abrir a página",
+        "why": "Quando separar em tabelas, com um exemplo do começo ao fim. O exemplo é do Access, e a ideia vale para qualquer banco.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "INSERT",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/sql-insert.html",
+        "open": "Abrir a página",
+        "why": "Vá aos exemplos do fim: vários deles usam `on conflict` e `returning`.",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Dados de linhas modificadas",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/dml-returning.html",
+        "open": "Abrir a página",
+        "why": "Uma página curta sobre o `returning`.",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}

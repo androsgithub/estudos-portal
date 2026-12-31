@@ -1,0 +1,695 @@
+{
+  "title": "Assíncrono e concorrência",
+  "questions": [
+    {
+      "id": "csharp-m2-q01",
+      "code": "CSA-201",
+      "category": "Conceitual",
+      "concept": "await e thread",
+      "interleaving": false,
+      "question": "O que acontece com a thread enquanto um `await` espera a resposta da rede?",
+      "options": [
+        "Ela fica parada até a resposta chegar.",
+        "Ela fica livre e atende outro trabalho.",
+        "Ela é apagada, e outra nasce no lugar.",
+        "Ela repete a chamada até dar resposta."
+      ],
+      "answerIndex": 1,
+      "explanation": "Quem espera é a **rede**, e não a thread. O resto do método fica guardado, e uma thread qualquer continua de onde parou quando a resposta chega. Assim, poucas threads atendem muita gente.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q02",
+      "code": "CSA-202",
+      "category": "Aplicacao",
+      "concept": "Task.WhenAll",
+      "interleaving": false,
+      "question": "Quanto tempo leva, e o que muda com `Task.WhenAll`?",
+      "visual": {
+        "type": "code",
+        "title": "Cotacoes.cs",
+        "code": "// cada cotação leva 1 segundo\nvar a = await CotarAsync(\"Rápida\");\nvar b = await CotarAsync(\"Barata\");\nvar c = await CotarAsync(\"Verde\");"
+      },
+      "options": [
+        "3 segundos. Com `WhenAll`, cerca de 1.",
+        "1 segundo. Com `WhenAll`, leva o mesmo.",
+        "3 segundos. Com `WhenAll`, leva o mesmo.",
+        "1 segundo. Com `WhenAll`, cerca de 3."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `await` em cada linha só começa a próxima cotação quando a anterior termina. Para começar **juntas**, chame as três sem `await`, guarde as tarefas e espere todas com `await Task.WhenAll(...)`. O tempo passa a ser o da mais lenta.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q03",
+      "code": "CSA-203",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Tarefa sem await",
+      "interleaving": false,
+      "question": "O código chama `_ = EnviarEmailAsync();`, sem `await`. Marque o que pode dar errado:",
+      "options": [
+        "O erro do envio some, sem ninguém saber.",
+        "O compilador recusa e não gera o programa.",
+        "O programa fecha antes de o e-mail sair.",
+        "O e-mail sempre é mandado duas vezes."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Sem `await`, ninguém está esperando a tarefa. O erro fica guardado dentro dela, e o programa pode terminar no meio. Se o envio pode ficar para depois, use uma **fila** que grava o trabalho, o assunto da semana 4.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q04",
+      "code": "CSA-204",
+      "category": "Aplicacao",
+      "concept": "Bloquear a thread",
+      "interleaving": false,
+      "question": "Com muitos acessos, a API trava, e o processador está quase parado. Qual linha é a suspeita?",
+      "options": [
+        "`return await CotarAsync(cep);`",
+        "`var r = await CotarAsync(cep);`",
+        "`var r = CotarAsync(cep).Result;`",
+        "`var t = CotarAsync(cep); await t;`"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `.Result` **prende** a thread até a resposta chegar. Com muita gente, todas ficam presas esperando a rede, e não sobra nenhuma para atender. O processador fica folgado porque ninguém está fazendo conta.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q05",
+      "code": "CSA-205",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "O que async faz",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Escrever `async` no método faz ele rodar em outra thread.",
+        "second": "O método roda na thread de quem chamou até o primeiro `await` que precisa mesmo esperar."
+      },
+      "keepOptionOrder": true,
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `async` só permite usar `await` dentro do método. Por isso uma conta pesada, ou um `Thread.Sleep`, continua prendendo quem chamou. Para levar uma conta pesada para outra thread existe o `Task.Run`.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q06",
+      "code": "CSA-206",
+      "category": "Interleaving",
+      "concept": "Espera e tela",
+      "interleaving": true,
+      "question": "Cotar o frete leva 2 segundos, mesmo com as cotações juntas. O que a tela deve mostrar nesse tempo?",
+      "options": [
+        "A mesma tela de antes, até chegar a resposta.",
+        "Um frete zerado, que depois muda de valor.",
+        "Um aviso de erro, que some com a resposta.",
+        "Um sinal de busca, com o botão desligado."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `await` libera o servidor, mas a pessoa continua esperando. O **estado de carregando** diz que o clique funcionou, e o botão desligado evita o segundo pedido. São os estados do botão, vistos em IHC.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-q07",
+      "code": "CSA-207",
+      "category": "Conceitual",
+      "concept": "CancellationToken",
+      "interleaving": false,
+      "question": "Um `CancellationToken` é cancelado. Quem faz o trabalho parar?",
+      "options": [
+        "O próprio código, que olha para o token.",
+        "O sistema, que mata a thread na hora.",
+        "O coletor de lixo, que limpa a memória.",
+        "O servidor, que fecha todas as conexões."
+      ],
+      "answerIndex": 0,
+      "explanation": "O cancelamento é um **pedido**, e não uma ordem. Os métodos que recebem o token, como os do `HttpClient` e do EF Core, param sozinhos. Em um laço seu, chame `ct.ThrowIfCancellationRequested()`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q08",
+      "code": "CSA-208",
+      "category": "Aplicacao",
+      "concept": "Passar o token",
+      "interleaving": false,
+      "question": "A pessoa fecha a aba no meio. O que acontece com a consulta ao banco?",
+      "visual": {
+        "type": "code",
+        "title": "RelatorioServico.cs",
+        "code": "async Task<Relatorio> GerarAsync(CancellationToken ct)\n{\n    var pedidos = await _banco.ListarAsync();\n    return Montar(pedidos);\n}"
+      },
+      "options": [
+        "Para na hora, porque o método tem o token.",
+        "Dá erro, porque o token ficou sem uso.",
+        "Vai até o fim, porque não recebeu o token.",
+        "Começa de novo, porque a aba foi fechada."
+      ],
+      "answerIndex": 2,
+      "explanation": "Receber o token não basta: é preciso **passar adiante**, `ListarAsync(ct)`. Sem isso, o banco trabalha para ninguém. Um token esquecido no meio do caminho quebra a corrente toda.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q09",
+      "code": "CSA-209",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "HttpClient",
+      "interleaving": false,
+      "question": "Marque os problemas de criar um `HttpClient` novo em cada chamada:",
+      "options": [
+        "Cada chamada abre uma conexão nova.",
+        "As portas usadas demoram a voltar.",
+        "A resposta deixa de chegar em JSON.",
+        "O prazo da chamada deixa de valer."
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Depois de fechada, a conexão ainda segura a porta por um tempo. Com muitas chamadas, as **portas acabam**. O `IHttpClientFactory` reaproveita as conexões e também as renova, para o programa notar quando o endereço muda.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q10",
+      "code": "CSA-210",
+      "category": "Aplicacao",
+      "concept": "Corpo do erro",
+      "interleaving": false,
+      "question": "O log só mostra \"Response status code does not indicate success: 422\". Como descobrir o motivo da recusa?",
+      "visual": {
+        "type": "code",
+        "title": "TabelaDeFrete.cs",
+        "code": "var json = await http.GetStringAsync(url);\nreturn JsonSerializer.Deserialize<Tabela>(json);"
+      },
+      "options": [
+        "Aumentar o `Timeout`, para o corpo chegar.",
+        "Cercar o `GetStringAsync` com `try` e `catch`.",
+        "Repetir a chamada, até ela responder 200.",
+        "Usar o `GetAsync` e ler o corpo da resposta."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `GetStringAsync` lança o erro e **descarta o corpo**, que é onde a transportadora explica: \"limite de 10 consultas por hora\". Com `GetAsync`, você olha o status, lê o corpo e coloca a explicação no erro.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q11",
+      "code": "CSA-211",
+      "category": "Aplicacao",
+      "concept": "200 com erro dentro",
+      "interleaving": false,
+      "question": "A transportadora responde 200, com o corpo `{ \"mensagem\": \"Em manutenção\" }`. A loja grava frete zero. O que faltou?",
+      "options": [
+        "Trocar a chamada `GET` por uma `POST`.",
+        "Conferir o conteúdo, além do status.",
+        "Chamar o `EnsureSuccessStatusCode`.",
+        "Dar mais tempo para ela responder."
+      ],
+      "answerIndex": 1,
+      "explanation": "Para o HTTP, deu tudo certo, e o `EnsureSuccessStatusCode` não reclama. Só o **conteúdo** mostra o problema. Exija o campo do preço com `required`, reconheça a mensagem de recusa e mostre o texto que ela traz.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q12",
+      "code": "CSA-212",
+      "category": "Interleaving",
+      "concept": "Repetir com segurança",
+      "interleaving": true,
+      "question": "O `POST` que cria a etiqueta passou do prazo, sem resposta. É seguro repetir?",
+      "options": [
+        "Só se a API reconhecer um pedido repetido.",
+        "Sim, porque sem resposta nada foi criado.",
+        "Sim, porque a API ignora um `POST` igual.",
+        "Não, porque um `POST` só roda uma vez."
+      ],
+      "answerIndex": 0,
+      "explanation": "Prazo vencido quer dizer **\"não sei\"**, e não \"falhou\". A etiqueta pode existir. Mande uma chave única com o pedido, e a API devolve a mesma etiqueta na segunda vez. Isso se chama idempotência, e volta em Padrões de código.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-q13",
+      "code": "CSA-213",
+      "category": "Conceitual",
+      "concept": "using",
+      "interleaving": false,
+      "question": "O método abre um arquivo com `using`. Na linha seguinte, dá erro. O que o `using` faz?",
+      "options": [
+        "Abre de novo o arquivo, desde o início.",
+        "Fecha o arquivo, e o erro segue subindo.",
+        "Apaga o arquivo, que ficou pela metade.",
+        "Esconde o erro, e o método continua."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `using` vira um `try` com `finally`: o `Dispose` roda **de qualquer jeito**, com erro ou sem. Ele não trata o erro, só garante a limpeza. Sem isso, o arquivo fica preso, e a próxima leitura falha.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q14",
+      "code": "CSA-214",
+      "category": "Aplicacao",
+      "concept": "SemaphoreSlim",
+      "interleaving": false,
+      "question": "Faltou papel, e `ImprimirAsync` deu erro. O que acontece com a próxima etiqueta?",
+      "visual": {
+        "type": "code",
+        "title": "FilaDeEtiquetas.cs",
+        "code": "await _trava.WaitAsync();\nawait impressora.ImprimirAsync(etiqueta);\n_trava.Release();"
+      },
+      "options": [
+        "Imprime normal, porque o erro abriu a trava.",
+        "Dá erro logo, porque a trava foi apagada.",
+        "Espera sem fim, porque a trava não abriu.",
+        "Fura a fila, porque a trava só vale uma vez."
+      ],
+      "answerIndex": 2,
+      "explanation": "O erro pulou o `Release`, e ninguém devolveu a trava. Coloque o trecho em um `try` e o `Release` no `finally`. O `WaitAsync` fica **antes** do `try`: se a espera for cancelada, não há trava para devolver.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q15",
+      "code": "CSA-215",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Trava com await",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre um `SemaphoreSlim(1, 1)`:",
+      "options": [
+        "Aceita `await` no trecho protegido.",
+        "Vale para todos os servidores juntos.",
+        "Quem já entrou pode entrar de novo.",
+        "Quem já entrou trava se pedir de novo."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O `lock` não deixa usar `await` dentro, e o `SemaphoreSlim` deixa. Em troca, ele **não sabe quem entrou**: um método que segura a trava e chama outro que também pede fica esperando por si mesmo.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q16",
+      "code": "CSA-216",
+      "category": "Aplicacao",
+      "concept": "Condição de corrida",
+      "interleaving": false,
+      "question": "Oito tarefas em paralelo fazem `vendidos++` cem mil vezes cada uma. O total dá menos de 800 mil. Por quê?",
+      "options": [
+        "As tarefas param quando a primeira acaba.",
+        "O `int` não chega a um número tão grande.",
+        "O `++` só funciona fora de um método `async`.",
+        "Duas leem o mesmo número, e uma soma some."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `++` são três passos: ler, somar e gravar. Se duas tarefas leem 10, as duas gravam 11, e uma venda some. Para um contador, use `Interlocked.Increment`. Para um trecho maior, use uma **trava**.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q17",
+      "code": "CSA-217",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "AsyncLocal",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um `AsyncLocal` serve para lembrar qual é a loja atual enquanto um pedido é atendido.",
+        "second": "Cada sequência de chamadas `async` enxerga o seu próprio valor, mesmo com várias ao mesmo tempo."
+      },
+      "keepOptionOrder": true,
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "Com uma variável `static` comum, o pedido da loja Norte trocaria o valor no meio do pedido da loja Centro. O `AsyncLocal` separa os dois. Cuidado: o valor **desce** para quem você chama, e não sobe de volta.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q18",
+      "code": "CSA-218",
+      "category": "Interleaving",
+      "concept": "Trava e réplicas",
+      "interleaving": true,
+      "question": "Um `SemaphoreSlim` deixa passar uma baixa de estoque por vez. A API passa a rodar em 3 containers iguais. O que muda?",
+      "options": [
+        "A trava passa a deixar três por container.",
+        "Cada container tem a sua: até três juntas.",
+        "Os containers dividem a trava: uma por vez.",
+        "A trava vai para a rede: fica mais lenta."
+      ],
+      "answerIndex": 1,
+      "explanation": "A trava mora na **memória de um processo**. Cada container tem a sua, e nenhum sabe dos outros. Se a regra vale para todos, a trava precisa ficar em um lugar comum, como o banco de dados.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-q19",
+      "code": "CSA-219",
+      "category": "Conceitual",
+      "concept": "Escopo",
+      "interleaving": false,
+      "question": "Por que um `BackgroundService` que usa o banco cria um **escopo** novo a cada volta do laço?",
+      "options": [
+        "Para o laço continuar depois de um erro.",
+        "Para cada volta rodar em outro servidor.",
+        "Para a próxima volta começar mais cedo.",
+        "Para ter um contexto do banco novo e curto."
+      ],
+      "answerIndex": 3,
+      "explanation": "O serviço vive enquanto o programa vive, e o contexto do banco foi feito para durar **pouco**. O escopo cria um contexto, usa e joga fora. Pedir o contexto direto no construtor dá erro já na partida, no ambiente de desenvolvimento.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-q20",
+      "code": "CSA-220",
+      "category": "Aplicacao",
+      "concept": "Erro no laço",
+      "interleaving": false,
+      "question": "O banco cai por um segundo, e `EnviarPendentesAsync` dá erro. O que o .NET faz, por padrão?",
+      "visual": {
+        "type": "code",
+        "title": "Carteiro.cs",
+        "code": "while (!parar.IsCancellationRequested)\n{\n    await EnviarPendentesAsync(parar);\n    await Task.Delay(TimeSpan.FromSeconds(5), parar);\n}"
+      },
+      "options": [
+        "Espera os 5 segundos e tenta de novo.",
+        "Ignora o erro e volta ao início do laço.",
+        "Sai do laço e para o programa inteiro.",
+        "Cria outro laço e começa tudo do zero."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um erro que escapa do `ExecuteAsync` **encerra o host**, com a API junto. Coloque um `try` dentro do laço, registre o erro no log e siga para a próxima volta. Só o cancelamento deve sair do laço.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-q21",
+      "code": "CSA-221",
+      "category": "Aplicacao",
+      "concept": "Instante e atraso",
+      "interleaving": false,
+      "scenario": "O e-mail deve sair às 10h, e essa hora está gravada no banco. O job foi agendado com um **atraso** de duas horas. Ele acorda 160 milissegundos antes das 10h, vê que ainda não é hora e termina sem erro.",
+      "question": "O que sobra no fim?",
+      "options": [
+        "Falha no painel, e outra tentativa às 10h.",
+        "Falha no painel, e o e-mail sai mais cedo.",
+        "Sucesso no painel, e o e-mail sai repetido.",
+        "Sucesso no painel, e o e-mail nunca sai."
+      ],
+      "answerIndex": 3,
+      "explanation": "Para a fila, terminar sem erro é **sucesso**, então ela não tenta de novo. O atraso foi calculado depois de gravar, e encolheu um pouco. Um trabalho que desiste precisa dizer isso: falhar, ou se agendar outra vez.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-q22",
+      "code": "CSA-222",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Corrigir o agendamento",
+      "interleaving": false,
+      "question": "Marque o que resolve o caso do job que acorda um pouco antes da hora:",
+      "options": [
+        "Agendar pelo instante gravado, sem atraso.",
+        "Dar uma folga de segundos ao conferir.",
+        "Dar ao job um número maior de tentativas.",
+        "Tirar do painel os jobs que terminaram."
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Com o **instante**, a fila e o banco falam da mesma hora. A folga cobre a diferença entre relógios. Mais tentativas não ajudam: para a fila, o job terminou bem, e não há o que repetir.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-q23",
+      "code": "CSA-223",
+      "category": "Aplicacao",
+      "concept": "Cron em UTC",
+      "interleaving": false,
+      "question": "O cron `0 4 * * *` roda em **UTC**. A transportadora para da 0h30 às 2h, no horário de Brasília. Quando o job roda?",
+      "options": [
+        "Às 4h de Brasília, depois da parada.",
+        "À 1h de Brasília, no meio da parada.",
+        "Às 7h de Brasília, com tudo no ar.",
+        "À 0h de Brasília, antes da parada."
+      ],
+      "answerIndex": 1,
+      "explanation": "UTC está três horas à frente: 4h em UTC é 1h em Brasília. Muitas filas de jobs usam UTC por padrão. Converta antes de escolher a hora, ou informe o fuso ao criar o agendamento.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-q24",
+      "code": "CSA-224",
+      "category": "Interleaving",
+      "concept": "Parar com calma",
+      "interleaving": true,
+      "question": "O `docker stop` manda um aviso e espera 10 segundos antes de matar o processo. O que o .NET faz com esse aviso?",
+      "options": [
+        "Cancela o token do laço, que pode terminar.",
+        "Ignora o aviso, e só sai quando é morto.",
+        "Guarda a memória, para voltar de onde parou.",
+        "Reinicia o laço, para refazer o trabalho."
+      ],
+      "answerIndex": 0,
+      "explanation": "O aviso é o sinal SIGTERM. O host cancela o token que o `ExecuteAsync` recebeu, e o laço tem alguns segundos para **fechar com calma**. Se você não passa o token para o `Task.Delay`, o tempo acaba, e o trabalho é cortado.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "csharp-m2-fc01",
+      "front": "O que o `await` libera enquanto a rede não responde?",
+      "back": "A thread. Ela vai atender outro trabalho, e o método continua depois, quando a resposta chega.",
+      "tag": "async",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc02",
+      "front": "O método `async` já começa em outra thread?",
+      "back": "Não. Ele roda na thread de quem chamou até o primeiro `await` que precisa esperar de verdade.",
+      "tag": "async",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc03",
+      "front": "Como fazer três chamadas independentes ao mesmo tempo?",
+      "back": "Chame as três sem `await`, guarde as tarefas e use `await Task.WhenAll(a, b, c)`.",
+      "tag": "Task",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc04",
+      "front": "Duas tarefas do `WhenAll` falham. O que o `await` lança?",
+      "back": "Só o primeiro erro. Os outros ficam em `Exception.InnerExceptions` da tarefa que o `WhenAll` devolveu.",
+      "tag": "Task",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc05",
+      "front": "Dá para usar `WhenAll` com várias consultas no mesmo `DbContext`?",
+      "back": "Não. Um `DbContext` faz uma consulta por vez. Faça em sequência, ou use um contexto para cada uma.",
+      "tag": "Task",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc06",
+      "front": "Por que evitar `.Result` e `.Wait()`?",
+      "back": "Eles prendem a thread. Com muito acesso faltam threads, e em programas com tela pode travar de vez.",
+      "tag": "Armadilhas",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc07",
+      "front": "Qual o problema de `async void`?",
+      "back": "Quem chama não consegue esperar nem pegar o erro, que pode derrubar o programa. Use `async Task`. A exceção é evento de tela.",
+      "tag": "Armadilhas",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc08",
+      "front": "`Thread.Sleep` ou `Task.Delay` dentro de um método `async`?",
+      "back": "`Task.Delay`, com `await`: ele devolve a thread. O `Thread.Sleep` prende a thread o tempo todo.",
+      "tag": "Armadilhas",
+      "week": 1
+    },
+    {
+      "id": "csharp-m2-fc09",
+      "front": "Cancelar o token interrompe um laço seu sozinho?",
+      "back": "Não. O laço precisa olhar: `ct.ThrowIfCancellationRequested()`, ou passar o token para quem ele chama.",
+      "tag": "Cancelamento",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc10",
+      "front": "Como dar um prazo de 5 segundos sem perder o cancelamento da pessoa?",
+      "back": "Crie uma fonte ligada com `CancellationTokenSource.CreateLinkedTokenSource(ct)` e chame `CancelAfter`.",
+      "tag": "Cancelamento",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc11",
+      "front": "Chegou uma `OperationCanceledException`. Foi o prazo ou a pessoa que desistiu?",
+      "back": "Olhe o token original. Se ele não foi cancelado, foi o prazo: `when (!ct.IsCancellationRequested)`.",
+      "tag": "Cancelamento",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc12",
+      "front": "Quando **não** passar o token da pessoa adiante?",
+      "back": "Depois do ponto sem volta. A etiqueta já existe na transportadora: grave o resultado, mesmo que a aba tenha fechado.",
+      "tag": "Cancelamento",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc13",
+      "front": "Qual é o prazo padrão do `HttpClient`?",
+      "back": "100 segundos. É muito para uma tela. Defina o `Timeout` de acordo com quem está esperando.",
+      "tag": "HttpClient",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc14",
+      "front": "O que o `IHttpClientFactory` resolve?",
+      "back": "Reaproveita conexões, para não faltar porta, e renova de tempos em tempos, para notar mudança de endereço.",
+      "tag": "HttpClient",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc15",
+      "front": "O que perguntar de uma resposta de outro sistema, além do status?",
+      "back": "Se o corpo tem o que você precisa. Há API que responde 200 com uma mensagem de erro dentro.",
+      "tag": "HTTP",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc16",
+      "front": "A API respondeu 429. O que fazer?",
+      "back": "Você passou do limite. Espere o tempo do cabeçalho `Retry-After`, ou use outro serviço. Repetir na hora só piora.",
+      "tag": "HTTP",
+      "week": 2
+    },
+    {
+      "id": "csharp-m2-fc17",
+      "front": "Para que serve o `using`?",
+      "back": "Garante que o `Dispose` rode no fim do bloco, mesmo com erro. Serve para arquivo, conexão e tudo que precisa ser fechado.",
+      "tag": "Recursos",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc18",
+      "front": "Em que ordem dois `using` seguidos são fechados?",
+      "back": "Na ordem contrária da abertura: o último a abrir é o primeiro a fechar.",
+      "tag": "Recursos",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc19",
+      "front": "O que é uma condição de corrida?",
+      "back": "Quando o resultado depende de quem chega primeiro. Exemplo: duas tarefas leem o mesmo saldo, e uma das contas se perde.",
+      "tag": "Corrida",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc20",
+      "front": "Por que não dá para usar `lock` com `await` dentro?",
+      "back": "O compilador recusa. Depois do `await`, outra thread pode continuar, e o `lock` pertence à thread que entrou. Use `SemaphoreSlim`.",
+      "tag": "Trava",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc21",
+      "front": "Onde ficam `WaitAsync` e `Release`?",
+      "back": "`WaitAsync` antes do `try`, e `Release` no `finally`. Assim só devolve a trava quem conseguiu pegar.",
+      "tag": "Trava",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc22",
+      "front": "O que quer dizer que o `SemaphoreSlim` não é reentrante?",
+      "back": "Se quem está com a trava pedir a mesma trava de novo, fica esperando por si mesmo e não sai mais.",
+      "tag": "Trava",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc23",
+      "front": "Uma biblioteca antiga só aguenta uma chamada por vez. Como proteger?",
+      "back": "Um objeto único no programa, com um `SemaphoreSlim(1, 1)`, e todas as chamadas passando por ele.",
+      "tag": "Trava",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc24",
+      "front": "Um método muda um `AsyncLocal` e termina. Quem chamou vê a mudança?",
+      "back": "Se o método é `async`, não. O valor desce para as chamadas de dentro, e não volta para quem chamou.",
+      "tag": "AsyncLocal",
+      "week": 3
+    },
+    {
+      "id": "csharp-m2-fc25",
+      "front": "O que é um `BackgroundService`?",
+      "back": "Uma classe que roda junto com o programa, do início ao fim. O laço fica no método `ExecuteAsync`.",
+      "tag": "Segundo plano",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc26",
+      "front": "Como usar um serviço com escopo, como o `DbContext`, em um `BackgroundService`?",
+      "back": "Receba `IServiceScopeFactory` e abra um escopo a cada volta, com `await using`.",
+      "tag": "Segundo plano",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc27",
+      "front": "Um erro escapa do `ExecuteAsync`. O que acontece por padrão?",
+      "back": "O host para o programa inteiro, com a API junto. Trate o erro dentro do laço.",
+      "tag": "Segundo plano",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc28",
+      "front": "O que uma fila como o Hangfire dá, que um laço na memória não dá?",
+      "back": "O trabalho fica gravado. Se o programa cair, ele continua lá, com novas tentativas e um painel para olhar.",
+      "tag": "Fila de jobs",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc29",
+      "front": "A fila tenta de novo quando dá erro. O que o job precisa garantir?",
+      "back": "Que rodar duas vezes não cause estrago. Exemplo: conferir se o e-mail já saiu antes de enviar.",
+      "tag": "Fila de jobs",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc30",
+      "front": "Quando um job \"dá certo\" sem fazer nada?",
+      "back": "Quando ele desiste com `return`. Para a fila, terminar sem erro é sucesso. Registre no log ou lance um erro.",
+      "tag": "Fila de jobs",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc31",
+      "front": "Agendar por atraso ou por instante?",
+      "back": "Por instante, quando a hora está gravada em algum lugar. O atraso é calculado depois e pode acordar antes da hora.",
+      "tag": "Horário",
+      "week": 4
+    },
+    {
+      "id": "csharp-m2-fc32",
+      "front": "Um cron de 4h em UTC roda a que horas em Brasília?",
+      "back": "À 1h. São três horas a menos. Confira se não cai na manutenção de outro sistema.",
+      "tag": "Horário",
+      "week": 4
+    }
+  ]
+}

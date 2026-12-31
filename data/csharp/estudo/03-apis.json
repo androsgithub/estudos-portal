@@ -1,0 +1,340 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: início do programa, configuração e injeção de dependência",
+      "detail": "Faça o programa se recusar a subir quando falta algo"
+    },
+    {
+      "title": "Semana 2: endpoints",
+      "detail": "Receba e responda com o dado certo e o status certo"
+    },
+    {
+      "title": "Semana 3: middleware, filtros e erros",
+      "detail": "Monte a fila por onde toda requisição passa"
+    },
+    {
+      "title": "Semana 4: quem é você e o que pode",
+      "detail": "Impeça uma loja de ver ou mexer no que é da outra"
+    },
+    {
+      "title": "Semana 5: testes e saúde",
+      "detail": "Escreva o teste que quebra antes da produção"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "plug",
+      "title": "O programa antes do primeiro pedido",
+      "text": "**A publicação deu certo, e o primeiro pedido falhou às 3h da manhã: faltava um endereço na configuração.** Para procurar: `AddScoped`, `AddSingleton`, `ValidateOnStart` e variável de ambiente. Diga como o erro apareceria ao publicar.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Falhar no início",
+          "text": "Sem conferir, o erro espera o primeiro pedido. Conferindo, o programa nem sobe, e você vê na hora."
+        },
+        {
+          "title": "Três vidas",
+          "text": "Transient: um novo a cada uso. Scoped: um por requisição. Singleton: um só para todos."
+        },
+        {
+          "title": "Preso no singleton",
+          "text": "O singleton segura o contexto da primeira loja. A segunda loja recebe o dado da primeira."
+        }
+      ]
+    },
+    {
+      "icon": "braces",
+      "title": "Receber e responder",
+      "text": "**A pessoa mudou só o nome do cliente, e o telefone dele sumiu. Nenhum erro apareceu.** Para procurar: DTO, `PUT`, código de status e `MapGroup`. Diga em qual das três classes faltava o campo.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O campo que sumiu",
+          "text": "A leitura esqueceu o telefone. A tela devolveu vazio, e o PUT gravou o vazio."
+        },
+        {
+          "title": "O status conta o que houve",
+          "text": "Os de 200 dizem que deu certo. Os de 400, que quem chamou precisa mudar algo. Os de 500, que o defeito é seu."
+        },
+        {
+          "title": "Cada assunto traz as suas rotas",
+          "text": "O início do programa só chama. Quem sabe das rotas de pedidos é a pasta de pedidos."
+        }
+      ]
+    },
+    {
+      "icon": "funnel",
+      "title": "A fila de toda requisição",
+      "text": "**O programa compila, sobe e recusa todo mundo com 403. A única mudança foi trocar duas linhas de lugar.** Para procurar: `UseAuthentication`, filtro de endpoint, `IExceptionHandler` e 429. Diga por que a ordem importa.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Entrar e voltar",
+          "text": "A requisição passa por cada etapa na ida. A resposta volta por elas, na ordem contrária."
+        },
+        {
+          "title": "Trocar duas linhas",
+          "text": "Quem lê a loja antes do login encontra um usuário vazio. Depois do login, encontra a loja."
+        },
+        {
+          "title": "O erro de fora e o de dentro",
+          "text": "O cliente recebe uma frase curta e um número. O log guarda o detalhe, com o mesmo número."
+        }
+      ]
+    },
+    {
+      "icon": "key-round",
+      "title": "Quem é você e o que pode",
+      "text": "**Uma pessoa foi desligada às 10h. Às 15h, ela ainda aprovava pedidos.** Para procurar: JWT, claim, 401 e 403, cookie `HttpOnly` e CSRF. Diga por que o login dela continuava valendo.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "401 ou 403",
+          "text": "No 401, a API não sabe quem é você. No 403, ela sabe, e você não pode."
+        },
+        {
+          "title": "A loja vem do token",
+          "text": "O corpo é escrito por quem chama, que pode mentir. O token foi assinado pelo servidor."
+        },
+        {
+          "title": "O crachá cancelado",
+          "text": "O token diz versão 3. O banco já está na 4. A API compara e recusa."
+        }
+      ]
+    },
+    {
+      "icon": "test-tube",
+      "title": "Verde no teste, quebrado no ar",
+      "text": "**Todos os testes passaram. Em produção, todo aviso da transportadora volta com 403.** Para procurar: `WebApplicationFactory`, dublê e rotas de saúde. Diga por onde o teste deveria ter entrado.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Pela porta ou pela janela",
+          "text": "Chamar o método pula a fila. Chamar o endereço passa por tudo, como em produção."
+        },
+        {
+          "title": "Um dublê no lugar da transportadora",
+          "text": "A de verdade demora e às vezes cai. O dublê responde na hora o que o teste pediu."
+        },
+        {
+          "title": "Vivo não é pronto",
+          "text": "Sem o banco, a API está viva, mas não está pronta. Reiniciar não ajuda."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "csharp-m3-q01": [],
+    "csharp-m3-q02": [],
+    "csharp-m3-q03": [],
+    "csharp-m3-q04": [],
+    "csharp-m3-q05": [],
+    "csharp-m3-q06": [],
+    "csharp-m3-q07": [],
+    "csharp-m3-q08": [],
+    "csharp-m3-q09": [],
+    "csharp-m3-q10": [],
+    "csharp-m3-q11": [],
+    "csharp-m3-q12": [],
+    "csharp-m3-q13": [],
+    "csharp-m3-q14": [],
+    "csharp-m3-q15": [],
+    "csharp-m3-q16": [],
+    "csharp-m3-q17": [],
+    "csharp-m3-q18": [],
+    "csharp-m3-q19": [],
+    "csharp-m3-q20": [],
+    "csharp-m3-q21": [],
+    "csharp-m3-q22": [],
+    "csharp-m3-q23": [],
+    "csharp-m3-q24": [],
+    "csharp-m3-q25": [],
+    "csharp-m3-q26": [],
+    "csharp-m3-q27": [],
+    "csharp-m3-q28": [],
+    "csharp-m3-q29": [],
+    "csharp-m3-q30": [],
+    "csharp-m3-q31": [],
+    "csharp-m3-fc01": [],
+    "csharp-m3-fc02": [],
+    "csharp-m3-fc03": [],
+    "csharp-m3-fc04": [],
+    "csharp-m3-fc05": [],
+    "csharp-m3-fc06": [],
+    "csharp-m3-fc07": [],
+    "csharp-m3-fc08": [],
+    "csharp-m3-fc09": [],
+    "csharp-m3-fc10": [],
+    "csharp-m3-fc11": [],
+    "csharp-m3-fc12": [],
+    "csharp-m3-fc13": [],
+    "csharp-m3-fc14": [],
+    "csharp-m3-fc15": [],
+    "csharp-m3-fc16": [],
+    "csharp-m3-fc17": [],
+    "csharp-m3-fc18": [],
+    "csharp-m3-fc19": [],
+    "csharp-m3-fc20": [],
+    "csharp-m3-fc21": [],
+    "csharp-m3-fc22": [],
+    "csharp-m3-fc23": [],
+    "csharp-m3-fc24": [],
+    "csharp-m3-fc25": [],
+    "csharp-m3-fc26": [],
+    "csharp-m3-fc27": [],
+    "csharp-m3-fc28": [],
+    "csharp-m3-fc29": [],
+    "csharp-m3-fc30": [],
+    "csharp-m3-fc31": [],
+    "csharp-m3-fc32": [],
+    "csharp-m3-fc33": [],
+    "csharp-m3-fc34": [],
+    "csharp-m3-fc35": [],
+    "csharp-m3-fc36": [],
+    "csharp-m3-fc37": [],
+    "csharp-m3-fc38": [],
+    "csharp-m3-fc39": [],
+    "csharp-m3-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "Como funciona a injeção de dependência no .NET",
+        "by": "balta",
+        "youtube": "9n0jOl7L9oM",
+        "length": "7:41",
+        "why": "Curto, em português. É de 2022, e a ideia não mudou.",
+        "week": 1
+      },
+      {
+        "title": "Uma API com ASP.NET, EF Core e SQLite",
+        "by": "balta",
+        "youtube": "QzCSN9wN4JA",
+        "length": "42:44",
+        "why": "Em 30:58 ele chega às ViewModels, que fazem o papel do DTO. É de 2021 e usa o .NET 5.",
+        "week": 2,
+        "at": "30:58"
+      },
+      {
+        "title": "Tratador global de exceções",
+        "by": "Programador Tocantinense",
+        "youtube": "aIsmGo-9dQw",
+        "length": "20:00",
+        "why": "Usa o .NET 10. Em 14:30 ele discute onde registrar na fila, e por que a ordem importa.",
+        "week": 3,
+        "at": "14:30"
+      },
+      {
+        "title": "Autenticação e autorização com JWT",
+        "by": "balta",
+        "youtube": "vAUXU0YIWlU",
+        "length": "31:23",
+        "why": "Em 7:50 ele explica o login por token. É de 2021 e usa o .NET 5 e 6: confira os nomes na documentação.",
+        "week": 4,
+        "at": "7:50"
+      },
+      {
+        "title": "Testes de integração com .NET Core e xUnit",
+        "by": "Coders In Rio",
+        "youtube": "EOxNkuIB78E",
+        "length": "1:01:42",
+        "why": "Uma palestra de 2020. A parte prática começa em 27:54.",
+        "week": 5,
+        "at": "27:54"
+      }
+    ],
+    "books": [
+      {
+        "title": "Injeção de dependência no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0",
+        "why": "Leia a parte de tempos de vida do serviço e compare com a tabela que você fez de cabeça.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Configuração no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0",
+        "why": "Procure a ordem das fontes: qual vence quando duas têm a mesma chave.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Tutorial: criar uma API mínima",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0",
+        "why": "Do projeto vazio ao CRUD. Faça até a parte que usa DTO para evitar excesso de campos.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Boas práticas de design de API Web",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design",
+        "why": "Nomes de rota, verbos e códigos de status, sem depender de linguagem.",
+        "open": "Ler o artigo",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Middleware do ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0",
+        "why": "Veja o desenho da fila e a ordem recomendada.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Tratar erros no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0",
+        "why": "O `UseExceptionHandler`, o `IExceptionHandler` e o formato ProblemDetails.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Configurar a autenticação JWT",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0",
+        "why": "O que a API precisa conferir em um token e a diferença entre 401 e 403.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Evitar ataques CSRF",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0",
+        "why": "Leia o começo: como o golpe funciona e por que ele depende do cookie.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testes de integração no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
+        "why": "O `WebApplicationFactory` e como trocar um serviço por um dublê.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Testes",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap8.html",
+        "why": "Livro aberto. Leia sobre testes de unidade, dublês (mocks) e testes de integração.",
+        "open": "Ler o capítulo",
+        "week": 5,
+        "kind": "livro"
+      }
+    ]
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "title": "SOLID e design",
+  "questions": [
+    {
+      "id": "padroes-m1-q01",
+      "code": "PCS-101",
+      "category": "Aplicacao",
+      "concept": "Coesão",
+      "interleaving": false,
+      "question": "Cancelar pela tela libera a reserva do estoque. Cancelar pela rotina da noite, não. Qual é a causa mais provável?",
+      "options": [
+        "A regra está escrita em dois lugares.",
+        "O banco de dados perdeu uma gravação.",
+        "A rotina da noite roda devagar demais.",
+        "O botão da tela é mais novo que ela."
+      ],
+      "answerIndex": 0,
+      "explanation": "Quando cada caminho tem a sua cópia da regra, uma muda e a outra fica para trás. O conserto é um lugar só para cancelar, que os dois caminhos chamam.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q02",
+      "code": "PCS-102",
+      "category": "Aplicacao",
+      "concept": "Duplicação",
+      "interleaving": false,
+      "question": "As duas contas usam o mesmo número. Vale a pena juntar numa função só?",
+      "visual": {
+        "type": "code",
+        "title": "Precos.cs",
+        "code": "decimal DescontoClienteNovo(decimal valor) => valor * 0.10m;\n\ndecimal MultaPorAtraso(decimal valor) => valor * 0.10m;"
+      },
+      "options": [
+        "Sim, porque o número é igual nas duas.",
+        "Sim, porque menos código é sempre melhor.",
+        "Não, elas mudam por motivos diferentes.",
+        "Não, função com número fixo é proibida."
+      ],
+      "answerIndex": 2,
+      "explanation": "Pergunte: se uma mudar, a outra **tem** que mudar? O desconto é decisão de vendas, e a multa, do financeiro. São duas regras que hoje se parecem.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q03",
+      "code": "PCS-103",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Abstração errada",
+      "interleaving": false,
+      "question": "Marque os sinais de uma função que juntou coisas demais:",
+      "options": [
+        "Cada caso novo pede mais um parâmetro `bool`",
+        "A função é chamada por dois lugares diferentes",
+        "Quem chama passa `null` no que não usa",
+        "O nome dela descreve um assunto só"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Cada `bool` é um \"é quase igual, só que\". O `null` mostra que aquele parâmetro é de outro caso. Ser usada em dois lugares e ter um assunto só são sinais bons.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q04",
+      "code": "PCS-104",
+      "category": "Aplicacao",
+      "concept": "Encapsulamento",
+      "interleaving": false,
+      "question": "O que acontece com a última linha, escrita fora da classe?",
+      "visual": {
+        "type": "code",
+        "title": "Pedido.cs",
+        "code": "public class Pedido\n{\n    public Status Status { get; private set; }\n    public bool Cancelar(string motivo) { /* a regra */ }\n}\n\n// em outro arquivo:\npedido.Status = Status.Cancelado;"
+      },
+      "options": [
+        "O status muda, mas o motivo fica nulo.",
+        "O programa lança um erro ao rodar.",
+        "A linha roda e é ignorada em silêncio.",
+        "Não compila, por causa do `private set`."
+      ],
+      "answerIndex": 3,
+      "explanation": "Com `private set`, só a própria classe escreve em `Status`. O compilador recusa a linha, e ninguém consegue pular o resto da regra, como liberar a reserva.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q05",
+      "code": "PCS-105",
+      "category": "Aplicacao",
+      "concept": "Acoplamento",
+      "interleaving": false,
+      "question": "Quem usa o `Pedido` lê o status, lê a reserva, decide e grava os dois. O que melhora com um `pedido.Cancelar(motivo)`?",
+      "options": [
+        "O programa usa menos memória ao cancelar.",
+        "A regra muda num lugar, e quem chama não.",
+        "O banco grava os dois campos mais rápido.",
+        "O pedido passa a aceitar qualquer status."
+      ],
+      "answerIndex": 1,
+      "explanation": "É o \"peça, não pergunte\". Quem chama só conhece o nome da ação. Se a regra ganhar um passo, só o `Pedido` muda.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q06",
+      "code": "PCS-106",
+      "category": "Interleaving",
+      "concept": "Acoplamento",
+      "interleaving": true,
+      "question": "O endereço do banco está escrito em 12 arquivos do programa. No Docker Compose, um serviço chama o outro pelo nome, como `banco`. Que problema o nome evita?",
+      "options": [
+        "A senha do banco exposta no código.",
+        "A demora para construir a imagem.",
+        "A falta de testes antes de publicar.",
+        "Um detalhe que muda, repetido em tudo."
+      ],
+      "answerIndex": 3,
+      "explanation": "O IP de um container muda. Com o nome, só um lugar sabe o endereço. No código é igual: depender de pouca coisa, e do que muda pouco.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-q07",
+      "code": "PCS-201",
+      "category": "Conceitual",
+      "concept": "Responsabilidade única",
+      "interleaving": false,
+      "question": "Que pergunta mais ajuda a achar os **motivos para mudar** de uma classe?",
+      "options": [
+        "Quem pediria essa mudança?",
+        "Quantas linhas ela já tem?",
+        "Quantos métodos ela mostra?",
+        "Quem escreveu esta classe?"
+      ],
+      "answerIndex": 0,
+      "explanation": "Se vendas e financeiro pedem mudanças na mesma classe, ela tem dois motivos. Tamanho é só uma pista: uma classe grande pode ter um assunto só.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q08",
+      "code": "PCS-202",
+      "category": "Aplicacao",
+      "concept": "Aberto e fechado",
+      "interleaving": false,
+      "question": "Criaram `Entrega.Expressa`, e ninguém mexeu neste método. O que ele faz com ela?",
+      "visual": {
+        "type": "code",
+        "title": "Frete.cs",
+        "code": "decimal Preco(Entrega e) => e switch\n{\n    Entrega.Retirada => 0m,\n    Entrega.Economica => 12m,\n    _ => 0m,\n};"
+      },
+      "options": [
+        "O compilador avisa que falta um caso.",
+        "Lança um erro claro quando roda.",
+        "Cobra zero, e ninguém fica sabendo.",
+        "Usa o preço da entrega econômica."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `_` pega tudo o que não foi citado. Sem ele, o compilador avisaria do caso esquecido. Se precisar do caso geral, faça-o lançar um erro.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q09",
+      "code": "PCS-203",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Aberto e fechado",
+      "interleaving": false,
+      "question": "As formas de entrega só diferem na taxa, no valor por quilo e no prazo. Marque o que é verdade:",
+      "options": [
+        "Cada entrega precisa ter a sua classe",
+        "Uma tabela de dados já resolve o caso",
+        "O `switch` só some usando herança",
+        "A entrega nova vira uma linha a mais"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "Quando a **conta** é a mesma e só os números mudam, dado basta. Vire classe quando uma entrega tiver uma conta diferente.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q10",
+      "code": "PCS-204",
+      "category": "Aplicacao",
+      "concept": "Responsabilidade única",
+      "interleaving": false,
+      "question": "`PedidoServico` calcula o total e monta o recibo. Arredondaram o recibo, e a cobrança mudou. O que faltou?",
+      "options": [
+        "Escrever um teste de velocidade do recibo.",
+        "Separar o que muda por motivos diferentes.",
+        "Pôr um comentário para quem fosse mexer.",
+        "Juntar recibo e cobrança num método só."
+      ],
+      "answerIndex": 1,
+      "explanation": "O recibo é do financeiro, e o total, de vendas. Cada um precisa do seu lugar, para a mudança de um não atingir o outro.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q11",
+      "code": "PCS-205",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "Aberto e fechado",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um `switch` sobre um `enum`, escrito num lugar só, já quebra o princípio aberto e fechado e deve virar classes.",
+        "second": "O mesmo `switch` repetido em vários arquivos faz uma opção nova exigir várias edições."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "keepOptionOrder": true,
+      "answerIndex": 3,
+      "explanation": "Um `switch` curto e único é claro, e o compilador ainda avisa do caso esquecido. O problema é a **repetição**: aí, esquecer uma das cópias vira defeito.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q12",
+      "code": "PCS-206",
+      "category": "Interleaving",
+      "concept": "Aberto e fechado",
+      "interleaving": true,
+      "question": "Você cria uma forma de entrega como classe nova, sem editar as antigas. O que quem revisa o pull request encontra?",
+      "options": [
+        "Só linhas novas, e as antigas intactas.",
+        "Um pipeline que pulou os testes velhos.",
+        "Uma imagem que não precisa ser refeita.",
+        "Uma aprovação que já vem automática."
+      ],
+      "answerIndex": 0,
+      "explanation": "O que não foi editado continua coberto pelos testes de antes, que o pipeline roda do mesmo jeito. Revisar soma é mais fácil que revisar mudança.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-q13",
+      "code": "PCS-301",
+      "category": "Aplicacao",
+      "concept": "Substituição de Liskov",
+      "interleaving": false,
+      "question": "A versão antiga devolve `null` quando a chave não existe. O que esta versão faz com quem já usava a interface?",
+      "visual": {
+        "type": "code",
+        "title": "Nuvem.cs",
+        "code": "public class Nuvem : IArmazenamento\n{\n    private readonly Dictionary<string, byte[]> _itens = [];\n\n    public byte[]? Abrir(string chave) => _itens[chave];\n}"
+      },
+      "options": [
+        "Nada, porque a interface é a mesma.",
+        "Quebra quem contava com o `null`.",
+        "Não compila, pois falta um `catch`.",
+        "Entrega um vetor vazio no lugar."
+      ],
+      "answerIndex": 1,
+      "explanation": "O índice do dicionário lança `KeyNotFoundException`. O tipo é igual, mas o **combinado** mudou. Devolver `null`, lançar ou avisar faz parte dele.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q14",
+      "code": "PCS-302",
+      "category": "Aplicacao",
+      "concept": "Substituição de Liskov",
+      "interleaving": false,
+      "question": "O vetor pode ser usado como `IList<int>`. O que acontece na segunda linha?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "IList<int> lista = new int[] { 1, 2, 3 };\nlista.Add(4);"
+      },
+      "options": [
+        "A lista fica com quatro itens.",
+        "O código não chega a compilar.",
+        "Lança `NotSupportedException`.",
+        "O 4 é ignorado em silêncio."
+      ],
+      "answerIndex": 2,
+      "explanation": "O vetor tem tamanho fixo e recusa o `Add` ao rodar. Quem só quer ler deve pedir `IReadOnlyList<int>`, que nem tem `Add`.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q15",
+      "code": "PCS-303",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Contrato",
+      "interleaving": false,
+      "question": "Marque o que faz parte do **combinado** de um método, mesmo sem aparecer na assinatura:",
+      "options": [
+        "O que ele devolve quando não acha",
+        "O arquivo em que ele foi escrito",
+        "Quais valores ele aceita receber",
+        "O número de linhas que ele tem"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Entradas aceitas, saídas possíveis e o jeito de falhar são promessas a quem usa. Um **teste de contrato** confere as três em todas as versões.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q16",
+      "code": "PCS-304",
+      "category": "Aplicacao",
+      "concept": "Segregação de interface",
+      "interleaving": false,
+      "question": "A tela de expedição só pergunta quanto há disponível. Hoje ela recebe o serviço de estoque, com 30 métodos. O que fazer?",
+      "options": [
+        "Dar a ela uma interface só com a pergunta.",
+        "Copiar o método de consulta para a tela.",
+        "Dividir o serviço em 30 classes menores.",
+        "Transformar o serviço inteiro em `static`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O serviço pode continuar inteiro e cumprir uma interface pequena, como `IDisponibilidade`. A tela não consegue mais zerar o estoque, e o teste dela fica simples.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q17",
+      "code": "PCS-305",
+      "category": "Aplicacao",
+      "concept": "Substituição de Liskov",
+      "interleaving": false,
+      "question": "Nesta loja, a fila de tarefas está desligada. Qual é o problema desta classe?",
+      "visual": {
+        "type": "code",
+        "title": "FilaDesligada.cs",
+        "code": "public class FilaDesligada : IFila\n{\n    /// Devolve o número da tarefa agendada.\n    public int Agendar(string tarefa) => 42;\n}"
+      },
+      "options": [
+        "O número 42 é baixo demais para uma fila.",
+        "Falta um `try` em volta desse retorno fixo.",
+        "Ela devia herdar da fila que já funciona.",
+        "Quem chama acredita que a tarefa vai rodar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Quem agenda recebe um número e segue em frente. A versão vazia precisa ser honesta: dizer \"não agendado\" na resposta, ou falhar.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q18",
+      "code": "PCS-306",
+      "category": "Interleaving",
+      "concept": "Substituição de Liskov",
+      "interleaving": true,
+      "question": "Num site, algo que parece um botão e não responde ao clique quebra a expectativa. Que princípio trata da mesma promessa no código?",
+      "options": [
+        "Responsabilidade: um motivo para mudar.",
+        "Aberto e fechado: cresce sem ser editado.",
+        "Substituição: quem parece X age como X.",
+        "Inversão: a regra não segue o detalhe."
+      ],
+      "answerIndex": 2,
+      "explanation": "A aparência promete um uso, no botão e na interface. Quem mostra a forma precisa cumprir o comportamento, ou quem usa é enganado.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-q19",
+      "code": "PCS-401",
+      "category": "Conceitual",
+      "concept": "Inversão de dependência",
+      "interleaving": false,
+      "question": "A classe recebe o cliente da API pelo construtor. O que há aqui?",
+      "visual": {
+        "type": "code",
+        "title": "ConfirmarPedido.cs",
+        "code": "public class ConfirmarPedido(\n    ClienteHttpDaTransportadora api)\n{\n    // cota o frete e confirma\n}"
+      },
+      "options": [
+        "Há injeção, mas não há inversão.",
+        "Há inversão, mas não há injeção.",
+        "Há as duas, por ser construtor.",
+        "Não há nenhuma das duas ideias."
+      ],
+      "answerIndex": 0,
+      "explanation": "A peça chega pronta, então houve injeção. Mas a regra ainda depende da classe concreta do fornecedor. Falta uma interface **da regra** no meio.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-q20",
+      "code": "PCS-402",
+      "category": "Conceitual",
+      "concept": "Inversão de dependência",
+      "interleaving": false,
+      "question": "Quem deve definir a forma da interface `IFrete`?",
+      "options": [
+        "A transportadora, dona da API.",
+        "O framework, que cria os objetos.",
+        "O teste, que precisa do dublê.",
+        "A regra, que precisa da cotação."
+      ],
+      "answerIndex": 3,
+      "explanation": "A porta fala a língua da regra. Se ela copia os nomes e os campos da API de fora, trocar de fornecedor muda a regra também, e nada foi invertido.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-q21",
+      "code": "PCS-403",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Porta e adaptador",
+      "interleaving": false,
+      "question": "Marque o que costuma merecer uma porta, com interface:",
+      "options": [
+        "A soma de dois totais",
+        "O envio de e-mail",
+        "A classe `List<T>`",
+        "O relógio do sistema"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "Portas ficam na **borda**: rede, disco, relógio, e-mail, sorteio. Conta pura e tipos estáveis se usam direto, inclusive no teste.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-q22",
+      "code": "PCS-404",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "Dublês",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um teste que usa um mock pode passar mesmo com o programa quebrado.",
+        "second": "O mock responde o que o teste combinou, e não o que a peça de verdade faria."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "keepOptionOrder": true,
+      "answerIndex": 0,
+      "explanation": "Se a peça real não foi registrada, ou responde de outro jeito, o mock não mostra. Por isso, tenha pelo menos um teste com as peças de verdade.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-q23",
+      "code": "PCS-405",
+      "category": "Aplicacao",
+      "concept": "Porta e adaptador",
+      "interleaving": false,
+      "question": "O teste usa um prazo fixo, 31/12, e começa a falhar em janeiro. Qual é o melhor conserto?",
+      "visual": {
+        "type": "code",
+        "title": "Prazo.cs",
+        "code": "public bool Venceu(DateTimeOffset prazo) =>\n    DateTimeOffset.UtcNow > prazo;"
+      },
+      "options": [
+        "Aumentar o prazo do teste todo ano.",
+        "Receber um `TimeProvider` de fora.",
+        "Rodar esse teste só antes da data.",
+        "Trocar `UtcNow` pelo horário local."
+      ],
+      "answerIndex": 1,
+      "explanation": "O relógio é um detalhe de fora, como a rede. Recebendo um `TimeProvider`, o teste escolhe que horas são, e o resultado não muda com o calendário.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-q24",
+      "code": "PCS-406",
+      "category": "Interleaving",
+      "concept": "Raiz de composição",
+      "interleaving": true,
+      "question": "No Docker, a mesma imagem roda no teste e na produção, e a configuração vem de fora. O que faz esse papel no código?",
+      "options": [
+        "O `static`, que vale no programa inteiro.",
+        "A herança, que reaproveita a classe mãe.",
+        "A raiz de composição, que escolhe as peças.",
+        "O `switch`, que decide tudo a cada chamada."
+      ],
+      "answerIndex": 2,
+      "explanation": "A regra é a mesma, como a imagem. O que muda é o que se liga nela, num lugar só: no .NET, o `Program.cs`.",
+      "week": 4
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "padroes-m1-fc01",
+      "front": "O que é **coesão**?",
+      "back": "O quanto as coisas que estão juntas tratam do mesmo assunto. Alta coesão é bom.",
+      "tag": "Coesão",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc02",
+      "front": "O que é **acoplamento**?",
+      "back": "O quanto uma parte precisa saber das outras para funcionar. O objetivo é depender de pouca coisa, e do que muda pouco.",
+      "tag": "Acoplamento",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc03",
+      "front": "Dois trechos são iguais. Que pergunta decide se eles devem ser juntados?",
+      "back": "Se um mudar, o outro **tem** que mudar? Se sim, é a mesma regra. Se não, só se parecem.",
+      "tag": "Duplicação",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc04",
+      "front": "O que quer dizer **peça, não pergunte**?",
+      "back": "Em vez de ler os dados do objeto e decidir de fora, peça a ação: `pedido.Cancelar(motivo)`.",
+      "tag": "Acoplamento",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc05",
+      "front": "O que o `private set` impede?",
+      "back": "Que alguém de fora escreva na propriedade e pule a regra. O erro aparece ao compilar.",
+      "tag": "Encapsulamento",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc06",
+      "front": "Uma função ganhou o quarto parâmetro `bool`. O que fazer?",
+      "back": "Desfazer: copiar o código para cada uso, apagar o que cada um não usa e ver o que sobra em comum.",
+      "tag": "Abstração errada",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc07",
+      "front": "O que é **YAGNI**?",
+      "back": "\"Você não vai precisar\". Não crie hoje a camada para uma necessidade que talvez apareça.",
+      "tag": "Abstração errada",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc08",
+      "front": "Por que `Helper` e `Gerenciador` são nomes ruins para uma classe?",
+      "back": "Não dizem o assunto. Tudo cabe neles, e por isso tudo acaba entrando.",
+      "tag": "Coesão",
+      "week": 1
+    },
+    {
+      "id": "padroes-m1-fc09",
+      "front": "O que diz o **S** do SOLID?",
+      "back": "Uma classe deve ter um só motivo para mudar. Pergunte quem pediria a mudança.",
+      "tag": "Responsabilidade única",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc10",
+      "front": "Responsabilidade única quer dizer um método por classe?",
+      "back": "Não. Dez métodos que mudam pelo mesmo motivo podem morar juntos.",
+      "tag": "Responsabilidade única",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc11",
+      "front": "O que diz o **O** do SOLID?",
+      "back": "Aberto para crescer, fechado para mudar: coisa nova entra como peça nova, sem editar as que funcionam.",
+      "tag": "Aberto e fechado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc12",
+      "front": "Quando uma tabela de dados é melhor que uma classe por opção?",
+      "back": "Quando as opções só diferem em valores. Se uma tiver uma **conta** diferente, aí vale uma classe.",
+      "tag": "Aberto e fechado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc13",
+      "front": "Por que evitar `_ => 0` num `switch` sobre um `enum`?",
+      "back": "O caso esquecido vira zero em silêncio, e o compilador deixa de avisar que ele falta.",
+      "tag": "Aberto e fechado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc14",
+      "front": "Quando um `switch` vira problema?",
+      "back": "Quando o mesmo `switch` se repete em vários lugares. Uma opção nova exige lembrar de todos.",
+      "tag": "Aberto e fechado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc15",
+      "front": "`Validador`, `Mapeador` e `Auxiliar` mudam sempre juntos. O que isso indica?",
+      "back": "Uma responsabilidade espalhada em três classes. Separar por técnica não é separar por motivo.",
+      "tag": "Responsabilidade única",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc16",
+      "front": "Quando abrir o código para uma variação?",
+      "back": "Quando a segunda aparece. Ela mostra onde cortar. Antes disso, é palpite que custa leitura.",
+      "tag": "Aberto e fechado",
+      "week": 2
+    },
+    {
+      "id": "padroes-m1-fc17",
+      "front": "O que diz o **L** do SOLID?",
+      "back": "Quem usa um tipo deve poder receber qualquer versão dele sem perceber a troca.",
+      "tag": "Substituição de Liskov",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc18",
+      "front": "Além dos tipos, o que faz parte do combinado de um método?",
+      "back": "O que ele aceita, o que ele pode devolver e **como ele falha**: `null`, exceção ou resultado de erro.",
+      "tag": "Contrato",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc19",
+      "front": "O que é um **teste de contrato**?",
+      "back": "O mesmo teste rodado em todas as versões de uma interface. Versão nova só entra se passar.",
+      "tag": "Contrato",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc20",
+      "front": "O que diz o **I** do SOLID?",
+      "back": "Ninguém deve depender de métodos que não usa. Prefira interfaces pequenas, pensadas para quem usa.",
+      "tag": "Segregação de interface",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc21",
+      "front": "O que `throw new NotImplementedException()` num método da interface costuma indicar?",
+      "back": "Interface grande demais, ou herança errada. A classe não consegue cumprir tudo o que promete.",
+      "tag": "Substituição de Liskov",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc22",
+      "front": "Você só vai ler uma coleção. Que tipo pedir no lugar de `IList<T>`?",
+      "back": "`IReadOnlyList<T>`. Não tem `Add`, então o engano nem compila.",
+      "tag": "Substituição de Liskov",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc23",
+      "front": "Quem dá o nome da interface pequena: quem oferece ou quem usa?",
+      "back": "Quem usa. Ela diz a necessidade, como `IDisponibilidade`, e não o serviço que está por trás.",
+      "tag": "Segregação de interface",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc24",
+      "front": "`if (x is VersaoDaNuvem)` apareceu em quem usa a interface. O que houve?",
+      "back": "A troca deixou de ser invisível. Alguma versão não cumpre o combinado, e quem usa está compensando.",
+      "tag": "Substituição de Liskov",
+      "week": 3
+    },
+    {
+      "id": "padroes-m1-fc25",
+      "front": "O que diz o **D** do SOLID?",
+      "back": "A regra define a interface de que precisa, e o detalhe se adapta a ela. A regra não depende do detalhe.",
+      "tag": "Inversão de dependência",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc26",
+      "front": "Qual é a diferença entre **injetar** e **inverter**?",
+      "back": "Injetar é receber a peça pronta, sem `new`. Inverter é a interface pertencer à regra, e não ao fornecedor.",
+      "tag": "Inversão de dependência",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc27",
+      "front": "O que são **porta** e **adaptador**?",
+      "back": "Porta é a interface que a regra define. Adaptador é a classe de fora que a cumpre e traduz para o serviço real.",
+      "tag": "Porta e adaptador",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc28",
+      "front": "O que é a **raiz de composição**?",
+      "back": "O lugar único, no início do programa, que escolhe as classes concretas. No ASP.NET Core, o `Program.cs`.",
+      "tag": "Raiz de composição",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc29",
+      "front": "Qual é a diferença entre **stub**, **fake** e **mock**?",
+      "back": "Stub devolve uma resposta combinada. Fake funciona de verdade, de um jeito simples. Mock confere se foi chamado.",
+      "tag": "Dublês",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc30",
+      "front": "Por que preferir composição a herança?",
+      "back": "A peça guardada num campo pode ser trocada e testada sozinha. A herança prende a filha à mãe.",
+      "tag": "Composição",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc31",
+      "front": "Quando uma interface não vale a pena?",
+      "back": "Quando a classe é conta pura, sem borda e sem segunda versão. Ela só dobra os arquivos.",
+      "tag": "Porta e adaptador",
+      "week": 4
+    },
+    {
+      "id": "padroes-m1-fc32",
+      "front": "Um construtor recebe 11 dependências. O que isso mostra?",
+      "back": "Que a classe faz coisa demais. O problema não é a injeção: ela só deixou isso visível.",
+      "tag": "Injeção de dependência",
+      "week": 4
+    }
+  ]
+}

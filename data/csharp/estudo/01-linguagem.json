@@ -1,0 +1,351 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: tipos, valores e nulos",
+      "detail": "Escolha o tipo que não perde centavo, hora nem aviso de nulo"
+    },
+    {
+      "title": "Semana 2: classes, records e objetos que se protegem",
+      "detail": "Crie objetos que não aceitam ficar errados"
+    },
+    {
+      "title": "Semana 3: coleções, LINQ e lambdas",
+      "detail": "Filtre, agrupe e procure sem repetir trabalho"
+    },
+    {
+      "title": "Semana 4: genéricos, casamento de padrões e erros",
+      "detail": "Diga o que deu errado sem esconder defeito"
+    },
+    {
+      "title": "Semana 5: atributos, reflexão, JSON e texto",
+      "detail": "Leia dados de fora sem perder campo nem casa decimal"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "binary",
+      "title": "O tipo certo para cada dado",
+      "text": "**O total deu 0,30000000000000004, e a entrega apareceu três horas adiantada. O programa não deu erro.** Para procurar: `struct`, `decimal`, `DateTime.Kind`, `DateOnly` e `string?`. Diga qual tipo evitaria cada problema.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Copiar ou apontar",
+          "text": "Um `struct` é copiado: mexer na cópia não muda o original. Uma `class` tem um objeto só, com dois nomes."
+        },
+        {
+          "title": "Dez centavos, três vezes",
+          "text": "Em `double`, 0,1 é aproximado, e a soma sai torta. Em `decimal`, ela fecha."
+        },
+        {
+          "title": "O mesmo instante, dois relógios",
+          "text": "14h em Brasília e 17h em UTC são o mesmo momento. Guarde em UTC e mostre no fuso de quem lê."
+        }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "O objeto cuida da própria regra",
+      "text": "**Um pedido já expedido voltou para rascunho, e dois produtos ficaram com o mesmo código. Quem deixou?** Para procurar: `private set`, `record`, `with` e `readonly struct`. Diga onde cada regra deveria morar.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Uma porta só",
+          "text": "Com o status aberto, qualquer um muda. Com o método `Confirmar`, o pedido confere antes."
+        },
+        {
+          "title": "Iguais por dentro",
+          "text": "Dois objetos de uma `class` são diferentes, mesmo com dados iguais. Dois `record` iguais são iguais."
+        },
+        {
+          "title": "A cópia que divide a lista",
+          "text": "O `with` copia os campos, mas a lista é a mesma. Um item novo aparece nos dois."
+        }
+      ]
+    },
+    {
+      "icon": "funnel",
+      "title": "A consulta é uma receita",
+      "text": "**Você filtrou a lista, acrescentou um item, e ele apareceu no resultado já filtrado. Como?** Para procurar: execução adiada, `ToList`, `Dictionary` e `GroupBy`. Diga quando cada conta é feita de verdade.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "A receita e o prato",
+          "text": "O `Where` só guarda a receita. O `ToList` faz o prato, e depois ele não muda mais."
+        },
+        {
+          "title": "Uma por uma ou direto",
+          "text": "Na `List`, a busca olha um por um. No `Dictionary`, a chave leva direto ao lugar."
+        },
+        {
+          "title": "Um monte por loja",
+          "text": "O `GroupBy` separa os pedidos em montes. Depois, cada monte vira um total."
+        }
+      ]
+    },
+    {
+      "icon": "split",
+      "title": "Erro esperado não é defeito",
+      "text": "**A tela diz \"sem frete para este CEP\" para todos os clientes. O endereço da API estava errado, e ninguém soube.** Para procurar: exceção, resultado, `switch` e filtro `when`. Separe o que é regra do que é defeito.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "A mesma caixa, outro conteúdo",
+          "text": "Um `Resultado<T>` serve para frete, pedido ou cliente. Traz o valor ou o motivo, nunca os dois."
+        },
+        {
+          "title": "A tabela do frete",
+          "text": "O `switch` confere de cima para baixo e fica com a primeira linha que serve."
+        },
+        {
+          "title": "Vencido ou quebrado",
+          "text": "Cupom vencido é resposta normal. Banco fora do ar é exceção, e precisa aparecer no log."
+        }
+      ]
+    },
+    {
+      "icon": "file-json",
+      "title": "O que vem de fora não combina com você",
+      "text": "**O frete de 1.50 virou 150 reais, e o de outra transportadora virou zero. Nenhum dos dois deu erro.** Para procurar: `System.Text.Json`, `required`, cultura e atributos. Diga onde o dado se perdeu.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "A etiqueta e quem lê",
+          "text": "O atributo é só uma marca na classe. Nada acontece até um código procurar por ela."
+        },
+        {
+          "title": "O campo que sumiu",
+          "text": "O JSON diz `valor`, a classe diz `Preco`. A leitura não reclama e deixa zero."
+        },
+        {
+          "title": "Ponto ou vírgula",
+          "text": "O mesmo texto `1.50` vale 1,50 em inglês e 150 em português."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Tipos anuláveis e proteção contra nulo",
+        "by": "BitByStep Português",
+        "youtube": "-fZvKmdG0OI",
+        "length": "5:22",
+        "why": "Curto: `int?`, `string?`, os avisos do compilador e os operadores `?.` e `??`.",
+        "week": 1
+      },
+      {
+        "title": "Classes, structs ou records",
+        "by": "desenvolvedor.io",
+        "youtube": "17YCZK4_RHI",
+        "length": "42:10",
+        "why": "A aula mais longa da semana: compara os três e discute quando usar cada um.",
+        "week": 2
+      },
+      {
+        "title": "Records, do básico ao avançado",
+        "by": "Daniel Jesus",
+        "youtube": "WuoikKmxjk0",
+        "length": "15:14",
+        "why": "Só sobre `record`, com exemplos. Antes de ver, diga o que o `==` faz em uma `class`.",
+        "week": 2
+      },
+      {
+        "title": "10 métodos do LINQ",
+        "by": "balta",
+        "youtube": "b0g2noP5BzU",
+        "length": "20:41",
+        "why": "Um método por capítulo: `First`, `Any`, `Count`, `Take`, `Where` e outros. Pule para o que você não conhece.",
+        "week": 3
+      },
+      {
+        "title": "Padrão Result em APIs",
+        "by": "Luis Felipe (LuisDev)",
+        "youtube": "5wdihlf6cXw",
+        "length": "17:31",
+        "why": "O padrão Result aplicado às respostas de uma API. Repare no que ele deixa como exceção.",
+        "week": 4
+      },
+      {
+        "title": "JSON com System.Text.Json",
+        "by": "BitByStep Português",
+        "youtube": "bziigMoLUUc",
+        "length": "5:03",
+        "why": "Curto: de objeto para texto, e de volta. Depois, teste com um campo de nome errado.",
+        "week": 5
+      },
+      {
+        "title": "Uso bem básico de reflexão",
+        "by": "Coding Craft Brasil",
+        "youtube": "Y3EtzBVswXU",
+        "length": "7:37",
+        "why": "Antigo e curto: ler o nome e o valor das propriedades de um objeto qualquer.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Tipos de referência que aceitam nulo",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/nullable-references",
+        "open": "Abrir a página",
+        "why": "O que o compilador consegue avisar, e o que ele não vê.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "DateTime, DateOnly, DateTimeOffset: qual usar",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/datetime/choosing-between-datetime",
+        "open": "Abrir a página",
+        "why": "Leia o começo de cada tipo e diga onde usaria cada um em uma loja.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Records",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/records",
+        "open": "Abrir a página",
+        "why": "Procure a parte sobre igualdade de valor e a parte sobre a cópia com `with`.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Implementar objetos de valor",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/implement-value-objects",
+        "open": "Ler o capítulo",
+        "why": "O que faz um tipo ser um valor, e quando um `record` basta.",
+        "week": 2,
+        "kind": "livro"
+      },
+      {
+        "title": "Introdução às consultas LINQ",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/get-started/introduction-to-linq-queries",
+        "open": "Abrir a página",
+        "why": "Procure a parte sobre execução adiada e a sobre execução imediata.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Exemplo de execução adiada",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/linq/deferred-execution-example",
+        "open": "Abrir a página",
+        "why": "Um exemplo curto. Tente prever a ordem das linhas antes de ler a saída.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Visão geral do casamento de padrões",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/functional/pattern-matching",
+        "open": "Abrir a página",
+        "why": "Os tipos de padrão, com exemplos. Refaça um deles com o status do pedido.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Práticas recomendadas para exceções",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/exceptions/best-practices-for-exceptions",
+        "open": "Abrir a página",
+        "why": "Compare com o seu código: quais dessas regras ele quebra?",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Serializar e desserializar JSON",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/serialization/system-text-json/overview",
+        "open": "Abrir a página",
+        "why": "Comece por aqui. O menu ao lado leva a nomes, enums e campos obrigatórios.",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Práticas recomendadas para comparar textos",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/base-types/best-practices-strings",
+        "open": "Abrir a página",
+        "why": "Quando usar `Ordinal`, e por que não deixar a cultura do servidor decidir.",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  },
+  "sources": {
+    "csharp-m1-q01": [],
+    "csharp-m1-q02": [],
+    "csharp-m1-q03": [],
+    "csharp-m1-q04": [],
+    "csharp-m1-q05": [],
+    "csharp-m1-q06": [],
+    "csharp-m1-q07": [],
+    "csharp-m1-q08": [],
+    "csharp-m1-q09": [],
+    "csharp-m1-q10": [],
+    "csharp-m1-q11": [],
+    "csharp-m1-q12": [],
+    "csharp-m1-q13": [],
+    "csharp-m1-q14": [],
+    "csharp-m1-q15": [],
+    "csharp-m1-q16": [],
+    "csharp-m1-q17": [],
+    "csharp-m1-q18": [],
+    "csharp-m1-q19": [],
+    "csharp-m1-q20": [],
+    "csharp-m1-q21": [],
+    "csharp-m1-q22": [],
+    "csharp-m1-q23": [],
+    "csharp-m1-q24": [],
+    "csharp-m1-q25": [],
+    "csharp-m1-q26": [],
+    "csharp-m1-q27": [],
+    "csharp-m1-q28": [],
+    "csharp-m1-q29": [],
+    "csharp-m1-q30": [],
+    "csharp-m1-fc01": [],
+    "csharp-m1-fc02": [],
+    "csharp-m1-fc03": [],
+    "csharp-m1-fc04": [],
+    "csharp-m1-fc05": [],
+    "csharp-m1-fc06": [],
+    "csharp-m1-fc07": [],
+    "csharp-m1-fc08": [],
+    "csharp-m1-fc09": [],
+    "csharp-m1-fc10": [],
+    "csharp-m1-fc11": [],
+    "csharp-m1-fc12": [],
+    "csharp-m1-fc13": [],
+    "csharp-m1-fc14": [],
+    "csharp-m1-fc15": [],
+    "csharp-m1-fc16": [],
+    "csharp-m1-fc17": [],
+    "csharp-m1-fc18": [],
+    "csharp-m1-fc19": [],
+    "csharp-m1-fc20": [],
+    "csharp-m1-fc21": [],
+    "csharp-m1-fc22": [],
+    "csharp-m1-fc23": [],
+    "csharp-m1-fc24": [],
+    "csharp-m1-fc25": [],
+    "csharp-m1-fc26": [],
+    "csharp-m1-fc27": [],
+    "csharp-m1-fc28": [],
+    "csharp-m1-fc29": [],
+    "csharp-m1-fc30": [],
+    "csharp-m1-fc31": [],
+    "csharp-m1-fc32": [],
+    "csharp-m1-fc33": [],
+    "csharp-m1-fc34": [],
+    "csharp-m1-fc35": [],
+    "csharp-m1-fc36": [],
+    "csharp-m1-fc37": [],
+    "csharp-m1-fc38": [],
+    "csharp-m1-fc39": [],
+    "csharp-m1-fc40": []
+  }
+}

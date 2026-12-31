@@ -1,0 +1,912 @@
+{
+  "title": "APIs com ASP.NET Core",
+  "questions": [
+    {
+      "id": "csharp-m3-q01",
+      "code": "CSW-301",
+      "category": "Conceitual",
+      "concept": "Vida de um serviço",
+      "interleaving": false,
+      "question": "Na mesma requisição, quais são o mesmo objeto?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "servicos.AddTransient<CalculadoraDeFrete>();\nservicos.AddScoped<ContextoDaLoja>();\n\napp.MapGet(\"/\", (\n    CalculadoraDeFrete t1, CalculadoraDeFrete t2,\n    ContextoDaLoja s1, ContextoDaLoja s2) => \"ok\");"
+      },
+      "options": [
+        "Só `t1` e `t2`, porque são do mesmo tipo.",
+        "Só `s1` e `s2`, porque são da requisição.",
+        "Os dois pares, porque o tipo se repete.",
+        "Nenhum dos pares, porque cada um é novo."
+      ],
+      "answerIndex": 1,
+      "explanation": "`Scoped` cria **um por requisição**, e quem pedir recebe o mesmo. `Transient` cria um novo a cada vez que alguém pede, mesmo dentro da mesma requisição. Numa segunda requisição, `s1` e `s2` já seriam outro objeto.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q02",
+      "code": "CSW-302",
+      "category": "Aplicacao",
+      "concept": "Falhar no início",
+      "interleaving": false,
+      "question": "A API subiu sem o endereço da transportadora. O primeiro cálculo de frete falhou às 3h. O que evitaria isso?",
+      "options": [
+        "Repetir o cálculo de frete até ele dar certo.",
+        "Usar o endereço de teste quando faltar o real.",
+        "Tratar o erro no endpoint e devolver frete 0.",
+        "Conferir o endereço antes de o programa subir."
+      ],
+      "answerIndex": 3,
+      "explanation": "O que é obrigatório se confere **na subida**. Assim o erro aparece na hora de publicar, com alguém olhando, e a versão antiga continua no ar. Um valor de reserva é pior: o programa parece bem e grava resultado errado.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q03",
+      "code": "CSW-303",
+      "category": "Aplicacao",
+      "concept": "Dependência cativa",
+      "interleaving": false,
+      "question": "Em produção, este programa sobe sem erro. Qual é o defeito?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "servicos.AddScoped<ContextoDaLoja>();\nservicos.AddSingleton<TabelaDePrecos>();\n\nclass TabelaDePrecos(ContextoDaLoja loja) { /* ... */ }"
+      },
+      "options": [
+        "Todos os pedidos usam a mesma loja guardada.",
+        "O preço é calculado de novo a cada pedido.",
+        "O contexto é criado uma vez a cada consulta.",
+        "A tabela some da memória após cada pedido."
+      ],
+      "answerIndex": 0,
+      "explanation": "O singleton é criado uma vez e **segura** para sempre o contexto que recebeu. A loja da primeira requisição passa a valer para todas. Em desenvolvimento o programa nem sobe, porque a validação de escopos vem ligada. Em produção ela vem desligada.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q04",
+      "code": "CSW-304",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Ordem da configuração",
+      "interleaving": false,
+      "question": "O `appsettings.json` tem um valor em `Frete:Url`. Marque o que é verdade:",
+      "options": [
+        "A variável `Frete__Url` vence o arquivo.",
+        "O arquivo vence a linha de comando.",
+        "A variável precisa ter o mesmo `:` no nome.",
+        "A linha de comando vence a variável."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "As fontes são lidas em ordem, e **a última vence**: arquivo, arquivo do ambiente, variável de ambiente, linha de comando. O `:` não é aceito em nome de variável em todo sistema, e por isso se usa `__` no lugar dele.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q05",
+      "code": "CSW-305",
+      "category": "Interleaving",
+      "concept": "Configuração por ambiente",
+      "interleaving": true,
+      "question": "A mesma imagem Docker roda no teste e na produção. Onde fica o endereço da transportadora de cada um?",
+      "options": [
+        "No Dockerfile, com um `if` para cada.",
+        "Em uma imagem para cada ambiente.",
+        "Em uma variável, fora da imagem.",
+        "No código, em uma constante para cada."
+      ],
+      "answerIndex": 2,
+      "explanation": "A imagem é construída uma vez e não muda. O que muda entre os ambientes entra **de fora**, na hora de ligar o contêiner. Se cada ambiente tivesse a sua imagem, a que você testou não seria a que foi ao ar.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q06",
+      "code": "CSW-306",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Singleton e estado",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um `Singleton` é um bom lugar para guardar o pedido que está sendo atendido.",
+        "second": "O mesmo objeto `Singleton` atende várias requisições ao mesmo tempo."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa: o pedido de uma pessoa apareceria para outra. A II é verdadeira, e é por causa dela que o dado de uma requisição fica em um serviço `Scoped`. Um singleton guarda só o que serve para todos.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-q07",
+      "code": "CSW-307",
+      "category": "Aplicacao",
+      "concept": "DTO de leitura",
+      "interleaving": false,
+      "question": "A tela lê o cliente, a pessoa muda só o nome e salva. O telefone some. Por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Clientes.cs",
+        "code": "record ClienteDto(Guid Id, string Nome);\nrecord AtualizarCliente(string Nome, string? Telefone);\n\ncliente.Nome = dados.Nome;\ncliente.Telefone = dados.Telefone;"
+      },
+      "options": [
+        "O banco apaga o telefone ao mudar o nome.",
+        "O `PUT` só consegue gravar um campo por vez.",
+        "A leitura não trouxe o telefone para a tela.",
+        "O JSON não aceita telefone com espaço."
+      ],
+      "answerIndex": 2,
+      "explanation": "A tela devolve o que recebeu. Como a leitura não trouxe o telefone, ele volta vazio, e o `PUT` grava o vazio por cima. Um campo que pode ser editado precisa estar nos **três**: na leitura, no pedido de alteração e na entidade.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q08",
+      "code": "CSW-308",
+      "category": "Conceitual",
+      "concept": "Status de criação",
+      "interleaving": false,
+      "question": "Um `POST` em `/pedidos` criou o pedido. Qual é a melhor resposta?",
+      "options": [
+        "201, com o endereço do pedido novo.",
+        "200, com a lista de todos os pedidos.",
+        "204, sem corpo e sem o número do pedido.",
+        "302, mandando de volta para a lista."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **201** diz que algo nasceu, e o cabeçalho `Location` diz onde está. Quem chamou não precisa adivinhar o endereço. O 204 serve bem para uma exclusão, quando não há nada para mostrar.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q09",
+      "code": "CSW-309",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Códigos de status",
+      "interleaving": false,
+      "question": "Marque os pares certos entre a situação e o status:",
+      "options": [
+        "Nome obrigatório vazio: 400",
+        "Pedido que não existe: 500",
+        "Outra pessoa salvou antes: 409",
+        "Conta errada no programa: 404"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "**4xx** é para o que quem chamou pode resolver: mandar o nome, recarregar o pedido. O **409** avisa de um conflito com o estado atual. Pedido que não existe é 404. Conta errada é defeito do programa.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q10",
+      "code": "CSW-310",
+      "category": "Conceitual",
+      "concept": "Enum no JSON",
+      "interleaving": false,
+      "question": "Sem mais nenhuma configuração, o que esta rota devolve?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "enum StatusPedido { Rascunho, Aguardando, Confirmado }\nrecord PedidoDto(StatusPedido Status);\n\napp.MapGet(\"/\", () =>\n    new PedidoDto(StatusPedido.Confirmado));"
+      },
+      "options": [
+        "`{\"status\":\"Confirmado\"}`, com o nome.",
+        "`{\"Status\":\"2\"}`, como texto.",
+        "`{}`, porque enum não vai.",
+        "`{\"status\":2}`, com a posição."
+      ],
+      "answerIndex": 3,
+      "explanation": "Sem um conversor, o enum sai como **número**. Quem lê precisa decorar a tabela, e a tela quebra se alguém puser um status novo no meio. Com o `JsonStringEnumConverter`, sai `\"Confirmado\"`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q11",
+      "code": "CSW-311",
+      "category": "Interleaving",
+      "concept": "Erro de validação",
+      "interleaving": true,
+      "question": "A tela precisa mostrar cada erro ao lado do campo certo. Qual resposta permite isso?",
+      "options": [
+        "500, com a mensagem da exceção inteira.",
+        "400, com uma lista de erros por campo.",
+        "200, com o texto \"revise os seus dados\".",
+        "404, com o nome da tela que falhou."
+      ],
+      "answerIndex": 1,
+      "explanation": "A pessoa conserta mais rápido quando vê **onde** errou, e a tela só consegue mostrar se a API disser qual foi o campo. No .NET 10, `AddValidation()` já responde assim. Um 200 com erro dentro faz o programa que chama achar que deu certo.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q12",
+      "code": "CSW-312",
+      "category": "Aplicacao",
+      "concept": "Restrição de rota",
+      "interleaving": false,
+      "question": "Alguém chama `GET /pedidos/abc`. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "Pedidos.cs",
+        "code": "app.MapGet(\"/pedidos/{id:guid}\",\n    async (Guid id, PedidosConsulta consulta) =>\n        await consulta.ObterAsync(id));"
+      },
+      "options": [
+        "A resposta é 404, e o método não roda.",
+        "A resposta é 500, com um erro de conversão.",
+        "O método roda com um `id` cheio de zeros.",
+        "O método roda e procura o texto \"abc\"."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `:guid` faz parte da rota. Como `abc` não é um guid, o endereço **não combina** com rota nenhuma, e a resposta é 404. O banco nem é consultado.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-q13",
+      "code": "CSW-313",
+      "category": "Conceitual",
+      "concept": "Fila de middlewares",
+      "interleaving": false,
+      "question": "Uma requisição passa por aqui e o endpoint escreve `E`. Qual é a ordem na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "app.Use(async (http, proximo) => {\n    Console.Write(\"A1 \"); await proximo(http);\n    Console.Write(\"A2 \"); });\napp.Use(async (http, proximo) => {\n    Console.Write(\"B1 \"); await proximo(http);\n    Console.Write(\"B2 \"); });"
+      },
+      "options": [
+        "`A1 A2 B1 B2 E`",
+        "`A1 B1 E A2 B2`",
+        "`A1 B1 E B2 A2`",
+        "`E B1 A1 A2 B2`"
+      ],
+      "answerIndex": 2,
+      "explanation": "Cada middleware abraça o próximo. A requisição entra por A, depois B, chega ao endpoint, e a resposta **volta pelo mesmo caminho**: B e depois A. Por isso quem trata erros fica no começo: ele abraça todos.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q14",
+      "code": "CSW-314",
+      "category": "Aplicacao",
+      "concept": "Ordem dos middlewares",
+      "interleaving": false,
+      "question": "O `UseLoja` lê a loja do usuário. Com esta ordem, o que ele encontra?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "app.UseExceptionHandler();\napp.UseLoja();\napp.UseAuthentication();\napp.UseAuthorization();"
+      },
+      "options": [
+        "Um usuário completo, com a loja.",
+        "Um usuário vazio, ainda sem a loja.",
+        "Um erro, porque a ordem é proibida.",
+        "O usuário da requisição anterior."
+      ],
+      "answerIndex": 1,
+      "explanation": "Quem lê o token e preenche o usuário é o `UseAuthentication`. Antes dele, o usuário existe, mas está **vazio**. O programa compila e sobe sem aviso nenhum: só o comportamento sai errado.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q15",
+      "code": "CSW-315",
+      "type": "multi",
+      "category": "Interleaving",
+      "concept": "CORS",
+      "interleaving": true,
+      "question": "A API só libera `https://loja.exemplo` no CORS. Marque o que é verdade:",
+      "options": [
+        "O `curl` no terminal recebe a resposta.",
+        "O CORS substitui o login da sua API.",
+        "Outro site não consegue ler a resposta.",
+        "Nenhum programa de fora alcança a API."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O CORS é uma regra que **o navegador** cumpre. Ele não deixa a página de outro site ler a resposta. O `curl` não é navegador e não se importa. Um `POST` simples de outra origem chega até a rodar no servidor, e por isso o CORS não protege nada sozinho.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q16",
+      "code": "CSW-316",
+      "category": "Aplicacao",
+      "concept": "Mapa de erros",
+      "interleaving": false,
+      "question": "O tratador transforma toda `InvalidOperationException` em 400. Um `Single()` acha dois registros e lança essa exceção. Qual é o problema?",
+      "options": [
+        "O cliente recebe a resposta duas vezes.",
+        "O `Single()` deixa de lançar a exceção.",
+        "O log guarda a exceção como um sucesso.",
+        "Um defeito seu vira culpa de quem chamou."
+      ],
+      "answerIndex": 3,
+      "explanation": "O próprio .NET usa essa exceção para defeitos. Com o mapa largo, o alerta de erro 500 nunca toca, e o cliente fica tentando arrumar um dado que está certo. Crie **uma exceção sua** para regra de negócio e trate só ela como erro do cliente.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q17",
+      "code": "CSW-317",
+      "category": "Aplicacao",
+      "concept": "Limite de requisições",
+      "interleaving": false,
+      "question": "O limite é 3 por 5 minutos, sem mais nenhum ajuste. Que status recebe a 4ª tentativa de login?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "servicos.AddRateLimiter(o =>\n    o.AddFixedWindowLimiter(\"entrada\", w => {\n        w.PermitLimit = 3;\n        w.Window = TimeSpan.FromMinutes(5); }));"
+      },
+      "options": [
+        "429, porque é o padrão da biblioteca.",
+        "503, porque é o padrão da biblioteca.",
+        "401, porque a senha não foi conferida.",
+        "200, porque a espera só atrasa a resposta."
+      ],
+      "answerIndex": 1,
+      "explanation": "O padrão do `AddRateLimiter` é **503**, que quer dizer servidor fora do ar. O certo para excesso é o 429, e você precisa pedir: `RejectionStatusCode = 429`. Sem isso, o seu monitor acusa queda quando alguém só errou a senha demais.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q18",
+      "code": "CSW-318",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Filtro e middleware",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um filtro de endpoint sabe qual rota foi escolhida.",
+        "second": "O filtro de endpoint roda antes de todos os middlewares."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: o filtro fica preso a uma rota ou a um grupo, e lê até os argumentos dela. A II é falsa: ele roda **depois** da fila de middlewares, logo antes do método. Por isso a permissão de uma rota vai no filtro, e o que vale para tudo vai no middleware.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-q19",
+      "code": "CSW-319",
+      "category": "Conceitual",
+      "concept": "401 e 403",
+      "interleaving": false,
+      "question": "Ana entrou com a senha certa. Ao aprovar um pedido, recebe 403. O que isso quer dizer?",
+      "options": [
+        "A API não reconheceu o login da Ana.",
+        "O pedido que ela quer aprovar não existe.",
+        "A senha da Ana venceu durante a tarefa.",
+        "A API sabe que é a Ana, e ela não pode."
+      ],
+      "answerIndex": 3,
+      "explanation": "**401** é \"não sei quem você é\": entre de novo. **403** é \"sei quem você é, e você não pode\". Mandar a Ana para a tela de login não resolveria nada.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q20",
+      "code": "CSW-320",
+      "category": "Conceitual",
+      "concept": "Assinatura do JWT",
+      "interleaving": false,
+      "question": "Alguém copiou um JWT, mas não tem a chave do servidor. O que essa pessoa consegue fazer?",
+      "options": [
+        "Ler os dados, mas não trocar nenhum.",
+        "Trocar a loja, mas não ler os dados.",
+        "Nada, porque o conteúdo é criptografado.",
+        "Criar outro token com os mesmos dados."
+      ],
+      "answerIndex": 0,
+      "explanation": "O miolo do JWT é só texto em base64: qualquer um lê. A **assinatura** impede a troca, porque mudar uma letra faz ela não bater mais. Então não ponha segredo no token. E cuidado: quem copiou pode usar o token como está até ele vencer.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q21",
+      "code": "CSW-321",
+      "category": "Aplicacao",
+      "concept": "Várias lojas",
+      "interleaving": false,
+      "question": "O que há de errado neste endpoint, usado por várias lojas?",
+      "visual": {
+        "type": "code",
+        "title": "Pedidos.cs",
+        "code": "record CriarPedido(Guid LojaId, decimal Total);\n\napp.MapPost(\"/pedidos\", (CriarPedido dados) =>\n    servico.CriarAsync(dados.LojaId, dados.Total))\n   .RequireAuthorization();"
+      },
+      "options": [
+        "A loja não pode ficar gravada no pedido.",
+        "O `POST` não aceita um objeto no corpo.",
+        "Quem chama escolhe a loja em que grava.",
+        "O total deveria ser enviado como texto."
+      ],
+      "answerIndex": 2,
+      "explanation": "O corpo é escrito por quem chama. Com o login da loja A, basta mandar o código da loja B. A loja vem **do token**, que o servidor assinou. O mesmo vale para o usuário e para qualquer permissão.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q22",
+      "code": "CSW-322",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Cookie de sessão",
+      "interleaving": false,
+      "question": "O token de renovação fica em um cookie `HttpOnly`. Marque o que é verdade:",
+      "options": [
+        "Um script na página não lê o cookie.",
+        "O cookie some quando o token vence.",
+        "O cookie vai sozinho nas requisições.",
+        "A proteção contra CSRF já vem nele."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O `HttpOnly` esconde o cookie do JavaScript. Mas o navegador ainda o **envia sozinho**, até quando outro site dispara a requisição. Esse golpe é o CSRF, e quem cuida dele é o `SameSite` ou um token a mais.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q23",
+      "code": "CSW-323",
+      "category": "Aplicacao",
+      "concept": "Revogar a sessão",
+      "interleaving": false,
+      "question": "Um gerente foi desligado às 10h, e o token dele vale até as 18h. Como cortar o acesso já?",
+      "options": [
+        "Trocar a senha dele e deixar o token vencer.",
+        "Tirar o botão de aprovar da tela do gerente.",
+        "Comparar um número do token com o do banco.",
+        "Apagar o cookie na próxima vez que ele sair."
+      ],
+      "answerIndex": 2,
+      "explanation": "O token não sabe que foi cancelado. Guarde no usuário uma **versão da sessão**, copie no token e compare a cada requisição. Ao desligar alguém, some 1 no banco. O preço é uma consulta a mais por requisição, que um cache curto diminui.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q24",
+      "code": "CSW-324",
+      "category": "Interleaving",
+      "concept": "Chave no repositório",
+      "interleaving": true,
+      "question": "A chave que assina os tokens foi enviada ao GitHub por engano. Qual é o risco, e o que fazer?",
+      "options": [
+        "Criam tokens com ela. Troque a chave.",
+        "Leem as senhas com ela. Apague o commit.",
+        "Só leem os tokens. Não precisa fazer nada.",
+        "Derrubam a API. Feche o repositório."
+      ],
+      "answerIndex": 0,
+      "explanation": "Quem tem a chave **assina** o token que quiser, de qualquer usuário e loja, e a API aceita. Apagar o commit não basta: ele já pode ter sido copiado. Troque a chave, o que derruba todas as sessões, e guarde a nova no cofre.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q25",
+      "code": "CSW-325",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Vencimento do token",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um token que venceu há dois minutos ainda pode ser aceito.",
+        "second": "A validação do JWT tolera, por padrão, cinco minutos de diferença entre relógios."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "As duas são verdadeiras, e a II explica a I. Os relógios de duas máquinas nunca batem certinho, e a biblioteca dá essa folga (`ClockSkew`). Em um teste de vencimento, use mais de cinco minutos, ou o token vencido passa.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-q26",
+      "code": "CSW-326",
+      "category": "Aplicacao",
+      "concept": "Teste pela porta",
+      "interleaving": false,
+      "question": "A transportadora chama `/avisos/entrega` e recebe 403. O teste, que chama direto o método, passa. Por que ele não viu?",
+      "options": [
+        "Ele roda em uma máquina mais rápida.",
+        "Ele usa outra versão do método.",
+        "Ele só confere os erros de sintaxe.",
+        "Ele não passa pelos middlewares."
+      ],
+      "answerIndex": 3,
+      "explanation": "O 403 nasceu na **fila**: um middleware exige a loja no token, e o da transportadora não tem loja. Chamar o método pula a fila inteira. Um teste com `WebApplicationFactory` entra pelo endereço, como a transportadora faz.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-q27",
+      "code": "CSW-327",
+      "category": "Conceitual",
+      "concept": "Dublê",
+      "interleaving": false,
+      "question": "O que este teste prova?",
+      "visual": {
+        "type": "code",
+        "title": "TotalTestes.cs",
+        "code": "class FreteFixo : IFrete\n{\n    public decimal Calcular(string cep) => 20m;\n}\n\nvar total = new Total(new FreteFixo()).De(100m, \"13000\");\nAssert.Equal(120m, total);"
+      },
+      "options": [
+        "Que a transportadora cobra 20 reais.",
+        "Que o total soma o frete que recebeu.",
+        "Que a transportadora está no ar agora.",
+        "Que o frete do pedido foi bem calculado."
+      ],
+      "answerIndex": 1,
+      "explanation": "O dublê responde sempre 20. O teste mostra o que **o seu código** faz com essa resposta, e nada sobre a transportadora de verdade. Se ela mudar o formato, este teste continua verde. Para isso existe outro teste, que confere a conversa real.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-q28",
+      "code": "CSW-328",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Vivo e pronto",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre as rotas de saúde:",
+      "options": [
+        "`vivo` diz que o programa responde.",
+        "`vivo` deve consultar o banco de dados.",
+        "`pronto` diz se pode receber pedidos.",
+        "`pronto` deve exigir o login do usuário."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "`vivo` é a pergunta \"travou?\", e se responde sem depender de ninguém. `pronto` é \"posso mandar pedidos?\", e confere o banco. Quem pergunta é um programa, sem login, então a resposta não pode contar detalhes.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-q29",
+      "code": "CSW-329",
+      "category": "Interleaving",
+      "concept": "Reinício em cadeia",
+      "interleaving": true,
+      "question": "A rota que decide **reiniciar** o contêiner consulta o banco. O banco para por um minuto. O que acontece?",
+      "options": [
+        "Todas as cópias da API reiniciam sem precisar.",
+        "Só a cópia mais lenta da API é reiniciada.",
+        "O banco volta mais rápido, com menos acessos.",
+        "Nada, porque o banco fica em outro contêiner."
+      ],
+      "answerIndex": 0,
+      "explanation": "A API estava boa. Reiniciar não conserta o banco, e na volta todas as cópias ligam ao mesmo tempo e pesam sobre ele. O reinício olha só o `vivo`. A falta do banco faz a API sair da fila de pedidos, pelo `pronto`, e voltar sozinha.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-q30",
+      "code": "CSW-330",
+      "category": "Aplicacao",
+      "concept": "Teste de isolamento",
+      "interleaving": false,
+      "question": "Qual teste mostraria que uma loja enxerga os pedidos da outra?",
+      "options": [
+        "A loja A cria um pedido e lê ele de volta.",
+        "A loja B pede um código que nunca existiu.",
+        "A loja A cria um pedido, e a loja B pede ele.",
+        "Uma visita sem login pede a lista da loja A."
+      ],
+      "answerIndex": 2,
+      "explanation": "O vazamento só aparece com **duas lojas** no mesmo teste. Ler o próprio pedido passa com ou sem o defeito. Um código inventado dá 404 dos dois jeitos. E a visita sem login para antes, no 401.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-q31",
+      "code": "CSW-331",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Bons testes",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um teste que liga a API inteira demora mais do que o teste de uma função.",
+        "second": "O nome de um teste deve dizer a situação e o resultado esperado."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras, e uma não explica a outra. O teste maior demora por ligar mais peças, e por isso você tem poucos deles. O nome claro serve para outra coisa: quando o teste fica vermelho, você já sabe **o que quebrou**.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "csharp-m3-fc01",
+      "front": "O que é **injeção de dependência**?",
+      "back": "A classe recebe pronto o que precisa, em geral no construtor. Quem cria e entrega é o contêiner, configurado no início do programa.",
+      "tag": "Injeção de dependência",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc02",
+      "front": "Quanto tempo vive um serviço `Transient`, um `Scoped` e um `Singleton`?",
+      "back": "`Transient`: um novo a cada vez que alguém pede. `Scoped`: um por requisição. `Singleton`: um só, até o programa parar.",
+      "tag": "Vida de um serviço",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc03",
+      "front": "Qual vida combina com o `DbContext`, e por quê?",
+      "back": "`Scoped`. Ele anota as mudanças de uma operação e não aceita uso ao mesmo tempo por duas requisições.",
+      "tag": "Vida de um serviço",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc04",
+      "front": "O que é uma **dependência cativa**?",
+      "back": "Um serviço de vida curta preso dentro de um de vida longa. O singleton segura o scoped, e ele nunca mais é trocado.",
+      "tag": "Dependência cativa",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc05",
+      "front": "Um serviço em segundo plano é singleton. Como ele usa o `DbContext`?",
+      "back": "Recebe um `IServiceScopeFactory` e abre um escopo a cada rodada de trabalho. No fim da rodada, o escopo é fechado.",
+      "tag": "Escopo",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc06",
+      "front": "O que faz o `ValidateOnStart()`?",
+      "back": "Confere as opções quando o programa sobe. Sem ele, o erro só aparece na primeira vez que alguém lê as opções.",
+      "tag": "Falhar no início",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc07",
+      "front": "Como se escreve `Frete:Url` em uma variável de ambiente?",
+      "back": "`Frete__Url`, com dois traços baixos no lugar dos dois-pontos.",
+      "tag": "Configuração",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc08",
+      "front": "Por que não ter um valor de reserva para a chave do token?",
+      "back": "Se a configuração faltar, a API sobe com uma chave que está no código. Quem lê o código consegue criar tokens.",
+      "tag": "Configuração",
+      "week": 1
+    },
+    {
+      "id": "csharp-m3-fc09",
+      "front": "O que é um **DTO**?",
+      "back": "Um objeto feito só para entrar ou sair da API. Ele separa o que o cliente vê do que o banco guarda.",
+      "tag": "DTO",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc10",
+      "front": "Por que não devolver a entidade do banco direto?",
+      "back": "Um campo novo na tabela vazaria para todos, e mudar a tabela quebraria a tela. O DTO deixa cada um mudar sozinho.",
+      "tag": "DTO",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc11",
+      "front": "O que se espera de `GET`, `POST`, `PUT` e `DELETE`?",
+      "back": "`GET` lê sem mudar nada. `POST` cria ou dispara uma ação. `PUT` troca o conteúdo inteiro. `DELETE` remove.",
+      "tag": "Verbos",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc12",
+      "front": "Por que repetir um `PUT` é seguro, e repetir um `POST` não?",
+      "back": "O `PUT` deixa o mesmo resultado na segunda vez. O `POST` pode criar dois pedidos iguais.",
+      "tag": "Verbos",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc13",
+      "front": "Quando usar 400, 404, 409 e 422?",
+      "back": "400: dado malformado. 404: não existe, para quem pediu. 409: conflito com o estado atual. 422: dado bem escrito, mas uma regra não deixa.",
+      "tag": "Status",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc14",
+      "front": "O que o `MapGroup(\"/pedidos\")` resolve?",
+      "back": "Junta rotas com o mesmo começo. O que se põe no grupo, como exigir login, vale para todas elas.",
+      "tag": "Minimal API",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc15",
+      "front": "Como evitar um `Program.cs` com mil linhas?",
+      "back": "Cada assunto tem dois métodos de extensão: `AddPedidos()`, com os serviços, e `MapPedidos()`, com as rotas. O início só chama os dois.",
+      "tag": "Módulo",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc16",
+      "front": "Para que serve o documento **OpenAPI** da API?",
+      "back": "Ele descreve rotas, dados e respostas em um formato que programas leem. Dele se gera a página de teste e o código do cliente.",
+      "tag": "OpenAPI",
+      "week": 2
+    },
+    {
+      "id": "csharp-m3-fc17",
+      "front": "O que é um **middleware**?",
+      "back": "Um passo na fila por onde toda requisição passa. Ele age na ida, chama o próximo, e age de novo na volta.",
+      "tag": "Middleware",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc18",
+      "front": "O que acontece se um middleware não chamar o próximo?",
+      "back": "A fila para ali e a resposta volta. É assim que se recusa uma requisição antes de chegar ao endpoint.",
+      "tag": "Middleware",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc19",
+      "front": "Por que o `UseExceptionHandler` vem primeiro?",
+      "back": "Ele só pega o erro de quem vem depois dele. No começo da fila, abraça todos.",
+      "tag": "Ordem",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc20",
+      "front": "Em que ordem ficam `UseAuthorization`, `UseAuthentication` e um passo que lê a loja?",
+      "back": "`UseAuthentication`, depois o passo que lê a loja do usuário, depois `UseAuthorization`. Primeiro se descobre quem é.",
+      "tag": "Ordem",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc21",
+      "front": "Quando usar filtro de endpoint em vez de middleware?",
+      "back": "Quando a regra é de uma rota ou de um grupo, como exigir uma permissão. O middleware vale para todas as rotas.",
+      "tag": "Filtro",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc22",
+      "front": "O que o cliente recebe em um erro inesperado, e o que fica no log?",
+      "back": "O cliente recebe um texto genérico e um número de rastreio. O log guarda a exceção inteira, com o mesmo número.",
+      "tag": "Erros",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc23",
+      "front": "Que status diz \"você pediu demais, espere\"?",
+      "back": "**429**. No ASP.NET Core é preciso configurar, porque o limitador responde 503 por padrão.",
+      "tag": "Limite",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc24",
+      "front": "Quem é que faz o CORS valer?",
+      "back": "O navegador. O servidor só diz quais origens aceita. Programas fora do navegador ignoram essa regra.",
+      "tag": "CORS",
+      "week": 3
+    },
+    {
+      "id": "csharp-m3-fc25",
+      "front": "Qual a diferença entre **autenticação** e **autorização**?",
+      "back": "Autenticação descobre quem é você. Autorização decide o que você pode fazer. Falhar na primeira dá 401. Na segunda, 403.",
+      "tag": "Autenticação",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc26",
+      "front": "O que é um **claim**?",
+      "back": "Uma afirmação dentro do token, como `loja_id` ou `permissao`. O servidor confia nela porque ele mesmo assinou.",
+      "tag": "JWT",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc27",
+      "front": "JWT é criptografado?",
+      "back": "Não. Ele é assinado: todos leem, ninguém altera sem a chave. Não coloque senha nem dado sigiloso dentro.",
+      "tag": "JWT",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc28",
+      "front": "Por que checar **permissão** em vez de perfil?",
+      "back": "O perfil muda de loja para loja. `pedidos.aprovar` diz o que a rota exige, e cada loja decide quais perfis têm essa permissão.",
+      "tag": "Permissão",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc29",
+      "front": "A loja B pede um pedido da loja A. Por que responder 404, e não 403?",
+      "back": "O 403 confirmaria que o pedido existe. Para a loja B, a resposta certa é a mesma de um código inventado.",
+      "tag": "Várias lojas",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc30",
+      "front": "Por que usar um token de acesso curto e um de renovação longo?",
+      "back": "O curto circula muito e vale pouco tempo se vazar. O longo só vai para uma rota e pode ser cancelado no banco.",
+      "tag": "Sessão",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc31",
+      "front": "O que é **CSRF**?",
+      "back": "Outro site faz o navegador da vítima mandar uma requisição para a sua API. O cookie vai junto, e a API acha que foi a pessoa.",
+      "tag": "CSRF",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc32",
+      "front": "Por que um token no cabeçalho `Authorization` não sofre CSRF?",
+      "back": "O navegador não manda esse cabeçalho sozinho. Quem o coloca é o código da sua página, e outro site não tem o token.",
+      "tag": "CSRF",
+      "week": 4
+    },
+    {
+      "id": "csharp-m3-fc33",
+      "front": "Quais são as três partes de um teste?",
+      "back": "**Preparar** a situação, **executar** uma ação, **conferir** o resultado. Uma ação por teste.",
+      "tag": "Teste",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc34",
+      "front": "O que é bom em um nome como `Aprovar_SemPermissao_Responde403`?",
+      "back": "Diz o que foi feito, em que situação e o que se esperava. Quando falha, o nome já conta o defeito.",
+      "tag": "Teste",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc35",
+      "front": "O que o `WebApplicationFactory` faz?",
+      "back": "Liga a sua API inteira na memória e entrega um `HttpClient`. A requisição passa pela fila, pela rota e pela permissão.",
+      "tag": "Integração",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc36",
+      "front": "O que é um **dublê** de teste?",
+      "back": "Um objeto que ocupa o lugar de outro, como a transportadora, e responde o que o teste precisa: um frete fixo, uma demora, um erro.",
+      "tag": "Dublê",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc37",
+      "front": "Qual o risco de ter dublês demais?",
+      "back": "O teste passa a conferir os próprios dublês. Se o serviço real responder diferente, tudo segue verde e a produção quebra.",
+      "tag": "Dublê",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc38",
+      "front": "Para que servem as rotas `vivo` e `pronto`?",
+      "back": "`vivo`: se falhar, reinicie o programa. `pronto`: se falhar, pare de mandar pedidos até voltar.",
+      "tag": "Saúde",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc39",
+      "front": "Quais quatro testes toda rota com permissão merece?",
+      "back": "O caminho certo, o dado inválido, a pessoa sem permissão e a pessoa de outra loja.",
+      "tag": "Isolamento",
+      "week": 5
+    },
+    {
+      "id": "csharp-m3-fc40",
+      "front": "Qual a diferença entre `[Fact]` e `[Theory]`?",
+      "back": "`[Fact]` é um caso só. `[Theory]` repete o mesmo teste com vários dados, um por `[InlineData]`.",
+      "tag": "xUnit",
+      "week": 5
+    }
+  ]
+}

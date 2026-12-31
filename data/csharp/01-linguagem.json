@@ -1,0 +1,894 @@
+{
+  "title": "A linguagem",
+  "questions": [
+    {
+      "id": "csharp-m1-q01",
+      "code": "CSL-101",
+      "category": "Conceitual",
+      "concept": "Tipo de valor",
+      "interleaving": false,
+      "question": "O que aparece na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Medida.cs",
+        "code": "struct Medida { public int Cm; }\n\nvar a = new Medida { Cm = 10 };\nvar b = a;\nb.Cm = 99;\nConsole.WriteLine(a.Cm);"
+      },
+      "options": [
+        "`10`, porque `b` é uma cópia de `a`.",
+        "`99`, porque `b` e `a` são o mesmo.",
+        "`0`, porque `a` perdeu o seu valor.",
+        "Erro, porque um struct nunca muda."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um `struct` guarda o próprio valor. A linha `var b = a` faz uma **cópia**, e mexer em `b` não toca em `a`. Se `Medida` fosse uma `class`, as duas variáveis apontariam para o mesmo objeto, e a tela mostraria 99.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q02",
+      "code": "CSL-102",
+      "category": "Aplicacao",
+      "concept": "decimal e double",
+      "interleaving": false,
+      "question": "Dez parcelas de 10 centavos dão 1 real. Por que `fechou` sai falso?",
+      "visual": {
+        "type": "code",
+        "title": "Parcelas.cs",
+        "code": "double total = 0;\nfor (int i = 0; i < 10; i++)\n    total += 0.1;\n\nbool fechou = total == 1.0;"
+      },
+      "options": [
+        "O `==` não compara números com vírgula.",
+        "O `for` para uma volta antes do total.",
+        "O `double` guarda 0,1 só por aproximação.",
+        "O `double` joga fora a parte dos centavos."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `double` guarda o número em base 2, e 0,1 não cabe certinho nela. Cada soma carrega um erro minúsculo. O `decimal` guarda em base 10, e por isso é o tipo do dinheiro.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q03",
+      "code": "CSL-103",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Tipos que aceitam nulo",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre declarar `string? apelido`:",
+      "options": [
+        "O compilador avisa se você esquecer do nulo.",
+        "O nulo deixa de chegar com o programa no ar.",
+        "O programa em execução não ganha proteção.",
+        "O nulo é trocado sozinho por um texto vazio."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O `?` em um tipo de referência é um recado para o **compilador**. Ele avisa onde pode faltar um cuidado. Com o programa rodando, nada muda: um JSON com `null` ainda coloca nulo até em uma `string` sem `?`.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q04",
+      "code": "CSL-104",
+      "category": "Aplicacao",
+      "concept": "Data e fuso",
+      "interleaving": false,
+      "scenario": "A biblioteca da transportadora devolve a data da coleta com `Kind=Local`. A coluna do banco só aceita UTC. A etiqueta já foi criada na transportadora, e a gravação do pedido falha.",
+      "question": "Onde e como corrigir?",
+      "options": [
+        "Na gravação: tentar de novo até o banco aceitar a data.",
+        "No banco: trocar a coluna por uma que guarde só texto.",
+        "Na chegada: usar `SpecifyKind` para dizer que já é UTC.",
+        "Na chegada: usar `ToUniversalTime` para converter a data."
+      ],
+      "answerIndex": 3,
+      "explanation": "Converta na **porta de entrada**, assim o resto do programa só vê UTC. O `SpecifyKind` troca a etiqueta sem mexer na hora: 14h de Brasília viraria 14h em UTC, três horas errado. E tentar de novo repete o mesmo erro.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q05",
+      "code": "CSL-105",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "DateOnly",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "`DateOnly` é uma boa escolha para guardar o vencimento de uma cobrança.",
+        "second": "Um `DateOnly` ocupa menos memória do que um `DateTime`."
+      },
+      "keepOptionOrder": true,
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 1,
+      "explanation": "As duas são verdadeiras: são 4 bytes contra 8. Mas não é por isso que ele serve. O vencimento é um **dia do calendário**, sem hora e sem fuso. Guardado como meia-noite em UTC, ele aparece em Brasília às 21h do dia anterior.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q06",
+      "code": "CSL-106",
+      "category": "Interleaving",
+      "concept": "Fuso no container",
+      "interleaving": true,
+      "question": "No seu PC, `DateTime.Now` mostra 14h. No container, no mesmo momento, mostra 17h. Por quê?",
+      "options": [
+        "O container demora para acertar a hora.",
+        "O container costuma usar o fuso UTC.",
+        "A imagem guardou a hora em que foi feita.",
+        "O Docker soma o tempo que ficou parado."
+      ],
+      "answerIndex": 1,
+      "explanation": "A hora é a mesma, contada em outro fuso. A maioria das imagens vem em UTC, três horas à frente de Brasília. Por isso o programa deve usar `DateTime.UtcNow` e converter só na hora de mostrar.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-q07",
+      "code": "CSL-107",
+      "category": "Conceitual",
+      "concept": "Encapsulamento",
+      "interleaving": false,
+      "question": "O pedido já saiu para entrega. O que esse código permite, e não devia?",
+      "visual": {
+        "type": "code",
+        "title": "Pedido.cs",
+        "code": "class Pedido\n{\n    public StatusPedido Status { get; set; }\n}\n\n// em outro arquivo\npedido.Status = StatusPedido.Rascunho;"
+      },
+      "options": [
+        "Que um pedido seja criado sem nenhum item.",
+        "Que dois pedidos dividam o mesmo status.",
+        "Que qualquer parte do programa volte o status.",
+        "Que o status receba um texto no lugar do enum."
+      ],
+      "answerIndex": 2,
+      "explanation": "Com `set` público, a regra \"expedido não volta\" depende de todo mundo lembrar. Com `private set` e métodos como `Confirmar` e `Expedir`, a regra fica em **um lugar só**, e o objeto recusa o que não pode.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q08",
+      "code": "CSL-108",
+      "category": "Aplicacao",
+      "concept": "Igualdade de record",
+      "interleaving": false,
+      "question": "O que aparece na tela, e por quê?",
+      "visual": {
+        "type": "code",
+        "title": "Endereco.cs",
+        "code": "record Endereco(string Rua, int Numero);\n\nvar a = new Endereco(\"Rua A\", 10);\nvar b = new Endereco(\"Rua A\", 10);\nConsole.WriteLine(a == b);"
+      },
+      "options": [
+        "`True`, porque o record compara o conteúdo.",
+        "`True`, porque `b` aponta para o objeto `a`.",
+        "`False`, porque foram criados dois objetos.",
+        "`False`, porque falta escrever o `Equals`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O compilador escreve a comparação do `record`: ele olha **campo por campo**. Em uma `class` comum, o `==` pergunta se é o mesmo objeto, e daria `False`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q09",
+      "code": "CSL-109",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "with",
+      "interleaving": false,
+      "question": "Um `record` tem um número e uma `List` de itens. Você cria outro com `with { Numero = \"P2\" }`. Marque o que acontece:",
+      "options": [
+        "A lista é a mesma nos dois.",
+        "A lista é copiada, item a item.",
+        "O número do original também muda.",
+        "O número novo fica só na cópia."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O `with` faz uma cópia **rasa**: copia cada campo, e o campo da lista é só o endereço dela. Acrescentar um item pela cópia aparece no original. Para evitar, use uma lista que não muda, ou crie outra: `with { Itens = [.. a.Itens] }`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q10",
+      "code": "CSL-110",
+      "category": "Aplicacao",
+      "concept": "Objeto de valor",
+      "interleaving": false,
+      "question": "Para comparar códigos de produto, o sistema guarda **só os dígitos**. Chegam `AB-1234` e `CD-1234`. O que acontece?",
+      "options": [
+        "Os dois são recusados, porque têm letras.",
+        "Cada um continua do jeito que chegou.",
+        "Só o segundo é gravado, sem o hífen.",
+        "Os dois viram o mesmo código, `1234`."
+      ],
+      "answerIndex": 3,
+      "explanation": "A limpeza apagou justo o que diferenciava os dois. Tire só o que é **enfeite**, como hífen e espaço. E faça isso em um lugar só: o construtor de um tipo `CodigoProduto`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q11",
+      "code": "CSL-111",
+      "category": "Aplicacao",
+      "concept": "Valor padrão do struct",
+      "interleaving": false,
+      "question": "Quanto vale `codigos[0].Valor`?",
+      "visual": {
+        "type": "code",
+        "title": "CodigoProduto.cs",
+        "code": "readonly struct CodigoProduto\n{\n    public string Valor { get; }\n\n    public CodigoProduto(string texto)\n    {\n        if (texto.Length != 6) throw new ArgumentException();\n        Valor = texto;\n    }\n}\n\nvar codigos = new CodigoProduto[3];"
+      },
+      "options": [
+        "Vazio: um texto novo começa sem letras.",
+        "Nulo: o construtor não rodou nesse caso.",
+        "Erro: o construtor recusou o tamanho.",
+        "Seis espaços: é o tamanho que ele exige."
+      ],
+      "answerIndex": 1,
+      "explanation": "Um array de `struct` já nasce cheio do valor **padrão**, com tudo zerado, sem chamar o seu construtor. O mesmo vale para `default`. Se o vazio for perigoso, trate esse caso ou use uma `class`.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q12",
+      "code": "CSL-112",
+      "category": "Interleaving",
+      "concept": "Regra no objeto e na tela",
+      "interleaving": true,
+      "question": "A tela já esconde o botão Confirmar depois do primeiro clique. Ainda vale o método `Confirmar()` recusar a segunda vez?",
+      "options": [
+        "Sim, porque outra aba ou outro sistema pode chamar.",
+        "Sim, porque um botão escondido ainda recebe clique.",
+        "Não, porque sem o botão ninguém mais pode chamar.",
+        "Não, porque repetir a regra deixa a tela mais lenta."
+      ],
+      "answerIndex": 0,
+      "explanation": "O **estado do botão** ajuda a pessoa a não errar. A regra do objeto protege os dados de todos os caminhos: outra aba, uma integração, um erro da própria tela. São dois papéis diferentes.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-q13",
+      "code": "CSL-113",
+      "category": "Conceitual",
+      "concept": "Execução adiada",
+      "interleaving": false,
+      "question": "O que aparece na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Precos.cs",
+        "code": "var precos = new List<int> { 5, 20, 30 };\nvar caros = precos.Where(p => p > 10);\n\nprecos.Add(40);\nConsole.WriteLine(caros.Count());"
+      },
+      "options": [
+        "`2`, porque o filtro rodou no `Where`.",
+        "`3`, porque o filtro só roda no `Count`.",
+        "`4`, porque o `Add` desfaz o filtro.",
+        "Erro, porque a lista mudou no meio."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `Where` não filtra nada na hora: ele guarda **como** filtrar. A conta acontece no `Count()`, quando o 40 já está na lista. Com `.ToList()` depois do `Where`, o resultado seria 2.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q14",
+      "code": "CSL-114",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Dictionary",
+      "interleaving": false,
+      "question": "Marque os casos em que um `Dictionary` ajuda mais do que uma `List`:",
+      "options": [
+        "Achar produtos pelo código, muitas vezes",
+        "Guardar repetidos na ordem de chegada",
+        "Ligar cada código a um único preço",
+        "Mostrar tudo uma vez, do início ao fim"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O `Dictionary` leva da **chave** direto ao valor, e cada chave só aparece uma vez. Se você só percorre tudo, ou quer repetidos em ordem, a `List` é mais simples e basta.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q15",
+      "code": "CSL-115",
+      "category": "Aplicacao",
+      "concept": "ToDictionary",
+      "interleaving": false,
+      "question": "Dois produtos da lista têm o código `A`. O que faz `produtos.ToDictionary(p => p.Codigo)`?",
+      "options": [
+        "Guarda só o último dos dois produtos.",
+        "Guarda só o primeiro dos dois produtos.",
+        "Guarda os dois juntos na mesma chave.",
+        "Dá erro quando chega no código repetido."
+      ],
+      "answerIndex": 3,
+      "explanation": "Uma chave não pode se repetir, e o `ToDictionary` lança `ArgumentException`. Se o repetido é esperado, decida o que fazer: `GroupBy` para juntar, ou `DistinctBy` para ficar com o primeiro.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q16",
+      "code": "CSL-116",
+      "category": "Aplicacao",
+      "concept": "GroupBy",
+      "interleaving": false,
+      "question": "São 100 pedidos, de 4 lojas. Quantas linhas tem `porLoja`?",
+      "visual": {
+        "type": "code",
+        "title": "Resumo.cs",
+        "code": "var porLoja = pedidos\n    .GroupBy(p => p.Loja)\n    .Select(g => new\n    {\n        Loja = g.Key,\n        Total = g.Sum(p => p.Valor)\n    })\n    .ToList();"
+      },
+      "options": [
+        "100, uma para cada pedido",
+        "1, com a soma de todas",
+        "4, uma para cada loja",
+        "25, a média por loja"
+      ],
+      "answerIndex": 2,
+      "explanation": "O `GroupBy` faz um grupo para cada valor diferente de `Loja`. O `Select` transforma **cada grupo** em uma linha: a chave e a soma dos pedidos daquele grupo.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q17",
+      "code": "CSL-117",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "IReadOnlyList",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Quem recebe um `IReadOnlyList` tem a garantia de que a lista nunca mais vai mudar.",
+        "second": "Quem ainda tem a `List` original pode acrescentar itens nela."
+      },
+      "keepOptionOrder": true,
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `IReadOnlyList` é uma **janela** para a lista: por ela você só olha. A lista do outro lado continua viva, e o que o dono muda aparece na janela. Para congelar, entregue uma cópia ou uma `ImmutableArray`.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q18",
+      "code": "CSL-118",
+      "category": "Interleaving",
+      "concept": "LINQ e pipe",
+      "interleaving": true,
+      "question": "No terminal, `cat acessos.log | grep 500 | wc -l`. Em C#, `linhas.Where(...).Count()`. O que os dois têm em comum?",
+      "options": [
+        "Cada etapa recebe o que a anterior soltou.",
+        "Cada etapa grava um arquivo temporário.",
+        "Todas as etapas mudam os dados do começo.",
+        "A última etapa precisa ser escrita antes."
+      ],
+      "answerIndex": 0,
+      "explanation": "Nos dois, os dados passam por uma fila de etapas pequenas: filtrar, depois contar. O **original não muda**. E, nos dois, uma linha pode ir passando sem que tudo precise caber na memória.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-q19",
+      "code": "CSL-119",
+      "category": "Aplicacao",
+      "concept": "Expressão switch",
+      "interleaving": false,
+      "question": "O que acontece com esse código?",
+      "visual": {
+        "type": "code",
+        "title": "Frete.cs",
+        "code": "string Tipo(decimal peso) => peso switch\n{\n    <= 30m  => \"comum\",\n    <= 0.5m => \"carta\",\n    _       => \"pesado\"\n};"
+      },
+      "options": [
+        "Não compila: o segundo caso nunca seria usado.",
+        "Compila, e um pacote de 0,3 kg vira `\"carta\"`.",
+        "Compila, e um pacote de 0,3 kg vira `\"comum\"`.",
+        "Não compila: falta o caso do peso igual a zero."
+      ],
+      "answerIndex": 0,
+      "explanation": "Os casos são testados **de cima para baixo**. Tudo que tem até 0,5 kg já entrou no caso de até 30 kg. O compilador percebe e recusa. Coloque o caso mais específico primeiro.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q20",
+      "code": "CSL-120",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Exceção ou resultado",
+      "interleaving": false,
+      "question": "Marque os casos em que devolver um **resultado** combina mais do que lançar uma exceção:",
+      "options": [
+        "O cupom digitado já venceu.",
+        "O CEP fica fora da entrega.",
+        "A senha do banco foi trocada.",
+        "O id do cliente chegou nulo."
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "Cupom vencido e CEP sem entrega fazem parte do **uso normal**: a tela precisa explicar para a pessoa. Senha do banco errada e id nulo são defeitos. Aí a exceção ajuda, porque para tudo e deixa rastro.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q21",
+      "code": "CSL-121",
+      "category": "Aplicacao",
+      "concept": "Erro escondido",
+      "interleaving": false,
+      "question": "O endereço da API foi digitado errado na configuração. O que acontece na loja?",
+      "visual": {
+        "type": "code",
+        "title": "FreteServico.cs",
+        "code": "try\n{\n    return await transportadora.CotarAsync(cep);\n}\ncatch\n{\n    return null; // a tela mostra: sem frete para este CEP\n}"
+      },
+      "options": [
+        "A tela mostra o erro, com o endereço que falhou.",
+        "A loja para, até alguém arrumar a configuração.",
+        "A tela usa o último frete que tinha dado certo.",
+        "Todos veem \"sem frete\", e ninguém sabe da falha."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `catch` sem tipo pega tudo e joga fora o motivo. Um **defeito** vira uma resposta que parece normal. Pegue só o erro que você sabe tratar, registre no log e deixe o resto subir.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q22",
+      "code": "CSL-122",
+      "category": "Conceitual",
+      "concept": "throw",
+      "interleaving": false,
+      "question": "Dentro de um `catch (Exception ex)`, qual a diferença entre `throw;` e `throw ex;`?",
+      "options": [
+        "`throw ex;` guarda o erro, sem lançar de novo.",
+        "`throw ex;` lança mais rápido o mesmo erro.",
+        "`throw;` mantém a linha onde o erro nasceu.",
+        "`throw;` apaga a mensagem que o erro trazia."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `throw ex;` recomeça o caminho do erro a partir dali, e você perde a linha original. O `throw;` relança o erro **com o rastro completo**.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q23",
+      "code": "CSL-123",
+      "category": "Aplicacao",
+      "concept": "Restrição de genérico",
+      "interleaving": false,
+      "question": "Essa linha não compila. O que falta nela?",
+      "visual": {
+        "type": "code",
+        "title": "Fabrica.cs",
+        "code": "static T Criar<T>() => new T();"
+      },
+      "options": [
+        "`where T : class`, para garantir o objeto.",
+        "`where T : new()`, para garantir o construtor.",
+        "`where T : struct`, para garantir a cópia.",
+        "`T?` no retorno, para aceitar um valor nulo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Dentro do método, `T` pode ser qualquer tipo, e nem todo tipo tem construtor sem parâmetros. O `where T : new()` é uma promessa: quem chamar só pode usar um tipo que tenha.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q24",
+      "code": "CSL-124",
+      "category": "Interleaving",
+      "concept": "Aviso no pipeline",
+      "interleaving": true,
+      "question": "O compilador avisa que um `switch` não cobre todos os status. Como fazer esse aviso **barrar** a mudança no pipeline?",
+      "options": [
+        "Tratar aviso como erro no build.",
+        "Rodar o build duas vezes por envio.",
+        "Esconder os avisos para ler o log.",
+        "Trocar o `switch` por vários `if`."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um aviso que não barra nada acaba ignorado. Com `TreatWarningsAsErrors`, o build falha, e a integração contínua segura a mudança. Sem o caso, o programa quebra só quando o status novo aparecer.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-q25",
+      "code": "CSL-125",
+      "category": "Conceitual",
+      "concept": "Atributo",
+      "interleaving": false,
+      "question": "Você criou o atributo `[Auditavel]` e marcou a classe `Produto`. Nenhuma mudança é registrada. Por quê?",
+      "options": [
+        "Falta a classe herdar de `Auditavel`.",
+        "Falta compilar no modo de produção.",
+        "Falta criar um objeto com essa marca.",
+        "Falta um código que procure a marca."
+      ],
+      "answerIndex": 3,
+      "explanation": "O atributo é uma **etiqueta** colada no tipo. Sozinho, ele não faz nada. Alguém precisa perguntar, com `Attribute.IsDefined`, se a classe tem a marca, e só então registrar a mudança.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-q26",
+      "code": "CSL-126",
+      "category": "Aplicacao",
+      "concept": "Leitura de JSON",
+      "interleaving": false,
+      "question": "O que aparece na tela?",
+      "visual": {
+        "type": "code",
+        "title": "Cotacao.cs",
+        "code": "class Cotacao { public decimal Preco { get; set; } }\n\nvar json = \"\"\"{ \"valor\": 25.90 }\"\"\";\nvar c = JsonSerializer.Deserialize<Cotacao>(json)!;\nConsole.WriteLine(c.Preco);"
+      },
+      "options": [
+        "`25,90`, porque só existe um número.",
+        "`0`, porque nenhum campo combinou.",
+        "Erro, porque falta o campo `Preco`.",
+        "Nada, porque o valor lido é nulo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Por padrão, o campo desconhecido é ignorado, e a propriedade fica com o valor inicial: zero. Marque a propriedade como `required`, e a leitura **falha na hora**, dizendo qual campo faltou.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-q27",
+      "code": "CSL-127",
+      "category": "Aplicacao",
+      "concept": "Cultura",
+      "interleaving": false,
+      "question": "O servidor está em português do Brasil. A transportadora manda o texto `1.50`. Quanto vale `decimal.Parse(texto)`?",
+      "options": [
+        "1,50, porque o ponto vira vírgula.",
+        "1, porque a leitura para no ponto.",
+        "150, porque o ponto separa milhar.",
+        "Erro, porque o ponto é recusado."
+      ],
+      "answerIndex": 2,
+      "explanation": "Em português, o ponto separa milhares e é simplesmente pulado. Para dados entre sistemas, diga a cultura: `decimal.Parse(texto, CultureInfo.InvariantCulture)`. A cultura da pessoa só entra na hora de **mostrar**.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-q28",
+      "code": "CSL-128",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Enum no JSON",
+      "interleaving": false,
+      "question": "A transportadora manda `\"status\": \"Entregue\"`. Na sua classe, `Status` é um enum. Marque o que é verdade:",
+      "options": [
+        "Sem conversor, a leitura termina em erro.",
+        "Sem conversor, o status fica com o zero.",
+        "`JsonStringEnumConverter` lê esse texto.",
+        "`JsonStringEnumConverter` cria um valor novo."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O padrão do `System.Text.Json` é ler e escrever o **número** do enum. O conversor troca para o nome. Um nome que não existe no seu enum continua dando erro, e isso é bom: você fica sabendo do status novo.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-q29",
+      "code": "CSL-129",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "Teste com dado real",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Um teste com um JSON inventado pode passar, e a leitura do JSON verdadeiro falhar.",
+        "second": "O JSON inventado tem o formato que você imaginou, e não o que o outro sistema manda."
+      },
+      "keepOptionOrder": true,
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 0,
+      "explanation": "O teste confere o seu código contra a sua **ideia** do formato. Se o campo real é um objeto e você imaginou um texto, os dois lados do teste estão errados juntos. Guarde uma resposta verdadeira, sem dados pessoais, e teste com ela.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-q30",
+      "code": "CSL-130",
+      "category": "Interleaving",
+      "concept": "Texto e transação",
+      "interleaving": true,
+      "question": "Um texto do navegador tem 900 letras, e a coluna do registro aceita 500. Registro e pedido são gravados juntos: tudo ou nada. O que evita perder o pedido?",
+      "options": [
+        "Cortar o texto no limite antes de gravar.",
+        "Repetir a gravação até o banco aceitar.",
+        "Gravar o registro antes, e o pedido depois.",
+        "Pedir que o cliente use outro navegador."
+      ],
+      "answerIndex": 0,
+      "explanation": "Na mesma transação, a falha do registro desfaz o pedido junto. O registro é **secundário**, então ele se ajusta. Cuidado com o corte: `texto[..500]` dá erro em texto curto. Use `texto[..Math.Min(500, texto.Length)]`.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "csharp-m1-fc01",
+      "front": "O que acontece em `var b = a` quando `a` é um `struct`? E quando é uma `class`?",
+      "back": "No `struct`, o valor é copiado. Na `class`, copia-se a referência, e as duas variáveis levam ao mesmo objeto.",
+      "tag": "Tipos de valor",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc02",
+      "front": "Por que dinheiro vai em `decimal`, e não em `double`?",
+      "back": "O `decimal` guarda em base 10, então 0,1 é exato. O `double` guarda em base 2 e só chega perto.",
+      "tag": "Números",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc03",
+      "front": "Quanto dá `Math.Round(2.5m)`? Como arredondar \"para cima no meio\"?",
+      "back": "Dá 2: o padrão vai para o par mais próximo. Para dar 3, passe `MidpointRounding.AwayFromZero`.",
+      "tag": "Números",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc04",
+      "front": "Qual a diferença entre `int?` e `string?`?",
+      "back": "`int?` é outro tipo de verdade, com `HasValue`. `string?` é a mesma `string`, com um aviso para o compilador.",
+      "tag": "Nulos",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc05",
+      "front": "O que fazem `?.`, `??` e `??=`?",
+      "back": "`?.` só segue se não for nulo. `??` dá um valor reserva. `??=` só atribui quando a variável está nula.",
+      "tag": "Nulos",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc06",
+      "front": "`ToUniversalTime` ou `SpecifyKind`: qual converte a hora?",
+      "back": "`ToUniversalTime` converte: 14h de Brasília vira 17h. `SpecifyKind` só troca a etiqueta, e a hora fica igual.",
+      "tag": "Datas",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc07",
+      "front": "Por que guardar um vencimento como `DateTime` à meia-noite em UTC dá problema?",
+      "back": "Em Brasília, esse instante é 21h do dia anterior. O vencimento aparece um dia antes. Use `DateOnly`.",
+      "tag": "Datas",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc08",
+      "front": "Quanto dá `10 / 4` em C#? Por quê?",
+      "back": "Dá 2. Os dois são inteiros, então a divisão é inteira. Com `10 / 4m`, dá 2,5.",
+      "tag": "Números",
+      "week": 1
+    },
+    {
+      "id": "csharp-m1-fc09",
+      "front": "Por que trocar `set` público por um método como `Confirmar()`?",
+      "back": "O método confere a regra antes de mudar. Com `set` público, cada parte do programa precisa lembrar da regra.",
+      "tag": "Encapsulamento",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc10",
+      "front": "O que o `==` compara em uma `class` e em um `record`?",
+      "back": "Na `class`, se é o mesmo objeto. No `record`, se o tipo e todos os campos são iguais.",
+      "tag": "Records",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc11",
+      "front": "Dois `record` com listas de mesmo conteúdo são iguais?",
+      "back": "Não, se forem duas listas. O campo `List` é comparado pelo endereço, e não item por item.",
+      "tag": "Records",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc12",
+      "front": "O que quer dizer que o `with` faz uma cópia rasa?",
+      "back": "Ele copia os campos. Se um campo é uma lista, a cópia e o original apontam para a mesma lista.",
+      "tag": "Records",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc13",
+      "front": "O que ganha quem troca `string codigo` por um tipo `CodigoProduto`?",
+      "back": "A limpeza e a regra ficam no construtor. Quem recebe um `CodigoProduto` sabe que ele já foi conferido.",
+      "tag": "Objeto de valor",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc14",
+      "front": "Quando o construtor de um `struct` não roda?",
+      "back": "Em `default` e em posições novas de um array. Tudo começa zerado, e uma `string` lá dentro fica nula.",
+      "tag": "Objeto de valor",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc15",
+      "front": "`(StatusPedido)99` dá erro?",
+      "back": "Não. O enum aceita qualquer inteiro, mesmo sem nome. Confira com `Enum.IsDefined` o que vem de fora.",
+      "tag": "Enum",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc16",
+      "front": "Quando usar `interface`, e quando usar `abstract class`?",
+      "back": "`interface` diz o que o tipo sabe fazer. `abstract class` também entrega código pronto, mas cada classe só herda de uma.",
+      "tag": "Classes",
+      "week": 2
+    },
+    {
+      "id": "csharp-m1-fc17",
+      "front": "O que o `Where` faz no momento em que é chamado?",
+      "back": "Quase nada: guarda a receita. O filtro roda quando alguém percorre o resultado, como `Count`, `foreach` ou `ToList`.",
+      "tag": "Execução adiada",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc18",
+      "front": "Você usa `Sum()` e depois `Max()` sobre a mesma consulta LINQ. Quantas vezes ela roda?",
+      "back": "Duas. Cada uma percorre tudo de novo. Se a consulta é cara, guarde o resultado com `ToList()`.",
+      "tag": "Execução adiada",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc19",
+      "front": "Procurar 20 mil códigos em uma `List` de 20 mil. Por que demora?",
+      "back": "O `Contains` da `List` olha um por um, para cada busca. Com `HashSet` ou `Dictionary`, cada busca vai quase direto.",
+      "tag": "Coleções",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc20",
+      "front": "Como ler um `Dictionary` sem erro quando a chave pode faltar?",
+      "back": "Com `TryGetValue`. O acesso com colchetes lança `KeyNotFoundException`.",
+      "tag": "Coleções",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc21",
+      "front": "O que acontece ao remover um item da `List` dentro do `foreach` que a percorre?",
+      "back": "Na volta seguinte, dá `InvalidOperationException`. Use `RemoveAll`, ou percorra uma cópia.",
+      "tag": "Coleções",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc22",
+      "front": "`First`, `FirstOrDefault` e `Single`: o que cada um faz se não achar?",
+      "back": "`First` e `Single` dão erro. `FirstOrDefault` devolve o padrão: nulo ou zero. `Single` também reclama se achar dois.",
+      "tag": "LINQ",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc23",
+      "front": "O que são `Func<int, bool>` e `Action<int>`?",
+      "back": "Tipos que guardam uma função. `Func<int, bool>` recebe um `int` e devolve `bool`. `Action<int>` recebe e não devolve nada.",
+      "tag": "Lambdas",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc24",
+      "front": "Um `for` cria três lambdas que usam `i`. Depois do laço, o que elas mostram?",
+      "back": "3, 3 e 3. Elas guardam a variável `i`, e não o valor da hora. Copie para outra variável dentro do laço.",
+      "tag": "Lambdas",
+      "week": 3
+    },
+    {
+      "id": "csharp-m1-fc25",
+      "front": "O que é o `T` em `Resultado<T>`?",
+      "back": "Um tipo que quem usa escolhe. A mesma classe serve para `Resultado<Frete>` e `Resultado<Pedido>`, com o compilador conferindo.",
+      "tag": "Genéricos",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc26",
+      "front": "Para que serve `where T : class`?",
+      "back": "Limita o `T` a tipos de referência. O compilador recusa quem tentar usar `int`, por exemplo.",
+      "tag": "Genéricos",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc27",
+      "front": "O que testa `if (pedido is { Itens.Count: > 0 })`?",
+      "back": "Que `pedido` não é nulo e que tem pelo menos um item, tudo de uma vez.",
+      "tag": "Padrões",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc28",
+      "front": "Em um `switch`, por que a ordem dos casos importa?",
+      "back": "O primeiro que serve ganha. Coloque os casos mais específicos antes dos mais gerais.",
+      "tag": "Padrões",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc29",
+      "front": "O que acontece se nenhum caso da expressão `switch` servir?",
+      "back": "Dá `SwitchExpressionException` com o programa rodando. O compilador avisa antes, com o CS8509.",
+      "tag": "Padrões",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc30",
+      "front": "Cupom vencido: exceção ou resultado? E o banco fora do ar?",
+      "back": "Cupom vencido é resultado, porque é uso normal. Banco fora do ar é exceção, e vai para o log.",
+      "tag": "Erros",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc31",
+      "front": "Para que serve o `when` em `catch (HttpRequestException ex) when (...)`?",
+      "back": "Só entra no `catch` se a condição for verdadeira. Os outros erros seguem subindo, com o rastro inteiro.",
+      "tag": "Erros",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc32",
+      "front": "Qual o risco de `catch { return null; }`?",
+      "back": "Esconder um defeito como se fosse resposta normal. Ninguém fica sabendo, e a causa se perde.",
+      "tag": "Erros",
+      "week": 4
+    },
+    {
+      "id": "csharp-m1-fc33",
+      "front": "O que um atributo como `[Auditavel]` faz sozinho?",
+      "back": "Nada. É uma marca. Um código precisa procurar por ela, com reflexão, e decidir o que fazer.",
+      "tag": "Atributos",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc34",
+      "front": "O que é reflexão?",
+      "back": "O programa olhar para os próprios tipos enquanto roda: quais propriedades existem, quais marcas eles têm. Custa mais do que o código direto.",
+      "tag": "Reflexão",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc35",
+      "front": "O JSON não tem um campo que a sua classe espera. O que acontece por padrão?",
+      "back": "Nada avisa: a propriedade fica com o valor inicial, como zero ou nulo. Com `required`, a leitura dá erro.",
+      "tag": "JSON",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc36",
+      "front": "Como ler `cod_rastreio` em uma propriedade chamada `Codigo`?",
+      "back": "Com `[JsonPropertyName(\"cod_rastreio\")]` em cima da propriedade.",
+      "tag": "JSON",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc37",
+      "front": "Que diferença faz usar `JsonSerializerOptions.Web`?",
+      "back": "Escreve os nomes com inicial minúscula e lê sem ligar para maiúsculas. Sem ele, `\"preco\"` não acha `Preco`.",
+      "tag": "JSON",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc38",
+      "front": "Quando usar `CultureInfo.InvariantCulture`?",
+      "back": "Para ler e escrever dados entre sistemas e arquivos. A cultura da pessoa fica só para mostrar na tela.",
+      "tag": "Texto",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc39",
+      "front": "O que faz `texto[..100]` se o texto tem 20 letras?",
+      "back": "Dá `ArgumentOutOfRangeException`. Limite antes: `texto[..Math.Min(100, texto.Length)]`.",
+      "tag": "Texto",
+      "week": 5
+    },
+    {
+      "id": "csharp-m1-fc40",
+      "front": "Para que servem `^` e `$` em uma expressão regular?",
+      "back": "Prendem o começo e o fim. Sem eles, `[A-Z]{2}[0-9]{4}` aceita um texto maior que só contém o código.",
+      "tag": "Texto",
+      "week": 5
+    }
+  ]
+}

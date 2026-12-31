@@ -1,0 +1,335 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: Strategy, Factory e Builder",
+      "detail": "Troque uma cadeia de if por peças e diga quem escolhe cada uma"
+    },
+    {
+      "title": "Semana 2: peças na frente de peças",
+      "detail": "Preveja o que muda quando duas camadas trocam de ordem"
+    },
+    {
+      "title": "Semana 3: State e Template Method",
+      "detail": "Desenhe o mapa de um pedido e ache o estado sem saída"
+    },
+    {
+      "title": "Semana 4: avisar, pedir e encadear",
+      "detail": "Separe o que faz parte da ação do que só quer saber que ela aconteceu"
+    },
+    {
+      "title": "Semana 5: regras que se combinam",
+      "detail": "Combine três regras sem escrever um if novo"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "puzzle",
+      "title": "Peças que se trocam",
+      "text": "**O cálculo do frete tem 90 linhas de `if`, um para cada loja.** Strategy: cada conta vira uma peça com a mesma forma. Factory: um lugar só escolhe a peça. Builder: monta aos poucos e confere no fim. Com uma conta só, não use nenhum.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Troque só a conta",
+          "text": "O pedido é o mesmo. A peça encaixada decide como o frete é calculado."
+        },
+        {
+          "title": "Nome errado na configuração",
+          "text": "A loja digitou \"pesso\". Uma fábrica dá frete grátis em silêncio. A outra recusa e mostra o nome."
+        },
+        {
+          "title": "Montar em passos",
+          "text": "O builder recebe uma parte de cada vez. No fim, confere se falta o destino."
+        }
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "Uma peça na frente de outra",
+      "text": "**A API da transportadora responde 200 mesmo quando deu erro.** Adapter traduz. Facade simplifica. Decorator acrescenta, com a mesma forma. Proxy controla o acesso. Null Object não faz nada, de um jeito válido. Muda o motivo.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O tradutor",
+          "text": "A API de fora fala em gramas e esconde o erro. O adaptador entrega quilos e um resultado claro."
+        },
+        {
+          "title": "A ordem das camadas",
+          "text": "Duas chamadas iguais. Com a memória por fora, o contador vê uma. Com o contador por fora, ele vê duas."
+        },
+        {
+          "title": "Um porteiro para cada um",
+          "text": "Se cada pedido traz o seu porteiro, os dois entram juntos. Um porteiro só organiza a fila."
+        }
+      ]
+    },
+    {
+      "icon": "route",
+      "title": "Estados e roteiros",
+      "text": "**O gerente recusou o pedido, e ninguém consegue mais mexer nele.** Escreva o mapa: de cada status, para onde dá para ir. State: cada status vira uma peça, quando a ação muda com ele. Template Method: roteiro fixo, passos que variam.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "O status sem saída",
+          "text": "Num mapa, o pedido recusado não vai a lugar nenhum. No outro, ele volta para o rascunho."
+        },
+        {
+          "title": "Roteiro fixo, passos que mudam",
+          "text": "Conferir a permissão vem sempre primeiro. Só a frase e o link mudam de um tipo para outro."
+        },
+        {
+          "title": "Dez classes ou uma tabela",
+          "text": "As dez filhas só mudavam o nome e a rota. Isso é dado: uma classe e uma tabela bastam."
+        }
+      ]
+    },
+    {
+      "icon": "bell",
+      "title": "Falar sem se conhecer",
+      "text": "**O e-mail caiu, e nenhuma loja consegue vender.** Observer: anuncia um fato, e quem quer ouve. Command: o pedido de ação vira objeto. Mediator: um centro entrega a mensagem. Chain: cada elo barra ou passa adiante.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "O que precisa e o que só quer saber",
+          "text": "Com o e-mail dentro da confirmação, a queda dele para a venda. Como ouvinte, a venda segue."
+        },
+        {
+          "title": "Fila de porteiros",
+          "text": "Registro, identidade, permissão. Cada um barra ou passa adiante, e a ordem importa."
+        },
+        {
+          "title": "Um objeto que dá para desfazer",
+          "text": "O comando guarda o preço antigo. Por isso, sabe voltar."
+        }
+      ]
+    },
+    {
+      "icon": "list-checks",
+      "title": "Regras como peças",
+      "text": "**Cada loja quer uma regra de aprovação diferente.** Specification: a regra é um objeto que diz sim ou não. Composite: um grupo de regras também é uma regra. No último degrau, ela vira dado. Singleton: um só para todos, com cuidado.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Um só para todos",
+          "text": "A mesma caixa serve às duas lojas. A loja 2 escreve nela, e a loja 1 lê o número errado."
+        },
+        {
+          "title": "Regras que viram árvore",
+          "text": "As folhas perguntam. Os galhos juntam as respostas. A raiz decide."
+        },
+        {
+          "title": "Recusar na hora de salvar",
+          "text": "A regra diz \"totl\". Uma tela aceita, e a regra nunca dispara. A outra recusa e mostra a palavra."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Padrão de projeto Strategy",
+        "by": "Renato Augusto",
+        "youtube": "DzlXwgsc_AU",
+        "length": "22:12",
+        "why": "O padrão do começo ao fim. Repare em que momento os `if` somem.",
+        "week": 1
+      },
+      {
+        "title": "Decorator, a teoria",
+        "by": "Otávio Miranda",
+        "youtube": "p3Dh7VjxudE",
+        "length": "16:48",
+        "why": "Tem capítulos: intenção, aplicação e consequências do Decorator.",
+        "week": 2
+      },
+      {
+        "title": "Template Method, a teoria",
+        "by": "Otávio Miranda",
+        "youtube": "-nSOKE4f2gA",
+        "length": "14:48",
+        "why": "Intenção, estrutura e implementação do Template Method.",
+        "week": 3
+      },
+      {
+        "title": "Padrão de projeto Observer",
+        "by": "Renato Augusto",
+        "youtube": "mv9JxI85Ac8",
+        "length": "20:53",
+        "why": "O padrão com exemplo. Pergunte: o que acontece aqui se um ouvinte falhar?",
+        "week": 4
+      },
+      {
+        "title": "O padrão que virou vilão: Singleton",
+        "by": "Código Fonte TV",
+        "youtube": "yimeXZ1twWs",
+        "length": "12:36",
+        "why": "Como fazer um Singleton, por que ele é criticado e uma alternativa.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Strategy",
+        "by": "Refactoring Guru, em português",
+        "url": "https://refactoring.guru/pt-br/design-patterns/strategy",
+        "open": "Abrir a página",
+        "why": "Problema, solução, estrutura e quando usar, com desenhos.",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "Padrões de projeto",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap6.html",
+        "open": "Ler o capítulo",
+        "why": "Seções 6.2, fábrica, e 6.8, Strategy. Leia também a 6.13: quando não usar padrões.",
+        "week": 1,
+        "kind": "livro"
+      },
+      {
+        "title": "Adapter",
+        "by": "Refactoring Guru, em português",
+        "url": "https://refactoring.guru/pt-br/design-patterns/adapter",
+        "open": "Abrir a página",
+        "why": "O tradutor entre duas formas. No fim, a página compara com Decorator, Proxy e Facade.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Padrões de projeto",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap6.html",
+        "open": "Ler o capítulo",
+        "why": "Seções 6.4 a 6.7: proxy, adaptador, fachada e decorador, nessa ordem.",
+        "week": 2,
+        "kind": "livro"
+      },
+      {
+        "title": "State",
+        "by": "Refactoring Guru, em português",
+        "url": "https://refactoring.guru/pt-br/design-patterns/state",
+        "open": "Abrir a página",
+        "why": "Começa pela máquina de estados com condicionais e mostra quando virar classes.",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Template Method",
+        "by": "Refactoring Guru, em português",
+        "url": "https://refactoring.guru/pt-br/design-patterns/template-method",
+        "open": "Abrir a página",
+        "why": "O esqueleto na classe mãe e os passos nas filhas. Compare com o Strategy.",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Observer",
+        "by": "Refactoring Guru, em português",
+        "url": "https://refactoring.guru/pt-br/design-patterns/observer",
+        "open": "Abrir a página",
+        "why": "Quem anuncia, quem ouve e quando usar. Há links para Mediator, Command e Chain.",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Middleware do ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0",
+        "open": "Abrir a página",
+        "why": "A corrente de elos que você já usa. Leia a parte sobre a ordem do middleware.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Specifications",
+        "by": "Eric Evans e Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/apsupp/spec.pdf",
+        "open": "Abrir o PDF",
+        "why": "O texto original do padrão. Leia o começo e a parte de especificações compostas.",
+        "week": 5,
+        "kind": "pdf"
+      },
+      {
+        "title": "Rules Engine",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/RulesEngine.html",
+        "open": "Ler o artigo",
+        "why": "Curto. Por que desconfiar de um motor de regras grande e genérico.",
+        "week": 5,
+        "kind": "artigo"
+      }
+    ]
+  },
+  "sources": {
+    "padroes-m2-q01": [],
+    "padroes-m2-q02": [],
+    "padroes-m2-q03": [],
+    "padroes-m2-q04": [],
+    "padroes-m2-q05": [],
+    "padroes-m2-q06": [],
+    "padroes-m2-q07": [],
+    "padroes-m2-q08": [],
+    "padroes-m2-q09": [],
+    "padroes-m2-q10": [],
+    "padroes-m2-q11": [],
+    "padroes-m2-q12": [],
+    "padroes-m2-q13": [],
+    "padroes-m2-q14": [],
+    "padroes-m2-q15": [],
+    "padroes-m2-q16": [],
+    "padroes-m2-q17": [],
+    "padroes-m2-q18": [],
+    "padroes-m2-q19": [],
+    "padroes-m2-q20": [],
+    "padroes-m2-q21": [],
+    "padroes-m2-q22": [],
+    "padroes-m2-q23": [],
+    "padroes-m2-q24": [],
+    "padroes-m2-q25": [],
+    "padroes-m2-q26": [],
+    "padroes-m2-q27": [],
+    "padroes-m2-q28": [],
+    "padroes-m2-q29": [],
+    "padroes-m2-q30": [],
+    "padroes-m2-fc01": [],
+    "padroes-m2-fc02": [],
+    "padroes-m2-fc03": [],
+    "padroes-m2-fc04": [],
+    "padroes-m2-fc05": [],
+    "padroes-m2-fc06": [],
+    "padroes-m2-fc07": [],
+    "padroes-m2-fc08": [],
+    "padroes-m2-fc09": [],
+    "padroes-m2-fc10": [],
+    "padroes-m2-fc11": [],
+    "padroes-m2-fc12": [],
+    "padroes-m2-fc13": [],
+    "padroes-m2-fc14": [],
+    "padroes-m2-fc15": [],
+    "padroes-m2-fc16": [],
+    "padroes-m2-fc17": [],
+    "padroes-m2-fc18": [],
+    "padroes-m2-fc19": [],
+    "padroes-m2-fc20": [],
+    "padroes-m2-fc21": [],
+    "padroes-m2-fc22": [],
+    "padroes-m2-fc23": [],
+    "padroes-m2-fc24": [],
+    "padroes-m2-fc25": [],
+    "padroes-m2-fc26": [],
+    "padroes-m2-fc27": [],
+    "padroes-m2-fc28": [],
+    "padroes-m2-fc29": [],
+    "padroes-m2-fc30": [],
+    "padroes-m2-fc31": [],
+    "padroes-m2-fc32": [],
+    "padroes-m2-fc33": [],
+    "padroes-m2-fc34": [],
+    "padroes-m2-fc35": [],
+    "padroes-m2-fc36": [],
+    "padroes-m2-fc37": [],
+    "padroes-m2-fc38": [],
+    "padroes-m2-fc39": [],
+    "padroes-m2-fc40": []
+  }
+}

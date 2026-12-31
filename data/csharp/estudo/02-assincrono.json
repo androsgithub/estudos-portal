@@ -1,0 +1,287 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: async e await",
+      "detail": "Espere a rede sem prender o servidor"
+    },
+    {
+      "title": "Semana 2: cancelamento, prazo e chamadas HTTP",
+      "detail": "Fale com um serviço que atrasa, recusa ou cai"
+    },
+    {
+      "title": "Semana 3: recursos e acesso exclusivo",
+      "detail": "Feche o que abriu e deixe entrar um de cada vez"
+    },
+    {
+      "title": "Semana 4: trabalho em segundo plano",
+      "detail": "Faça depois, sem perder e sem fazer duas vezes"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "hourglass",
+      "title": "Esperar sem ficar parado",
+      "text": "**Três cotações de frete, um segundo cada. A tela leva três segundos, e com muita gente a API trava, com o processador folgado.** Para procurar: `await`, thread, `Task.WhenAll` e `.Result`. Diga quem está esperando o quê.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O garçom não espera na cozinha",
+          "text": "Com `await`, a thread entrega o pedido e atende outra mesa. Com `.Result`, ela fica parada na porta."
+        },
+        {
+          "title": "Uma de cada vez ou juntas",
+          "text": "Três cotações em fila levam 3 segundos. Começando juntas, levam 1."
+        },
+        {
+          "title": "A tarefa sem dono",
+          "text": "Sem `await`, o erro acontece e ninguém vê. O programa segue como se tivesse dado certo."
+        }
+      ]
+    },
+    {
+      "icon": "timer",
+      "title": "O outro sistema vai falhar",
+      "text": "**A transportadora caiu às 10h. A sua loja parou junto, e o log só diz \"422\".** Para procurar: `CancellationToken`, prazo, corpo da resposta e `IHttpClientFactory`. Diga o que a loja deveria fazer em cada falha.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "O pedido de parar",
+          "text": "A pessoa fecha a aba. Se o token chega à consulta, ela para. Se não chega, ela roda até o fim."
+        },
+        {
+          "title": "O motivo estava no corpo",
+          "text": "O código 422 diz que recusou. O corpo da resposta diz por quê."
+        },
+        {
+          "title": "200 com um não dentro",
+          "text": "O status diz que deu certo, e o corpo diz que está em manutenção. Confira os dois."
+        }
+      ]
+    },
+    {
+      "icon": "lock",
+      "title": "Um de cada vez, e a porta aberta depois",
+      "text": "**Duas etiquetas saíram misturadas na mesma folha. Você colocou uma trava, e na sexta a impressão parou de vez.** Para procurar: `using`, `SemaphoreSlim`, `finally` e `AsyncLocal`. Diga quem pega a trava, quem devolve e quando.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "A torneira que se fecha",
+          "text": "O `using` fecha o arquivo na saída do bloco, mesmo quando dá erro no meio."
+        },
+        {
+          "title": "Um por vez na impressora",
+          "text": "Sem trava, duas etiquetas saem na mesma folha. Com a trava, a segunda espera a primeira."
+        },
+        {
+          "title": "A chave ficou lá dentro",
+          "text": "Quem já está com a trava pede a trava de novo. Ele espera por ele mesmo, para sempre."
+        }
+      ]
+    },
+    {
+      "icon": "repeat",
+      "title": "Trabalho que ninguém está olhando",
+      "text": "**O painel mostra tudo verde. O cliente diz que o e-mail nunca chegou.** Para procurar: `BackgroundService`, escopo, fila de jobs e cron em UTC. Diga como o trabalho pode \"dar certo\" sem ter feito nada.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Um erro não encerra o turno",
+          "text": "Sem `try` no laço, um erro para o programa inteiro. Com `try`, ele anota e tenta na próxima volta."
+        },
+        {
+          "title": "Acordou cedo demais",
+          "text": "O job chega 160 ms antes da hora, desiste sem avisar, e o painel marca sucesso."
+        },
+        {
+          "title": "Quatro horas de quem?",
+          "text": "O cron diz 4h, em UTC. Em Brasília é 1h, bem na manutenção da transportadora."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Async e await no C#",
+        "by": "Giaretta",
+        "youtube": "_rvVFgRWSX4",
+        "length": "15:57",
+        "why": "O que muda no desempenho. Antes, diga por que três esperas em fila somam o tempo.",
+        "week": 1
+      },
+      {
+        "title": "Usando async e await",
+        "by": "Jose Carlos Macoratti",
+        "youtube": "sYBhpA-ZEHI",
+        "length": "8:44",
+        "why": "Curto: transforma um código comum em assíncrono, passo a passo.",
+        "week": 1
+      },
+      {
+        "title": "Usar o HttpClient sem criar problemas",
+        "by": "Andre Okazaki",
+        "youtube": "B9ry9Wcy-0k",
+        "length": "18:14",
+        "why": "Tem um capítulo com os erros e outro com o jeito certo. Pause entre os dois e tente corrigir.",
+        "week": 2
+      },
+      {
+        "title": "Cancelar operações assíncronas",
+        "by": "Jose Carlos Macoratti",
+        "youtube": "yDtjevq67cE",
+        "length": "15:43",
+        "why": "Como cancelar uma operação em andamento. Procure onde o token é passado adiante.",
+        "week": 2
+      },
+      {
+        "title": "Dispose e blocos using",
+        "by": "André Lima",
+        "youtube": "AL9bnJmzGIc",
+        "length": "14:20",
+        "why": "De 2017, e a ideia é a mesma: o que o .NET não fecha sozinho. Hoje o `using` também funciona sem chaves.",
+        "week": 3
+      },
+      {
+        "title": "Worker Services com .NET",
+        "by": "Luis Felipe (LuisDev)",
+        "youtube": "aXSSdNLTejQ",
+        "length": "11:42",
+        "why": "O que é e como criar um, com o `BackgroundService`. Veja se o laço dele trata o erro.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Programação assíncrona em C#",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/",
+        "open": "Abrir a página",
+        "why": "O exemplo do café da manhã: a ordem das tarefas muda o tempo total.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Cenários assíncronos",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/async-scenarios",
+        "open": "Abrir a página",
+        "why": "Quando é espera de rede, quando é conta pesada, e o que usar em cada caso.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Diretrizes do HttpClient",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/networking/http/httpclient-guidelines",
+        "open": "Abrir a página",
+        "why": "Curto: por que reaproveitar, e o que acontece com o DNS e as portas.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Cancelamento em threads",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/threading/cancellation-in-managed-threads",
+        "open": "Abrir a página",
+        "why": "Procure a parte que diz que cancelar é um pedido, e a dos tokens ligados.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Usar objetos que precisam ser fechados",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/standard/garbage-collection/using-objects",
+        "open": "Abrir a página",
+        "why": "O `using`, o `try` com `finally` e por que os dois dão no mesmo.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "SemaphoreSlim",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.semaphoreslim",
+        "open": "Abrir a página",
+        "why": "Leia os comentários e o exemplo. O exemplo usa mais de uma vaga: o que muda com uma só?",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Usar serviços com escopo em um BackgroundService",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/scoped-service",
+        "open": "Abrir a página",
+        "why": "O exemplo completo do escopo. Compare com o laço da aula.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Tarefas em segundo plano no ASP.NET Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/host/hosted-services",
+        "open": "Abrir a página",
+        "why": "Procure a tarefa com timer e a fila na memória. O que se perde quando o programa reinicia?",
+        "week": 4,
+        "kind": "documentação"
+      }
+    ]
+  },
+  "sources": {
+    "csharp-m2-q01": [],
+    "csharp-m2-q02": [],
+    "csharp-m2-q03": [],
+    "csharp-m2-q04": [],
+    "csharp-m2-q05": [],
+    "csharp-m2-q06": [],
+    "csharp-m2-q07": [],
+    "csharp-m2-q08": [],
+    "csharp-m2-q09": [],
+    "csharp-m2-q10": [],
+    "csharp-m2-q11": [],
+    "csharp-m2-q12": [],
+    "csharp-m2-q13": [],
+    "csharp-m2-q14": [],
+    "csharp-m2-q15": [],
+    "csharp-m2-q16": [],
+    "csharp-m2-q17": [],
+    "csharp-m2-q18": [],
+    "csharp-m2-q19": [],
+    "csharp-m2-q20": [],
+    "csharp-m2-q21": [],
+    "csharp-m2-q22": [],
+    "csharp-m2-q23": [],
+    "csharp-m2-q24": [],
+    "csharp-m2-fc01": [],
+    "csharp-m2-fc02": [],
+    "csharp-m2-fc03": [],
+    "csharp-m2-fc04": [],
+    "csharp-m2-fc05": [],
+    "csharp-m2-fc06": [],
+    "csharp-m2-fc07": [],
+    "csharp-m2-fc08": [],
+    "csharp-m2-fc09": [],
+    "csharp-m2-fc10": [],
+    "csharp-m2-fc11": [],
+    "csharp-m2-fc12": [],
+    "csharp-m2-fc13": [],
+    "csharp-m2-fc14": [],
+    "csharp-m2-fc15": [],
+    "csharp-m2-fc16": [],
+    "csharp-m2-fc17": [],
+    "csharp-m2-fc18": [],
+    "csharp-m2-fc19": [],
+    "csharp-m2-fc20": [],
+    "csharp-m2-fc21": [],
+    "csharp-m2-fc22": [],
+    "csharp-m2-fc23": [],
+    "csharp-m2-fc24": [],
+    "csharp-m2-fc25": [],
+    "csharp-m2-fc26": [],
+    "csharp-m2-fc27": [],
+    "csharp-m2-fc28": [],
+    "csharp-m2-fc29": [],
+    "csharp-m2-fc30": [],
+    "csharp-m2-fc31": [],
+    "csharp-m2-fc32": []
+  }
+}

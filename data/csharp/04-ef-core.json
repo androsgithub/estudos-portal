@@ -1,0 +1,929 @@
+{
+  "title": "EF Core",
+  "questions": [
+    {
+      "id": "csharp-m4-q01",
+      "code": "CSE-401",
+      "category": "Aplicacao",
+      "concept": "Enum no banco",
+      "interleaving": false,
+      "question": "O status é gravado como número. Alguém põe `AguardandoAprovacao` no meio da lista. O que acontece com os pedidos já gravados?",
+      "visual": {
+        "type": "code",
+        "title": "StatusPedido.cs",
+        "code": "// antes\nenum StatusPedido { Rascunho, Confirmado, Expedido }\n\n// depois\nenum StatusPedido\n{ Rascunho, AguardandoAprovacao, Confirmado, Expedido }"
+      },
+      "options": [
+        "O que era expedido passa a ficar sem status.",
+        "O banco troca os números para acompanhar.",
+        "O que era expedido passa a ler confirmado.",
+        "O programa para de compilar até arrumar."
+      ],
+      "answerIndex": 2,
+      "explanation": "O banco guarda só a **posição**. O 2 queria dizer `Expedido` e agora quer dizer `Confirmado`. Ninguém recebe um erro. Gravar o nome, com `HasConversion<string>()`, evita isso.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q02",
+      "code": "CSE-402",
+      "category": "Conceitual",
+      "concept": "Precisão",
+      "interleaving": false,
+      "question": "O preço 10,1234567 é salvo com este mapeamento, no PostgreSQL. O que fica na tabela?",
+      "visual": {
+        "type": "code",
+        "title": "Banco.cs",
+        "code": "modelo.Entity<Produto>()\n    .Property(p => p.Preco)\n    .HasPrecision(12, 2);"
+      },
+      "options": [
+        "10,12, sem erro e sem aviso.",
+        "10,1234567, com tudo o que veio.",
+        "Nada, porque a gravação falha.",
+        "10, porque a vírgula é cortada."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `HasPrecision(12, 2)` cria uma coluna `numeric(12,2)`, e o banco **arredonda** para caber. Isso serve para preço. Para quantidade em quilo ou metro, peça mais casas, ou a diferença some calada e aparece na conta do fim do mês.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q03",
+      "code": "CSE-403",
+      "category": "Aplicacao",
+      "concept": "Tipo próprio",
+      "interleaving": false,
+      "question": "Sua classe `Codigo` guarda um texto e já o deixa em maiúsculas. Como gravar um `Codigo` em uma coluna de texto?",
+      "options": [
+        "Com uma tabela só para guardar os códigos.",
+        "Com um `ToString()` antes de cada consulta.",
+        "Com uma coluna para cada letra do código.",
+        "Com uma conversão de ida e uma de volta."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `HasConversion` recebe duas funções: de `Codigo` para texto, ao gravar, e de texto para `Codigo`, ao ler. O resto do programa só vê `Codigo`, e a regra das maiúsculas mora em **um lugar só**.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q04",
+      "code": "CSE-404",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Apagar o pai",
+      "interleaving": false,
+      "question": "Marque os pares certos entre a opção de `OnDelete` e o que ocorre ao apagar o pai:",
+      "options": [
+        "`Cascade`: os filhos são apagados.",
+        "`Restrict`: os filhos ficam sem pai.",
+        "`SetNull`: o filho perde a ligação.",
+        "`Cascade`: o banco recusa apagar."
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "`Cascade` leva os filhos junto: bom para os itens de um pedido. `Restrict` **recusa** enquanto houver filhos: bom para um cliente com pedidos. `SetNull` mantém o filho e esvazia a ligação: bom para o vendedor que saiu da empresa.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q05",
+      "code": "CSE-405",
+      "category": "Interleaving",
+      "concept": "Índice único",
+      "interleaving": true,
+      "question": "O código do produto não pode repetir na mesma loja, mas um produto excluído libera o código. Qual regra vai no banco?",
+      "options": [
+        "Índice único do código, em todas as lojas.",
+        "Índice único de loja e código, só nos ativos.",
+        "Uma consulta antes de gravar, em cada tela.",
+        "Índice comum de loja e código, sem ser único."
+      ],
+      "answerIndex": 1,
+      "explanation": "É o **índice único parcial**: `IsUnique()` com `HasFilter(\"excluido_em is null\")`. A consulta antes de gravar ajuda a dar uma mensagem boa, mas duas pessoas ao mesmo tempo passam por ela. Só o banco garante. O assunto volta em Banco de Dados.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q06",
+      "code": "CSE-406",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Classe e tabela",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Uma classe do modelo pode ter propriedades que não viram coluna.",
+        "second": "O EF Core cria sempre uma coluna para cada propriedade da classe."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 2,
+      "explanation": "A I é verdadeira: uma navegação, como `Cliente`, vira ligação, e o `Ignore` tira uma propriedade do modelo. A II é falsa pelo mesmo motivo. **A classe não é a tabela**: o mapeamento é a tradução entre as duas.",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-q07",
+      "code": "CSE-407",
+      "category": "Aplicacao",
+      "concept": "Onde o filtro roda",
+      "interleaving": false,
+      "question": "A loja tem 100 mil pedidos. Quantos saem do banco nesta linha?",
+      "visual": {
+        "type": "code",
+        "title": "Consulta.cs",
+        "code": "var pedidos = await banco.Pedidos.ToListAsync();\n\nreturn pedidos.Where(p => p.Numero == 7);"
+      },
+      "options": [
+        "Só o número 7, filtrado pelo banco.",
+        "Todos, e o filtro roda no programa.",
+        "Só os cem primeiros, por segurança.",
+        "Nenhum, porque a consulta não roda."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `ToListAsync()` **executa** a consulta na hora. O `Where` que vem depois já trabalha com uma lista na memória. Inverta: o filtro antes, e o `ToListAsync()` por último.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q08",
+      "code": "CSE-408",
+      "category": "Conceitual",
+      "concept": "Projeção",
+      "interleaving": false,
+      "question": "A tela mostra número, cliente e total. O que ganha a consulta que usa `Select` com só esses três?",
+      "visual": {
+        "type": "code",
+        "title": "ResumoConsulta.cs",
+        "code": "banco.Pedidos.Select(p => new Resumo(\n    p.Numero,\n    p.Cliente.Nome,\n    p.Itens.Sum(i => i.Quantidade * i.Preco)))"
+      },
+      "options": [
+        "Traz a linha toda, e a tela esconde o resto.",
+        "Traz os itens, e o programa faz a soma.",
+        "Traz tudo uma vez, e depois usa a memória.",
+        "Traz três colunas, e o banco faz a soma."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `Select` vira a lista de colunas do SQL, e o `Sum` vira `sum(...)`. Passa menos dado pela rede, e nada fica **rastreado** no contexto, porque o que voltou não é uma entidade.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q09",
+      "code": "CSE-409",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "O que não vira SQL",
+      "interleaving": false,
+      "question": "Marque as linhas que dão erro no PostgreSQL ao executar:",
+      "options": [
+        "`Where(p => EstaAtrasado(p.CriadoEm))`",
+        "`Where(p => p.Total > 100 && p.Numero < 500)`",
+        "`Where(p => p.CriadoEm.ToString(\"yyyy\") == ano)`",
+        "`Where(p => p.Cliente.Nome.StartsWith(\"Ana\"))`"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O EF Core lê a expressão e procura um SQL igual. `EstaAtrasado` é um método **seu**: o banco não o conhece. O `ToString` com formato também não tem tradução. Escreva a conta na própria consulta, como `p.CriadoEm < limite`, com o limite calculado antes.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q10",
+      "code": "CSE-410",
+      "category": "Aplicacao",
+      "concept": "Sem rastreamento",
+      "interleaving": false,
+      "question": "Uma tela só mostra dados e lê entidades inteiras. O que o `AsNoTracking()` muda?",
+      "options": [
+        "O contexto não guarda cópia do que leu.",
+        "O banco não confere a permissão da loja.",
+        "A consulta devolve os dados de ontem.",
+        "O filtro global deixa de ser aplicado."
+      ],
+      "answerIndex": 0,
+      "explanation": "Sem ele, o contexto guarda cada linha para descobrir depois o que mudou. Em uma tela de leitura, isso é **memória e tempo à toa**. O preço: alterar um desses objetos e chamar `SaveChanges` não grava nada.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q11",
+      "code": "CSE-411",
+      "category": "Interleaving",
+      "concept": "Teste em memória",
+      "interleaving": true,
+      "question": "Um teste com o provedor InMemory passou. No PostgreSQL, a mesma consulta deu erro de tradução. Que ajuste no pipeline pega isso antes?",
+      "options": [
+        "Rodar o teste InMemory três vezes seguidas.",
+        "Rodar os testes só depois de ir à produção.",
+        "Rodar os testes de consulta em um banco real.",
+        "Rodar o InMemory com muito mais registros."
+      ],
+      "answerIndex": 2,
+      "explanation": "O InMemory executa o C# na memória: ele **não traduz nada** para SQL. No CI, um contêiner do PostgreSQL ao lado dos testes mostra o erro no pull request.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q12",
+      "code": "CSE-412",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Execução adiada",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Montar uma consulta com `Where` e `OrderBy` já vai ao banco.",
+        "second": "Um `IQueryable` guarda a descrição da consulta, e não o resultado."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa e a II é verdadeira. A ida ao banco acontece no fim, no `ToListAsync`, no `CountAsync` ou em um `foreach`. É por isso que você pode juntar filtros aos poucos e ainda ter **uma consulta só**.",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-q13",
+      "code": "CSE-413",
+      "category": "Aplicacao",
+      "concept": "N+1",
+      "interleaving": false,
+      "question": "A lista tem 100 pedidos. Quantas idas ao banco este código faz?",
+      "visual": {
+        "type": "code",
+        "title": "Lista.cs",
+        "code": "var pedidos = await banco.Pedidos.ToListAsync();\n\nforeach (var p in pedidos)\n    await banco.Entry(p)\n        .Reference(x => x.Cliente).LoadAsync();"
+      },
+      "options": [
+        "1: o EF Core junta todas em uma só.",
+        "2: a de pedidos e a dos clientes.",
+        "200: duas idas para cada pedido.",
+        "101: a da lista e uma por pedido."
+      ],
+      "answerIndex": 3,
+      "explanation": "É o problema **N+1**: uma consulta traz a lista, e cada linha faz mais uma. No seu PC, com 5 pedidos, ninguém nota. Um `Include`, ou melhor, um `Select` com o nome do cliente, faz tudo em uma ida.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q14",
+      "code": "CSE-414",
+      "category": "Conceitual",
+      "concept": "Rastreamento",
+      "interleaving": false,
+      "question": "Só o status foi trocado. O que o `SaveChangesAsync` manda para o banco?",
+      "visual": {
+        "type": "code",
+        "title": "Expedir.cs",
+        "code": "var pedido = await banco.Pedidos\n    .FirstAsync(p => p.Id == id);\n\npedido.Status = StatusPedido.Expedido;\nawait banco.SaveChangesAsync();"
+      },
+      "options": [
+        "Um `UPDATE` só da coluna do status.",
+        "Um `UPDATE` de todas as colunas.",
+        "Nada, porque faltou o `Update()`.",
+        "Um `DELETE` e um `INSERT` do pedido."
+      ],
+      "answerIndex": 0,
+      "explanation": "O contexto guardou como o pedido era quando foi lido. Ao salvar, ele compara e grava **só a diferença**. Chamar `Update()` aqui atrapalha: marca tudo como mudado, e pode gravar por cima do que outra pessoa acabou de alterar.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q15",
+      "code": "CSE-415",
+      "category": "Aplicacao",
+      "concept": "Duas listas",
+      "interleaving": false,
+      "question": "Um pedido tem 10 itens e 10 avisos. Com dois `Include` na mesma consulta, quantas linhas o banco devolve?",
+      "options": [
+        "20, porque as duas listas ficam em sequência.",
+        "100, porque cada item casa com cada aviso.",
+        "21, porque vai uma linha a mais do pedido.",
+        "10, porque cada linha leva um item e um aviso."
+      ],
+      "answerIndex": 1,
+      "explanation": "O `JOIN` de duas listas faz todas as **combinações**. Com `AsSplitQuery()`, são três consultas e 21 linhas ao todo: 1 do pedido, 10 itens e 10 avisos. O preço são três idas ao banco, e os dados podem mudar entre uma e outra.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q16",
+      "code": "CSE-416",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "SaveChanges",
+      "interleaving": false,
+      "question": "Marque o que é verdade sobre uma chamada de `SaveChangesAsync`:",
+      "options": [
+        "Grava tudo, ou então não grava nada.",
+        "Abre uma transação para cada objeto.",
+        "Um erro deixa os outros já salvos.",
+        "Leva as mudanças de várias tabelas."
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O EF Core abre **uma transação** e põe tudo dentro. Se o pedido falha, a mensagem que ia junto também não fica. Por isso, chame uma vez, no fim da operação. Duas chamadas seguidas são duas transações, e o programa pode cair no meio.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q17",
+      "code": "CSE-417",
+      "category": "Aplicacao",
+      "concept": "Depois da falha",
+      "interleaving": false,
+      "question": "Um `SaveChanges` falhou por código repetido. No mesmo contexto, você adiciona outro produto e salva. O que acontece?",
+      "options": [
+        "Salva o novo: o contexto se limpa no erro.",
+        "Salva os dois: na segunda vez ele aceita.",
+        "Falha de novo: o repetido continua na fila.",
+        "Salva o novo e apaga o produto repetido."
+      ],
+      "answerIndex": 2,
+      "explanation": "O objeto que falhou segue marcado como `Added`, e a próxima gravação **tenta ele outra vez**. Solte com `Entry(x).State = EntityState.Detached`, ou melhor, comece com um contexto novo.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q18",
+      "code": "CSE-418",
+      "category": "Interleaving",
+      "concept": "Efeito em cadeia",
+      "interleaving": true,
+      "question": "O log do contêiner mostra 900 consultas quase iguais em uma única requisição. O que você procura no código primeiro?",
+      "options": [
+        "Uma imagem Docker sem o cache.",
+        "Uma transação aberta duas vezes.",
+        "Uma consulta dentro de um laço.",
+        "Uma rota escrita com dois verbos."
+      ],
+      "answerIndex": 2,
+      "explanation": "Muitas consultas iguais, mudando só o código no fim, são a cara do **N+1**. Aumentar a memória do contêiner só esconde. Traga tudo em uma ida: junte os códigos e use `Contains`, ou faça a projeção na primeira consulta.",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-q19",
+      "code": "CSE-419",
+      "category": "Aplicacao",
+      "concept": "Filtro global",
+      "interleaving": false,
+      "question": "Um relatório novo mostrou pedidos de todas as lojas: faltou o `Where`. O que evita que isso se repita?",
+      "options": [
+        "Um filtro global no mapeamento do pedido.",
+        "Um aviso escrito no início de cada consulta.",
+        "Um `Where` conferido na tela do relatório.",
+        "Um índice na coluna da loja em cada tabela."
+      ],
+      "answerIndex": 0,
+      "explanation": "Com o `HasQueryFilter`, a condição da loja entra **sozinha** em toda consulta. O seguro vira o normal, e ver tudo passa a exigir um `IgnoreQueryFilters()`, que chama a atenção em uma revisão.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q20",
+      "code": "CSE-420",
+      "category": "Aplicacao",
+      "concept": "Filtro congelado",
+      "interleaving": false,
+      "question": "A primeira requisição é da loja A. O que a loja B recebe em seguida?",
+      "visual": {
+        "type": "code",
+        "title": "Banco.cs",
+        "code": "protected override void OnModelCreating(ModelBuilder m)\n{\n    var atual = loja.Id;\n    m.Entity<Pedido>()\n        .HasQueryFilter(p => p.LojaId == atual);\n}"
+      },
+      "options": [
+        "Os pedidos da loja B, como o esperado.",
+        "Uma lista vazia, porque a loja mudou.",
+        "Um erro, porque o modelo já foi criado.",
+        "Os pedidos da loja A, sem nenhum erro."
+      ],
+      "answerIndex": 3,
+      "explanation": "O `OnModelCreating` roda **uma vez**, e o modelo fica guardado para todos. O valor da variável `atual` foi junto. Use uma propriedade do contexto, `p.LojaId == LojaAtual`: essa o EF Core lê de novo a cada consulta.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q21",
+      "code": "CSE-421",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "O que escapa",
+      "interleaving": false,
+      "question": "O pedido tem filtro global e um interceptador de exclusão lógica. Marque o que escapa deles:",
+      "options": [
+        "O `SqlQuery`, do filtro da loja",
+        "O `Include`, do filtro da loja",
+        "O `Remove`, do seu interceptador",
+        "O `ExecuteDelete`, do interceptador"
+      ],
+      "answerIndices": [
+        0,
+        3
+      ],
+      "explanation": "O `SqlQuery` manda o **seu** SQL, e a loja precisa estar nele. O `ExecuteDelete` apaga direto, sem passar pelo `SaveChanges`, e a linha some de verdade. O `Include` leva o filtro da entidade, e o `Remove` passa pelo `SaveChanges`.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q22",
+      "code": "CSE-422",
+      "category": "Aplicacao",
+      "concept": "Ordem dos interceptadores",
+      "interleaving": false,
+      "question": "A auditoria registrou \"cliente apagado\", mas ele está na tabela, com data de exclusão. O que houve?",
+      "options": [
+        "A auditoria leu a tabela errada.",
+        "A auditoria olhou antes da troca.",
+        "O banco desfez a exclusão dele.",
+        "O filtro global apagou a data."
+      ],
+      "answerIndex": 1,
+      "explanation": "Os interceptadores rodam na ordem em que foram adicionados. A exclusão lógica troca o \"apagar\" por uma alteração. Se a auditoria roda **antes** dela, anota o que ia acontecer, e não o que aconteceu. Ponha a auditoria depois.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q23",
+      "code": "CSE-423",
+      "category": "Aplicacao",
+      "concept": "Auditoria",
+      "interleaving": false,
+      "question": "A auditoria grava o navegador do usuário em uma coluna de 200 letras, na mesma transação. Um navegador mandou 230. O que acontece?",
+      "options": [
+        "O texto é cortado pelo banco.",
+        "O pedido também não é salvo.",
+        "Só a auditoria fica de fora.",
+        "O pedido é salvo duas vezes."
+      ],
+      "answerIndex": 1,
+      "explanation": "O PostgreSQL **recusa** o texto maior, e a transação inteira volta atrás. Um registro de apoio derrubou a venda. Corte antes de gravar tudo o que vem de fora: navegador, endereço, mensagem de erro.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q24",
+      "code": "CSE-424",
+      "category": "Interleaving",
+      "concept": "Filtro e botão",
+      "interleaving": true,
+      "question": "A tela diz \"Excluir pedido\", mas o pedido só é marcado e pode voltar. Qual texto ajuda mais a pessoa?",
+      "options": [
+        "\"Linha marcada em excluido_em\"",
+        "\"Tem certeza? Não há volta\"",
+        "\"Operação concluída (código 0)\"",
+        "\"Pedido excluído. Desfazer\""
+      ],
+      "answerIndex": 3,
+      "explanation": "A exclusão lógica permite **desfazer**, e a tela deve oferecer isso, na língua da pessoa. O nome da coluna não diz nada a ela. Avisar que não há volta seria mentira.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q25",
+      "code": "CSE-425",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Exclusão lógica",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Marcar o pedido como excluído também marca os itens dele.",
+        "second": "O interceptador só troca as entidades que ele foi escrito para tratar."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa e a II é verdadeira. Pior: se os itens estavam carregados, o `Remove` do pedido marca os itens para **apagar de verdade**. O pedido fica e os itens somem. Trate os filhos também, e teste isso.",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-q26",
+      "code": "CSE-426",
+      "category": "Aplicacao",
+      "concept": "Ler a migration",
+      "interleaving": false,
+      "question": "Você trocou `Fone`, um texto, por `Telefone`, um número. A migration gerada tem isto. O que acontece ao aplicar?",
+      "visual": {
+        "type": "code",
+        "title": "20260201_Telefone.cs",
+        "code": "m.DropColumn(name: \"fone\", table: \"cliente\");\n\nm.AddColumn<long>(name: \"telefone\", table: \"cliente\",\n    nullable: false, defaultValue: 0L);"
+      },
+      "options": [
+        "Os telefones gravados são perdidos.",
+        "Os telefones vão para a coluna nova.",
+        "O banco recusa e avisa do risco.",
+        "A coluna antiga fica guardada."
+      ],
+      "answerIndex": 0,
+      "explanation": "O EF Core viu uma coluna sumir e outra nascer. Ele não sabe que são a mesma. **Leia sempre a migration** antes de aplicar. Aqui você cria a coluna nova, copia os dados com `Sql(...)` e só depois tira a antiga.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q27",
+      "code": "CSE-427",
+      "category": "Aplicacao",
+      "concept": "Migration aplicada",
+      "interleaving": false,
+      "question": "Uma migration já rodou em produção e tem um erro. O que você faz?",
+      "options": [
+        "Edita o arquivo dela e publica outra vez.",
+        "Apaga o arquivo e gera um com o mesmo nome.",
+        "Cria outra migration, que corrige a primeira.",
+        "Muda a tabela à mão e deixa o arquivo igual."
+      ],
+      "answerIndex": 2,
+      "explanation": "O banco guarda o **nome** das migrations que já rodaram, na tabela `__EFMigrationsHistory`. A editada não roda de novo onde já rodou. Quem criar um banco do zero teria um esquema, e a produção, outro.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q28",
+      "code": "CSE-428",
+      "category": "Conceitual",
+      "concept": "Token de concorrência",
+      "interleaving": false,
+      "question": "Ana e Rui abrem o mesmo pedido. Ana salva. Rui salva depois, com um token de concorrência no pedido. O que ocorre?",
+      "visual": {
+        "type": "code",
+        "title": "log do SQL",
+        "code": "UPDATE pedido SET status = @p0\nWHERE id = @p1 AND xmin = @p2\nRETURNING xmin;"
+      },
+      "options": [
+        "O `UPDATE` de Rui espera a Ana fechar a tela.",
+        "O `UPDATE` de Rui apaga o da Ana, sem aviso.",
+        "O `UPDATE` de Rui junta as duas alterações.",
+        "O `UPDATE` de Rui não acha a linha, e há erro."
+      ],
+      "answerIndex": 3,
+      "explanation": "O EF Core põe a versão lida no `WHERE`. A Ana já mudou a versão, então **zero linhas** são alteradas, e vem a `DbUpdateConcurrencyException`. Quem decide o que fazer é você: o comum é avisar o Rui e mostrar o pedido atual.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q29",
+      "code": "CSE-429",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "InMemory e banco real",
+      "interleaving": false,
+      "question": "Marque o que o provedor InMemory aceita e o PostgreSQL recusa:",
+      "options": [
+        "Dois produtos com o mesmo código único",
+        "Um pedido novo, com número ainda livre",
+        "Um item de um pedido que não existe",
+        "Uma consulta que filtra pelo número"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "O InMemory é um dicionário na memória. Ele não confere **índice único**, ligação entre tabelas nem tamanho de texto. O teste fica verde e a produção quebra. Para testar gravação, use um banco de verdade.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q30",
+      "code": "CSE-430",
+      "category": "Aplicacao",
+      "concept": "Hora local",
+      "interleaving": false,
+      "question": "O teste em SQLite passou. No PostgreSQL, esta linha dá erro ao salvar em uma coluna `timestamptz`. Qual é a correção?",
+      "visual": {
+        "type": "code",
+        "title": "Pedido.cs",
+        "code": "pedido.ExpedidoEm = DateTime.Now;\nawait banco.SaveChangesAsync();"
+      },
+      "options": [
+        "Trocar por `DateTime.UtcNow`.",
+        "Trocar a coluna por um texto.",
+        "Trocar por `DateTime.Today`.",
+        "Somar 3 horas ao `Now`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O Npgsql só aceita **UTC** nessa coluna. O `Now` e o `Today` vêm marcados como hora local, e somar 3 horas muda o valor, mas não a marca. Se a gravação vem depois de uma chamada externa, o erro chega tarde: o outro sistema já fez a parte dele.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q31",
+      "code": "CSE-431",
+      "category": "Interleaving",
+      "concept": "Migration e publicação",
+      "interleaving": true,
+      "question": "Durante a troca de versão, a API velha e a nova rodam juntas. Qual migration é segura nessa hora?",
+      "options": [
+        "A que troca o nome de uma coluna em uso.",
+        "A que só cria uma coluna que aceita nulo.",
+        "A que apaga a coluna que só a velha usa.",
+        "A que torna obrigatória uma coluna nova."
+      ],
+      "answerIndex": 1,
+      "explanation": "A versão velha ainda lê e grava. Ela **não conhece** a coluna nova, então só não pode ser obrigada a preenchê-la. Trocar o nome ou apagar quebra a velha no meio da troca. Isso fica para outra publicação, quando ela já saiu.",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-q32",
+      "code": "CSE-432",
+      "type": "assertion_reason",
+      "keepOptionOrder": true,
+      "category": "Conceitual",
+      "concept": "Duas pessoas ao mesmo tempo",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Consultar se o código existe antes de gravar garante que ele não vai repetir.",
+        "second": "Duas requisições podem consultar ao mesmo tempo e não achar nada."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "answerIndex": 3,
+      "explanation": "A I é falsa, e a II mostra por quê. Entre a consulta e a gravação há um espaço. Quem garante é o **índice único**: a segunda gravação falha com `DbUpdateException`, e você transforma isso em um 409.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "csharp-m4-fc01",
+      "front": "O que é o `DbContext`?",
+      "back": "Uma conversa com o banco. Ele sabe o mapeamento, monta as consultas e anota as mudanças até você salvar.",
+      "tag": "DbContext",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc02",
+      "front": "Quanto tempo um `DbContext` deve viver?",
+      "back": "Pouco: uma operação. Em uma API, uma requisição. Ele cresce a cada linha lida e não aceita dois usos ao mesmo tempo.",
+      "tag": "DbContext",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc03",
+      "front": "Onde fica o mapeamento, e por que não em atributos na entidade?",
+      "back": "No `OnModelCreating` ou em classes de configuração. Assim a entidade fica com as regras dela, sem saber do banco.",
+      "tag": "Mapeamento",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc04",
+      "front": "O que faz o `HasConversion<string>()` em um enum?",
+      "back": "Grava o nome em vez do número. Mudar a ordem do enum deixa de estragar o que já está gravado.",
+      "tag": "Conversão",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc05",
+      "front": "O que quer dizer `HasPrecision(18, 6)`?",
+      "back": "Até 18 algarismos no total, com 6 depois da vírgula. O que passar das 6 casas é arredondado.",
+      "tag": "Precisão",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc06",
+      "front": "Qual a vantagem de um `Guid` como chave, em vez de 1, 2, 3?",
+      "back": "O programa cria o código antes de gravar, e ninguém adivinha o próximo. O preço: ocupa mais e é ruim de ditar por telefone.",
+      "tag": "Chaves",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc07",
+      "front": "Qual a diferença entre `ClienteId` e `Cliente` em um pedido?",
+      "back": "`ClienteId` é a coluna. `Cliente` é a navegação: o objeto do outro lado, que só vem se você pedir.",
+      "tag": "Relações",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc08",
+      "front": "Quando usar `Restrict` em vez de `Cascade`?",
+      "back": "Quando o filho tem valor sozinho. Apagar um cliente não pode levar os pedidos dele.",
+      "tag": "Relações",
+      "week": 1
+    },
+    {
+      "id": "csharp-m4-fc09",
+      "front": "Qual a diferença entre `IQueryable` e `IEnumerable`?",
+      "back": "`IQueryable` descreve a consulta, e o filtro vira SQL. `IEnumerable` percorre objetos, e o filtro roda no programa.",
+      "tag": "IQueryable",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc10",
+      "front": "Quais chamadas fazem a consulta ir ao banco?",
+      "back": "`ToListAsync`, `FirstOrDefaultAsync`, `CountAsync`, `AnyAsync` e percorrer com `foreach`.",
+      "tag": "IQueryable",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc11",
+      "front": "O que é uma **projeção**?",
+      "back": "Um `Select` que monta só o que a tela usa. Traz menos colunas, deixa a soma com o banco e não rastreia nada.",
+      "tag": "Projeção",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc12",
+      "front": "Como ver o SQL que o EF Core vai mandar?",
+      "back": "Chame `ToQueryString()` na consulta, ou ligue o log de comandos. Leia o SQL antes de dizer que a consulta é boa.",
+      "tag": "Consulta",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc13",
+      "front": "Quando usar `AnyAsync` em vez de `CountAsync`?",
+      "back": "Quando a pergunta é \"existe algum?\". O `Any` para no primeiro. O `Count` conta todos.",
+      "tag": "Consulta",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc14",
+      "front": "O que quer dizer *could not be translated*?",
+      "back": "Há um pedaço de C# que o EF Core não sabe escrever em SQL. Troque a expressão, ou faça essa parte depois de trazer poucos dados.",
+      "tag": "Tradução",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc15",
+      "front": "Por que um método seu funciona no último `Select`, e não no `Where`?",
+      "back": "O último `Select` pode rodar no programa, com as linhas já lidas. O `Where` decide quais linhas saem do banco.",
+      "tag": "Tradução",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc16",
+      "front": "Por que `Skip` e `Take` precisam de um `OrderBy`?",
+      "back": "Sem ordem, o banco devolve como quiser. A mesma linha pode sair em duas páginas, e outra em nenhuma.",
+      "tag": "Paginação",
+      "week": 2
+    },
+    {
+      "id": "csharp-m4-fc17",
+      "front": "Quais são os cinco estados de um objeto no contexto?",
+      "back": "`Unchanged` (igual ao banco), `Modified` (mudou), `Added` (vai entrar), `Deleted` (vai sair) e `Detached` (o contexto não conhece).",
+      "tag": "Rastreamento",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc18",
+      "front": "Como o EF Core sabe o que mudou?",
+      "back": "Ele guarda os valores de quando leu a linha e compara na hora de salvar.",
+      "tag": "Rastreamento",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc19",
+      "front": "O que é o problema **N+1**?",
+      "back": "Uma consulta traz a lista, e cada item da lista faz mais uma. Cem pedidos viram 101 idas ao banco.",
+      "tag": "N+1",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc20",
+      "front": "O que acontece se você ler `pedido.Cliente` sem ter pedido o cliente?",
+      "back": "Vem nulo, sem erro e sem aviso. Peça com `Include`, ou traga só o campo em um `Select`.",
+      "tag": "Include",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc21",
+      "front": "O que o `AsSplitQuery` faz?",
+      "back": "Troca um `JOIN` gigante por uma consulta por lista. São menos linhas repetidas e mais idas ao banco.",
+      "tag": "Include",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc22",
+      "front": "O que é a **unidade de trabalho**?",
+      "back": "Juntar todas as mudanças de uma operação e gravar de uma vez. No EF Core, é o `DbContext` com um `SaveChanges` no fim.",
+      "tag": "SaveChanges",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc23",
+      "front": "Por que evitar `Update()` em um objeto que o contexto leu?",
+      "back": "Ele marca todas as colunas como mudadas. Sem ele, só vai o que mudou de verdade.",
+      "tag": "Update",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc24",
+      "front": "Quando usar `ExecuteUpdateAsync`?",
+      "back": "Para mudar muitas linhas com uma regra só, sem trazer nada. Ele vai direto ao banco e pula os interceptadores do `SaveChanges`.",
+      "tag": "Em massa",
+      "week": 3
+    },
+    {
+      "id": "csharp-m4-fc25",
+      "front": "O que é um **filtro global de consulta**?",
+      "back": "Uma condição escrita uma vez no mapeamento, que o EF Core põe em toda consulta daquela entidade.",
+      "tag": "Filtro global",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc26",
+      "front": "Por que dar nome aos filtros, no EF Core 10?",
+      "back": "Para desligar só um. `IgnoreQueryFilters([\"Excluido\"])` mostra os excluídos e mantém o filtro da loja.",
+      "tag": "Filtro global",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc27",
+      "front": "O que fazer ao usar `IgnoreQueryFilters()` sem nome?",
+      "back": "Repor à mão a condição da loja e escrever o motivo ao lado. Sem isso, a consulta vê todas as lojas.",
+      "tag": "Filtro global",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc28",
+      "front": "O que é **exclusão lógica**?",
+      "back": "Marcar a linha com uma data em vez de apagar. Ela some das telas, mas continua na tabela e pode voltar.",
+      "tag": "Exclusão lógica",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc29",
+      "front": "Que problema a exclusão lógica cria para um código único?",
+      "back": "O excluído continua ocupando o código. A saída é um índice único parcial, que só olha para os ativos.",
+      "tag": "Exclusão lógica",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc30",
+      "front": "O que é um **interceptador** do EF Core?",
+      "back": "Um código que roda em volta de uma ação do contexto, como salvar. Serve para o que vale em toda gravação.",
+      "tag": "Interceptador",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc31",
+      "front": "Por que a auditoria vem depois da exclusão lógica?",
+      "back": "Para ver a mudança final. Antes dela, a auditoria anotaria um \"apagado\" que não aconteceu.",
+      "tag": "Interceptador",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc32",
+      "front": "O que um interceptador custa para quem lê o código?",
+      "back": "Ele age sem aparecer no método que salva. Use para poucas regras gerais, e nunca para regra de um caso só.",
+      "tag": "Interceptador",
+      "week": 4
+    },
+    {
+      "id": "csharp-m4-fc33",
+      "front": "O que é uma **migration**?",
+      "back": "Um arquivo com um passo de mudança do banco. Ele vai para o Git e roda uma vez em cada banco, sempre na mesma ordem.",
+      "tag": "Migration",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc34",
+      "front": "Por que nunca editar uma migration aplicada?",
+      "back": "O banco guarda só o nome dela e não roda outra vez. Os bancos ficariam diferentes entre si. Crie uma nova.",
+      "tag": "Migration",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc35",
+      "front": "Como dividir uma coluna em duas sem perder dados?",
+      "back": "Crie as novas aceitando nulo, copie com `Sql(\"UPDATE ...\")`, torne obrigatórias e só então apague a antiga.",
+      "tag": "Migration",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc36",
+      "front": "O que é **concorrência otimista**?",
+      "back": "Ninguém trava nada ao ler. Ao gravar, você confere se a versão ainda é a que leu. Se mudou, a gravação é recusada.",
+      "tag": "Concorrência",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc37",
+      "front": "O que pode servir de token de concorrência no PostgreSQL?",
+      "back": "A coluna interna `xmin`, que muda a cada gravação da linha. No EF Core, uma propriedade `uint` com `IsRowVersion()`.",
+      "tag": "Concorrência",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc38",
+      "front": "Qual a diferença entre `DbUpdateException` e `DbUpdateConcurrencyException`?",
+      "back": "A primeira: o banco recusou, por exemplo um código repetido. A segunda, mais específica: a linha já não era a que você leu.",
+      "tag": "Exceções",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc39",
+      "front": "Por que não testar gravação com o provedor InMemory?",
+      "back": "Ele não confere índice único, ligação entre tabelas nem tamanho, e não gera SQL. O verde dele não diz nada sobre o banco real.",
+      "tag": "Provedores",
+      "week": 5
+    },
+    {
+      "id": "csharp-m4-fc40",
+      "front": "O SQLite serve para testar no lugar do PostgreSQL?",
+      "back": "Em parte. Ele gera SQL e confere índices, mas aceita textos maiores que o limite e hora local. Rode também no banco real.",
+      "tag": "Provedores",
+      "week": 5
+    }
+  ]
+}

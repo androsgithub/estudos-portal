@@ -1,0 +1,881 @@
+{
+  "title": "Padrões de projeto",
+  "questions": [
+    {
+      "id": "padroes-m2-q01",
+      "code": "PCP-101",
+      "category": "Aplicacao",
+      "concept": "Strategy",
+      "interleaving": false,
+      "question": "Quanto este código escreve?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "// GratisAcimaDe(minimo, senao)   FretePorPeso(porKg)\nvar regra = new GratisAcimaDe(200m, new FretePorPeso(3m));\n\n// Calcular(pesoKg, totalDoPedido)\nConsole.WriteLine(regra.Calcular(4m, 150m));"
+      },
+      "options": [
+        "0, pela regra do grátis.",
+        "12, pela conta do peso.",
+        "200, pelo valor mínimo.",
+        "162, somando ao total."
+      ],
+      "answerIndex": 1,
+      "explanation": "O total é 150, abaixo de 200. Então a peça de fora repassa para a de dentro: 4 kg vezes 3. Uma regra dentro da outra evitou um `if` novo.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q02",
+      "code": "PCP-102",
+      "category": "Aplicacao",
+      "concept": "Factory",
+      "interleaving": false,
+      "question": "A configuração da loja diz `pesso`, com erro de digitação. O que a fábrica de frete deve fazer?",
+      "options": [
+        "Usar frete zero, para não travar a venda.",
+        "Usar a primeira regra que está na lista.",
+        "Recusar com um erro que mostra o nome.",
+        "Procurar sozinha o nome mais parecido."
+      ],
+      "answerIndex": 2,
+      "explanation": "Um valor padrão esconde o engano: todos ganham frete grátis e ninguém percebe. O erro claro, no início, é barato de consertar.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q03",
+      "code": "PCP-103",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Builder",
+      "interleaving": false,
+      "question": "Marque os casos em que um Builder ajuda:",
+      "options": [
+        "Um `record` com três campos obrigatórios",
+        "Um pedido de teste, dito em poucas palavras",
+        "Uma conta que só recebe o peso e o preço",
+        "Um objeto com partes e regras entre elas"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "O Builder compensa quando montar é complicado, ou quando o teste precisa dizer só o que importa. Para três campos, o construtor já é claro.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q04",
+      "code": "PCP-104",
+      "category": "Conceitual",
+      "concept": "Strategy",
+      "interleaving": false,
+      "question": "Neste código, qual parte é a estratégia?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "var emOrdem = pedidos.OrderBy(p => p.Total);"
+      },
+      "options": [
+        "A lista com os pedidos.",
+        "O método `OrderBy`.",
+        "O resultado ordenado.",
+        "A função `p => p.Total`."
+      ],
+      "answerIndex": 3,
+      "explanation": "O jeito de ordenar é fixo. O **critério** é a peça que você troca. Em C#, uma função já é uma estratégia, sem precisar de interface.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q05",
+      "code": "PCP-105",
+      "category": "Aplicacao",
+      "concept": "Strategy",
+      "interleaving": false,
+      "question": "Só existe um jeito de calcular o desconto, e ninguém pediu outro. Criar uma `IRegraDeDesconto` agora é:",
+      "options": [
+        "um custo sem ganho, até surgir a segunda.",
+        "obrigatório, para o código ser testável.",
+        "necessário, para a conta usar `decimal`.",
+        "o único jeito de escapar de um `switch`."
+      ],
+      "answerIndex": 0,
+      "explanation": "Uma conta pura já é fácil de testar direto. A segunda regra, quando vier, mostra onde o corte deve ficar.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q06",
+      "code": "PCP-106",
+      "category": "Interleaving",
+      "concept": "Strategy",
+      "interleaving": true,
+      "question": "Publicar tudo de uma vez, em azul e verde ou aos poucos são **estratégias** de publicação. O que elas têm em comum com o padrão?",
+      "options": [
+        "Cada uma publica uma versão diferente.",
+        "Muda o jeito de publicar, e não a versão.",
+        "Todas elas dependem de um Kubernetes.",
+        "Só uma delas pode existir por projeto."
+      ],
+      "answerIndex": 1,
+      "explanation": "O objetivo e a forma são os mesmos: pôr esta versão no ar. O que se troca é **como**. É a mesma divisão entre quem usa e a peça.",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-q07",
+      "code": "PCP-201",
+      "category": "Aplicacao",
+      "concept": "Adapter",
+      "interleaving": false,
+      "question": "A API de fora responde 200, com um campo `erro` no corpo, quando o CEP não existe. Onde tratar isso?",
+      "options": [
+        "Em cada tela que mostra o frete.",
+        "No banco, com um valor padrão.",
+        "No Adapter, que fala com a API.",
+        "No `catch` geral do programa."
+      ],
+      "answerIndex": 2,
+      "explanation": "O Adapter é o único que conhece a forma deles. Dali para dentro, só circula a sua: um valor, ou \"sem entrega\". As telas não precisam saber.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q08",
+      "code": "PCP-202",
+      "category": "Aplicacao",
+      "concept": "Decorator",
+      "interleaving": false,
+      "question": "`FreteComMemoria` guarda as cotações repetidas. Quanto vale `contado.Total` no fim?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "var contado = new FreteContado(new FreteDeTeste());\nIFrete frete = new FreteComMemoria(contado);\n\nfrete.Cotar(\"01001-000\", 1m);\nfrete.Cotar(\"01001-000\", 1m);"
+      },
+      "options": [
+        "0, porque a memória respondeu às duas.",
+        "1, porque a segunda veio da memória.",
+        "2, porque foram feitas duas chamadas.",
+        "4, porque cada camada conta de novo."
+      ],
+      "answerIndex": 1,
+      "explanation": "A chamada entra pela camada de fora. A primeira passa e é guardada. A segunda para na memória, e o contador, que está dentro, nem fica sabendo.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q09",
+      "code": "PCP-203",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Proxy",
+      "interleaving": false,
+      "question": "Marque o que o Decorator e o Proxy têm em comum:",
+      "options": [
+        "Cumprem a interface da peça de dentro",
+        "Traduzem uma forma de dados em outra",
+        "Ficam entre quem chama e a peça real",
+        "Juntam vários serviços numa só entrada"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Os dois têm a mesma forma e guardam outra peça. O Decorator **acrescenta** algo. O Proxy **decide** se e quando a chamada passa. Traduzir é Adapter, e juntar é Facade.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q10",
+      "code": "PCP-204",
+      "category": "Conceitual",
+      "concept": "Null Object",
+      "interleaving": false,
+      "question": "A versão \"desligada\" cumpre a interface e não faz nada. Em qual caso ela é honesta?",
+      "options": [
+        "Cobrança, que responde \"está paga\".",
+        "Fila, que inventa o número da tarefa.",
+        "Estoque, que diz haver 999 unidades.",
+        "Log de depuração, que deixa de gravar."
+      ],
+      "answerIndex": 3,
+      "explanation": "Null Object serve quando ninguém sente falta do que não aconteceu. Nos outros três, quem chama toma uma decisão com base numa resposta inventada.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q11",
+      "code": "PCP-205",
+      "category": "Aplicacao",
+      "concept": "Proxy",
+      "interleaving": false,
+      "question": "A impressora aceita uma chamada por vez. Cada requisição cria o seu próprio `UmaPorVez`. O que acontece?",
+      "visual": {
+        "type": "code",
+        "title": "UmaPorVez.cs",
+        "code": "public class UmaPorVez(IImpressora real) : IImpressora\n{\n    private readonly SemaphoreSlim _vez = new(1, 1);\n    // espera a vez, imprime e libera\n}"
+      },
+      "options": [
+        "Duas chamadas ainda entram juntas.",
+        "A segunda espera a primeira acabar.",
+        "A impressora recusa as duas chamadas.",
+        "O código não compila sem `static`."
+      ],
+      "answerIndex": 0,
+      "explanation": "Há um semáforo por requisição, e cada um só vê a si mesmo. O porteiro precisa ser **o mesmo** para todos, por exemplo com `AddSingleton`.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q12",
+      "code": "PCP-206",
+      "category": "Interleaving",
+      "concept": "Proxy",
+      "interleaving": true,
+      "question": "Um proxy reverso, como o nginx, fica na frente do site. Por que ele tem o mesmo nome do padrão?",
+      "options": [
+        "Traduz o HTTP para um outro formato.",
+        "Junta todos os sites num arquivo só.",
+        "Tem a mesma forma e controla a entrada.",
+        "Guarda uma cópia do código do site."
+      ],
+      "answerIndex": 2,
+      "explanation": "Quem chama fala HTTP com ele como falaria com o site. No meio, ele decide: repassa, barra, responde do cache ou manda para outra cópia.",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-q13",
+      "code": "PCP-301",
+      "category": "Aplicacao",
+      "concept": "Máquina de estados",
+      "interleaving": false,
+      "question": "Só `Expedido` e `Cancelado` são finais. Qual é o defeito deste mapa?",
+      "visual": {
+        "type": "code",
+        "title": "Mapa.cs",
+        "code": "Saidas = new()\n{\n    [Rascunho] = [Aguardando, Cancelado],\n    [Aguardando] = [Confirmado, Recusado, Cancelado],\n    [Recusado] = [],\n    [Confirmado] = [Expedido, Cancelado],\n    [Expedido] = [],\n    [Cancelado] = [],\n};"
+      },
+      "options": [
+        "O pedido recusado fica preso ali.",
+        "O `Recusado` devia vir primeiro.",
+        "Falta uma classe para cada status.",
+        "O rascunho não pode ser cancelado."
+      ],
+      "answerIndex": 0,
+      "explanation": "Um status sem saída, que não é um fim de verdade, é defeito. Com o mapa em dados, um teste de uma linha acha todos.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q14",
+      "code": "PCP-302",
+      "category": "Conceitual",
+      "concept": "State",
+      "interleaving": false,
+      "question": "State e Strategy trocam uma peça por outra. Quem decide a troca no **State**?",
+      "options": [
+        "A fábrica, que lê a configuração dela.",
+        "Quem usa, na hora de criar o objeto.",
+        "O próprio estado, que indica o próximo.",
+        "O banco, com uma chave estrangeira."
+      ],
+      "answerIndex": 2,
+      "explanation": "No Strategy, alguém de fora escolhe a peça. No State, a ação feita num estado devolve o estado seguinte, e quem usa nem percebe.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q15",
+      "code": "PCP-303",
+      "type": "multi",
+      "category": "Conceitual",
+      "concept": "Máquina de estados",
+      "interleaving": false,
+      "question": "Um pedido guarda `Pago`, `Expedido` e `Cancelado` em três campos `bool`. Marque o que é verdade:",
+      "options": [
+        "O compilador barra as inválidas",
+        "Existem oito combinações possíveis",
+        "O mapa de estados fica à vista",
+        "Algumas delas não fazem sentido"
+      ],
+      "answerIndices": [
+        1,
+        3
+      ],
+      "explanation": "Três campos de sim ou não dão 2 × 2 × 2 = 8 combinações, como \"cancelado e expedido\". Um campo de status só permite os casos que existem.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q16",
+      "code": "PCP-304",
+      "category": "Aplicacao",
+      "concept": "Template Method",
+      "interleaving": false,
+      "question": "`Traduzir` confere a permissão e depois chama os passos. Por que ele não é `virtual`?",
+      "visual": {
+        "type": "code",
+        "title": "Tradutor.cs",
+        "code": "public abstract class Tradutor\n{\n    public string? Traduzir(string acao, bool podeVer)\n    {\n        if (!podeVer) return null;\n        return Frase(acao);\n    }\n\n    protected abstract string? Frase(string acao);\n}"
+      },
+      "options": [
+        "Para o método rodar mais depressa.",
+        "Para a filha não pular a conferência.",
+        "Porque método público não pode ser.",
+        "Porque a classe mãe já é abstrata."
+      ],
+      "answerIndex": 1,
+      "explanation": "O roteiro é o que não pode mudar. As filhas preenchem os passos `abstract` e `virtual`, mas não mexem na ordem nem na segurança.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q17",
+      "code": "PCP-305",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "Template Method",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Dez classes filhas que só mudam o nome e a rota podem virar uma só, que lê uma tabela.",
+        "second": "O que muda entre elas é dado, e não comportamento."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "keepOptionOrder": true,
+      "answerIndex": 0,
+      "explanation": "Classe serve para comportamento diferente. Quando só os valores mudam, uma linha de tabela diz a mesma coisa com menos código. A filha com conta própria continua como classe.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q18",
+      "code": "PCP-306",
+      "category": "Interleaving",
+      "concept": "Máquina de estados",
+      "interleaving": true,
+      "question": "A tela mostra sempre o botão **Expedir**, e o servidor recusa quando não pode. Como o mapa de estados melhora isso?",
+      "options": [
+        "A tela repete a regra, com cuidado.",
+        "A tela esconde o erro do servidor.",
+        "A tela tenta de novo até dar certo.",
+        "A tela pergunta as saídas ao servidor."
+      ],
+      "answerIndex": 3,
+      "explanation": "Com uma regra só, no servidor, a tela mostra ou desativa o botão conforme as saídas daquele status. A pessoa não clica para descobrir que não podia.",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-q19",
+      "code": "PCP-401",
+      "category": "Aplicacao",
+      "concept": "Observer",
+      "interleaving": false,
+      "question": "O que este código faz?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "Action? evento = null;\nevento += () => Console.Write(\"A\");\nevento += () => throw new Exception();\nevento += () => Console.Write(\"C\");\n\ntry { evento(); }\ncatch { Console.Write(\"!\"); }"
+      },
+      "options": [
+        "Escreve A e C, e depois o !.",
+        "Escreve só o !, pois tudo falha.",
+        "Escreve A e !, sem chegar no C.",
+        "Escreve A e C, e ignora o erro."
+      ],
+      "answerIndex": 2,
+      "explanation": "O `event` do C# chama os ouvintes em ordem. Se um lança um erro, os seguintes não são chamados. Quem anuncia precisa isolar cada ouvinte.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q20",
+      "code": "PCP-402",
+      "category": "Aplicacao",
+      "concept": "Observer",
+      "interleaving": false,
+      "question": "O servidor de e-mail caiu, e nenhum pedido é confirmado. Qual é o melhor caminho?",
+      "options": [
+        "Avisar por fora, depois de confirmar.",
+        "Repetir o e-mail até ele funcionar.",
+        "Confirmar sem dar baixa no estoque.",
+        "Guardar o e-mail num campo `static`."
+      ],
+      "answerIndex": 0,
+      "explanation": "O e-mail só quer **saber** que o pedido foi confirmado. Ele não faz parte da ação, então a falha dele não pode desfazer a venda.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q21",
+      "code": "PCP-403",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Observer",
+      "interleaving": false,
+      "question": "Ao confirmar um pedido, o que deve ir na mesma transação, e não num ouvinte?",
+      "options": [
+        "Baixar o estoque vendido",
+        "Somar pontos do cliente",
+        "Mudar o status do pedido",
+        "Mandar o e-mail de aviso"
+      ],
+      "answerIndices": [
+        0,
+        2
+      ],
+      "explanation": "Status e estoque precisam mudar juntos, ou nenhum dos dois. Pontos e e-mail podem esperar alguns segundos, e podem ser repetidos.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q22",
+      "code": "PCP-404",
+      "category": "Aplicacao",
+      "concept": "Chain of Responsibility",
+      "interleaving": false,
+      "question": "O registro é o primeiro elo. Uma pessoa sem login tenta entrar. O que vai para o log?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "app.Use(registro);   // 1: anota toda chamada\napp.Use(identidade); // 2: barra quem não fez login\napp.Use(permissao);  // 3: barra quem não pode"
+      },
+      "options": [
+        "Nada, pois ela foi barrada antes.",
+        "Só o nome, sem o que ela pediu.",
+        "Um erro, pois falta o último elo.",
+        "A tentativa, que passa por ele."
+      ],
+      "answerIndex": 3,
+      "explanation": "A chamada passa pelo registro e só depois é barrada. Se os dois trocassem de lugar, as tentativas recusadas sumiriam do log.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q23",
+      "code": "PCP-405",
+      "category": "Aplicacao",
+      "concept": "Mediator",
+      "interleaving": false,
+      "question": "O teste usa um dublê do mediador e confere que `ConfirmarPedido` foi enviado. Ele passa, e em produção nada funciona. O que ele não viu?",
+      "options": [
+        "Que a mensagem tem dois campos.",
+        "Que ninguém trata essa mensagem.",
+        "Que o pedido já tinha sido pago.",
+        "Que o mediador é mais demorado."
+      ],
+      "answerIndex": 1,
+      "explanation": "O dublê só diz que a mensagem **saiu**. Ele não sabe se alguém a recebe. Um teste com o mediador de verdade teria falhado.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q24",
+      "code": "PCP-406",
+      "category": "Interleaving",
+      "concept": "Chain of Responsibility",
+      "interleaving": true,
+      "question": "Em `cat acessos.log | grep 500 | wc -l`, cada programa recebe, trata e passa adiante. O que isso tem em comum com a corrente de elos?",
+      "options": [
+        "Cada peça só conhece a entrada e a saída.",
+        "A primeira peça conhece todas as outras.",
+        "Todas as peças têm que ser do mesmo autor.",
+        "A ordem das peças não muda o resultado."
+      ],
+      "answerIndex": 0,
+      "explanation": "O `grep` não sabe quem vem antes nem depois, e o elo também não. Por isso, dá para tirar, pôr ou trocar uma peça. E, nos dois, a ordem importa.",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-q25",
+      "code": "PCP-501",
+      "category": "Aplicacao",
+      "concept": "Singleton",
+      "interleaving": false,
+      "question": "Duas requisições ao mesmo tempo, uma de cada loja. O que a requisição A lê no fim?",
+      "visual": {
+        "type": "code",
+        "title": "Program.cs",
+        "code": "servicos.AddSingleton<LojaAtual>();\n\n// requisição A              // requisição B\nlojaAtual.Id = 1;\n                             lojaAtual.Id = 2;\nConsole.WriteLine(lojaAtual.Id);"
+      },
+      "options": [
+        "1, porque cada requisição tem a sua.",
+        "2, porque as duas usam o mesmo objeto.",
+        "0, porque nenhum valor foi gravado.",
+        "Um erro, pois o objeto está em uso."
+      ],
+      "answerIndex": 1,
+      "explanation": "`AddSingleton` cria um objeto para o programa inteiro. O que muda por requisição, como a loja atual, precisa de `AddScoped`.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-q26",
+      "code": "PCP-502",
+      "category": "Aplicacao",
+      "concept": "Composite",
+      "interleaving": false,
+      "question": "A loja salvou um grupo `Todas` sem nenhuma regra dentro. O que ele responde?",
+      "visual": {
+        "type": "code",
+        "title": "Todas.cs",
+        "code": "public class Todas(params Regra[] regras) : Regra\n{\n    public override bool Vale(Pedido p) =>\n        regras.All(r => r.Vale(p));\n}"
+      },
+      "options": [
+        "Falso, porque nada foi conferido.",
+        "Nulo, porque a lista está vazia.",
+        "Um erro, porque falta uma regra.",
+        "Verdadeiro, para qualquer pedido."
+      ],
+      "answerIndex": 3,
+      "explanation": "`All` numa lista vazia devolve `true`: não há nenhuma que falhe. Um grupo vazio por engano aceitaria tudo. Recuse-o na criação.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-q27",
+      "code": "PCP-503",
+      "type": "multi",
+      "category": "Aplicacao",
+      "concept": "Motor de regras",
+      "interleaving": false,
+      "question": "Marque os bons cuidados com uma regra que a loja escreve e o banco guarda:",
+      "options": [
+        "Tratar o campo desconhecido como falso",
+        "Recusar o campo desconhecido ao salvar",
+        "Guardar qual regra tomou a decisão",
+        "Executar o texto dela como código"
+      ],
+      "answerIndices": [
+        1,
+        2
+      ],
+      "explanation": "Campo errado que vira \"falso\" cria uma regra que nunca dispara. Executar texto digitado abre a porta para qualquer coisa. E, sem a regra que decidiu, ninguém explica o resultado.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-q28",
+      "code": "PCP-504",
+      "category": "Conceitual",
+      "concept": "Composite",
+      "interleaving": false,
+      "question": "A classe `Todas` guarda regras. Por que ela também herda de `Regra`?",
+      "options": [
+        "Para um grupo caber em outro grupo.",
+        "Para o motor saber que é um grupo.",
+        "Para as regras rodarem em paralelo.",
+        "Para impedir que ela fique vazia."
+      ],
+      "answerIndex": 0,
+      "explanation": "É o **Composite**: o grupo se comporta como uma peça só. Quem chama `Vale` não sabe se fala com uma folha ou com uma árvore inteira.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-q29",
+      "code": "PCP-505",
+      "type": "assertion_reason",
+      "category": "Conceitual",
+      "concept": "Motor de regras",
+      "interleaving": false,
+      "question": "Avalie as duas asserções e a relação entre elas:",
+      "assertions": {
+        "first": "Uma regra que cita um campo que não existe deve ser recusada na hora de salvar.",
+        "second": "Um campo que não existe sempre faz o programa parar com um erro quando a regra roda."
+      },
+      "options": [
+        "As asserções I e II são proposições verdadeiras, e a II é uma justificativa correta da I.",
+        "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa correta da I.",
+        "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa.",
+        "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira.",
+        "As asserções I e II são proposições falsas."
+      ],
+      "keepOptionOrder": true,
+      "answerIndex": 2,
+      "explanation": "A segunda é falsa, e é por isso que o caso é perigoso: muitos programas tratam o campo ausente como \"não vale\". A regra fica na tela, parece ativa e nunca dispara.",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-q30",
+      "code": "PCP-506",
+      "category": "Interleaving",
+      "concept": "Singleton",
+      "interleaving": true,
+      "question": "O porteiro da impressora é um `AddSingleton`. No Kubernetes, o programa passou a rodar em três Pods. Quantas chamadas podem chegar juntas?",
+      "options": [
+        "Uma, porque o singleton é único.",
+        "Nenhuma, porque os Pods se travam.",
+        "Três, uma de cada cópia do programa.",
+        "Uma para cada usuário conectado."
+      ],
+      "answerIndex": 2,
+      "explanation": "O singleton é único **por processo**. Três Pods são três processos, com três porteiros. Para valer entre eles, o controle precisa ficar fora, como no banco ou numa fila.",
+      "week": 5
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "padroes-m2-fc01",
+      "front": "O que é um **padrão de projeto**?",
+      "back": "Um nome para uma solução que se repete. Serve para conversar e lembrar os cuidados. Não é obrigatório.",
+      "tag": "Padrões",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc02",
+      "front": "Que problema o **Strategy** resolve?",
+      "back": "Vários jeitos de fazer a mesma coisa. Cada jeito vira uma peça com a mesma forma, e quem usa não sabe qual recebeu.",
+      "tag": "Strategy",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc03",
+      "front": "Em C#, quando uma `Func` basta no lugar de uma interface de Strategy?",
+      "back": "Quando a peça tem um método só e não guarda nada. Como o critério do `OrderBy`.",
+      "tag": "Strategy",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc04",
+      "front": "Qual é o trabalho de uma **fábrica**?",
+      "back": "Escolher e criar a peça, num lugar só. Ela não lê o banco nem manda e-mail.",
+      "tag": "Factory",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc05",
+      "front": "O que a fábrica faz com um tipo que não conhece?",
+      "back": "Falha, mostrando o nome recebido. Um valor padrão esconderia o erro de configuração.",
+      "tag": "Factory",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc06",
+      "front": "Que problema o **Builder** resolve?",
+      "back": "Montar um objeto de muitas partes sem um construtor de nove parâmetros. Ele recebe aos poucos e confere no fim.",
+      "tag": "Builder",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc07",
+      "front": "Onde o Builder mais rende no dia a dia?",
+      "back": "Nos testes: `UmPedido().Confirmado()` diz só o que importa para aquele caso.",
+      "tag": "Builder",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc08",
+      "front": "Há dois serviços de CEP, e o segundo entra se o primeiro cair. O que decidir antes?",
+      "back": "O que acontece quando **todos** falham: deixar digitar ou negar. Depende do risco.",
+      "tag": "Strategy",
+      "week": 1
+    },
+    {
+      "id": "padroes-m2-fc09",
+      "front": "O que faz um **Adapter**?",
+      "back": "Traduz uma forma em outra. É o único que conhece os dois lados: a sua interface e a do serviço de fora.",
+      "tag": "Adapter",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc10",
+      "front": "O que faz um **Decorator**?",
+      "back": "Acrescenta algo, como cache ou log, com a **mesma** interface da peça que guarda por dentro.",
+      "tag": "Decorator",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc11",
+      "front": "O que faz um **Proxy**?",
+      "back": "Controla o acesso à peça real, com a mesma interface: uma por vez, só com permissão, só quando precisar.",
+      "tag": "Proxy",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc12",
+      "front": "O que faz uma **Facade**?",
+      "back": "Oferece uma entrada simples para várias peças. `Despachar` esconde separar, pesar, cotar e imprimir.",
+      "tag": "Facade",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc13",
+      "front": "O que é um **Null Object**? Qual é o risco?",
+      "back": "Uma versão que cumpre a interface e não faz nada. O risco é mentir, devolvendo um sucesso que não houve.",
+      "tag": "Null Object",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc14",
+      "front": "Cache por fora do contador, ou por dentro. O que muda?",
+      "back": "Por fora, o contador só vê o que passou do cache. Por dentro, ele vê todos os pedidos.",
+      "tag": "Decorator",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc15",
+      "front": "A API de fora respondeu 200. O Adapter pode confiar?",
+      "back": "Não. Ele confere o **conteúdo**: há APIs que põem o erro no corpo de uma resposta de sucesso.",
+      "tag": "Adapter",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc16",
+      "front": "Um semáforo `(1, 1)`: quem está com a vez pede outra vez. O que acontece?",
+      "back": "Espera por si mesmo, para sempre. O `SemaphoreSlim` não sabe que é a mesma chamada.",
+      "tag": "Proxy",
+      "week": 2
+    },
+    {
+      "id": "padroes-m2-fc17",
+      "front": "O que é uma **máquina de estados**?",
+      "back": "A lista dos estados e das passagens permitidas entre eles.",
+      "tag": "Máquina de estados",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc18",
+      "front": "Um status não tem saída e não é um fim. O que é isso?",
+      "back": "Um defeito. O registro fica preso, e só dá para resolver mexendo no banco.",
+      "tag": "Máquina de estados",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc19",
+      "front": "Por que escrever o mapa de estados como tabela?",
+      "back": "Dá para ver tudo de uma vez, testar com uma linha e mostrar na tela só as ações possíveis.",
+      "tag": "Máquina de estados",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc20",
+      "front": "Quando o padrão **State** vale mais que uma tabela?",
+      "back": "Quando a mesma ação faz coisas diferentes em cada estado, e o mesmo `switch` se repete em vários métodos.",
+      "tag": "State",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc21",
+      "front": "Qual é a diferença entre **State** e **Strategy**?",
+      "back": "Quem troca a peça. No Strategy, alguém de fora escolhe. No State, o próprio estado indica o próximo.",
+      "tag": "State",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc22",
+      "front": "O que é o **Template Method**?",
+      "back": "A classe mãe escreve o roteiro, e as filhas preenchem os passos que variam.",
+      "tag": "Template Method",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc23",
+      "front": "Qual é o preço do Template Method?",
+      "back": "A herança. A filha fica presa à mãe e não consegue misturar dois roteiros. Composição evita isso.",
+      "tag": "Template Method",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc24",
+      "front": "Por que não mandar e-mail dentro da mudança de status?",
+      "back": "Se o banco recusar a gravação depois, o e-mail já saiu. O pedido decide. Quem coordena grava e avisa.",
+      "tag": "Máquina de estados",
+      "week": 3
+    },
+    {
+      "id": "padroes-m2-fc25",
+      "front": "O que faz o **Observer**?",
+      "back": "Quem age anuncia um fato. Quem se interessa se inscreve. Quem anuncia não conhece os ouvintes.",
+      "tag": "Observer",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc26",
+      "front": "Um ouvinte de um `event` do C# lança uma exceção. O que acontece com os seguintes?",
+      "back": "Não são chamados. Para isolar, chame cada ouvinte dentro do seu próprio `try`.",
+      "tag": "Observer",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc27",
+      "front": "O que é o padrão **Command**?",
+      "back": "O pedido de ação vira um objeto. Assim, ele pode ir para uma fila, ser registrado, repetido ou desfeito.",
+      "tag": "Command",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc28",
+      "front": "O que faz o **Mediator**? Qual é o preço?",
+      "back": "Entrega a mensagem a quem cuida dela, e as partes não se conhecem. O preço: fica mais difícil achar quem trata.",
+      "tag": "Mediator",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc29",
+      "front": "O que é a **Chain of Responsibility**?",
+      "back": "Uma corrente de elos. Cada um barra a chamada ou a passa adiante. O middleware do ASP.NET Core é assim.",
+      "tag": "Chain of Responsibility",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc30",
+      "front": "Como separar o que é parte da ação do que é ouvinte?",
+      "back": "Pergunte: se isto falhar, a ação deve ser desfeita? Se sim, é parte. Se não, é ouvinte.",
+      "tag": "Observer",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc31",
+      "front": "Por que `EnviarEmail` é um nome ruim para um evento?",
+      "back": "É uma ordem. Evento conta o que já aconteceu: `PedidoConfirmado`. Quem ouve decide o que fazer.",
+      "tag": "Observer",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc32",
+      "front": "O que guardar num comando que vai para uma fila?",
+      "back": "Só dados que dá para gravar, como o número do pedido. Nunca o objeto inteiro nem uma conexão aberta.",
+      "tag": "Command",
+      "week": 4
+    },
+    {
+      "id": "padroes-m2-fc33",
+      "front": "O que é uma **Specification**?",
+      "back": "Um objeto que responde sim ou não sobre outro. Tem nome, pode ser testado e combinado com outros.",
+      "tag": "Specification",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc34",
+      "front": "O que é o **Composite**?",
+      "back": "Um grupo que se comporta como uma peça só. Assim, um grupo pode conter outros grupos.",
+      "tag": "Composite",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc35",
+      "front": "`Todas` sem nenhuma regra dentro devolve o quê?",
+      "back": "Verdadeiro, como o `All` numa lista vazia. Recuse o grupo vazio na criação.",
+      "tag": "Composite",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc36",
+      "front": "O que é um **motor de regras**?",
+      "back": "Uma lista de regras com código, mensagem e conta, e um laço que roda todas. Regra nova é uma ficha nova.",
+      "tag": "Motor de regras",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc37",
+      "front": "Parar na primeira falha ou juntar todas?",
+      "back": "Num formulário, junte: ninguém gosta de corrigir uma por vez. Pare na primeira quando a seguinte depende dela.",
+      "tag": "Motor de regras",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc38",
+      "front": "O que é o **Interpreter**?",
+      "back": "Uma pequena linguagem em que cada parte vira um objeto que sabe se avaliar. A regra gravada em dado usa isso.",
+      "tag": "Interpreter",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc39",
+      "front": "O que é seguro guardar num **Singleton**?",
+      "back": "O que é único e não muda por pedido: um cache, um catálogo, um porteiro. Nunca o usuário ou a loja atual.",
+      "tag": "Singleton",
+      "week": 5
+    },
+    {
+      "id": "padroes-m2-fc40",
+      "front": "Quando vale guardar a regra no banco, e não no código?",
+      "back": "Quando quem muda a regra não programa, e ela muda com frequência. Fora isso, o custo não compensa.",
+      "tag": "Motor de regras",
+      "week": 5
+    }
+  ]
+}

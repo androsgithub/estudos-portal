@@ -1,0 +1,351 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: camadas e Clean Architecture",
+      "detail": "Deixe a regra da loja sem saber que existe banco ou internet"
+    },
+    {
+      "title": "Semana 2: monólito modular e fatias",
+      "detail": "Divida por assunto, em um programa só, e guarde a fronteira com um teste"
+    },
+    {
+      "title": "Semana 3: DDD tático",
+      "detail": "Faça o próprio pedido proteger as suas regras"
+    },
+    {
+      "title": "Semana 4: CQRS",
+      "detail": "Separe o código que muda do código que lê"
+    },
+    {
+      "title": "Semana 5: eventos e consistência",
+      "detail": "Avise outro sistema sem perder nem repetir o aviso"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "layers",
+      "title": "Camadas e Clean Architecture",
+      "text": "**Se a transportadora trocar a API amanhã, quantos arquivos da regra de pedido você abre?** Para procurar: regra da dependência, porta e adaptador. Descubra também quando uma interface é só um arquivo a mais.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "A seta aponta para a regra",
+          "text": "O banco e a tela conhecem a regra da loja. A regra não conhece nenhum dos dois."
+        },
+        {
+          "title": "Trocar a transportadora",
+          "text": "Com o HTTP dentro da regra, a troca mexe em tudo. Com um adaptador, mexe em uma peça."
+        },
+        {
+          "title": "Testar sem internet",
+          "text": "A mesma tomada aceita a transportadora de verdade e uma de mentira, só para o teste."
+        }
+      ]
+    },
+    {
+      "icon": "blocks",
+      "title": "Monólito modular e fatias",
+      "text": "**Dá para ter partes independentes em um programa só?** Para procurar: fatia vertical, contrato publicado e teste de arquitetura. Pense também no que a rede traz quando cada parte vira um programa.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Por camada ou por assunto",
+          "text": "A mesma mudança passa por quatro pastas, ou fica em uma."
+        },
+        {
+          "title": "Pergunte no balcão",
+          "text": "Pedidos não abre a gaveta do estoque. Ele pergunta, e o estoque responde."
+        },
+        {
+          "title": "Verde sem olhar nada",
+          "text": "O teste olhou o projeto errado, achou zero classes e passou. Conte antes de confiar."
+        }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "DDD tático",
+      "text": "**Se há três caminhos para cancelar um pedido, quem garante que os três liberam o estoque?** Para procurar: entidade, objeto de valor, agregado e invariante. Veja também quando um cadastro simples basta.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Três caminhos, uma regra",
+          "text": "Com a regra em um caminho só, dois esquecem. Dentro do pedido, ninguém esquece."
+        },
+        {
+          "title": "Dentro e fora do pedido",
+          "text": "Itens e reservas mudam junto com ele. Cliente e produto têm vida própria."
+        },
+        {
+          "title": "Estado sem saída",
+          "text": "Pedido com endereço errado, parado na aprovação. Sem um caminho de volta, ele fica ali."
+        }
+      ]
+    },
+    {
+      "icon": "split",
+      "title": "CQRS",
+      "text": "**A classe que protege o pedido é a melhor para listar mil pedidos na tela?** Para procurar: comando, consulta, projeção e mediador. Descubra por que CQRS não obriga a ter dois bancos.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Mudar e perguntar",
+          "text": "O comando passa pela regra. A consulta vai direto ao banco e volta com o resumo."
+        },
+        {
+          "title": "51 idas ou uma",
+          "text": "Buscar os itens de cada pedido custa uma ida por pedido. A projeção pede tudo de uma vez."
+        },
+        {
+          "title": "A tela que apagou",
+          "text": "A consulta esqueceu a observação. A tela salvou o vazio por cima dela."
+        }
+      ]
+    },
+    {
+      "icon": "mail",
+      "title": "Eventos e consistência",
+      "text": "**O pedido foi gravado, e o programa caiu antes de avisar a transportadora. Quem vai lembrar?** Para procurar: outbox, idempotência, repetição com espera crescente e consistência eventual.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Os dois ou nenhum",
+          "text": "O aviso na memória some na queda. Escrito junto com o pedido, ele espera."
+        },
+        {
+          "title": "Chegou duas vezes",
+          "text": "A mensagem 7 chega de novo. O receptor já anotou a 7, e há uma coleta só."
+        },
+        {
+          "title": "Esperar cada vez mais",
+          "text": "A cada falha, a espera dobra, até o teto de 60 segundos."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "padroes-m3-q01": [],
+    "padroes-m3-q02": [],
+    "padroes-m3-q03": [],
+    "padroes-m3-q04": [],
+    "padroes-m3-q05": [],
+    "padroes-m3-q06": [],
+    "padroes-m3-q07": [],
+    "padroes-m3-q08": [],
+    "padroes-m3-q09": [],
+    "padroes-m3-q10": [],
+    "padroes-m3-q11": [],
+    "padroes-m3-q12": [],
+    "padroes-m3-q13": [],
+    "padroes-m3-q14": [],
+    "padroes-m3-q15": [],
+    "padroes-m3-q16": [],
+    "padroes-m3-q17": [],
+    "padroes-m3-q18": [],
+    "padroes-m3-q19": [],
+    "padroes-m3-q20": [],
+    "padroes-m3-q21": [],
+    "padroes-m3-q22": [],
+    "padroes-m3-q23": [],
+    "padroes-m3-q24": [],
+    "padroes-m3-q25": [],
+    "padroes-m3-q26": [],
+    "padroes-m3-q27": [],
+    "padroes-m3-q28": [],
+    "padroes-m3-q29": [],
+    "padroes-m3-q30": [],
+    "padroes-m3-fc01": [],
+    "padroes-m3-fc02": [],
+    "padroes-m3-fc03": [],
+    "padroes-m3-fc04": [],
+    "padroes-m3-fc05": [],
+    "padroes-m3-fc06": [],
+    "padroes-m3-fc07": [],
+    "padroes-m3-fc08": [],
+    "padroes-m3-fc09": [],
+    "padroes-m3-fc10": [],
+    "padroes-m3-fc11": [],
+    "padroes-m3-fc12": [],
+    "padroes-m3-fc13": [],
+    "padroes-m3-fc14": [],
+    "padroes-m3-fc15": [],
+    "padroes-m3-fc16": [],
+    "padroes-m3-fc17": [],
+    "padroes-m3-fc18": [],
+    "padroes-m3-fc19": [],
+    "padroes-m3-fc20": [],
+    "padroes-m3-fc21": [],
+    "padroes-m3-fc22": [],
+    "padroes-m3-fc23": [],
+    "padroes-m3-fc24": [],
+    "padroes-m3-fc25": [],
+    "padroes-m3-fc26": [],
+    "padroes-m3-fc27": [],
+    "padroes-m3-fc28": [],
+    "padroes-m3-fc29": [],
+    "padroes-m3-fc30": [],
+    "padroes-m3-fc31": [],
+    "padroes-m3-fc32": [],
+    "padroes-m3-fc33": [],
+    "padroes-m3-fc34": [],
+    "padroes-m3-fc35": [],
+    "padroes-m3-fc36": [],
+    "padroes-m3-fc37": [],
+    "padroes-m3-fc38": [],
+    "padroes-m3-fc39": [],
+    "padroes-m3-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "Clean Architecture em 12 minutos",
+        "by": "Código Fonte TV",
+        "youtube": "ow8UUjS5vzU",
+        "length": "12:29",
+        "why": "Tem um trecho só para a regra da dependência. Desenhe as setas antes de o vídeo mostrar.",
+        "week": 1
+      },
+      {
+        "title": "Monólito modular antes de microsserviços",
+        "by": "Fernanda Kipper",
+        "youtube": "CwIyDq6nhdk",
+        "length": "15:36",
+        "why": "Compara o monólito comum com o de módulos e mostra a conversa por contratos. O exemplo é em Java.",
+        "week": 2
+      },
+      {
+        "title": "Agregados, entidades e objetos de valor",
+        "by": "Full Cycle",
+        "youtube": "3U09ez40oSw",
+        "length": "27:52",
+        "why": "As três peças desta semana, na teoria e na prática. Pause e diga em qual delas entra o endereço de entrega.",
+        "week": 3
+      },
+      {
+        "title": "CQRS em 10 minutos",
+        "by": "Código Fonte TV",
+        "youtube": "cw0oVKCK4iU",
+        "length": "10:43",
+        "why": "A ideia geral. Repare em quando a explicação supõe dois bancos: isso é opcional.",
+        "week": 4
+      },
+      {
+        "title": "CQRS na prática com ASP.NET Core",
+        "by": "Luis Felipe (LuisDev)",
+        "youtube": "wfj_SC732Fs",
+        "length": "14:51",
+        "why": "Em C#, com a biblioteca MediatR. Ela tem licença comercial desde a versão 13: confira antes de usar no trabalho.",
+        "week": 4
+      },
+      {
+        "title": "O padrão outbox",
+        "by": "André Secco",
+        "youtube": "Fl_zXWvK2F8",
+        "length": "7:29",
+        "why": "Curto: banco de dados e mensagem juntos, mesmo quando o serviço de mensagens está fora do ar.",
+        "week": 5
+      },
+      {
+        "title": "Idempotência",
+        "by": "Augusto Galego",
+        "youtube": "YNHKO_74sLU",
+        "length": "22:05",
+        "why": "Para a segunda metade da semana: o que fazer quando a mesma mensagem chega de novo.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Arquitetura",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap7.html",
+        "open": "Ler o capítulo",
+        "why": "Livro aberto, de um professor da UFMG. Leia sobre camadas e volte na semana 2 para microsserviços.",
+        "week": 1,
+        "kind": "livro"
+      },
+      {
+        "title": "Arquiteturas comuns de aplicativo Web",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+        "open": "Abrir a página",
+        "why": "Vai do programa em um projeto só até a arquitetura limpa, com os projetos de cada camada.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Monolith First",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/MonolithFirst.html",
+        "open": "Ler o artigo",
+        "why": "Uma página: por que começar com um programa só, mesmo quando se pensa em dividir depois.",
+        "week": 2,
+        "kind": "artigo"
+      },
+      {
+        "title": "Arquitetura de microsserviços",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/architect-microservice-container-applications/microservices-architecture",
+        "open": "Abrir a página",
+        "why": "O outro lado: o que os microsserviços dão e o que passam a exigir.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Criar um modelo de domínio",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model",
+        "open": "Abrir a página",
+        "why": "Entidade, objeto de valor, agregado e raiz, com desenhos. É a base do laboratório 1.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Agregado",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/DDD_Aggregate.html",
+        "open": "Ler o artigo",
+        "why": "Curto. Leia e explique com as suas palavras por que se salva o agregado inteiro.",
+        "week": 3,
+        "kind": "artigo"
+      },
+      {
+        "title": "Padrão CQRS",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/cqrs",
+        "open": "Abrir a página",
+        "why": "Mostra os níveis, do banco único aos bancos separados, e quando não usar.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "CQRS",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/bliki/CQRS.html",
+        "open": "Ler o artigo",
+        "why": "Repare no aviso: para muitos sistemas, a separação traz mais complexidade do que ajuda.",
+        "week": 4,
+        "kind": "artigo"
+      },
+      {
+        "title": "Transactional outbox",
+        "by": "Chris Richardson, em inglês",
+        "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+        "open": "Ler o artigo",
+        "why": "O padrão em uma página: problema, solução e por que o receptor precisa aguentar repetição.",
+        "week": 5,
+        "kind": "artigo"
+      },
+      {
+        "title": "Padrão de repetição",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/retry",
+        "open": "Abrir a página",
+        "why": "Quando repetir, quanto esperar e que erros não vale a pena repetir. Use no laboratório 2.",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: coesão e acoplamento",
+      "detail": "Ache uma regra escrita em mais de um lugar e dê um dono a ela"
+    },
+    {
+      "title": "Semana 2: um motivo para mudar",
+      "detail": "Crie uma forma de entrega nova sem editar as que já funcionam"
+    },
+    {
+      "title": "Semana 3: cumprir o combinado",
+      "detail": "Escreva um teste que toda versão de uma interface precisa passar"
+    },
+    {
+      "title": "Semana 4: de quem depende quem",
+      "detail": "Faça a regra de negócio rodar em teste, sem rede e sem relógio"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "files",
+      "title": "Coesão e acoplamento",
+      "text": "**Um pedido pode ser cancelado de três jeitos. Um deles esqueceu de liberar o estoque.** Coesão é cada parte tratar de um assunto só. Acoplamento é quanto uma parte precisa saber das outras. A mesma regra deve morar num lugar só.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Três caminhos, três cópias",
+          "text": "A tela, a rotina da noite e a exclusão têm cada uma a sua regra. Uma ficou para trás, e a reserva não foi liberada."
+        },
+        {
+          "title": "Parecido não é igual",
+          "text": "O desconto e a multa são de 10%. Juntos numa função, mudar a multa muda o desconto."
+        },
+        {
+          "title": "Peça, não pergunte",
+          "text": "Quem pergunta tudo e decide de fora conhece a regra. Quem pede só precisa do nome da ação."
+        }
+      ]
+    },
+    {
+      "icon": "split",
+      "title": "S e O: separar e crescer",
+      "text": "**O financeiro pediu centavos arredondados no recibo, e a cobrança mudou junto.** S: uma classe tem um só motivo para mudar. O: coisa nova entra como peça nova, sem abrir o que já funciona. Às vezes, uma tabela basta.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Quem pede a mudança",
+          "text": "Vendas e financeiro pedem mudanças na mesma classe. Separadas, uma não quebra a outra."
+        },
+        {
+          "title": "Peça nova, sem abrir as antigas",
+          "text": "Com o mesmo `switch` em quatro arquivos, a entrega nova pede quatro edições. Como peça, ela só é encaixada."
+        },
+        {
+          "title": "Uma linha na tabela",
+          "text": "Quando só os números mudam, a opção nova é uma linha de dados."
+        }
+      ]
+    },
+    {
+      "icon": "shapes",
+      "title": "L e I: trocar e pedir",
+      "text": "**A classe nova tem a mesma interface, compila, e derruba a página.** L: quem usa um tipo recebe qualquer versão dele sem perceber. Isso inclui como ela falha. I: ninguém depende de métodos que não usa.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "A troca que ninguém percebe",
+          "text": "A versão antiga devolve vazio quando não acha a foto. A nova lança um erro, e a página cai."
+        },
+        {
+          "title": "O sucesso de mentira",
+          "text": "A fila desligada responde com um número de tarefa. Quem chamou acredita que ela vai rodar."
+        },
+        {
+          "title": "Só o que você usa",
+          "text": "A tela só quer saber quanto há. Com o serviço inteiro na mão, ela também pode zerar o estoque."
+        }
+      ]
+    },
+    {
+      "icon": "plug",
+      "title": "D: inverter e compor",
+      "text": "**O teste da regra \"pedido vazio não confirma\" precisa de internet.** A regra define a interface de que precisa, e o detalhe se adapta a ela. Injetar é receber pronto. Inverter é escolher de quem é a interface.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "A seta vira",
+          "text": "Antes, a regra depende da API de fora. Com a porta, é o detalhe que depende da regra."
+        },
+        {
+          "title": "Onde tudo se junta",
+          "text": "Um lugar só, no início do programa, escolhe as peças. No teste, entram outras."
+        },
+        {
+          "title": "Porta só na borda",
+          "text": "Uma soma não precisa de interface. A rede, o disco e o relógio, sim."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "shelf": {
+    "videos": [
+      {
+        "title": "Baixo acoplamento e alta coesão",
+        "by": "Programação Orientada a Objetos I",
+        "youtube": "8JTYJkcDI7I",
+        "length": "8:20",
+        "why": "Curto. Os dois conceitos pelos padrões de Craig Larman.",
+        "week": 1
+      },
+      {
+        "title": "Entenda o OCP",
+        "by": "balta",
+        "youtube": "t4pi3wYMDjQ",
+        "length": "18:32",
+        "why": "O princípio aberto e fechado, com exemplo e implementação. É o episódio 2 de uma série sobre SOLID.",
+        "week": 2
+      },
+      {
+        "title": "Substituição de Liskov em C#, na prática",
+        "by": "Decoding",
+        "youtube": "20rQl7R5o34",
+        "length": "8:36",
+        "why": "Uma classe filha que compila e quebra o combinado, o exemplo do quadrado e o conserto.",
+        "week": 3
+      },
+      {
+        "title": "Injeção de dependências",
+        "by": "Código Fonte TV",
+        "youtube": "evhskJG1kvY",
+        "length": "10:17",
+        "why": "A ideia de desacoplar, com vários exemplos de código.",
+        "week": 4
+      }
+    ],
+    "books": [
+      {
+        "title": "Princípios de projeto",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap5.html",
+        "open": "Ler o capítulo",
+        "why": "Livro aberto. Leia as seções 5.4, coesão, e 5.5, acoplamento. Use este capítulo no módulo inteiro.",
+        "week": 1,
+        "kind": "livro"
+      },
+      {
+        "title": "The Wrong Abstraction",
+        "by": "Sandi Metz, em inglês",
+        "url": "https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction",
+        "open": "Ler o artigo",
+        "why": "Por que duplicar custa menos que abstrair errado, e como voltar atrás.",
+        "week": 1,
+        "kind": "artigo"
+      },
+      {
+        "title": "SOLID e outros princípios",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap5.html",
+        "open": "Ler o capítulo",
+        "why": "Seções 5.6.1, responsabilidade única, e 5.6.6, aberto e fechado.",
+        "week": 2,
+        "kind": "livro"
+      },
+      {
+        "title": "Princípios arquitetônicos",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles",
+        "open": "Abrir a página",
+        "why": "Leia separação de preocupações, responsabilidade única e DRY.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "SOLID e outros princípios",
+        "by": "Marco Tulio Valente, Engenharia de Software Moderna",
+        "url": "https://engsoftmoderna.info/cap5.html",
+        "open": "Ler o capítulo",
+        "why": "Seções 5.6.2, segregação de interfaces, e 5.6.7, substituição de Liskov.",
+        "week": 3,
+        "kind": "livro"
+      },
+      {
+        "title": "Interfaces no C#",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/interfaces",
+        "open": "Abrir a página",
+        "why": "Como declarar e cumprir uma interface, para quem ainda tropeça na sintaxe.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Injeção de dependência no .NET",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/overview",
+        "open": "Abrir a página",
+        "why": "Como registrar e receber serviços no contêiner do .NET.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Inversion of Control Containers and the Dependency Injection pattern",
+        "by": "Martin Fowler, em inglês",
+        "url": "https://martinfowler.com/articles/injection.html",
+        "open": "Ler o artigo",
+        "why": "O texto que deu nome à injeção de dependência. É longo: leia até as três formas de injetar.",
+        "week": 4,
+        "kind": "artigo"
+      }
+    ]
+  },
+  "sources": {
+    "padroes-m1-q01": [],
+    "padroes-m1-q02": [],
+    "padroes-m1-q03": [],
+    "padroes-m1-q04": [],
+    "padroes-m1-q05": [],
+    "padroes-m1-q06": [],
+    "padroes-m1-q07": [],
+    "padroes-m1-q08": [],
+    "padroes-m1-q09": [],
+    "padroes-m1-q10": [],
+    "padroes-m1-q11": [],
+    "padroes-m1-q12": [],
+    "padroes-m1-q13": [],
+    "padroes-m1-q14": [],
+    "padroes-m1-q15": [],
+    "padroes-m1-q16": [],
+    "padroes-m1-q17": [],
+    "padroes-m1-q18": [],
+    "padroes-m1-q19": [],
+    "padroes-m1-q20": [],
+    "padroes-m1-q21": [],
+    "padroes-m1-q22": [],
+    "padroes-m1-q23": [],
+    "padroes-m1-q24": [],
+    "padroes-m1-fc01": [],
+    "padroes-m1-fc02": [],
+    "padroes-m1-fc03": [],
+    "padroes-m1-fc04": [],
+    "padroes-m1-fc05": [],
+    "padroes-m1-fc06": [],
+    "padroes-m1-fc07": [],
+    "padroes-m1-fc08": [],
+    "padroes-m1-fc09": [],
+    "padroes-m1-fc10": [],
+    "padroes-m1-fc11": [],
+    "padroes-m1-fc12": [],
+    "padroes-m1-fc13": [],
+    "padroes-m1-fc14": [],
+    "padroes-m1-fc15": [],
+    "padroes-m1-fc16": [],
+    "padroes-m1-fc17": [],
+    "padroes-m1-fc18": [],
+    "padroes-m1-fc19": [],
+    "padroes-m1-fc20": [],
+    "padroes-m1-fc21": [],
+    "padroes-m1-fc22": [],
+    "padroes-m1-fc23": [],
+    "padroes-m1-fc24": [],
+    "padroes-m1-fc25": [],
+    "padroes-m1-fc26": [],
+    "padroes-m1-fc27": [],
+    "padroes-m1-fc28": [],
+    "padroes-m1-fc29": [],
+    "padroes-m1-fc30": [],
+    "padroes-m1-fc31": [],
+    "padroes-m1-fc32": []
+  }
+}

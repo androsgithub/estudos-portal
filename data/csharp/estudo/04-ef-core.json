@@ -1,0 +1,339 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: DbContext e mapeamento",
+      "detail": "Decida como cada classe vira tabela, coluna e regra"
+    },
+    {
+      "title": "Semana 2: consultas que viram SQL",
+      "detail": "Traga do banco só o que a tela mostra"
+    },
+    {
+      "title": "Semana 3: rastreamento, relações e N+1",
+      "detail": "Ache e tire a consulta escondida no laço"
+    },
+    {
+      "title": "Semana 4: filtros globais e interceptadores",
+      "detail": "Separe as lojas sem depender da memória de ninguém"
+    },
+    {
+      "title": "Semana 5: migrations, concorrência e provedores",
+      "detail": "Mude o banco sem perder dado nem gravar por cima"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "table-2",
+      "title": "A classe vira tabela",
+      "text": "**Alguém pôs um status novo no meio da lista. No dia seguinte, pedidos expedidos apareciam como confirmados.** Para procurar: `HasConversion`, `HasPrecision`, `OnDelete` e índice único. Diga o que estava gravado na coluna.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "O número que mudou de nome",
+          "text": "A coluna guardava 2. O status novo empurrou a lista, e o 2 passou a ser outro."
+        },
+        {
+          "title": "Cada parte tem um destino",
+          "text": "O tipo próprio vira texto. O enum vira o nome. O endereço vira duas colunas da mesma tabela."
+        },
+        {
+          "title": "Levar, recusar ou soltar",
+          "text": "Ao apagar o pai: Cascade leva os filhos, Restrict recusa, SetNull solta a ligação."
+        }
+      ]
+    },
+    {
+      "icon": "search",
+      "title": "A pergunta que chega ao banco",
+      "text": "**A tela mostra 20 pedidos. O programa leu 100 mil do banco para isso.** Para procurar: `IQueryable`, `ToListAsync`, projeção, `AsNoTracking` e `ToQueryString`. Diga em que linha a consulta sai do programa.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Filtrar aqui ou lá",
+          "text": "Com o ToList antes, vem tudo, e o programa filtra. Com o Where antes, só vem o que serve."
+        },
+        {
+          "title": "Só as colunas da tela",
+          "text": "A entidade inteira traz o que ninguém vê. A projeção traz três colunas, com a soma pronta."
+        },
+        {
+          "title": "O banco não fala C#",
+          "text": "Um método seu não tem tradução. Uma comparação de datas tem."
+        }
+      ]
+    },
+    {
+      "icon": "repeat",
+      "title": "As consultas escondidas",
+      "text": "**A lista abria em meio segundo no seu PC. Com 900 pedidos, leva 20. O log mostra 901 consultas.** Para procurar: N+1, `Include`, `AsSplitQuery` e estados do contexto. Diga onde está a consulta repetida.",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Cento e uma viagens",
+          "text": "Uma viagem traz a lista, e cada pedido faz mais uma. Com a projeção, vai tudo em uma."
+        },
+        {
+          "title": "O contexto anota tudo",
+          "text": "Lido, mudado, novo, apagado. Ao salvar, cada anotação vira um comando, todos na mesma transação."
+        },
+        {
+          "title": "Duas listas se multiplicam",
+          "text": "10 itens e 10 avisos juntos dão 100 linhas. Separados, dão 21, em três consultas."
+        }
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "A regra que ninguém esquece",
+      "text": "**Um relatório novo mostrou os pedidos de todas as lojas. Quem escreveu só esqueceu um `Where`.** Para procurar: `HasQueryFilter`, exclusão lógica, interceptador e auditoria. Diga o que ainda escapa do filtro.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "O filtro entra sozinho",
+          "text": "À mão, um dia alguém esquece. No mapeamento, a loja entra em toda consulta."
+        },
+        {
+          "title": "Apagar vira marcar",
+          "text": "O interceptador troca o DELETE por uma data. A linha some da tela e fica na tabela."
+        },
+        {
+          "title": "Quem olha primeiro",
+          "text": "Antes da troca, a auditoria anota \"apagado\". Depois dela, anota o que aconteceu."
+        }
+      ]
+    },
+    {
+      "icon": "git-compare-arrows",
+      "title": "Mudar o banco sem perder nada",
+      "text": "**Uma troca de nome de coluna foi para produção, e os telefones de todos os clientes sumiram.** Para procurar: migration, token de concorrência, `DbUpdateException` e InMemory. Diga o que a migration fazia de verdade.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Copiar antes de apagar",
+          "text": "Apagar e criar perde os dados. Criar, copiar e só então apagar mantém todos."
+        },
+        {
+          "title": "Rui salvou depois",
+          "text": "Os dois leram a versão 1. Ana gravou a 2. A gravação de Rui procura a 1 e não acha."
+        },
+        {
+          "title": "O verde que engana",
+          "text": "O InMemory aceita o código repetido. O PostgreSQL recusa. Só um deles é o da produção."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "csharp-m4-q01": [],
+    "csharp-m4-q02": [],
+    "csharp-m4-q03": [],
+    "csharp-m4-q04": [],
+    "csharp-m4-q05": [],
+    "csharp-m4-q06": [],
+    "csharp-m4-q07": [],
+    "csharp-m4-q08": [],
+    "csharp-m4-q09": [],
+    "csharp-m4-q10": [],
+    "csharp-m4-q11": [],
+    "csharp-m4-q12": [],
+    "csharp-m4-q13": [],
+    "csharp-m4-q14": [],
+    "csharp-m4-q15": [],
+    "csharp-m4-q16": [],
+    "csharp-m4-q17": [],
+    "csharp-m4-q18": [],
+    "csharp-m4-q19": [],
+    "csharp-m4-q20": [],
+    "csharp-m4-q21": [],
+    "csharp-m4-q22": [],
+    "csharp-m4-q23": [],
+    "csharp-m4-q24": [],
+    "csharp-m4-q25": [],
+    "csharp-m4-q26": [],
+    "csharp-m4-q27": [],
+    "csharp-m4-q28": [],
+    "csharp-m4-q29": [],
+    "csharp-m4-q30": [],
+    "csharp-m4-q31": [],
+    "csharp-m4-q32": [],
+    "csharp-m4-fc01": [],
+    "csharp-m4-fc02": [],
+    "csharp-m4-fc03": [],
+    "csharp-m4-fc04": [],
+    "csharp-m4-fc05": [],
+    "csharp-m4-fc06": [],
+    "csharp-m4-fc07": [],
+    "csharp-m4-fc08": [],
+    "csharp-m4-fc09": [],
+    "csharp-m4-fc10": [],
+    "csharp-m4-fc11": [],
+    "csharp-m4-fc12": [],
+    "csharp-m4-fc13": [],
+    "csharp-m4-fc14": [],
+    "csharp-m4-fc15": [],
+    "csharp-m4-fc16": [],
+    "csharp-m4-fc17": [],
+    "csharp-m4-fc18": [],
+    "csharp-m4-fc19": [],
+    "csharp-m4-fc20": [],
+    "csharp-m4-fc21": [],
+    "csharp-m4-fc22": [],
+    "csharp-m4-fc23": [],
+    "csharp-m4-fc24": [],
+    "csharp-m4-fc25": [],
+    "csharp-m4-fc26": [],
+    "csharp-m4-fc27": [],
+    "csharp-m4-fc28": [],
+    "csharp-m4-fc29": [],
+    "csharp-m4-fc30": [],
+    "csharp-m4-fc31": [],
+    "csharp-m4-fc32": [],
+    "csharp-m4-fc33": [],
+    "csharp-m4-fc34": [],
+    "csharp-m4-fc35": [],
+    "csharp-m4-fc36": [],
+    "csharp-m4-fc37": [],
+    "csharp-m4-fc38": [],
+    "csharp-m4-fc39": [],
+    "csharp-m4-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "O contexto e as tabelas em uma API",
+        "by": "balta",
+        "youtube": "QzCSN9wN4JA",
+        "length": "42:44",
+        "why": "Em 7:14 ele cria o DbContext, e em 11:00, as migrations. É de 2021 e usa o .NET 5.",
+        "week": 1,
+        "at": "7:14"
+      },
+      {
+        "title": "IQueryable e IEnumerable",
+        "by": "Milton Sampaio",
+        "youtube": "iiIF4Wgr-GM",
+        "length": "15:35",
+        "why": "Compara os dois em uma API com Entity Framework. Tem o código para baixar.",
+        "week": 2
+      },
+      {
+        "title": "Consultar dados relacionados",
+        "by": "Jose Carlos Macoratti",
+        "youtube": "R_5OEW12NDM",
+        "length": "11:49",
+        "why": "O carregamento explícito, com `Entry` e `Load`. É de 2018. Repare onde nasceria um N+1.",
+        "week": 3
+      },
+      {
+        "title": "Migrations no Entity Framework Core",
+        "by": "Luis Felipe, LuisDev",
+        "youtube": "lcizRvzO5MA",
+        "length": "12:21",
+        "why": "Os comandos para criar, remover, reverter e gerar o script. O volume é baixo, como ele avisa.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Criar e configurar um modelo",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/modeling/",
+        "why": "A visão geral do mapeamento. Compare a configuração no contexto com a feita por atributos.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Conversões de valor",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/modeling/value-conversions",
+        "why": "Leia o exemplo do enum gravado como texto e o do tipo próprio.",
+        "open": "Abrir a página",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Consultas eficientes",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/performance/efficient-querying",
+        "why": "Projeção, paginação, rastreamento e o que olhar primeiro em uma consulta lenta.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Avaliação no cliente e no servidor",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/querying/client-eval",
+        "why": "O que vira SQL, o que roda no programa e quando vem o erro de tradução.",
+        "open": "Abrir a página",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Controle de alterações",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/change-tracking/",
+        "why": "Os estados de uma entidade e como o contexto descobre o que mudou.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Consulta única e consulta dividida",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/querying/single-split-queries",
+        "why": "O efeito de duas listas na mesma consulta, e o preço de separar.",
+        "open": "Abrir a página",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Filtros de consulta globais",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/querying/filters",
+        "why": "Vários filtros com nome, várias lojas e os cuidados com navegação obrigatória.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Interceptadores",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/logging-events-diagnostics/interceptors",
+        "why": "Leia a parte do `SaveChanges`: há um exemplo de auditoria.",
+        "open": "Abrir a página",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Gerenciar migrations",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/managing-schemas/migrations/managing",
+        "why": "Como adicionar, revisar e desfazer. Veja o exemplo de troca de nome de coluna.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Escolher uma estratégia de teste",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/testing/choosing-a-testing-strategy",
+        "why": "A comparação entre banco real, SQLite e InMemory, escrita pelo time do EF Core.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      },
+      {
+        "title": "Lidar com conflitos de concorrência",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/saving/concurrency",
+        "why": "O token de concorrência e as formas de resolver o conflito.",
+        "open": "Abrir a página",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}

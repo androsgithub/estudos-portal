@@ -1,0 +1,351 @@
+{
+  "weeks": [
+    {
+      "title": "Semana 1: transações e isolamento",
+      "detail": "Garanta o tudo ou nada e explique como uma venda some sem erro"
+    },
+    {
+      "title": "Semana 2: concorrência na prática",
+      "detail": "Escolha a ferramenta certa quando duas pessoas mexem no mesmo dado"
+    },
+    {
+      "title": "Semana 3: índices e EXPLAIN",
+      "detail": "Leia um plano, crie o índice que falta e saiba quando não criar"
+    },
+    {
+      "title": "Semana 4: jsonb, listas e busca de texto",
+      "detail": "Decida o que fica em coluna e faça uma busca que perdoa acentos"
+    },
+    {
+      "title": "Semana 5: mudar o banco sem susto",
+      "detail": "Mude uma tabela com a loja aberta, sem esquecer os dados antigos"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "layers",
+      "title": "Transações e isolamento",
+      "text": "**Duas pessoas vendem o mesmo café. O saldo final esquece uma das vendas, e não há erro nenhum. Como?** Para procurar: `begin`, `commit`, MVCC, atualização perdida e nível de isolamento.",
+      "week": 1,
+      "examples": [
+        {
+          "title": "Tudo ou nada",
+          "text": "O pedido entrou e a baixa falhou. Nenhum dos dois fica."
+        },
+        {
+          "title": "A venda que sumiu",
+          "text": "As duas leem 50. Uma grava 45, a outra grava 47. Deviam sobrar 42."
+        },
+        {
+          "title": "Quem lê não espera",
+          "text": "Enquanto uma janela muda o preço, a outra lê o antigo, na hora."
+        }
+      ]
+    },
+    {
+      "icon": "lock",
+      "title": "Concorrência na prática",
+      "text": "**O sistema lê o último número, soma um e grava. Por que dois pedidos saem iguais?** Para procurar: `for update`, `skip locked`, versão, índice único e deadlock.",
+      "week": 2,
+      "examples": [
+        {
+          "title": "Um número para cada um",
+          "text": "Somar e devolver num comando só. A segunda pessoa espera e recebe o seguinte."
+        },
+        {
+          "title": "Cada um pega o seu",
+          "text": "Com `skip locked`, um programa pula o que já está na mão do outro."
+        },
+        {
+          "title": "O abraço mortal",
+          "text": "Uma segura o 1 e quer o 3. A outra segura o 3 e quer o 1."
+        }
+      ]
+    },
+    {
+      "icon": "search",
+      "title": "Índices e EXPLAIN",
+      "text": "**Ninguém mexeu no código, e a tela que abria na hora agora demora. O que mudou?** Para procurar: `explain analyze`, `Seq Scan`, índice composto e índice parcial. Quando o banco ignora o seu índice?",
+      "week": 3,
+      "examples": [
+        {
+          "title": "Ler tudo ou ir direto",
+          "text": "Sem índice, 1667 páginas lidas. Com ele, 69. O resultado é o mesmo."
+        },
+        {
+          "title": "A ordem das colunas",
+          "text": "A lista está por loja, depois status, depois data. Só a data não acha nada."
+        },
+        {
+          "title": "Só a parte que importa",
+          "text": "De cada 100 pedidos, 1 está a expedir. O índice guarda só esse."
+        }
+      ]
+    },
+    {
+      "icon": "file-json",
+      "title": "jsonb, listas e busca de texto",
+      "text": "**Moedor tem voltagem, café tem torra, xícara tem cor. Uma coluna para cada detalhe?** Para procurar: `->>`, `@>`, índice GIN, `unaccent` e `pg_trgm`.",
+      "week": 4,
+      "examples": [
+        {
+          "title": "Coluna ou ficha",
+          "text": "O preço, que se soma, é coluna. O detalhe, que varia, vai na ficha."
+        },
+        {
+          "title": "Cafe acha Café",
+          "text": "Sem tirar o acento, a busca volta vazia. Tirando dos dois lados, acha."
+        },
+        {
+          "title": "Texto não é número",
+          "text": "Como texto, 500 vem depois de 1000. Como número, vem antes."
+        }
+      ]
+    },
+    {
+      "icon": "refresh-cw",
+      "title": "Mudar o banco sem susto",
+      "text": "**O código novo está certo, os testes passaram, e os pedidos antigos travaram. O que ficou para trás?** Para procurar: migração em etapas, `lock_timeout`, papel, RLS e `pg_dump`.",
+      "week": 5,
+      "examples": [
+        {
+          "title": "Abrir, preencher, fechar",
+          "text": "A coluna nova nasce ao lado da velha. A velha só sai no fim."
+        },
+        {
+          "title": "Cada loja, as suas linhas",
+          "text": "O programa esqueceu o filtro. O banco mostra só a loja 2 assim mesmo."
+        },
+        {
+          "title": "A foto das três da manhã",
+          "text": "A cópia é das 3h, e o disco morre às 17h. O intervalo se perde."
+        }
+      ]
+    }
+  ],
+  "readings": [],
+  "sources": {
+    "banco-m2-q01": [],
+    "banco-m2-q02": [],
+    "banco-m2-q03": [],
+    "banco-m2-q04": [],
+    "banco-m2-q05": [],
+    "banco-m2-q06": [],
+    "banco-m2-q07": [],
+    "banco-m2-q08": [],
+    "banco-m2-q09": [],
+    "banco-m2-q10": [],
+    "banco-m2-q11": [],
+    "banco-m2-q12": [],
+    "banco-m2-q13": [],
+    "banco-m2-q14": [],
+    "banco-m2-q15": [],
+    "banco-m2-q16": [],
+    "banco-m2-q17": [],
+    "banco-m2-q18": [],
+    "banco-m2-q19": [],
+    "banco-m2-q20": [],
+    "banco-m2-q21": [],
+    "banco-m2-q22": [],
+    "banco-m2-q23": [],
+    "banco-m2-q24": [],
+    "banco-m2-q25": [],
+    "banco-m2-q26": [],
+    "banco-m2-q27": [],
+    "banco-m2-q28": [],
+    "banco-m2-q29": [],
+    "banco-m2-q30": [],
+    "banco-m2-fc01": [],
+    "banco-m2-fc02": [],
+    "banco-m2-fc03": [],
+    "banco-m2-fc04": [],
+    "banco-m2-fc05": [],
+    "banco-m2-fc06": [],
+    "banco-m2-fc07": [],
+    "banco-m2-fc08": [],
+    "banco-m2-fc09": [],
+    "banco-m2-fc10": [],
+    "banco-m2-fc11": [],
+    "banco-m2-fc12": [],
+    "banco-m2-fc13": [],
+    "banco-m2-fc14": [],
+    "banco-m2-fc15": [],
+    "banco-m2-fc16": [],
+    "banco-m2-fc17": [],
+    "banco-m2-fc18": [],
+    "banco-m2-fc19": [],
+    "banco-m2-fc20": [],
+    "banco-m2-fc21": [],
+    "banco-m2-fc22": [],
+    "banco-m2-fc23": [],
+    "banco-m2-fc24": [],
+    "banco-m2-fc25": [],
+    "banco-m2-fc26": [],
+    "banco-m2-fc27": [],
+    "banco-m2-fc28": [],
+    "banco-m2-fc29": [],
+    "banco-m2-fc30": [],
+    "banco-m2-fc31": [],
+    "banco-m2-fc32": [],
+    "banco-m2-fc33": [],
+    "banco-m2-fc34": [],
+    "banco-m2-fc35": [],
+    "banco-m2-fc36": [],
+    "banco-m2-fc37": [],
+    "banco-m2-fc38": [],
+    "banco-m2-fc39": [],
+    "banco-m2-fc40": []
+  },
+  "shelf": {
+    "videos": [
+      {
+        "title": "Transações, ACID e savepoint",
+        "by": "DesCOMPlica, Oliba!",
+        "youtube": "iFmL8Ys46Z0",
+        "length": "8:32",
+        "why": "Curto, e já em PostgreSQL: COMMIT, ROLLBACK e SAVEPOINT num exemplo. Repita no seu banco enquanto assiste.",
+        "week": 1
+      },
+      {
+        "title": "Níveis de isolamento",
+        "by": "Leonardo Zamariola",
+        "youtube": "71_m6AJ6AuM",
+        "length": "22:26",
+        "why": "Passa pelos quatro níveis. Antes de ver, diga em qual deles a venda some.",
+        "week": 1
+      },
+      {
+        "title": "Race conditions e locks",
+        "by": "Pedro Camaforte",
+        "youtube": "6MvfZMlxnZ4",
+        "length": "44:02",
+        "why": "Trava pessimista, otimista e reservas, com um exemplo em código. É preparação para entrevista, e serve bem aqui.",
+        "week": 2
+      },
+      {
+        "title": "Tipos de índice no PostgreSQL",
+        "by": "Techt4lks",
+        "youtube": "S9EFegGpQ8E",
+        "length": "16:26",
+        "why": "B-tree, Hash, GIN e GiST. Guarde a parte do GIN para a semana 4.",
+        "week": 3
+      },
+      {
+        "title": "EXPLAIN ANALYZE na prática",
+        "by": "Dev ao Cubo",
+        "youtube": "qiiuVds2ahc",
+        "length": "8:01",
+        "why": "Compara a leitura da tabela inteira com a busca por índice. Tente ler o plano antes da explicação.",
+        "week": 3
+      },
+      {
+        "title": "JSON em colunas do PostgreSQL",
+        "by": "Bóson Treinamentos",
+        "youtube": "Uv_yDqfxS2s",
+        "length": "16:43",
+        "why": "Criar e consultar uma coluna JSON. Repare quando ele usa `json` e quando `jsonb` seria melhor.",
+        "week": 4
+      },
+      {
+        "title": "Segurança por linha (RLS)",
+        "by": "Techt4lks",
+        "youtube": "TAWVb2nT7wI",
+        "length": "11:10",
+        "why": "O exemplo é uma padaria, com vendas e funcionários. Compare a política dele com a da loja.",
+        "week": 5
+      }
+    ],
+    "books": [
+      {
+        "title": "Isolamento de transações",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/transaction-iso.html",
+        "open": "Abrir a página",
+        "why": "A tabela do começo resume os níveis. Leia Read Committed e Repeatable Read, com os exemplos.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Transações",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/tutorial-transactions.html",
+        "open": "Abrir a página",
+        "why": "Tutorial de uma página, com uma transferência entre contas e um `savepoint`.",
+        "week": 1,
+        "kind": "documentação"
+      },
+      {
+        "title": "Travas explícitas",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+        "open": "Abrir a página",
+        "why": "Vá às travas de linha e ao trecho sobre deadlocks.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Conflitos de concorrência no EF Core",
+        "by": "Microsoft Learn, em português",
+        "url": "https://learn.microsoft.com/pt-br/ef/core/saving/concurrency",
+        "open": "Abrir a página",
+        "why": "A versão otimista vista do lado do programa em C#, com o que fazer quando dá zero linhas.",
+        "week": 2,
+        "kind": "documentação"
+      },
+      {
+        "title": "Usando o EXPLAIN",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html",
+        "open": "Abrir a página",
+        "why": "Do plano mais simples ao com `analyze`. Rode cada exemplo na tabela de pedidos.",
+        "week": 3,
+        "kind": "documentação"
+      },
+      {
+        "title": "Anatomia de um índice",
+        "by": "Markus Winand, Use The Index, Luke",
+        "url": "https://use-the-index-luke.com/sql/anatomy",
+        "open": "Ler o capítulo",
+        "why": "O que há dentro de um índice, com desenhos. Livro aberto, em inglês.",
+        "week": 3,
+        "kind": "livro"
+      },
+      {
+        "title": "Tipos JSON",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/datatype-json.html",
+        "open": "Abrir a página",
+        "why": "A diferença entre `json` e `jsonb`, o operador `@>` e o índice.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "pg_trgm",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/pgtrgm.html",
+        "open": "Abrir a página",
+        "why": "Busca por semelhança e o índice que atende `like` com o começo livre.",
+        "week": 4,
+        "kind": "documentação"
+      },
+      {
+        "title": "Parallel Change",
+        "by": "Danilo Sato, no site de Martin Fowler",
+        "url": "https://martinfowler.com/bliki/ParallelChange.html",
+        "open": "Ler o artigo",
+        "why": "Abrir, migrar e fechar: a mesma ideia, contada para código e para banco. Em inglês.",
+        "week": 5,
+        "kind": "artigo"
+      },
+      {
+        "title": "Segurança por linha",
+        "by": "Documentação do PostgreSQL 17, em inglês",
+        "url": "https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+        "open": "Abrir a página",
+        "why": "As políticas, com exemplos, e quem passa por cima delas.",
+        "week": 5,
+        "kind": "documentação"
+      }
+    ]
+  }
+}
