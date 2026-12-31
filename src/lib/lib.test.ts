@@ -74,9 +74,21 @@ describe('aulas, resumo e exemplos', () => {
       'ihc-m6': 'q47 q53 fc06 fc18 fc56 fc57',
       'linux-m1': 'q01 q02 q04 q05 q07 q08 fc01 fc02 fc03 fc04 fc05 fc06 fc08 fc12 q16 fc21 q18 q19 q20 q22 q23 q25 fc27 fc30 fc31 fc32 q33 fc36 q39 q40 q41 q42 fc52 fc53 q46 q47 q50 fc64 q58',
       'linux-m2': 'q06 q08 fc06 fc08 fc09 fc10 q11 q15 q16 fc16 fc19 fc20 q22 q23 fc24 fc26 fc28 fc29 fc30 q28 q29 q31 q32 fc38 fc39 fc40 q34 q38 q39 q40 fc43 fc44 fc48 fc49 q47 fc52 fc54 fc55 fc60',
+      'ctl-m1': 'fc19 q17 fc21 fc22',
+      'ctl-m2': 'fc10 fc30',
+      'ctl-m3': 'fc05',
+      'ctl-m4': 'fc26',
+      'ctl-m5': 'fc26',
+      'mat-m0': 'fc23 fc24 fc33 fc40',
+      'mat-m1': 'q17 q18 fc02 fc21 fc22 fc23 fc24 fc25',
+      'mat-m2': 'q03 q05 q07 q15 q16 fc07 fc08 fc09 fc10 fc17 fc19 fc20',
+      'mat-m3': 'q02 q03 q04 fc05 fc06 fc07 q27 q31 fc38 fc39',
     }
     const known = Object.entries(outside).flatMap(([m, ids]) => ids.split(' ').map((id) => `${m}-${id}`))
-    expect(modules.flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length)).sort()).toEqual(known.sort())
+    // Nos módulos de aula escrita, a aula está no cofre e nenhum item aponta para vídeo ou página.
+    const written = modules.filter((m) => !Object.values(m.sources).some((r) => r.length)).map((m) => m.key.split('/')[0])
+    expect([...new Set(written)]).toEqual(['csharp', 'banco-de-dados', 'padroes-de-codigo'].filter((id) => subjects.some((x) => x.id === id)))
+    expect(modules.filter((m) => !written.includes(m.key.split('/')[0])).flatMap((m) => Object.keys(m.sources).filter((id) => !m.sources[id].length)).sort()).toEqual(known.sort())
   })
   it('todo trecho citado tem nome e cabe na duração da aula', () => {
     for (const m of modules) {
@@ -218,6 +230,10 @@ describe('treino em voz alta', () => {
 })
 
 describe('texto', () => {
+  it('lê fração, expoente e índice', () => {
+    expect(inline('$\\frac{1}{s^2 + 5s + 4}$')[0].math).toEqual([{ over: ['1'], under: ['s', { up: ['2'] }, ' + 5s + 4'] }])
+    expect(plain('$G(s) = \\frac{K}{s + 2}$, $e^{-3t}$ e $ω_n$')).toBe('G(s) = K/(s + 2), e^(-3t) e ω_n')
+  })
   it('não confunde dinheiro com fórmula', () => {
     expect(inline('de R$ 10,00 até R$ 20,00')).toEqual([{ kind: 'text', text: 'de R$ 10,00 até R$ 20,00' }])
     expect(plain('$MT = a + b \\log_2\\left(1 + \\frac{D}{W}\\right)$')).toBe('MT = a + b log₂(1 + D/W)')

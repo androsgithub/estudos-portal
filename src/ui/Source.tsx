@@ -63,7 +63,12 @@ export function LessonLink({ module, from, name }: { module: Module; from: Ref; 
 /** De onde veio a questão ou o cartão. Só depois da resposta: o nome do trecho pode entregar o gabarito. */
 export function Origin({ module, id }: { module: Module; id: string }) {
   const refs = module.sources[id]
-  if (!refs.length) return <p className="text-sm text-mute">Não está nas aulas: é um complemento.</p>
+  if (!refs.length) {
+    // Módulo sem aula em vídeo: a aula é um texto do cofre, uma por semana.
+    const written = !Object.values(module.sources).some((r) => r.length)
+    const week = [...module.questions, ...module.cards].find((x) => x.id === id)?.week
+    return <p className="text-sm text-mute">{written && week ? `Da aula escrita da semana ${week}, no cofre.` : 'Não está nas aulas: é um complemento.'}</p>
+  }
   return (
     <div className="flex flex-wrap items-center gap-2.5 text-sm text-mute">
       De onde veio:

@@ -153,6 +153,185 @@
           "videos": []
         }
       ]
+    },
+    {
+      "id": "matematica",
+      "title": "Matemática",
+      "modules": [
+        {
+          "key": "matematica/00-trigonometria",
+          "title": "Trigonometria do zero",
+          "cover": "./capas/matematica-trigonometria.svg",
+          "color": "#f4c9b8",
+          "coverAlt": "uma roda-gigante de cabines coloridas, com uma pessoa na frente",
+          "videos": []
+        },
+        {
+          "key": "matematica/01-complexos",
+          "title": "Números complexos",
+          "cover": "./capas/matematica-complexos.svg",
+          "color": "#cfd6f7",
+          "coverAlt": "uma pessoa no meio de um plano com dois eixos e uma linha vermelha até uma bandeira azul",
+          "videos": []
+        },
+        {
+          "key": "matematica/02-calculo",
+          "title": "Cálculo: revisão curta",
+          "cover": "./capas/matematica-calculo.svg",
+          "color": "#f7e3a1",
+          "coverAlt": "colunas azuis cada vez mais altas formam uma curva, com uma pessoa na frente",
+          "videos": []
+        },
+        {
+          "key": "matematica/03-edo-laplace",
+          "title": "Equações diferenciais e Laplace",
+          "cover": "./capas/matematica-edo-laplace.svg",
+          "color": "#e6d2c4",
+          "coverAlt": "uma xícara de café soltando fumaça, com uma pessoa na frente",
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "controle",
+      "title": "Controle e Automação",
+      "modules": [
+        {
+          "key": "controle/01-modelagem",
+          "lessons": [1, 2, 3, 4],
+          "title": "Modelagem e função de transferência",
+          "cover": "./capas/controle-modelagem.svg",
+          "color": "#c9dcea",
+          "coverAlt": "um bloco azul preso à parede por uma mola e um amortecedor, com uma pessoa ao lado",
+          "videos": []
+        },
+        {
+          "key": "controle/02-estabilidade",
+          "lessons": [5, 6, 7, 8, 9],
+          "title": "Estabilidade",
+          "cover": "./capas/controle-estabilidade.svg",
+          "color": "#d6e6c3",
+          "coverAlt": "uma bola azul no fundo de um vale e uma vermelha no alto de um morro, com uma pessoa na frente",
+          "videos": []
+        },
+        {
+          "key": "controle/03-frequencia",
+          "lessons": [10, 11, 12],
+          "title": "Resposta em frequência",
+          "cover": "./capas/controle-frequencia.svg",
+          "color": "#d8d0f0",
+          "coverAlt": "uma onda azul alta e uma onda amarela mais baixa, com uma pessoa na frente",
+          "videos": []
+        },
+        {
+          "key": "controle/04-pid",
+          "lessons": [13, 14, 15, 16],
+          "title": "Desempenho e PID",
+          "cover": "./capas/controle-pid.svg",
+          "color": "#f6d9a9",
+          "coverAlt": "uma caixa-d’água com uma marca vermelha de nível e uma torneira, com uma pessoa na frente",
+          "videos": []
+        },
+        {
+          "key": "controle/05-discreto",
+          "lessons": [17, 18, 19, 20],
+          "title": "Compensadores e controle discreto",
+          "cover": "./capas/controle-discreto.svg",
+          "color": "#bfe0da",
+          "coverAlt": "um chip numa placa verde, com uma escada amarela de amostras atrás e uma pessoa ao lado",
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "modules": [
+        {
+          "key": "csharp/01-linguagem",
+          "title": "A linguagem",
+          "cover": "./capas/csharp-linguagem.svg",
+          "color": "#dccbf0",
+          "coverAlt": "um editor de código com chaves e peças de formas diferentes na frente",
+          "videos": []
+        },
+        {
+          "key": "csharp/02-assincrono",
+          "title": "Assíncrono e concorrência",
+          "cover": "./capas/csharp-assincrono.svg",
+          "color": "#c3dced",
+          "coverAlt": "um cozinheiro cuida de três fornos ao mesmo tempo",
+          "videos": []
+        },
+        {
+          "key": "csharp/03-apis",
+          "title": "APIs com ASP.NET Core",
+          "cover": "./capas/csharp-apis.svg",
+          "color": "#f7d5c4",
+          "coverAlt": "uma pessoa entrega um papel no balcão de uma barraca e recebe um pacote",
+          "videos": []
+        },
+        {
+          "key": "csharp/04-ef-core",
+          "title": "EF Core",
+          "cover": "./capas/csharp-ef-core.svg",
+          "color": "#d0e8c9",
+          "coverAlt": "três cubos coloridos e uma tabela com uma linha de cada cor",
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "banco-de-dados",
+      "title": "Banco de Dados",
+      "modules": [
+        {
+          "key": "banco-de-dados/01-sql-e-modelagem",
+          "title": "SQL e modelagem",
+          "cover": "./capas/banco-sql.svg",
+          "color": "#f5e2ad",
+          "coverAlt": "um arquivo de gavetas com fichas coloridas à mostra",
+          "videos": []
+        },
+        {
+          "key": "banco-de-dados/02-postgresql",
+          "title": "PostgreSQL na prática",
+          "cover": "./capas/banco-postgresql.svg",
+          "color": "#c2e3e0",
+          "coverAlt": "um elefante azul",
+          "videos": []
+        }
+      ]
+    },
+    {
+      "id": "padroes-de-codigo",
+      "title": "Padrões de Código",
+      "modules": [
+        {
+          "key": "padroes-de-codigo/01-solid",
+          "title": "SOLID e design",
+          "cover": "./capas/padroes-solid.svg",
+          "color": "#f3cdd5",
+          "coverAlt": "cinco colunas coloridas seguram o teto de um prédio",
+          "videos": []
+        },
+        {
+          "key": "padroes-de-codigo/02-padroes-de-projeto",
+          "title": "Padrões de projeto",
+          "cover": "./capas/padroes-de-projeto.svg",
+          "color": "#e0e6b8",
+          "coverAlt": "um quebra-cabeça de quatro peças, com a última chegando por cima",
+          "videos": []
+        },
+        {
+          "key": "padroes-de-codigo/03-arquitetura",
+          "title": "Arquitetura",
+          "cover": "./capas/padroes-arquitetura.svg",
+          "color": "#d6d2ea",
+          "coverAlt": "muros um dentro do outro, com um bloco amarelo no centro",
+          "videos": []
+        }
+      ]
     }
   ]
 }
