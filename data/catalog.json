@@ -54,7 +54,9 @@
           "cover": "./capas/avaliacao.svg",
           "color": "#d9cdf2",
           "coverAlt": "uma pessoa diante de uma lista de verificação",
-          "videos": []
+          "videos": [
+            { "title": "Percurso cognitivo: as quatro perguntas de cada passo", "duration": "0:48", "youtube": "0akXXdV6MwA", "week": 1, "cover": "./capas/video-percurso-cognitivo.webp" }
+          ]
         },
         {
           "key": "ihc/06-ui-na-pratica",
@@ -78,7 +80,9 @@
           "cover": "./capas/registro-formal.svg",
           "color": "#bfe3dc",
           "coverAlt": "uma pessoa diante de um microfone azul em um palco",
-          "videos": []
+          "videos": [
+            { "title": "Por que alguns erros de concordância soam mais", "duration": "0:46", "youtube": "ux2URXImPuM", "week": 3, "cover": "./capas/video-saliencia-fonica.webp" }
+          ]
         },
         {
           "key": "eloquencia/02-diccao-e-fluencia",
@@ -86,7 +90,9 @@
           "cover": "./capas/diccao-e-fluencia.svg",
           "color": "#f6c9a8",
           "coverAlt": "uma pessoa falando, com um balão de fala azul ao lado",
-          "videos": []
+          "videos": [
+            { "title": "Pausa no lugar do \"é…\"", "duration": "0:42", "youtube": "-WW3ltKq3jY", "week": 1, "cover": "./capas/video-pausa-no-lugar-da-muleta.webp" }
+          ]
         },
         {
           "key": "eloquencia/03-clareza-e-estrutura",
@@ -94,7 +100,9 @@
           "cover": "./capas/clareza-e-estrutura.svg",
           "color": "#c3cdf0",
           "coverAlt": "uma pessoa ao lado de uma pirâmide de blocos com o topo azul",
-          "videos": []
+          "videos": [
+            { "title": "Resposta primeiro, motivo depois", "duration": "0:44", "youtube": "7kDrriGzl0s", "week": 1, "cover": "./capas/video-resposta-primeiro.webp" }
+          ]
         }
       ]
     },
@@ -118,7 +126,9 @@
           "cover": "./capas/linux-shell-script.svg",
           "color": "#cfe3d4",
           "coverAlt": "um pinguim ao lado de um rolo de papel com comandos",
-          "videos": []
+          "videos": [
+            { "title": "O espaço no nome sem aspas", "duration": "0:45", "youtube": "fwnD7yMuWlA", "week": 2, "cover": "./capas/video-espaco-sem-aspas.webp" }
+          ]
         }
       ]
     },
@@ -142,7 +152,9 @@
           "cover": "./capas/kubernetes.svg",
           "color": "#c5d3f6",
           "coverAlt": "um navio de carga com contêineres coloridos e o capitão no comando",
-          "videos": []
+          "videos": [
+            { "title": "Estado desejado: você pede, o Kubernetes mantém", "duration": "0:46", "youtube": "HfIfKerzp0c", "week": 1, "cover": "./capas/video-estado-desejado.webp" }
+          ]
         },
         {
           "key": "devops/03-ci-cd",
