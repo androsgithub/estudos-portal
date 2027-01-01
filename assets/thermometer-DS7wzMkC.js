@@ -1,0 +1,1 @@
+import{Ut as e}from"./index-BqdD5QP8.js";var t={name:`thermometer`,size:24,node:[[`path`,{d:`M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0`,key:`1qwqy4`}]]};t.node;var n=e(t);export{n as t};
