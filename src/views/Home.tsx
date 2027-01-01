@@ -1,3 +1,4 @@
+import { List } from 'lucide-react'
 import { Link } from 'react-router'
 import type { Module, Subject } from '@/lib/content'
 import { nextModule } from '@/lib/next'
@@ -33,6 +34,7 @@ export function Home({ subject }: { subject: Subject }) {
           <Title className="text-[1.625rem] md:text-[1.75rem]">{subject.title}</Title>
           <div className="flex flex-wrap items-center gap-2.5">
           {subject.id === 'eloquencia' && <ButtonLink to="/fala" state={{ from: '/eloquencia' }}>Exercícios de fala</ButtonLink>}
+          {subject.modules.some((x) => x.questions.length) && <ButtonLink to={`/${subject.id}/banco`}><List strokeWidth={1.75} className="text-mute" />Banco de questões</ButtonLink>}
           {due > 0 ? <ButtonLink to={`/${subject.id}/cartoes`}>Revisar {plural(due, 'cartão', 'cartões')}</ButtonLink> : hasCards && <p className="text-mute">Nenhum cartão para revisar hoje</p>}
           </div>
         </div>

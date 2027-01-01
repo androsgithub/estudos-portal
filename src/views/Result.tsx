@@ -3,11 +3,10 @@ import { Link, Navigate, useNavigate } from 'react-router'
 import { baseKey, mixed, moduleOf, type Module, type Question } from '@/lib/content'
 import { gradeText, saveQuiz, useProgress, type Answer } from '@/lib/progress'
 import { rightAnswers, startQuiz } from '@/lib/quiz'
+import { Fold, Why } from '@/ui/Answer'
 import { Assertions } from '@/ui/Assertions'
 import { Button, ButtonLink, Scene } from '@/ui/bits'
 import { Line, Rich } from '@/ui/Rich'
-import { Origin } from '@/ui/Source'
-import { Visual } from '@/ui/Visual'
 
 const Options = ({ label, q, list, className }: { label: string; q: Question; list: number[]; className: string }) =>
   list.length > 1 ? (
@@ -19,9 +18,12 @@ const Options = ({ label, q, list, className }: { label: string; q: Question; li
     <p className={className}>{label}: <Line text={q.options[list[0]]} /></p>
   )
 
+type Item = { q: Question; a: Answer; module: Module }
+
+const Right = ({ q }: { q: Question }) => <Options label={rightAnswers(q).length > 1 ? 'Certas' : 'Certa'} q={q} list={rightAnswers(q)} className="text-ok" />
+
 /** Em tela larga: de um lado a pergunta e as respostas, do outro a explicação. */
-function Wrong({ q, a, module }: { q: Question; a: Answer; module: Module }) {
-  const visual = q.explanationVisual ?? q.visual
+function Wrong({ q, a, module }: Item) {
   return (
     <li className="flex flex-col gap-2.5 border-line py-5 not-first:border-t md:py-7 xl:grid xl:grid-cols-2 xl:gap-16 xl:py-9">
       <div className="flex flex-col gap-2.5 xl:gap-3.5">
@@ -29,25 +31,28 @@ function Wrong({ q, a, module }: { q: Question; a: Answer; module: Module }) {
         <h2 className="leading-snug font-semibold md:text-lg xl:text-xl"><Line text={q.question} /></h2>
         <Assertions q={q} className="text-ink2" />
         {a.chosen && (a.chosen.length ? <Options label="Você marcou" q={q} list={a.chosen} className="text-bad" /> : <p className="text-bad">Você não respondeu.</p>)}
-        <Options label={rightAnswers(q).length > 1 ? 'Certas' : 'Certa'} q={q} list={rightAnswers(q)} className="text-ok" />
+        <Right q={q} />
       </div>
-      <div className="flex min-w-0 flex-col gap-2.5 xl:gap-3.5">
-        <Rich text={q.explanation} className="text-ink2" />
-        {visual && <div className="mt-1.5 max-w-130 xl:max-w-none"><Visual v={visual} /></div>}
-        <Origin module={module} id={q.id} />
-      </div>
+      <Why q={q} module={module} visual={q.explanationVisual ?? q.visual} />
     </li>
   )
 }
+
+/** A certa vem fechada: quem acertou no chute abre para ver o porquê. */
+const Correct = ({ q, module }: Omit<Item, 'a'>) => (
+  <Fold q={q} why={<Why q={q} module={module} visual={q.explanationVisual ?? q.visual} />}><Right q={q} /></Fold>
+)
 
 export function Result({ module: m }: { module: Module }) {
   const navigate = useNavigate()
   const attempt = useProgress().attempts.find((a) => a.quiz_key === m.key)
   if (!attempt) return <Navigate to={`/${m.key}`} replace />
-  const wrong = attempt.answers_json.filter((a) => !a.is_correct).flatMap((a) => {
+  const items = attempt.answers_json.flatMap((a): Item[] => {
     const q = m.questions.find((x) => x.id === a.question_id)
-    return q ? [{ q, a }] : []
+    return q ? [{ q, a, module: moduleOf(q.id) ?? m }] : []
   })
+  const wrong = items.filter((x) => !x.a.is_correct)
+  const right = items.filter((x) => x.a.is_correct)
   const redo = () => {
     saveQuiz(m.key, startQuiz(wrong.map((w) => w.q), 'errors_only'))
     navigate(`/${m.key}/questoes`)
@@ -74,7 +79,13 @@ export function Result({ module: m }: { module: Module }) {
           </div>
         </div>
         <div className="mx-auto max-w-225 px-5 pt-2 xl:max-w-350 huge:[zoom:1.35] pb-12 md:px-6 md:pt-3">
-          {wrong.length > 0 && <ul>{wrong.map((w) => <Wrong key={w.q.id} module={moduleOf(w.q.id) ?? m} {...w} />)}</ul>}
+          {wrong.length > 0 && <ul>{wrong.map((x) => <Wrong key={x.q.id} {...x} />)}</ul>}
+          {right.length > 0 && (
+            <section className={wrong.length ? 'mt-4 border-t border-line pt-6 md:mt-6 md:pt-9' : 'pt-4'}>
+              <h2 className="mb-2 font-serif text-xl font-bold md:text-2xl">{right.length === 1 ? 'A que você acertou' : 'As que você acertou'}</h2>
+              <ul className="@container">{right.map(({ q, module }) => <Correct key={q.id} q={q} module={module} />)}</ul>
+            </section>
+          )}
         </div>
       </main>
     </>

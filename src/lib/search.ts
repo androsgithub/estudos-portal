@@ -1,4 +1,4 @@
-import { modules, type Module } from './content'
+import { modules, type Module, type Question } from './content'
 import { fold, plain } from './text'
 
 export interface Hit {
@@ -19,8 +19,22 @@ const all = {
   cards: index((m) => m.cards.map((c) => ({ text: c.front, also: c.tag }))),
 }
 
+const wordsOf = (query: string) => fold(query).split(/\s+/).filter(Boolean)
+
+/** A busca do banco de questões, onde a resposta já está à vista: olha tudo. Primeiro as que têm as palavras na própria pergunta. */
+export function findQuestions(list: Question[], query: string) {
+  const words = wordsOf(query)
+  const has = (...texts: (string | undefined)[]) => {
+    const key = fold(plain(texts.filter(Boolean).join(' ')))
+    return words.every((w) => key.includes(w))
+  }
+  const found = list.filter((q) => has(q.question, q.scenario, q.assertions?.first, q.assertions?.second, ...q.options, q.explanation))
+  const asked = new Set(found.filter((q) => has(q.question)))
+  return [...asked, ...found.filter((q) => !asked.has(q))]
+}
+
 export function search(query: string): Record<keyof typeof all, Hit[]> {
-  const words = fold(query).split(/\s+/).filter(Boolean)
+  const words = wordsOf(query)
   const find = (list: (typeof all)['cards']) => (words.length ? list.filter((x) => words.every((w) => x.key.includes(w))) : [])
   return { videos: find(all.videos), topics: find(all.topics), questions: find(all.questions), cards: find(all.cards) }
 }

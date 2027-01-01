@@ -20,6 +20,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `docker run` sempre cria um container **novo**. O primeiro ficou parado, com o arquivo dentro: ache-o com `docker ps -a` e volte a ele com `docker start -ai`. O `exit` não apaga nada.",
+      "reference": { "title": "docker run", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/run/#description" },
       "week": 1
     },
     {
@@ -37,6 +38,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A imagem é só de leitura e serve a todos. Cada container ganha uma **camada de escrita** própria e um estado: criado, rodando, pausado ou parado. Os arquivos da imagem não são copiados.",
+      "reference": { "title": "Container e camadas", "by": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/#container-and-layers" },
       "week": 1
     },
     {
@@ -59,6 +61,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A imagem conta **uma vez só**: 80 MB. Cada container soma apenas o que escreveu: 5 × 2 MB = 10 MB. O valor entre parênteses é a imagem mais a camada de escrita, e por isso repete os mesmos 80 MB em toda linha.",
+      "reference": { "title": "Tamanho do container no disco", "by": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/#container-size-on-disk" },
       "explanationVisual": {
         "type": "svg",
         "preset": "docker-camadas",
@@ -84,6 +87,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "Só **apagar** o container leva embora a camada de escrita, e quem apaga é o `rm`. Com `-f`, ele para e apaga de uma vez. O `stop`, o `kill` e o `restart` mexem no processo, não nos arquivos.",
+      "reference": { "title": "Camada do container", "by": "Docker", "url": "https://docs.docker.com/engine/storage/#container-layer-basics" },
       "week": 1
     },
     {
@@ -101,6 +105,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um container vive enquanto o processo principal roda. O da imagem `ubuntu` é o `bash`, que fecha logo quando não tem um terminal ligado a ele. Com `docker run -it ubuntu`, ele fica aberto. O container parado continua no `docker ps -a`.",
+      "reference": { "title": "Estados do container", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/ls/#status" },
       "week": 1
     },
     {
@@ -118,6 +123,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Você já agiu e não sabe o resultado: é o golfo da **avaliação**. O código é só o ID do container. O `docker ps -a` diz se ele está ligado, e o `docker logs` mostra o que o programa escreveu. O `pull` e o `images` tratam de imagens, não do que está rodando.",
+      "reference": { "title": "Os dois golfos: avaliação e execução", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/" },
       "week": 1
     },
     {
@@ -142,6 +148,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A II é verdadeira: a imagem é uma só. A I é falsa justamente porque essas camadas são **só de leitura**. O container anota na camada de escrita dele que o arquivo foi apagado, e os outros continuam vendo o original.",
+      "reference": { "title": "Container e camadas", "by": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/#container-and-layers" },
       "week": 1
     },
     {
@@ -164,6 +171,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `stop` para, o `start` liga **o mesmo** container e o `rm` o apaga. O `run` não volta para ele: cria outro. O `rmi` apaga imagem, não container.",
+      "reference": { "title": "Estados do container", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/ls/#status" },
       "week": 1
     },
     {
@@ -181,6 +189,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Container não tem kernel próprio: usa o da máquina onde roda. A imagem `alpine` traz só programas e bibliotecas. Uma máquina virtual, sim, teria o kernel dela.",
+      "reference": { "title": "Container e máquina virtual", "by": "Docker", "url": "https://docs.docker.com/learn/content/what-is-a-container/#containers-versus-virtual-machines" },
       "week": 1
     },
     {
@@ -198,6 +207,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `docker stop` manda um pedido (`SIGTERM`) e espera 10 segundos. Se o processo não encerra, ele é morto (`SIGKILL`). O `docker kill` pula a espera. Demorar sempre 10 segundos é sinal de que o programa ignora o pedido.",
+      "reference": { "title": "Prazo do docker stop", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/stop/#timeout" },
       "week": 1
     },
     {
@@ -215,6 +225,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Um container fica preso à imagem de onde nasceu. Parar e ligar não troca nada. Por isso, atualizar é **trocar de container**, e o que não pode se perder vai para um volume, assunto da semana 3.",
+      "reference": { "title": "docker compose up", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/up/#description" },
       "week": 1
     },
     {
@@ -237,6 +248,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cada `run` cria um: `a`, `b` e um terceiro, com nome sorteado. O `start a` só liga de novo o que já existia. O `rm b` apaga um. Sobram dois, os dois parados: o `docker ps` fica vazio, e o `docker ps -a` mostra ambos.",
+      "reference": { "title": "docker run", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/run/#description" },
       "week": 1
     },
     {
@@ -259,6 +271,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Quando um passo muda, ele e **todos os que vêm depois** são refeitos. O `COPY . .` copia também o `app.py`, então mudou. O `pip install` vai de carona, mesmo com as dependências iguais.",
+      "reference": { "title": "Como o cache do build funciona", "by": "Docker", "url": "https://docs.docker.com/build/cache/#how-the-build-cache-works" },
       "week": 2
     },
     {
@@ -276,6 +289,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A lista entra antes, e o código entra só depois da instalação. Mudar o código refaz apenas o último passo. Nas duas primeiras ordens, o código vem antes de instalar e derruba o cache. Na última, a lista ainda não está na imagem, e o build falha.",
+      "reference": { "title": "A ordem das camadas", "by": "Docker", "url": "https://docs.docker.com/build/cache/optimize/#order-your-layers" },
       "week": 2
     },
     {
@@ -293,6 +307,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `RUN` trabalha **uma vez**, no build, e o que ele instala fica gravado na imagem. O `CMD` só fica anotado: ele roda toda vez que um container é ligado, e vira o processo principal.",
+      "reference": { "title": "Dockerfile: CMD", "by": "Docker", "url": "https://docs.docker.com/reference/dockerfile/#cmd" },
       "week": 2
     },
     {
@@ -311,6 +326,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O ponto final do comando é o **contexto**: a única pasta que o build enxerga. Aqui ele aponta para `projeto/docker/`, onde não existe `src/`. Rode de `projeto/`, com `docker build -f docker/Dockerfile .`",
+      "reference": { "title": "O que é o contexto do build", "by": "Docker", "url": "https://docs.docker.com/build/concepts/context/#what-is-a-build-context" },
       "week": 2
     },
     {
@@ -331,6 +347,7 @@
       ],
       "answerIndices": [0, 2, 4],
       "explanation": "O `node_modules/` é refeito pelo `npm ci`, o `.git/` só pesa e o `.env` levaria as senhas para dentro da imagem. O `package.json` e o `src/` são o que o programa precisa para ser construído.",
+      "reference": { "title": "Arquivos fora da imagem do Node", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/NodeJS_Docker_Cheat_Sheet.html#9-keeping-unnecessary-files-out-of-your-nodejs-docker-images" },
       "week": 2
     },
     {
@@ -348,6 +365,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Lembre da semana 1: camada pronta é **só de leitura**. O segundo `RUN` cria outra camada, que apenas anota que o arquivo sumiu. Para não pesar, baixe, use e apague no **mesmo** `RUN`.",
+      "reference": { "title": "Imagens e camadas", "by": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/#images-and-layers" },
       "week": 2
     },
     {
@@ -365,6 +383,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Sozinho, o texto do `update` nunca muda, então o passo sai sempre do cache. Meses depois, você acrescenta um pacote ao `install`, e ele usa a lista antiga: instala versão velha ou nem acha o pacote. Juntos, os dois são refeitos.",
+      "reference": { "title": "Boas práticas: apt-get", "by": "Docker", "url": "https://docs.docker.com/build/building/best-practices/#apt-get" },
       "week": 2
     },
     {
@@ -389,6 +408,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. O programa final é o mesmo, mas um passo que muda sempre, colocado no começo, obriga a refazer todos os outros. Por isso, o que muda pouco vai em cima, e o código, embaixo.",
+      "reference": { "title": "A ordem das camadas", "by": "Docker", "url": "https://docs.docker.com/build/cache/optimize/#order-your-layers" },
       "week": 2
     },
     {
@@ -411,6 +431,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `rm` apagou o container, mas o volume continua lá, com tudo dentro. Faltou ligá-lo ao `db2`, **na mesma pasta**: `-v dados:/var/lib/mysql`. Volume com nome só some com `docker volume rm`.",
+      "reference": { "title": "A vida de um volume", "by": "Docker", "url": "https://docs.docker.com/engine/storage/volumes/#a-volumes-lifecycle" },
       "week": 3
     },
     {
@@ -428,6 +449,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O que decide é o começo do texto. Com `/` ou `./`, é um **caminho**: a pasta do seu PC. Só um nome é um **volume**, guardado num lugar que o Docker escolhe. Nenhum dos dois copia: os dois lados olham para o mesmo lugar.",
+      "reference": { "title": "docker run: -v", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/run/#volume" },
       "week": 3
     },
     {
@@ -445,6 +467,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `-v` cria sozinho a pasta que falta, sem avisar. Por isso, um erro de digitação vira uma pasta vazia. Com `--mount type=bind,source=...,target=/dados`, a mesma pasta inexistente dá erro na hora. No Windows, com caminho `C:/`, o Docker Desktop cria a pasta nos dois casos.",
+      "reference": { "title": "Ligar uma pasta do PC", "by": "Docker", "url": "https://docs.docker.com/engine/storage/bind-mounts/#syntax" },
       "week": 3
     },
     {
@@ -462,6 +485,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O sistema fez algo importante, criar uma pasta, e não contou: faltou **visibilidade do estado**. O `--mount` vai além: ao parar com um erro, ele também previne o engano.",
+      "reference": { "title": "Visibilidade do estado do sistema", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visibility-system-status/" },
       "week": 3
     },
     {
@@ -480,6 +504,7 @@
       ],
       "answerIndices": [0, 2],
       "explanation": "O `rm` leva o container e a camada de escrita, e o `/tmp/log.txt` estava nela. A imagem serve a outros containers e fica. O volume mora fora do container e fica também.",
+      "reference": { "title": "A vida de um volume", "by": "Docker", "url": "https://docs.docker.com/engine/storage/volumes/#a-volumes-lifecycle" },
       "week": 3
     },
     {
@@ -497,6 +522,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um volume não é copiado para dentro de cada container: ele é **montado**, como um pen drive ligado aos dois. Isso ajuda a trocar arquivos, mas dois bancos de dados escrevendo no mesmo volume podem corromper tudo.",
+      "reference": { "title": "A vida de um volume", "by": "Docker", "url": "https://docs.docker.com/engine/storage/volumes/#a-volumes-lifecycle" },
       "week": 3
     },
     {
@@ -521,6 +547,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: volume com nome fica até alguém rodar `docker volume rm`. A II é falsa: o `rm` apaga o container com ou sem volume. O que ele não faz é levar junto o volume com nome.",
+      "reference": { "title": "docker rm: volumes", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/container/rm/#volumes" },
       "week": 3
     },
     {
@@ -538,6 +565,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Sem outra ordem, o processo do container roda como **root**, e o que ele cria pertence ao root. Como a pasta é a mesma dos dois lados, o dono também é. Confira com `ls -l`. Na semana 6 você troca o usuário do container.",
+      "reference": { "title": "Usuário do container", "by": "Docker", "url": "https://docs.docker.com/engine/containers/run/#user" },
       "week": 3
     },
     {
@@ -555,6 +583,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A ordem é **PC:container**. A 9000 é a porta do seu PC, e a 80, a de dentro. O navegador está no PC, então usa a 9000.",
+      "reference": { "title": "Publicar portas", "by": "Docker", "url": "https://docs.docker.com/engine/network/port-publishing/#publishing-ports" },
       "week": 4
     },
     {
@@ -577,6 +606,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `8080/tcp` sozinho mostra o que o `EXPOSE` anotou, e anotação não abre porta. Uma porta aberta apareceria como `0.0.0.0:8080->8080/tcp`. O mapeamento é escolhido ao **criar** o container, então o `restart` não muda nada.",
+      "reference": { "title": "Dockerfile: EXPOSE", "by": "Docker", "url": "https://docs.docker.com/reference/dockerfile/#expose" },
       "week": 4
     },
     {
@@ -594,6 +624,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cada container tem a sua própria porta 3000, então elas não brigam. No PC só existe uma de cada, e por isso o número da **esquerda** precisa mudar. Com `3001:3001`, o Docker entregaria na porta 3001 do container, onde ninguém escuta.",
+      "reference": { "title": "Portas do container", "by": "Docker", "url": "https://docs.docker.com/engine/containers/run/#exposed-ports" },
       "week": 4
     },
     {
@@ -611,6 +642,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada container tem a sua interface de rede, então `localhost` é sempre **ele mesmo**. A API procurou um banco dentro do próprio container. Ela precisa do nome do outro, como `banco:5432`, com os dois na mesma rede.",
+      "reference": { "title": "Cada container tem a própria rede", "by": "Docker", "url": "https://docs.docker.com/engine/security/#kernel-namespaces" },
       "week": 4
     },
     {
@@ -629,6 +661,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "O nome só funciona numa rede **criada por você**, com os dois nela, não importa quem entrou primeiro. Na rede padrão, eles se alcançam pelo IP, mas não pelo nome. Em redes diferentes, nem pelo IP.",
+      "reference": { "title": "Rede criada por você e rede padrão", "by": "Docker", "url": "https://docs.docker.com/engine/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge" },
       "week": 4
     },
     {
@@ -646,6 +679,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `-p` serve para quem está **fora** do Docker. Entre containers da mesma rede, as portas já se alcançam. Deixar o banco sem `-p` ainda é mais seguro: ninguém de fora chega nele.",
+      "reference": { "title": "Publicar portas", "by": "Docker", "url": "https://docs.docker.com/engine/network/port-publishing/#publishing-ports" },
       "week": 4
     },
     {
@@ -663,6 +697,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A porta do PC segue as regras do sistema, e o Docker é só mais um a pedi-la. Troque o número da esquerda: `-p 8081:80`. Quem escolhe uma porta livre sozinho é o `-P`, maiúsculo.",
+      "reference": { "title": "bind(2): endereço já em uso", "by": "Manual do Linux", "url": "https://man7.org/linux/man-pages/man2/bind.2.html#ERRORS" },
       "week": 4
     },
     {
@@ -681,6 +716,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O volume cuida dos **dados**, não do endereço. O IP é sorteado quando o container liga, e pode mudar. Por isso se usa uma rede própria e o **nome** do container, que fica o mesmo.",
+      "reference": { "title": "Rede do Compose e nome do serviço", "by": "Docker", "url": "https://docs.docker.com/compose/how-tos/networking/#default-network-and-service-discovery" },
       "week": 4
     },
     {
@@ -699,6 +735,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "O `down` desfaz os containers e a rede, que são fáceis de recriar. O volume fica, porque guarda dados, e as imagens também ficam. Já o `stop` só desliga: nada é apagado.",
+      "reference": { "title": "docker compose down", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/down/#description" },
       "week": 5
     },
     {
@@ -716,6 +753,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `-v` manda o `down` apagar também os **volumes do projeto**. Não tem volta, então olhe duas vezes antes. O `stop` e o `restart` não apagam nada, e o `--build` refaz a imagem, não os dados.",
+      "reference": { "title": "docker compose down: -v", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/down/#options" },
       "week": 5
     },
     {
@@ -738,6 +776,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No Compose, o **nome do serviço** vira endereço na rede do projeto. `mysql` é a imagem, `dados-db` é o volume, e `localhost` seria o próprio container da API.",
+      "reference": { "title": "Rede do Compose e nome do serviço", "by": "Docker", "url": "https://docs.docker.com/compose/how-tos/networking/#default-network-and-service-discovery" },
       "week": 5
     },
     {
@@ -755,6 +794,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ligado não é pronto: o banco ainda está preparando os arquivos. A saída é dar ao `db` um `healthcheck` e pedir `condition: service_healthy` no `depends_on`. Aí a `api` espera o teste passar.",
+      "reference": { "title": "Ordem de subida no Compose", "by": "Docker", "url": "https://docs.docker.com/compose/how-tos/startup-order/#control-startup" },
       "week": 5
     },
     {
@@ -772,6 +812,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O Compose lê o `.env`, e o `.gitignore` impede que ele suba. Base64 qualquer um desfaz, e o `ENV` do Dockerfile fica gravado na imagem. Para quem baixar o projeto, deixe um `.env.exemplo` sem valores.",
+      "reference": { "title": "Variáveis fora do arquivo do Compose", "by": "Docker", "url": "https://docs.docker.com/compose/gettingstarted/#step-1-set-up-the-project" },
       "week": 5
     },
     {
@@ -789,6 +830,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O código foi copiado para a **imagem** no build. Se ela já existe, o `up` não a refaz. Com `docker compose up -d --build`, sai uma imagem nova, e o Compose troca o container.",
+      "reference": { "title": "docker compose build", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/build/#description" },
       "week": 5
     },
     {
@@ -813,6 +855,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. É a regra da semana 4: nome só funciona numa rede criada, e o Compose cria uma para o projeto. Por isso o mesmo `ping` que falha na rede padrão funciona aqui.",
+      "reference": { "title": "Rede do Compose e nome do serviço", "by": "Docker", "url": "https://docs.docker.com/compose/how-tos/networking/#default-network-and-service-discovery" },
       "week": 5
     },
     {
@@ -830,6 +873,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Lembre da semana 3: o que começa com `./` é uma **pasta sua**. O `-v` do `down` apaga volumes do Docker, e não mexe nos seus arquivos.",
+      "reference": { "title": "docker compose down: -v", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/down/#options" },
       "week": 5
     },
     {
@@ -854,6 +898,7 @@
       ],
       "answerIndices": [0, 2],
       "explanation": "Só a **última** etapa vira a imagem. Dela fazem parte a base com o Java e o que o `COPY --from=build` trouxe, que é um arquivo só. O resto serviu para construir e ficou para trás.",
+      "reference": { "title": "Build em várias etapas", "by": "Docker", "url": "https://docs.docker.com/build/building/multi-stage/#use-multi-stage-builds" },
       "week": 6
     },
     {
@@ -892,6 +937,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A versão completa traz compiladores e bibliotecas para instalar quase qualquer pacote. A `slim` tira o que é raro, e a `alpine` parte de um Linux mínimo. \"Oficial\" não quer dizer \"pequena\": olhe a coluna do tamanho.",
+      "reference": { "title": "Variantes da imagem do Python", "by": "Docker Hub", "url": "https://hub.docker.com/_/python#user-content-pythonversion-slim" },
       "week": 6
     },
     {
@@ -909,6 +955,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `USER` vale dali para baixo, no build e quando o container liga. Instalar pede root, rodar o programa não. Então: instale, copie, e só então troque de usuário. Os outros consertos devolvem o root ao programa ou dependem de um `sudo` que a imagem nem traz.",
+      "reference": { "title": "Dockerfile: USER", "by": "Docker", "url": "https://docs.docker.com/reference/dockerfile/#user" },
       "week": 6
     },
     {
@@ -926,6 +973,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A `latest` é só uma etiqueta, e o dono pode apontá-la para outra versão. O build que passou hoje quebra um dia sem você mudar nada. Fixe a versão, como `python:3.13-slim`, e troque quando **você** decidir.",
+      "reference": { "title": "Fixar a versão da imagem base", "by": "Docker", "url": "https://docs.docker.com/build/building/best-practices/#pin-base-image-versions" },
       "week": 6
     },
     {
@@ -948,6 +996,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Container não traz processador nem kernel: usa os da máquina onde roda. A imagem foi feita para `arm64`, e o servidor é `amd64`. Refaça para a plataforma dele, ou publique as duas com `docker buildx`.",
+      "reference": { "title": "Por que construir para várias plataformas", "by": "Docker", "url": "https://docs.docker.com/build/building/multi-platform/#why-multi-platform-builds" },
       "week": 6
     },
     {
@@ -965,6 +1014,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Sem um teste, o Docker só sabe se o processo existe. Com o `HEALTHCHECK`, o estado passa a `unhealthy` depois de algumas falhas. Ele **avisa**, mas sozinho não religa o container: quem age é você ou uma ferramenta como o Kubernetes.",
+      "reference": { "title": "Dockerfile: HEALTHCHECK", "by": "Docker", "url": "https://docs.docker.com/reference/dockerfile/#healthcheck" },
       "week": 6
     },
     {
@@ -982,6 +1032,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Lembre da semana 1: a máquina virtual tem um kernel só dela, e o container usa o da máquina. Se alguém achar uma falha e escapar, chega do lado de fora como root. Sem root, chega com bem menos poder.",
+      "reference": { "title": "Container, kernel e máquina virtual", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#stronger-isolation-with-vm-based-containers" },
       "week": 6
     },
     {
@@ -999,6 +1050,7 @@
       ],
       "answerIndex": 0,
       "explanation": "É a regra da semana 2: apagar numa camada nova não tira nada da antiga, e quem tem a imagem abre qualquer camada. Use `RUN --mount=type=secret`, que mostra a senha ao comando sem gravá-la, e ponha o `.env` no `.dockerignore`.",
+      "reference": { "title": "Segredos durante o build", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#build-time-secrets" },
       "week": 6
     }
   ],

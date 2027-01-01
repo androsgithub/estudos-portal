@@ -10,7 +10,7 @@ import { addOld, citing, findNotes, mergeNotes, OTHER_DEVICE, pendingNotes, refT
 import { dueCards, type Attempt, type Progress } from './progress'
 import { isRight, rightAnswers, startQuiz, toggle } from './quiz'
 import { blocks, inline, plain } from './text'
-import { search } from './search'
+import { findQuestions, search } from './search'
 import { days, mostCommon, passed, session, type Tally } from './training'
 import { oldLink } from './oldLinks'
 import type { Drawings } from '../drawings/kit'
@@ -36,6 +36,10 @@ describe('conteúdo', () => {
       expect(rightAnswers(q).length, q.id).toBeGreaterThan(0)
       for (const i of rightAnswers(q)) expect(q.options[i], q.id).toBeTruthy()
     }
+  })
+  it('a fonte tem nome, autor e endereço seguro, e o Docker tem em todas', () => {
+    for (const { id, reference: r } of questions) if (r) expect([r.title, r.by, /^https:\/\/\S+$/.test(r.url)], id).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/\S/), true])
+    expect(modules.find((m) => m.key === 'devops/01-docker')!.questions.filter((q) => !q.reference).map((q) => q.id)).toEqual([])
   })
   it('toda imagem existe e todo desenho tem versão nova', () => {
     const files = new Set(readdirSync('public/assets/ihc').map((f) => `./assets/ihc/${f}`))
@@ -427,6 +431,13 @@ describe('busca e links antigos', () => {
     expect(search('fitts').questions.length).toBeGreaterThan(0)
     expect(search('conceitual').topics[0].path).toMatch(/^\/resumo\?assunto=\d+$/)
     expect(search('  ').cards).toEqual([])
+  })
+  it('o banco de questões procura também na resposta e na explicação, com as perguntas primeiro', () => {
+    const { questions } = modules.find((m) => m.key === 'devops/01-docker')!
+    const found = findQuestions(questions, 'KERNEL')
+    expect(found[0].question).toMatch(/kernel/)
+    expect(found.length).toBeGreaterThan(search('kernel').questions.filter((h) => h.module.key === 'devops/01-docker').length)
+    expect(findQuestions(questions, 'xyzabc')).toEqual([])
   })
   it('leva o link dos cadernos à tela certa', () => {
     expect(oldLink('#module=ihc/01-fundamentos&tab=quiz')).toBe('#/ihc/01-fundamentos/questoes')

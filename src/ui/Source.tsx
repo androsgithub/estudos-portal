@@ -52,8 +52,8 @@ export const Watch = ({ lesson, ...p }: { lesson: Lesson; at?: string; name: str
 export function LessonLink({ module, from, name }: { module: Module; from: Ref; name?: string }) {
   const { lesson, label, detail, at, name: known } = passage(module, from)
   return (
-    <VideoLink youtube={lesson.youtube} detail={detail} at={at} name={name ?? known ?? lesson.title} className={chip}>
-      <Play size={14} fill="currentColor" strokeWidth={0} className="text-acc" />
+    <VideoLink youtube={lesson.youtube} detail={detail} at={at} name={name ?? known ?? lesson.title} className={`${chip} max-w-full py-1.5 max-md:whitespace-normal`}>
+      <Play size={14} fill="currentColor" strokeWidth={0} className="flex-none text-acc" />
       {label}
       <span className="text-mute tabular-nums">{at}</span>
     </VideoLink>

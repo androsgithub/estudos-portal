@@ -5,6 +5,7 @@ import { getQuiz } from './lib/progress'
 import { stillValid } from './lib/quiz'
 import { Broken } from './ui/Broken'
 import { Settings } from './views/Settings'
+import { Bank } from './views/Bank'
 import { Browse } from './views/Browse'
 import { Cards } from './views/Cards'
 import { Draw } from './views/Draw'
@@ -31,10 +32,11 @@ const useModule = () => {
 }
 const Lost = () => <Navigate to="/" replace />
 
-function SubjectRoute({ cards }: { cards?: boolean }) {
+function SubjectRoute({ view }: { view?: 'cards' | 'bank' }) {
   const s = findSubject(useParams().subject)
   if (!s) return <Lost />
-  return cards ? <Cards mods={s.modules} exit={`/${s.id}`} /> : <Home subject={s} />
+  if (view === 'cards') return <Cards mods={s.modules} exit={`/${s.id}`} />
+  return view === 'bank' ? <Bank key={s.id} subject={s} /> : <Home subject={s} />
 }
 /** O sorteio é feito em Praticar; aqui só se responde ao que já foi sorteado. */
 function MixedRoute() {
@@ -118,7 +120,8 @@ export function App() {
       <Route path="notas/:note" element={<Notes />} />
       <Route path="n/:slug" element={<PublicNote />} />
       <Route path=":subject" element={<SubjectRoute />} />
-      <Route path=":subject/cartoes" element={<SubjectRoute cards />} />
+      <Route path=":subject/cartoes" element={<SubjectRoute view="cards" />} />
+      <Route path=":subject/banco" element={<SubjectRoute view="bank" />} />
       <Route path=":subject/:module" element={<ModuleRoute />} />
       <Route path=":subject/:module/resumo" element={<ModuleRoute view="summary" />} />
       <Route path=":subject/:module/exemplos/:example?" element={<ModuleRoute view="examples" />} />
