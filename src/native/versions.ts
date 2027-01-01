@@ -15,3 +15,6 @@ export function decide({ web, apk }: Manifest, running: string, app: Installed):
   if (web.nativo !== app.nativo || web.versao <= running || app.ruins.includes(web.versao)) return { kind: 'none' }
   return { kind: app.proxima === web.versao ? 'downloaded' : 'download', web }
 }
+
+/** "2027.01.01.1552" → "01/01/2027, 15h52" */
+export const versionText = (version: string) => version.replace(/^(\d{4})\.(\d\d)\.(\d\d)\.(\d\d)(\d\d)$/, '$3/$2/$1, $4h$5')

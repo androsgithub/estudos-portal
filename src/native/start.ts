@@ -1,6 +1,7 @@
 import { App } from '@capacitor/app'
 import { startLogin } from './login'
 import { LocalNotifications } from '@capacitor/local-notifications'
+import { startBars } from './bars'
 import { startReminders, syncReminders } from './reminders'
 import { startUpdate } from './update'
 
@@ -20,6 +21,7 @@ const clearShown = () => void LocalNotifications.removeAllDeliveredNotifications
 
 export function startNative() {
   startUpdate()
+  startBars()
   startLogin()
   void App.addListener('backButton', back)
   // Tocar no aviso abre Hoje, também com o app fechado.

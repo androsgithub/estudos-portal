@@ -31,7 +31,7 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Treino | `…/treino/1` | Só em módulo de fala: uma tarefa em voz alta por vez: dizer, gravar, ouvir e contar. 0 é o diagnóstico; de 1 em diante, as semanas |
 | Busca | `#/busca?q=` | Notas, vídeos, assuntos do resumo, questões e cartões. Leva ao módulo, sem mostrar respostas |
 | Entrar | `#/entrar` | Como no Fila: marca, "Entrar com Google", "ou", e-mail, senha, "Entrar" e "Receber link por e-mail". Embaixo, "Usar sem conta" |
-| App | `#/app` | No site, "App para Android": baixar e como instalar. No app, "Avisos": as duas horas, o teste e a versão |
+| Configurações | `#/configuracoes` | Como no Fila, uma seção embaixo da outra: Aparência (tema), Hoje (cartões por dia), Conta. No app, também Avisos (as duas horas e o teste) e Atualizações; no site, App para Android, com baixar e como instalar |
 
 Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam funcionando.
 
@@ -39,7 +39,7 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 
 ## Regras
 
-- **Hoje, revisão:** até 20 cartões por dia, de todas as matérias, os mais atrasados primeiro. Ficam de fora os que não couberem; em Praticar e na matéria, a revisão não tem limite.
+- **Hoje, revisão:** até 20 cartões por dia (de 10 a 50, nas Configurações), de todas as matérias, os mais atrasados primeiro. Ficam de fora os que não couberem; em Praticar e na matéria, a revisão não tem limite.
 - **Hoje, estudo:** uma semana de um módulo por dia. Alterna até 3 módulos começados, e só abre outro quando sobra vaga. Questões paradas no meio vêm antes. Módulo com `after` no catálogo espera o que ele pede. "Trocar" mostra a opção seguinte, e vale só naquele dia e aparelho. Com tudo feito, a semana de nota mais baixa.
 - **Hoje, feito:** sai do próprio progresso, pela data: cartão revisado, questões da semana entregues, exercício respondido. Dia pulado não acumula nada.
 - **Questões aleatórias:** 10, só das semanas com nota, as erradas primeiro. Dá para incluir o que não foi estudado; sem nada estudado, entram todas. O acerto conta para cada questão, mas não muda a nota da semana. Cor e nome da matéria são os da questão. Sair no meio guarda o ponto.
@@ -72,7 +72,8 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Favoritar:** na faixa do módulo, um botão com borda e fundo claro; o nome aparece a partir de 1280px e, abaixo disso, só a estrela. No celular, a estrela fica na barra do alto.
 - **Vídeo sem link do YouTube não aparece.** Sem nenhum vídeo, Questões e Cartões viram dois blocos no PC. O vídeo toca no próprio lugar.
 - **Módulo da vez, no Início:** o das questões paradas no meio, com "Continuar"; senão, a primeira semana (ou módulo sem semanas) ainda sem nota; com tudo feito, a de nota mais baixa.
-- **Tema:** segue o sistema.
+- **Configurações:** valem só no aparelho, sem ir para a conta. Mudar já vale, sem botão de salvar. Nome e explicação de um lado, controle do outro; sem espaço, o controle desce inteiro. "Sair" da conta fica só ali.
+- **Tema:** segue o sistema, ou fica fixo em Claro ou Escuro. As cores usam `light-dark()`, que obedece ao `color-scheme` da página: não use `dark:` nem `prefers-color-scheme` no CSS. No app, as barras do Android acompanham (`BarsPlugin.java`).
 - **Teclado:** A a E ou 1 a 5 marcam a alternativa e Enter avança, também logo depois de clicar numa delas. Na última, com questão em branco, o Enter não entrega: só o botão "Ver nota". Nos cartões, espaço mostra a resposta e 1 a 4 dão a nota. O foco vai para a resposta e depois para o cartão novo, para o leitor de tela acompanhar. Fechar o menu do celular devolve o foco ao botão que o abriu.
 - **Resultado:** cada errada mostra a questão inteira, com o cenário e as asserções.
 - **Sumário:** clicar num assunto o marca e acende o fundo dele por um instante, mesmo quando a página não rola.

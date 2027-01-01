@@ -7,8 +7,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Plugin do próprio app: atualização do site e do APK sem loja.
+        // Plugins do próprio app: atualização sem loja e cor das barras do sistema.
         registerPlugin(UpdaterPlugin.class);
+        registerPlugin(BarsPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

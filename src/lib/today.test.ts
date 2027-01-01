@@ -5,7 +5,10 @@ import { newCard, review, type Grade } from './fsrs'
 import type { Progress } from './progress'
 import { rightAnswers, startQuiz } from './quiz'
 import { drawSpeech, shortName, speechSteps, speechToday } from './speech'
-import { DAY_CARDS, dayCards, dayStudy, drawQuestions, rotation, studiedToday, studiedUnits, weekName } from './today'
+import { dayCards, dayStudy, drawQuestions, rotation, studiedToday, studiedUnits, weekName } from './today'
+import { getSettings } from './settings'
+
+const DAY_CARDS = getSettings().cards
 
 const none: Progress = { modules: {}, attempts: [], mastery: {}, flashcards: {} }
 const noon = new Date(2027, 0, 1, 12).getTime()
@@ -71,6 +74,7 @@ describe('a revisão do dia', () => {
     for (const x of modules.slice(0, 12)) p = grade(p, x.weeks[0].key, noon - DAY)
     const first = dayCards(modules, p, noon)
     expect(first).toHaveLength(DAY_CARDS)
+    expect(dayCards(modules, p, noon, 10)).toEqual(first.slice(0, 10))
     for (const { card } of first.slice(0, 5)) p = see(p, card.id, noon)
     // O exercício de fala é guardado como cartão, mas não entra na conta.
     p = see(p, 'fala-frases-01', noon)

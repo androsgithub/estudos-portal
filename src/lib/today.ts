@@ -3,22 +3,21 @@ import { dayOf, today } from './day'
 import { stoppedQuiz, type Next } from './next'
 import { dueCards, gradeText, hasStarted, type Progress } from './progress'
 import { shuffle, type QuizSession } from './quiz'
+import { getSettings } from './settings'
 import { isSpeech } from './speech'
 
-/** Cartões por dia na página Hoje. Em Praticar, não há limite. */
-export const DAY_CARDS = 20
 /** Módulos que se alternam, um por dia. */
 const TOGETHER = 3
 
 export const cardsToday = (p: Progress, now = Date.now()) => Object.values(p.flashcards).filter((c) => !isSpeech(c.card_id) && today(c.last_reviewed_at, now))
 
-/** A revisão do dia: até 20, contando os já vistos hoje. O que foi visto hoje só volta amanhã, e os cartões novos da semana estudada hoje também esperam. */
-export function dayCards(mods: Module[], p: Progress, now = Date.now()) {
+/** A revisão do dia: até `limit`, contando os já vistos hoje. O que foi visto hoje só volta amanhã, e os cartões novos da semana estudada hoje também esperam. */
+export function dayCards(mods: Module[], p: Progress, now = Date.now(), limit = getSettings().cards) {
   const seen = new Set(cardsToday(p, now).map((c) => c.card_id))
   const studiedNow = (m: Module, week?: number) => today(p.modules[`${m.key}/semana/${week}`]?.updated_at, now)
   return dueCards(mods, p, now)
     .filter(({ card, module }) => !seen.has(card.id) && (p.flashcards[card.id] || !studiedNow(module, card.week)))
-    .slice(0, Math.max(0, DAY_CARDS - seen.size))
+    .slice(0, Math.max(0, limit - seen.size))
 }
 
 const units = (m: Module) => (m.weeks.length ? m.weeks : [m]).filter((u) => u.questions.length)

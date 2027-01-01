@@ -7,6 +7,9 @@ import { startCloud } from './lib/cloud'
 import { finishWebLogin } from './lib/loginReturn'
 import { isNative } from './lib/native'
 import { oldLink } from './lib/oldLinks'
+import { applyTheme } from './lib/settings'
+
+applyTheme()
 
 // Volta do Google ou do link por e-mail: lê o endereço antes de qualquer outra coisa.
 finishWebLogin()

@@ -1,6 +1,7 @@
 import { LocalNotifications } from '@capacitor/local-notifications'
 import { getProgress, getQuizzes, subscribe } from '@/lib/progress'
 import { getReminders, planReminders } from '@/lib/reminders'
+import { onSettings } from '@/lib/settings'
 import { getSwaps } from '@/lib/today'
 
 const CHANNEL = 'estudar'
@@ -35,8 +36,11 @@ export async function startReminders() {
   if ((await readPermission()) === 'prompt') await askPermission()
   await syncReminders()
   let timer = 0
-  subscribe(() => {
+  const later = () => {
     clearTimeout(timer)
     timer = window.setTimeout(syncReminders, 1000)
-  })
+  }
+  subscribe(later)
+  // Os cartões por dia mudam o texto do aviso.
+  onSettings(later)
 }

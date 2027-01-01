@@ -1,9 +1,8 @@
-import { Bell, BookMarked, LogIn, LogOut, Menu, NotebookPen, Search, Shuffle, Smartphone, Star, Sun, type LucideIcon } from 'lucide-react'
+import { BookMarked, LogIn, Menu, NotebookPen, Search, Settings, Shuffle, Star, Sun, type LucideIcon } from 'lucide-react'
 import { createContext, use, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
-import { signOut, useAccount } from '@/lib/cloud'
-import { isNative } from '@/lib/native'
+import { useAccount } from '@/lib/cloud'
 import { modules, subjects } from '@/lib/content'
 import { useProgress } from '@/lib/progress'
 import { Tools } from './Tools'
@@ -41,16 +40,9 @@ function Nav() {
         ))}
       </Group>
       <div className="mt-auto pt-5">
-        <Item to="/app" icon={isNative ? Bell : Smartphone} here={pathname === '/app'}>{isNative ? 'Avisos' : 'App para Android'}</Item>
-        {account ? (
-          <>
-            <p className="truncate px-2.5 pb-1 text-ink2" title={account.email}>{account.email}</p>
-            {account.failed && <p className="px-2.5 pb-1 text-[0.8125rem] leading-snug text-mute">Sem sincronizar agora. Tudo salvo neste aparelho.</p>}
-            <button type="button" onClick={signOut} className={row}><LogOut size={18} strokeWidth={1.75} className="text-mute" />Sair</button>
-          </>
-        ) : (
-          <Item to="/entrar" icon={LogIn}>Entrar</Item>
-        )}
+        {account?.failed && <p className="px-2.5 pb-2 text-[0.8125rem] leading-snug text-mute">Sem sincronizar agora. Tudo salvo neste aparelho.</p>}
+        {!account && <Item to="/entrar" icon={LogIn}>Entrar</Item>}
+        <Item to="/configuracoes" icon={Settings} here={pathname === '/configuracoes'}>Configurações</Item>
       </div>
     </nav>
   )
