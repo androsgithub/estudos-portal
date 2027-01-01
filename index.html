@@ -8,8 +8,15 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Estudos</title>
-    <script type="module" crossorigin src="./assets/index-CNy9sNmV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BbcWgUj9.css">
+    <script>
+      // Tema fixo nas configurações: vale já na primeira pintura. O resto fica em src/lib/settings.ts.
+      try {
+        const { theme } = JSON.parse(localStorage.getItem('estudos_ajustes_v1') ?? '{}')
+        if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="./assets/index-rSiE7dgz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHDXtQF3.css">
   </head>
   <body>
     <div id="root"></div>
