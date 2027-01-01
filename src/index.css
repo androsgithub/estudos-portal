@@ -43,6 +43,14 @@
   --ring: var(--acc);
 }
 
+/* Tema fixo, das configurações. Precisa ser regra daqui, e não `style` na página: o build troca light-dark() por variáveis, e só as muda onde há color-scheme no CSS. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 /* Tela grande nas duas medidas: a tarefa do momento (questão, cartão, treino) cresce para ocupar o espaço. */
 @custom-variant big (@media (width >= 100rem) and (height >= 56rem));
 /* Ultrawide e 4K: a mesma tarefa, ampliada por inteiro com [zoom:1.35]. */

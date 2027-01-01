@@ -42,10 +42,10 @@ export function saveSettings(part: Partial<Settings>) {
 const COLORS = { light: '#ffffff', dark: '#101012' }
 export const isDark = () => (settings.theme === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : settings.theme === 'dark')
 
-/** As cores usam light-dark(), que obedece ao color-scheme da página. */
+/** As cores usam light-dark(), que obedece ao color-scheme. Quem o fixa é o index.css, pelo `data-theme`. */
 export function applyTheme() {
   const { theme } = settings
-  document.documentElement.style.colorScheme = theme === 'system' ? '' : theme
+  document.documentElement.dataset.theme = theme
   document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]').forEach((m) => {
     m.content = COLORS[theme === 'system' ? (m.media.includes('dark') ? 'dark' : 'light') : theme]
   })
