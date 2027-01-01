@@ -465,7 +465,7 @@
         2,
         4
       ],
-      "explanation": "Apagou, acabou. O `rm -r` apaga a pasta com tudo dentro, sem perguntar. Um bom hábito é rodar `ls` com o mesmo caminho antes: você vê o que vai sumir.",
+      "explanation": "O que o `rm` apaga não passa pela lixeira, e nem sempre dá para recuperar. O `rm -r` apaga a pasta com tudo dentro, sem perguntar. Um bom hábito é rodar `ls` com o mesmo caminho antes: você vê o que vai sumir.",
       "reference": { "title": "Apagar arquivos e pastas com rm e rmdir", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-deleting-files-and-folders" }
     },
     {

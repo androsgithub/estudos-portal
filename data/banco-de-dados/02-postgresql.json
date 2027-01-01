@@ -281,7 +281,7 @@
       "category": "Aplicacao",
       "concept": "Índice composto",
       "interleaving": false,
-      "question": "O índice é `(loja_id, status, criado_em)`. Qual filtro **não** aproveita a ordem dele?",
+      "question": "O índice é `(loja_id, status, criado_em)`. Qual filtro **menos** aproveita a ordem dele?",
       "options": [
         "`where loja_id = 1 and status = 'x'`",
         "`where loja_id = 1 order by status`",
@@ -289,7 +289,7 @@
         "`where criado_em > '2026-07-01'`"
       ],
       "answerIndex": 3,
-      "explanation": "Um índice composto é como a lista telefônica: serve a quem sabe o **começo**. A data é a última coluna, e sem a loja e o status ela fica espalhada pela lista toda.",
+      "explanation": "Um índice composto é como a lista telefônica: serve a quem sabe o **começo**. A data é a última coluna, e sem a loja e o status ela fica espalhada pela lista toda. Do PostgreSQL 18 em diante, o banco pode pular as colunas do começo, mas isso só compensa quando elas têm poucos valores.",
       "reference": { "title": "A ordem das colunas em um índice composto", "by": "Use The Index, Luke", "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys#main-title" },
       "week": 3
     },
@@ -375,7 +375,7 @@
         "A coluna que mais muda vem no começo."
       ],
       "answerIndex": 2,
-      "explanation": "Nos dois, a **ordem** manda. Sem a primeira coluna, o resto do índice quase não ajuda. Ponha antes o que se compara com `=` e depois o intervalo ou a ordenação.",
+      "explanation": "Nos dois, a **ordem** manda. Sem a primeira coluna, o resto do índice quase não ajuda. A exceção, do PostgreSQL 18 em diante, é quando ela tem poucos valores. Ponha antes o que se compara com `=` e depois o intervalo ou a ordenação.",
       "reference": { "title": "Índice de várias colunas: as do começo mandam", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html#INDEXES-MULTICOLUMN" },
       "week": 3
     },

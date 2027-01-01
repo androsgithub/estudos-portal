@@ -10,7 +10,7 @@
       "category": "ISO 25010",
       "concept": "Usabilidade vs Experiencia do Usuario UX",
       "interleaving": false,
-      "question": "Um app bancário tem zero bugs de back-end e criptografia perfeita, mas os clientes abandonam o PIX por não entenderem o fluxo. Qual modelo da ISO/IEC 25010 falhou?",
+      "question": "Um app bancário tem zero bugs de back-end e criptografia perfeita, mas os clientes abandonam o PIX por não entenderem o fluxo. Qual modelo da ISO/IEC 25010, na edição de 2011, falhou?",
       "options": [
         "O modelo de manutenibilidade modular, responsável por isolar falhas de regras financeiras da camada visual mobile.",
         "O modelo de confiabilidade transacional, encarregado de validar integridade semântica antes da confirmação bancária.",
@@ -18,7 +18,7 @@
         "O modelo de compatibilidade funcional, voltado à padronização de fluxos entre diferentes sistemas operacionais móveis."
       ],
       "answerIndex": 2,
-      "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha.",
+      "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha. Na edição de 2023, a 25010 ficou só com a qualidade do produto, e a qualidade em uso foi para a ISO/IEC 25019.",
       "reference": { "title": "Qualidade em uso na ISO/IEC 25010:2011", "by": "UFPR", "url": "https://www.inf.ufpr.br/lmperes/2019_1/ci221/trabalhos/trab3/atividadeA/aula_fatores_qualidade_geral_iso9126_25010.pdf#page=27" },
       "week": 1
     },
@@ -375,7 +375,7 @@
         2,
         3
       ],
-      "explanation": "A primeira é **eficácia**, a terceira é **liberdade de risco** e a quarta é **cobertura de contexto**. Código bem dividido é qualidade do **produto**: quem usa nem percebe.",
+      "explanation": "A primeira é **eficácia**, a terceira é **liberdade de risco** e a quarta é **cobertura de contexto**. Código bem dividido é qualidade do **produto**: quem usa nem percebe. Os nomes são da ISO/IEC 25010 de 2011. Desde 2023, a qualidade em uso fica na ISO/IEC 25019.",
       "reference": { "title": "Qualidade em uso na ISO/IEC 25010:2011", "by": "UFPR", "url": "https://www.inf.ufpr.br/lmperes/2019_1/ci221/trabalhos/trab3/atividadeA/aula_fatores_qualidade_geral_iso9126_25010.pdf#page=27" },
       "week": 1
     },

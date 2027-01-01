@@ -496,7 +496,7 @@
       "interleaving": false,
       "question": "Avalie as duas asserções sobre o design centrado no humano:",
       "assertions": {
-        "first": "Ele costuma **custar mais tempo**, porque pede para observar, entrevistar e criar protótipos.",
+        "first": "Segundo a aula, ele costuma **custar mais tempo**, porque pede para observar, entrevistar e criar protótipos.",
         "second": "Por causa desse custo, a aula conclui que ele **não vale a pena** na maioria dos projetos."
       },
       "options": [
@@ -507,7 +507,7 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 2,
-      "explanation": "A primeira é verdadeira: ouvir gente leva tempo. A segunda é falsa: a professora diz que as empresas sempre perguntam se vale, e a resposta é **sim**.",
+      "explanation": "A primeira é verdadeira: para a aula, ouvir gente leva tempo. Mas há estudo que mediu o contrário, com o desenvolvimento mais curto. A segunda é falsa: a professora diz que as empresas sempre perguntam se vale, e a resposta é **sim**.",
       "reference": { "title": "Quanto custa e quanto rende cuidar da usabilidade", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/return-on-investment-for-usability/#gaDataLength", "partial": true },
       "week": 2
     },

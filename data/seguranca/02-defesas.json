@@ -159,7 +159,7 @@
       "category": "Conceitual",
       "concept": "Parâmetro no ORDER BY",
       "interleaving": false,
-      "question": "`ordem` vale `\"preco\"`. O que acontece?",
+      "question": "`ordem` vale `\"preco\"`, e o banco é o PostgreSQL. O que acontece?",
       "visual": {
         "type": "code",
         "title": "Vitrine.cs",
@@ -172,7 +172,7 @@
         "O EF Core lança uma exceção antes de enviar."
       ],
       "answerIndex": 1,
-      "explanation": "O `FromSql` manda `ordem` como **valor**. O banco ordena pelo texto \"preco\", que é igual em todas as linhas, e a ordem não muda. Nome de coluna não vai por parâmetro: escolha de uma lista sua, com um `switch`.",
+      "explanation": "O `FromSql` manda `ordem` como **valor**. O banco ordena pelo texto \"preco\", que é igual em todas as linhas, e a ordem não muda. No SQL Server, o mesmo comando dá erro. Nome de coluna não vai por parâmetro: escolha de uma lista sua, com um `switch`.",
       "reference": { "title": "Nome de coluna não vai por parâmetro", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/querying/sql-queries#dynamic-sql-and-parameters", "partial": true },
       "week": 2
     },

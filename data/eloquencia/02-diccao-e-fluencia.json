@@ -203,16 +203,16 @@
       "interleaving": false,
       "week": 3,
       "scenario": "Na cabeça a resposta está perfeita. Na hora, ela sai embaralhada.",
-      "question": "O que costuma explicar isso?",
+      "question": "O que costuma estar por trás disso?",
       "options": [
-        "A fala é mais rápida que o pensamento e chega antes dele.",
-        "O pensamento é mais rápido que a fala, e ela não acompanha.",
+        "A boca cansou, e as palavras saem fora da ordem certa.",
+        "O pensamento e a fala perderam o passo um do outro.",
         "A pessoa não sabe o assunto e só descobre quando fala.",
         "A memória apaga a frase assim que a boca começa a abrir."
       ],
       "answerIndex": 1,
-      "explanation": "O pensamento já está lá na frente, e a palavra ainda está saindo. Respirar antes de falar faz um **esperar** o outro.",
-      "reference": { "title": "A fala na cabeça é mais rápida que em voz alta", "by": "Missouri State University", "url": "https://bearworks.missouristate.edu/articles-chhs/1153/#abstract", "partial": true }
+      "explanation": "Para os vídeos, o pensamento corre na frente da fala. Outros dizem o contrário: a fala passa à frente do pensamento. Nos dois casos, **parar e respirar** antes de falar ajuda a acertar o passo.",
+      "reference": { "title": "Quando a fala passa à frente do pensamento", "by": "RIT", "url": "https://www.rit.edu/liberalarts/sites/rit.edu.liberalarts/files/docs/ECC%20Guide%20to%20Unscripted%20Speaking.pdf#page=1", "partial": true }
     },
     {
       "id": "eloquencia-m2-q12",

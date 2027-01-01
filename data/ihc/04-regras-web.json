@@ -53,16 +53,16 @@
       "category": "Shneiderman",
       "concept": "Regras de Ouro de Shneiderman",
       "interleaving": false,
-      "question": "A mensagem 'Erro 422: Payload validation failed on field amount' viola diretamente quais Regras de Ouro de Shneiderman?",
+      "question": "A mensagem 'Erro 422: Payload validation failed on field amount' viola diretamente qual Regra de Ouro de Shneiderman?",
       "options": [
         "Fere apenas a regra de reversão fácil de ações, pois códigos numéricos impedem o uso imediato do atalho de desfazer.",
         "Atende à regra de feedback informativo preciso, mas falha por não destacar visualmente o número do protocolo HTTP.",
-        "Fere o diálogo na linguagem do usuário e o tratamento construtivo de erros, que deve indicar claramente como corrigir.",
+        "Fere a regra sobre erros, pois a tela deve dar uma instrução simples e construtiva, que mostre à pessoa como corrigir.",
         "Compromete a consistência interna da plataforma ao misturar termos em inglês com campos monetários no padrão nacional."
       ],
       "answerIndex": 2,
-      "explanation": "Mensagens de erro devem falar a língua da tarefa humana ('O valor mínimo é R$ 10,00. Digite um valor a partir de R$ 10,00') em vez de despejar exceções internas da API.",
-      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html", "partial": true },
+      "explanation": "Shneiderman pede evitar o erro e, quando ele acontece, dizer **como sair dele**: 'Digite um valor a partir de R$ 10,00'. Trocar o termo técnico pela língua do usuário também ajuda, e isso está nas heurísticas de **Nielsen**.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" },
       "week": 2
     },
     {
@@ -391,7 +391,7 @@
       "interleaving": true,
       "question": "Quem veio do Windows usa `rm foto.jpg` no Linux e vai procurar a foto na lixeira. O que aconteceu?",
       "options": [
-        "Trouxe a metáfora da lixeira, mas o `rm` apaga de vez e não avisa.",
+        "Trouxe a metáfora da lixeira, mas o `rm` não usa lixeira e não avisa.",
         "Usou o comando errado, porque o `rm` só serve para apagar as pastas.",
         "A foto está na lixeira, mas o Linux só a mostra depois de reiniciar.",
         "O modelo mental estava certo, e o terminal é que falhou ao apagar."

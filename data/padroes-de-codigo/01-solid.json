@@ -225,7 +225,7 @@
       ],
       "keepOptionOrder": true,
       "answerIndex": 3,
-      "explanation": "Um `switch` curto e único é claro, e o compilador ainda avisa do caso esquecido. O problema é a **repetição**: aí, esquecer uma das cópias vira defeito.",
+      "explanation": "Um `switch` curto e único é claro. Na forma de expressão (`status switch { … }`), o compilador ainda avisa do caso esquecido. O problema é a **repetição**: aí, esquecer uma das cópias vira defeito.",
       "reference": { "title": "Quando um switch é um problema", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/smells/switch-statements" },
       "week": 2
     },
