@@ -1,0 +1,16 @@
+{
+  "web": {
+    "versao": "2027.01.01.1552",
+    "nativo": "03ea9d03d0f7b582",
+    "url": "https://github.com/androsgithub/estudos-portal/releases/download/atualizacoes/web-2027.01.01.1552.zip",
+    "sha256": "86e6ec9460503cc00d0725e0318884efbdf4deedc07e219ea4cf2f942fe55a35",
+    "tamanho": 3895295
+  },
+  "apk": {
+    "versao": "2027.01.01.1552",
+    "nativo": "03ea9d03d0f7b582",
+    "url": "https://github.com/androsgithub/estudos-portal/releases/download/v2027.01.01.1552/Estudos.apk",
+    "sha256": "50114eac7b9847e27901f45d7ee8ee475393ba934b957084bef26cb421ef0712",
+    "tamanho": 6981136
+  }
+}
