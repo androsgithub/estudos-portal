@@ -1,0 +1,1 @@
+import{Ut as e}from"./index-CUQnMAwJ.js";var t={name:`letter-b`,size:24,node:[[`path`,{d:`M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8`,key:`mg9rjx`}]],aliases:[`bold`]};t.node;var n=e(t);export{n as t};
