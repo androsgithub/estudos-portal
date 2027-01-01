@@ -1,10 +1,10 @@
 {
   "web": {
-    "versao": "2027.01.01.1610",
+    "versao": "2027.01.01.1637",
     "nativo": "df5ef7521dd28585",
-    "url": "https://github.com/androsgithub/estudos-portal/releases/download/atualizacoes/web-2027.01.01.1610.zip",
-    "sha256": "9614bbf320e099f3eaad97bbd8818a8b5208e383f68e0d1340bfd0b81bb23483",
-    "tamanho": 3896787
+    "url": "https://github.com/androsgithub/estudos-portal/releases/download/atualizacoes/web-2027.01.01.1637.zip",
+    "sha256": "bd6f25729d0375ee8e8d385ce70fa0a35ed423aa1cfa8da1f574a0da272e5b9f",
+    "tamanho": 3899839
   },
   "apk": {
     "versao": "2027.01.01.1606",
