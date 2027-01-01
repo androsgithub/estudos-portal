@@ -5,11 +5,11 @@ import { findModule, modules, subjectOf, type Module } from '@/lib/content'
 import { tomorrow } from '@/lib/day'
 import { gradeText, useProgress, useQuizzes, type Progress } from '@/lib/progress'
 import { speechSteps, speechToday } from '@/lib/speech'
-import { cardMinutes, cardsToday, dayCards, dayStudy, getSwaps, saveSwaps, studiedToday, studyMinutes, weekName } from '@/lib/today'
+import { cardMinutes, cardsToday, dayCards, dayStudy, getSwaps, saveSwaps, SPEECH_MINUTES, studiedToday, studyMinutes, weekName } from '@/lib/today'
+import { useUpdate } from '@/lib/update'
 import { Button, ButtonLink, plural, Scene, Title } from '@/ui/bits'
 import { Shell } from '@/ui/Shell'
 
-const SPEECH_MINUTES = 2
 const speechModule = findModule('eloquencia/02-diccao-e-fluencia')!
 
 interface Task {
@@ -127,6 +127,7 @@ export function Today() {
   if (speech.done) made.push({ name: 'Fala', detail: `${speech.clean} de ${speech.total} sem embolar` })
   else tasks.push({ kind: `Fala, ${SPEECH_MINUTES} min`, title: speech.left < speechSteps.length ? `${speech.left === 1 ? 'Falta' : 'Faltam'} ${plural(speech.left, 'exercício', 'exercícios')}` : `${speechSteps.length} exercícios sorteados`, detail: 'Sílabas, palavras e frases em voz alta', action: 'Começar', to: '/fala', minutes: SPEECH_MINUTES, color: speechModule.color, art: sceneOf(speechModule) })
 
+  const update = useUpdate()
   const [now, ...later] = tasks
   const minutes = tasks.reduce((sum, t) => sum + t.minutes, 0)
   const date = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).replace('-feira', '')
@@ -134,6 +135,12 @@ export function Today() {
     <Shell>
       <title>Hoje · Estudos</title>
       <main className={`mx-auto flex w-full flex-1 flex-col gap-3.5 px-5 pt-1 pb-24 md:gap-5 md:px-10 huge:[zoom:1.35] ${now ? 'max-w-310 md:pt-7 big:max-w-360 big:justify-center big:pt-0' : 'max-w-180 justify-center'}`}>
+        {update.step === 'apk' && (
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[10px] bg-sel px-4 py-2.5">
+            <p>Há uma versão nova do app.</p>
+            <Button onClick={update.run}>Instalar</Button>
+          </div>
+        )}
         <div className={now ? '' : 'mb-2'}>
           <Title className={now ? 'text-[1.625rem] md:text-[2.125rem]' : 'text-[1.875rem] md:text-[2.625rem]'}>{now ? 'Hoje' : 'Por hoje é só'}</Title>
           <p className="mt-0.5 text-mute">{now ? `${date[0].toUpperCase()}${date.slice(1)}. ${made.length ? 'Faltam uns' : 'Uns'} ${minutes} minutos.` : next(progress, quizzes)}</p>

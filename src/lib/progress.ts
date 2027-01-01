@@ -68,7 +68,8 @@ let progress: Progress = read(KEY, { modules: {}, attempts: [], mastery: {}, fla
 let quizzes: Record<string, QuizSession> = read(QUIZ_KEY, {})
 
 const listeners = new Set<() => void>()
-const subscribe = (fn: () => void) => {
+/** Chamado a cada mudança, também nas que vêm da conta. Devolve como parar. */
+export const subscribe = (fn: () => void) => {
   listeners.add(fn)
   return () => void listeners.delete(fn)
 }
@@ -96,7 +97,8 @@ export const getProgress = () => progress
 export const useProgress = () => useSyncExternalStore(subscribe, getProgress)
 
 export const getQuiz = (key: string): QuizSession | undefined => quizzes[key]
-export const useQuizzes = () => useSyncExternalStore(subscribe, () => quizzes)
+export const getQuizzes = () => quizzes
+export const useQuizzes = () => useSyncExternalStore(subscribe, getQuizzes)
 export const useQuiz = (key: string) => useSyncExternalStore(subscribe, () => quizzes[key])
 export function saveQuiz(key: string, session: QuizSession | null) {
   quizzes = { ...quizzes }

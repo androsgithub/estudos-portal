@@ -50,4 +50,4 @@ export function Steps({ exit, label, n, of, color }: { exit: string; label: stri
   )
 }
 
-export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+export { plural } from '@/lib/text'

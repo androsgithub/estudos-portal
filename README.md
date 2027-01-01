@@ -9,7 +9,8 @@ npm install
 npm run dev      # http://localhost:5174
 npm test         # confere questões, cartões, imagens, prazos e sincronização
 npm run build
-npm run publicar # confere, gera e põe no ar
+npm run publicar # confere, gera e põe no ar, com a versão do app
+npm run apk      # só um APK de teste, em apk/
 ```
 
 O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitHub Pages mostra: não edite nada nele.
@@ -33,6 +34,26 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 Um trecho se escreve `"5@8:25"`: aula 5, aos 8:25. Em matéria sem aulas, o id do vídeo da `shelf` fica no lugar do número: `"DdoncfOdru8@14:30"`. Em `sources`, `[]` quer dizer que o ponto não está nas aulas, e o site avisa isso. Se a aula cobre só uma parte, `extras` guarda a frase que diz o que é complemento. Os testes falham se uma questão ficar sem origem, se o minuto passar do fim da aula ou se um exemplo ficar sem desenho.
 
 **Para um vídeo aparecer,** ponha o id do YouTube no campo `youtube` do catálogo (em `https://youtu.be/AbC123`, é `AbC123`). Com o campo vazio, o vídeo não aparece.
+
+## App de Android
+
+O APK é o site dentro do Capacitor 8 (`capacitor.config.ts`, `android/`, `src/native/`). Precisa do JDK 21 em `JAVA_HOME` e do Android SDK em `ANDROID_HOME`, com `platform-tools`, `platforms;android-36` e `build-tools;35.0.0`.
+
+- `npm run publicar` manda o site em um `.zip` para a release `atualizacoes` do GitHub e grava `app/versao.json` no site. O app instalado lê esse arquivo e baixa o pacote sozinho.
+- Um APK novo só é gerado quando muda a parte nativa: `android/`, `capacitor.config.ts` ou um plugin. Aí o app pede para instalar. Cada APK tem a sua release, `vVERSAO`, com o arquivo `Estudos.apk`; o mais novo fica sempre em https://github.com/androsgithub/estudos-portal/releases/latest.
+- **A chave:** `android/estudos.jks` e `android/keystore.properties` são criados no primeiro APK e ficam fora do git. **Guarde uma cópia dos dois:** sem eles, a versão nova não instala por cima da antiga.
+- Os avisos são calculados em `src/lib/reminders.ts` e agendados em `src/native/reminders.ts`.
+- `UpdaterPlugin.java` troca o site e volta para a versão anterior se a nova não abrir.
+
+## Login
+
+Google, senha ou link por e-mail. Para ligar, uma vez, nos painéis:
+
+1. Google Cloud, no mesmo projeto do Fila, **Clientes › Criar cliente › Aplicativo da Web**. Em **URIs de redirecionamento autorizados**: `https://tpfaqyydsckvxmmlhfrc.supabase.co/auth/v1/callback`.
+2. Supabase, **Authentication › Sign In / Providers › Google**: ligar e colar o ID e a chave secreta do cliente.
+3. Supabase, **Authentication › URL Configuration › Redirect URLs**: `https://androsgithub.github.io/estudos-portal/` e `io.github.androsgithub.estudos://login`.
+
+O passo 3 também vale para o link por e-mail.
 
 ## Banco (Supabase)
 

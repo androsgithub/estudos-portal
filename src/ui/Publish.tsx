@@ -4,11 +4,13 @@ import { useLocation } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Switch } from '@/components/ui/switch'
+import { isNative, SITE } from '@/lib/native'
 import { publishNote, unpublishNote, useAccount } from '@/lib/cloud'
 import { hasChanges, useNotes, type Note } from '@/lib/notes'
 import { ButtonLink } from './bits'
 
-export const publicUrl = (slug: string) => `${location.origin}${location.pathname}#/n/${slug}`
+/** No app, o endereço da página não serve para outra pessoa: o link é sempre o do site. */
+export const publicUrl = (slug: string) => `${isNative ? SITE : location.origin + location.pathname}#/n/${slug}`
 
 /** Publicar: abre a nota para quem tem o link. Cada mudança só vai ao ar quando se clica em "Publicar mudanças". */
 export function Publish({ note }: { note: Note }) {

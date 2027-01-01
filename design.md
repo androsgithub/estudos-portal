@@ -30,7 +30,8 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 | Cartões | `…/cartoes` ou `#/ihc/cartoes` | Pergunta, resposta e as 4 notas: Errei, Difícil, Bom, Fácil |
 | Treino | `…/treino/1` | Só em módulo de fala: uma tarefa em voz alta por vez: dizer, gravar, ouvir e contar. 0 é o diagnóstico; de 1 em diante, as semanas |
 | Busca | `#/busca?q=` | Notas, vídeos, assuntos do resumo, questões e cartões. Leva ao módulo, sem mostrar respostas |
-| Entrar | `#/entrar` | E-mail, senha e "Usar sem conta" |
+| Entrar | `#/entrar` | Como no Fila: marca, "Entrar com Google", "ou", e-mail, senha, "Entrar" e "Receber link por e-mail". Embaixo, "Usar sem conta" |
+| App | `#/app` | No site, "App para Android": baixar e como instalar. No app, "Avisos": as duas horas, o teste e a versão |
 
 Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam funcionando.
 
@@ -60,6 +61,10 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Exemplos:** todos têm desenho, que se entende sem ler o texto. Quando dá, compara o errado (✗ vermelho) com o certo (✓ verde). Com minuto, vieram da aula; sem minuto, foram criados para o site.
 - **Código no exemplo:** em matéria de programação, o exemplo traz também o código inteiro e em uso: cria o objeto, chama e mostra a saída real, copiada de quando ele rodou. Até 34 linhas e 62 colunas. O uso vem primeiro, os tipos embaixo. Só fica sem código o exemplo que não tem código natural.
 - **Notas:** salvas sozinhas enquanto se escreve. A nota nova só existe depois da primeira letra. `[[` liga a outra nota ou a um assunto do resumo, e cria a nota se ela não existir. Embaixo, "Citada em" mostra quem liga para ela. Se dois aparelhos mudaram a mesma nota sem sincronizar, ficam as duas: a outra ganha "(outro aparelho)" no título.
+- **App de Android:** é o próprio site dentro de um APK, sem loja. Funciona sem internet, menos os vídeos. O progresso do navegador só aparece nele depois de entrar com a mesma conta. Voltar fecha o que estiver aberto; em Hoje, sai do app.
+- **Avisos:** só no app, calculados e agendados no próprio celular, sem servidor: tocam sem internet e com o app fechado. "Hora de estudar" (19:00) diz o que tem no dia e quanto tempo leva. "Se ainda faltar algo" (21:30) só toca com o dia incompleto. As horas mudam e cada um pode ser desligado. São refeitos a cada mudança no progresso: dia feito não avisa. Sem abrir o app, o segundo para depois de amanhã e o primeiro, depois de duas semanas. Tocar no aviso abre Hoje.
+- **Atualização do app:** site novo é baixado e entra sozinho, ao sair do app. Se não abrir em 20 segundos, volta a versão anterior. Só quando muda a parte nativa aparece "Há uma versão nova do app", em Hoje, com "Instalar".
+- **Link por e-mail:** só para quem já tem conta, e só funciona no aparelho que pediu. Outro pedido, depois de um minuto.
 - **Publicar:** toda nota nasce particular. Publicar é por nota, abre só para quem tem o link e pode ser desfeito a qualquer hora. O que se escreve depois só vai ao ar com "Publicar mudanças". Ligação para nota particular vira texto comum na página publicada. Apagar a nota também a tira do ar.
 - **Se um pedaço do site não baixar,** a tela avisa e oferece "Tentar de novo".
 - **Favoritos** são módulos. Aparecem na barra lateral só quando existe algum.

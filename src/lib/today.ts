@@ -93,6 +93,8 @@ export const weekName = (u: Module) => {
 }
 /** Uma ideia do tempo, não uma medida: 15 segundos por cartão, 1 minuto por questão e por assunto do resumo. */
 export const cardMinutes = (n: number) => Math.max(1, Math.round(n / 4))
+/** Cinco exercícios de fala. */
+export const SPEECH_MINUTES = 2
 export const studyMinutes = (u: Module) => u.questions.length + u.topics.length + u.videos.length
 
 /** Quantas vezes a pessoa trocou o estudo hoje. Só neste aparelho. */

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone pequeno dos avisos: só a forma, o Android pinta. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M24,3 L42,13.3 L24,23.6 L6,13.3z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M6,18 L22,27.2 V44 L6,34.8z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M42,18 L26,27.2 V44 L42,34.8z" />
+</vector>

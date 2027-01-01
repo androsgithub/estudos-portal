@@ -4,3 +4,7 @@ dist
 *.local
 *.tsbuildinfo
 .DS_Store
+android/*.jks
+android/keystore.properties
+android/capacitor-cordova-android-plugins
+apk

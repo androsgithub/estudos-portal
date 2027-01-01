@@ -4,6 +4,7 @@ import { findModule, findSubject, hasExamples, hasMaterials, mixed, modules } fr
 import { getQuiz } from './lib/progress'
 import { stillValid } from './lib/quiz'
 import { Broken } from './ui/Broken'
+import { AppView } from './views/AppView'
 import { Browse } from './views/Browse'
 import { Cards } from './views/Cards'
 import { Draw } from './views/Draw'
@@ -109,6 +110,7 @@ export function App() {
       <Route path="praticar/resultado" element={<Result module={mixed} />} />
       <Route path="praticar/cartoes" element={<PickedCards />} />
       <Route path="praticar/folhear" element={<PickedCards browse />} />
+      <Route path="app" element={<AppView />} />
       <Route path="busca" element={<Search />} />
       <Route path="entrar" element={<SignIn />} />
       <Route path="notas" element={<Notes />} />

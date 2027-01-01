@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A marca do site (public/favicon.svg) dentro da zona segura do ícone adaptativo. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="1.5"
+        android:scaleY="1.5"
+        android:translateX="18"
+        android:translateY="18">
+        <path android:fillColor="#FFFFFF" android:pathData="M24,9 L38,17 L24,25 L10,17z" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.72" android:pathData="M10,20.5 L22.5,27.7 V40 L10,32.8z" />
+        <path android:fillColor="#FFFFFF" android:fillAlpha="0.45" android:pathData="M38,20.5 L25.5,27.7 V40 L38,32.8z" />
+    </group>
+</vector>

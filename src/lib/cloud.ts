@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { imagesOf, mapDoc, PRIVATE_IMAGE, PUBLIC_IMAGE, REF, type DocNode } from './doc'
 import { addOld, getNotes, liveNotes, mergeNotes, pendingNotes, refTarget, saveNotes, setOnNoteChange, titleOf, type Note, type OldNote, type Published } from './notes'
+import { failedLink, linkError } from './login'
 import { merge, pending, type CloudRows } from './merge'
 import { getProgress, saveProgress, setOnLocalChange } from './progress'
 
@@ -42,7 +43,7 @@ function savedAccount(): Account | null {
 
 // O cliente do Supabase só é baixado por quem tem conta.
 let client: Promise<SupabaseClient> | null = null
-const connect = () => (client ??= import('@supabase/supabase-js').then((m) => m.createClient(URL, PUBLIC_KEY)))
+const connect = () => (client ??= import('@supabase/supabase-js').then((m) => m.createClient(URL, PUBLIC_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: false } })))
 
 let running: Promise<void> | null = null
 let again = false
@@ -140,6 +141,33 @@ export async function signIn(email: string, password: string) {
     throw new Error('O servidor não respondeu. Seu progresso continua salvo neste aparelho.')
   }
   setAccount({ email: data.user.email ?? email, failed: false })
+  void sync()
+}
+
+/** O endereço do Google para entrar. Depois, ele volta para `back` com um código. */
+export async function googleLink(back: string) {
+  const settings = await fetch(`${URL}/auth/v1/settings`, { headers: { apikey: PUBLIC_KEY } }).then((r) => r.json(), () => null)
+  if (!settings) throw new Error('Não deu para falar com o servidor. Confira a internet e tente de novo.')
+  if (!settings.external?.google) throw new Error('O login com Google ainda não foi ligado no Supabase.')
+  const db = await connect()
+  const { data, error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back, skipBrowserRedirect: true } })
+  if (error || !data.url) throw new Error('Não deu para abrir o login do Google. Tente de novo.')
+  return data.url
+}
+
+/** Manda um link de entrada por e-mail. Só para quem já tem conta. */
+export async function sendLink(email: string, back: string) {
+  const db = await connect()
+  const { error } = await db.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: back } })
+  if (error) throw new Error(linkError(error))
+}
+
+/** Troca o código que veio do Google ou do e-mail pela sessão. Só funciona no aparelho que pediu. */
+export async function enterWithCode(code: string) {
+  const db = await connect()
+  const { data, error } = await db.auth.exchangeCodeForSession(code)
+  if (error) throw new Error(error.name === 'AuthRetryableFetchError' ? 'Sem conexão para concluir o login. Tente de novo.' : failedLink)
+  setAccount({ email: data.user.email ?? '', failed: false })
   void sync()
 }
 

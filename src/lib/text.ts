@@ -113,3 +113,5 @@ export const plain = (s: string): string => inline(s).map((x) => x.text).join(''
 
 /** Para comparar: sem acento e em minúsculas. */
 export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
