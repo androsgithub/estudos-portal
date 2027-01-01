@@ -642,27 +642,27 @@
   "flashcards": [
     {
       "front": "Qual norma internacional substituiu a ISO/IEC 9126 para modelos de qualidade de software?",
-      "back": "ISO/IEC 25010 (série SQuaRE).",
+      "back": "ISO/IEC 25010, de 2011 (série SQuaRE).",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
       "id": "ihc-m3-fc01",
       "week": 1
     },
     {
-      "front": "Quais são os dois modelos principais definidos pela família ISO/IEC 25000 (SQuaRE) para qualidade de produto?",
-      "back": "Modelo de Qualidade do Produto e Modelo de Qualidade em Uso.",
+      "front": "Quais são os dois modelos de qualidade da ISO/IEC 25010, na edição de 2011?",
+      "back": "Modelo de Qualidade do Produto e Modelo de Qualidade em Uso.\n\nDesde 2023, a 25010 tem só o do produto. O de qualidade em uso foi para a ISO/IEC 25019.",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
       "id": "ihc-m3-fc02",
       "week": 1
     },
     {
-      "front": "Quais são as 5 características do Modelo de Qualidade em Uso na ISO/IEC 25010?",
+      "front": "Quais são as 5 características do Modelo de Qualidade em Uso na ISO/IEC 25010 de 2011?",
       "back": "1. **Eficácia**: consegue terminar\n2. **Eficiência**: gasta pouco para isso\n3. **Satisfação**: gosta de usar\n4. **Liberdade de risco**: não causa prejuízo\n5. **Cobertura de contexto**: serve em lugares e situações diferentes",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
       "id": "ihc-m3-fc03",
       "week": 1
     },
     {
-      "front": "Quais três características da qualidade em uso formam a **usabilidade**, na ISO/IEC 25010?",
+      "front": "Quais três características da qualidade em uso formam a **usabilidade**, na ISO/IEC 25010 de 2011?",
       "back": "**Eficácia, eficiência e satisfação.** Risco e contexto fazem parte da qualidade em uso, mas ficam fora desse trio.",
       "tag": "ISO/IEC 25010 & Qualidade em Uso (Aula 10)",
       "id": "ihc-m3-fc04",

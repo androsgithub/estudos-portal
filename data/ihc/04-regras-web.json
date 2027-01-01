@@ -959,7 +959,7 @@
     },
     {
       "front": "Qual a diferença entre a Regra 4 (*Diálogos autocontidos*) e a Regra 5 (*Prevenção/simplificação de erros*) de Shneiderman?",
-      "back": "- **Regra 4:** sequências de ação devem ter começo, meio e fim claros, em linguagem do usuário (sem jargão técnico).\n- **Regra 5:** evitar que erros ocorram e, quando ocorrerem, exibir mensagens específicas, positivas e construtivas indicando como sair.",
+      "back": "- **Regra 4:** a sequência de ações tem começo, meio e fim, e a tela avisa quando terminou. A aula junta aqui a língua do usuário, que é uma heurística de Nielsen.\n- **Regra 5:** evitar que erros ocorram e, quando ocorrerem, exibir mensagens específicas, positivas e construtivas indicando como sair.",
       "tag": "Regras de Design: Shneiderman, Norman e Nielsen (Aula 14)",
       "id": "ihc-m4-fc07",
       "week": 2

@@ -130,7 +130,7 @@
     {
       "title": "Regras de ouro de Shneiderman",
       "icon": "list-ordered",
-      "text": "Responda a cada ação, fale a língua da pessoa, **evite o erro**, deixe **desfazer** e não peça para decorar.",
+      "text": "Mantenha o mesmo padrão, responda a cada ação, **evite o erro**, deixe **desfazer** e não peça para decorar.",
       "from": "14@8:55",
       "examples": [
         {
