@@ -20,7 +20,8 @@
         "É uma variedade informal da língua, e nenhuma variedade é superior a outra."
       ],
       "answerIndex": 3,
-      "explanation": "Quem diz “nóis vai” sabe que são várias pessoas. É um jeito informal de falar, que segue regras próprias. O que muda é a **situação**: numa entrevista, espera-se a fala formal."
+      "explanation": "Quem diz “nóis vai” sabe que são várias pessoas. É um jeito informal de falar, que segue regras próprias. O que muda é a **situação**: numa entrevista, espera-se a fala formal.",
+      "reference": { "title": "Nenhuma variedade da língua é superior a outra", "by": "UFU", "url": "https://repositorio.ufu.br/server/api/core/bitstreams/67857643-1a8d-4a2b-ba19-c04bab17d39b/content#page=26" }
     },
     {
       "id": "eloquencia-m1-q02",
@@ -42,7 +43,8 @@
         0,
         1
       ],
-      "explanation": "Cada começo tem o seu verbo: **nós entregamos** e **a gente entrega**. Na fala, as duas servem até no trabalho. As outras misturam o começo de uma com o verbo da outra."
+      "explanation": "Cada começo tem o seu verbo: **nós entregamos** e **a gente entrega**. Na fala, as duas servem até no trabalho. As outras misturam o começo de uma com o verbo da outra.",
+      "reference": { "title": "“A gente” pede verbo no singular", "by": "Tribunal de Justiça de Pernambuco", "url": "https://portal.tjpe.jus.br/web/revista-conecta-tjpe/-/a-gente?inheritRedirect=true#portlet_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_RW6tvE0HuWTT", "partial": true }
     },
     {
       "id": "eloquencia-m1-q03",
@@ -60,7 +62,8 @@
         "“Nóis tínhamos combinado outra coisa.”"
       ],
       "answerIndex": 1,
-      "explanation": "O verbo “tinha” já combina com **a gente**. Basta trocar o começo. Para usar “nós”, seria preciso mudar o verbo também: “nós tínhamos”."
+      "explanation": "O verbo “tinha” já combina com **a gente**. Basta trocar o começo. Para usar “nós”, seria preciso mudar o verbo também: “nós tínhamos”.",
+      "reference": { "title": "“A gente” pede verbo no singular", "by": "Tribunal de Justiça de Pernambuco", "url": "https://portal.tjpe.jus.br/web/revista-conecta-tjpe/-/a-gente?inheritRedirect=true#portlet_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_RW6tvE0HuWTT" }
     },
     {
       "id": "eloquencia-m1-q04",
@@ -77,7 +80,8 @@
         "Porque “a gente” é gíria e não pode vir junto de verbo formal."
       ],
       "answerIndex": 0,
-      "explanation": "O sentido é o de “nós”, mas o verbo acompanha a palavra **gente**, que é singular: a gente precisa, a gente faz, a gente vai."
+      "explanation": "O sentido é o de “nós”, mas o verbo acompanha a palavra **gente**, que é singular: a gente precisa, a gente faz, a gente vai.",
+      "reference": { "title": "“A gente” pede verbo no singular", "by": "Tribunal de Justiça de Pernambuco", "url": "https://portal.tjpe.jus.br/web/revista-conecta-tjpe/-/a-gente?inheritRedirect=true#portlet_com_liferay_asset_publisher_web_portlet_AssetPublisherPortlet_INSTANCE_RW6tvE0HuWTT" }
     },
     {
       "id": "eloquencia-m1-q05",
@@ -95,7 +99,8 @@
         "Diminui: ela mostra o que você disse, e não o que achou que disse."
       ],
       "answerIndex": 3,
-      "explanation": "Enquanto você fala, a atenção está na ideia, e o desvio passa. A gravação é o **feedback** que faltava. Ela não resolve tudo de uma vez: perceber na hora vem com o treino."
+      "explanation": "Enquanto você fala, a atenção está na ideia, e o desvio passa. A gravação é o **feedback** que faltava. Ela não resolve tudo de uma vez: perceber na hora vem com o treino.",
+      "reference": { "title": "O que a gravação da própria fala revela", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=71", "partial": true }
     },
     {
       "id": "eloquencia-m1-q06",
@@ -112,7 +117,8 @@
         "Que a ação aconteceu várias vezes."
       ],
       "answerIndex": 2,
-      "explanation": "O fim do verbo conta a **pessoa** e se é um ou mais de um. Por isso “estudamos” já diz “nós”, mesmo sem a palavra. Quando o **s** some, fica “estudamo”, a marca da fala informal."
+      "explanation": "O fim do verbo conta a **pessoa** e se é um ou mais de um. Por isso “estudamos” já diz “nós”, mesmo sem a palavra. Quando o **s** some, fica “estudamo”, a marca da fala informal.",
+      "reference": { "title": "O “-mos” marca o “nós” no verbo", "by": "UFPB", "url": "https://periodicos.ufpb.br/index.php/prolingua/es/article/download/78636/46226/259093#page=9" }
     },
     {
       "id": "eloquencia-m1-q07",
@@ -130,7 +136,8 @@
         "“A gente estamos terminando.”"
       ],
       "answerIndex": 1,
-      "explanation": "A forma cheia tem o **es** do começo e o **s** do fim: es-ta-mos. “Estamo” e “tamos” recuperam só um dos dois."
+      "explanation": "A forma cheia tem o **es** do começo e o **s** do fim: es-ta-mos. “Estamo” e “tamos” recuperam só um dos dois.",
+      "reference": { "title": "O “-mos” padrão e as formas reduzidas", "by": "UFSC", "url": "https://periodicos.ufsc.br/index.php/workingpapers/article/download/1984-8420.2014v15n2p49/30805/140439#page=7", "partial": true }
     },
     {
       "id": "eloquencia-m1-q08",
@@ -148,7 +155,8 @@
         "Evitar o verbo “estar”: assim não há risco de usar a forma curta."
       ],
       "answerIndex": 0,
-      "explanation": "As formas curtas de “estar” são muito comuns na conversa. Guarde “está” e “estou” para a fala bem formal, e gaste o treino no que chama mais atenção."
+      "explanation": "As formas curtas de “estar” são muito comuns na conversa. Guarde “está” e “estou” para a fala bem formal, e gaste o treino no que chama mais atenção.",
+      "reference": { "title": "“Tá” e “tô” na fala do dia a dia", "by": "UFMG", "url": "https://periodicos.ufmg.br/index.php/relin/article/view/27615", "partial": true }
     },
     {
       "id": "eloquencia-m1-q09",
@@ -170,7 +178,8 @@
         0,
         1
       ],
-      "explanation": "Em “fizemo” falta o **s** do fim. Em “tamo” faltam o começo e o fim. As outras duas dizem o verbo inteiro."
+      "explanation": "Em “fizemo” falta o **s** do fim. Em “tamo” faltam o começo e o fim. As outras duas dizem o verbo inteiro.",
+      "reference": { "title": "O “-mos” padrão e as formas reduzidas", "by": "UFSC", "url": "https://periodicos.ufsc.br/index.php/workingpapers/article/download/1984-8420.2014v15n2p49/30805/140439#page=7", "partial": true }
     },
     {
       "id": "eloquencia-m1-q10",
@@ -188,7 +197,8 @@
         "“A gente estamos prontos.”"
       ],
       "answerIndex": 2,
-      "explanation": "São três consertos: **nóis** vira nós, **tamo** vira estamos e **pronto** vai para o plural. Com “a gente”, seria “a gente está pronto”."
+      "explanation": "São três consertos: **nóis** vira nós, **tamo** vira estamos e **pronto** vai para o plural. Com “a gente”, seria “a gente está pronto”.",
+      "reference": { "title": "Regra geral da concordância", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=67", "partial": true }
     },
     {
       "id": "eloquencia-m1-q11",
@@ -206,7 +216,8 @@
         "só “documento” e “novo”"
       ],
       "answerIndex": 1,
-      "explanation": "O plural vai até o fim: **os documentos novos chegaram**. O adjetivo acompanha o nome, e o verbo acompanha quem faz."
+      "explanation": "O plural vai até o fim: **os documentos novos chegaram**. O adjetivo acompanha o nome, e o verbo acompanha quem faz.",
+      "reference": { "title": "Regra geral da concordância", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=67" }
     },
     {
       "id": "eloquencia-m1-q12",
@@ -224,7 +235,8 @@
         "“Chegaram as encomenda.”"
       ],
       "answerIndex": 0,
-      "explanation": "Pergunte **o que chegou?** As encomendas. Então o verbo vai para o plural, mesmo vindo antes."
+      "explanation": "Pergunte **o que chegou?** As encomendas. Então o verbo vai para o plural, mesmo vindo antes.",
+      "reference": { "title": "Regra geral da concordância", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=67", "partial": true }
     },
     {
       "id": "eloquencia-m1-q13",
@@ -242,7 +254,8 @@
         "“Havia duas pessoas na fila.”"
       ],
       "answerIndex": 3,
-      "explanation": "**Haver**, com sentido de existir, fica sempre no singular. **Existir** faz o contrário e acompanha: “existiam duas pessoas”."
+      "explanation": "**Haver**, com sentido de existir, fica sempre no singular. **Existir** faz o contrário e acompanha: “existiam duas pessoas”.",
+      "reference": { "title": "“Haver” e “fazer” sem sujeito", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=68" }
     },
     {
       "id": "eloquencia-m1-q14",
@@ -260,7 +273,8 @@
         "Nada: “três meses” é plural, então “fazem” está combinando."
       ],
       "answerIndex": 2,
-      "explanation": "Quando **fazer** marca tempo, ninguém faz a ação. Por isso ele não tem com quem combinar e fica no singular: faz três meses, faz dez anos."
+      "explanation": "Quando **fazer** marca tempo, ninguém faz a ação. Por isso ele não tem com quem combinar e fica no singular: faz três meses, faz dez anos.",
+      "reference": { "title": "“Haver” e “fazer” sem sujeito", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=68" }
     },
     {
       "id": "eloquencia-m1-q15",
@@ -278,7 +292,8 @@
         "“Os cara chegaram cedo e nós começou.”"
       ],
       "answerIndex": 1,
-      "explanation": "O plural entra em **caras** e em **chegaram**. Já “a gente” pede singular: **começou**. Pôr plural em tudo é a armadilha do exagero."
+      "explanation": "O plural entra em **caras** e em **chegaram**. Já “a gente” pede singular: **começou**. Pôr plural em tudo é a armadilha do exagero.",
+      "reference": { "title": "Regra geral da concordância", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=67", "partial": true }
     },
     {
       "id": "eloquencia-m1-q16",
@@ -295,7 +310,8 @@
         "Que a fala informal é um rascunho da fala formal de verdade."
       ],
       "answerIndex": 0,
-      "explanation": "Terno na praia e roupa de banho no casamento estão fora de lugar. A escolha depende da **situação**, não de uma roupa valer mais."
+      "explanation": "Terno na praia e roupa de banho no casamento estão fora de lugar. A escolha depende da **situação**, não de uma roupa valer mais.",
+      "reference": { "title": "Nenhuma variedade da língua é superior a outra", "by": "UFU", "url": "https://repositorio.ufu.br/server/api/core/bitstreams/67857643-1a8d-4a2b-ba19-c04bab17d39b/content#page=26" }
     },
     {
       "id": "eloquencia-m1-q17",
@@ -316,7 +332,8 @@
         0,
         1
       ],
-      "explanation": "Entrevista, reunião de trabalho e discurso pedem a fala formal. Com família e amigos, fale como quiser: o treino é para ganhar uma opção."
+      "explanation": "Entrevista, reunião de trabalho e discurso pedem a fala formal. Com família e amigos, fale como quiser: o treino é para ganhar uma opção.",
+      "reference": { "title": "Adaptar o estilo e a linguagem ao público", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=23" }
     },
     {
       "id": "eloquencia-m1-q18",
@@ -334,7 +351,8 @@
         "Falar bem mais formal do que antes, para compensar."
       ],
       "answerIndex": 2,
-      "explanation": "Voltar chama atenção para o erro. O que fica é o padrão do conjunto: escolha **nós** ou **a gente** e mantenha dali em diante."
+      "explanation": "Voltar chama atenção para o erro. O que fica é o padrão do conjunto: escolha **nós** ou **a gente** e mantenha dali em diante.",
+      "reference": { "title": "Errou? Não pare para corrigir, continue", "by": "MTSU", "url": "https://mtsu.pressbooks.pub/principlesofpublicspeaking/chapter/chapter-twenty-dealing-with-nervousness/#wrench_1.0-ch03_s03_s01_s02_s04", "partial": true }
     },
     {
       "id": "eloquencia-m1-q19",
@@ -352,7 +370,8 @@
         "Ele falou no lugar errado, porque a escola pede fala informal."
       ],
       "answerIndex": 1,
-      "explanation": "Falar certo não basta. A primeira pergunta é **com quem** eu falo: se o outro não entende, não houve comunicação."
+      "explanation": "Falar certo não basta. A primeira pergunta é **com quem** eu falo: se o outro não entende, não houve comunicação.",
+      "reference": { "title": "Ajustar a fala ao que o público já sabe", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=20" }
     },
     {
       "id": "eloquencia-m1-q20",
@@ -370,7 +389,8 @@
         "Falar o mais formal possível, porque ele é um cliente."
       ],
       "answerIndex": 0,
-      "explanation": "Nos dois casos a pessoa vem primeiro. O **ouvinte** é o usuário da sua fala: o que ele já sabe decide as palavras e o quanto ser formal."
+      "explanation": "Nos dois casos a pessoa vem primeiro. O **ouvinte** é o usuário da sua fala: o que ele já sabe decide as palavras e o quanto ser formal.",
+      "reference": { "title": "Pensar no público antes de escrever", "by": "ENAP", "url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/b2ca9a60-08ec-47c2-a7f9-f5ea00ff40de/content#page=6" }
     }
   ],
   "flashcards": [

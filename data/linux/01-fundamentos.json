@@ -25,7 +25,8 @@
         "O terminal reabre sozinho o shell anterior sempre que o shell atual dele é encerrado."
       ],
       "answerIndex": 2,
-      "explanation": "O **terminal** é a janela: mostra o texto e recebe o teclado. O **shell** é o programa que lê os comandos. O `exit` encerrou só o bash, e o PowerShell, que o tinha iniciado, voltou a responder. Não há rede nem SSH no caminho: o WSL roda no próprio PC."
+      "explanation": "O **terminal** é a janela: mostra o texto e recebe o teclado. O **shell** é o programa que lê os comandos. O `exit` encerrou só o bash, e o PowerShell, que o tinha iniciado, voltou a responder. Não há rede nem SSH no caminho: o WSL roda no próprio PC.",
+      "reference": { "title": "A diferença entre terminal e shell", "by": "Red Hat", "url": "https://www.redhat.com/pt-br/blog/terminals-shells-consoles", "partial": true }
     },
     {
       "id": "linux-m1-q02",
@@ -48,7 +49,8 @@
         "`echo pushd`"
       ],
       "answerIndex": 0,
-      "explanation": "*Builtin* quer dizer embutido: o `pushd` faz parte do bash, então a explicação está na ajuda do próprio bash, com `help`. No seu Ubuntu, `man pushd` responde que não há manual com esse nome."
+      "explanation": "*Builtin* quer dizer embutido: o `pushd` faz parte do bash, então a explicação está na ajuda do próprio bash, com `help`. No seu Ubuntu, `man pushd` responde que não há manual com esse nome.",
+      "reference": { "title": "O comando help do bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#index-help" }
     },
     {
       "id": "linux-m1-q03",
@@ -71,7 +73,8 @@
         "Uma opção e uma pasta, sempre nessa ordem."
       ],
       "answerIndex": 1,
-      "explanation": "O que está entre **colchetes** é opcional, e `DIRECTORY` está fora deles. As **reticências** dizem que dá para repetir: `mkdir fotos videos` cria duas pastas de uma vez."
+      "explanation": "O que está entre **colchetes** é opcional, e `DIRECTORY` está fora deles. As **reticências** dizem que dá para repetir: `mkdir fotos videos` cria duas pastas de uma vez.",
+      "reference": { "title": "Como ler o resumo de uso de um manual", "by": "Debian", "url": "https://manpages.debian.org/trixie/man-db/man.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q04",
@@ -94,7 +97,8 @@
         2,
         4
       ],
-      "explanation": "O shell **entende e executa**: separa a linha, inicia o `ls`, espera o fim e guarda a pasta atual. Fonte e rolagem são da janela, ou seja, do **terminal**. As cores dos nomes são pedidas pelo `ls`, mas quem desenha é o terminal."
+      "explanation": "O shell **entende e executa**: separa a linha, inicia o `ls`, espera o fim e guarda a pasta atual. Fonte e rolagem são da janela, ou seja, do **terminal**. As cores dos nomes são pedidas pelo `ls`, mas quem desenha é o terminal.",
+      "reference": { "title": "O que o shell faz ao ler um comando", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Operation-1", "partial": true }
     },
     {
       "id": "linux-m1-q05",
@@ -112,6 +116,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cada programa tem a **sua própria pasta atual**. O `cd` separado mudaria a dele e se encerraria em seguida, sem mexer na do shell. Por isso o `cd` precisa ser embutido: só o próprio shell muda a pasta do shell.",
+      "reference": { "title": "Por que o cd é embutido no shell", "by": "The Open Group", "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html#tag_20_14_16" },
       "explanationVisual": {
         "type": "code",
         "title": "Imitando um cd separado",
@@ -134,7 +139,8 @@
         "O arquivo foi alterado há pouco, e o `ls` só mostra os já salvos."
       ],
       "answerIndex": 2,
-      "explanation": "No Linux, um arquivo é oculto quando o **nome começa com ponto**. Ele está lá e funciona normalmente; o `ls` só deixa de listar. Com `ls -a` ou `ls --all`, aparece."
+      "explanation": "No Linux, um arquivo é oculto quando o **nome começa com ponto**. Ele está lá e funciona normalmente; o `ls` só deixa de listar. Com `ls -a` ou `ls --all`, aparece.",
+      "reference": { "title": "Arquivos ocultos no Linux", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#8-hidden-files" }
     },
     {
       "id": "linux-m1-q07",
@@ -158,7 +164,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "As duas são verdadeiras, e a II explica a I. O `man` mostra páginas instaladas no sistema. Os comandos embutidos vêm dentro do bash e, em geral, não têm página própria: a ajuda deles está no `help`. Foi por isso que `man cd` abriu a página de outra linguagem, o Tcl."
+      "explanation": "As duas são verdadeiras, e a II explica a I. O `man` mostra páginas instaladas no sistema. Os comandos embutidos vêm dentro do bash e, em geral, não têm página própria: a ajuda deles está no `help`. Foi por isso que `man cd` abriu a página de outra linguagem, o Tcl.",
+      "reference": { "title": "Comandos embutidos no bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Builtin-Commands-1", "partial": true }
     },
     {
       "id": "linux-m1-q08",
@@ -181,7 +188,8 @@
         "Carga extrínseca: há informação demais na tela de uma vez."
       ],
       "answerIndex": 1,
-      "explanation": "A ação deu certo, mas o sistema quase não contou: só o `~` virou `/`. Entender o que aconteceu é o **golfo da avaliação**. O da execução vem antes, quando a pessoa não sabe o que digitar."
+      "explanation": "A ação deu certo, mas o sistema quase não contou: só o `~` virou `/`. Entender o que aconteceu é o **golfo da avaliação**. O da execução vem antes, quando a pessoa não sabe o que digitar.",
+      "reference": { "title": "Os golfos da avaliação e da execução", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/#toc-the-gulf-of-evaluation-and-the-gulf-of-execution-1" }
     },
     {
       "id": "linux-m1-q09",
@@ -198,7 +206,8 @@
         "Manter consistência e padrões"
       ],
       "answerIndex": 0,
-      "explanation": "O menu deixa a opção à vista, e basta **reconhecer**. O terminal pede que você **lembre** o nome. O `man` e o `--help` ajudam, mas só depois que você já sabe qual comando procurar."
+      "explanation": "O menu deixa a opção à vista, e basta **reconhecer**. O terminal pede que você **lembre** o nome. O `man` e o `--help` ajudam, mas só depois que você já sabe qual comando procurar.",
+      "reference": { "title": "Heurística 6: reconhecer em vez de lembrar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ten-usability-heuristics/#toc-6-recognition-rather-than-recall-6" }
     },
     {
       "id": "linux-m1-q10",
@@ -221,7 +230,8 @@
         "O bash só entra em pastas que já foram listadas."
       ],
       "answerIndex": 0,
-      "explanation": "Sem barra no começo, `docs` é um caminho **relativo**: vale a partir de onde você está. Em `~` a pasta existia; dentro de `~/site`, não. De qualquer lugar, funcionaria `cd ~/docs`."
+      "explanation": "Sem barra no começo, `docs` é um caminho **relativo**: vale a partir de onde você está. Em `~` a pasta existia; dentro de `~/site`, não. De qualquer lugar, funcionaria `cd ~/docs`.",
+      "reference": { "title": "Caminhos relativos e absolutos", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-relative-and-absolute-paths" }
     },
     {
       "id": "linux-m1-q11",
@@ -238,7 +248,8 @@
         "`cd /../../docs`"
       ],
       "answerIndex": 1,
-      "explanation": "Cada `..` sobe uma pasta: o primeiro leva a `site`, o segundo, a `ana`, e ali está `docs`. Com a barra no começo, o caminho parte da raiz, e acima dela não há mais nada: daria em `/docs`."
+      "explanation": "Cada `..` sobe uma pasta: o primeiro leva a `site`, o segundo, a `ana`, e ali está `docs`. Com a barra no começo, o caminho parte da raiz, e acima dela não há mais nada: daria em `/docs`.",
+      "reference": { "title": "O que são . e .. em um caminho", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html#._and_.." }
     },
     {
       "id": "linux-m1-q12",
@@ -261,7 +272,8 @@
         2,
         4
       ],
-      "explanation": "O que começa com `/` parte da raiz, e o que começa com `~` parte da sua pasta pessoal: os dois pontos de partida são fixos. Já `.` e `..` mudam conforme a pasta em que você está."
+      "explanation": "O que começa com `/` parte da raiz, e o que começa com `~` parte da sua pasta pessoal: os dois pontos de partida são fixos. Já `.` e `..` mudam conforme a pasta em que você está.",
+      "reference": { "title": "Caminhos relativos e absolutos", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-relative-and-absolute-paths" }
     },
     {
       "id": "linux-m1-q13",
@@ -278,7 +290,8 @@
         "O Tab só completa nomes de comandos, e não de pastas."
       ],
       "answerIndex": 2,
-      "explanation": "Se houvesse uma só opção, o Tab completaria na primeira vez. Se houvesse várias, mostraria a lista na segunda. Nada nas duas é um aviso cedo: o nome está errado ou você está em outra pasta."
+      "explanation": "Se houvesse uma só opção, o Tab completaria na primeira vez. Se houvesse várias, mostraria a lista na segunda. Nada nas duas é um aviso cedo: o nome está errado ou você está em outra pasta.",
+      "reference": { "title": "Completar nomes com a tecla Tab", "by": "Stanford", "url": "https://web.stanford.edu/class/archive/cs/cs107/cs107.1272/resources/tab", "partial": true }
     },
     {
       "id": "linux-m1-q14",
@@ -302,7 +315,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 1,
-      "explanation": "As duas são verdadeiras, mas uma não explica a outra. O que explica a I é que o Linux diferencia maiúsculas de minúsculas. Em `/mnt/c`, que é o disco do Windows, os dois nomes levam à mesma pasta."
+      "explanation": "As duas são verdadeiras, mas uma não explica a outra. O que explica a I é que o Linux diferencia maiúsculas de minúsculas. Em `/mnt/c`, que é o disco do Windows, os dois nomes levam à mesma pasta.",
+      "reference": { "title": "Maiúsculas e minúsculas nos nomes de arquivo", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-a-note-about-case", "partial": true }
     },
     {
       "id": "linux-m1-q15",
@@ -325,7 +339,8 @@
         "`/home/ana/docs`"
       ],
       "answerIndex": 3,
-      "explanation": "Siga um passo por vez: `/home/ana/site/css`, depois `/home/ana/site`. O último sobe para `/home/ana` e entra em `docs`."
+      "explanation": "Siga um passo por vez: `/home/ana/site/css`, depois `/home/ana/site`. O último sobe para `/home/ana` e entra em `docs`.",
+      "reference": { "title": "Noções básicas de arquivos e caminhos", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_unix_file_basics" }
     },
     {
       "id": "linux-m1-q16",
@@ -342,7 +357,8 @@
         "A pasta do Ubuntu de onde o container foi iniciado."
       ],
       "answerIndex": 0,
-      "explanation": "O caminho absoluto parte da raiz que o **processo** enxerga. O container tem a sua própria árvore de pastas, montada a partir da imagem. Por isso `/etc` lá dentro não é o `/etc` do seu Ubuntu."
+      "explanation": "O caminho absoluto parte da raiz que o **processo** enxerga. O container tem a sua própria árvore de pastas, montada a partir da imagem. Por isso `/etc` lá dentro não é o `/etc` do seu Ubuntu.",
+      "reference": { "title": "O que é um container", "by": "Docker", "url": "https://docs.docker.com/learn/content/what-is-a-container/#what-a-container-is" }
     },
     {
       "id": "linux-m1-q17",
@@ -365,7 +381,8 @@
         "A pasta de antes e a pasta em que você entrou."
       ],
       "answerIndex": 1,
-      "explanation": "O `.` é a própria pasta, e o `..` é a de cima. São os mesmos nomes que você usa em `./docs` e `cd ..`. Só aparecem com `-a` porque começam com ponto, como todo item oculto."
+      "explanation": "O `.` é a própria pasta, e o `..` é a de cima. São os mesmos nomes que você usa em `./docs` e `cd ..`. Só aparecem com `-a` porque começam com ponto, como todo item oculto.",
+      "reference": { "title": "O que são . e .. em um caminho", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages/path_resolution.7.en.html#._and_.." }
     },
     {
       "id": "linux-m1-q18",
@@ -382,7 +399,8 @@
         "O arquivo some, pois o destino não foi achado."
       ],
       "answerIndex": 2,
-      "explanation": "Para o Linux, renomear é mover para outro nome. Se `b` fosse uma pasta, o arquivo iria para dentro dela. Por isso confira o destino: um erro de digitação vira um nome novo, sem aviso."
+      "explanation": "Para o Linux, renomear é mover para outro nome. Se `b` fosse uma pasta, o arquivo iria para dentro dela. Por isso confira o destino: um erro de digitação vira um nome novo, sem aviso.",
+      "reference": { "title": "O comando mv: mover e renomear", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/mv.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q19",
@@ -399,7 +417,8 @@
         "Só um: o conteúdo antigo foi trocado sem aviso."
       ],
       "answerIndex": 3,
-      "explanation": "O `cp` e o `mv` escrevem por cima do destino sem perguntar. Com `-i`, eles perguntam antes: `cp -i a.txt b.txt`."
+      "explanation": "O `cp` e o `mv` escrevem por cima do destino sem perguntar. Com `-i`, eles perguntam antes: `cp -i a.txt b.txt`.",
+      "reference": { "title": "O comando cp: copiar arquivos", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/cp.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q20",
@@ -422,7 +441,8 @@
         "O nome é longo demais, e o `rm` o cortou em dois."
       ],
       "answerIndex": 0,
-      "explanation": "Quem separa a linha nos espaços é o **shell**, antes de iniciar o `rm`. Com aspas, o nome vira um só: `rm \"minhas notas.txt\"`. O Tab também resolve: completa o nome já com o espaço protegido."
+      "explanation": "Quem separa a linha nos espaços é o **shell**, antes de iniciar o `rm`. Com aspas, o nome vira um só: `rm \"minhas notas.txt\"`. O Tab também resolve: completa o nome já com o espaço protegido.",
+      "reference": { "title": "Criar pastas e usar nomes com espaço", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#4-creating-folders-and-files" }
     },
     {
       "id": "linux-m1-q21",
@@ -445,7 +465,8 @@
         2,
         4
       ],
-      "explanation": "Apagou, acabou. O `rm -r` apaga a pasta com tudo dentro, sem perguntar. Um bom hábito é rodar `ls` com o mesmo caminho antes: você vê o que vai sumir."
+      "explanation": "Apagou, acabou. O `rm -r` apaga a pasta com tudo dentro, sem perguntar. Um bom hábito é rodar `ls` com o mesmo caminho antes: você vê o que vai sumir.",
+      "reference": { "title": "Apagar arquivos e pastas com rm e rmdir", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-deleting-files-and-folders" }
     },
     {
       "id": "linux-m1-q22",
@@ -462,7 +483,8 @@
         "`tail app.log`"
       ],
       "answerIndex": 1,
-      "explanation": "O `less` abre o arquivo para passear: `/palavra` procura, `n` vai ao próximo e `q` sai. São as mesmas teclas do `man`, que usa o `less` para mostrar as páginas. O `cat` despeja tudo, e `head` e `tail` mostram só o começo e o fim."
+      "explanation": "O `less` abre o arquivo para passear: `/palavra` procura, `n` vai ao próximo e `q` sai. São as mesmas teclas do `man`, que usa o `less` para mostrar as páginas. O `cat` despeja tudo, e `head` e `tail` mostram só o começo e o fim.",
+      "reference": { "title": "Os comandos do less", "by": "Debian", "url": "https://manpages.debian.org/trixie/less/less.1.en.html#COMMANDS" }
     },
     {
       "id": "linux-m1-q23",
@@ -485,7 +507,8 @@
         "`touch -p a/b/c`"
       ],
       "answerIndex": 2,
-      "explanation": "O `mkdir` sozinho só cria a última pasta do caminho, e as outras já precisam existir. O `-p`, de *parents*, cria as que faltam. A dica está no manual: `man mkdir`."
+      "explanation": "O `mkdir` sozinho só cria a última pasta do caminho, e as outras já precisam existir. O `-p`, de *parents*, cria as que faltam. A dica está no manual: `man mkdir`.",
+      "reference": { "title": "O comando mkdir: criar pastas", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/mkdir.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q24",
@@ -502,7 +525,8 @@
         "`cp cor.css ~`"
       ],
       "answerIndex": 3,
-      "explanation": "Primeiro a origem, depois o destino. A origem é relativa, porque o arquivo está na pasta atual. O destino é o `~`. O `/` é a raiz do sistema, e o `.` é a pasta em que o arquivo já está."
+      "explanation": "Primeiro a origem, depois o destino. A origem é relativa, porque o arquivo está na pasta atual. O destino é o `~`. O `/` é a raiz do sistema, e o `.` é a pasta em que o arquivo já está.",
+      "reference": { "title": "O comando cp: copiar arquivos", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/cp.1.pt_BR.html#DESCRI%C3%87%C3%83O", "partial": true }
     },
     {
       "id": "linux-m1-q25",
@@ -519,7 +543,8 @@
         "Reduzir a carga mental"
       ],
       "answerIndex": 0,
-      "explanation": "Uma ação fácil de **desfazer** deixa a pessoa explorar sem medo. O terminal escolheu rapidez, e a proteção fica com você: `ls` antes, `rm -i` para confirmar e cópia do que importa."
+      "explanation": "Uma ação fácil de **desfazer** deixa a pessoa explorar sem medo. O terminal escolheu rapidez, e a proteção fica com você: `ls` antes, `rm -i` para confirmar e cópia do que importa.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" }
     },
     {
       "id": "linux-m1-q26",
@@ -542,7 +567,8 @@
         "Ler, modificar e também executar o arquivo."
       ],
       "answerIndex": 1,
-      "explanation": "Tire o primeiro sinal e leia de três em três: `rwx` é do dono, `r-x` é do grupo e `---` é dos outros. Rui cai no segundo bloco: tem `r` e `x`, e no lugar do `w` há um traço."
+      "explanation": "Tire o primeiro sinal e leia de três em três: `rwx` é do dono, `r-x` é do grupo e `---` é dos outros. Rui cai no segundo bloco: tem `r` e `x`, e no lugar do `w` há um traço.",
+      "reference": { "title": "Permissões de arquivos e pastas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_filesystem_permissions" }
     },
     {
       "id": "linux-m1-q27",
@@ -559,7 +585,8 @@
         "`chmod 750 a.txt`"
       ],
       "answerIndex": 2,
-      "explanation": "Some 4 para ler, 2 para escrever e 1 para executar. Dono: 4 + 2 = 6. Grupo: 4. Outros: 0. A ordem dos três números é sempre dono, grupo e outros."
+      "explanation": "Some 4 para ler, 2 para escrever e 1 para executar. Dono: 4 + 2 = 6. Grupo: 4. Outros: 0. A ordem dos três números é sempre dono, grupo e outros.",
+      "reference": { "title": "O comando chmod e os números das permissões", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/chmod.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q28",
@@ -582,7 +609,8 @@
         "Ver os nomes dos arquivos, mas não abrir nenhum."
       ],
       "answerIndex": 3,
-      "explanation": "Os outros têm só o `r`. Numa pasta, ele mostra a **lista de nomes**. Para passar pela pasta, entrar nela ou abrir algo lá dentro, é preciso o `x`. O `ls -l` de Rui até lista os nomes, mas com `?` no lugar dos detalhes."
+      "explanation": "Os outros têm só o `r`. Numa pasta, ele mostra a **lista de nomes**. Para passar pela pasta, entrar nela ou abrir algo lá dentro, é preciso o `x`. O `ls -l` de Rui até lista os nomes, mas com `?` no lugar dos detalhes.",
+      "reference": { "title": "Permissões de arquivos e pastas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_filesystem_permissions" }
     },
     {
       "id": "linux-m1-q29",
@@ -606,7 +634,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "As duas são verdadeiras, e a II explica a I. Na aula, ao ver a Luiza ser barrada na pasta do Daniel, ele diz que faltou a leitura. A pasta não dava nada a ela, mas quem barra o `cd` é a falta do `x`."
+      "explanation": "As duas são verdadeiras, e a II explica a I. Na aula, ao ver a Luiza ser barrada na pasta do Daniel, ele diz que faltou a leitura. A pasta não dava nada a ela, mas quem barra o `cd` é a falta do `x`.",
+      "reference": { "title": "Por que o cd é embutido no shell", "by": "The Open Group", "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/cd.html#tag_20_14_16" }
     },
     {
       "id": "linux-m1-q30",
@@ -629,7 +658,8 @@
         "Sim, pois o dono ignora as suas permissões."
       ],
       "answerIndex": 0,
-      "explanation": "Apagar é mudar a **lista de nomes** da pasta, e não o conteúdo do arquivo. O `w` que conta é o da pasta, junto com o `x`. O `rm` só pergunta antes, por gentileza, quando o arquivo é de leitura."
+      "explanation": "Apagar é mudar a **lista de nomes** da pasta, e não o conteúdo do arquivo. O `w` que conta é o da pasta, junto com o `x`. O `rm` só pergunta antes, por gentileza, quando o arquivo é de leitura.",
+      "reference": { "title": "Permissões de arquivos e pastas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_filesystem_permissions" }
     },
     {
       "id": "linux-m1-q31",
@@ -646,7 +676,8 @@
         "Usar o `chown` e virar a dona dele outra vez."
       ],
       "answerIndex": 1,
-      "explanation": "Ser dono e ter permissão são coisas diferentes. Sem o `r`, nem a dona lê. Mas mudar as permissões é um direito do **dono** e do root, e ele não depende de `r`, `w` ou `x`."
+      "explanation": "Ser dono e ter permissão são coisas diferentes. Sem o `r`, nem a dona lê. Mas mudar as permissões é um direito do **dono** e do root, e ele não depende de `r`, `w` ou `x`.",
+      "reference": { "title": "Permissões de arquivos e pastas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_filesystem_permissions" }
     },
     {
       "id": "linux-m1-q32",
@@ -667,7 +698,8 @@
         0,
         2
       ],
-      "explanation": "O 777 dá ler, escrever e executar a todos. O dono continua o mesmo, e ninguém vira root. Quase sempre o que se queria era trocar o dono ou o grupo, e não abrir o arquivo a todo mundo."
+      "explanation": "O 777 dá ler, escrever e executar a todos. O dono continua o mesmo, e ninguém vira root. Quase sempre o que se queria era trocar o dono ou o grupo, e não abrir o arquivo a todo mundo.",
+      "reference": { "title": "O comando chmod e os números das permissões", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/chmod.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q33",
@@ -684,7 +716,8 @@
         "O `sudo` esconde o erro quando a pasta é fechada."
       ],
       "answerIndex": 2,
-      "explanation": "O `sudo` inicia um **programa** como root, e o `cd` é embutido no bash. Mesmo que existisse um programa `cd`, ele mudaria só a própria pasta. Para olhar lá dentro, use `sudo ls /root`."
+      "explanation": "O `sudo` inicia um **programa** como root, e o `cd` é embutido no bash. Mesmo que existisse um programa `cd`, ele mudaria só a própria pasta. Para olhar lá dentro, use `sudo ls /root`.",
+      "reference": { "title": "Por que o sudo não roda comandos como o cd", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2232#rationale" }
     },
     {
       "id": "linux-m1-q34",
@@ -701,7 +734,8 @@
         "`sudo chown ana saida.txt`"
       ],
       "answerIndex": 3,
-      "explanation": "O arquivo nasceu com o root como dono. O `chown` devolve a posse a você, e trocar o dono exige `sudo`. O 777 até deixaria editar, mas deixaria todo mundo. O `chmod` sem `sudo` falha: só o dono ou o root mudam as permissões."
+      "explanation": "O arquivo nasceu com o root como dono. O `chown` devolve a posse a você, e trocar o dono exige `sudo`. O 777 até deixaria editar, mas deixaria todo mundo. O `chmod` sem `sudo` falha: só o dono ou o root mudam as permissões.",
+      "reference": { "title": "Permissões de arquivos e pastas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_filesystem_permissions" }
     },
     {
       "id": "linux-m1-q35",
@@ -718,7 +752,8 @@
         "Só as três linhas: o arquivo não foi mexido."
       ],
       "answerIndex": 0,
-      "explanation": "O `>` esvazia o arquivo e escreve do zero, sem avisar. Para juntar no final, são dois sinais: `echo fim >> log.txt`."
+      "explanation": "O `>` esvazia o arquivo e escreve do zero, sem avisar. Para juntar no final, são dois sinais: `echo fim >> log.txt`.",
+      "reference": { "title": "Gravar a saída em um arquivo com > e >>", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-creating-files-using-redirection" }
     },
     {
       "id": "linux-m1-q36",
@@ -741,7 +776,8 @@
         "O pipe junta todas as linhas do arquivo em uma."
       ],
       "answerIndex": 1,
-      "explanation": "Pelo pipe passa o **texto que o primeiro comando mostraria na tela**. O `echo` só repete o que você escreveu: uma linha com o nome. Para contar o conteúdo: `cat n.txt | wc -l` ou `wc -l n.txt`."
+      "explanation": "Pelo pipe passa o **texto que o primeiro comando mostraria na tela**. O `echo` só repete o que você escreveu: uma linha com o nome. Para contar o conteúdo: `cat n.txt | wc -l` ou `wc -l n.txt`.",
+      "reference": { "title": "Ligar comandos com o pipe", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#6-a-bit-of-plumbing" }
     },
     {
       "id": "linux-m1-q37",
@@ -764,7 +800,8 @@
         "O `wc` rodou antes do `ls` e não achou o que contar."
       ],
       "answerIndex": 2,
-      "explanation": "Todo comando tem **duas saídas**: a padrão e a de erro. O `|` liga só a padrão. Como o `ls` não listou nada, o `wc` recebeu zero linhas, e a mensagem de erro foi direto para a tela."
+      "explanation": "Todo comando tem **duas saídas**: a padrão e a de erro. O `|` liga só a padrão. Como o `ls` não listou nada, o `wc` recebeu zero linhas, e a mensagem de erro foi direto para a tela.",
+      "reference": { "title": "Encadear comandos e redirecionar saídas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_typical_command_sequences_and_shell_redirection" }
     },
     {
       "id": "linux-m1-q38",
@@ -787,7 +824,8 @@
         "Some com os erros e deixa os resultados na tela."
       ],
       "answerIndex": 3,
-      "explanation": "O 2 é o número da saída de erro, e `/dev/null` descarta tudo o que recebe. A busca continua igual; só os avisos de *Permission denied* deixam de poluir a tela."
+      "explanation": "O 2 é o número da saída de erro, e `/dev/null` descarta tudo o que recebe. A busca continua igual; só os avisos de *Permission denied* deixam de poluir a tela.",
+      "reference": { "title": "O arquivo /dev/null descarta o que recebe", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/null.4.pt_BR.html#DESCRI%C3%87%C3%83O", "partial": true }
     },
     {
       "id": "linux-m1-q39",
@@ -810,7 +848,8 @@
         "O `uniq` só funciona quando recebe texto do `sort`."
       ],
       "answerIndex": 0,
-      "explanation": "O `uniq` compara cada linha só com a anterior. As duas uvas estavam separadas, e sem o `sort` cada uma contaria 1. Cada programa faz uma coisa pequena; o resultado vem da combinação."
+      "explanation": "O `uniq` compara cada linha só com a anterior. As duas uvas estavam separadas, e sem o `sort` cada uma contaria 1. Cada programa faz uma coisa pequena; o resultado vem da combinação.",
+      "reference": { "title": "O comando uniq: linhas repetidas", "by": "GNU", "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html#uniq_003a-Uniquify-files" }
     },
     {
       "id": "linux-m1-q40",
@@ -833,7 +872,8 @@
         "O `sort` leu o arquivo, mas gravou só os erros nele."
       ],
       "answerIndex": 1,
-      "explanation": "Quem cuida do `>` é o **shell**, e ele abre e esvazia o destino antes de o programa começar. O `sort` já encontrou um arquivo vazio. Grave em outro nome ou use `sort -o frutas.txt frutas.txt`."
+      "explanation": "Quem cuida do `>` é o **shell**, e ele abre e esvazia o destino antes de o programa começar. O `sort` já encontrou um arquivo vazio. Grave em outro nome ou use `sort -o frutas.txt frutas.txt`.",
+      "reference": { "title": "Redirecionamentos no bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections-1" }
     },
     {
       "id": "linux-m1-q41",
@@ -850,7 +890,8 @@
         "O `sudo` só vale para leitura, e não para escrita."
       ],
       "answerIndex": 2,
-      "explanation": "O `sudo` vale para o `echo`. O `>` é tarefa do **seu** bash, que abre `/etc/teste` com as suas permissões. Uma saída comum é `echo 1 | sudo tee /etc/teste`: aí quem escreve é o `tee`, como root."
+      "explanation": "O `sudo` vale para o `echo`. O `>` é tarefa do **seu** bash, que abre `/etc/teste` com as suas permissões. Uma saída comum é `echo 1 | sudo tee /etc/teste`: aí quem escreve é o `tee`, como root.",
+      "reference": { "title": "O sudo não vale para o redirecionamento", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2024#rationale" }
     },
     {
       "id": "linux-m1-q42",
@@ -867,7 +908,8 @@
         "Essas linhas saem pela saída de erro, fora do pipe."
       ],
       "answerIndex": 3,
-      "explanation": "O `docker logs` separa as duas saídas do programa do container, e muitos programas escrevem seus avisos na de erro. Junte as duas antes do pipe: `docker logs web 2>&1 | grep ERRO`."
+      "explanation": "O `docker logs` separa as duas saídas do programa do container, e muitos programas escrevem seus avisos na de erro. Junte as duas antes do pipe: `docker logs web 2>&1 | grep ERRO`.",
+      "reference": { "title": "O que o docker logs mostra", "by": "Docker", "url": "https://docs.docker.com/engine/logging/", "partial": true }
     },
     {
       "id": "linux-m1-q43",
@@ -884,7 +926,8 @@
         "Dois programas e dois processos, com o mesmo PID."
       ],
       "answerIndex": 0,
-      "explanation": "O **programa** é o arquivo no disco. O **processo** é ele em execução, com memória e número próprios. Por isso dá para encerrar um `top` sem mexer no outro."
+      "explanation": "O **programa** é o arquivo no disco. O **processo** é ele em execução, com memória e número próprios. Por isso dá para encerrar um `top` sem mexer no outro.",
+      "reference": { "title": "Processos e programas", "by": "GNU", "url": "https://sourceware.org/glibc/manual/latest/html_node/Processes.html#Processes-1" }
     },
     {
       "id": "linux-m1-q44",
@@ -901,7 +944,8 @@
         "`rm 4321` e, se ele continuar, `kill -9 4321`."
       ],
       "answerIndex": 1,
-      "explanation": "O `kill` sozinho **pede** que o programa termine, e ele pode salvar o que estava fazendo. O `-9` encerra à força, sem essa chance. Primeiro peça; force só se não houver resposta."
+      "explanation": "O `kill` sozinho **pede** que o programa termine, e ele pode salvar o que estava fazendo. O `-9` encerra à força, sem essa chance. Primeiro peça; force só se não houver resposta.",
+      "reference": { "title": "Sinais para encerrar um processo", "by": "GNU", "url": "https://sourceware.org/glibc/manual/latest/html_node/Termination-Signals.html#Termination-Signals-1" }
     },
     {
       "id": "linux-m1-q45",
@@ -925,7 +969,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 2,
-      "explanation": "A I é verdadeira, e a II, falsa. O 9 não é uma quantidade: é o **número do sinal**. O 15, que é o padrão, chega ao programa, e ele decide o que fazer. O 9 é aplicado pelo sistema, sem passar pelo programa."
+      "explanation": "A I é verdadeira, e a II, falsa. O 9 não é uma quantidade: é o **número do sinal**. O 15, que é o padrão, chega ao programa, e ele decide o que fazer. O 9 é aplicado pelo sistema, sem passar pelo programa.",
+      "reference": { "title": "Os sinais mais usados com o kill", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch09.pt.html#_killing_a_process" }
     },
     {
       "id": "linux-m1-q46",
@@ -942,7 +987,8 @@
         "Continuou, pois outra janela assume o programa."
       ],
       "answerIndex": 2,
-      "explanation": "Ao fechar a janela, o shell recebe o sinal **SIGHUP** e o repassa aos programas que iniciou. O `&` só libera o teclado: o programa continua ligado àquele shell. Testado no Ubuntu com `sleep`."
+      "explanation": "Ao fechar a janela, o shell recebe o sinal **SIGHUP** e o repassa aos programas que iniciou. O `&` só libera o teclado: o programa continua ligado àquele shell. Testado no Ubuntu com `sleep`.",
+      "reference": { "title": "Como o bash trata os sinais", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Signals-1" }
     },
     {
       "id": "linux-m1-q47",
@@ -959,7 +1005,8 @@
         "`nohup python treino.py &`"
       ],
       "answerIndex": 3,
-      "explanation": "O `nohup`, de *no hangup*, faz o programa ignorar o SIGHUP. O que ele mostraria na tela vai para o arquivo `nohup.out`."
+      "explanation": "O `nohup`, de *no hangup*, faz o programa ignorar o SIGHUP. O que ele mostraria na tela vai para o arquivo `nohup.out`.",
+      "reference": { "title": "O comando nohup", "by": "GNU", "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html#nohup_003a-Run-a-command-immune-to-hangups" }
     },
     {
       "id": "linux-m1-q48",
@@ -982,7 +1029,8 @@
         "`rm %1`"
       ],
       "answerIndex": 0,
-      "explanation": "O Ctrl+Z **pausou** o programa. O `bg` o faz continuar em segundo plano, e o `fg` também o faz continuar, mas ocupando o terminal. O `%1` é o número entre colchetes."
+      "explanation": "O Ctrl+Z **pausou** o programa. O `bg` o faz continuar em segundo plano, e o `fg` também o faz continuar, mas ocupando o terminal. O `%1` é o número entre colchetes.",
+      "reference": { "title": "Pausar e retomar programas no bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Job-Control-Basics-1" }
     },
     {
       "id": "linux-m1-q49",
@@ -999,7 +1047,8 @@
         "O processo está em outra pasta, e faltou o caminho."
       ],
       "answerIndex": 1,
-      "explanation": "Processos também têm **dono**. Você só envia sinais aos seus; para os outros, é preciso `sudo`. Se ele já tivesse terminado, a mensagem seria *No such process*."
+      "explanation": "Processos também têm **dono**. Você só envia sinais aos seus; para os outros, é preciso `sudo`. Se ele já tivesse terminado, a mensagem seria *No such process*.",
+      "reference": { "title": "Quem pode enviar sinais a um processo", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-dev/kill.2.en.html#DESCRIPTION" }
     },
     {
       "id": "linux-m1-q50",
@@ -1016,7 +1065,8 @@
         "São dois processos, e o de fora copia o de dentro."
       ],
       "answerIndex": 2,
-      "explanation": "O container não é outro computador. É um processo do mesmo Linux, que enxerga uma lista própria de processos, numerada a partir do 1."
+      "explanation": "O container não é outro computador. É um processo do mesmo Linux, que enxerga uma lista própria de processos, numerada a partir do 1.",
+      "reference": { "title": "Um processo com um PID em cada namespace", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages/pid_namespaces.7.en.html#Nesting_PID_namespaces" }
     },
     {
       "id": "linux-m1-q51",
@@ -1033,7 +1083,8 @@
         "A lista de versões; nenhum programa foi trocado."
       ],
       "answerIndex": 3,
-      "explanation": "O `update` só pergunta aos repositórios o que existe de novo. Quem baixa e troca os programas é o `upgrade`."
+      "explanation": "O `update` só pergunta aos repositórios o que existe de novo. Quem baixa e troca os programas é o `upgrade`.",
+      "reference": { "title": "Os comandos do apt", "by": "Debian", "url": "https://manpages.debian.org/trixie/apt/apt.8.pt.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m1-q52",
@@ -1050,7 +1101,8 @@
         "Rodar o `upgrade` com `-f`, para forçar a versão nova."
       ],
       "answerIndex": 0,
-      "explanation": "O `apt` decide pela lista guardada no seu computador. Se ela está velha, ele não sabe da versão nova. Por isso os dois costumam vir juntos: `sudo apt update && sudo apt upgrade`."
+      "explanation": "O `apt` decide pela lista guardada no seu computador. Se ela está velha, ele não sabe da versão nova. Por isso os dois costumam vir juntos: `sudo apt update && sudo apt upgrade`.",
+      "reference": { "title": "Atualizar a lista de pacotes com apt update", "by": "Ubuntu", "url": "https://ubuntu.com/server/docs/how-to/software/package-management/#update-the-package-index" }
     },
     {
       "id": "linux-m1-q53",
@@ -1067,7 +1119,8 @@
         "Os outros quatro são atualizações do sistema."
       ],
       "answerIndex": 1,
-      "explanation": "Muitos programas usam bibliotecas feitas por outras pessoas. O pacote declara essas **dependências**, e o `apt` busca as que faltam. O `apt show nome` mostra a lista na linha *Depends*."
+      "explanation": "Muitos programas usam bibliotecas feitas por outras pessoas. O pacote declara essas **dependências**, e o `apt` busca as que faltam. O `apt show nome` mostra a lista na linha *Depends*.",
+      "reference": { "title": "Dependências de pacotes", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch02.pt.html#_package_dependencies" }
     },
     {
       "id": "linux-m1-q54",
@@ -1085,6 +1138,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O repositório assina a lista de pacotes, e o `apt` confere essa assinatura com uma **chave pública** que já está no computador. Um pacote trocado no caminho não bate com a lista, e o `apt` recusa.",
+      "reference": { "title": "Como o apt confere a assinatura dos repositórios", "by": "Debian", "url": "https://manpages.debian.org/trixie/apt/apt-secure.8.pt.html#DESCRI%C3%87%C3%83O" },
       "explanationVisual": {
         "type": "code",
         "title": "Trecho de ubuntu.sources",
@@ -1111,7 +1165,8 @@
         0,
         2
       ],
-      "explanation": "Você passou a **confiar** naquela empresa: o que ela publicar pode entrar no seu computador como root, no próximo `upgrade`. Ninguém do Ubuntu revisa. Adicione só repositórios de quem você confia."
+      "explanation": "Você passou a **confiar** naquela empresa: o que ela publicar pode entrar no seu computador como root, no próximo `upgrade`. Ninguém do Ubuntu revisa. Adicione só repositórios de quem você confia.",
+      "reference": { "title": "Adicionar um repositório de terceiros", "by": "Ubuntu", "url": "https://ubuntu.com/server/docs/explanation/software/third-party-repository-usage/#sources-file-entry", "partial": true }
     },
     {
       "id": "linux-m1-q56",
@@ -1128,7 +1183,8 @@
         "O `dpkg` instala o arquivo, mas não busca o que falta."
       ],
       "answerIndex": 3,
-      "explanation": "O `dpkg` cuida só do arquivo que recebeu. Quem conhece os repositórios é o `apt`. `sudo apt install ./programa.deb` instala o arquivo **e** busca as dependências."
+      "explanation": "O `dpkg` cuida só do arquivo que recebeu. Quem conhece os repositórios é o `apt`. `sudo apt install ./programa.deb` instala o arquivo **e** busca as dependências.",
+      "reference": { "title": "O que o dpkg faz e o que não faz", "by": "Ubuntu", "url": "https://ubuntu.com/server/docs/how-to/software/package-management/#dpkg" }
     },
     {
       "id": "linux-m1-q57",
@@ -1151,7 +1207,8 @@
         "Usar o `apt install`, pois a lista está vazia."
       ],
       "answerIndex": 0,
-      "explanation": "O número 13 é *Permission denied*: instalar programas mexe em pastas do root. O `chmod 777` abriria pastas do sistema a todos. Se fosse outro `apt` aberto, a mensagem diria que outro processo está usando a trava."
+      "explanation": "O número 13 é *Permission denied*: instalar programas mexe em pastas do root. O `chmod 777` abriria pastas do sistema a todos. Se fosse outro `apt` aberto, a mensagem diria que outro processo está usando a trava.",
+      "reference": { "title": "Operações básicas com pacotes", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch02.pt.html#_basic_package_management_operations" }
     },
     {
       "id": "linux-m1-q58",
@@ -1168,7 +1225,8 @@
         "Não: o `apt` não instala nada num container."
       ],
       "answerIndex": 1,
-      "explanation": "O `apt` gravou arquivos naquele container, e a imagem não muda. Para todos os containers nascerem com o `curl`, a instalação vai no Dockerfile: `RUN apt-get update && apt-get install -y curl`."
+      "explanation": "O `apt` gravou arquivos naquele container, e a imagem não muda. Para todos os containers nascerem com o `curl`, a instalação vai no Dockerfile: `RUN apt-get update && apt-get install -y curl`.",
+      "reference": { "title": "A camada gravável de cada container", "by": "Docker", "url": "https://docs.docker.com/engine/storage/drivers/#container-and-layers" }
     }
   ],
   "flashcards": [

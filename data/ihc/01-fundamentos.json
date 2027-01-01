@@ -19,6 +19,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Interface é o meio de contato, mas Interação é o diálogo completo (ação -> tempo de resposta -> interpretação). Cair de 8s para 80ms (<100ms) elimina a ruptura de atenção e fecha o Golfo da Avaliação instantaneamente.",
+      "reference": { "title": "Os três limites de tempo de resposta", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/response-times-3-important-limits/" },
       "explanationVisual": {
         "type": "image",
         "title": "Interseção entre IHC, Fatores Humanos, UI e UX (Dan Saffer — Aula 01)",
@@ -43,6 +44,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A altura física viola os limites antropométricos e motores (Contato Físico / Ergonomia), enquanto o termo técnico 'Nosológica' falha na interpretação cognitiva da Imagem do Sistema (Contato Conceitual).",
+      "reference": { "title": "Contato físico, perceptivo e conceitual", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=11", "partial": true },
       "week": 1
     },
     {
@@ -60,6 +62,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A possibilidade de ação (Affordance) já foi programada, mas está invisível. O designer de UI precisa projetar Significantes claros para fechar o Golfo da Execução.",
+      "reference": { "title": "Significantes: a pista que mostra o que dá para fazer", "by": "Don Norman", "url": "https://jnd.org/signifiers-not-affordances/" },
       "week": 2
     },
     {
@@ -77,6 +80,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Nossa fóvea enxerga detalhes nítidos em apenas ~2 graus do campo visual. Alertas estáticos longe do ponto de foco caem na periferia de baixa resolução espacial (Change Blindness).",
+      "reference": { "title": "Fóvea e periferia: onde a visão é nítida", "by": "Artigo científico (PubMed Central)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584020/#sec4_pmc" },
       "visual": {
         "type": "svg",
         "preset": "foveal-vision-screen",
@@ -106,6 +110,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cerca de 8% dos homens possuem daltonismo (deuteranopia/protanopia). Nunca se deve usar cor como único canal de informação (WCAG 1.4.1).",
+      "reference": { "title": "Critério 1.4.1: não usar só a cor para informar", "by": "W3C", "url": "https://www.w3.org/Translations/WCAG22-pt-BR/#x1-4-1-use-of-color" },
       "visual": {
         "type": "image",
         "title": "Referência Visual — Semáforo (Aula 01)",
@@ -130,6 +135,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Quando o usuário executa a ação mas não consegue avaliar se funcionou, se está carregando ou se falhou, abriu-se o Golfo da Avaliação.",
+      "reference": { "title": "Golfos de execução e de avaliação e os passos da ação", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=19" },
       "explanationVisual": {
         "type": "svg",
         "preset": "norman-gulfs-diagram",
@@ -153,6 +159,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Em ações destrutivas irreversíveis aplicamos 'atrito intencional': afastar espacialmente (D alto), reduzir destaque visual e exigir confirmação/reversão.",
+      "reference": { "title": "Afastar a ação perigosa das outras", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/proximity-consequential-options/#toc-differentiate-controls-with-redundant-visual-signals-2" },
       "visual": {
         "type": "svg",
         "preset": "fitts-mobile-compare",
@@ -176,6 +183,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Listas ordenadas cujo alvo já é conhecido pelo usuário (UF, mês de nascimento) são escaneadas/filtradas rapidamente; fragmentá-las em múltiplas etapas adiciona custo motor desnecessário.",
+      "reference": { "title": "Lei de Hick-Hyman e as listas em ordem alfabética", "by": "Interaction Design Foundation", "url": "https://ixdf.org/literature/article/the-hick-hyman-law-an-argument-against-complexity-in-user-interface-design", "partial": true },
       "week": 3
     },
     {
@@ -193,6 +201,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Dual Coding aproveita os canais verbal e visual-espacial em paralelo, poupando os ~4 chunks da memória de trabalho e reduzindo a Carga Cognitiva Extrínseca.",
+      "reference": { "title": "Dois canais e capacidade limitada para processar informação", "by": "UC San Diego", "url": "https://multimedia.ucsd.edu/best-practices/multimedia-learning.html", "partial": true },
       "week": 3
     },
     {
@@ -210,6 +219,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Boas interfaces equilibram Learnability para novatos (menus visíveis por reconhecimento) e Eficiência para especialistas (accelerators e Command Palettes).",
+      "reference": { "title": "O custo de tirar a mão do teclado para usar o mouse", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=53" },
       "week": 1
     },
     {
@@ -240,6 +250,7 @@
         2
       ],
       "explanation": "O mockup reúne **3 violações clássicas**:\n- **Gestalt (Proximidade):** 'Montante Fiduciário' está colado no input superior, gerando associação errada.\n- **Acessibilidade (Cor isolada + Contraste 2.1:1):** erro/sucesso só por borda colorida e texto cinza ilegível.\n- **Significantes & Atrito:** 'efetivar pacs.008' parece texto morto, enquanto 'ENCERRAR MINHA CONTA' é um botão verde gigante chamativo.",
+      "reference": { "title": "Rótulo perto do campo certo no formulário", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/form-design-white-space/#toc-tip-1-place-the-label-closer-to-the-associated-text-field-than-to-other-text-fields-1", "partial": true },
       "week": 2
     },
     {
@@ -271,6 +282,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Ambas as asserções são verdadeiras e a II justifica diretamente a I: o princípio da **Proximidade da Gestalt** transforma uma lista dispersa de campos em poucos *chunks* organizados, poupando a memória de trabalho.",
+      "reference": { "title": "Proximidade: agrupar o que tem relação", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/gestalt-proximity/#toc-place-related-elements-near-each-other-1", "partial": true },
       "week": 2
     },
     {
@@ -322,6 +334,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Como a relação entre **MT** e **ID** é linear ($MT = a + b \\cdot \\log_2(1 + D/W)$), reduzir a distância $D$ e aumentar a largura $W$ derruba o índice de dificuldade de 5 bits para ~2–3 bits, economizando centenas de milissegundos por ação.",
+      "reference": { "title": "Lei de Fitts: distância e tamanho do alvo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/fitts-law/#toc-fittss-law-2" },
       "week": 3
     },
     {
@@ -340,6 +353,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O app é o mesmo e a pessoa também. O que mudou foi o **contexto de uso**: sol, movimento e uma mão ocupada. A aula compara uma sala de cirurgia com um escritório: o mesmo sistema pede telas diferentes.",
+      "reference": { "title": "Contexto de uso: momento e ambiente da interação", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=14" },
       "week": 1
     },
     {
@@ -357,6 +371,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Primeiro se trocavam cabos e se furavam cartões. Depois vieram os comandos escritos, os menus de texto, as janelas com mouse e, hoje, toque, gestos e voz. A cada passo, mais gente conseguiu usar.",
+      "reference": { "title": "As gerações das interfaces, dos cabos às janelas", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/noncommand/#toc-1-introduction-2" },
       "week": 1
     },
     {
@@ -375,6 +390,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A aula diz que os comandos eram curtos, técnicos e **fáceis de errar**, e que o erro podia danificar o sistema todo. No Linux isso continua: `rm -r` não passa pela lixeira. Por isso vale conferir com `pwd` e `ls` antes.",
+      "reference": { "title": "Linguagem de comandos: vantagens e erros", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=48", "partial": true },
       "week": 1
     },
     {
@@ -397,6 +413,7 @@
         3
       ],
       "explanation": "A aula fala de computadores em todo lugar, da frustração de quem não consegue usar e do direito garantido em lei. O treino não entra: para a professora, **a culpa não é de quem usa**.",
+      "reference": { "title": "Computadores em todo lugar e acesso de todos", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=26", "partial": true },
       "week": 1
     },
     {
@@ -421,6 +438,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A primeira é falsa: dor no pulso é **contato físico**, assunto da ergonomia. A segunda é verdadeira: entender o que a tela quer dizer é o contato conceitual.",
+      "reference": { "title": "Contato físico, perceptivo e conceitual", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=11", "partial": true },
       "week": 1
     },
     {
@@ -439,6 +457,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As palavras são corretas, mas quem lê não entende o que fazer. A tela falha no **contato conceitual**, que é a parte de interpretar. \"Pague a conta até sexta\" diz o mesmo para todo mundo.",
+      "reference": { "title": "Heurísticas de Nielsen 1 a 6", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=48", "partial": true },
       "week": 1
     },
     {
@@ -456,6 +475,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O corte do robô precisa ser exato. Quem está aprendendo precisa de uma tela fácil. E o portal muda o dia todo, então precisa ser simples de alterar. **O que conta como qualidade depende do uso.**",
+      "reference": { "title": "A qualidade que importa muda com o tipo de sistema", "by": "University of Washington", "url": "https://faculty.washington.edu/ajko/books/cooperative-software-development/quality", "partial": true },
       "week": 2
     },
     {
@@ -473,6 +493,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A aula é direta: quem desenvolve **não é o usuário** do próprio sistema. É uma parte muito pequena das pessoas, e já sabe onde tudo fica. Só dá para saber olhando quem usa.",
+      "reference": { "title": "Você não é o usuário: o efeito do falso consenso", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/false-consensus/#toc-introduction-1" },
       "week": 2
     },
     {
@@ -490,6 +511,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Faltava informação na foto, e a dica completou. Ver não é só receber luz: o cérebro usa o que tem guardado. Por isso um ícone \"óbvio\" para você pode ser um borrão para quem nunca o viu.",
+      "reference": { "title": "O que já sabemos muda o que vemos", "by": "NMOER / Pressbooks", "url": "https://nmoer.pressbooks.pub/cognitivepsychology/chapter/visual-perception/" },
       "week": 2
     },
     {
@@ -507,6 +529,7 @@
       ],
       "answerIndex": 2,
       "explanation": "É o que acontece com o relógio no pulso e com o perfume: depois de um tempo, você não sente mais. **Sem mudança, a percepção some.** Aviso importante precisa aparecer na hora em que importa, não o tempo todo.",
+      "reference": { "title": "Adaptação sensorial: deixar de notar o que não muda", "by": "OpenStax", "url": "https://openstax.org/books/psychology-2e/pages/5-1-sensation-versus-perception#fs-idp192756560" },
       "week": 2
     },
     {
@@ -524,6 +547,7 @@
       ],
       "answerIndex": 1,
       "explanation": "É o mesmo efeito do formulário da aula: o que está **perto e alinhado** é visto como grupo. Funciona até no terminal, só com espaços.",
+      "reference": { "title": "Proximidade: o que está perto vira um grupo", "by": "NMOER / Pressbooks", "url": "https://nmoer.pressbooks.pub/cognitivepsychology/chapter/visual-perception/" },
       "week": 2
     },
     {
@@ -541,6 +565,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Junta duas semanas. O **contexto de uso** (semana 1) é o banho: olho fechado e água no rosto. O **sinal** (semana 2) só serve se der para perceber ali. Letra maior continua pedindo leitura.",
+      "reference": { "title": "Diferenciar controles pela forma, sentida na mão", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/proximity-consequential-options/#toc-shape-coding-and-communicating-to-the-distracted-1", "partial": true },
       "week": 2
     },
     {
@@ -558,6 +583,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A **memória de trabalho** é rápida, pequena e provisória. Por isso a tela não deve pedir que a pessoa carregue um número de uma página para outra.",
+      "reference": { "title": "Memória de curto prazo: duração, capacidade e repetição", "by": "OpenStax", "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions#fs-idm83552112" },
       "week": 3
     },
     {
@@ -575,6 +601,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A **meta** é a mesma: tirar a frase. Cada um usa um **método**, que é uma sequência de passos já aprendida. Mover o mouse e apertar uma tecla são os **operadores**.",
+      "reference": { "title": "Modelo GOMS: objetivos, operadores e métodos", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=40" },
       "week": 3
     },
     {
@@ -599,6 +626,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A primeira é verdadeira: a aula cita a emoção e a prática. A segunda é falsa e troca as características: a memória de trabalho é **rápida e bem limitada**. A de longo prazo é que é mais lenta.",
+      "reference": { "title": "Memória de curto prazo: duração, capacidade e repetição", "by": "OpenStax", "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions#fs-idm83552112", "partial": true },
       "week": 3
     },
     {
@@ -616,6 +644,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Agir fecha o lado da **execução**. A avaliação tem três passos: **perceber** o que mudou, **interpretar** e **avaliar** se era o que você queria. Se a tela não muda, a pessoa para no primeiro.",
+      "reference": { "title": "Os sete estágios da ação de Norman", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=41" },
       "week": 3
     },
     {
@@ -633,6 +662,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A pessoa soube agir. O que falta é o retorno: **golfo da avaliação**. `cp -v` escreve o que copiou, e `ls` mostra o arquivo novo. No Linux, o silêncio costuma querer dizer que deu certo, mas isso precisa ser aprendido.",
+      "reference": { "title": "Do lote às janelas: a história das interfaces", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ai-paradigm/", "partial": true },
       "week": 3
     }
   ],

@@ -23,8 +23,8 @@ export interface Question {
   explanation: string
   visual?: Visual
   explanationVisual?: Visual
-  /** Página que confirma a resposta: documentação ou artigo, aberta e lida antes de entrar aqui. */
-  reference?: { title: string; by: string; url: string }
+  /** Página que confirma a resposta: documentação ou artigo, aberta e lida antes de entrar aqui. Com `partial`, confirma só a regra, e não o caso da questão. */
+  reference?: { title: string; by: string; url: string; partial?: true }
   week?: number
 }
 

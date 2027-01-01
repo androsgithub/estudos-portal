@@ -19,6 +19,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Como o designer não está sentado ao lado do usuário, toda formação do Modelo Mental depende exclusivamente do que a Imagem do Sistema comunica no instante da ação.",
+      "reference": { "title": "O produto é a única conversa entre projetista e usuário", "by": "Don Norman", "url": "https://jnd.org/design-as-communication/" },
       "explanationVisual": {
         "type": "image",
         "title": "Tríade de Modelos de Don Norman (Aula 13)",
@@ -43,6 +44,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Quanto mais descemos de Princípios abstratos para Padrões formais/Design Tokens, menor a generalidade aberta à interpretação e maior a autoridade normativa.",
+      "reference": { "title": "Princípios, diretrizes e padrões de design", "by": "Universidade de Auckland", "url": "https://www.cs.auckland.ac.nz/courses/compsci345s1c/lectures/2006/lecture%205%20Design%20Rules.pdf#page=1" },
       "week": 2
     },
     {
@@ -60,6 +62,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Mensagens de erro devem falar a língua da tarefa humana ('O valor mínimo é R$ 10,00. Digite um valor a partir de R$ 10,00') em vez de despejar exceções internas da API.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html", "partial": true },
       "week": 2
     },
     {
@@ -77,6 +80,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No uso com uma mão (polegar), a parte inferior central/próxima é a Zona Verde para ações primárias; ações negativas/destrutivas devem ficar afastadas (zona difícil + confirmação).",
+      "reference": { "title": "Onde o polegar alcança com conforto", "by": "A List Apart", "url": "https://alistapart.com/article/how-we-hold-our-gadgets/#section3" },
       "explanationVisual": {
         "type": "image",
         "title": "Mapa da Zona do Polegar — Thumb Zone (Aula 15)",
@@ -101,6 +105,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O contexto móvel envolve movimento (caminhando/transporte) e iluminação adversa (luz solar direta reduzindo a razão de contraste efetiva da tela).",
+      "reference": { "title": "Áreas de toque acessíveis", "by": "web.dev", "url": "https://web.dev/articles/accessible-tap-targets?hl=pt-br", "partial": true },
       "week": 3
     },
     {
@@ -118,6 +123,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Quebrar a expectativa do botão Voltar viola o modelo mental consolidado da Web e o Locus de Controle Interno de Shneiderman.",
+      "reference": { "title": "O método pushState da History API", "by": "MDN", "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/History_API#o_método_pushstate", "partial": true },
       "week": 4
     },
     {
@@ -135,6 +141,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Atualizar a tela otimistamente fecha o Golfo da Avaliação em <100ms, mas se o servidor recusar a operação é obrigatório reverter o estado visual e informar o usuário.",
+      "reference": { "title": "Atualização otimista com volta em caso de falha", "by": "React", "url": "https://pt-br.react.dev/reference/react/useOptimistic#optimistic-delete-with-error-recovery", "partial": true },
       "week": 4
     },
     {
@@ -152,6 +159,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Interfaces indutivas deixam óbvio 'qual é o objetivo desta tela' e 'qual o próximo passo', sendo ideais em processos lineares dependentes.",
+      "reference": { "title": "Quando e como usar um passo a passo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/wizards/#toc-recommendations-for-designing-usable-wizards-6" },
       "week": 5
     },
     {
@@ -169,6 +177,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Conecta diretamente Fatores Humanos/Mobile (Lei de Fitts em toque em movimento) com Acessibilidade em RIAs dinâmicas (regiões vivas WAI-ARIA).",
+      "reference": { "title": "Regiões vivas para leitores de tela", "by": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions#live_regions", "partial": true },
       "week": 4
     },
     {
@@ -186,6 +195,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A HTA decompõe objetivos humanos em subtarefas e planos; combinada a testes rápidos em baixa fidelidade, evita codificar fluxos desalinhados da tarefa real.",
+      "reference": { "title": "Análise de tarefas", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/task-analysis/", "partial": true },
       "week": 5
     },
     {
@@ -216,6 +226,7 @@
         2
       ],
       "explanation": "O **Layout B** aplica 3 fundamentos em conjunto: **Thumb Zone** (ação frequente na base), **Alvo Tátil >= 44–48px** (Lei de Fitts para a polpa do dedo) e **Prevenção de Erros** (retirando 'APAGAR TUDO' do caminho do polegar).",
+      "reference": { "title": "Onde o polegar alcança com conforto", "by": "A List Apart", "url": "https://alistapart.com/article/how-we-hold-our-gadgets/#section3", "partial": true },
       "week": 3
     },
     {
@@ -241,6 +252,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Em RIAs acessíveis, atualizações parciais no DOM exigem **WAI-ARIA (`aria-live`)** para serem anunciadas a usuários cegos; e toda **Optimistic UI** exige **rollback visual + mensagem de erro acionável** caso o servidor rejeite a mutação (evitando falso estado positivo no Golfo da Avaliação).",
+      "reference": { "title": "Atualização otimista com volta em caso de falha", "by": "React", "url": "https://pt-br.react.dev/reference/react/useOptimistic#optimistic-delete-with-error-recovery", "partial": true },
       "week": 4
     },
     {
@@ -265,6 +277,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A **Asserção I é FALSA** (usuários raramente leem manuais longos e o designer não está presente para explicar a tela); a **Asserção II é VERDADEIRA** (toda comunicação real ocorre via Imagem do Sistema).",
+      "reference": { "title": "O produto é a única conversa entre projetista e usuário", "by": "Don Norman", "url": "https://jnd.org/design-as-communication/" },
       "week": 1
     },
     {
@@ -282,6 +295,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O **funcional** diz como **eu uso**. As outras frases contam como o carro funciona **por dentro**: são do modelo estrutural.",
+      "reference": { "title": "Modelo estrutural e modelo funcional", "by": "UC Berkeley", "url": "https://people.eecs.berkeley.edu/~jfc/cs160/fall01/lectures/lec8/outlinee.htm" },
       "week": 1
     },
     {
@@ -300,6 +314,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **modelo mental** dela era de duas cópias. O do sistema é de uma foto só, vista de dois lugares. A tela precisava dizer: \"Apagar de todos os seus aparelhos?\".",
+      "reference": { "title": "O que fazer quando o modelo mental está errado", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/mental-models/#toc-acting-on-mental-models-4" },
       "week": 1
     },
     {
@@ -322,6 +337,7 @@
         3
       ],
       "explanation": "A metáfora pode ser **parcial**: a lixeira do computador não precisa ter cheiro. O que ela não pode é criar **falsa expectativa**.",
+      "reference": { "title": "Como escolher e avaliar uma metáfora", "by": "Thomas Erickson", "url": "https://tomeri.org/Metaphor_Chap_Final.html" },
       "week": 1
     },
     {
@@ -346,6 +362,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a segunda explica a primeira. O modelo nasce do que a pessoa **viveu e aprendeu**. Por isso quem projetou não pode julgar a tela só pela própria cabeça.",
+      "reference": { "title": "O que são modelos mentais", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/mental-models/#toc-what-are-mental-models-1" },
       "week": 1
     },
     {
@@ -363,6 +380,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Primeiro a pessoa **digitava**. Depois passou a **escolher** numa lista. Nos anos 80, a tela virou uma **mesa**, com pastas, papéis e lixeira.",
+      "reference": { "title": "As gerações de interface ao longo do tempo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/noncommand/#toc-1-introduction-2" },
       "week": 1
     },
     {
@@ -380,6 +398,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A **metáfora** da lixeira ensinou que apagar tem volta. O terminal não usa essa metáfora, e nada na tela conta isso. É a **imagem do sistema** calada na hora errada.",
+      "reference": { "title": "Apagar arquivos e pastas no terminal", "by": "Ubuntu", "url": "https://ubuntu.com/tutorials/command-line-for-beginners#p-40174-deleting-files-and-folders" },
       "week": 1
     },
     {
@@ -397,6 +416,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A metáfora ajuda a entender que a caixa vai **fechada e igual** para qualquer lugar. Mas ninguém espera que a carga suma com a caixa. No Docker, o que precisa durar fica num **volume**.",
+      "reference": { "title": "O que acontece com os dados dentro do contêiner", "by": "Docker", "url": "https://docs.docker.com/engine/storage/#container-layer-basics" },
       "week": 1
     },
     {
@@ -414,6 +434,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A pessoa aprendeu o lugar do botão nas quatro primeiras telas. **Consistência** é a primeira regra de Shneiderman, e a aula diz que é uma das mais quebradas.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" },
       "week": 2
     },
     {
@@ -431,6 +452,7 @@
       ],
       "answerIndex": 0,
       "explanation": "**Mapeamento** é o comando combinar com o efeito. A tesoura mostra como se usa (affordance). O aviso é **feedback**. O Colar apagado é uma **restrição**.",
+      "reference": { "title": "O que é um mapeamento natural", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/natural-mappings/#toc-natural-mappings-1" },
       "week": 2
     },
     {
@@ -448,6 +470,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Só o que é **necessário e permitido** deve aparecer. A maçaneta convida a girar, e a porta não gira. Tirar a peça resolve melhor do que explicar.",
+      "reference": { "title": "O princípio da visibilidade", "by": "Southern Illinois University", "url": "https://mlserver1.cs.siue.edu/hci_25sp/hci_lectures/CS321_Lecture-5-DesignOfEverydayThings.pdf#page=60" },
       "week": 2
     },
     {
@@ -472,6 +495,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A primeira é verdadeira. A segunda é falsa: prevenir e desfazer são **duas regras**. A aula diz que o mais importante é evitar o erro, e o desfazer fica para quando ele escapa.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" },
       "week": 2
     },
     {
@@ -494,6 +518,7 @@
         3
       ],
       "explanation": "A boa mensagem diz **o que aconteceu** ou **o que fazer agora**, na língua da pessoa. \"Código 0\" quer dizer que deu certo, mas só quem programou sabe.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 2
     },
     {
@@ -511,6 +536,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Atalhos servem a quem **já tem confiança** e quer chegar ao mesmo resultado com menos passos. Quem começa nem sabe que eles existem, porque nada na tela conta.",
+      "reference": { "title": "Atalhos para quem já tem experiência", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/flexibility-efficiency-heuristic/#toc-novice-and-expert-users-have-different-needs-1" },
       "week": 2
     },
     {
@@ -528,6 +554,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Quem ouve guarda **poucos blocos** de cada vez. Dizer quantos são e deixar à vista alivia a memória. Vale para a tela e para a fala, que também ganha um caminho claro.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" },
       "week": 2
     },
     {
@@ -545,6 +572,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Digitar no celular é **lento e dá erro**. A melhor saída é digitar menos: tirar campo e **completar** o que o sistema já consegue descobrir.",
+      "reference": { "title": "Como pedir menos digitação no celular", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/mobile-input-checklist/" },
       "week": 3
     },
     {
@@ -562,6 +590,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A pessoa precisa responder \"**onde estou?**\" sem pensar. As outras opções são boas práticas: menu perto do polegar, ícone conhecido e sempre no mesmo lugar.",
+      "reference": { "title": "O menu deve mostrar onde a pessoa está", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/menu-design/#toc-communicate-the-current-location-2" },
       "week": 3
     },
     {
@@ -584,6 +613,7 @@
         3
       ],
       "explanation": "Tamanho, espaço e contraste somam. **Encher a tela** faz o contrário: a aula chama isso de tentação e pede para resistir.",
+      "reference": { "title": "Tamanho de letra e contraste mínimos", "by": "Apple", "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility", "partial": true },
       "week": 3
     },
     {
@@ -608,6 +638,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a segunda não explica a primeira: é a **consequência** dela. O desenho falha porque no celular a tela é menor, o dedo cobre parte dela e a luz muda.",
+      "reference": { "title": "Por que testar o design no celular", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/mobile-usability-testing/#toc-conclusion-6", "partial": true },
       "week": 3
     },
     {
@@ -625,6 +656,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O exemplo da aula é o Apple Music: a lista feita num aparelho aparece nos outros. O serviço é **um só**, e cada tela mostra o que cabe nela.",
+      "reference": { "title": "A mesma experiência em todos os aparelhos", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/seamless-cross-channel/#toc-the-necessity-of-seamlessness-2" },
       "week": 3
     },
     {
@@ -642,6 +674,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cada opção a mais aumenta o **tempo para escolher**. O aplicativo já descobre onde você está, então só sobra uma decisão.",
+      "reference": { "title": "A lei de Hick", "by": "Laws of UX", "url": "https://lawsofux.com/hicks-law/" },
       "week": 3
     },
     {
@@ -659,6 +692,7 @@
       ],
       "answerIndex": 3,
       "explanation": "As informações novas são **trazidas para a mesma página**. Fica mais fluido, mas o navegador já não sabe sozinho o que é \"voltar\".",
+      "reference": { "title": "O que é uma aplicação de página única", "by": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Glossary/SPA#content" },
       "week": 4
     },
     {
@@ -676,6 +710,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na web antiga, a troca de página já servia de resposta. Sem ela, o sistema precisa **avisar**. Se nada aparece, parece que o clique **não funcionou**.",
+      "reference": { "title": "Mostrar que o sistema recebeu o clique", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/progress-indicators/#toc-the-power-of-feedback-make-users-feel-youre-listening-1" },
       "week": 4
     },
     {
@@ -693,6 +728,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Botão parece clicável e link é sublinhado, mas **nada tem cara de arrastável**. Sem um sinal combinado, é preciso dizer na própria tela.",
+      "reference": { "title": "Sinais que mostram o que dá para arrastar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/drag-drop/#toc-clear-signifiers-and-feedback-for-draganddrop-1" },
       "week": 4
     },
     {
@@ -710,6 +746,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A pessoa espera que a roda **role a página**. O gesto novo briga com o antigo. Uma saída comum é só aproximar com a tecla Ctrl apertada.",
+      "reference": { "title": "O mapa e a rolagem da página", "by": "Google", "url": "https://developers.google.com/maps/documentation/javascript/interaction?hl=pt-br#controlling_gesture_handling" },
       "week": 4
     },
     {
@@ -734,6 +771,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a segunda explica a primeira. Se o endereço não muda quando você filtra, o link enviado abre a página **do começo**.",
+      "reference": { "title": "Cada estado da aplicação com seu endereço", "by": "W3C", "url": "https://www.w3.org/2001/tag/doc/IdentifyingApplicationState#UseURIsforStates" },
       "week": 4
     },
     {
@@ -751,6 +789,7 @@
       ],
       "answerIndex": 0,
       "explanation": "No e-mail, a **caixa de entrada** é o centro. Compra e cadastro são **passo a passo**. O portal tem a **hierarquia** dos sites antigos.",
+      "reference": { "title": "Navegação em centro com eixos", "by": "Oracle", "url": "https://www.oracle.com/webfolder/ux/middleware/alta/patterns/Navigation.html#linearpaths" },
       "week": 5
     },
     {
@@ -768,6 +807,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O teste é **até quando dura**. Só na tarefa: fluxo. Enquanto está conectada: sessão. Depois de fechar tudo: **entre sessões**.",
+      "reference": { "title": "Dados que continuam depois de fechar o navegador", "by": "MDN", "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage", "partial": true },
       "week": 5
     },
     {
@@ -785,6 +825,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A opção que **não faz sentido agora** fica apagada, e o erro nem chega a acontecer. É melhor do que aceitar o clique e depois reclamar.",
+      "reference": { "title": "As oito regras de ouro do design de interfaces", "by": "Ben Shneiderman", "url": "https://www.cs.umd.edu/~ben/goldenrules.html" },
       "week": 5
     },
     {
@@ -803,6 +844,7 @@
       ],
       "answerIndex": 3,
       "explanation": "As caixas dizem **o que** existe para fazer. O **plano** diz a ordem e as condições. A tarefa 3 só entra quando a conta venceu.",
+      "reference": { "title": "O plano da análise hierárquica de tarefas", "by": "Universidade de Edimburgo", "url": "https://homepages.inf.ed.ac.uk/da/teach/HCI/tasks.pdf#page=10" },
       "week": 5
     },
     {
@@ -825,6 +867,7 @@
         3
       ],
       "explanation": "São três práticas: **uma tarefa por tela**, **nome claro** para ela e **próximo passo óbvio**. Juntar tudo numa tela só deixa a pessoa procurar por onde começar.",
+      "reference": { "title": "As ideias da interface indutiva", "by": "Microsoft", "url": "https://learn.microsoft.com/en-us/previous-versions/ms997506(v=msdn.10)#a-solution-inductive-user-interface" },
       "week": 5
     },
     {
@@ -842,6 +885,7 @@
       ],
       "answerIndex": 0,
       "explanation": "\"Para cada\" é **repetição** e \"se\" é **condição**. O plano da análise de tarefas guarda isso para as pessoas, como o script guarda para o computador.",
+      "reference": { "title": "Tipos de plano: ordem, condição e repetição", "by": "Universidade de Edimburgo", "url": "https://homepages.inf.ed.ac.uk/da/teach/HCI/tasks.pdf#page=14" },
       "week": 5
     },
     {
@@ -859,6 +903,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Na demonstração, Android e iPhone são **levados a outra página**. No design responsivo, a página é uma só, e as colunas descem quando falta largura.",
+      "reference": { "title": "Site responsivo e site por aparelho", "by": "Google", "url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing?hl=pt-br#mobile-site" },
       "week": 5
     }
   ],

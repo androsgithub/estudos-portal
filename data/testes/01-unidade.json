@@ -21,6 +21,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um `decimal` nunca é nulo. O teste passa com frete 0, 20 ou 9000. Escreva o valor que você espera: `Assert.Equal(0m, frete)`.",
+      "reference": { "title": "Assert.NotNull em um tipo de valor não confere nada", "by": "xUnit.net", "url": "https://xunit.net/xunit.analyzers/rules/xUnit2002#reason-for-rule" },
       "week": 1
     },
     {
@@ -43,6 +44,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O vermelho veio do **preparo**: algum objeto não foi criado. O teste nem chegou à regra. Um bom vermelho fala dela, como \"esperava 0, veio 20\".",
+      "reference": { "title": "O vermelho precisa falhar do jeito esperado", "by": "James Shore", "url": "https://www.jamesshore.com/v2/books/aoad2/test-driven_development" },
       "week": 1
     },
     {
@@ -64,6 +66,7 @@
         2
       ],
       "explanation": "Sem nenhum item, não há o que conferir, e as duas primeiras passam **caladas**. Confira antes quantos vieram. O `Single` exige exatamente um, e o `NotEmpty`, pelo menos um.",
+      "reference": { "title": "O foreach não executa nada em uma coleção vazia", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/statements/iteration-statements#the-foreach-statement", "partial": true },
       "week": 1
     },
     {
@@ -88,6 +91,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, e uma não explica a outra. Vários `Assert` cabem quando descrevem **o mesmo comportamento**. Como o xUnit para no primeiro, use o `Assert.Multiple` para ver todas as falhas.",
+      "reference": { "title": "Assert.Multiple junta todas as falhas", "by": "xUnit.net", "url": "https://api.xunit.net/v3/3.0.0/v3.3.0.0-Xunit.Assert.Multiple.html", "partial": true },
       "week": 1
     },
     {
@@ -105,6 +109,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O teste de unidade não roda o SQL, e um dublê responde o que você mandar. O de ponta a ponta até pode achar, mas demora mais e não diz **onde** está. Use o menor nível que enxerga o defeito.",
+      "reference": { "title": "Testes de integração com um banco de verdade", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/practical-test-pyramid.html#IntegrationTests" },
       "week": 1
     },
     {
@@ -127,6 +132,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O primeiro lugar é o do **esperado**. Quem escreveu pôs ali o resultado do código, e a mensagem saiu invertida. Quem for consertar vai procurar o defeito ao contrário.",
+      "reference": { "title": "O valor esperado vem primeiro no Assert.Equal", "by": "xUnit.net", "url": "https://xunit.net/xunit.analyzers/rules/xUnit2000#reason-for-rule" },
       "week": 1
     },
     {
@@ -149,6 +155,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O código usa `>` no lugar de `>=`. Só o valor **em cima da fronteira** separa um do outro. Os vizinhos servem para mostrar que ela está em 500, e não em 499 ou 501.",
+      "reference": { "title": "Análise de valor de limite", "by": "ISTQB", "url": "https://bstqb.qa/files/syllabus_ctfl_4.0br.pdf#page=36" },
       "week": 2
     },
     {
@@ -170,6 +177,7 @@
         2
       ],
       "explanation": "As fronteiras são 1 e 5, e os casos bons ficam **nelas e logo ao lado**. O 0,40 e o 3,00 estão no meio das suas classes. Servem para mostrar o valor de cada uma, mas não acham um `<` trocado por `<=`.",
+      "reference": { "title": "Análise de valor de limite", "by": "ISTQB", "url": "https://bstqb.qa/files/syllabus_ctfl_4.0br.pdf#page=36" },
       "week": 2
     },
     {
@@ -192,6 +200,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A conferência acontece **dentro da tarefa**. Sem `await`, o teste termina antes. O analisador do xUnit barra a chamada solta, mas não a guardada em uma variável. Faça o teste `async Task` e ponha o `await`.",
+      "reference": { "title": "Conferência assíncrona sem await dá falso positivo", "by": "xUnit.net", "url": "https://xunit.net/xunit.analyzers/rules/xUnit2021#reason-for-rule" },
       "week": 2
     },
     {
@@ -209,6 +218,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `Throws` compara o tipo **exato**. Quem aceita as filhas é o `ThrowsAny`. O exato costuma ser melhor: um erro parecido, vindo de outro lugar, não engana o teste.",
+      "reference": { "title": "Assert.Throws exige o tipo exato da exceção", "by": "xUnit.net", "url": "https://api.xunit.net/v3/3.0.0/v3.3.0.0-Xunit.Assert.Throws.html" },
       "week": 2
     },
     {
@@ -226,6 +236,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Três vezes 33,33 dá **99,99**. O banco guardou direito, a quantidade está certa e nenhuma parcela é estranha. Só olhando o conjunto o centavo aparece. Uma saída é a última parcela levar a diferença.",
+      "reference": { "title": "Dividir um valor em partes sem perder centavos", "by": "MoneyPHP", "url": "https://www.moneyphp.org/en/stable/features/allocation.html#allocation", "partial": true },
       "week": 2
     },
     {
@@ -250,6 +261,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira, e a II é falsa. No meio exato, o padrão do .NET vai para o vizinho **par**: 0,125 vira 0,12, e 0,135 vira 0,14. Para o arredondamento da escola, use `MidpointRounding.AwayFromZero`.",
+      "reference": { "title": "Math.Round leva o meio exato ao número par", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.math.round?view=net-11.0#midpoint-values-and-rounding-conventions" },
       "week": 2
     },
     {
@@ -267,6 +279,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada pergunta dobra as combinações: 2 × 2 × 2 = **8**. Depois você junta as linhas em que uma resposta não muda nada. Com dez perguntas seriam 1024, sinal de que a regra precisa ser quebrada.",
+      "reference": { "title": "Teste de tabela de decisão", "by": "ISTQB", "url": "https://bstqb.qa/files/syllabus_ctfl_4.0br.pdf#page=37" },
       "week": 2
     },
     {
@@ -289,6 +302,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `It.IsAny` aceita **qualquer valor**. O teste só pergunta se alguém mandou algo a alguém. Escreva o que importa: `EnviarAsync(\"ana@exemplo.com\", It.IsAny<string>())`.",
+      "reference": { "title": "Como o Moq compara os argumentos", "by": "Moq", "url": "https://github.com/devlooped/moq/wiki/Quickstart#user-content-matching-arguments" },
       "week": 3
     },
     {
@@ -311,6 +325,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `Setup` só vale para o valor **exato**. Fora dele, o Moq devolve o valor vazio do tipo, e aqui o frete sai grátis. Com `MockBehavior.Strict`, ele lança um erro no lugar.",
+      "reference": { "title": "O mock solto devolve o valor padrão", "by": "Moq", "url": "https://github.com/devlooped/moq/wiki/Quickstart#user-content-customizing-mock-behavior" },
       "week": 3
     },
     {
@@ -332,6 +347,7 @@
         3
       ],
       "explanation": "O aviso e a cobrança **saem** do seu código, e a chamada é o próprio resultado. A soma e o preço voltam para ele: se o total está certo, a pergunta foi feita. Conferir essa chamada só prende o teste ao jeito do código.",
+      "reference": { "title": "Conferir a chamada só quando ela muda o estado", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch13.html#prefer_to_perform_interaction_testing_o" },
       "week": 3
     },
     {
@@ -354,6 +370,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Quem mudou o pedido mudou **o próprio objeto** que está no dicionário. No banco, nada teria mudado. Faça o fake devolver uma cópia, `pedido with { }`, e o teste fica vermelho.",
+      "reference": { "title": "A fidelidade de um fake", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch13.html#the_fidelity_of_fakes", "partial": true },
       "week": 3
     },
     {
@@ -371,6 +388,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O dado do teste nunca passaria pela porta do banco. O código pode falhar com `13000000`, que é o que existe, e o teste continuar verde. Monte o dado **pelo caminho que o programa usa** para gravar.",
+      "reference": { "title": "De onde vêm os dados de um teste", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch14.html#test_data", "partial": true },
       "week": 3
     },
     {
@@ -395,6 +413,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Se você junta dois métodos e o total continua certo, o teste do total segue verde. O das chamadas quebra **sem achar defeito**.",
+      "reference": { "title": "Testar o estado, e não as interações", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch12.html#test_statecomma_not_interactions" },
       "week": 3
     },
     {
@@ -417,6 +436,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O xUnit cria um objeto novo da classe a cada teste, e um campo comum nasceria vazio. O `static` é **um só para o programa inteiro**. Testes da mesma classe não rodam ao mesmo tempo, então não é corrida: é sobra.",
+      "reference": { "title": "O que é um membro static em C#", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/keywords/static" },
       "week": 4
     },
     {
@@ -434,6 +454,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Por padrão, **cada classe é uma coleção**. Dentro dela, um teste por vez. Entre elas, ao mesmo tempo. Com `[Collection(\"banco\")]` em duas classes, uma passa a esperar a outra.",
+      "reference": { "title": "Testes em paralelo no xUnit", "by": "xUnit.net", "url": "https://xunit.net/docs/running-tests-in-parallel#parallel-mode-collections" },
       "week": 4
     },
     {
@@ -456,6 +477,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Em UTC são **2h30 do dia 1º**. O cupom morre às 21h, e um teste ao meio-dia nunca mostra. Converta para o fuso da loja antes de tirar a data, e teste perto da virada.",
+      "reference": { "title": "A data pode mudar de dia com o fuso horário", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/datetime/how-to-use-dateonly-timeonly#the-dateonly-structure", "partial": true },
       "week": 4
     },
     {
@@ -477,6 +499,7 @@
         2
       ],
       "explanation": "A classe de teste nasce **de novo a cada teste**, e o construtor dela serve de preparo. A fixture é o contrário: nasce uma vez e é dividida. Divida só o que ninguém altera.",
+      "reference": { "title": "Como dividir o preparo entre testes no xUnit", "by": "xUnit.net", "url": "https://xunit.net/docs/shared-context#sharing-context-between-tests" },
       "week": 4
     },
     {
@@ -494,6 +517,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A cultura da máquina é uma **entrada escondida**. Em português, o ponto separa milhar. Passe `CultureInfo.InvariantCulture`, e o resultado não depende mais de onde roda. O defeito é do código, e não do teste.",
+      "reference": { "title": "A leitura de números depende da cultura", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/base-types/parsing-numeric#parsing-and-format-providers" },
       "week": 4
     },
     {
@@ -518,6 +542,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. O `InitializeAsync` termina e a mudança se perde. Preencha no **construtor**, ou dentro do teste.",
+      "reference": { "title": "Como o async e o await funcionam por dentro", "by": "Microsoft", "url": "https://devblogs.microsoft.com/dotnet/how-async-await-really-works/" },
       "week": 4
     },
     {
@@ -535,6 +560,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Algo muda e não aparece no teste: hora, ordem, dado dividido. **Reproduzir** é o que mostra qual. Repetir na CI ou esperar mais esconde a causa, que pode ser um defeito do programa. Se não der para ver hoje, isole com dono e prazo.",
+      "reference": { "title": "O custo dos testes instáveis", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch11.html#flaky_tests_are_expensive", "partial": true },
       "week": 4
     },
     {
@@ -557,6 +583,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A **conta** decide, e uma função `Desconto(total, dia)` se testa em uma linha. Ler, gravar e enviar são **efeitos**: ficam no método de fora, quase sem `if`, com um ou dois testes de integração.",
+      "reference": { "title": "Núcleo funcional e casca com os efeitos", "by": "Google", "url": "https://testing.googleblog.com/2025/10/simplify-your-code-functional-core.html#docs-internal-guid-73f283bd-7fff-ea3c-2198-65d6dc483f7c" },
       "week": 5
     },
     {
@@ -574,6 +601,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A volta tem três passos: vermelho, verde, **arrumar**. Com os testes verdes, dá para mudar os nomes e tirar a repetição sem medo. Pular esse passo deixa um código que funciona e ninguém lê.",
+      "reference": { "title": "Os três passos do TDD", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html" },
       "week": 5
     },
     {
@@ -595,6 +623,7 @@
         3
       ],
       "explanation": "Ele anota o que o código **faz hoje**, para você poder arrumar por dentro. Não julga: se há um defeito, ele também fica guardado. Por isso vem antes de mexer, e sai quando a regra for escrita de verdade.",
+      "reference": { "title": "O que é um teste de caracterização", "by": "Michael Feathers", "url": "https://michaelfeathers.silvrback.com/characterization-testing" },
       "week": 5
     },
     {
@@ -612,6 +641,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A vontade de testar o que está escondido mostra um **segundo assunto** dentro da classe. Com classe própria, a regra tem uma porta de entrada e se testa pela frente. Privados simples são cobertos pelos métodos públicos.",
+      "reference": { "title": "Vontade de testar um método privado", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/practical-test-pyramid.html#private-methods-sidebar" },
       "week": 5
     },
     {
@@ -634,6 +664,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O montador preenche o resto com valores **válidos**, e o teste mostra só o que faz diferença. Quando o pedido ganhar um campo, você muda um lugar. Se o resultado depende de um valor padrão, escreva-o no teste.",
+      "reference": { "title": "Dados de teste só com o que importa", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch12.html#example_onetwo-twotwodot_shared_values" },
       "week": 5
     },
     {
@@ -658,6 +689,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa, e a II é verdadeira. Se você entendeu a regra errado, vai escrever o teste errado e um código que combina com ele. O teste mostra que o código faz o que **você** pensou. A regra se confere com quem a decidiu.",
+      "reference": { "title": "Verificar não basta: também é preciso validar", "by": "ISTQB", "url": "https://bstqb.qa/files/syllabus_ctfl_4.0br.pdf#page=17", "partial": true },
       "week": 5
     },
     {
@@ -675,6 +707,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O teste vermelho com os números do relato **reproduz** o defeito. Se ele nascer verde, você ainda não entendeu o que houve. Depois do conserto, ele impede a volta.",
+      "reference": { "title": "Um teste que mostra o defeito vem antes do conserto", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/SelfTestingCode.html" },
       "week": 5
     }
   ],

@@ -19,6 +19,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Avaliação Formativa diagnostica e guia o design *durante* a construção com baixo custo; Avaliação Somativa mede o desempenho consolidado.",
+      "reference": { "title": "Por que testar cedo sai mais barato", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/paper-prototyping/#toc-why-paper-prototypes-save-money-2" },
       "week": 1
     },
     {
@@ -36,6 +37,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Avaliar sozinho primeiro evita ancoragem/pensamento de grupo, e a faixa de 3–5 especialistas captura a grande maioria dos problemas com ótimo custo-benefício.",
+      "reference": { "title": "Quantos problemas cada avaliador encontra", "by": "Universidade de Cambridge", "url": "https://www.cl.cam.ac.uk/teaching/1718/IntDesign/Heuristic.pdf#page=31", "partial": true },
       "visual": {
         "type": "chart",
         "chartType": "line",
@@ -92,6 +94,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Confiabilidade mede consistência/repetibilidade do método; Validade mede se estamos de fato avaliando o uso real pelo público-alvo correto.",
+      "reference": { "title": "Validade interna e externa de um estudo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/internal-vs-external-validity/" },
       "week": 3
     },
     {
@@ -109,6 +112,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Verbalizar pensamentos altera a velocidade motora/cognitiva natural. Para métricas puras de tempo, mede-se em silêncio e comenta-se assistindo ao vídeo depois.",
+      "reference": { "title": "Falar durante o uso ou depois: prós e contras", "by": "Quality of Life Research", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6994506/#Tab1" },
       "week": 3
     },
     {
@@ -126,6 +130,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O sistema expôs jargão interno do SGBD (ferindo H2 e H9), não explicou que era preciso encerrar a assinatura ativa antes (H9) nem preveniu o estado inválido (H5).",
+      "reference": { "title": "Ajudar a reconhecer e resolver erros", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ten-usability-heuristics/#toc-9-help-users-recognize-diagnose-and-recover-from-errors-9", "partial": true },
       "week": 2
     },
     {
@@ -143,6 +148,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Enquanto a Avaliação Heurística é ampla por princípios gerais, o Percurso Cognitivo foca especificamente na aprendibilidade exploratória passo a passo.",
+      "reference": { "title": "O que é o percurso cognitivo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/cognitive-walkthroughs/#toc-defining-cognitive-walkthroughs-1" },
       "week": 1
     },
     {
@@ -160,6 +166,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A severidade pondera Frequência, Impacto e Persistência. Um bloqueio total de compra sem contorno (mesmo em 15% do público) é catastrófico (Sev 4).",
+      "reference": { "title": "Como dar nota à gravidade de um problema", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/" },
       "explanationVisual": {
         "type": "image",
         "title": "Escala de Graus de Severidade 0–4 de Nielsen (Aula 20)",
@@ -184,6 +191,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Na condução ética e válida, testamos a interface (nunca o participante), mantemos neutralidade sem guiar cliques e sempre rodamos 1–3 testes-piloto descartáveis antes.",
+      "reference": { "title": "O papel de quem conduz o teste", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/usability-testing-101/#toc-elements-of-usability-testing-2" },
       "week": 3
     },
     {
@@ -201,6 +209,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Une a psicofísica motora (Fitts), ergonomia de alcance de uma mão no celular (Thumb Zone + Touch Target) e inspeção de prevenção/reversão de erros críticos (Nielsen).",
+      "reference": { "title": "O perigo de juntar confirmar e destruir", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/proximity-consequential-options/", "partial": true },
       "week": 2
     },
     {
@@ -218,6 +227,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Métodos de inspeção e testes empíricos são complementares: incluir diversidade funcional e regras WCAG evita pontos cegos de avaliadores videntes.",
+      "reference": { "title": "Juntar o teste com usuários e as normas", "by": "W3C", "url": "https://www.w3.org/WAI/test-evaluate/involving-users/#stdstoo", "partial": true },
       "week": 1
     },
     {
@@ -248,6 +258,7 @@
         2
       ],
       "explanation": "O mockup exemplifica violações severas de **H2** (jargão ISO-20022/pacs.008), **H4** (quebra total do padrão cromático e de botões) e **H5** (convite visual a um erro catastrófico de encerramento de conta).",
+      "reference": { "title": "Prevenir o erro antes que ele aconteça", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ten-usability-heuristics/#toc-5-error-prevention-5", "partial": true },
       "week": 2
     },
     {
@@ -294,6 +305,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Como os avaliadores 6 a 15 na mesma versão rendem apenas +15% adicionais (com muita duplicação), dividir o orçamento em **3 ciclos iterativos de 5** permite corrigir os 77% iniciais e validar se as correções introduziram novos problemas.",
+      "reference": { "title": "Por que fazer várias rodadas de teste", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/#toc-iterative-design-2" },
       "week": 2
     },
     {
@@ -318,6 +330,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A **Asserção I é FALSA** (o simultâneo distorce métricas puras de tempo justamente pela sobrecarga da fala); a **Asserção II é VERDADEIRA** (no modo retrospectivo, o participante executa em ritmo natural e comenta assistindo à gravação depois).",
+      "reference": { "title": "Falar durante o uso ou depois: prós e contras", "by": "Quality of Life Research", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6994506/#Tab1" },
       "week": 3
     },
     {
@@ -336,6 +349,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Ela quer marcar e vê o botão. O que falta é **associar** \"Processar solicitação\" a \"marcar consulta\". Trocar o texto do botão resolve.",
+      "reference": { "title": "O que é o percurso cognitivo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/cognitive-walkthroughs/#toc-defining-cognitive-walkthroughs-1" },
       "week": 1
     },
     {
@@ -358,6 +372,7 @@
         3
       ],
       "explanation": "Etapa, pessoas, **risco**, custo e tempo definem o método. Esconder defeito não faz parte: a avaliação existe para **achar** problemas.",
+      "reference": { "title": "O que define um plano de avaliação", "by": "Goucher College", "url": "https://phoenix.goucher.edu/~jillz/cs325_hci/outlines/Chapter4.htm" },
       "week": 1
     },
     {
@@ -382,6 +397,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas uma não explica a outra. Dá para usar papel porque o avaliador **imagina** a pessoa fazendo a tarefa. Nada precisa rodar.",
+      "reference": { "title": "Quando fazer um percurso cognitivo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/cognitive-walkthroughs/#toc-when-should-a-cognitive-walkthrough-be-conducted-5", "partial": true },
       "week": 1
     },
     {
@@ -399,6 +415,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A **inspeção de consistência** compara termos, cores, posição e formato dentro de uma **família** de telas. O percurso olha a tarefa, e não o conjunto.",
+      "reference": { "title": "Os métodos de inspeção de usabilidade", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/summary-of-usability-inspection-methods/" },
       "week": 1
     },
     {
@@ -416,6 +433,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A leitura passo a passo do código procura **defeito no programa**. O percurso segue os passos da pessoa e procura o ponto em que ela **não saberia continuar**.",
+      "reference": { "title": "A origem do percurso cognitivo", "by": "NPTEL", "url": "https://archive.nptel.ac.in/content/storage2/courses/106103115/module4/7.pdf#page=4" },
       "week": 1
     },
     {
@@ -433,6 +451,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A inspeção é **rápida e barata** e já tira os problemas mais visíveis. Mas ela funciona melhor **combinada** com o teste. O pior caminho é não avaliar.",
+      "reference": { "title": "Quando fazer uma avaliação heurística", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/#toc-when-to-conduct-a-heuristic-evaluation-2" },
       "week": 1
     },
     {
@@ -450,6 +469,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O **0** existe para isso: \"não concordo que seja um problema de usabilidade\". O achado precisa apontar uma **heurística quebrada**, e gosto não é heurística.",
+      "reference": { "title": "Como dar nota à gravidade de um problema", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/" },
       "week": 2
     },
     {
@@ -467,6 +487,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada um avalia **sozinho**, então o mesmo problema aparece em várias listas. A reunião junta os iguais e tira o que não se sustenta.",
+      "reference": { "title": "Como juntar os achados dos avaliadores", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/#toc-step-3-consolidate-identified-issues-5", "partial": true },
       "week": 2
     },
     {
@@ -491,6 +512,7 @@
       ],
       "answerIndex": 4,
       "explanation": "As duas são falsas. Primeiro cada um avalia **sozinho**, para não copiar o olhar do outro. E pessoas diferentes acham problemas diferentes: por isso são de **3 a 5**.",
+      "reference": { "title": "Como preparar uma avaliação heurística", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/#toc-step-1-prepare-for-a-heuristic-evaluation-3" },
       "week": 2
     },
     {
@@ -508,6 +530,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A dificuldade deve ser **gradativa**. Se a primeira tarefa trava, a pessoa fica nervosa, e o nervosismo atrapalha todas as outras.",
+      "reference": { "title": "Como conduzir o roteiro de tarefas", "by": "Ubuntu", "url": "https://ubuntu.com/blog/conducting-usability-testing-a-case-of-just-following-the-task-script" },
       "week": 3
     },
     {
@@ -532,6 +555,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A primeira é verdadeira, e é bom dizer isso logo na chegada. A segunda é falsa: a equipe garante o **anonimato** e avisa que ela pode parar quando quiser.",
+      "reference": { "title": "Como receber o participante do teste", "by": "GOV.UK", "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing#run-a-session", "partial": true },
       "week": 3
     },
     {
@@ -554,6 +578,7 @@
         3
       ],
       "explanation": "Medida de desempenho é o que se **conta** enquanto a pessoa usa. O elogio é opinião: também interessa, mas entra na satisfação.",
+      "reference": { "title": "Medidas de desempenho num teste", "by": "Universidade de Memphis", "url": "https://libguides.memphis.edu/usability#s-lg-box-12587039" },
       "week": 3
     },
     {
@@ -571,6 +596,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ver **gente de verdade** errando no mesmo lugar, uma vez atrás da outra, é difícil de contestar. A professora diz que isso convence e motiva.",
+      "reference": { "title": "Ver o usuário errar convence a equipe", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/stakeholders-and-user-testing/#toc-building-team-awareness-1" },
       "week": 3
     },
     {
@@ -588,6 +614,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Rever vídeo é **lento e cansativo**. O log diz **quando** algo aconteceu, e o vídeo mostra **como**. Anotar durante o teste ajuda do mesmo jeito.",
+      "reference": { "title": "Juntar o registro de eventos com o vídeo", "by": "NIST", "url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=821520#page=3" },
       "week": 3
     },
     {
@@ -605,6 +632,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Fazer e comentar **ao mesmo tempo** divide a atenção: a pessoa fica mais lenta e erra mais. Separar as duas coisas deixa o desempenho natural e ainda traz a explicação.",
+      "reference": { "title": "Usar primeiro e comentar depois, com o vídeo", "by": "Roskilde University", "url": "https://rucforsk.ruc.dk/ws/files/105748016/Concurrent_or_Retrospective_Thinking_Aloud_in_Usability.pdf#page=9" },
       "week": 3
     }
   ],

@@ -37,9 +37,10 @@ describe('conteúdo', () => {
       for (const i of rightAnswers(q)) expect(q.options[i], q.id).toBeTruthy()
     }
   })
-  it('a fonte tem nome, autor e endereço seguro, e o Docker tem em todas', () => {
+  it('toda questão tem fonte, com nome, autor e endereço seguro', () => {
     for (const { id, reference: r } of questions) if (r) expect([r.title, r.by, /^https:\/\/\S+$/.test(r.url)], id).toEqual([expect.stringMatching(/\S/), expect.stringMatching(/\S/), true])
-    expect(modules.find((m) => m.key === 'devops/01-docker')!.questions.filter((q) => !q.reference).map((q) => q.id)).toEqual([])
+    // A única página achada para esta diz outra coisa.
+    expect(questions.filter((q) => !q.reference).map((q) => q.id)).toEqual(['eloquencia-m2-q08'])
   })
   it('toda imagem existe e todo desenho tem versão nova', () => {
     const files = new Set(readdirSync('public/assets/ihc').map((f) => `./assets/ihc/${f}`))

@@ -19,7 +19,8 @@
         "Que a fala não acabou e que outra palavra está vindo."
       ],
       "answerIndex": 3,
-      "explanation": "O “é…” é uma **pausa preenchida**: segura a vez enquanto a palavra não vem. Por isso a troca que funciona é o silêncio com cara de quem vai continuar."
+      "explanation": "O “é…” é uma **pausa preenchida**: segura a vez enquanto a palavra não vem. Por isso a troca que funciona é o silêncio com cara de quem vai continuar.",
+      "reference": { "title": "O que cada tipo de hesitação indica", "by": "SBC / STIL", "url": "https://aclanthology.org/2026.stil-1.43.pdf#page=3" }
     },
     {
       "id": "eloquencia-m2-q02",
@@ -37,7 +38,8 @@
         "A última palavra dita, repetida."
       ],
       "answerIndex": 2,
-      "explanation": "Trocar uma muleta por outra só muda o nome do problema. Feche a boca e espere: “O prazo é sexta”."
+      "explanation": "Trocar uma muleta por outra só muda o nome do problema. Feche a boca e espere: “O prazo é sexta”.",
+      "reference": { "title": "O que fazer no lugar das muletas", "by": "Hamilton College", "url": "https://www.hamilton.edu/academics/centers/oralcommunication/guides/avoid-these-common-speech-mistakes-1" }
     },
     {
       "id": "eloquencia-m2-q03",
@@ -55,7 +57,8 @@
         "“As pessoas voltaram para casa e não havia / ninguém.”"
       ],
       "answerIndex": 1,
-      "explanation": "A pausa separa **blocos com sentido completo**. Nas outras, ela corta a ideia no meio, e a fala soa artificial."
+      "explanation": "A pausa separa **blocos com sentido completo**. Nas outras, ela corta a ideia no meio, e a fala soa artificial.",
+      "reference": { "title": "Falar mais devagar e pausar no lugar certo", "by": "Harvard (Bok Center)", "url": "https://bokcenter.harvard.edu/sites/g/files/omnuum6756/files/shadowbok/files/Bok_Guide_HowCanIUseMyVoiceToSpeakClearly.pdf#page=2" }
     },
     {
       "id": "eloquencia-m2-q04",
@@ -73,7 +76,8 @@
         "Está bom, porque quem fala bem usa muitos “né”."
       ],
       "answerIndex": 0,
-      "explanation": "Um ou outro soa natural. A muleta vira problema quando chama **mais atenção do que a mensagem**."
+      "explanation": "Um ou outro soa natural. A muleta vira problema quando chama **mais atenção do que a mensagem**.",
+      "reference": { "title": "Muletas e ritmo da fala", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=108", "partial": true }
     },
     {
       "id": "eloquencia-m2-q05",
@@ -91,7 +95,8 @@
         "Dá tempo de a pessoa guardar uma ideia antes da próxima."
       ],
       "answerIndex": 3,
-      "explanation": "A cabeça de quem ouve lida com pouca coisa de cada vez. A pausa funciona como o **espaço em branco** entre dois blocos de uma tela."
+      "explanation": "A cabeça de quem ouve lida com pouca coisa de cada vez. A pausa funciona como o **espaço em branco** entre dois blocos de uma tela.",
+      "reference": { "title": "Para que servem as pausas", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=45" }
     },
     {
       "id": "eloquencia-m2-q06",
@@ -109,7 +114,8 @@
         "O ar dos pulmões acaba antes do fim de palavras compridas."
       ],
       "answerIndex": 2,
-      "explanation": "Em “capacete” a língua e os lábios mudam de lugar a cada sílaba. Dizer a palavra **em pedaços** treina a sequência inteira."
+      "explanation": "Em “capacete” a língua e os lábios mudam de lugar a cada sílaba. Dizer a palavra **em pedaços** treina a sequência inteira.",
+      "reference": { "title": "Por que um som parece sumir na fala", "by": "UFES", "url": "https://periodicos.ufes.br/contextoslinguisticos/pt_BR/article/download/5141/3860/10365#page=5", "partial": true }
     },
     {
       "id": "eloquencia-m2-q07",
@@ -126,7 +132,8 @@
         "Exagera só as palavras difíceis de cada frase."
       ],
       "answerIndex": 1,
-      "explanation": "O exagero serve para **sentir os movimentos**. Na conversa, articular demais passa a impressão de esnobismo."
+      "explanation": "O exagero serve para **sentir os movimentos**. Na conversa, articular demais passa a impressão de esnobismo.",
+      "reference": { "title": "Articular bem, sem exagero, até o fim da palavra", "by": "Prefeitura de Caraguatatuba", "url": "https://www.caraguatatuba.sp.gov.br/pmc/wp-content/uploads/2021/04/Cartilha-Saude-Vocal-do-Professor.pdf#page=3", "partial": true }
     },
     {
       "id": "eloquencia-m2-q08",
@@ -166,7 +173,8 @@
         0,
         1
       ],
-      "explanation": "Com a boca mais aberta fica difícil correr, e a vogal um pouco mais longa segura o ritmo. **De leve**: sílaba por sílaba fica com voz de tradutor automático."
+      "explanation": "Com a boca mais aberta fica difícil correr, e a vogal um pouco mais longa segura o ritmo. **De leve**: sílaba por sílaba fica com voz de tradutor automático.",
+      "reference": { "title": "Falar mais devagar e pausar no lugar certo", "by": "Harvard (Bok Center)", "url": "https://bokcenter.harvard.edu/sites/g/files/omnuum6756/files/shadowbok/files/Bok_Guide_HowCanIUseMyVoiceToSpeakClearly.pdf#page=2", "partial": true }
     },
     {
       "id": "eloquencia-m2-q10",
@@ -184,7 +192,8 @@
         "Atrapalha: exagerar as sílabas faz a pessoa esquecer o plural."
       ],
       "answerIndex": 2,
-      "explanation": "O **s** final some por dois motivos: hábito e pressa. O Registro formal treina o hábito, e a articulação cuida do fim da palavra."
+      "explanation": "O **s** final some por dois motivos: hábito e pressa. O Registro formal treina o hábito, e a articulação cuida do fim da palavra.",
+      "reference": { "title": "Articular bem, sem exagero, até o fim da palavra", "by": "Prefeitura de Caraguatatuba", "url": "https://www.caraguatatuba.sp.gov.br/pmc/wp-content/uploads/2021/04/Cartilha-Saude-Vocal-do-Professor.pdf#page=3" }
     },
     {
       "id": "eloquencia-m2-q11",
@@ -202,7 +211,8 @@
         "A memória apaga a frase assim que a boca começa a abrir."
       ],
       "answerIndex": 1,
-      "explanation": "O pensamento já está lá na frente, e a palavra ainda está saindo. Respirar antes de falar faz um **esperar** o outro."
+      "explanation": "O pensamento já está lá na frente, e a palavra ainda está saindo. Respirar antes de falar faz um **esperar** o outro.",
+      "reference": { "title": "A fala na cabeça é mais rápida que em voz alta", "by": "Missouri State University", "url": "https://bearworks.missouristate.edu/articles-chhs/1153/#abstract", "partial": true }
     },
     {
       "id": "eloquencia-m2-q12",
@@ -220,7 +230,8 @@
         "Dizer que não sabe, para não correr o risco de se enrolar."
       ],
       "answerIndex": 0,
-      "explanation": "Ninguém exige resposta de bate-pronto. Alguns segundos de silêncio parecem **cuidado**. Falar correndo costuma obrigar a repetir tudo."
+      "explanation": "Ninguém exige resposta de bate-pronto. Alguns segundos de silêncio parecem **cuidado**. Falar correndo costuma obrigar a repetir tudo.",
+      "reference": { "title": "Pausar para pensar e falar em frases curtas", "by": "RIT", "url": "https://www.rit.edu/liberalarts/sites/rit.edu.liberalarts/files/docs/ECC%20Guide%20to%20Unscripted%20Speaking.pdf#page=1" }
     },
     {
       "id": "eloquencia-m2-q13",
@@ -237,7 +248,8 @@
         "“Eu tentei, o sistema, ele não abriu para mim.”"
       ],
       "answerIndex": 3,
-      "explanation": "Ali a frase muda de dono no caminho: começa em “eu”, passa para “o sistema” e recomeça em “ele”. Pensada antes, ela sai inteira: “Eu tentei entrar, mas o sistema não abriu”."
+      "explanation": "Ali a frase muda de dono no caminho: começa em “eu”, passa para “o sistema” e recomeça em “ele”. Pensada antes, ela sai inteira: “Eu tentei entrar, mas o sistema não abriu”.",
+      "reference": { "title": "O que cada tipo de hesitação indica", "by": "SBC / STIL", "url": "https://aclanthology.org/2026.stil-1.43.pdf#page=3", "partial": true }
     },
     {
       "id": "eloquencia-m2-q14",
@@ -259,7 +271,8 @@
         0,
         1
       ],
-      "explanation": "Não espere o ar acabar. Paradas curtas mantêm a voz firme e dão tempo de **pensar na próxima frase**."
+      "explanation": "Não espere o ar acabar. Paradas curtas mantêm a voz firme e dão tempo de **pensar na próxima frase**.",
+      "reference": { "title": "Respirar na pontuação para controlar o ritmo", "by": "Lumen Learning", "url": "https://courses.lumenlearning.com/wm-publicspeaking/chapter/articulation-pitch-and-rate/" }
     },
     {
       "id": "eloquencia-m2-q15",
@@ -276,7 +289,8 @@
         "Porque quem ouve esquece os erros durante o silêncio da pausa."
       ],
       "answerIndex": 1,
-      "explanation": "A muleta **enche** o tempo que falta, e o recomeço nasce de não ter esperado. A mesma pausa resolve os dois."
+      "explanation": "A muleta **enche** o tempo que falta, e o recomeço nasce de não ter esperado. A mesma pausa resolve os dois.",
+      "reference": { "title": "O que cada tipo de hesitação indica", "by": "SBC / STIL", "url": "https://aclanthology.org/2026.stil-1.43.pdf#page=3", "partial": true }
     },
     {
       "id": "eloquencia-m2-q16",
@@ -294,7 +308,8 @@
         "Em pensar em palavras difíceis, para passar firmeza."
       ],
       "answerIndex": 0,
-      "explanation": "Trinta segundos já dão para um **roteiro**: o que vou falar, em que sequência e o que só atrapalha."
+      "explanation": "Trinta segundos já dão para um **roteiro**: o que vou falar, em que sequência e o que só atrapalha.",
+      "reference": { "title": "Separar a ideia principal das secundárias", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=18", "partial": true }
     },
     {
       "id": "eloquencia-m2-q17",
@@ -312,7 +327,8 @@
         "Os pontos principais, em poucas palavras."
       ],
       "answerIndex": 3,
-      "explanation": "Texto decorado trava quando falta uma palavra. Com os **tópicos** na mão, você lembra o caminho e fala com as suas palavras."
+      "explanation": "Texto decorado trava quando falta uma palavra. Com os **tópicos** na mão, você lembra o caminho e fala com as suas palavras.",
+      "reference": { "title": "Levar um roteiro com os pontos principais", "by": "eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/870321/2/A%20arte%20de%20falar%20bem.pdf#page=104" }
     },
     {
       "id": "eloquencia-m2-q18",
@@ -329,7 +345,8 @@
         "Nada muda: cada pessoa guarda o que interessa."
       ],
       "answerIndex": 2,
-      "explanation": "Quem se comunica bem **seleciona**. Ser prolixo, que é falar demais para dizer pouco, está entre os erros mais comuns."
+      "explanation": "Quem se comunica bem **seleciona**. Ser prolixo, que é falar demais para dizer pouco, está entre os erros mais comuns.",
+      "reference": { "title": "O que acontece quando há informação demais", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/minimize-cognitive-load/" }
     },
     {
       "id": "eloquencia-m2-q19",
@@ -347,7 +364,8 @@
         "Falar sozinho bem alto, até a voz ficar cansada."
       ],
       "answerIndex": 1,
-      "explanation": "Soltar o ar **mais devagar do que puxou** ajuda a acalmar. Repita algumas vezes, prestando atenção só no ar."
+      "explanation": "Soltar o ar **mais devagar do que puxou** ajuda a acalmar. Repita algumas vezes, prestando atenção só no ar.",
+      "reference": { "title": "Soltar o ar devagar ajuda a acalmar", "by": "Stanford Medicine", "url": "https://med.stanford.edu/news/insights/2023/02/cyclic-sighing-can-help-breathe-away-anxiety.html", "partial": true }
     },
     {
       "id": "eloquencia-m2-q20",
@@ -365,7 +383,8 @@
         "Com o agrupamento, que junta o que é parecido."
       ],
       "answerIndex": 0,
-      "explanation": "Cada gravação é um **protótipo** da sua fala: barato, rápido e feito para mostrar o que melhorar. Mudar uma coisa por vez deixa claro o que funcionou."
+      "explanation": "Cada gravação é um **protótipo** da sua fala: barato, rápido e feito para mostrar o que melhorar. Mudar uma coisa por vez deixa claro o que funcionou.",
+      "reference": { "title": "Testar, ajustar e testar de novo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/iterative-design/#toc-introduction-1" }
     }
   ],
   "flashcards": [

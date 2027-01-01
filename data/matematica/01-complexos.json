@@ -61,6 +61,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O ponto está 2 para a **esquerda**, então a parte real é −2. Está 3 para **cima**, então a parte imaginária é 3. Quem responde $3 − 2j$ leu a altura antes do lado.",
+      "reference": { "title": "Marcar um número complexo no plano", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-4-complex-numbers#fs-id1591834" },
       "week": 1
     },
     {
@@ -78,6 +79,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Some lado com lado e altura com altura: $2 − 4 = −2$ e $−3 + 1 = −2$. O erro comum é no $j$ sozinho: ele vale **1** vez $j$, com sinal de mais.",
+      "reference": { "title": "Somar e subtrair números complexos", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-4-complex-numbers#fs-id1424098" },
       "week": 1
     },
     {
@@ -95,6 +97,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Abra os parênteses: $2j + j^2$. Troque $j^2$ por −1 e sai $−1 + 2j$. Quem esquece essa troca de sinal chega em $1 + 2j$.",
+      "reference": { "title": "Multiplicar dois números complexos", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-4-complex-numbers#fs-id1342702" },
       "week": 1
     },
     {
@@ -112,6 +115,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Duas vezes $j$ é $j^2 = −1$. O −1 troca o sinal das **duas** partes: o ponto dá meia volta e fica à mesma distância do centro. Trocar só a altura é o conjugado. Para voltar ao mesmo lugar são quatro vezes.",
+      "reference": { "title": "Multiplicar complexos na forma polar", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-5-polar-form-of-complex-numbers#fs-id1165137473607" },
       "week": 1
     },
     {
@@ -129,6 +133,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O conjugado é $4 + 3j$. Na soma, as alturas se cancelam e sobra $4 + 4 = 8$. O 25 é o **produto** dos dois. O $−6j$ é a diferença.",
+      "reference": { "title": "Conjugado de um número complexo", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-4-complex-numbers#fs-id1392562" },
       "week": 1
     },
     {
@@ -150,6 +155,7 @@
         1
       ],
       "explanation": "Todo número real é um complexo **sem altura**, e $j$ é o ponto 1 para cima. Entre complexos fora da reta não há maior nem menor: só dá para comparar o tamanho. O conjugado troca **só** o sinal da altura.",
+      "reference": { "title": "Parte real, parte imaginária e falta de ordem", "by": "UEM", "url": "https://dma.uem.br/kit/ga-e-al/complexos.pdf#page=2" },
       "week": 1
     },
     {
@@ -167,6 +173,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O cosseno é a parte real, e o seno, a imaginária: $0 − 1j$, ou $−j$. Fica bem embaixo. Todo ponto do círculo de raio 1 é $cos θ + j · sen θ$, e essa é a ponte entre a Trigonometria e os complexos.",
+      "reference": { "title": "Números complexos e fórmula de Euler", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html#x9-90002.2" },
       "week": 1
     },
     {
@@ -189,6 +196,7 @@
       ],
       "answerIndex": 3,
       "explanation": "São um número e o **conjugado** dele. No meio da conta aparecem $−6j$ e $+6j$, que se cancelam. Sobra $4 − 9j^2 = 4 + 9 = 13$, o quadrado da distância até o centro. Com outro par, quase sempre sobra uma parte com $j$.",
+      "reference": { "title": "Multiplicar um complexo pelo conjugado", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-4-complex-numbers#fs-id1555648" },
       "week": 1
     },
     {
@@ -206,6 +214,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O módulo é $√(1 + 1) = √2$, uns 1,41. Esquecer a raiz dá 2. O arco tangente de $\\frac{−1}{−1}$ dá 45°, mas o ponto está embaixo e à esquerda: some 180° e chegue a **225°**.",
+      "reference": { "title": "Números complexos e fórmula de Euler", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html#x9-90002.2" },
       "week": 2
     },
     {
@@ -223,6 +232,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O lado é $4 · cos 30°$, uns 3,46. A altura é $4 · sen 30° = 2$. Trocar seno com cosseno dá $2 + 3,46j$, que é o ponto de 60°. E $0,87 + 0,5j$ esqueceu de multiplicar pelo módulo.",
+      "reference": { "title": "Da forma polar para a forma retangular", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-5-polar-form-of-complex-numbers#fs-id1165135311667" },
       "week": 2
     },
     {
@@ -240,6 +250,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Os tamanhos se **multiplicam**, $2 · 3 = 6$, e os ângulos se **somam**, $50° + 20° = 70°$. O erro comum é fazer a mesma operação nos dois.",
+      "reference": { "title": "Multiplicar complexos na forma polar", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-5-polar-form-of-complex-numbers#fs-id1165137473607" },
       "week": 2
     },
     {
@@ -257,6 +268,7 @@
       ],
       "answerIndex": 1,
       "explanation": "$e^{jθ}$ é $cos θ + j · sen θ$, o ponto do círculo de raio 1. Afastar-se cada vez mais é o que faz $e^θ$, **sem** o $j$. O vaivém entre −1 e 1 é só a parte real dele, o cosseno.",
+      "reference": { "title": "Números complexos e fórmula de Euler", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html#x9-90002.2" },
       "week": 2
     },
     {
@@ -354,6 +366,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A é $2 + j$ e B é $−2 + 4j$. B está duas vezes mais longe do centro e um quarto de volta à frente: módulo 2 e ângulo 90°, que é **$2j$**. Confira: $(2 + j) · 2j = 4j − 2$. Com $−2j$, o giro seria para o outro lado.",
+      "reference": { "title": "Dividir complexos na forma polar", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-5-polar-form-of-complex-numbers#fs-id1165137892433" },
       "week": 2
     },
     {
@@ -371,6 +384,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O módulo multiplica a **altura**: metade. O ângulo soma na **fase**: −90° é um quarto de volta de atraso. É assim que Controle descreve um sistema para cada ritmo de entrada: um tamanho e um ângulo.",
+      "reference": { "title": "Resposta em regime a uma entrada senoidal", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=31" },
       "week": 2
     },
     {
@@ -393,6 +407,7 @@
       ],
       "answerIndex": 1,
       "explanation": "π radianos são 180°, então multiplique por $\\frac{180}{π}$: 2,356 rad dá **135°**. Confira no plano: $−1 + j$ está no alto e à esquerda, entre 90° e 180°.",
+      "reference": { "title": "Converter entre graus e radianos", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles#fs-id2521380" },
       "week": 2
     },
     {
@@ -417,6 +432,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a II não explica a I. Módulo 1 só diz que o ponto está no círculo, e isso vale para qualquer θ. O que leva a −1 é o **ângulo**: π radianos são meia volta, e o ponto sai de 1 e para no lado oposto.",
+      "reference": { "title": "Números complexos e fórmula de Euler", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html#x9-90002.2" },
       "week": 2
     },
     {
@@ -434,6 +450,7 @@
       ],
       "answerIndex": 3,
       "explanation": "$Δ = 36 − 32 = 4$, e a raiz dele é 2. Então $x = \\frac{−6 ± 2}{2}$, que dá −2 e −4. Confira: $4 − 12 + 8 = 0$. Responder 2 e 4 é o erro de **sinal** mais comum: o b entra na fórmula com o sinal trocado.",
+      "reference": { "title": "Equação de segundo grau e fórmula de Bhaskara", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/pre-calculo/cap_ineq_sec_eq.html#SS3" },
       "week": 3
     },
     {
@@ -451,6 +468,7 @@
       ],
       "answerIndex": 0,
       "explanation": "$Δ = 16 − 52 = −36$, e a raiz dele é $6j$. Então $x = \\frac{−4 ± 6j}{2} = −2 ± 3j$. O 2 de baixo divide **as duas** partes: quem divide só o −4 chega em $−2 ± 6j$.",
+      "reference": { "title": "Fórmula do segundo grau com raízes complexas", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-5-quadratic-equations#fs-id1717549" },
       "week": 3
     },
     {
@@ -745,6 +763,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A curva não toca o eixo de lado, então nenhum número **real** zera o polinômio. No plano complexo, as duas raízes existem: todo polinômio de segundo grau tem duas. Se fossem reais e iguais, a curva encostaria no eixo.",
+      "reference": { "title": "O discriminante e o tipo das raízes", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-5-quadratic-equations#fs-id2932184", "partial": true },
       "week": 3
     },
     {
@@ -762,6 +781,7 @@
       ],
       "answerIndex": 1,
       "explanation": "É o **conjugado**: mesma parte real, altura com o sinal trocado. Confira montando o polinômio: as duas somam −2 e, multiplicadas, dão 17. Sai $x^2 + 2x + 17$, só com números reais. Em $1 − 4j$, o sinal da parte real também trocou.",
+      "reference": { "title": "Raízes complexas vêm em pares conjugados", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-5-zeros-of-polynomial-functions#fs-id1165137933095" },
       "week": 3
     },
     {
@@ -862,6 +882,7 @@
         2
       ],
       "explanation": "Some quem está à **esquerda** do eixo de pé: A e C. A não tem altura, então some sem oscilar. C oscila enquanto some. B está à direita e cresce. D está em cima do eixo e oscila para sempre.",
+      "reference": { "title": "Critério de estabilidade pelos polos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=59" },
       "week": 3
     },
     {
@@ -1157,6 +1178,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A onda **encolhe**, então a parte real é negativa. Ela **oscila**, então as raízes têm altura. Só $−0,5 ± 3j$ tem as duas coisas. Com −0,5 e −3, a curva cairia sem ondas. Com $±3j$, todos os topos teriam a mesma altura.",
+      "reference": { "title": "Sistema subamortecido: oscila e perde altura", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-3/pages/7-3-applications#fs-id1170571290364" },
       "week": 3
     },
     {
@@ -1174,6 +1196,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A altura da raiz é o ω da onda: 4 rad/s. O período é $T = \\frac{2π}{4}$, uns **1,57 s**. O −1 diz com que pressa a onda some, e não muda o ritmo dela.",
+      "reference": { "title": "Funções periódicas: período e frequência angular", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/sdf-funx00e7x00f5es_perix00f3dicas.html#x11-120003.1" },
       "week": 3
     },
     {
@@ -1191,6 +1214,7 @@
       ],
       "answerIndex": 0,
       "explanation": "$Δ = 4 − 40 = −36$, e as raízes são $1 ± 3j$. A parte real é **positiva**: cresce. A altura não é zero: oscila. Em Controle, chama-se isso de sistema instável. O sinal de menos no $−2x$ é que joga as raízes para a direita.",
+      "reference": { "title": "Critério de estabilidade pelos polos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=59" },
       "week": 3
     }
   ],

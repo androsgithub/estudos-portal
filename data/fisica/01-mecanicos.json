@@ -16,6 +16,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Primeiro some as forças, com sinal: $14 − 6 = 8$ N, para a direita. Depois divida pela massa: $\\frac{8}{4} = 2$ m/s². Quem chega em 5 somou 14 com 6 sem olhar o sentido. Quem para no 8 deu a força, e não a aceleração.",
+      "reference": { "title": "Segunda lei de Newton", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/05%3A_Leis_do_movimento_de_Newton/5.04%3A_Segunda_Lei_de_Newton#Segunda_Lei_do_Movimento_de_Newton" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Força muda a velocidade. Se a velocidade não muda, a soma das forças é zero. O engano vem do dia a dia: quase tudo para sozinho, e parece que andar precisa de força. O que para as coisas é o **atrito**, uma força para trás.",
+      "reference": { "title": "Primeira lei de Newton", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/05%3A_Leis_do_movimento_de_Newton/5.03%3A_Primeira_Lei_de_Newton#Primeira_Lei_do_Movimento_de_Newton" },
       "week": 1
     },
     {
@@ -50,6 +52,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas forças são um par: têm sempre a **mesma** intensidade. O que muda é a massa. Em $a = \\frac{F}{m}$, massa 5 vezes menor dá aceleração 5 vezes maior. É tentador achar que o grande puxa mais, porque é o pequeno que corre.",
+      "reference": { "title": "Terceira lei: forças iguais, acelerações diferentes", "by": "The Physics Classroom", "url": "https://www.physicsclassroom.com/tutorial/newtons-laws/newtons-third-law/newtons-third-law#cyu" },
       "week": 1
     },
     {
@@ -67,6 +70,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No diagrama do livro só entra força que age **nele**. O peso puxa para baixo, e a mesa empurra para cima: é a força **normal**. As duas se equilibram, e ele fica parado. A força do livro na mesa existe, mas vai no diagrama da mesa.",
+      "reference": { "title": "Força normal e peso", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/05%3A_Leis_do_movimento_de_Newton/5.07%3A_For%C3%A7as_comuns#For.C3.A7a_normal" },
       "week": 1
     },
     {
@@ -133,6 +137,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Aceleração é a **inclinação** da velocidade, como você viu em Cálculo: revisão curta. Ela sobe 4 m/s em 2 s, ou seja, 2 m/s². A força é $3 · 2 = 6$ N. O 12 vem de multiplicar a massa pela velocidade. O 0 só vale depois dos 2 s, quando a velocidade para de mudar.",
+      "reference": { "title": "Da variação de velocidade à força", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/06%3A_Aplicacoes_das_leis_de_Newton/6.03%3A_Resolvendo_problemas_com_as_leis_de_Newton_(Parte_2)#Exemplo_6.6:_Que_for.C3.A7a_um_jogador_de_futebol_deve_exercer_para_atingir_a_velocidade_m.C3.A1xima.3F" },
       "week": 1
     },
     {
@@ -157,6 +162,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Uma força age no carro, e a outra, em você. Por isso elas não se cancelam, mesmo sendo iguais e opostas: cada uma entra na conta de um corpo. Para o carro andar, seu empurrão só precisa vencer as outras forças **nele**.",
+      "reference": { "title": "Terceira lei de Newton: ação e reação", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/05%3A_Leis_do_movimento_de_Newton/5.06%3A_Terceira_Lei_de_Newton#Terceira_Lei_do_Movimento_de_Newton" },
       "week": 1
     },
     {
@@ -174,6 +180,7 @@
       ],
       "answerIndex": 1,
       "explanation": "À esquerda, a posição é negativa: $x = −0,1$. A força é $−kx = −30 · (−0,1) = +3$ N. O sinal de mais quer dizer **para a direita**, de volta ao repouso. Faz sentido: a mola está encolhida e empurra. Esquecer um dos dois sinais de menos dá −3.",
+      "reference": { "title": "Massa e mola: movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Movimento_harm.C3.B4nico_simples" },
       "week": 1
     },
     {
@@ -191,6 +198,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Derive duas vezes: a velocidade é $6t$, e a aceleração é 6 m/s². A força é $2 · 6 = 12$ N, sempre a mesma. Quem responde $12t$ parou na velocidade. Quem responde 6 N esqueceu a massa.",
+      "reference": { "title": "Aceleração instantânea como derivada", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/03%3A_Movimento_ao_longo_de_uma_linha_reta/3.04%3A_Acelera%C3%A7%C3%A3o_m%C3%A9dia_e_instant%C3%A2nea#Acelera.C3.A7.C3.A3o_instant.C3.A2nea", "partial": true },
       "week": 1
     },
     {
@@ -208,6 +216,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A força é $−kx$, e no repouso $x = 0$. Mas a massa chega ali com velocidade e **passa direto**: é a inércia. Nas pontas acontece o contrário: a velocidade é zero, e a força é a maior de todas.",
+      "reference": { "title": "Massa e mola: movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Movimento_harm.C3.B4nico_simples" },
       "week": 2
     },
     {
@@ -503,6 +512,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O período é o tempo de uma volta **completa**, de um pico até o próximo: 2 s. Do pico ao vale é só metade. A amplitude é a distância do **repouso** até a ponta: 3 cm. Os 6 cm são de ponta a ponta.",
+      "reference": { "title": "Equações do movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Equa.C3.A7.C3.B5es_do_SHM" },
       "week": 2
     },
     {
@@ -520,6 +530,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Dentro da raiz, $\\frac{1}{100}$. A raiz é 0,1, e $6,28 · 0,1$ dá uns 0,63 s. Quem para no 0,1 esqueceu o 2π. Quem chega em 63 pôs $k$ em cima e $m$ embaixo. O 1,6 é a **frequência**: as voltas por segundo.",
+      "reference": { "title": "Período da massa com mola", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion#fs-id1167130004422" },
       "week": 2
     },
     {
@@ -537,6 +548,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A massa está em cima da fração, então o período **cresce**. Mas ela está dentro da raiz, e a raiz de 4 é 2. Massa maior demora mais para ganhar e para perder velocidade com a mesma mola. Quem responde 4 esqueceu a raiz.",
+      "reference": { "title": "Período da massa com mola", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion#fs-id1167130004422" },
       "week": 2
     },
     {
@@ -1356,6 +1368,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Mola mais dura puxa com mais força na mesma distância. A massa acelera mais e dá mais voltas no mesmo tempo: é a curva **A**, com período de 1 s. A altura não ajuda aqui. As três foram soltas do mesmo lugar.",
+      "reference": { "title": "Massa e mola: movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Movimento_harm.C3.B4nico_simples" },
       "week": 2
     },
     {
@@ -1377,6 +1390,7 @@
         2
       ],
       "explanation": "Só entram a **massa** e a **mola**. Puxar para mais longe aumenta o caminho, mas também a força e a velocidade: o tempo fica igual. Na Lua, a massa e a mola são as mesmas. Quem mudaria é o pêndulo, que depende da gravidade.",
+      "reference": { "title": "Massa e mola: movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Movimento_harm.C3.B4nico_simples" },
       "week": 2
     },
     {
@@ -1394,6 +1408,7 @@
       ],
       "answerIndex": 3,
       "explanation": "São 2 voltas por segundo, e cada uma vale 6,28 radianos: $2 · 6,28$ dá uns 12,6 rad/s. O 2 é a frequência em voltas por segundo, ou **hertz**. O 0,5 é o período. O radiano está em Trigonometria do zero.",
+      "reference": { "title": "Resumo das equações e frequência angular", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Resumo_das_equa.C3.A7.C3.B5es_de_movimento_para_SHM" },
       "week": 2
     },
     {
@@ -1416,6 +1431,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A força da mola é $−kx$. Sem o menos, ela empurra para o mesmo lado em que a massa já está, e a massa foge. Com ele, a força aponta sempre para o repouso. Na segunda lei a massa **divide**, e isso o código faz certo.",
+      "reference": { "title": "Massa e mola: movimento harmônico simples", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.02%3A_Movimento_harm%C3%B4nico_simples#Movimento_harm.C3.B4nico_simples" },
       "week": 2
     },
     {
@@ -1433,6 +1449,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A força do amortecedor é $−bẋ$. Parado, $ẋ = 0$, e a força é zero, não importa onde ele esteja. É por isso que ele fica onde você deixou. Quem guarda memória da posição é a **mola**.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -1450,6 +1467,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A mola faz $−200 · 0,05 = −10$ N. O amortecedor faz $−20 · (−0,1) = +2$ N: a massa vai para a esquerda, e ele segura para a direita. A soma é −8 N, e $\\frac{−8}{4} = −2$ m/s². Quem chega em −3 errou o sinal do amortecedor.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -1467,6 +1485,7 @@
       ],
       "answerIndex": 3,
       "explanation": "`stiffness` é o $k$, `damping` é o $b$, e `mass`, a massa. O crítico é $2√(400 · 1) = 2 · 20 = 40$. Subir a mola ou a massa **aumenta** o valor de que você precisa, e a janela balança mais. Movimento demais na tela distrai, e aí a conta vira assunto de IHC.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -2253,6 +2272,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Amortecedor forte freia **tudo**, até a volta para casa. A mola puxa, e a massa se arrasta: é a curva C. A curva A tem pouco $b$ e passa do ponto. A B está perto do crítico.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -2274,6 +2294,7 @@
         3
       ],
       "explanation": "A **altura** encolhe, mas o **ritmo** fica. É como um sino: o som some sem mudar de nota. No modelo, a altura cai sempre na mesma proporção e nunca chega a zero de vez. Na prática, uma hora o balanço fica pequeno demais para se notar.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -2298,6 +2319,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira. A II é falsa: ela só parece certa enquanto há balanço para tirar. **Acima** do crítico, mais amortecimento segura a própria volta, e a massa demora mais. Por isso o crítico é um meio-termo, e não o máximo.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -2315,6 +2337,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Balançar muitas vezes é sinal de pouco **amortecimento**. A mola devolve a energia da lombada, e ninguém a tira do vaivém. Um amortecedor travado faria o contrário: a traseira quase não se mexeria em relação à roda, e o carro ficaria duro.",
+      "reference": { "title": "Molas e amortecedores do carro", "by": "UFJF", "url": "https://www2.ufjf.br/fisicaecidadania/conteudo/energia-potencial-elastica/#post-286" },
       "week": 3
     },
     {
@@ -2332,6 +2355,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Raízes reais e negativas dão duas exponenciais que caem, como em Equações diferenciais e Laplace. Nenhuma onda. Pelo outro caminho: com $m = 1$ e $k = 8$, o crítico é $2√8$, uns 5,7, e $b = 6$ passa dele. As duas contas concordam.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 3
     },
     {
@@ -2349,6 +2373,7 @@
       ],
       "answerIndex": 0,
       "explanation": "No começo os dois ritmos se misturam. Mas o balanço próprio da massa **morre** no amortecedor. Só a força continua, e a massa segue o ritmo dela. O que a frequência natural decide é o **tamanho** do balanço.",
+      "reference": { "title": "Massa e mola com força que vai e volta", "by": "Penn State", "url": "https://www.acs.psu.edu/drussell/Demos/SHO/mass-force.html" },
       "week": 4
     },
     {
@@ -2366,6 +2391,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Empurre no **mesmo sentido** em que ele já se move: cada empurrão soma um pouco de velocidade, e as somas se acumulam. Contra o movimento, você freia o balanço. A cada 1,5 s, metade dos empurrões cairia na hora errada.",
+      "reference": { "title": "Ressonância no balanço", "by": "Crowell / LibreTexts", "url": "https://phys.libretexts.org/Bookshelves/Conceptual_Physics/Conceptual_Physics_(Crowell)/04%3A_Conservation_of_Momentum/4.03%3A_Resonance#title" },
       "week": 4
     },
     {
@@ -2664,6 +2690,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O pico está em 5 Hz, ou seja, 5 trancos por segundo. Em um minuto são $5 · 60 = 300$. O erro comum é ler o 5 do gráfico como rotações por **minuto**. Em 600 por minuto, o dobro do pico, a mesa treme bem menos.",
+      "reference": { "title": "Oscilações forçadas e ressonância", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.07%3A_Oscila%C3%A7%C3%B5es_for%C3%A7adas#Objetivos_de" },
       "week": 4
     },
     {
@@ -2681,6 +2708,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Bem devagar, a massa só acompanha a força. Em cada instante, a mola equilibra: $kx = f$. No máximo, $x = \\frac{12}{400} = 0,03$ m, ou 3 cm. Quase zero seria com uma força muito **rápida**. Os 33 vêm de dividir ao contrário.",
+      "reference": { "title": "Resposta a uma força periódica", "by": "Purdue University", "url": "https://www.purdue.edu/freeform/me274/course-material/animations/forced-response-harmonic-excitation/#post-8763" },
       "week": 4
     },
     {
@@ -2702,6 +2730,7 @@
         2
       ],
       "explanation": "O balanço cresce até a energia que o amortecedor tira em cada volta **empatar** com a que a força põe. Aí ele fica estável. Menos amortecimento adia o empate, e o balanço fica maior. Crescer sem limite só acontece sem amortecimento nenhum, no papel.",
+      "reference": { "title": "Ressonância no balanço", "by": "Crowell / LibreTexts", "url": "https://phys.libretexts.org/Bookshelves/Conceptual_Physics/Conceptual_Physics_(Crowell)/04%3A_Conservation_of_Momentum/4.03%3A_Resonance#title", "partial": true },
       "week": 4
     },
     {
@@ -3500,6 +3529,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Quanto menos amortecimento, mais **alto** e mais estreito é o pico: a curva B. Longe do pico, as três quase se juntam. Lá quem manda é a mola, na força lenta, ou a massa, na força rápida.",
+      "reference": { "title": "Oscilações forçadas e ressonância", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.07%3A_Oscila%C3%A7%C3%B5es_for%C3%A7adas#Objetivos_de" },
       "week": 4
     },
     {
@@ -3517,6 +3547,7 @@
       ],
       "answerIndex": 2,
       "explanation": "90° são um quarto da volta: $\\frac{90}{360} · 2 = 0,5$ s. Um segundo seria meia volta, 180°. Esse atraso faz a força bater com a **velocidade**: ela é máxima quando a massa passa pelo meio, mais depressa. Atraso em graus está em Trigonometria do zero.",
+      "reference": { "title": "Massa e mola com força que vai e volta", "by": "Penn State", "url": "https://www.acs.psu.edu/drussell/Demos/SHO/mass-force.html" },
       "week": 4
     },
     {
@@ -3534,6 +3565,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O tambor fica pendurado em molas, e esse conjunto tem uma **frequência natural**. Ao ganhar velocidade, o giro passa por ela, e o tremor cresce. Mais rápido que isso, a força troca de lado depressa demais, e o tambor não tem tempo de ir longe.",
+      "reference": { "title": "Oscilações forçadas e ressonância", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.07%3A_Oscila%C3%A7%C3%B5es_for%C3%A7adas#Objetivos_de", "partial": true },
       "week": 4
     }
   ],

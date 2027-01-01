@@ -565,7 +565,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Sem outra ordem, o processo do container roda como **root**, e o que ele cria pertence ao root. Como a pasta é a mesma dos dois lados, o dono também é. Confira com `ls -l`. Na semana 6 você troca o usuário do container.",
-      "reference": { "title": "Usuário do container", "by": "Docker", "url": "https://docs.docker.com/engine/containers/run/#user" },
+      "reference": { "title": "Usuário do container", "by": "Docker", "url": "https://docs.docker.com/engine/containers/run/#user", "partial": true },
       "week": 3
     },
     {
@@ -642,7 +642,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada container tem a sua interface de rede, então `localhost` é sempre **ele mesmo**. A API procurou um banco dentro do próprio container. Ela precisa do nome do outro, como `banco:5432`, com os dois na mesma rede.",
-      "reference": { "title": "Cada container tem a própria rede", "by": "Docker", "url": "https://docs.docker.com/engine/security/#kernel-namespaces" },
+      "reference": { "title": "Cada container tem a própria rede", "by": "Docker", "url": "https://docs.docker.com/engine/security/#kernel-namespaces", "partial": true },
       "week": 4
     },
     {
@@ -697,7 +697,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A porta do PC segue as regras do sistema, e o Docker é só mais um a pedi-la. Troque o número da esquerda: `-p 8081:80`. Quem escolhe uma porta livre sozinho é o `-P`, maiúsculo.",
-      "reference": { "title": "bind(2): endereço já em uso", "by": "Manual do Linux", "url": "https://man7.org/linux/man-pages/man2/bind.2.html#ERRORS" },
+      "reference": { "title": "bind(2): endereço já em uso", "by": "Manual do Linux", "url": "https://man7.org/linux/man-pages/man2/bind.2.html#ERRORS", "partial": true },
       "week": 4
     },
     {
@@ -873,7 +873,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Lembre da semana 3: o que começa com `./` é uma **pasta sua**. O `-v` do `down` apaga volumes do Docker, e não mexe nos seus arquivos.",
-      "reference": { "title": "docker compose down: -v", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/down/#options" },
+      "reference": { "title": "docker compose down: -v", "by": "Docker", "url": "https://docs.docker.com/reference/cli/docker/compose/down/#options", "partial": true },
       "week": 5
     },
     {

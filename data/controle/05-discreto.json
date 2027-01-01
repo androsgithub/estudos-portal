@@ -259,6 +259,7 @@
       ],
       "answerIndex": 1,
       "explanation": "No corte, a fase é −130°. Faltam 50° para chegar a −180°, e é isso que a margem mede. O erro comum é responder o valor da própria fase, sem comparar com −180°. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 1
     },
     {
@@ -276,6 +277,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A faixa vai de $\\frac{1}{T}$ até $\\frac{1}{αT}$. Aqui, 1/2 = 0,5 e 1/0,2 = 5 rad/s. Quem responde de 2 a 20 usou T como se já fosse a frequência: T é tempo, e a frequência é o inverso. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Compensação por avanço: onde soma fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=147" },
       "week": 1
     },
     {
@@ -297,6 +299,7 @@
         2
       ],
       "explanation": "No avanço, o zero age primeiro, e a fase **sobe** até o polo agir. É o mesmo que dizer α < 1. As outras duas frases descrevem o atraso, que troca a ordem do zero e do polo. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Compensação por avanço: onde soma fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=147" },
       "week": 1
     },
     {
@@ -321,6 +324,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. O avanço melhora a margem de fase, mas amplifica o que é rápido. O ruído do sensor é rápido, e cresce junto. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Avanço de fase: ganho em alta e ruído", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-loopsyn_24Jul2020.pdf#page=17" },
       "week": 1
     },
     {
@@ -338,6 +342,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Oscilar muito é sinal de margem pequena, e o avanço soma fase onde ela falta: no corte. Atraso e filtro ali **tiram** fase. Mais ganho empurra o corte para a frente, onde a fase costuma ser pior. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Compensação por avanço: onde soma fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=147" },
       "week": 1
     },
     {
@@ -1374,6 +1379,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O zero vem antes do polo: a fase sobe perto de 1 rad/s e volta a zero depois de 10 rad/s. Esse calombo é o do avanço. A curva B é o atraso, a C é um PD, que sobe e não volta, e a D é um PI. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Fase de um compensador por avanço", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/03%3A_Feedback_Control_System_Models/3.02%3A_Dynamic_Feedback_Loop_Controllers#Example_.5C(.5CPageIndex.7B1.7D.5C)" },
       "week": 1
     },
     {
@@ -1391,6 +1397,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O ganho vai a 24, e o erro, a 1/(1 + 24) = 4%. Dividir 20% por 6 dá 3,3%, mas esquece o 1 do denominador. O erro só zera com um **integrador** de verdade, como o do PI, que tem ganho infinito na frequência zero.",
+      "reference": { "title": "Compensação por atraso e o erro em regime", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=132" },
       "week": 1
     },
     {
@@ -1408,6 +1415,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No projeto deste curso, o corte é onde a malha **aberta** tem módulo 1, ou 0 dB. O 0,7 do colega é outra definição, a da meia potência, e está certa no contexto dela. Onde a fase vale −180° se mede a margem de **ganho**. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 1
     },
     {
@@ -1425,6 +1433,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Primeiro a ação integral, que acaba com o erro final. Ela tira fase, então se **confere a margem**. Se faltar, entra o avanço. O filtro vem por último, e só se houver ruído. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Projeto de PID: primeiro o PI, depois o PD", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/06%3A_Compensator_Design_with_Frequency_Response_Methods/6.03%3A_Frequency_Response_Design#Example_.5C(.5CPageIndex.7B5.7D.5C)", "partial": true },
       "week": 2
     },
     {
@@ -1731,6 +1740,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A curva para em 0,5, e a referência é 1. Só a **ação integral** continua agindo enquanto houver erro. O avanço e a derivada cuidam da oscilação, e o filtro cuida do ruído.",
+      "reference": { "title": "Controlador PI e o erro em regime", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/03%3A_Feedback_Control_System_Models/3.3%3A_PI_PD_and_PID_Controllers#PI_Controller" },
       "week": 2
     },
     {
@@ -1748,6 +1758,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Blocos em série somam as fases: −177,7 − 5,7 + 54,9 = −128,5°. Faltam 51,5° para −180°. O −3,4° é a margem **sem** o avanço, e 128,5 é a fase, não a margem. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Compensador em série: as fases se somam", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=143" },
       "week": 2
     },
     {
@@ -1765,6 +1776,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A regra é pôr o filtro **uma década acima** do corte: dez vezes 4. Em 4 rad/s, ele tiraria muita fase onde a margem é medida. Em 0,4, cortaria o próprio sinal. Em 400, deixaria passar quase todo o ruído. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Fase de um polo antes da frequência de corte", "by": "Swarthmore College", "url": "https://lpsa.swarthmore.edu/Bode/BodeHow.html#firstPhase", "partial": true },
       "week": 2
     },
     {
@@ -1782,6 +1794,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A fase de um filtro não cai de repente: o atraso começa antes. A uma década de distância, este já tira uns 6°. O módulo no corte quase não muda, e a ação integral continua lá. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Fase de um polo antes da frequência de corte", "by": "Swarthmore College", "url": "https://lpsa.swarthmore.edu/Bode/BodeHow.html#firstPhase" },
       "week": 2
     },
     {
@@ -1799,6 +1812,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Esse método precisa do ganho crítico e do período crítico, medidos quando a saída oscila sem parar. Se isso não acontece, não há o que medir. Os outros três usam a resposta em frequência.",
+      "reference": { "title": "Ziegler-Nichols em malha fechada", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.03%3A_PID_Tuning_via_Classical_Methods#Ziegler-Nichols_closed-loop_tuning_method", "partial": true },
       "week": 2
     },
     {
@@ -1820,6 +1834,7 @@
         2
       ],
       "explanation": "O ganho empurra o módulo inteiro para cima, e por isso o ponto em que ele vale 1 anda para a direita. A curva de fase não muda. O que muda é **onde** você a lê, e a margem muda por isso. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Mudar o ganho move o cruzamento em 0 dB", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=144" },
       "week": 2
     },
     {
@@ -1843,6 +1858,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A margem se lê na malha **aberta**: é ela que diz quanto falta para a instabilidade. A resposta ao degrau é a do sistema pronto, com a malha **fechada**. Trocar as duas dá número, sem nenhum erro na tela. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "python-control: margens com margin", "by": "python-control", "url": "https://python-control.readthedocs.io/en/latest/generated/control.margin.html#control-margin", "partial": true },
       "week": 2
     },
     {
@@ -1860,6 +1876,7 @@
       ],
       "answerIndex": 1,
       "explanation": "É uma soma com pesos: 2·1 + 1,5·2 − 0,5·4 = 2 + 3 − 2 = 3. Quem acha 7 somou a última parcela em vez de subtrair, e quem acha 5 a esqueceu.",
+      "reference": { "title": "Equações a diferenças", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=227" },
       "week": 3
     },
     {
@@ -1877,6 +1894,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Multiplique em cruz: (z − 0,5)U = (2z − 1)E. Divida por z: U − 0,5z⁻¹U = 2E − z⁻¹E. Cada z⁻¹ vira o valor **anterior**. O −0,5 muda de sinal ao passar para o outro lado, e é aí que nasce o erro mais comum.",
+      "reference": { "title": "Da equação a diferenças à função em z", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=228" },
       "week": 3
     },
     {
@@ -2181,6 +2199,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O conversor pega um valor e o segura até a próxima leitura. São dois degraus por segundo, então cada um dura 0,5 s. Quem responde 2 deu a **frequência**, em leituras por segundo, e não o período.",
+      "reference": { "title": "Controle digital: o período de amostragem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=223" },
       "week": 3
     },
     {
@@ -2198,6 +2217,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O mapa é $z = e^{sT}$: −3 vezes 0,1 dá −0,3 no expoente. Quem acha 0,05 esqueceu o T, e quem acha 1,35 perdeu o sinal. Um polo estável em s cai em z com módulo menor que 1.",
+      "reference": { "title": "Levar polos do plano s para o plano z", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=248" },
       "week": 3
     },
     {
@@ -2222,6 +2242,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: 0,9 está dentro do círculo de raio 1. A II é falsa, porque essa é a regra do **s**, do tempo contínuo. Em z, o que conta é o módulo do polo ser menor que 1. Um polo em −1,2 tem parte real negativa e é instável.",
+      "reference": { "title": "Estabilidade de sistemas discretos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=232" },
       "week": 3
     },
     {
@@ -2239,6 +2260,7 @@
       ],
       "answerIndex": 1,
       "explanation": "2Td/T = 0,2/0,1 = 2. Então q₁ = −2 · (1 + 2) = −6. Quem acha −4 esqueceu o 2 que multiplica Td. O peso do erro anterior é **negativo**: a ação reage a quanto o erro mudou.",
+      "reference": { "title": "PID digital: coeficientes q0, q1 e q2", "by": "M. Ahmed, curso CSE421", "url": "https://mnourgwad.github.io/CSE421/lectures/CSE421DigitalControlL11.pdf#page=11" },
       "week": 3
     },
     {
@@ -2262,6 +2284,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Depois de `e1 = e0`, o valor antigo se perdeu, e `e2 = e1` copia o mesmo número. O certo é andar de trás para a frente: primeiro `e2 = e1`, depois `e1 = e0`. Somar o `u` anterior está certo: é assim que a fórmula acumula.",
+      "reference": { "title": "PID digital em código", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=226" },
       "week": 3
     },
     {
@@ -2279,6 +2302,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A sonda é um sensor amostrado: ela só sabe o que viu no instante do teste. O que começa e acaba entre duas amostras não existe para quem mede. Na placa é igual, e por isso o período precisa ser curto perto da rapidez do sistema.",
+      "reference": { "title": "Sondas de contêiner", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-probes", "partial": true },
       "week": 3
     },
     {
@@ -2296,6 +2320,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Com condições iniciais nulas, $G(s) = \\frac{1}{s^2+5s+4}$. O denominador é (s + 1)(s + 4), que zera em −1 e −4. Quem responde 1 e 4 leu os números de dentro dos parênteses, sem trocar o sinal.",
+      "reference": { "title": "Definição de polo", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/02%3A_Transfer_Function_Models/2.01%3A_System_Poles_and_Zeros#Definition:_Transfer_Function_Poles" },
       "week": 4
     },
     {
@@ -2313,6 +2338,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Num polinômio de grau 3, com todos os coeficientes positivos, o produto dos dois do meio precisa ganhar do produto das pontas: 5 · 4 > 1 · K. O limite é K = 20. Quem acha 9 somou em vez de multiplicar.",
+      "reference": { "title": "Estabilidade de polinômios de 2º e 3º grau", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/04%3A_Control_System_Design_Objectives/4.01%3A_Stability_of_the_Closed-Loop_System#Stability_Determination_for_Low-Order_Polynomials" },
       "week": 4
     },
     {
@@ -2330,6 +2356,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O limite chega quando o módulo vale 1 nesse ponto: 0,25 vezes 4 dá 1. Responder 0,75 é medir a distância **somando**, mas o ganho multiplica. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 4
     },
     {
@@ -2625,6 +2652,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O valor final é 2, e o pico é 2,5. Passou 0,5, que é 25% **do valor final**. Quem responde 50% leu a diferença direto, como se o valor final fosse 1. Quem responde 20% dividiu pelo pico.",
+      "reference": { "title": "Sobressinal, tempo de pico e tempo de acomodação", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=24" },
       "week": 4
     },
     {
@@ -2642,6 +2670,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Nyquist olha a curva da malha **aberta** em relação ao ponto −1, e a curva pode vir de uma medição. Routh pede os coeficientes do polinômio. O valor final só vale depois de saber que o sistema é estável.",
+      "reference": { "title": "Nyquist com dados medidos", "by": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/ef34e49f4c79159fe0b1d8e1752bb8b5_MIT16_30F10_lec03.pdf#page=2" },
       "week": 4
     },
     {
@@ -2663,6 +2692,7 @@
         2
       ],
       "explanation": "No tempo contínuo, a parte real tem de ser negativa: −1 serve, e 0,5 não. No discreto, o módulo tem de ser menor que 1: 0,5 serve, e −1,2 não. O mesmo número, 0,5, muda de lado quando muda o mapa.",
+      "reference": { "title": "Estabilidade: do semiplano ao círculo unitário", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/07%3A_Design_of_Sampled-Data_Systems/7.03%3A_Stability_of_Sampled-Data_Systems#Stability_Region_in_the_Complex_Plane" },
       "week": 4
     },
     {
@@ -2680,6 +2710,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O erro é a referência menos a medida: 3 − 2 = 1. As 3 cópias são a referência, as 2 são a medida, e criar outra é a **ação de controle**. É o mesmo laço: medir, comparar e agir até o erro acabar.",
+      "reference": { "title": "Controladores: levar o estado atual ao desejado", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/architecture/controller/#padrão-controlador", "partial": true },
       "week": 4
     },
     {
@@ -3224,6 +3255,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Entre duas leituras, a ação fica parada, e isso atrasa a malha. O atraso come margem de fase, e a saída passa do ponto. As duas curvas acabam em 1, então a ação integral e a referência estão certas. Lembrete: fase é o atraso da onda, em graus. Está no módulo Trigonometria, de Matemática.",
+      "reference": { "title": "Segurador de ordem zero e a margem de fase", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/07%3A_Design_of_Sampled-Data_Systems/7.02%3A_Pulse_Transfer_Function#Zero-Order_Hold" },
       "week": 4
     }
   ],

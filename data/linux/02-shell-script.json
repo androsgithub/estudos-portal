@@ -25,7 +25,8 @@
         "`source +x ola.sh`"
       ],
       "answerIndex": 0,
-      "explanation": "Um arquivo novo nasce sem o `x`. O `chmod +x` acrescenta a permissão de executar, e o `ls -l` passa a mostrar `rwx`. Você só precisa fazer isso uma vez por arquivo."
+      "explanation": "Um arquivo novo nasce sem o `x`. O `chmod +x` acrescenta a permissão de executar, e o `ls -l` passa a mostrar `rwx`. Você só precisa fazer isso uma vez por arquivo.",
+      "reference": { "title": "Scripts de shell: permissão e primeira linha", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Scripts-1" }
     },
     {
       "id": "linux-m2-q02",
@@ -48,7 +49,8 @@
         "O bash só procura arquivos que pertencem ao root."
       ],
       "answerIndex": 1,
-      "explanation": "Sem barra no nome, o bash procura o comando nas pastas da variável **PATH**. A pasta atual não está nela, por segurança: um arquivo chamado `ls` numa pasta baixada poderia enganar você. O `./` diz o caminho."
+      "explanation": "Sem barra no nome, o bash procura o comando nas pastas da variável **PATH**. A pasta atual não está nela, por segurança: um arquivo chamado `ls` numa pasta baixada poderia enganar você. O `./` diz o caminho.",
+      "reference": { "title": "Onde o bash procura os comandos", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Search-and-Execution-1" }
     },
     {
       "id": "linux-m2-q03",
@@ -71,7 +73,8 @@
         "Diz ao leitor quem escreveu e revisou o arquivo."
       ],
       "answerIndex": 2,
-      "explanation": "O `#!` na **primeira** linha aponta o interpretador: aqui, o bash. Em qualquer outra linha, o `#` começa um comentário, que o bash ignora."
+      "explanation": "O `#!` na **primeira** linha aponta o interpretador: aqui, o bash. Em qualquer outra linha, o `#` começa um comentário, que o bash ignora.",
+      "reference": { "title": "O que é um script de shell", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch12.pt.html#_the_shell_script" }
     },
     {
       "id": "linux-m2-q04",
@@ -88,7 +91,8 @@
         "Sim: contam o `x` e a primeira linha do arquivo."
       ],
       "answerIndex": 3,
-      "explanation": "No Linux, a extensão é um aviso para as pessoas. Quem decide é a permissão de executar e a linha do `#!`. No Windows é diferente: lá, o `.exe` e o `.ps1` contam."
+      "explanation": "No Linux, a extensão é um aviso para as pessoas. Quem decide é a permissão de executar e a linha do `#!`. No Windows é diferente: lá, o `.exe` e o `.ps1` contam.",
+      "reference": { "title": "Scripts de shell: permissão e primeira linha", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Scripts-1", "partial": true }
     },
     {
       "id": "linux-m2-q05",
@@ -111,7 +115,8 @@
         2,
         4
       ],
-      "explanation": "Aqui o programa que você executa é o `bash`, e o arquivo é só o texto que ele lê. Por isso o `x` não faz falta. Nada muda no PATH nem nos comandos do shell."
+      "explanation": "Aqui o programa que você executa é o `bash`, e o arquivo é só o texto que ele lê. Por isso o `x` não faz falta. Nada muda no PATH nem nos comandos do shell.",
+      "reference": { "title": "Scripts de shell: permissão e primeira linha", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Scripts-1", "partial": true }
     },
     {
       "id": "linux-m2-q06",
@@ -128,7 +133,8 @@
         "Aparece `/home/ana`, e você passa a estar em `/`."
       ],
       "answerIndex": 0,
-      "explanation": "O script roda em **outro bash**, que tem a sua própria pasta atual. Ele foi a `/` e se encerrou, sem mexer no seu. Para os comandos valerem no seu shell, use `source ir.sh`."
+      "explanation": "O script roda em **outro bash**, que tem a sua própria pasta atual. Ele foi a `/` e se encerrou, sem mexer no seu. Para os comandos valerem no seu shell, use `source ir.sh`.",
+      "reference": { "title": "O ambiente em que cada comando roda", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Execution-Environment-1" }
     },
     {
       "id": "linux-m2-q07",
@@ -145,7 +151,8 @@
         "`chmod 711 ola.sh`"
       ],
       "answerIndex": 1,
-      "explanation": "Dono: 4 + 2 + 1 = 7. Grupo e outros: 4 + 1 = 5. É o que a aula mostra depois do `chmod +x`: o arquivo passa de 644 para 755."
+      "explanation": "Dono: 4 + 2 + 1 = 7. Grupo e outros: 4 + 1 = 5. É o que a aula mostra depois do `chmod +x`: o arquivo passa de 644 para 755.",
+      "reference": { "title": "O comando chmod e os números das permissões", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/chmod.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m2-q08",
@@ -168,7 +175,8 @@
         "O Ubuntu não tem o bash na pasta que a linha diz."
       ],
       "answerIndex": 2,
-      "explanation": "O Windows termina as linhas com **dois** caracteres, e o Linux, com um. O que sobra gruda no fim de `/bin/bash`, e o sistema procura um programa com esse nome estranho. No editor, salve com fim de linha **LF**."
+      "explanation": "O Windows termina as linhas com **dois** caracteres, e o Linux, com um. O que sobra gruda no fim de `/bin/bash`, e o sistema procura um programa com esse nome estranho. No editor, salve com fim de linha **LF**.",
+      "reference": { "title": "Fim de linha do Windows em um script", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC1017#rationale" }
     },
     {
       "id": "linux-m2-q09",
@@ -191,7 +199,8 @@
         "Com os espaços, ele leu `nome` como um comando."
       ],
       "answerIndex": 3,
-      "explanation": "Uma linha do shell começa pelo comando, e o espaço separa os argumentos. Em `nome = Ana`, o comando seria `nome`. O certo é `nome=Ana`, tudo junto."
+      "explanation": "Uma linha do shell começa pelo comando, e o espaço separa os argumentos. Em `nome = Ana`, o comando seria `nome`. O certo é `nome=Ana`, tudo junto.",
+      "reference": { "title": "Sem espaços em volta do = ao criar variável", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC1068#rationale" }
     },
     {
       "id": "linux-m2-q10",
@@ -214,7 +223,8 @@
         "`Oi, nome`"
       ],
       "answerIndex": 0,
-      "explanation": "Dentro de aspas **simples**, nada muda: o cifrão é só um caractere. Com aspas duplas, apareceria `Oi, Bruno`."
+      "explanation": "Dentro de aspas **simples**, nada muda: o cifrão é só um caractere. Com aspas duplas, apareceria `Oi, Bruno`.",
+      "reference": { "title": "Aspas simples não trocam a variável pelo valor", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2016#problematic-code" }
     },
     {
       "id": "linux-m2-q11",
@@ -237,7 +247,8 @@
         "O bash não aceita uma variável no começo de um texto."
       ],
       "answerIndex": 1,
-      "explanation": "O `_` pode fazer parte de um nome. Então o bash leu até onde deu: `nome_velho`. As chaves mostram onde o nome termina: `\"${nome}_velho.txt\"`."
+      "explanation": "O `_` pode fazer parte de um nome. Então o bash leu até onde deu: `nome_velho`. As chaves mostram onde o nome termina: `\"${nome}_velho.txt\"`.",
+      "reference": { "title": "Usar o valor de uma variável com ${ }", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Shell-Parameter-Expansion-1" }
     },
     {
       "id": "linux-m2-q12",
@@ -258,7 +269,8 @@
         0,
         2
       ],
-      "explanation": "As aspas duplas deixam passar o que começa com cifrão: variáveis e comandos. O `*` e o `~` viram texto comum. Por isso, `\"~/docs\"` não leva à sua pasta pessoal."
+      "explanation": "As aspas duplas deixam passar o que começa com cifrão: variáveis e comandos. O `*` e o `~` viram texto comum. Por isso, `\"~/docs\"` não leva à sua pasta pessoal.",
+      "reference": { "title": "Como o shell processa uma linha", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch12.pt.html#_the_shell_command_line_processing_sequence" }
     },
     {
       "id": "linux-m2-q13",
@@ -275,7 +287,8 @@
         "`$hoje=(date)`"
       ],
       "answerIndex": 2,
-      "explanation": "O `$( )` roda o comando e entrega o que ele escreveria na tela. Com aspas, você guarda só a palavra `date`. E o cifrão não entra na hora de criar a variável."
+      "explanation": "O `$( )` roda o comando e entrega o que ele escreveria na tela. Com aspas, você guarda só a palavra `date`. E o cifrão não entra na hora de criar a variável.",
+      "reference": { "title": "Guardar a saída de um comando com $( )", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Substitution-1" }
     },
     {
       "id": "linux-m2-q14",
@@ -299,7 +312,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "O comando roda **uma vez**, na criação. A variável guarda o texto que ele deixou, e não o comando. Para ter a hora nova, crie a variável de novo."
+      "explanation": "O comando roda **uma vez**, na criação. A variável guarda o texto que ele deixou, e não o comando. Para ter a hora nova, crie a variável de novo.",
+      "reference": { "title": "O que o bash faz antes de rodar um comando", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Simple-Command-Expansion-1" }
     },
     {
       "id": "linux-m2-q15",
@@ -322,7 +336,8 @@
         "Dois arquivos: `nota` e `antiga.txt`"
       ],
       "answerIndex": 3,
-      "explanation": "O bash troca a variável pelo valor e **depois** separa o texto nos espaços. O `rm` recebe dois nomes. Com `rm \"$arq\"`, o valor chega inteiro. Se existisse um arquivo chamado `nota`, ele seria apagado por engano."
+      "explanation": "O bash troca a variável pelo valor e **depois** separa o texto nos espaços. O `rm` recebe dois nomes. Com `rm \"$arq\"`, o valor chega inteiro. Se existisse um arquivo chamado `nota`, ele seria apagado por engano.",
+      "reference": { "title": "Como o bash separa um valor nos espaços", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Word-Splitting-1" }
     },
     {
       "id": "linux-m2-q16",
@@ -339,7 +354,8 @@
         "O script só lê variáveis com o nome em maiúsculas."
       ],
       "answerIndex": 0,
-      "explanation": "Cada processo tem as suas próprias variáveis. Para o seu bash passar uma cópia aos programas que ele inicia, use `export nome`. É o mesmo motivo pelo qual um `cd` no script não muda a sua pasta."
+      "explanation": "Cada processo tem as suas próprias variáveis. Para o seu bash passar uma cópia aos programas que ele inicia, use `export nome`. É o mesmo motivo pelo qual um `cd` no script não muda a sua pasta.",
+      "reference": { "title": "O ambiente em que cada comando roda", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Command-Execution-Environment-1" }
     },
     {
       "id": "linux-m2-q17",
@@ -356,7 +372,8 @@
         "Ana, Rui, 3"
       ],
       "answerIndex": 1,
-      "explanation": "O primeiro valor depois do nome do script vai para `$1`, e o segundo, para `$2`. O `$#` conta só os valores: o nome do script, que está em `$0`, não entra na conta."
+      "explanation": "O primeiro valor depois do nome do script vai para `$1`, e o segundo, para `$2`. O `$#` conta só os valores: o nome do script, que está em `$0`, não entra na conta.",
+      "reference": { "title": "Parâmetros do shell: $1, $# e outros", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch12.pt.html#_shell_parameters" }
     },
     {
       "id": "linux-m2-q18",
@@ -373,7 +390,8 @@
         "O nome `./abrir.sh`"
       ],
       "answerIndex": 2,
-      "explanation": "Quem separa é o bash, antes de o script começar. Para ele, o espaço separa um argumento do outro. Com `\"minha foto.jpg\"`, entre aspas, o nome inteiro chega em `$1`."
+      "explanation": "Quem separa é o bash, antes de o script começar. Para ele, o espaço separa um argumento do outro. Com `\"minha foto.jpg\"`, entre aspas, o nome inteiro chega em `$1`.",
+      "reference": { "title": "Um comando e os seus argumentos", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Simple-Commands-1" }
     },
     {
       "id": "linux-m2-q19",
@@ -390,7 +408,8 @@
         "Para avisar a pessoa quando falta um valor."
       ],
       "answerIndex": 3,
-      "explanation": "Se falta um valor, o `$1` fica vazio e o bash **não** reclama. O script seguiria com um buraco no comando. Conferir a contagem permite parar cedo, com um aviso claro."
+      "explanation": "Se falta um valor, o `$1` fica vazio e o bash **não** reclama. O script seguiria com um buraco no comando. Conferir a contagem permite parar cedo, com um aviso claro.",
+      "reference": { "title": "Conferir a quantidade de argumentos", "by": "The Linux Documentation Project", "url": "https://tldp.org/LDP/Bash-Beginners-Guide/html/sect_07_02.html#sect_07_02_01_03" }
     },
     {
       "id": "linux-m2-q20",
@@ -407,7 +426,8 @@
         "Por `read`, porque um argumento só vale de manhã."
       ],
       "answerIndex": 0,
-      "explanation": "O `read` para e espera alguém digitar. Sem ninguém na frente do teclado, o script não recebe a resposta. O argumento já vem junto com o comando."
+      "explanation": "O `read` para e espera alguém digitar. Sem ninguém na frente do teclado, o script não recebe a resposta. O argumento já vem junto com o comando.",
+      "reference": { "title": "A entrada padrão de um serviço automático", "by": "systemd", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#StandardInput=", "partial": true }
     },
     {
       "id": "linux-m2-q21",
@@ -430,7 +450,8 @@
         "O `echo` precisa de um cifrão antes da palavra `Oi`."
       ],
       "answerIndex": 1,
-      "explanation": "Com o cifrão, o bash troca `$nome` pelo valor **antes** de chamar o `read`. Como a variável ainda está vazia, o `read` não fica sabendo onde guardar. O certo é `read nome`."
+      "explanation": "Com o cifrão, o bash troca `$nome` pelo valor **antes** de chamar o `read`. Como a variável ainda está vazia, o `read` não fica sabendo onde guardar. O certo é `read nome`.",
+      "reference": { "title": "O read recebe o nome da variável", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2229#rationale" }
     },
     {
       "id": "linux-m2-q22",
@@ -447,7 +468,8 @@
         "`wc -l '$@'`"
       ],
       "answerIndex": 2,
-      "explanation": "O `\"$@\"` entrega todos os argumentos, cada um inteiro. O `\"$1\"` só leva o primeiro, e o `\"$#\"` é um número. Entre aspas simples, o `wc` procuraria um arquivo chamado `$@`."
+      "explanation": "O `\"$@\"` entrega todos os argumentos, cada um inteiro. O `\"$1\"` só leva o primeiro, e o `\"$#\"` é um número. Entre aspas simples, o `wc` procuraria um arquivo chamado `$@`.",
+      "reference": { "title": "Todos os argumentos com \"$@\"", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#index-_0040" }
     },
     {
       "id": "linux-m2-q23",
@@ -464,7 +486,8 @@
         "3, porque o bash troca o `*` antes de rodar."
       ],
       "answerIndex": 3,
-      "explanation": "É o seu bash que troca `*.txt` pelos nomes que encontra. O script já recebe três argumentos e nem sabe que houve um asterisco. Com `\"*.txt\"`, entre aspas, ele receberia um só."
+      "explanation": "É o seu bash que troca `*.txt` pelos nomes que encontra. O script já recebe três argumentos e nem sabe que houve um asterisco. Com `\"*.txt\"`, entre aspas, ele receberia um só.",
+      "reference": { "title": "Como o bash troca o * por nomes de arquivo", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Filename-Expansion-1" }
     },
     {
       "id": "linux-m2-q24",
@@ -481,7 +504,8 @@
         "Um erro, pois o `read` não lê `|`."
       ],
       "answerIndex": 0,
-      "explanation": "O `read` lê a **entrada padrão**. Quase sempre ela é o teclado, mas o `|` põe no lugar a saída do outro comando. É assim que se testa um script que faz perguntas."
+      "explanation": "O `read` lê a **entrada padrão**. Quase sempre ela é o teclado, mas o `|` põe no lugar a saída do outro comando. É assim que se testa um script que faz perguntas.",
+      "reference": { "title": "Pipes no bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Pipelines-1" }
     },
     {
       "id": "linux-m2-q25",
@@ -498,7 +522,8 @@
         "Que ele não existe."
       ],
       "answerIndex": 1,
-      "explanation": "Todo comando deixa um número ao terminar. **Zero** é sucesso, e qualquer outro, até 255, é algum tipo de problema. Faz sentido: há um jeito só de dar certo e muitos de dar errado."
+      "explanation": "Todo comando deixa um número ao terminar. **Zero** é sucesso, e qualquer outro, até 255, é algum tipo de problema. Faz sentido: há um jeito só de dar certo e muitos de dar errado.",
+      "reference": { "title": "O valor de retorno de um comando", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_return_value_of_the_command" }
     },
     {
       "id": "linux-m2-q26",
@@ -521,7 +546,8 @@
         "2, porque dois comandos já rodaram."
       ],
       "answerIndex": 2,
-      "explanation": "O `$?` guarda só o resultado do **último** comando, e o último foi o `echo oi`. Para usar o do `ls`, leia o `$?` logo depois dele ou guarde: `r=$?`."
+      "explanation": "O `$?` guarda só o resultado do **último** comando, e o último foi o `echo oi`. Para usar o do `ls`, leia o `$?` logo depois dele ou guarde: `r=$?`.",
+      "reference": { "title": "Parâmetros do shell: $1, $# e outros", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch12.pt.html#_shell_parameters" }
     },
     {
       "id": "linux-m2-q27",
@@ -544,7 +570,8 @@
         "O número que o `grep` deixou no fim."
       ],
       "answerIndex": 3,
-      "explanation": "O `if` **roda** o comando e olha o status: com 0, entra no `then`. O `grep` termina com 0 quando acha a palavra e com 1 quando não acha. O `-q` só evita mostrar as linhas."
+      "explanation": "O `if` **roda** o comando e olha o status: com 0, entra no `then`. O `grep` termina com 0 quando acha a palavra e com 1 quando não acha. O `-q` só evita mostrar as linhas.",
+      "reference": { "title": "O if do bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Conditional-Constructs-1" }
     },
     {
       "id": "linux-m2-q28",
@@ -567,7 +594,8 @@
         "Um par de aspas no `then`."
       ],
       "answerIndex": 0,
-      "explanation": "O `[` é um **comando**, como o `ls`. Sem o espaço, o bash junta tudo e procura um comando chamado `[sim`. O certo é `[ \"$1\" = \"sim\" ]`, com espaço também antes do `]`."
+      "explanation": "O `[` é um **comando**, como o `ls`. Sem o espaço, o bash junta tudo e procura um comando chamado `[sim`. O certo é `[ \"$1\" = \"sim\" ]`, com espaço também antes do `]`.",
+      "reference": { "title": "O comando test e os colchetes", "by": "GNU", "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html#test_003a-Check-file-types-and-compare-values" }
     },
     {
       "id": "linux-m2-q29",
@@ -584,7 +612,8 @@
         "O `cp` espera a pasta ser apagada."
       ],
       "answerIndex": 1,
-      "explanation": "O `&&` só roda o segundo comando se o primeiro terminar com 0. Aqui, o cuidado atrapalha: a pasta existir não é um problema. Com `mkdir -p`, o comando não reclama, e a cópia é feita."
+      "explanation": "O `&&` só roda o segundo comando se o primeiro terminar com 0. Aqui, o cuidado atrapalha: a pasta existir não é um problema. Com `mkdir -p`, o comando não reclama, e a cópia é feita.",
+      "reference": { "title": "Encadear comandos e redirecionar saídas", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch01.pt.html#_typical_command_sequences_and_shell_redirection" }
     },
     {
       "id": "linux-m2-q30",
@@ -607,7 +636,8 @@
         2,
         4
       ],
-      "explanation": "Diferente de zero nem sempre é defeito. No `grep` e no `[ ]`, é só a resposta \"não\". O `echo` e o `ls` fizeram o que você pediu, então terminam com 0."
+      "explanation": "Diferente de zero nem sempre é defeito. No `grep` e no `[ ]`, é só a resposta \"não\". O `echo` e o `ls` fizeram o que você pediu, então terminam com 0.",
+      "reference": { "title": "O número que cada comando deixa ao terminar", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Exit-Status-1", "partial": true }
     },
     {
       "id": "linux-m2-q31",
@@ -624,7 +654,8 @@
         "O teste deu errado, e o `9` guarda o seu erro."
       ],
       "answerIndex": 2,
-      "explanation": "Para o bash, `>` é redirecionamento, mesmo dentro de `[ ]`. Para comparar números, use letras: `-gt` (maior), `-lt` (menor), `-eq` (igual) e `-ne` (diferente)."
+      "explanation": "Para o bash, `>` é redirecionamento, mesmo dentro de `[ ]`. Para comparar números, use letras: `-gt` (maior), `-lt` (menor), `-eq` (igual) e `-ne` (diferente).",
+      "reference": { "title": "O > dentro de [ ] é um redirecionamento", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2065" }
     },
     {
       "id": "linux-m2-q32",
@@ -647,7 +678,8 @@
         "Apaga os `.tmp` da pasta em que o script já estava."
       ],
       "answerIndex": 3,
-      "explanation": "Por padrão, um erro **não** para o script. O `cd` falhou, a pasta atual não mudou, e o `rm` rodou no lugar errado. Escreva `cd /mnt/pendrive || exit 1`."
+      "explanation": "Por padrão, um erro **não** para o script. O `cd` falhou, a pasta atual não mudou, e o `rm` rodou no lugar errado. Escreva `cd /mnt/pendrive || exit 1`.",
+      "reference": { "title": "O que acontece quando o cd falha em um script", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2164#rationale" }
     },
     {
       "id": "linux-m2-q33",
@@ -670,7 +702,8 @@
         "4, contando também o nome `x`."
       ],
       "answerIndex": 0,
-      "explanation": "O `for` passa uma vez por item. As aspas fazem de `pão de queijo` um item só. Sem elas, seriam cinco voltas, uma para cada palavra."
+      "explanation": "O `for` passa uma vez por item. As aspas fazem de `pão de queijo` um item só. Sem elas, seriam cinco voltas, uma para cada palavra.",
+      "reference": { "title": "Os laços for e while do bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Looping-Constructs-1" }
     },
     {
       "id": "linux-m2-q34",
@@ -687,7 +720,8 @@
         "`mv \"$f.txt\" \"${f}.md\"`"
       ],
       "answerIndex": 1,
-      "explanation": "O `${f%.txt}` é o valor de `f` sem o `.txt` do final: `nota`. Depois é só juntar `.md`. A origem vem antes do destino, como em todo `mv`."
+      "explanation": "O `${f%.txt}` é o valor de `f` sem o `.txt` do final: `nota`. Depois é só juntar `.md`. A origem vem antes do destino, como em todo `mv`.",
+      "reference": { "title": "Parâmetros do shell: $1, $# e outros", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch12.pt.html#_shell_parameters" }
     },
     {
       "id": "linux-m2-q35",
@@ -704,7 +738,8 @@
         "Até o último comando de dentro mostrar algum erro na tela."
       ],
       "answerIndex": 2,
-      "explanation": "É a mesma regra do `if`: ele roda o comando e olha o status. Enquanto for 0, repete. O contador é só um jeito comum de fazer o teste mudar."
+      "explanation": "É a mesma regra do `if`: ele roda o comando e olha o status. Enquanto for 0, repete. O contador é só um jeito comum de fazer o teste mudar.",
+      "reference": { "title": "Os laços for e while do bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Looping-Constructs-1" }
     },
     {
       "id": "linux-m2-q36",
@@ -727,7 +762,8 @@
         "Escreve 3 sem parar, até você usar Ctrl+C."
       ],
       "answerIndex": 3,
-      "explanation": "Nada dentro do laço muda o `n`, então o teste dá sempre certo. Falta uma linha como `n=$((n - 1))`. O Ctrl+C interrompe o programa que está rodando."
+      "explanation": "Nada dentro do laço muda o `n`, então o teste dá sempre certo. Falta uma linha como `n=$((n - 1))`. O Ctrl+C interrompe o programa que está rodando.",
+      "reference": { "title": "Os laços for e while do bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Looping-Constructs-1" }
     },
     {
       "id": "linux-m2-q37",
@@ -744,7 +780,8 @@
         "O segundo deixa de fora os arquivos vazios."
       ],
       "answerIndex": 0,
-      "explanation": "O `$(ls)` devolve um texto só, e o bash o separa em cada espaço: `minha nota.txt` vira dois itens. O `*` já entrega um nome por vez, inteiro."
+      "explanation": "O `$(ls)` devolve um texto só, e o bash o separa em cada espaço: `minha nota.txt` vira dois itens. O `*` já entrega um nome por vez, inteiro.",
+      "reference": { "title": "Percorrer arquivos sem usar o ls", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2045#rationale" }
     },
     {
       "id": "linux-m2-q38",
@@ -768,7 +805,8 @@
         "As asserções I e II são proposições falsas."
       ],
       "answerIndex": 0,
-      "explanation": "O `f` recebe o texto `*.jpg`, como se fosse um arquivo. Por isso, muitos scripts começam o laço com um teste: `[ -e \"$f\" ]`."
+      "explanation": "O `f` recebe o texto `*.jpg`, como se fosse um arquivo. Por isso, muitos scripts começam o laço com um teste: `[ -e \"$f\" ]`.",
+      "reference": { "title": "Como o bash troca o * por nomes de arquivo", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Filename-Expansion-1" }
     },
     {
       "id": "linux-m2-q39",
@@ -785,7 +823,8 @@
         "Três fotos, porque o `mv` recusa a segunda."
       ],
       "answerIndex": 1,
-      "explanation": "O `mv` troca o destino **sem perguntar**. Cada volta apaga a foto anterior. Antes de rodar, troque `mv` por `echo mv` e leia a lista: os destinos iguais saltam aos olhos."
+      "explanation": "O `mv` troca o destino **sem perguntar**. Cada volta apaga a foto anterior. Antes de rodar, troque `mv` por `echo mv` e leia a lista: os destinos iguais saltam aos olhos.",
+      "reference": { "title": "O comando mv: mover e renomear", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/mv.1.pt_BR.html#DESCRI%C3%87%C3%83O" }
     },
     {
       "id": "linux-m2-q40",
@@ -808,7 +847,8 @@
         "Uma linha só, porque o `read` lê o arquivo de uma vez."
       ],
       "answerIndex": 2,
-      "explanation": "O `<` põe o arquivo no lugar do teclado. Cada `read` pega uma linha inteira. Quando elas acabam, o `read` termina com um número diferente de 0, e o `while` para."
+      "explanation": "O `<` põe o arquivo no lugar do teclado. Cada `read` pega uma linha inteira. Quando elas acabam, o `read` termina com um número diferente de 0, e o `while` para.",
+      "reference": { "title": "Ler um arquivo linha por linha", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2013" }
     },
     {
       "id": "linux-m2-q41",
@@ -825,7 +865,8 @@
         "`tar -czf copia.tar.gz docs`"
       ],
       "answerIndex": 3,
-      "explanation": "O `c` cria, o `z` comprime e o `f` diz que o **próximo** texto é o nome do arquivo. Por isso a cópia vem antes da pasta. O `x` extrai, e o `t` só lista."
+      "explanation": "O `c` cria, o `z` comprime e o `f` diz que o **próximo** texto é o nome do arquivo. Por isso a cópia vem antes da pasta. O `x` extrai, e o `t` só lista.",
+      "reference": { "title": "Criar um arquivo com tar -c e -f", "by": "GNU", "url": "https://www.gnu.org/software/tar/manual/tar.html#Short-Forms-with-create" }
     },
     {
       "id": "linux-m2-q42",
@@ -842,7 +883,8 @@
         "Se o script falhar, a cópia é feita outra vez."
       ],
       "answerIndex": 0,
-      "explanation": "No mesmo disco, um defeito leva o original e a cópia. Outra pasta só protege de um erro seu, como apagar um arquivo sem querer."
+      "explanation": "No mesmo disco, um defeito leva o original e a cópia. Outra pasta só protege de um erro seu, como apagar um arquivo sem querer.",
+      "reference": { "title": "Política de cópias de segurança", "by": "Debian", "url": "https://www.debian.org/doc/manuals/debian-reference/ch10.pt.html#_backup_and_recovery_policy" }
     },
     {
       "id": "linux-m2-q43",
@@ -859,7 +901,8 @@
         "O Linux lê a data do nome e avisa se é velha."
       ],
       "answerIndex": 1,
-      "explanation": "O `ls` ordena pelos caracteres, da esquerda para a direita. Com o dia na frente, 02 de janeiro de 2027 apareceria antes de 30 de dezembro de 2026. Use `date +%Y-%m-%d`."
+      "explanation": "O `ls` ordena pelos caracteres, da esquerda para a direita. Com o dia na frente, 02 de janeiro de 2027 apareceria antes de 30 de dezembro de 2026. Use `date +%Y-%m-%d`.",
+      "reference": { "title": "Datas que ficam em ordem como texto", "by": "IETF", "url": "https://datatracker.ietf.org/doc/html/rfc3339#section-5.1" }
     },
     {
       "id": "linux-m2-q44",
@@ -876,7 +919,8 @@
         "Com as antigas, porque o `tar` as recupera."
       ],
       "answerIndex": 2,
-      "explanation": "Nada se desfaz sozinho. Por isso a ordem é: copiar, **conferir** e só então apagar. Com `if tar …; then`, a parte que apaga só roda se a cópia deu certo."
+      "explanation": "Nada se desfaz sozinho. Por isso a ordem é: copiar, **conferir** e só então apagar. Com `if tar …; then`, a parte que apaga só roda se a cópia deu certo.",
+      "reference": { "title": "Quando apagar as cópias antigas", "by": "cPanel", "url": "https://docs.cpanel.net/knowledge-base/backup/backup-retention-behavior/#standard-backup-retention-behavior", "partial": true }
     },
     {
       "id": "linux-m2-q45",
@@ -899,7 +943,8 @@
         2,
         4
       ],
-      "explanation": "O `mountpoint` diz se o disco está ligado naquela pasta. Sem ele, a cópia iria para o disco do computador. O `tar -tzf` lê a cópia inteira, e falha se ela estiver cortada."
+      "explanation": "O `mountpoint` diz se o disco está ligado naquela pasta. Sem ele, a cópia iria para o disco do computador. O `tar -tzf` lê a cópia inteira, e falha se ela estiver cortada.",
+      "reference": { "title": "Uso geral do tar e o número que ele devolve", "by": "GNU", "url": "https://www.gnu.org/software/tar/manual/tar.html#General-Synopsis-of-tar", "partial": true }
     },
     {
       "id": "linux-m2-q46",
@@ -916,7 +961,8 @@
         "As cópias de 12 e de 30 dias"
       ],
       "answerIndex": 3,
-      "explanation": "O `+10` quer dizer **mais** de 10 dias. Rode primeiro sem o `-delete` e leia a lista. E mantenha o `-name`: sem ele, o `find` apagaria qualquer arquivo antigo daquela pasta."
+      "explanation": "O `+10` quer dizer **mais** de 10 dias. Rode primeiro sem o `-delete` e leia a lista. E mantenha o `-name`: sem ele, o `find` apagaria qualquer arquivo antigo daquela pasta.",
+      "reference": { "title": "O teste -mtime do find", "by": "Debian", "url": "https://manpages.debian.org/trixie/manpages-pt-br/find.1.pt_BR.html#mtime", "partial": true }
     },
     {
       "id": "linux-m2-q47",
@@ -933,7 +979,8 @@
         "Nada, porque as aspas o protegem."
       ],
       "answerIndex": 0,
-      "explanation": "Uma variável que não existe vira **nada**, e sobra `/*`: a raiz. As aspas não ajudam aqui. Escreva `\"${destino:?}\"/*`: com a variável vazia, o bash para o script antes do `rm`."
+      "explanation": "Uma variável que não existe vira **nada**, e sobra `/*`: a raiz. As aspas não ajudam aqui. Escreva `\"${destino:?}\"/*`: com a variável vazia, o bash para o script antes do `rm`.",
+      "reference": { "title": "Evitar que rm \"$var\"/* apague a raiz", "by": "ShellCheck", "url": "https://www.shellcheck.net/wiki/SC2115#rationale" }
     },
     {
       "id": "linux-m2-q48",
@@ -950,7 +997,8 @@
         "Trocar o `>>` por `|`, que leva os dois juntos."
       ],
       "answerIndex": 1,
-      "explanation": "O `>>` leva só a saída 1. Os erros saem pela 2, que não foi para o arquivo. O certo é `tar … >> copia.log 2>&1`, nessa ordem."
+      "explanation": "O `>>` leva só a saída 1. Os erros saem pela 2, que não foi para o arquivo. O certo é `tar … >> copia.log 2>&1`, nessa ordem.",
+      "reference": { "title": "Redirecionamentos no bash", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Redirections-1" }
     }
   ],
   "flashcards": [

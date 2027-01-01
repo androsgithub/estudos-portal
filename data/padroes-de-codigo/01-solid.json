@@ -16,6 +16,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Quando cada caminho tem a sua cópia da regra, uma muda e a outra fica para trás. O conserto é um lugar só para cancelar, que os dois caminhos chamam.",
+      "reference": { "title": "Não repetir a mesma regra em dois lugares", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles#dont-repeat-yourself-dry" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Pergunte: se uma mudar, a outra **tem** que mudar? O desconto é decisão de vendas, e a multa, do financeiro. São duas regras que hoje se parecem.",
+      "reference": { "title": "Não repetir a mesma regra em dois lugares", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles#dont-repeat-yourself-dry" },
       "week": 1
     },
     {
@@ -59,6 +61,7 @@
         2
       ],
       "explanation": "Cada `bool` é um \"é quase igual, só que\". O `null` mostra que aquele parâmetro é de outro caso. Ser usada em dois lugares e ter um assunto só são sinais bons.",
+      "reference": { "title": "Parâmetro que muda o que a função faz", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/FlagArgument.html", "partial": true },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Com `private set`, só a própria classe escreve em `Status`. O compilador recusa a linha, e ninguém consegue pular o resto da regra, como liberar a reserva.",
+      "reference": { "title": "Propriedade com private set", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/programming-guide/classes-and-structs/properties#access-control" },
       "week": 1
     },
     {
@@ -98,6 +102,7 @@
       ],
       "answerIndex": 1,
       "explanation": "É o \"peça, não pergunte\". Quem chama só conhece o nome da ação. Se a regra ganhar um passo, só o `Pedido` muda.",
+      "reference": { "title": "Peça ao objeto, em vez de perguntar", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/TellDontAsk.html" },
       "week": 1
     },
     {
@@ -115,6 +120,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O IP de um container muda. Com o nome, só um lugar sabe o endereço. No código é igual: depender de pouca coisa, e do que muda pouco.",
+      "reference": { "title": "O serviço do Compose mantém o nome, e o IP muda", "by": "Docker", "url": "https://docs.docker.com/compose/how-tos/networking/#updating-containers-on-the-network" },
       "week": 1
     },
     {
@@ -132,6 +138,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Se vendas e financeiro pedem mudanças na mesma classe, ela tem dois motivos. Tamanho é só uma pista: uma classe grande pode ter um assunto só.",
+      "reference": { "title": "Uma classe muda por quem pede a mudança", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html" },
       "week": 2
     },
     {
@@ -154,6 +161,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `_` pega tudo o que não foi citado. Sem ele, o compilador avisaria do caso esquecido. Se precisar do caso geral, faça-o lançar um erro.",
+      "reference": { "title": "O descarte no switch aceita qualquer valor", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/operators/patterns#discard-pattern" },
       "week": 2
     },
     {
@@ -175,6 +183,7 @@
         3
       ],
       "explanation": "Quando a **conta** é a mesma e só os números mudam, dado basta. Vire classe quando uma entrega tiver uma conta diferente.",
+      "reference": { "title": "Tipos novos como dados, e não como classes", "by": "Robert Nystrom", "url": "https://gameprogrammingpatterns.com/type-object.html#a-class-for-a-class" },
       "week": 2
     },
     {
@@ -192,6 +201,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O recibo é do financeiro, e o total, de vendas. Cada um precisa do seu lugar, para a mudança de um não atingir o outro.",
+      "reference": { "title": "Os princípios SOLID, um por um", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html" },
       "week": 2
     },
     {
@@ -216,6 +226,7 @@
       "keepOptionOrder": true,
       "answerIndex": 3,
       "explanation": "Um `switch` curto e único é claro, e o compilador ainda avisa do caso esquecido. O problema é a **repetição**: aí, esquecer uma das cópias vira defeito.",
+      "reference": { "title": "Quando um switch é um problema", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/smells/switch-statements" },
       "week": 2
     },
     {
@@ -233,6 +244,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O que não foi editado continua coberto pelos testes de antes, que o pipeline roda do mesmo jeito. Revisar soma é mais fácil que revisar mudança.",
+      "reference": { "title": "Crescer só com código novo", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html" },
       "week": 2
     },
     {
@@ -255,6 +267,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O índice do dicionário lança `KeyNotFoundException`. O tipo é igual, mas o **combinado** mudou. Devolver `null`, lançar ou avisar faz parte dele.",
+      "reference": { "title": "Os princípios SOLID, um por um", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html", "partial": true },
       "week": 3
     },
     {
@@ -277,6 +290,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O vetor tem tamanho fixo e recusa o `Add` ao rodar. Quem só quer ler deve pedir `IReadOnlyList<int>`, que nem tem `Add`.",
+      "reference": { "title": "O Add de um vetor sempre lança um erro", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.array?view=net-11.0#explicit-interface-implementations" },
       "week": 3
     },
     {
@@ -298,6 +312,7 @@
         2
       ],
       "explanation": "Entradas aceitas, saídas possíveis e o jeito de falhar são promessas a quem usa. Um **teste de contrato** confere as três em todas as versões.",
+      "reference": { "title": "Contrato de um método: o que exige e o que promete", "by": "Eiffel Software", "url": "https://www.eiffel.org/doc/eiffel/ET-_Design_by_Contract_%28tm%29%2C_Assertions_and_Exceptions#Preconditions", "partial": true },
       "week": 3
     },
     {
@@ -315,6 +330,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O serviço pode continuar inteiro e cumprir uma interface pequena, como `IDisponibilidade`. A tela não consegue mais zerar o estoque, e o teste dela fica simples.",
+      "reference": { "title": "Os princípios SOLID, um por um", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html" },
       "week": 3
     },
     {
@@ -337,6 +353,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Quem agenda recebe um número e segue em frente. A versão vazia precisa ser honesta: dizer \"não agendado\" na resposta, ou falhar.",
+      "reference": { "title": "Os princípios SOLID, um por um", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html", "partial": true },
       "week": 3
     },
     {
@@ -354,6 +371,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A aparência promete um uso, no botão e na interface. Quem mostra a forma precisa cumprir o comportamento, ou quem usa é enganado.",
+      "reference": { "title": "Os princípios SOLID, um por um", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html" },
       "week": 3
     },
     {
@@ -376,6 +394,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A peça chega pronta, então houve injeção. Mas a regra ainda depende da classe concreta do fornecedor. Falta uma interface **da regra** no meio.",
+      "reference": { "title": "Injeção e inversão de dependência são coisas diferentes", "by": "Brett Schuchert", "url": "https://martinfowler.com/articles/dipInTheWild.html#RefactoringVersusFactoring" },
       "week": 4
     },
     {
@@ -393,6 +412,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A porta fala a língua da regra. Se ela copia os nomes e os campos da API de fora, trocar de fornecedor muda a regra também, e nada foi invertido.",
+      "reference": { "title": "Inversão de dependência", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion" },
       "week": 4
     },
     {
@@ -414,6 +434,7 @@
         3
       ],
       "explanation": "Portas ficam na **borda**: rede, disco, relógio, e-mail, sorteio. Conta pura e tipos estáveis se usam direto, inclusive no teste.",
+      "reference": { "title": "Arquitetura hexagonal: portas e adaptadores", "by": "Alistair Cockburn", "url": "https://alistair.cockburn.us/hexagonal-architecture#a195fd4ba8fc05c14272b6c02cb8dd80", "partial": true },
       "week": 4
     },
     {
@@ -438,6 +459,7 @@
       "keepOptionOrder": true,
       "answerIndex": 0,
       "explanation": "Se a peça real não foi registrada, ou responde de outro jeito, o mock não mostra. Por isso, tenha pelo menos um teste com as peças de verdade.",
+      "reference": { "title": "Dublês que não agem como a peça real", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch14.html#unfaithful_doubles" },
       "week": 4
     },
     {
@@ -460,6 +482,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O relógio é um detalhe de fora, como a rede. Recebendo um `TimeProvider`, o teste escolhe que horas são, e o resultado não muda com o calendário.",
+      "reference": { "title": "TimeProvider para testar código com data", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/datetime/timeprovider-overview#custom-implementation" },
       "week": 4
     },
     {
@@ -477,6 +500,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A regra é a mesma, como a imagem. O que muda é o que se liga nela, num lugar só: no .NET, o `Program.cs`.",
+      "reference": { "title": "A raiz de composição", "by": "Mark Seemann", "url": "https://blog.ploeh.dk/2011/07/28/CompositionRoot/" },
       "week": 4
     }
   ],

@@ -17,6 +17,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O sistema linear não inventa frequência nova: entra 3 rad/s, sai 3 rad/s. Mudam só o tamanho da onda e o atraso dela. A parte que some é o **transiente**, a acomodação do começo.",
+      "reference": { "title": "Resposta em regime a uma entrada senoidal", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=31" },
       "week": 1
     },
     {
@@ -561,6 +562,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A entrada chega a 2, e a saída, a 1: razão 1/2 = 0,5. O topo da saída vem 1 s depois do topo da entrada, e a onda repete a cada 4 s: um quarto de volta, 90°. É **atraso**, por isso o sinal é negativo. O erro comum é dividir ao contrário e achar 2.",
+      "reference": { "title": "Medir a fase entre duas ondas pelo tempo", "by": "LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/04%3A_Frequency_Response_of_First_Order_Systems_Transfer_Functions_and_General_Method_for_Derivation_of_Frequency_Response/4.04%3A_Period_Frequency_and_Phase_of_Periodic_Signals#title" },
       "week": 1
     },
     {
@@ -579,6 +581,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Troque s por j2. Como j² = −1, o s² vira −4 e cancela o 4: sobra $\\frac{1}{10j}$, de módulo 0,1. Quem esquece que j² = −1 soma 4 + 10 + 4 = 18 e acha 0,06. O 0,25 é o módulo em ω = 0.",
+      "reference": { "title": "Resposta em regime a uma entrada senoidal", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=31" },
       "week": 1
     },
     {
@@ -601,6 +604,7 @@
         3
       ],
       "explanation": "O Bode são dois gráficos com a frequência no eixo x: em cima, o **módulo**; embaixo, a **fase**. O valor a cada instante é a resposta no tempo, com segundos no eixo x. A volta em torno do −1 se vê no Nyquist.",
+      "reference": { "title": "Diagramas de Bode: magnitude e fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=32" },
       "week": 1
     },
     {
@@ -618,6 +622,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada 20 dB a menos divide por 10: −20 dB é 0,1. Então 5 × 0,1 = 0,5. O decibel não multiplica a amplitude direto, e amplitude não fica negativa: o sinal de menos só diz que a saída é menor que a entrada.",
+      "reference": { "title": "Diagramas de Bode: magnitude e fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=32" },
       "week": 1
     },
     {
@@ -1158,6 +1163,7 @@
       ],
       "answerIndex": 3,
       "explanation": "As duas curvas começam no mesmo valor, 1/k = 0,25: a mola é a mesma. O pico é a **ressonância**, e quem segura o pico é o amortecedor. Com massa maior, o pico iria para uma frequência mais baixa e ficaria ainda mais alto.",
+      "reference": { "title": "O pico da magnitude e o amortecimento", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=35" },
       "week": 1
     },
     {
@@ -1175,6 +1181,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em s = σ + jω, a troca faz σ = 0. Sobra só a parte imaginária: o ponto anda em cima do eixo vertical. É o lugar das ondas que nem crescem nem somem. O lado esquerdo é o das respostas que somem.",
+      "reference": { "title": "Lugar das raízes: cruzar o eixo imaginário", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=114" },
       "week": 1
     },
     {
@@ -1199,6 +1206,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. No Nyquist, cada ponto é um número complexo, com parte real e imaginária. A frequência é só o caminho andado ao longo da curva, sem régua. No Bode, ela tem um eixo só dela, e o pico salta aos olhos.",
+      "reference": { "title": "Gráfico polar e gráficos de módulo e fase", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/06%3A_Compensator_Design_with_Frequency_Response_Methods/6.01%3A_Frequency_Response_Plots#Frequency_Response_Function", "partial": true },
       "week": 1
     },
     {
@@ -1502,6 +1510,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O círculo envolve só o polo em −1. Pela aula, N = Z − P = 0 − 1 = −1, e N conta voltas no sentido horário. O sinal negativo é uma volta ao contrário: **anti-horária**. O erro comum é achar que todo giro mantém o sentido: isso vale para o zero.",
+      "reference": { "title": "Princípio do Argumento: N = Z − P", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=95" },
       "week": 2
     },
     {
@@ -1519,6 +1528,7 @@
       ],
       "answerIndex": 0,
       "explanation": "N = Z − P = 3 − 1 = 2, positivo: duas voltas no mesmo sentido do caminho. Cada zero dentro soma uma volta horária, e cada polo desfaz uma. Quem soma em vez de subtrair acha quatro.",
+      "reference": { "title": "Princípio do Argumento: N = Z − P", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=95" },
       "week": 2
     },
     {
@@ -2067,6 +2077,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Com P = 0, sobra Z = N: qualquer volta horária em torno do −1 é polo instável na malha fechada. A curva A passa à direita do −1, sem envolver. A curva B envolve. As duas passam em volta da origem, mas não é ali que se conta.",
+      "reference": { "title": "Cruzamento do eixo real e ganho crítico", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=103" },
       "week": 2
     },
     {
@@ -2084,6 +2095,7 @@
       ],
       "answerIndex": 0,
       "explanation": "N conta voltas horárias, então uma volta ao contrário é N = −1. Com P = 1, dá Z = N + P = −1 + 1 = 0: a malha fechada é estável. Quem esquece o sinal da volta soma 1 + 1 e acha dois.",
+      "reference": { "title": "Critério de estabilidade de Nyquist", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=98" },
       "week": 2
     },
     {
@@ -2101,6 +2113,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Contar em torno da **origem** serve para a curva de 1 + L. Quando se desenha só L, a malha aberta, a curva inteira está deslocada de 1 para a esquerda, e a contagem passa para o −1.",
+      "reference": { "title": "Por que o Nyquist conta voltas no −1", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=97" },
       "week": 2
     },
     {
@@ -2118,6 +2131,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O ganho estica a curva inteira. O cruzamento chega no −1 quando 0,4 × K = 1, ou seja, K = 1 ÷ 0,4 = 2,5. O 0,6 é a distância que falta, mas o ganho multiplica, não soma. No módulo de PID, esse número se chama **margem de ganho**.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 2
     },
     {
@@ -2139,6 +2153,7 @@
         3
       ],
       "explanation": "A curva da malha aberta dá **N**, as voltas em torno do −1. Os polos dela no lado direito dão **P**. Somando, sai **Z**, os polos instáveis da malha fechada. Se você já tivesse os polos da malha fechada, não precisaria do critério.",
+      "reference": { "title": "Critério de estabilidade de Nyquist", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=98" },
       "week": 2
     },
     {
@@ -2156,6 +2171,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Passar em cima do −1 quer dizer que 1 + L vale zero para algum s = jω. Esse s é um polo da malha fechada, e ele está no **eixo imaginário**. É o limite: a resposta oscila sem crescer nem sumir, a mesma conclusão do lugar das raízes e de Routh.",
+      "reference": { "title": "Cruzamento do eixo real e ganho crítico", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=103" },
       "week": 2
     }
   ],

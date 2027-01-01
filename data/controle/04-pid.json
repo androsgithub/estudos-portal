@@ -16,6 +16,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O pedido muda de uma vez e fica no valor novo: é um **degrau**. Na rampa, o pedido subiria aos poucos. O impulso é uma pancada curta, que volta logo a zero.",
+      "reference": { "title": "Entrada degrau", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/02%3A_Transfer_Function_Models/2.04%3A_System_Response_to_Inputs#Step_Response" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O polo está em −10, e a constante de tempo é 1 ÷ 10 = **0,1 s**. O 0,4 s é o tempo de acomodação de 2%, umas quatro constantes de tempo. Quem acha 10 s esquece de inverter: polo mais longe da origem é resposta mais rápida.",
+      "reference": { "title": "Valor final e sistema de primeira ordem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=15" },
       "week": 1
     },
     {
@@ -326,6 +328,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O valor final é 2, e 63% de 2 dá 1,26. A curva passa por aí perto de **3 s**. O erro comum é procurar 0,63 no eixo, e não 63% do valor final, ou procurar a metade, que chega perto de 2 s.",
+      "reference": { "title": "Quanto a exponencial cai a cada constante de tempo", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=16" },
       "week": 1
     },
     {
@@ -343,6 +346,7 @@
       ],
       "answerIndex": 3,
       "explanation": "ζ·$ω_n$ = 0,5 × 4 = 2, e 4 ÷ 2 = **2 s**. Quem esquece o ζ faz 4 ÷ 4 e acha 1 s. É uma aproximação: a simulação deste sistema também dá perto de 2 s.",
+      "reference": { "title": "Sobressinal, tempo de pico e tempo de acomodação", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=24" },
       "week": 1
     },
     {
@@ -364,6 +368,7 @@
         3
       ],
       "explanation": "O **sobressinal** diz quanto passou, e o **tempo de pico**, quando foi o ponto mais alto. Sem passar do valor final, não há pico. O erro em regime vale para qualquer resposta que se acalme, e a constante de tempo é das que sobem sem oscilar.",
+      "reference": { "title": "Sobressinal, tempo de pico e tempo de acomodação", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=24" },
       "week": 1
     },
     {
@@ -381,6 +386,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O sobressinal depende **só** do fator de amortecimento. A frequência natural muda a velocidade: com o dobro dela, a mesma curva acontece na metade do tempo. Para baixar o sobressinal, mexa no amortecimento.",
+      "reference": { "title": "Sobressinal, tempo de pico e tempo de acomodação", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=24" },
       "week": 1
     },
     {
@@ -675,6 +681,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O pico é 2,5 e o valor final é 2: passou 0,5. A porcentagem é sobre o **valor final**: 0,5 ÷ 2 = 25%. Quem divide pelo pico acha 20%, e quem lê 0,5 direto como 50% esquece que o final não é 1.",
+      "reference": { "title": "Sobressinal, tempo de pico e tempo de acomodação", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=24" },
       "week": 1
     },
     {
@@ -692,6 +699,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada polo traz uma parcela que some: $e^{−t}$ e $e^{−4t}$. A do −4 desaparece logo, e a do **−1** é a que se espera. O tempo fica perto de 4 ÷ 1 = 4 s; a simulação dá 4,2 s.",
+      "reference": { "title": "A raiz dominante é a que some mais devagar", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=20" },
       "week": 1
     },
     {
@@ -709,6 +717,7 @@
       ],
       "answerIndex": 1,
       "explanation": "**Distúrbio** mexe com o sistema de verdade: o drone sai do lugar. **Ruído** só mexe com a medida: o drone está parado, mas o sensor diz outra coisa. No diagrama, um entra na saída da planta, e o outro, no caminho da medida.",
+      "reference": { "title": "Distúrbio de carga e ruído de medição", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-loopsyn_24Jul2020.pdf#page=3" },
       "week": 2
     },
     {
@@ -726,6 +735,7 @@
       ],
       "answerIndex": 2,
       "explanation": "2 ÷ (1 + 9) = **0,2**: a malha tira 90% do distúrbio. O 1,8 usa a outra fração, GK ÷ (1 + GK), que é a da referência. O 0,22 esquece o 1 e divide por 9.",
+      "reference": { "title": "Ganho de malha alto rejeita o distúrbio", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=78" },
       "week": 2
     },
     {
@@ -1020,6 +1030,7 @@
       ],
       "answerIndex": 0,
       "explanation": "20 dB é 10. Com GK = 10, a fração do ruído, GK ÷ (1 + GK), dá perto de 1: quase todo o ruído dessa frequência aparece na saída. O lento vai bem, porque em baixa frequência a malha também é alta.",
+      "reference": { "title": "Ganho baixo em alta frequência contra o ruído", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-loopsyn_24Jul2020.pdf#page=14" },
       "week": 2
     },
     {
@@ -1038,6 +1049,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A margem é o inverso do módulo: 1 ÷ 0,1 = 10 vezes, e 10 vezes são **20 dB**. O módulo é que vale −20 dB: a margem troca o sinal. Quem para em 10 esquece de passar para decibéis.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 2
     },
     {
@@ -1333,6 +1345,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em 2 rad/s, a fase é −135°. Faltam 180 − 135 = **45°** para chegar a −180°. A margem é essa distância, não a própria fase. Ela é positiva porque a curva ainda está acima de −180°.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 2
     },
     {
@@ -1354,6 +1367,7 @@
         3
       ],
       "explanation": "Margem negativa quer dizer que o limite já foi passado. As leituras de 19° e 4,3 dB são do sistema estável da aula: positivas, mas pequenas. Estável, sim; folgado, não.",
+      "reference": { "title": "O que dizem os sinais das margens", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=105" },
       "week": 2
     },
     {
@@ -1378,6 +1392,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: margem de ganho 2 diz que dá para multiplicar o ganho por 2 até o limite. A II é falsa: ela descreve a margem de **fase**. A de ganho se mede no módulo, na frequência em que a fase é −180°.",
+      "reference": { "title": "Margem de ganho e margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=104" },
       "week": 2
     },
     {
@@ -1395,6 +1410,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Ele corrige olhando um retrato velho. Todo atraso soma atraso de **fase** e gasta a margem: a correção chega quando o problema já mudou de lado. A saída é a mesma do controle: agir com menos força ou medir mais rápido.",
+      "reference": { "title": "O atraso de transporte reduz a margem de fase", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=161" },
       "week": 2
     },
     {
@@ -1412,6 +1428,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Com s = 0, a malha aberta vale 12 × 1/4 = 3. O erro é 1 ÷ (1 + 3) = **0,25**. O 0,75 é onde a saída para, não o erro. O 0,33 esquece o 1 da soma.",
+      "reference": { "title": "Erro em regime com controle só proporcional", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=68" },
       "week": 3
     },
     {
@@ -1429,6 +1446,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O tipo é o número de polos **na origem**. O s² no denominador são dois, então é tipo 2. O polo em −3 não conta: somar todos os polos é o que leva ao 3.",
+      "reference": { "title": "Tipo do sistema e erro para o degrau", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=63" },
       "week": 3
     },
     {
@@ -1446,6 +1464,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A rampa pede n = 1, e o tipo também é 1. Quando os dois empatam, sobra um erro **finito e fixo**: a antena anda no ritmo certo, um pouco atrás. Com mais um polo na origem, o erro iria a zero. Com nenhum, cresceria.",
+      "reference": { "title": "Erro em regime conforme o tipo do sistema", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=65" },
       "week": 3
     },
     {
@@ -1463,6 +1482,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Tire o 1/s e ponha s = 0: $K_v$ = 10 ÷ 2 = 5. O erro é 1 ÷ $K_v$ = **0,2**. Zero seria para o degrau. O 0,17 vem de 1 ÷ (1 + 5), que é a conta do tipo 0 com degrau.",
+      "reference": { "title": "Erro em regime para degrau e rampa", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=64" },
       "week": 3
     },
     {
@@ -2004,6 +2024,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A curva A para em 0,75, e a B chega a 1: o erro some. Quem faz isso é a **integral**, que põe um polo na origem. A derivativa mexe na oscilação e não ajuda no erro em regime. Mais ganho só deixaria o erro menor.",
+      "reference": { "title": "Controlador PI e o erro em regime", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/03%3A_Feedback_Control_System_Models/3.3%3A_PI_PD_and_PID_Controllers#PI_Controller" },
       "week": 3
     },
     {
@@ -2021,6 +2042,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A derivada é o ritmo da mudança. Erro parado tem ritmo zero, e a ação **D** é zero, não importa o tamanho dele. É por isso que ela não ajuda no erro em regime. Com erro parado, quem age são o P e o I.",
+      "reference": { "title": "Controle derivativo", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.02%3A_P_I_D_PI_PD_and_PID_control#Derivative_(D)_Control" },
       "week": 3
     },
     {
@@ -2042,6 +2064,7 @@
         2
       ],
       "explanation": "Com qualquer ganho integral, o erro em regime já é zero, enquanto a malha for estável. Aumentar o ganho dá **pressa**, e a pressa cobra em **oscilação**. Passando do limite, a malha fica instável.",
+      "reference": { "title": "Efeito de cada ganho do PID", "by": "Zhu / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/Mechatronics%3A_Fundamentals_Design_Integration_and_Validation_(Zhu)/03%3A_System_Responses_and_Controls/3.04%3A_PID_Control_and_Its_Gain_Tuning_Methods#Example_3.12" },
       "week": 3
     },
     {
@@ -2059,6 +2082,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Em Laplace, **dividir por s** é integrar no tempo: somar o erro de todos os instantes. **Multiplicar** por s é o contrário, derivar, e dá a taxa de variação. Trocar os dois é o erro mais comum aqui.",
+      "reference": { "title": "Integrar no tempo é dividir por s", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-xferfcns_24Jul2020.pdf#page=16" },
       "week": 3
     },
     {
@@ -2081,6 +2105,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na linha do PID: 0,6 × 20 = **12**, 4 ÷ 2 = **2 s** e 4 ÷ 8 = **0,5 s**. O 10 é da linha do P, e o 9 com 3,3 s é da linha do PI. Trocar Ti por Td inverte o papel dos dois.",
+      "reference": { "title": "Regras de ajuste de Ziegler-Nichols", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf#page=13" },
       "week": 4
     },
     {
@@ -2098,6 +2123,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ki = 12 ÷ 4 = **3**, e Kd = 12 × 1 = **12**. O Ti fica embaixo: Ti maior quer dizer integral mais **fraca**. Quem multiplica acha 48 e põe uma integral forte demais.",
+      "reference": { "title": "PID: tempos integral e derivativo", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-pid_24Jul2020.pdf#page=4" },
       "week": 4
     },
     {
@@ -2436,6 +2462,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O período é o tempo de um topo ao topo seguinte: perto de 1 s, depois perto de 3 s, ou seja, **2 s**. Do topo ao vale é só meio período, 1 s. O exemplo é o da aula, com ganho crítico 70.",
+      "reference": { "title": "Ziegler-Nichols em malha fechada", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.03%3A_PID_Tuning_via_Classical_Methods#Ziegler-Nichols_closed-loop_tuning_method" },
       "week": 4
     },
     {
@@ -2453,6 +2480,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O método copia o sistema com um modelo simples: espera **L**, sobe com o tempo **τ** e para em **K**. O ganho crítico e o período crítico são do segundo método, para sistemas que oscilam.",
+      "reference": { "title": "Curva de reação do processo", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.03%3A_PID_Tuning_via_Classical_Methods#Process_Reaction_Curve" },
       "week": 4
     },
     {
@@ -2470,6 +2498,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A integral dá pressa e oscilação; a derivativa **segura** a oscilação. Na aula, Ki cai de 42 para 21, e Kd sobe de 10,5 para 21. O sobressinal vai para perto de 20%, e a margem de fase, para 54°.",
+      "reference": { "title": "Efeito de cada ganho do PID", "by": "Zhu / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Introductory_Engineering/Mechatronics%3A_Fundamentals_Design_Integration_and_Validation_(Zhu)/03%3A_System_Responses_and_Controls/3.04%3A_PID_Control_and_Its_Gain_Tuning_Methods#Example_3.12" },
       "week": 4
     },
     {
@@ -2487,6 +2516,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Por Routh, a primeira coluna pede 6 × 8 − K > 0, e o limite é K = **48**. Nesse ganho, dois polos ficam em cima do eixo imaginário, e a resposta oscila sem parar. Somar 6 + 8 em vez de multiplicar dá 14.",
+      "reference": { "title": "Cruzamento do eixo real e ganho crítico", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=103" },
       "week": 4
     },
     {
@@ -2800,6 +2830,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A tangente sai do zero em 0,8 s: esse é o atraso **L**. Ela chega ao valor final em 4,5 s. O **τ** é o tempo entre os dois pontos: 4,5 − 0,8 = 3,7 s. Contar τ desde o zero é o erro mais comum.",
+      "reference": { "title": "Curva de reação do processo", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.03%3A_PID_Tuning_via_Classical_Methods#Process_Reaction_Curve", "partial": true },
       "week": 4
     },
     {
@@ -2824,6 +2855,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a II só diz o que é o ganho crítico. O motivo da I é outro: a tabela foi feita para o ensaio com o proporcional sozinho. Com I ou D ligados, o ganho e o período medidos seriam outros, e a tabela não valeria.",
+      "reference": { "title": "Ziegler-Nichols em malha fechada", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/09%3A_Proportional-Integral-Derivative_(PID)_Control/9.03%3A_PID_Tuning_via_Classical_Methods#Ziegler-Nichols_closed-loop_tuning_method" },
       "week": 4
     }
   ],

@@ -20,7 +20,8 @@
         "“Fica. Termino às cinco, só falta revisar.”"
       ],
       "answerIndex": 3,
-      "explanation": "A pergunta pede **sim ou não** e uma hora. O resto entra depois, e só se ajudar."
+      "explanation": "A pergunta pede **sim ou não** e uma hora. O resto entra depois, e só se ajudar.",
+      "reference": { "title": "O mais importante vem no início", "by": "Governo do Espírito Santo", "url": "https://comunicacaocidada.es.gov.br/diretrizes/coloque-as-informacoes-mais-importantes-no-inicio/" }
     },
     {
       "id": "eloquencia-m3-q02",
@@ -37,7 +38,8 @@
         "Porque a memória guarda só a primeira frase que alguém diz."
       ],
       "answerIndex": 2,
-      "explanation": "Quem pediu um estudo quer saber no que ele deu. Com a **conclusão** na mão, cada detalhe já tem onde se encaixar. A explicação continua importante, só que depois."
+      "explanation": "Quem pediu um estudo quer saber no que ele deu. Com a **conclusão** na mão, cada detalhe já tem onde se encaixar. A explicação continua importante, só que depois.",
+      "reference": { "title": "Por que começar pela conclusão", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/inverted-pyramid/#toc-benefits-of-the-inverted-pyramid-style-for-web-writing-1" }
     },
     {
       "id": "eloquencia-m3-q03",
@@ -55,7 +57,8 @@
         "Só um, para não parecer insistente."
       ],
       "answerIndex": 1,
-      "explanation": "Com argumentos demais, os bons perdem valor no meio dos fracos. Guarde os outros para o caso de alguém **perguntar**."
+      "explanation": "Com argumentos demais, os bons perdem valor no meio dos fracos. Guarde os outros para o caso de alguém **perguntar**.",
+      "reference": { "title": "Fique com os dois ou três argumentos fortes", "by": "Smith School of Business", "url": "https://smith.queensu.ca/insight/content/The-Simple-Way-to-Be-More-Persuasive.php" }
     },
     {
       "id": "eloquencia-m3-q04",
@@ -73,7 +76,8 @@
         "“Por isso, melhor adiar.”"
       ],
       "answerIndex": 0,
-      "explanation": "A primeira é o **ponto**. A segunda diz por quê: é o motivo. A terceira mostra um caso concreto: é o exemplo. A última repete o ponto e fecha."
+      "explanation": "A primeira é o **ponto**. A segunda diz por quê: é o motivo. A terceira mostra um caso concreto: é o exemplo. A última repete o ponto e fecha.",
+      "reference": { "title": "Ponto, motivo, exemplo e ponto (PREP)", "by": "Lumen Learning", "url": "https://courses.lumenlearning.com/suny-oswego-businesscommunicationmgrs2/chapter/11-3-impromptu-speech/" }
     },
     {
       "id": "eloquencia-m3-q05",
@@ -91,7 +95,8 @@
         "Ser dita primeiro, em uma frase curta."
       ],
       "answerIndex": 3,
-      "explanation": "Quem ouve não consegue passar os olhos por uma fala. A **ordem** é o destaque que ela tem: o que vem primeiro recebe mais atenção."
+      "explanation": "Quem ouve não consegue passar os olhos por uma fala. A **ordem** é o destaque que ela tem: o que vem primeiro recebe mais atenção.",
+      "reference": { "title": "O que muda quando o texto é para ouvir", "by": "UNC Writing Center", "url": "https://writingcenter.unc.edu/tips-and-tools/speeches/" }
     },
     {
       "id": "eloquencia-m3-q06",
@@ -109,7 +114,8 @@
         "“O conserto do celular que caiu e quebrou a tela é caro.”"
       ],
       "answerIndex": 2,
-      "explanation": "Cada “e aí” costuma ser um **ponto final** escondido. Trocar por “daí” não resolve, e juntar tudo numa frase só piora."
+      "explanation": "Cada “e aí” costuma ser um **ponto final** escondido. Trocar por “daí” não resolve, e juntar tudo numa frase só piora.",
+      "reference": { "title": "Frases curtas são mais fáceis de entender", "by": "ENAP", "url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/b2ca9a60-08ec-47c2-a7f9-f5ea00ff40de/content#page=11" }
     },
     {
       "id": "eloquencia-m3-q07",
@@ -127,7 +133,8 @@
         "“Pelo João foi feito o projeto do site.”"
       ],
       "answerIndex": 1,
-      "explanation": "Ordem direta é **quem, o que fez, o resto**. Tem menos palavras e segue a ordem em que as coisas aconteceram."
+      "explanation": "Ordem direta é **quem, o que fez, o resto**. Tem menos palavras e segue a ordem em que as coisas aconteceram.",
+      "reference": { "title": "Escrever na ordem direta", "by": "Governo do Espírito Santo", "url": "https://comunicacaocidada.es.gov.br/diretrizes/use-a-ordem-direta-das-frases/" }
     },
     {
       "id": "eloquencia-m3-q08",
@@ -145,7 +152,8 @@
         "“Teve um congresso, por isso mudou o dia.”"
       ],
       "answerIndex": 0,
-      "explanation": "O detalhe entra se **muda o que a pessoa vai fazer**. Aqui, só a data nova muda."
+      "explanation": "O detalhe entra se **muda o que a pessoa vai fazer**. Aqui, só a data nova muda.",
+      "reference": { "title": "Dizer só o que a pessoa precisa saber", "by": "Governo do Espírito Santo", "url": "https://comunicacaocidada.es.gov.br/diretrizes/seja-breve/" }
     },
     {
       "id": "eloquencia-m3-q09",
@@ -162,7 +170,8 @@
         "Quem lê pode voltar ao começo, e quem ouve não pode."
       ],
       "answerIndex": 3,
-      "explanation": "Quando a frase chega ao fim, o começo já se perdeu. Na fala, o **ponto final** existe: é a pausa."
+      "explanation": "Quando a frase chega ao fim, o começo já se perdeu. Na fala, o **ponto final** existe: é a pausa.",
+      "reference": { "title": "O que muda quando o texto é para ouvir", "by": "UNC Writing Center", "url": "https://writingcenter.unc.edu/tips-and-tools/speeches/" }
     },
     {
       "id": "eloquencia-m3-q10",
@@ -180,7 +189,8 @@
         "Nada: a próxima frase deve vir colada na anterior."
       ],
       "answerIndex": 2,
-      "explanation": "A pausa dá tempo de quem ouve entender e de **você pensar** na próxima frase. Se ela for preenchida com muletas, o efeito se perde."
+      "explanation": "A pausa dá tempo de quem ouve entender e de **você pensar** na próxima frase. Se ela for preenchida com muletas, o efeito se perde.",
+      "reference": { "title": "Pausar para pensar e falar em frases curtas", "by": "RIT", "url": "https://www.rit.edu/liberalarts/sites/rit.edu.liberalarts/files/docs/ECC%20Guide%20to%20Unscripted%20Speaking.pdf#page=1" }
     },
     {
       "id": "eloquencia-m3-q11",
@@ -198,7 +208,8 @@
         "“Pegue aquilo, por favor, está bem ali.”"
       ],
       "answerIndex": 1,
-      "explanation": "Cor e lugar ajudam, mas ainda deixam opções. O **nome** da coisa resolve na hora."
+      "explanation": "Cor e lugar ajudam, mas ainda deixam opções. O **nome** da coisa resolve na hora.",
+      "reference": { "title": "O que muda quando o texto é para ouvir", "by": "UNC Writing Center", "url": "https://writingcenter.unc.edu/tips-and-tools/speeches/" }
     },
     {
       "id": "eloquencia-m3-q12",
@@ -216,7 +227,8 @@
         "“O negócio lá do sistema deu um erro, mas já estamos vendo.”"
       ],
       "answerIndex": 0,
-      "explanation": "Ele precisa saber **o que houve** e **o que vai acontecer**. A opção certa diz as duas coisas com palavras que ele já usa."
+      "explanation": "Ele precisa saber **o que houve** e **o que vai acontecer**. A opção certa diz as duas coisas com palavras que ele já usa.",
+      "reference": { "title": "Trocar jargão por palavras conhecidas", "by": "Governo do Espírito Santo", "url": "https://comunicacaocidada.es.gov.br/diretrizes/use-palavras-conhecidas/", "partial": true }
     },
     {
       "id": "eloquencia-m3-q13",
@@ -237,7 +249,8 @@
         0,
         1
       ],
-      "explanation": "“Um monte” pode ser dez ou cem. O número não precisa ser exato: “umas trinta” já resolve, sem o “sei lá” que tira a **firmeza**."
+      "explanation": "“Um monte” pode ser dez ou cem. O número não precisa ser exato: “umas trinta” já resolve, sem o “sei lá” que tira a **firmeza**.",
+      "reference": { "title": "Evitar expressões vagas", "by": "gov.br", "url": "https://www.gov.br/pt-br/guia-de-edicao-de-servicos-do-gov.br/escrevendo-o-seu-texto", "partial": true }
     },
     {
       "id": "eloquencia-m3-q14",
@@ -255,7 +268,8 @@
         "O verbo técnico evita perguntas do recrutador."
       ],
       "answerIndex": 2,
-      "explanation": "“Fazer” serve para tudo e por isso conta pouco. Programar, vender, organizar e conduzir dizem **o que você fez**."
+      "explanation": "“Fazer” serve para tudo e por isso conta pouco. Programar, vender, organizar e conduzir dizem **o que você fez**.",
+      "reference": { "title": "Verbos específicos mostram a sua parte", "by": "Boston University", "url": "https://www.bu.edu/eng/files/2022/07/Better-Bullet-Points-for-Resumes.pdf#page=1" }
     },
     {
       "id": "eloquencia-m3-q15",
@@ -273,7 +287,8 @@
         "Troca a explicação, e a pessoa não precisa de modelo."
       ],
       "answerIndex": 1,
-      "explanation": "A comparação leva o que a pessoa **já entende** para o assunto novo. Por isso escolha algo do dia a dia dela, e não do seu."
+      "explanation": "A comparação leva o que a pessoa **já entende** para o assunto novo. Por isso escolha algo do dia a dia dela, e não do seu.",
+      "reference": { "title": "Comparar com algo que a pessoa já conhece", "by": "RIT", "url": "https://www.rit.edu/liberalarts/sites/rit.edu.liberalarts/files/docs/ECC%20Guide%20to%20Unscripted%20Speaking.pdf#page=2", "partial": true }
     },
     {
       "id": "eloquencia-m3-q16",
@@ -291,7 +306,8 @@
         "Todas as frases, decoradas na ordem em que vão sair."
       ],
       "answerIndex": 0,
-      "explanation": "O **objetivo** decide o que entra e o que sai. Sem ele, você fala sobre o assunto, mas não chega ao pedido."
+      "explanation": "O **objetivo** decide o que entra e o que sai. Sem ele, você fala sobre o assunto, mas não chega ao pedido.",
+      "reference": { "title": "O que muda quando o texto é para ouvir", "by": "UNC Writing Center", "url": "https://writingcenter.unc.edu/tips-and-tools/speeches/" }
     },
     {
       "id": "eloquencia-m3-q17",
@@ -309,7 +325,8 @@
         "Que você ainda não separou o essencial do resto."
       ],
       "answerIndex": 3,
-      "explanation": "O exercício dos 30 segundos é um treino de **pensamento**: ele obriga a escolher. Falar rápido só espreme o que devia ser cortado."
+      "explanation": "O exercício dos 30 segundos é um treino de **pensamento**: ele obriga a escolher. Falar rápido só espreme o que devia ser cortado.",
+      "reference": { "title": "Separar a ideia principal das secundárias", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=18", "partial": true }
     },
     {
       "id": "eloquencia-m3-q18",
@@ -327,7 +344,8 @@
         "Correr com o resto para recuperar o tempo."
       ],
       "answerIndex": 2,
-      "explanation": "Desviar é normal. O que segura a fala é ter um **eixo** e saber voltar para ele. Ninguém precisa saber que você saiu do roteiro."
+      "explanation": "Desviar é normal. O que segura a fala é ter um **eixo** e saber voltar para ele. Ninguém precisa saber que você saiu do roteiro.",
+      "reference": { "title": "O que fazer quando dá um branco", "by": "Stanford GSB", "url": "https://www.gsb.stanford.edu/insights/matt-abrahams-presentations-art-graceful-recovery", "partial": true }
     },
     {
       "id": "eloquencia-m3-q19",
@@ -349,7 +367,8 @@
         0,
         3
       ],
-      "explanation": "Entre já sabendo que uma palavra ou outra pode sumir. O **sinônimo** mantém a frase andando, e muitas vezes traz de volta a palavra que faltava."
+      "explanation": "Entre já sabendo que uma palavra ou outra pode sumir. O **sinônimo** mantém a frase andando, e muitas vezes traz de volta a palavra que faltava.",
+      "reference": { "title": "O que fazer quando a palavra some", "by": "Unity Health Toronto", "url": "https://unityhealth.to/wp-content/uploads/2023/06/word-finding-strategies.pdf#page=1", "partial": true }
     },
     {
       "id": "eloquencia-m3-q20",
@@ -367,7 +386,8 @@
         "“Nós tivemos uns negócios aí, mas nós vamos enviar.”"
       ],
       "answerIndex": 0,
-      "explanation": "Formal não é complicado. A frase certa tem **nós vamos**, começa pelo fato e diz a data. A segunda erra o registro, a terceira esconde o prazo, e a quarta é vaga."
+      "explanation": "Formal não é complicado. A frase certa tem **nós vamos**, começa pelo fato e diz a data. A segunda erra o registro, a terceira esconde o prazo, e a quarta é vaga.",
+      "reference": { "title": "Formal não quer dizer complicado", "by": "Presidência da República", "url": "https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf#page=21", "partial": true }
     }
   ],
   "flashcards": [

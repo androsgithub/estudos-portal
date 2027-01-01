@@ -16,6 +16,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Derive e confira: a derivada de $5e^{−2t}$ é $−10e^{−2t}$, que é −2 vezes ela mesma. Em t = 0, dá 5. A reta 5 − 2t tem inclinação sempre igual, mas aqui a inclinação depende do valor de x.",
+      "reference": { "title": "Solução da equação linear de 1ª ordem", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edo1ordem_sec_eqlinear.html#SS1" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A solução é $x(0)e^{−0{,}5t}$. A constante de tempo é o t que deixa o expoente em −1: 1/0,5 = 2 s. Quem responde 0,5 leu o **ritmo**, e não o tempo.",
+      "reference": { "title": "Constante de tempo de um sistema de 1ª ordem", "by": "UFPR", "url": "https://docs.ufpr.br/~pettres/EXATAS/Fun%C3%A7%C3%B5es%20de%20transfer%C3%AAncia/Aula_05.pdf#page=15" },
       "week": 1
     },
     {
@@ -330,6 +332,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Depois de uma constante de tempo, sobram 37% do começo: 0,37 · 8 é perto de 3. A curva passa por 3 em t = 3 s. O 8 é o valor inicial, não um tempo.",
+      "reference": { "title": "Quanto a exponencial cai a cada constante de tempo", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=16" },
       "week": 1
     },
     {
@@ -347,6 +350,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O que cai para 37% é a **diferença** para a sala: 60 vira 22. Somando a sala, 20 + 22 = 42 °C. Quem acha 30 tirou 37% de 80 e esqueceu a sala. Quem acha 22 parou na diferença.",
+      "reference": { "title": "Lei do resfriamento de Newton", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay#fs-id1167793245242" },
       "week": 1
     },
     {
@@ -368,6 +372,7 @@
         2
       ],
       "explanation": "A ordem é a da maior derivada. `ẋ = 2t` também conta: ela dá a derivada, e resolver é integrar. `ẍ + x = 0` é de segunda ordem. `x² = 4t` tem um quadrado, mas nenhuma derivada, então não é diferencial.",
+      "reference": { "title": "Ordem de uma equação diferencial", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_intro_sec_ed.html#ex:ed" },
       "week": 1
     },
     {
@@ -392,6 +397,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras. Mas a II não explica a I: ela diz como **escolher** uma solução. O motivo da I é que $Ce^{−3t}$ serve para qualquer valor de C.",
+      "reference": { "title": "A condição inicial escolhe uma solução", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_intro_sec_pv.html#Thmex1" },
       "week": 1
     },
     {
@@ -409,6 +415,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A solução é $0{,}01e^{2t}$: em 5 s, já passa de 200. Em Controle, isso é um polo em +2, do lado direito, e o sistema é **instável**. Começar perto de zero só atrasa a explosão.",
+      "reference": { "title": "Crescimento exponencial", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay#fs-id1167793498205" },
       "week": 1
     },
     {
@@ -432,6 +439,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A inclinação em x = 10 é −20. Em 0,1 s, x anda −20 · 0,1 = −2, e chega a 8. O 8,19 é o valor da solução exata. A diferença é o erro do método, e ela diminui com um passo menor.",
+      "reference": { "title": "Método de Euler: simular passo a passo", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/pdvi-metodo_de_euler.html#x105-19100010.2" },
       "week": 1
     },
     {
@@ -449,6 +457,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A equação característica é r² + 5r + 4 = 0, ou (r + 1)(r + 4) = 0. As raízes são −1 e −4. O −2 com −3 soma −5, mas multiplica 6, e não 4. Trocar o sinal das raízes faz a resposta explodir.",
+      "reference": { "title": "Equação de 2ª ordem com raízes reais distintas", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edolin_sec_edo2I.html#SS2" },
       "week": 2
     },
     {
@@ -466,6 +475,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O discriminante é 4 − 20 = −16, e a raiz dele é 4j. Então r = (−2 ± 4j)/2 = −1 ± 2j. O erro comum é dividir só uma das partes por 2. Raiz com j está no módulo Números complexos.",
+      "reference": { "title": "Exemplo com raízes complexas na equação de 2ª ordem", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edolin_sec_edo2II.html#Thmex1" },
       "week": 2
     },
     {
@@ -758,6 +768,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ela balança, então as raízes têm **parte imaginária**. E diminui, então a parte real é negativa. Com +0,5, cresceria. Com ± 3j puro, balançaria sempre igual. Com −0,5 e −3, cairia sem balançar.",
+      "reference": { "title": "Sistema subamortecido: oscila e perde altura", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-3/pages/7-3-applications#fs-id1170571290364" },
       "week": 2
     },
     {
@@ -779,6 +790,7 @@
         2
       ],
       "explanation": "Oscila quando o discriminante é negativo. Os quatro valem −16, 9, −36 e 0. O caso do zero dá raízes reais iguais: é a volta mais rápida **sem** oscilar.",
+      "reference": { "title": "Sistema subamortecido: oscila e perde altura", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-3/pages/7-3-applications#fs-id1170571290364" },
       "week": 2
     },
     {
@@ -796,6 +808,7 @@
       ],
       "answerIndex": 2,
       "explanation": "De r² + 9 = 0 sai r = ± 3j: o 3 entra dentro do cosseno. O 9 é o quadrado dele. O 2 é a altura do começo. O seno começaria em zero, e a massa não começa lá. Lembrete: seno e cosseno são ondas entre −1 e 1. O cosseno começa no 1, e o seno, no 0. Estão no módulo Trigonometria.",
+      "reference": { "title": "Massa e mola sem amortecimento", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edolin_sec_edo2II.html#SS1.SSSx1" },
       "week": 2
     },
     {
@@ -813,6 +826,7 @@
       ],
       "answerIndex": 3,
       "explanation": "De x(0): C₁ + C₂ = 3. De ẋ(0): −C₁ − 4C₂ = 0, então C₁ = −4C₂. Juntando, −3C₂ = 3, e C₂ = −1. Todos os pares somam 3, mas só um deixa a velocidade inicial em zero.",
+      "reference": { "title": "Achar as constantes com as condições iniciais", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edolin_sec_edo2I.html#Thmex3" },
       "week": 2
     },
     {
@@ -830,6 +844,7 @@
       ],
       "answerIndex": 0,
       "explanation": "De ωₙ² = 4 sai ωₙ = 2. De 2ζ · 2 = 5 sai ζ = 1,25. Passou de 1: raízes reais, sem oscilar. Quem acha 2,5 dividiu só por ωₙ e esqueceu o 2 da fórmula.",
+      "reference": { "title": "Forma padrão de um sistema de 2ª ordem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=18" },
       "week": 2
     },
     {
@@ -847,6 +862,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O limite é o discriminante zero: b² − 4 · 4 = 0, então b = 4. Parar em 16 é esquecer de tirar a raiz. Com b = 8 também não oscila, mas a porta fecha mais devagar.",
+      "reference": { "title": "Amortecimento crítico", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-3/pages/7-3-applications#fs-id1170571166885" },
       "week": 2
     },
     {
@@ -864,6 +880,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A tabela diz que $e^{at}$ vira $\\frac{1}{s−a}$. Com a = −2, o denominador é s + 2. O 5 só multiplica. O erro comum é copiar o sinal do expoente para o denominador.",
+      "reference": { "title": "Definição de transformada de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdl-dexfb01nix00e7x00e3o_de_transformada_de_laplace.html#x8-80002.1" },
       "week": 3
     },
     {
@@ -881,6 +898,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Leia a tabela da direita para a esquerda: $\\frac{1}{s+3}$ veio de $e^{−3t}$, e o 4 multiplica. Um polo em −3 é uma exponencial que **some**. O $e^{3t}$ viria de s − 3.",
+      "reference": { "title": "Tabela de transformadas de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdptes-tabelas_de_transformadas_de_laplace.html#x46-73000A.1" },
       "week": 3
     },
     {
@@ -898,6 +916,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A derivada vira sY menos o valor inicial, que é 1. A constante 6 vira 6/s, porque é uma função que vale 6 o tempo todo. Esquecer de transformar o lado direito é o erro mais comum.",
+      "reference": { "title": "Transformada de Laplace da derivada", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/apdleatdd-a_transformada_de_laplace_da_derivada_de_uma_funx00e7x00e3o.html#x14-170003.2" },
       "week": 3
     },
     {
@@ -915,6 +934,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A regra é $s^2X − s·x(0) − ẋ(0)$. A posição inicial leva um s, e a velocidade, não. A troca dos dois é fácil de fazer: aplique a regra da primeira derivada duas vezes, e a ordem aparece sozinha.",
+      "reference": { "title": "Transformada de Laplace da derivada", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/apdleatdd-a_transformada_de_laplace_da_derivada_de_uma_funx00e7x00e3o.html#x14-170003.2" },
       "week": 3
     },
     {
@@ -936,6 +956,7 @@
         2
       ],
       "explanation": "A transformada respeita soma e multiplicação por número. **Não** respeita produto de funções. E a constante 1 também é uma função: a dela é 1/s, então f + 1 vira F + 1/s.",
+      "reference": { "title": "Linearidade da transformada de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/apdleatdd-linearidade_da_transformada_de_laplace.html#x13-150003.1" },
       "week": 3
     },
     {
@@ -953,6 +974,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Com tudo zerado no começo, `ẍ` vira s²X e `ẋ` vira sX. Então (s² + 5s + 4)X = F. Dividindo, sai a fração: **saída em cima**, entrada embaixo. Invertida, ela diria quanta força dá cada posição.",
+      "reference": { "title": "O que é a função de transferência", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=13" },
       "week": 3
     },
     {
@@ -1205,6 +1227,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A transformada do 1 é 1/s, e em s = 2 dá 0,5. A área é finita porque a curva cai rápido. Responder infinito é pensar no comprimento do eixo, e não na altura, que some.",
+      "reference": { "title": "Definição de transformada de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdl-dexfb01nix00e7x00e3o_de_transformada_de_laplace.html#x8-80002.1" },
       "week": 3
     },
     {
@@ -1229,6 +1252,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras. Mas ser uma integral não explica, sozinho, a troca. O que faz a derivada sumir é a **regra da derivada**, que a transforma numa conta com s e com os valores iniciais.",
+      "reference": { "title": "Para que serve a transformada de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/i.html#x6-50001", "partial": true },
       "week": 3
     },
     {
@@ -1246,6 +1270,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cubra o fator (s + 4) e ponha s = −4 no que sobrou: 1/(−4 + 1) = −1/3. O +1/3 é o A. Quem acha 1/5 usou s = +4: o valor certo é o que **zera** o fator coberto.",
+      "reference": { "title": "Método de cobrir o fator nas frações parciais", "by": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/a7ec9d19a389c73c6b4747ac54df6b16_MIT18_04S18_pf-coverup.pdf#page=1" },
       "week": 4
     },
     {
@@ -1263,6 +1288,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O 2/s vem da constante 2, e o 7/(s + 1), de $7e^{−t}$. Confira na partida: 2 + 7 = 9, que é o valor inicial do problema. O 2t viria de 2/s², e não de 2/s.",
+      "reference": { "title": "Tabela de transformadas de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdptes-tabelas_de_transformadas_de_laplace.html#x46-73000A.1" },
       "week": 4
     },
     {
@@ -2301,6 +2327,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A solução é $\\frac{1}{4} − \\frac{1}{3}e^{−t} + \\frac{1}{12}e^{−4t}$. Ela sai de zero, sobe sem balançar e para em 0,25. A curva A volta a zero, como depois de um empurrão curto. A B balança, e aqui as raízes são reais. A D já começa em 0,25.",
+      "reference": { "title": "Resposta ao degrau conforme o amortecimento", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=19" },
       "week": 4
     },
     {
@@ -2318,6 +2345,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em t = 0, cada exponencial vale 1, e a soma dá 1/3 + 1/3 = 2/3. Mas x(0) é zero. O sinal da segunda fração se perdeu. Essa conferência leva segundos e pega quase todo erro de sinal.",
+      "reference": { "title": "Usar o valor em t = 0 na solução", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_intro_sec_pv.html#Thmex2" },
       "week": 4
     },
     {
@@ -2335,6 +2363,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Fator ao quadrado pede uma fração para cada potência. Duas frações iguais, com s + 2, se juntam numa só e não alcançam o quadrado. No tempo, a parcela com o quadrado traz um t na frente: $Bte^{−2t}$.",
+      "reference": { "title": "Frações parciais com raiz repetida", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_int_sec_frapar.html#SS2" },
       "week": 4
     },
     {
@@ -2352,6 +2381,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Complete o quadrado: s² + 2s + 5 = (s + 1)² + 4. Então a = −1 e b = 2. As raízes são −1 ± 2j: a parte real vai para a exponencial, e a imaginária, para o seno. Lembrete: seno e cosseno são ondas entre −1 e 1. O cosseno começa no 1, e o seno, no 0. Estão no módulo Trigonometria.",
+      "reference": { "title": "Tabela de transformadas de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdptes-tabelas_de_transformadas_de_laplace.html#x46-73000A.1" },
       "week": 4
     },
     {
@@ -2369,6 +2399,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Em t = 1, a parcela do −4 já caiu a menos de 2%, e a do −1 ainda está em 37%. Quem demora é o polo **mais perto** do eixo vertical. O 1/4 vem do polo em zero e não some: é onde a saída para.",
+      "reference": { "title": "A raiz dominante é a que some mais devagar", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=20" },
       "week": 4
     },
     {
@@ -2386,6 +2417,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cubra s + 1 e ponha s = −1: 6/3 = 2. Cubra s + 4 e ponha s = −4: 6/(−3) = −2. Cada fração volta como uma exponencial. Confira: em t = 0, dá 2 − 2 = 0.",
+      "reference": { "title": "Tabela de transformadas de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdptes-tabelas_de_transformadas_de_laplace.html#x46-73000A.1" },
       "week": 4
     }
   ],

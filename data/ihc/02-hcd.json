@@ -19,6 +19,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Na Aula 06 vimos que logs de servidor registram spiders/assets e não enxergam eventos ricos dentro da página no navegador, exigindo tagging ou abordagem híbrida.",
+      "reference": { "title": "Registro de acessos: log do servidor e tag na página", "by": "COUNTER", "url": "https://coprd.countermetrics.org/en/1.0.1/09-logging.html#logging-usage" },
       "week": 1
     },
     {
@@ -36,6 +37,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Caixas pré-marcadas ou ausência de botão claro de rejeição configuram consentimento viciado; a LGPD exige ação afirmativa explícita para finalidade determinada.",
+      "reference": { "title": "Consentimento inequívoco e opções pré-selecionadas", "by": "ANPD", "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file#page=19" },
       "week": 1
     },
     {
@@ -53,6 +55,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Diferente da sequência rígida do Cascata (que descobre erros tarde e caro), o Modelo Estrela coloca a Avaliação como núcleo validador de qualquer transição.",
+      "reference": { "title": "Modelo estrela: a avaliação no centro", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=32" },
       "explanationVisual": {
         "type": "image",
         "title": "Modelo Estrela — Hartson & Hix (Aula 07)",
@@ -77,6 +80,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Telas polidas cedo demais inibem críticas estruturais ('já gastaram tanto tempo nisso...') e geram falsa impressão de que o software completo já está codificado.",
+      "reference": { "title": "Vantagens do protótipo de baixa fidelidade", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/#toc-benefits-of-low-fidelity-prototypes-5", "partial": true },
       "visual": {
         "type": "image",
         "title": "Níveis de Fidelidade de Protótipos (Aula 08)",
@@ -101,6 +105,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O comprador foca em custo e relatórios executivos; o usuário real enfrenta a rotina operacional minuto a minuto. Confundir os dois destrói a validade dos requisitos.",
+      "reference": { "title": "Estudar quem usa, não quem compra", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/enterprise-usability/#toc-usability-methods-vary-by-scope-2" },
       "week": 3
     },
     {
@@ -118,6 +123,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Analytics diz ONDE abandonam; questionários capturam opinião tardia racionalizada; o Think Aloud revela em tempo real qual expectativa mental quebrou.",
+      "reference": { "title": "O que se ganha quando a pessoa pensa em voz alta", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/#toc-benefits-of-think-aloud-2" },
       "week": 3
     },
     {
@@ -135,6 +141,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Baixa fidelidade permite testar e descartar fluxos inteiros em minutos, mantendo o foco dos avaliadores na estrutura da tarefa e não na paleta de cores.",
+      "reference": { "title": "Wireframe: o que mostrar e o que deixar para depois", "by": "Yale University", "url": "https://usability.yale.edu/ux/build/design-documentation/wireframes" },
       "week": 4
     },
     {
@@ -152,6 +159,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Resolver pixels (Design Físico) antes de alinhar o vocabulário e o modelo de tarefas (Design Conceitual) gera interfaces bonitas para o fluxo errado.",
+      "reference": { "title": "Design conceitual e design físico", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=30" },
       "week": 3
     },
     {
@@ -169,6 +177,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O botão promete uma ação (significante de dropdown), falha em executar o estado esperado e deixa o usuário no escuro sem feedback para avaliar o que houve.",
+      "reference": { "title": "Golfos de execução e de avaliação e os passos da ação", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=19", "partial": true },
       "week": 4
     },
     {
@@ -186,6 +195,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Interrupções externas esvaziam imediatamente os ~4 chunks da memória de trabalho; a interface precisa externalizar o estado e preservar o rascunho.",
+      "reference": { "title": "Passo a passo que salva e deixa continuar depois", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/wizards/#toc-recommendations-for-designing-usable-wizards-6" },
       "week": 3
     },
     {
@@ -245,6 +255,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Analytics aponta **ONDE** ocorre o sangramento (Passo 2 caiu de 84% para 31%), mas não revela **POR QUÊ**. Somente a observação direta/Think Aloud com usuários reais diagnostica se há erro de câmera, jargão confuso ou receio de privacidade.",
+      "reference": { "title": "Pesquisa qualitativa diz por quê; a quantitativa, quanto", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/quant-vs-qual/#toc-differences-between-qual-and-quant-4" },
       "week": 3
     },
     {
@@ -269,6 +280,7 @@
         2
       ],
       "explanation": "Pela **LGPD** e ética de pesquisa HCD, são obrigatórios: **consentimento afirmativo e granular**, **direito real de recusa/revogação** e **TCLE transparente**. Gravação oculta e coleta sem finalidade definida violam frontalmente a lei.",
+      "reference": { "title": "LGPD, art. 8º: como deve ser o consentimento", "by": "Planalto", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm#art8", "partial": true },
       "week": 1
     },
     {
@@ -293,6 +305,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A **Asserção I é FALSA** (protótipos muito polidos cedo demais inibem críticas estruturais e desviam a conversa para cores e alinhamentos); a **Asserção II é VERDADEIRA**.",
+      "reference": { "title": "Vantagens do protótipo de baixa fidelidade", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/#toc-benefits-of-low-fidelity-prototypes-5" },
       "week": 3
     },
     {
@@ -310,6 +323,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Contar visitas, cidades e tempo **descreve** o que já aconteceu. A preditiva procura causas e consequências para **antecipar** o que vem.",
+      "reference": { "title": "Análise preditiva: usar o passado para prever", "by": "OpenStax", "url": "https://openstax.org/books/principles-data-science/pages/1-2-data-science-in-practice#sect-00006" },
       "week": 1
     },
     {
@@ -328,6 +342,7 @@
       ],
       "answerIndex": 0,
       "explanation": "**CAC** é o gasto dividido pelos clientes novos: 6.000 ÷ 200 = R$ 30. **LTV** é o tempo de relação vezes o ticket médio: 5 × 20 = R$ 100. Rende mais do que custa.",
+      "reference": { "title": "Como calcular o valor (LTV) e o custo (CAC) do cliente", "by": "BDC", "url": "https://www.bdc.ca/en/articles-tools/blog/calculating-customer-lifetime-value-cost-acquisition" },
       "week": 1
     },
     {
@@ -350,6 +365,7 @@
         3
       ],
       "explanation": "Dado pessoal é o que **identifica uma pessoa ou permite identificá-la**. A aula cita os cookies. O total de visitas não aponta para ninguém.",
+      "reference": { "title": "LGPD, art. 5º: o que é dado pessoal", "by": "Planalto", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm#art5i", "partial": true },
       "week": 1
     },
     {
@@ -374,6 +390,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras. Mas uma não explica a outra: valer para governo e empresa não é o motivo de alcançar o papel. A lei protege o **dado da pessoa**, esteja onde estiver.",
+      "reference": { "title": "LGPD, art. 1º: o que a lei protege", "by": "Planalto", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm#art1" },
       "week": 1
     },
     {
@@ -392,6 +409,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O servidor grava o **log** sem ninguém pedir, e essa é a vantagem. A desvantagem é o volume: robôs, imagens e acessos que não interessam. Por isso é preciso filtrar, e o `grep` faz isso.",
+      "reference": { "title": "Análise de logs: vantagens e o que vem junto", "by": "COUNTER", "url": "https://coprd.countermetrics.org/en/1.0.1/09-logging.html#log-file-analysis" },
       "week": 1
     },
     {
@@ -409,6 +427,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Pela **lei de Fitts**, alvo pequeno e longe demora mais. E sem cara de botão falta o **significante**. A tela empurra para o sim. O consentimento pede uma escolha da pessoa, com a opção de rejeitar à vista.",
+      "reference": { "title": "O que evitar em um aviso de cookies", "by": "ANPD", "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf/@@display-file/file#page=33" },
       "week": 1
     },
     {
@@ -427,6 +446,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Dockerfile anota **como montar o ambiente**, e o site roda em outro PC. Mas não diz o que o cliente pediu nem por que a tela é assim. A aula chama isso de estratégia **caótica**: sem documento, quem chega não consegue continuar.",
+      "reference": { "title": "Dockerfile: o arquivo que monta a imagem", "by": "Docker", "url": "https://docs.docker.com/build/concepts/dockerfile/#dockerfile", "partial": true },
       "week": 2
     },
     {
@@ -445,6 +465,7 @@
       ],
       "answerIndex": 3,
       "explanation": "No **espiral**, cada volta passa pela análise de risco, e o protótipo serve para **reduzir o risco**. Se os idosos não conseguirem, descobre-se cedo, quando mudar ainda é barato.",
+      "reference": { "title": "Modelo espiral: o risco guia cada volta", "by": "University of Massachusetts", "url": "https://web.cs.umass.edu/publication/docs/2011/UM-CS-2011-023.pdf#page=2" },
       "week": 2
     },
     {
@@ -462,6 +483,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Tudo começa pela **necessidade de quem usa**. Depois se organiza o que foi descoberto, se projeta e se cria um protótipo para a pessoa experimentar.",
+      "reference": { "title": "Design thinking: as seis fases do processo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/design-thinking/#toc-process-2", "partial": true },
       "week": 2
     },
     {
@@ -486,6 +508,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A primeira é verdadeira: ouvir gente leva tempo. A segunda é falsa: a professora diz que as empresas sempre perguntam se vale, e a resposta é **sim**.",
+      "reference": { "title": "Quanto custa e quanto rende cuidar da usabilidade", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/return-on-investment-for-usability/#gaDataLength", "partial": true },
       "week": 2
     },
     {
@@ -508,6 +531,7 @@
         2
       ],
       "explanation": "É fácil quem desenvolve achar que já sabe o que o outro quer. A aula pede o contrário: **entreviste, observe e olhe o que já existe**.",
+      "reference": { "title": "Como descobrir as necessidades de quem usa", "by": "GOV.UK", "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs#how-to-research", "partial": true },
       "week": 2
     },
     {
@@ -525,6 +549,7 @@
       ],
       "answerIndex": 2,
       "explanation": "No modelo **iterativo**, o trabalho melhora em voltas, e cada uma usa o que a avaliação mostrou. O treino faz o mesmo: a contagem de hoje escolhe o foco da próxima semana.",
+      "reference": { "title": "Design iterativo: melhorar a cada volta", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/iterative-design/#toc-introduction-1" },
       "week": 2
     },
     {
@@ -542,6 +567,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O guia é a **especificação**. O protótipo vem das **ferramentas**. Falta pôr na frente de gente de verdade: o **teste de usabilidade**. Manutenção é etapa do cascata, não é um dos pilares.",
+      "reference": { "title": "Os três pilares de Shneiderman", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=33" },
       "week": 2
     },
     {
@@ -559,6 +585,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Para um, pouco é uma vez por dia. Para outro, uma por mês. No questionário **não dá para explicar na hora**, então a pergunta precisa ter um sentido só: \"Quantos dias você abriu o aplicativo na última semana?\".",
+      "reference": { "title": "Palavras vagas têm sentidos diferentes para cada um", "by": "University of South Florida", "url": "https://digitalcommons.usf.edu/ehe_facpub/302/#abstract" },
       "week": 3
     },
     {
@@ -576,6 +603,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A entrevista vai do **geral para o específico**. A primeira pergunta deixa a pessoa contar a história dela. As outras já supõem a tela pronta e fecham a conversa.",
+      "reference": { "title": "Perguntas abertas e fechadas na entrevista", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/open-ended-questions/#toc-open-ended-vs-closed-questions-1" },
       "week": 3
     },
     {
@@ -593,6 +621,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na imersão, a aula separa as informações em três montes: o que você **sabe**, o que **imagina** e o que tem **dúvida**. Sem dado, é suposição, mesmo que todos concordem.",
+      "reference": { "title": "Matriz CSD: certezas, suposições e dúvidas", "by": "Enap", "url": "https://repositorio.enap.gov.br/server/api/core/bitstreams/b0f805c5-74eb-4c59-b866-2aef95c6b249/content#page=1" },
       "week": 3
     },
     {
@@ -610,6 +639,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Na baixa fidelidade, o desenho só precisa **passar a ideia**. O comentário diz o que a caixa vai ser, e quem trabalha junto entende.",
+      "reference": { "title": "Wireframe: o que mostrar e o que deixar para depois", "by": "Yale University", "url": "https://usability.yale.edu/ux/build/design-documentation/wireframes" },
       "week": 4
     },
     {
@@ -632,6 +662,7 @@
         3
       ],
       "explanation": "A professora não muda a letra, não se preocupa com o alinhamento e escreve \"slide 1\" no lugar da foto. O que ela decide logo é **o que existe na página e onde fica**.",
+      "reference": { "title": "Wireframe: o que mostrar e o que deixar para depois", "by": "Yale University", "url": "https://usability.yale.edu/ux/build/design-documentation/wireframes", "partial": true },
       "week": 4
     },
     {
@@ -649,6 +680,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O protótipo passa a **simular a navegação**: clicou no botão, foi para a outra tela. Ainda não há código, então não dá para testar senha nem velocidade.",
+      "reference": { "title": "Fluxos do protótipo no Figma", "by": "Figma", "url": "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma#h_01HHN4WWN3S121WJD0M9WMHVQA" },
       "week": 4
     },
     {
@@ -666,6 +698,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cada quadro (*frame*) tem um tamanho. O da área restrita foi feito nas medidas do MacBook da professora, e o outro era maior. Escolha o quadro pela **tela de quem vai usar**.",
+      "reference": { "title": "Quadros do Figma no tamanho de cada aparelho", "by": "Figma", "url": "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma-Design#h_01JH5Y0VVZJVB5AXYNYAHJRV3R", "partial": true },
       "week": 4
     },
     {
@@ -683,6 +716,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Bootstrap é um conjunto de **peças e estilos prontos**, com boas práticas de página web. O CSS cuida da aparência. O JavaScript, que a professora coloca depois, cuida do que se mexe.",
+      "reference": { "title": "O estilo que o Bootstrap aplica à página", "by": "Bootstrap", "url": "https://getbootstrap.com/docs/5.3/content/reboot/#page-defaults" },
       "week": 4
     },
     {
@@ -700,6 +734,7 @@
       ],
       "answerIndex": 2,
       "explanation": "`httpd` é a imagem do Apache. O `-p 8080:80` liga a porta 8080 do PC à porta 80 do container. Você abre `localhost:8080` sem instalar o Apache. O protótipo continua só no seu computador.",
+      "reference": { "title": "Apache em container: imagem httpd e porta 8080", "by": "Docker", "url": "https://hub.docker.com/_/httpd#user-content-create-a-dockerfile-in-your-project" },
       "week": 4
     },
     {
@@ -717,6 +752,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A **memória de trabalho** guarda pouco e por pouco tempo. Se o prazo some antes de ser lido, a pessoa tem de lembrar ou esperar a volta. O que importa fica parado e à vista.",
+      "reference": { "title": "Carrossel que troca sozinho: por que atrapalha", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/auto-forwarding/#toc-big-carousel-like-accordion-ignored-2", "partial": true },
       "week": 4
     }
   ],

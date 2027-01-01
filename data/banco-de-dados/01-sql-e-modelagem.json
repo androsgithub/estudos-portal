@@ -16,6 +16,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `float8` guarda em base 2, e o 0,1 não cabe exato nela. Por isso 0,1 + 0,2 dá `0.30000000000000004`. O `numeric` guarda os dígitos decimais e faz a **conta exata**.",
+      "reference": { "title": "Números aproximados: real e double precision", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-numeric.html#DATATYPE-FLOAT" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 0,
       "explanation": "É o mesmo instante. Brasília está 3 horas atrás do UTC, então ainda era **31 de março**. Um relatório por mês que ignora o fuso põe essa venda em abril.",
+      "reference": { "title": "AT TIME ZONE: a hora em outro fuso", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-ZONECONVERT" },
       "week": 1
     },
     {
@@ -55,6 +57,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ele **não corta**: dá `value too long` e nada é gravado. Um campo só informativo pode derrubar a gravação importante que está com ele. Use `text`, ou corte antes.",
+      "reference": { "title": "Texto maior que o varchar(n) dá erro", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-character.html#DATATYPE-CHARACTER" },
       "week": 1
     },
     {
@@ -77,6 +80,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Comparar `NULL` com qualquer coisa dá \"não sei\", e o `where` só deixa passar o que é **verdadeiro**. Para incluir a Carla, use `is distinct from`.",
+      "reference": { "title": "Comparar com NULL dá NULL", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON" },
       "week": 1
     },
     {
@@ -98,6 +102,7 @@
         3
       ],
       "explanation": "O `CHECK` só recusa o que é **falso**. Com `NULL`, a comparação dá \"não sei\", e a linha passa. Por isso quase toda regra anda junto com `not null`.",
+      "reference": { "title": "CHECK aceita verdadeiro ou NULL", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-CHECK-CONSTRAINTS" },
       "week": 1
     },
     {
@@ -115,6 +120,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O banco fez a parte dele: **garantiu**. Explicar é papel do programa: \"Já existe um cliente com este e-mail\". Tirar a regra do banco deixaria o repetido entrar quando duas pessoas gravam juntas.",
+      "reference": { "title": "Heurística 9: mensagem de erro em língua simples", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ten-usability-heuristics/#toc-9-help-users-recognize-diagnose-and-recover-from-errors-9" },
       "week": 1
     },
     {
@@ -132,6 +138,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `join` só devolve quem tem par dos **dois lados**. Para manter todos os clientes, use `left join`. O perigo é a consulta que responde certo a outra pergunta.",
+      "reference": { "title": "JOIN e LEFT JOIN: quem não tem par some ou fica", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-join.html#TUTORIAL-JOIN" },
       "week": 2
     },
     {
@@ -154,6 +161,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `left join` mantém a Carla numa linha, com o pedido vazio, e o `count(*)` conta **linhas**. Use `count(p.id)`, que pula os vazios, e o resultado é 0.",
+      "reference": { "title": "count(*) conta linhas; count(coluna), valores", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html#FUNCTIONS-AGGREGATE-TABLE" },
       "week": 2
     },
     {
@@ -176,6 +184,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Para quem não tem pedido, `p.status` vem vazio, a comparação dá \"não sei\" e o `where` derruba a linha. **Filtro da tabela da direita vai no `on`.**",
+      "reference": { "title": "Filtro no ON ou no WHERE de um LEFT JOIN", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FROM" },
       "week": 2
     },
     {
@@ -198,6 +207,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Se a lista do `not in` tem um `NULL`, o banco nunca consegue dizer \"é diferente de todos\". O resultado é **sempre vazio**. Use `not exists`.",
+      "reference": { "title": "NOT IN com um NULL na lista", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-subquery.html#FUNCTIONS-SUBQUERY-NOTIN" },
       "week": 2
     },
     {
@@ -219,6 +229,7 @@
         2
       ],
       "explanation": "A ordem é: junta, filtra linhas, agrupa, filtra grupos, escolhe colunas, ordena, corta. O apelido nasce no `select`, então só existe **depois** dele.",
+      "reference": { "title": "Onde o apelido do SELECT pode ser usado", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-SELECT-LIST", "partial": true },
       "week": 2
     },
     {
@@ -236,6 +247,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada parte recebe o resultado da anterior, como no **pipe**. O `order by` é o `sort`, e o `limit`, o `head`. Sem o `order by`, as três linhas seriam quaisquer três.",
+      "reference": { "title": "LIMIT precisa do ORDER BY", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/queries-limit.html#QUERIES-LIMIT" },
       "week": 2
     },
     {
@@ -258,6 +270,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `join` faz cada movimento com cada reserva: 10 linhas. O saldo sai **dobrado**, e a reserva, 5 vezes maior. Some cada lista sozinha e só depois junte os totais.",
+      "reference": { "title": "Soma repetida depois de um JOIN", "by": "Google Cloud", "url": "https://docs.cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates?hl=pt-br#1" },
       "week": 3
     },
     {
@@ -275,6 +288,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `group by` junta as linhas numa só. A **função de janela** faz a conta e mantém todas. Com `order by` dentro do `over`, ela soma até a linha atual.",
+      "reference": { "title": "Funções de janela: a conta sem juntar as linhas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-window.html#TUTORIAL-WINDOW" },
       "week": 3
     },
     {
@@ -297,6 +311,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `partition by` recomeça a numeração a cada cliente, e o `desc` põe o mais novo no número 1. O filtro fica fora porque a janela é calculada **depois** do `where`.",
+      "reference": { "title": "Funções de janela: a conta sem juntar as linhas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-window.html#TUTORIAL-WINDOW" },
       "week": 3
     },
     {
@@ -321,6 +336,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: um produto sem reservas devolve `NULL`, e o disponível também vira `NULL`. A II é falsa, e é por isso que se escreve `coalesce(sum(…), 0)`.",
+      "reference": { "title": "A soma de nenhuma linha é NULL", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html#FUNCTIONS-AGGREGATE" },
       "week": 3
     },
     {
@@ -342,6 +358,7 @@
         3
       ],
       "explanation": "Ela vale só dentro daquela consulta e serve para **ler melhor**. Não acelera por si só. Com `recursive`, começa numa linha e busca os filhos até acabar.",
+      "reference": { "title": "WITH: dar nome a um passo e percorrer árvores", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH" },
       "week": 3
     },
     {
@@ -359,6 +376,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A **view** guarda a pergunta, não a resposta, como a execução adiada do LINQ. Nos dois casos, ler duas vezes faz o trabalho duas vezes, e o resultado pode mudar.",
+      "reference": { "title": "View: a consulta roda a cada uso", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-createview.html#id-1.9.3.97.5" },
       "week": 3
     },
     {
@@ -376,6 +394,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O cadastro diz quanto custa **hoje**. O pedido precisa do **retrato**: quanto custou no dia. Guarde o `produto_id`, para achar o cadastro, e o `preco_unitario`, para a história.",
+      "reference": { "title": "Item do pedido guarda o preço do dia", "by": "Shopify", "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/LineItem#field-LineItem.fields.originalUnitPriceSet" },
       "week": 4
     },
     {
@@ -398,6 +417,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cada chave confere só o seu id. Para o banco exigir a combinação, a loja entra na chave: `foreign key (loja_id, cliente_id) references cliente (loja_id, id)`.",
+      "reference": { "title": "O que a chave estrangeira confere", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-FK" },
       "week": 4
     },
     {
@@ -420,6 +440,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O índice único **parcial** só olha as linhas ativas. Uma Ana ativa entra, e a segunda ativa é recusada. Um `unique` comum bloquearia o e-mail para sempre.",
+      "reference": { "title": "Índice único só sobre parte das linhas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-partial.html#INDEXES-PARTIAL" },
       "week": 4
     },
     {
@@ -444,6 +465,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Mudar a linha antiga apagaria o motivo. Com o **lançamento contrário**, o erro e o conserto ficam escritos.",
+      "reference": { "title": "Corrigir com um evento contrário", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/event-sourcing#problems-and-considerations" },
       "week": 4
     },
     {
@@ -465,6 +487,7 @@
         2
       ],
       "explanation": "Uma chave estrangeira aponta para **uma** tabela, então aqui não há como usá-la. A limpeza fica por sua conta. Os outros dois são custos das alternativas.",
+      "reference": { "title": "Associação polimórfica: sem chave estrangeira", "by": "GitLab", "url": "https://docs.gitlab.com/development/database/polymorphic_associations/#consistency" },
       "week": 4
     },
     {
@@ -482,6 +505,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A etiqueta é uma **referência**: siga e veja o que está lá agora. O sha256 é um **retrato**. A mesma pergunta decide os dois: se o original mudar, isto deve mudar junto?",
+      "reference": { "title": "Docker: a etiqueta muda, o digest não", "by": "Docker", "url": "https://docs.docker.com/dhi/explore/security-concepts/digests/#what-are-docker-image-digests" },
       "week": 4
     },
     {
@@ -504,6 +528,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O número depois do comando é a primeira conferência. Você esperava `UPDATE 1`. O `begin` deixou **voltar atrás**, mas enquanto não decidir, as linhas ficam presas para os outros.",
+      "reference": { "title": "Transação: desistir com ROLLBACK", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html#TUTORIAL-TRANSACTIONS" },
       "week": 5
     },
     {
@@ -526,6 +551,7 @@
       ],
       "answerIndex": 3,
       "explanation": "`sequencia.ultimo` é o que estava lá, e `excluded.ultimo`, o que você tentou pôr. O `greatest` fica com o maior. Voltar para 5 faria o sistema **repetir** os números de 6 a 9.",
+      "reference": { "title": "ON CONFLICT: a linha atual e a EXCLUDED", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT" },
       "week": 5
     },
     {
@@ -543,6 +569,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Não há erro nem aviso. Garanta que a consulta do `from` tenha **uma linha por chave**. A janela com `row_number` sobre a própria tabela tem isso.",
+      "reference": { "title": "UPDATE com FROM: uma linha para cada alvo", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-update.html#id-1.9.3.184.8" },
       "week": 5
     },
     {
@@ -560,6 +587,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `returning` devolve a linha que **você** gravou. Nas outras formas, alguém pode gravar no meio, e você pega o id de outra pessoa.",
+      "reference": { "title": "RETURNING devolve o id criado", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/dml-returning.html#DML-RETURNING" },
       "week": 5
     },
     {
@@ -581,6 +609,7 @@
         2
       ],
       "explanation": "Os dois primeiros pulam o que já existe. Rodar duas vezes dá o mesmo resultado que rodar uma: isso é **idempotência**. O `on conflict` precisa da chave única para agir.",
+      "reference": { "title": "ON CONFLICT: pular ou atualizar a linha repetida", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT", "partial": true },
       "week": 5
     },
     {
@@ -598,6 +627,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O **upsert** também diz o estado que você quer, e não o passo. Se a linha falta, ele cria. Se existe, ajusta. Apagar e criar de novo levaria junto o que aponta para ela.",
+      "reference": { "title": "ON CONFLICT: pular ou atualizar a linha repetida", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT" },
       "week": 5
     }
   ],

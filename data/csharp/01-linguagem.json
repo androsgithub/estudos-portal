@@ -21,6 +21,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Um `struct` guarda o próprio valor. A linha `var b = a` faz uma **cópia**, e mexer em `b` não toca em `a`. Se `Medida` fosse uma `class`, as duas variáveis apontariam para o mesmo objeto, e a tela mostraria 99.",
+      "reference": { "title": "Tipos de valor são copiados na atribuição", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/value-types" },
       "week": 1
     },
     {
@@ -43,6 +44,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `double` guarda o número em base 2, e 0,1 não cabe certinho nela. Cada soma carrega um erro minúsculo. O `decimal` guarda em base 10, e por isso é o tipo do dinheiro.",
+      "reference": { "title": "Por que o double não guarda 0,1 exato", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.double?view=net-11.0#floating-point-representation-and-precision" },
       "week": 1
     },
     {
@@ -64,6 +66,7 @@
         2
       ],
       "explanation": "O `?` em um tipo de referência é um recado para o **compilador**. Ele avisa onde pode faltar um cuidado. Com o programa rodando, nada muda: um JSON com `null` ainda coloca nulo até em uma `string` sem `?`.",
+      "reference": { "title": "O aviso de nulo existe só para o compilador", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/nullable-reference-types#nullable-references-and-static-analysis" },
       "week": 1
     },
     {
@@ -82,6 +85,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Converta na **porta de entrada**, assim o resto do programa só vê UTC. O `SpecifyKind` troca a etiqueta sem mexer na hora: 14h de Brasília viraria 14h em UTC, três horas errado. E tentar de novo repete o mesmo erro.",
+      "reference": { "title": "Converter uma data local para UTC", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.datetime.touniversaltime?view=net-11.0" },
       "week": 1
     },
     {
@@ -106,6 +110,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras: são 4 bytes contra 8. Mas não é por isso que ele serve. O vencimento é um **dia do calendário**, sem hora e sem fuso. Guardado como meia-noite em UTC, ele aparece em Brasília às 21h do dia anterior.",
+      "reference": { "title": "Quando usar DateOnly em vez de DateTime", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/datetime/how-to-use-dateonly-timeonly#the-dateonly-structure", "partial": true },
       "week": 1
     },
     {
@@ -123,6 +128,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A hora é a mesma, contada em outro fuso. A maioria das imagens vem em UTC, três horas à frente de Brasília. Por isso o programa deve usar `DateTime.UtcNow` e converter só na hora de mostrar.",
+      "reference": { "title": "Contêineres usam o fuso UTC por padrão", "by": "Huawei Cloud", "url": "https://support.huaweicloud.com/intl/en-us/bestpractice-cci2/cci_04_0032.html#cci_04_0032__section1044011318117" },
       "week": 1
     },
     {
@@ -145,6 +151,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Com `set` público, a regra \"expedido não volta\" depende de todo mundo lembrar. Com `private set` e métodos como `Confirmar` e `Expedir`, a regra fica em **um lugar só**, e o objeto recusa o que não pode.",
+      "reference": { "title": "Entidade sem set público, mudada só por métodos", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model#encapsulate-data-in-the-domain-entities" },
       "week": 2
     },
     {
@@ -167,6 +174,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O compilador escreve a comparação do `record`: ele olha **campo por campo**. Em uma `class` comum, o `==` pergunta se é o mesmo objeto, e daria `False`.",
+      "reference": { "title": "Como records são comparados", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/record#value-equality" },
       "week": 2
     },
     {
@@ -188,6 +196,7 @@
         3
       ],
       "explanation": "O `with` faz uma cópia **rasa**: copia cada campo, e o campo da lista é só o endereço dela. Acrescentar um item pela cópia aparece no original. Para evitar, use uma lista que não muda, ou crie outra: `with { Itens = [.. a.Itens] }`.",
+      "reference": { "title": "O with faz uma cópia superficial do record", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/record#nondestructive-mutation" },
       "week": 2
     },
     {
@@ -205,6 +214,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A limpeza apagou justo o que diferenciava os dois. Tire só o que é **enfeite**, como hífen e espaço. E faça isso em um lugar só: o construtor de um tipo `CodigoProduto`.",
+      "reference": { "title": "Filtrar só os dígitos de um texto com LINQ", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/how-to-query-strings#how-to-query-for-characters-in-a-string", "partial": true },
       "week": 2
     },
     {
@@ -227,6 +237,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Um array de `struct` já nasce cheio do valor **padrão**, com tudo zerado, sem chamar o seu construtor. O mesmo vale para `default`. Se o vazio for perigoso, trate esse caso ou use uma `class`.",
+      "reference": { "title": "Valor padrão de um struct em um array", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/struct#struct-initialization-and-default-values" },
       "week": 2
     },
     {
@@ -244,6 +255,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **estado do botão** ajuda a pessoa a não errar. A regra do objeto protege os dados de todos os caminhos: outra aba, uma integração, um erro da própria tela. São dois papéis diferentes.",
+      "reference": { "title": "Validar no servidor, e não só na tela", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#common-pitfalls", "partial": true },
       "week": 2
     },
     {
@@ -266,6 +278,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `Where` não filtra nada na hora: ele guarda **como** filtrar. A conta acontece no `Count()`, quando o 40 já está na lista. Com `.ToList()` depois do `Where`, o resultado seria 2.",
+      "reference": { "title": "Execução adiada no LINQ", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/get-started/introduction-to-linq-queries#deferred" },
       "week": 3
     },
     {
@@ -287,6 +300,7 @@
         2
       ],
       "explanation": "O `Dictionary` leva da **chave** direto ao valor, e cada chave só aparece uma vez. Se você só percorre tudo, ou quer repetidos em ordem, a `List` é mais simples e basta.",
+      "reference": { "title": "Dicionário: achar um valor pela chave", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/collections#keyvalue-pair-collections" },
       "week": 3
     },
     {
@@ -304,6 +318,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Uma chave não pode se repetir, e o `ToDictionary` lança `ArgumentException`. Se o repetido é esperado, decida o que fazer: `GroupBy` para juntar, ou `DistinctBy` para ficar com o primeiro.",
+      "reference": { "title": "ToDictionary recusa chaves repetidas", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.linq.enumerable.todictionary?view=net-11.0" },
       "week": 3
     },
     {
@@ -326,6 +341,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `GroupBy` faz um grupo para cada valor diferente de `Loja`. O `Select` transforma **cada grupo** em uma linha: a chave e a soma dos pedidos daquele grupo.",
+      "reference": { "title": "Agrupar dados com GroupBy", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/standard-query-operators/grouping-data" },
       "week": 3
     },
     {
@@ -350,6 +366,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `IReadOnlyList` é uma **janela** para a lista: por ela você só olha. A lista do outro lado continua viva, e o que o dono muda aparece na janela. Para congelar, entregue uma cópia ou uma `ImmutableArray`.",
+      "reference": { "title": "A lista somente leitura reflete a original", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.collections.generic.list-1.asreadonly?view=net-11.0" },
       "week": 3
     },
     {
@@ -367,6 +384,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Nos dois, os dados passam por uma fila de etapas pequenas: filtrar, depois contar. O **original não muda**. E, nos dois, uma linha pode ir passando sem que tudo precise caber na memória.",
+      "reference": { "title": "Uma consulta usa a sequência que a anterior produziu", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/get-started/write-linq-queries#composability-of-queries", "partial": true },
       "week": 3
     },
     {
@@ -389,6 +407,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Os casos são testados **de cima para baixo**. Tudo que tem até 0,5 kg já entrou no caso de até 30 kg. O compilador percebe e recusa. Coloque o caso mais específico primeiro.",
+      "reference": { "title": "Ordem dos casos na expressão switch", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/operators/switch-expression" },
       "week": 4
     },
     {
@@ -410,6 +429,7 @@
         1
       ],
       "explanation": "Cupom vencido e CEP sem entrega fazem parte do **uso normal**: a tela precisa explicar para a pessoa. Senha do banco errada e id nulo são defeitos. Aí a exceção ajuda, porque para tudo e deixa rastro.",
+      "reference": { "title": "Erros esperados sem usar exceção", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/exceptions/best-practices-for-exceptions#design-classes-so-that-exceptions-can-be-avoided" },
       "week": 4
     },
     {
@@ -432,6 +452,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `catch` sem tipo pega tudo e joga fora o motivo. Um **defeito** vira uma resposta que parece normal. Pegue só o erro que você sabe tratar, registre no log e deixe o resto subir.",
+      "reference": { "title": "Capturar qualquer exceção esconde o problema", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/code-analysis/quality-rules/ca1031#when-to-suppress-warnings" },
       "week": 4
     },
     {
@@ -449,6 +470,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `throw ex;` recomeça o caminho do erro a partir dali, e você perde a linha original. O `throw;` relança o erro **com o rastro completo**.",
+      "reference": { "title": "throw mantém o rastro da exceção original", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/code-analysis/quality-rules/ca2200#rule-description" },
       "week": 4
     },
     {
@@ -471,6 +493,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Dentro do método, `T` pode ser qualquer tipo, e nem todo tipo tem construtor sem parâmetros. O `where T : new()` é uma promessa: quem chamar só pode usar um tipo que tenha.",
+      "reference": { "title": "A restrição where T : new()", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/keywords/new-constraint" },
       "week": 4
     },
     {
@@ -488,6 +511,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Um aviso que não barra nada acaba ignorado. Com `TreatWarningsAsErrors`, o build falha, e a integração contínua segura a mudança. Sem o caso, o programa quebra só quando o status novo aparecer.",
+      "reference": { "title": "Tratar avisos como erros na compilação", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/compiler-options/errors-warnings#treatwarningsaserrors" },
       "week": 4
     },
     {
@@ -505,6 +529,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O atributo é uma **etiqueta** colada no tipo. Sozinho, ele não faz nada. Alguém precisa perguntar, com `Attribute.IsDefined`, se a classe tem a marca, e só então registrar a mudança.",
+      "reference": { "title": "Um atributo só age se alguém o procurar", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/advanced-topics/reflection-and-attributes/accessing-attributes-by-using-reflection" },
       "week": 5
     },
     {
@@ -527,6 +552,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Por padrão, o campo desconhecido é ignorado, e a propriedade fica com o valor inicial: zero. Marque a propriedade como `required`, e a leitura **falha na hora**, dizendo qual campo faltou.",
+      "reference": { "title": "Campos desconhecidos do JSON são ignorados", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/serialization/system-text-json/missing-members" },
       "week": 5
     },
     {
@@ -544,6 +570,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Em português, o ponto separa milhares e é simplesmente pulado. Para dados entre sistemas, diga a cultura: `decimal.Parse(texto, CultureInfo.InvariantCulture)`. A cultura da pessoa só entra na hora de **mostrar**.",
+      "reference": { "title": "Cada cultura lê ponto e vírgula do seu jeito", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/base-types/parsing-numeric#parsing-and-format-providers", "partial": true },
       "week": 5
     },
     {
@@ -565,6 +592,7 @@
         2
       ],
       "explanation": "O padrão do `System.Text.Json` é ler e escrever o **número** do enum. O conversor troca para o nome. Um nome que não existe no seu enum continua dando erro, e isso é bom: você fica sabendo do status novo.",
+      "reference": { "title": "Enum como texto no JSON", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/serialization/system-text-json/customize-properties#enums-as-strings", "partial": true },
       "week": 5
     },
     {
@@ -589,6 +617,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O teste confere o seu código contra a sua **ideia** do formato. Se o campo real é um objeto e você imaginou um texto, os dois lados do teste estão errados juntos. Guarde uma resposta verdadeira, sem dados pessoais, e teste com ela.",
+      "reference": { "title": "Teste de contrato com o serviço verdadeiro", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/ContractTest.html" },
       "week": 5
     },
     {
@@ -606,6 +635,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na mesma transação, a falha do registro desfaz o pedido junto. O registro é **secundário**, então ele se ajusta. Cuidado com o corte: `texto[..500]` dá erro em texto curto. Use `texto[..Math.Min(500, texto.Length)]`.",
+      "reference": { "title": "Limite de tamanho do varchar no PostgreSQL", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-character.html#DATATYPE-CHARACTER", "partial": true },
       "week": 5
     }
   ],

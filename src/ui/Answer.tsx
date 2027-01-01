@@ -12,9 +12,10 @@ export const Why = ({ q, module, visual }: { q: Question; module: Module; visual
     <Rich text={q.explanation} className="text-ink2" />
     {visual && <div className="mt-1.5 max-w-130 xl:max-w-none"><Visual v={visual} /></div>}
     <Origin module={module} id={q.id} />
+    {/* A última palavra leva o ícone junto: sozinho, ele cairia na linha de baixo. */}
     {q.reference && (
       <p className="text-sm text-mute">
-        Fonte: <a href={q.reference.url} target="_blank" rel="noreferrer" className="py-2 text-acc hover:underline">{q.reference.title}<ExternalLink size={14} strokeWidth={1.75} className="ml-1 inline align-[-2px]" /></a> <span className="whitespace-nowrap">{q.reference.by}</span>
+        {q.reference.partial ? 'Leia mais' : 'Fonte'}: <a href={q.reference.url} target="_blank" rel="noreferrer" className="py-2 text-acc hover:underline">{q.reference.title.replace(/\S+$/, '')}<span className="whitespace-nowrap">{q.reference.title.match(/\S+$/)}<ExternalLink size={14} strokeWidth={1.75} className="ml-1 inline align-[-2px]" /></span></a> <span className="whitespace-nowrap">{q.reference.by}</span>
       </p>
     )}
   </div>

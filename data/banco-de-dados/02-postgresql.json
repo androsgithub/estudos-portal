@@ -21,6 +21,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Uma transação vale **inteira ou nada**. Depois do erro, o `commit` responde `ROLLBACK`. É isso que evita o pedido confirmado com um estoque que não sabe dele.",
+      "reference": { "title": "Transação: tudo ou nada, mesmo com erro", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html#TUTORIAL-TRANSACTIONS" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Estar numa transação não resolve: a segunda grava uma conta feita com um valor **velho**. Deixe a conta com o banco: `set quantidade = quantidade - 3`.",
+      "reference": { "title": "Atualização perdida", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17#concurrency-effects" },
       "week": 1
     },
     {
@@ -55,6 +57,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O PostgreSQL cria outra **versão** da linha (MVCC), e cada um enxerga a que vale para si. Quem lê não espera quem grava. Só duas gravações na mesma linha fazem fila.",
+      "reference": { "title": "MVCC: ler não espera quem grava", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/mvcc-intro.html#MVCC-INTRO" },
       "week": 1
     },
     {
@@ -76,6 +79,7 @@
         1
       ],
       "explanation": "Ela trabalha com uma **foto** e não trava os outros. Se alguém mudou a linha que ela quer gravar, dá erro (`could not serialize access`), e o programa repete do começo.",
+      "reference": { "title": "Repeatable Read: a mesma foto e a repetição", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-REPEATABLE-READ" },
       "week": 1
     },
     {
@@ -100,6 +104,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I, quando a auditoria e a venda estão na **mesma transação**. Corte o texto antes, separe as gravações ou use um `savepoint`.",
+      "reference": { "title": "Transação: tudo ou nada, mesmo com erro", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html#TUTORIAL-TRANSACTIONS" },
       "week": 1
     },
     {
@@ -117,6 +122,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `await` libera a **thread**, não a trava do banco. Quem quiser mudar o pedido espera os 30 segundos. Grave uma mensagem no mesmo `commit` e envie depois.",
+      "reference": { "title": "Trava de linha dura até o fim da transação", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS" },
       "week": 1
     },
     {
@@ -139,6 +145,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Somar e devolver acontecem **no mesmo comando**, e a linha fica trancada até o fim da transação. A segunda refaz a conta com o valor novo.",
+      "reference": { "title": "Read Committed: a segunda gravação espera", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED" },
       "week": 2
     },
     {
@@ -161,6 +168,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `skip locked` **pula** o que está na mão de outro. Se A cair, a trava some e as três voltam para a fila. Sem o `skip locked`, B esperaria por A.",
+      "reference": { "title": "SKIP LOCKED: pular o que outro já pegou", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE" },
       "week": 2
     },
     {
@@ -183,6 +191,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Zero linhas quer dizer que a versão não é mais aquela. O banco **não dá erro**: é o programa que precisa olhar o número. Gravar por cima apagaria o trabalho da primeira.",
+      "reference": { "title": "Conflito de versão: nenhuma linha atualizada", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/saving/concurrency#optimistic-concurrency" },
       "week": 2
     },
     {
@@ -204,6 +213,7 @@
         3
       ],
       "explanation": "Entre o `select` e o `insert`, o segundo aviso passa. Quem garante é o **índice único**. E o efeito vai na mesma transação: se ela cair, o aviso também não ficou marcado.",
+      "reference": { "title": "Consumidor que aceita mensagem repetida", "by": "microservices.io", "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html#solution" },
       "week": 2
     },
     {
@@ -221,6 +231,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada uma segura o que a outra quer. Com a **mesma ordem** em todo lugar, a segunda espera no primeiro produto, e o nó não se forma. Repetir a que caiu também faz parte.",
+      "reference": { "title": "Deadlock: travar sempre na mesma ordem", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-DEADLOCKS" },
       "week": 2
     },
     {
@@ -238,6 +249,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A trava vive na **memória** de um processo, e cada container tem o seu. O lugar que as duas cópias enxergam é o banco: ponha a garantia lá.",
+      "reference": { "title": "SemaphoreSlim vale para um só processo", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/threading/semaphore-and-semaphoreslim#ms--in-this-article" },
       "week": 2
     },
     {
@@ -260,6 +272,7 @@
       ],
       "answerIndex": 0,
       "explanation": "`Seq Scan` é ler do começo ao fim. O `Rows Removed by Filter` mostra o trabalho jogado fora: quase 200 mil linhas lidas e descartadas. Um índice em `cliente_id` resolve.",
+      "reference": { "title": "EXPLAIN ANALYZE: linhas lidas e descartadas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/using-explain.html#USING-EXPLAIN-ANALYZE" },
       "week": 3
     },
     {
@@ -277,6 +290,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Um índice composto é como a lista telefônica: serve a quem sabe o **começo**. A data é a última coluna, e sem a loja e o status ela fica espalhada pela lista toda.",
+      "reference": { "title": "A ordem das colunas em um índice composto", "by": "Use The Index, Luke", "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys#main-title" },
       "week": 3
     },
     {
@@ -299,6 +313,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Um `unique` comum em `cliente_id` proibiria o segundo pedido da vida do cliente. O **único parcial** só olha as linhas da condição: rascunhos.",
+      "reference": { "title": "Índice único só sobre parte das linhas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-partial.html#INDEXES-PARTIAL" },
       "week": 3
     },
     {
@@ -321,6 +336,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Para o banco, `lower(email)` é outro valor. Crie o índice sobre a **mesma expressão**: `on cliente (lower(email))`. Com `criado_em::date` é igual: troque por um intervalo.",
+      "reference": { "title": "Índice sobre uma expressão, como lower()", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-expressional.html#INDEXES-EXPRESSIONAL" },
       "week": 3
     },
     {
@@ -342,6 +358,7 @@
         1
       ],
       "explanation": "Índice acelera a leitura e **cobra na gravação** e no disco. Quem escolhe usar é o banco. Se a consulta quer 97% das linhas, ler a tabela direto sai mais barato.",
+      "reference": { "title": "O que um índice ajuda e o que ele custa", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-intro.html#INDEXES-INTRO" },
       "week": 3
     },
     {
@@ -359,6 +376,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Nos dois, a **ordem** manda. Sem a primeira coluna, o resto do índice quase não ajuda. Ponha antes o que se compara com `=` e depois o intervalo ou a ordenação.",
+      "reference": { "title": "Índice de várias colunas: as do começo mandam", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html#INDEXES-MULTICOLUMN" },
       "week": 3
     },
     {
@@ -376,6 +394,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Moedor tem voltagem, café tem torra: a **forma muda** de item para item, e você só mostra. O que se soma, filtra ou liga a outra tabela é coluna, com tipo e regra.",
+      "reference": { "title": "Quando usar e como desenhar um JSON", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-json.html#JSON-DOC-DESIGN", "partial": true },
       "week": 4
     },
     {
@@ -398,6 +417,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A seta dupla `->>` devolve **texto**, e texto se compara letra por letra. Converta antes: `(ficha ->> 'peso_g')::int > 1000`.",
+      "reference": { "title": "Operador ->>: o campo volta como texto", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-PROCESSING", "partial": true },
       "week": 4
     },
     {
@@ -415,6 +435,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O GIN indexa as partes do documento e atende o operador `@>`, \"contém isto?\". Para `->>`, seria outro índice, sobre a expressão. E para chave muito procurada, pense numa **coluna**.",
+      "reference": { "title": "Índice GIN em jsonb e o operador @>", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING" },
       "week": 4
     },
     {
@@ -437,6 +458,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `ilike` ignora maiúsculas, e só. A extensão `unaccent` tira o acento **dos dois lados**. Uma coluna já preparada, com índice `pg_trgm`, deixa a busca rápida.",
+      "reference": { "title": "unaccent: tirar o acento do texto", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/unaccent.html#UNACCENT-FUNCTIONS", "partial": true },
       "week": 4
     },
     {
@@ -458,6 +480,7 @@
         3
       ],
       "explanation": "Não há regra nem tipo por chave, e gravar uma parte **regrava o documento inteiro**. Quem lê tudo, muda e grava tudo perde o que o outro mudou no meio.",
+      "reference": { "title": "Quando usar e como desenhar um JSON", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/datatype-json.html#JSON-DOC-DESIGN", "partial": true },
       "week": 4
     },
     {
@@ -475,6 +498,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `pg_trgm` compara pedaços de três letras e dá uma nota de **semelhança**. O erro de digitação muda poucos pedaços. É a prevenção de erro feita no banco.",
+      "reference": { "title": "Semelhança por trigramas", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/pgtrgm.html#PGTRGM-CONCEPTS" },
       "week": 4
     },
     {
@@ -492,6 +516,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O esquema estava certo, e as **linhas antigas** ainda tinham o valor velho. Toda mudança tem duas perguntas: como fica a tabela, e o que acontece com o que já existe.",
+      "reference": { "title": "Migração muda a tabela e os dados antigos", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/evodb.html#scenario" },
       "week": 5
     },
     {
@@ -516,6 +541,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. A versão velha procura o nome antigo. Por isso se abre a coluna nova, grava nas duas, preenche, e só no fim **fecha** a velha.",
+      "reference": { "title": "Renomear coluna sem parar o sistema", "by": "GitLab", "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/#renaming-columns" },
       "week": 5
     },
     {
@@ -533,6 +559,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `alter` precisa da tabela só para ele e entra na **fila**, e quem chega depois fica atrás. Use `lock_timeout`: melhor desistir e tentar mais tarde do que parar a loja.",
+      "reference": { "title": "ALTER TABLE na fila segura os outros pedidos", "by": "GitLab", "url": "https://docs.gitlab.com/development/migration_style_guide/#lock-retry-methodology-at-the-sql-level" },
       "week": 5
     },
     {
@@ -555,6 +582,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Sem o valor, a comparação dá `NULL`, e nada passa: ela **falha fechada**. O dono da tabela e o superusuário passam por cima da política, então teste com o papel do programa.",
+      "reference": { "title": "Política de linha: NULL não deixa ver", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-createpolicy.html#id-1.9.3.75.5" },
       "week": 5
     },
     {
@@ -576,6 +604,7 @@
         2
       ],
       "explanation": "O lote solta as linhas a cada `commit`. O filtro mostra **o que falta** e deixa continuar de onde parou. A regra `not null` vem depois, quando não houver mais vazios.",
+      "reference": { "title": "Por que mudar muitas linhas em lotes", "by": "GitLab", "url": "https://docs.gitlab.com/development/database/batching_best_practices/#why-do-we-need-batching", "partial": true },
       "week": 5
     },
     {
@@ -593,6 +622,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **volume** sobrevive ao container, não ao disco. O `pg_dump` é uma foto das 3h. Para voltar a um minuto exato, é preciso guardar também o registro contínuo, o WAL.",
+      "reference": { "title": "pg_dump: uma foto do momento em que começou", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/backup-dump.html#BACKUP-DUMP" },
       "week": 5
     }
   ],

@@ -19,6 +19,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Qualidade interna/externa de software não garante Qualidade em Uso: se o humano não atinge sua meta com eficácia, eficiência e satisfação no contexto real, o sistema falha.",
+      "reference": { "title": "Qualidade em uso na ISO/IEC 25010:2011", "by": "UFPR", "url": "https://www.inf.ufpr.br/lmperes/2019_1/ci221/trabalhos/trab3/atividadeA/aula_fatores_qualidade_geral_iso9126_25010.pdf#page=27" },
       "week": 1
     },
     {
@@ -36,6 +37,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na Árvore de Aceitabilidade do Sistema de Nielsen, um sistema pode ser útil e fácil de operar (Aceitabilidade Prática), mas ser rejeitado cultural ou socialmente (Aceitabilidade Social).",
+      "reference": { "title": "Aceitabilidade social e prática, utilidade e usabilidade", "by": "Jakob Nielsen / Elsevier", "url": "https://booksite.elsevier.com/samplechapters/9780123751140/02~Chapter_1.pdf#page=5" },
       "explanationVisual": {
         "type": "image",
         "title": "Árvore de Aceitabilidade do Sistema — Jakob Nielsen (Aula 12)",
@@ -60,6 +62,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Não adianta uma interface fácil de clicar se falta a função que resolve o problema (baixa Utilidade), nem ter todas as funções se ninguém consegue operá-las (baixa Usabilidade).",
+      "reference": { "title": "Aceitabilidade social e prática, utilidade e usabilidade", "by": "Jakob Nielsen / Elsevier", "url": "https://booksite.elsevier.com/samplechapters/9780123751140/02~Chapter_1.pdf#page=5" },
       "week": 3
     },
     {
@@ -77,6 +80,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Os 4 pilares da WCAG são Perceptível, Operável, Compreensível e Robusto (POUR). Componentes sem contraste, sem teclado e sem semântica quebram 3 pilares de uma só vez.",
+      "reference": { "title": "Os quatro princípios da acessibilidade", "by": "W3C", "url": "https://www.w3.org/WAI/WCAG22/Understanding/intro#understanding-the-four-principles-of-accessibility" },
       "explanationVisual": {
         "type": "svg",
         "preset": "wcag-contrast-audit",
@@ -100,6 +104,7 @@
       ],
       "answerIndex": 0,
       "explanation": "X = 15 / 50 = 0,3 erros por minuto. Métricas de Qualidade em Uso exigem observar execução real de tarefas, algo fora do alcance de analisadores estáticos de DOM.",
+      "reference": { "title": "Métricas de eficácia e frequência de erros", "by": "ISO/IEC", "url": "https://cdn.standards.iteh.ai/samples/39752/8dc6986c72b74373b8c1af591de68e42/ISO-IEC-TR-9126-4-2004.pdf#page=12", "partial": true },
       "week": 1
     },
     {
@@ -117,6 +122,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Progressive Disclosure protege o novato da sobrecarga inicial, enquanto atalhos e paletas de comando entregam velocidade máxima ao especialista.",
+      "reference": { "title": "Aprender em níveis e atalhos para tarefas frequentes", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=47" },
       "week": 3
     },
     {
@@ -134,6 +140,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada item extra compete pela atenção visual de todos os elementos importantes ('Menos é mais'), e usuários querem concluir sua tarefa, não estudar manuais ('Help não ajuda').",
+      "reference": { "title": "Heurísticas de Nielsen 7 a 10", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=49", "partial": true },
       "week": 3
     },
     {
@@ -151,6 +158,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Presença de atributo não significa qualidade semântica: validar navegação real por teclado e compreensão com leitor de tela (NVDA/VoiceOver) exige inspeção humana.",
+      "reference": { "title": "O que as ferramentas de acessibilidade não conseguem avaliar", "by": "W3C WAI", "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/#cannot" },
       "week": 2
     },
     {
@@ -168,6 +176,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Sem pista visual na fenda, o usuário não sabe como agir (Execução); com código hexadecimal críptico, não consegue interpretar o que ocorreu nem como recuperar (Avaliação).",
+      "reference": { "title": "Golfos de execução e de avaliação e os passos da ação", "by": "UFMT / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/700018/2/Fasc%c3%adculo%20%20-%20Fundamentos%20da%20Intera%c3%a7%c3%a3o%20Humano%20Computador.pdf#page=19" },
       "week": 3
     },
     {
@@ -185,6 +194,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Problemas de compreensão, vocabulário e excesso de chunks por tela são estruturais — corrigi-los no papel/wireframe economiza semanas de engenharia.",
+      "reference": { "title": "Por que testar no papel, antes do código, sai mais barato", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/paper-prototyping/#toc-why-paper-prototypes-save-money-2", "partial": true },
       "week": 2
     },
     {
@@ -215,6 +225,7 @@
         2
       ],
       "explanation": "O trecho quebra 3 pilares **POUR** simultaneamente:\n- **Operável / Robusto:** `<div onclick>` não recebe foco via `Tab`, não dispara com `Enter`/`Espaço` e não anuncia `role=\"button\"` (use `<button type=\"submit\">`).\n- **Perceptível:** `#999` em `#FFF` dá **2.85:1** (< 4.5:1 AA) e erro apenas por borda vermelha viola WCAG 1.4.1.\n- **Compreensível / Robusto:** `<input>` sem `<label for>` vinculado deixa o usuário de leitor de tela sem contexto ao focar o campo.",
+      "reference": { "title": "Falha F59: div usada como botão sem papel definido", "by": "W3C", "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F59#description", "partial": true },
       "week": 2
     },
     {
@@ -239,6 +250,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Ambas são verdadeiras e a II justifica perfeitamente a I: testes automáticos são indispensáveis como filtro rápido, mas precisam ser complementados por inspeção manual por teclado e leitores de tela reais (NVDA/VoiceOver).",
+      "reference": { "title": "O que as ferramentas de acessibilidade não conseguem avaliar", "by": "W3C WAI", "url": "https://www.w3.org/WAI/test-evaluate/tools/selecting/#cannot", "partial": true },
       "week": 2
     },
     {
@@ -286,6 +298,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Não existe eficiência real sem eficácia: concluir errado em 42 segundos (58% de sucesso na Versão A) fracassa no objetivo do usuário. A **Versão B (92% de conclusão e apenas 2 erros)** atinge a meta com folga.",
+      "reference": { "title": "Taxa de sucesso: a pessoa terminou a tarefa?", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/success-rate-the-simplest-usability-metric/#toc-measuring-success-1" },
       "week": 1
     },
     {
@@ -303,6 +316,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A **comunicabilidade** trata a tela como uma mensagem de quem projetou para quem usa. Se a mensagem chega, a pessoa entende para que serve cada parte.",
+      "reference": { "title": "O que é comunicabilidade", "by": "UFMG", "url": "https://homepages.dcc.ufmg.br/~rprates/ge_vis/cap6_vfinal.pdf#page=5" },
       "week": 1
     },
     {
@@ -321,6 +335,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A conta é **erros divididos por tarefas**: 12 ÷ 60 = 0,2 e 9 ÷ 30 = 0,3. Comparar só o total de erros engana, porque a versão 2 foi usada metade das vezes.",
+      "reference": { "title": "Métricas de eficácia e frequência de erros", "by": "ISO/IEC", "url": "https://cdn.standards.iteh.ai/samples/39752/8dc6986c72b74373b8c1af591de68e42/ISO-IEC-TR-9126-4-2004.pdf#page=12" },
       "week": 1
     },
     {
@@ -338,6 +353,7 @@
       ],
       "answerIndex": 0,
       "explanation": "**Eficácia** é conseguir, e isso já era igual. **Eficiência** é quanto se gasta para conseguir. A satisfação só se sabe perguntando.",
+      "reference": { "title": "Definições de eficácia e de eficiência", "by": "ISO", "url": "https://cdn.standards.iteh.ai/samples/77520/8cac787a9e1549e1a7ffa0171dfa33e0/ISO-9241-210-2019.pdf#page=8" },
       "week": 1
     },
     {
@@ -360,6 +376,7 @@
         3
       ],
       "explanation": "A primeira é **eficácia**, a terceira é **liberdade de risco** e a quarta é **cobertura de contexto**. Código bem dividido é qualidade do **produto**: quem usa nem percebe.",
+      "reference": { "title": "Qualidade em uso na ISO/IEC 25010:2011", "by": "UFPR", "url": "https://www.inf.ufpr.br/lmperes/2019_1/ci221/trabalhos/trab3/atividadeA/aula_fatores_qualidade_geral_iso9126_25010.pdf#page=27" },
       "week": 1
     },
     {
@@ -384,6 +401,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a segunda explica a primeira. O que não foi dito, como \"eu leio isso no celular, na rua\", também conta. Por isso a equipe observa e entrevista.",
+      "reference": { "title": "Qualidade: necessidades declaradas e implícitas", "by": "ISO 25000", "url": "https://iso25000.com/en/iso-25000-standards/iso-25010" },
       "week": 1
     },
     {
@@ -401,6 +419,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Rodar igual em qualquer máquina é qualidade do **produto**. O contexto da norma é outro: a pessoa, a tarefa e o lugar dela. Isso nenhum contêiner resolve, é preciso medir com gente.",
+      "reference": { "title": "Qualidade em uso depende do contexto e se mede com gente", "by": "ISO/IEC", "url": "https://cdn.standards.iteh.ai/samples/39752/8dc6986c72b74373b8c1af591de68e42/ISO-IEC-TR-9126-4-2004.pdf#page=11", "partial": true },
       "week": 1
     },
     {
@@ -418,6 +437,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A mesma ferramenta volta em outra hora. Perguntas com **escala** viram uma média de satisfação. Mas o que a pessoa conta não é o que ela faz: erro e tempo se medem **olhando**.",
+      "reference": { "title": "Satisfação medida com questionário e escala", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=19" },
       "week": 1
     },
     {
@@ -435,6 +455,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O **princípio** é a ideia (perceptível). A **diretriz** dá o objetivo (texto alternativo). O **critério** é o que se testa. A **técnica** diz como fazer no código.",
+      "reference": { "title": "As camadas da WCAG: dos princípios às técnicas", "by": "W3C", "url": "https://www.w3.org/Translations/WCAG22-pt-BR/#x0-2-wcag-2-layers-of-guidance" },
       "week": 2
     },
     {
@@ -457,6 +478,7 @@
         3
       ],
       "explanation": "Barreira é tudo que **limita ou impede a participação** da pessoa, e a lei inclui a **atitude** de quem atende. Aumentar a letra faz o contrário: abre a porta.",
+      "reference": { "title": "Lei Brasileira de Inclusão: o que são barreiras", "by": "Planalto", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm#art3iv" },
       "week": 2
     },
     {
@@ -474,6 +496,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Os níveis se somam: **A** é o mínimo, **AA** é o intermediário e **AAA** é o maior. Quem promete AA cumpre o A junto.",
+      "reference": { "title": "Níveis de conformidade A, AA e AAA", "by": "W3C", "url": "https://www.w3.org/Translations/WCAG22-pt-BR/#x5-2-1-conformance-level" },
       "week": 2
     },
     {
@@ -491,6 +514,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **AccessMonitor** avalia páginas da web pela WCAG. O **scanner do Google** avalia aplicativos. A aula avisa que ele cobre mais a visão e o movimento, então é só o começo.",
+      "reference": { "title": "O que o Scanner de acessibilidade do Android verifica", "by": "Google", "url": "https://support.google.com/accessibility/android/answer/6376559?hl=pt-BR" },
       "week": 2
     },
     {
@@ -508,6 +532,7 @@
       ],
       "answerIndex": 2,
       "explanation": "É o caso do **semáforo**, do módulo 1: quem é daltônico se guia pela posição da luz. No texto não há posição, então é preciso escrever: \"Falhou: disco cheio\". A cor ajuda, mas não pode ser a única pista.",
+      "reference": { "title": "Critério 1.4.1: não usar só a cor para informar", "by": "W3C", "url": "https://www.w3.org/Translations/WCAG22-pt-BR/#x1-4-1-use-of-color" },
       "week": 2
     },
     {
@@ -525,6 +550,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Eficiência é o ritmo **depois de aprender**. Com quem nunca viu, você mede a **aprendizagem**. Com quem volta depois de meses, mede se é fácil **relembrar**.",
+      "reference": { "title": "Eficiência de uso se mede com quem já tem prática", "by": "Jakob Nielsen / Elsevier", "url": "https://booksite.elsevier.com/samplechapters/9780123751140/02~Chapter_1.pdf#page=9" },
       "week": 3
     },
     {
@@ -543,6 +569,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Quem usa gosta: isso é **satisfação**, a opinião de cada um. O grupo não quer conviver com aquilo: isso é **aceitabilidade social**. A aula pede para não confundir as duas.",
+      "reference": { "title": "Satisfação de quem usa não é aceitação social", "by": "Jakob Nielsen / Elsevier", "url": "https://booksite.elsevier.com/samplechapters/9780123751140/02~Chapter_1.pdf#page=11" },
       "week": 3
     },
     {
@@ -567,6 +594,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A primeira é falsa. Quando a pessoa tem dificuldade, ela está certa: o problema existe. Mas o **pedido** pode não ser a melhor solução. Ouça o problema e teste a ideia.",
+      "reference": { "title": "Quando e como ouvir quem usa", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/first-rule-of-usability-dont-listen-to-users/#toc-when-and-how-to-listen-2" },
       "week": 3
     },
     {
@@ -589,6 +617,7 @@
         3
       ],
       "explanation": "Acelerador **encurta o caminho** de quem já sabe. O passeio guiado serve para aprender. Se aparecer toda vez, ainda atrasa quem tem experiência.",
+      "reference": { "title": "Atalhos para quem usa com frequência", "by": "UECE / eduCAPES", "url": "https://educapes.capes.gov.br/bitstream/capes/432049/2/Livro_Interac%cc%a7a%cc%83o%20Humano%20Computador.pdf#page=50" },
       "week": 3
     },
     {
@@ -606,6 +635,7 @@
       ],
       "answerIndex": 2,
       "explanation": "É difícil ser bom em **todos os atributos** ao mesmo tempo. O caminho é saber quem é o usuário principal: quem cuida de servidor quer velocidade, quem entra uma vez por ano quer um menu.",
+      "reference": { "title": "O que é usabilidade e seus cinco componentes", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/#toc-what-is-usability-1" },
       "week": 3
     }
   ],

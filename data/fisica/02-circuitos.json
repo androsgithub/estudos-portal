@@ -16,6 +16,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Divida: $I = \\frac{V}{R}$, e $9 / 6 = 1,5$ A. Multiplicar dá 54, e inverter a divisão dá 0,67. Para conferir, volte: $6 · 1,5 = 9$ V.",
+      "reference": { "title": "Lei de Ohm", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law#fs-id1170902102040" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A **tensão** existe entre os dois furos, como a pressão da água com a torneira fechada. A **corrente** só aparece quando há um caminho fechado. Por isso a tomada vazia não gasta energia, e mesmo assim é perigosa.",
+      "reference": { "title": "Circuito aberto e curto-circuito", "by": "UFRGS", "url": "https://www.ufrgs.br/eng04030/Aulas/teoria/cap_04/diviteco.htm#Curto-circuito", "partial": true },
       "week": 1
     },
     {
@@ -110,6 +112,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Escolha um ponto da reta B: com 8 V passam 2 A. Então $R = 8 / 2 = 4$ Ω. Quem lê a inclinação acha 0,25, que é a corrente por volt, o inverso da resistência. A reta mais deitada é a do resistor maior.",
+      "reference": { "title": "Lei de Ohm", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law#fs-id1170902102040" },
       "week": 1
     },
     {
@@ -127,6 +130,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A soma tem de dar zero. Até aqui, $4 − 6 − 1 = −3$. Falta $+3$, e positivo quer dizer **entrando**. Quem soma os tamanhos, sem os sinais, chega em 11.",
+      "reference": { "title": "Lei dos nós de Kirchhoff", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.04%3A_Regras_de_Kirchhoff#Regras_de_Kirchhoff" },
       "week": 1
     },
     {
@@ -144,6 +148,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Sem desvio, a corrente é a mesma nos dois: $20 / (3 + 7) = 2$ A. No de 7 Ω caem $7 · 2 = 14$ V, e no de 3 Ω, 6 V. Juntos dão os 20 V da fonte. Dividir por igual, 10 V para cada, só vale com resistores iguais.",
+      "reference": { "title": "Resistores em série", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.03%3A_Resistores_em_s%C3%A9rie_e_paralelos#Resistores_em_s.C3.A9rie" },
       "week": 1
     },
     {
@@ -168,6 +173,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: sem desvio, o que entra em uma peça sai dela. A II é falsa: a corrente que sai do resistor é igual à que entrou. O que cai de um lado para o outro dele é a **tensão**, e a energia vira calor.",
+      "reference": { "title": "Resistores em série", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.03%3A_Resistores_em_s%C3%A9rie_e_paralelos#Resistores_em_s.C3.A9rie" },
       "week": 1
     },
     {
@@ -189,6 +195,7 @@
         3
       ],
       "explanation": "Cada resistor fecha a sua própria malha com a fonte, e por isso recebe a **tensão** inteira. A corrente de cada um depende da resistência. As duas se juntam no nó, e a fonte entrega a **soma**. É assim que as tomadas de casa são ligadas: desligar um aparelho não apaga os outros.",
+      "reference": { "title": "Resistores em paralelo", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.03%3A_Resistores_em_s%C3%A9rie_e_paralelos#objetivos_de_aprendizagem" },
       "week": 1
     },
     {
@@ -206,6 +213,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O Service faz o papel do **nó**: o que entra é igual ao que sai, e $900 − 350 − 250 = 300$. A lei das malhas fala de tensões em uma volta fechada, e aqui ninguém dá a volta. O 600 é o que os outros dois já levaram.",
+      "reference": { "title": "Lei dos nós de Kirchhoff", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.04%3A_Regras_de_Kirchhoff#Regras_de_Kirchhoff" },
       "week": 1
     },
     {
@@ -223,6 +231,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em 3 s chegam $2 · 3 = 6$ milésimos de coulomb de carga. A tensão é $v = \\frac{q}{C}$, e 6 milésimos divididos por 1 milésimo dão 6 V. O 2 é quanto a tensão sobe **em cada segundo**.",
+      "reference": { "title": "Corrente e tensão no capacitor", "by": "Fiore / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/08%3A_Capacitors/8.2%3A_Capacitance_and_Capacitors#Current-Voltage_Relationship" },
       "week": 2
     },
     {
@@ -240,6 +249,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Passe tudo para ohm e farad antes de multiplicar: $10000 · 0,00002 = 0,2$ s. Cada casa errada na vírgula muda a resposta dez vezes. Quem usa o 10 e o 20 como estão acha 200.",
+      "reference": { "title": "Carga de um capacitor no circuito RC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.06%3A_Circuitos_RC#Carregando_um_capacitor" },
       "week": 2
     },
     {
@@ -1206,6 +1216,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O tempo RC sobe para 3 s: em 3 s a tensão chega a 63% de 8 V, uns 5 V. O **valor final** continua 8 V, porque no fim não há corrente e nada cai no resistor. A curva D supõe que o resistor maior rouba tensão para sempre. A B é a do resistor antigo.",
+      "reference": { "title": "Carga de um capacitor no circuito RC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.06%3A_Circuitos_RC#Carregando_um_capacitor" },
       "week": 2
     },
     {
@@ -1227,6 +1238,7 @@
         3
       ],
       "explanation": "No fim nada mais muda. Se a tensão do capacitor parou, a corrente nele é **zero**, e no resistor também não cai nada. Se a corrente da bobina parou de mudar, a **tensão** nela é zero, e quem limita a corrente é só o resistor. Os dois são opostos: um acaba como fio cortado, o outro, como fio liso.",
+      "reference": { "title": "Início e regime final do RLC", "by": "Fiore / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/09%3A_Inductors/9.4%3A_Initial_and_Steady-State_Analysis_of_RLC_Circuits#title" },
       "week": 2
     },
     {
@@ -1244,6 +1256,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **capacitor** guarda carga, e enquanto ela está lá existe tensão. Sem um caminho, ela pode ficar muito tempo. O resistor não guarda nada. A bobina só guarda energia com corrente passando, e a corrente precisa de um caminho fechado. Na vida real, não abra fontes: algumas guardam centenas de volts.",
+      "reference": { "title": "Perigos da eletricidade: capacitores", "by": "UC Berkeley", "url": "https://ehs.berkeley.edu/node/580" },
       "week": 2
     },
     {
@@ -1261,6 +1274,7 @@
       ],
       "answerIndex": 0,
       "explanation": "No primeiro instante a corrente é zero, e no resistor não cai nada. Os 12 V ficam todos na bobina: $\\frac{di}{dt} = \\frac{V}{L}$, e $12 / 3 = 4$. O 2 é $12 / 6$, a corrente **final**, em ampères. Corrente zero não quer dizer pressa zero.",
+      "reference": { "title": "Circuito RL", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.05%3A_Circuitos_RL#Objetivos_de" },
       "week": 2
     },
     {
@@ -1278,6 +1292,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A tensão na bobina é $L \\frac{di}{dt}$: conta a **pressa** da corrente, e não o tamanho dela. Cortar a corrente em um milésimo de segundo cria centenas de volts, que furam o ar. A vela do carro usa isso de propósito. A fonte não muda nada.",
+      "reference": { "title": "Indutância e faíscas em interruptores", "by": "OpenStax", "url": "https://openstax.org/books/college-physics-2e/pages/23-9-inductance#fs-id1169737906181" },
       "week": 2
     },
     {
@@ -1295,6 +1310,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A derivada é $−10e^{−2t}$, que começa em −10 V por segundo. Então $i = 0,1 · (−10) = −1$ A. O **menos** diz que a carga está saindo: o capacitor descarrega. Quem esquece de descer o −2 do expoente acha 0,5. A regra está em Cálculo: revisão curta.",
+      "reference": { "title": "Corrente e tensão no capacitor", "by": "Fiore / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/DC_Electrical_Circuit_Analysis_-_A_Practical_Approach_(Fiore)/08%3A_Capacitors/8.2%3A_Capacitance_and_Capacitors#Current-Voltage_Relationship" },
       "week": 2
     },
     {
@@ -1312,6 +1328,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada termo é a tensão em uma peça: $L \\frac{di}{dt}$ na bobina, $Ri$ no resistor e $\\frac{q}{C}$ no capacitor. As três quedas somadas dão a tensão da fonte, e por isso todas têm sinal de mais. O erro comum é multiplicar por $C$: capacitor **maior** dá **menos** tensão para a mesma carga.",
+      "reference": { "title": "Ressonância no circuito RLC com fonte", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/15%3A_Circuitos_de_corrente_alternada/15.06%3A_Resson%C3%A2ncia_em_um_circuito_AC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1329,6 +1346,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na malha, a carga aparece em $\\frac{q}{C}$. Na mecânica, a posição aparece em $kx$. Então quem faz o papel de $k$ é $\\frac{1}{C}$, e dobrar $C$ corta esse valor pela metade. Um capacitor grande é uma mola **mole**: aceita muita carga com pouca tensão.",
+      "reference": { "title": "Circuito RLC em série sem fonte", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.07%3A_Circuitos_da_s%C3%A9rie_RLC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1346,6 +1364,7 @@
       ],
       "answerIndex": 3,
       "explanation": "$LC = 0,01$, a raiz é 0,1, e $ω_0 = 1 / 0,1 = 10$ radianos por segundo. Uma volta inteira tem 2π radianos, uns 6,28, e $6,28 / 10 = 0,63$ s. O 10 é a rapidez, e não o tempo. O 1,59 são balanços por segundo. Radiano é assunto de Trigonometria do zero.",
+      "reference": { "title": "Oscilações no circuito LC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.06%3A_Oscila%C3%A7%C3%B5es_em_um_circuito_LC#Um_circuito_LC" },
       "week": 3
     },
     {
@@ -1639,6 +1658,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A curva passa para o lado negativo e volta: ela **balança**, então $R$ está abaixo do limite. E cada pico é menor que o anterior: a energia vai virando calor, então $R$ não é zero. Com $R$ zero, os picos teriam sempre a mesma altura.",
+      "reference": { "title": "Oscilação amortecida no circuito RLC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.07%3A_Circuitos_da_s%C3%A9rie_RLC#Nota_2" },
       "week": 3
     },
     {
@@ -1656,6 +1676,7 @@
       ],
       "answerIndex": 1,
       "explanation": "$L/C = 2 / 0,5 = 4$, a raiz é 2, e o limite é $2 · 2 = 4$ Ω. Com 10 Ω, o resistor segura tanto que a carga nem chega a passar para o outro lado. Quem para na raiz acha limite 2 e esquece o 2 da frente. Balançar para sempre exige $R$ zero.",
+      "reference": { "title": "Circuito RLC em série sem fonte", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.07%3A_Circuitos_da_s%C3%A9rie_RLC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1677,6 +1698,7 @@
         2
       ],
       "explanation": "Bobina e capacitor **guardam**. Resistor só **gasta**: o calor não volta. Sem resistor, a energia passa de um para o outro e o total fica igual. No pico da corrente ela está toda na bobina, e o capacitor está vazio, com carga zero.",
+      "reference": { "title": "Oscilações no circuito LC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.06%3A_Oscila%C3%A7%C3%B5es_em_um_circuito_LC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1694,6 +1716,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Mudar $C$ muda $ω_0 = 1/√(LC)$. Quando esse ritmo bate com o da estação, a corrente dela fica muito maior que a das outras. Isso é **ressonância**: empurrar o balanço na hora certa. A antena recebe todas as estações ao mesmo tempo, com a força que elas têm.",
+      "reference": { "title": "Ressonância no circuito RLC com fonte", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/15%3A_Circuitos_de_corrente_alternada/15.06%3A_Resson%C3%A2ncia_em_um_circuito_AC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1711,6 +1734,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Ponha as equações uma embaixo da outra. O que multiplica a aceleração é $L$, e o que multiplica a velocidade é $R$. Quem multiplica a posição é $\\frac{1}{C}$, então $C = 1/8 = 0,125$ F. Usar 8 F direto é o erro mais comum desta ponte.",
+      "reference": { "title": "Circuito RLC em série sem fonte", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/14%3A_Indutancia/14.07%3A_Circuitos_da_s%C3%A9rie_RLC#Objetivos_de" },
       "week": 3
     },
     {
@@ -1728,6 +1752,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Sem giro, a tensão contrária é zero. Com a corrente parada, a tensão no indutor também é zero. Sobra só o resistor: $9 / 1,5 = 6$ A. A intuição diz que motor parado não gasta, mas é travado que ele puxa **mais**.",
+      "reference": { "title": "Tensão contrária do motor", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf#fs-id1171241156817" },
       "week": 4
     },
     {
@@ -1745,6 +1770,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Dê a volta na malha: 12 V da fonte, menos $2 · 1 = 2$ V no resistor, sobram **10 V** de tensão contrária. Então $ω = 10 / 0,05 = 200$ rad/s, umas 32 voltas por segundo. O 240 esquece a queda no resistor. O 40 usa essa queda no lugar da tensão contrária.",
+      "reference": { "title": "Tensão contrária do motor", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf#fs-id1171241156817" },
       "week": 4
     },
     {
@@ -1762,6 +1788,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Nas unidades do Sistema Internacional, a constante de torque e a de tensão têm o **mesmo número**. Então $e = 0,08 · 50 = 4$ V. Dividir no lugar de multiplicar dá 625. O 0,08 V é a tensão para cada rad/s, e não a total.",
+      "reference": { "title": "Constantes de torque e de tensão", "by": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/2-141-modeling-and-simulation-of-dynamic-systems-fall-2006/307d7151ccf4eba25289e17da2a3fe56_dcpmm_basics.pdf#page=6" },
       "week": 4
     },
     {
@@ -2019,6 +2046,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Mais carga freia o eixo. Girando menos, ele gera menos tensão contrária, sobra mais tensão no resistor e a corrente **sobe**, até o torque dar conta da carga nova. Se o eixo girasse mais, ou se o atrito sumisse, a corrente cairia. Ninguém precisou mexer na fonte.",
+      "reference": { "title": "Tensão contrária do motor", "by": "OpenStax", "url": "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf#fs-id1171241156817" },
       "week": 4
     },
     {
@@ -2036,6 +2064,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O torque do motor é $0,1 · 5 = 0,5$, e o atrito tira $0,002 · 100 = 0,2$. Sobra 0,3 N·m. Divida pela inércia: $0,3 / 0,03 = 10$ rad/s². É a mesma conta de força, atrito e massa, só que girando. Somar o atrito, em vez de subtrair, dá 23,3.",
+      "reference": { "title": "Segunda lei de Newton para a rotação", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/10%3A_Introducao_a_rotacao_de_eixo_fixo/10.08%3A_Segunda_Lei_de_Rota%C3%A7%C3%A3o_de_Newton#Segunda_Lei_de_Rota.C3.A7.C3.A3o_de_Newton" },
       "week": 4
     },
     {
@@ -2060,6 +2089,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. A tensão contrária é o campo vezes o giro: se o **campo magnético** cai, o giro sobe até a tensão contrária quase alcançar a da fonte. O preço aparece no torque: cada ampère passa a empurrar menos.",
+      "reference": { "title": "Velocidade do motor CC e campo", "by": "Departamento de Energia dos EUA", "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf#page=110" },
       "week": 4
     },
     {
@@ -2077,6 +2107,7 @@
       ],
       "answerIndex": 0,
       "explanation": "No carrinho, o número do expoente é $−b/m = −2$. No eixo, a **inércia** $J$ faz o papel da massa: $−b/J = −0,01 / 0,02 = −0,5$. Quem divide ao contrário volta para −2. Sem o sinal de menos, o eixo solto aceleraria sozinho.",
+      "reference": { "title": "Eixo solto com atrito", "by": "MIT OpenCourseWare", "url": "https://ocw.mit.edu/courses/2-003-modeling-dynamics-and-control-i-spring-2005/c2a4a0e8708c2c0d57d1d0c79d97f7aa_NotesInstallment1.pdf#page=15" },
       "week": 4
     },
     {
@@ -2094,6 +2125,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na malha, $i = (12 − 15) / 1 = −3$ A. O **menos** diz que a corrente inverteu: ela entra na bateria e a carrega. O torque também inverte e segura a descida. É o freio que carrega a bateria dos carros elétricos. As duas tensões ficam uma contra a outra, então se subtraem.",
+      "reference": { "title": "Motor que vira gerador", "by": "Tatum / LibreTexts", "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/10%3A_Electromagnetic_Induction/10.07%3A_Linear_Motors_and_Generators#title" },
       "week": 4
     }
   ],

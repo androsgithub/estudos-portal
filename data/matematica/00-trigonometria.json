@@ -16,6 +16,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cada 90° é um quarto de volta: cima, esquerda, baixo. São três quartos, e ele para **embaixo**. Quem gira a favor do relógio chega em cima: o sentido positivo é o contrário.",
+      "reference": { "title": "Ângulo em posição padrão e sentido do giro", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles#fs-id1109912" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O cosseno é a medida **para o lado**. Para cima é o seno. A distância até o centro é sempre 1, em qualquer ângulo, e o caminho pela borda é o próprio ângulo em radianos.",
+      "reference": { "title": "Seno e cosseno no círculo de raio 1", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/pre-calculo/cap_funcao_sec_funtri.html#SS1" },
       "week": 1
     },
     {
@@ -350,6 +352,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O ponto está 0,6 para a **esquerda** e 0,8 para cima. Para a esquerda, o cosseno é negativo: −0,6. O erro comum é trocar a ordem: primeiro o lado, que é o cosseno, depois a altura, que é o seno.",
+      "reference": { "title": "Seno e cosseno no círculo de raio 1", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/pre-calculo/cap_funcao_sec_funtri.html#SS1" },
       "week": 1
     },
     {
@@ -367,6 +370,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Meia volta leva o ponto para a ponta **esquerda** do círculo. Ele está 1 para a esquerda, então o cosseno é −1. Não está nem acima nem abaixo do centro, então o seno é 0.",
+      "reference": { "title": "Seno e cosseno dos ângulos sobre os eixos", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle#fs-id2052108" },
       "week": 1
     },
     {
@@ -388,6 +392,7 @@
         2
       ],
       "explanation": "O seno é negativo quando o ponto está **abaixo** do centro, entre 180° e 360°. Em 200° e em 310°, ele está embaixo. Em 100°, ainda está no alto. E 400° é uma volta e mais 40°, também no alto.",
+      "reference": { "title": "Gráfico do seno e seus sinais", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions#fs-id1165135169322" },
       "week": 1
     },
     {
@@ -406,6 +411,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O ponto de 180° tem cosseno −1 e seno 0: fica 80 px para a **esquerda**. A altura é $80 · 0 = 0$. A lei de Fitts explica por que o círculo é bom aqui: todos os botões ficam à mesma distância.",
+      "reference": { "title": "De ângulo e raio para x e y", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/10-3-polar-coordinates#fs-id1165134149808" },
       "week": 1
     },
     {
@@ -423,6 +429,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em 270°, a cabine está no ponto mais baixo, e o seno é −1. A altura é $12 + 10 · (−1) = 2$ m. Quem esquece o sinal do seno responde 22 m, que é a altura em 90°.",
+      "reference": { "title": "Altura de uma cabine na roda-gigante", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions#fs-id1165137837117" },
       "week": 1
     },
     {
@@ -447,6 +454,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a II não explica a I. Um ponto a 30° e outro a −30° ficam um em cima e o outro embaixo, os dois à **mesma distância para o lado**. É essa posição que faz os cossenos serem iguais. O limite de 1 vale para qualquer ângulo.",
+      "reference": { "title": "O cosseno é par e fica entre −1 e 1", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions#fs-id1165135187674" },
       "week": 1
     },
     {
@@ -464,6 +472,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O seno é a altura **dividida** pela hipotenusa. Se as duas dobram, a divisão dá o mesmo número. Por isso o seno depende só do ângulo, e não do tamanho do triângulo.",
+      "reference": { "title": "Seno de 45° pelo quadrado cortado na diagonal", "by": "LibreTexts", "url": "https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/01%3A_Right_Triangle_Trigonometry_Angles/1.02%3A_Trigonometric_Functions_of_an_Acute_Angle#Example_1.6" },
       "week": 2
     },
     {
@@ -549,6 +558,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A base mede 4 e a altura, 3. Por Pitágoras, a hipotenusa mede $√(16 + 9) = 5$. O cosseno é base sobre hipotenusa: $\\frac{4}{5}$. O $\\frac{3}{5}$ é o seno, e o $\\frac{3}{4}$ nem usa a hipotenusa.",
+      "reference": { "title": "As funções do triângulo 3, 4 e 5", "by": "LibreTexts", "url": "https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/01%3A_Right_Triangle_Trigonometry_Angles/1.02%3A_Trigonometric_Functions_of_an_Acute_Angle#Example_1.5" },
       "week": 2
     },
     {
@@ -566,6 +576,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O pé da escada até a parede é a **base** do triângulo, e a escada é a hipotenusa. Então a conta é $5 · cos 60° = 5 · 0,5 = 2,5$ m. Os 4,3 m saem com o seno: são a altura em que a escada toca a parede.",
+      "reference": { "title": "Seno, cosseno e tangente no triângulo retângulo", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/PreCalculo/livro/t1-trix00e2ngulo_retx00e2ngulo.html#x87-9700012.1" },
       "week": 2
     },
     {
@@ -583,6 +594,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A diagonal corta o canto de 90° do quadrado em dois de 45°. Com lado 1, ela mede √2, e o seno é $\\frac{1}{√2}$, uns 0,71. Dividir o seno de 90° por 2 daria 0,5: metade do ângulo **não** dá metade do seno.",
+      "reference": { "title": "Seno de 45° pelo quadrado cortado na diagonal", "by": "LibreTexts", "url": "https://math.libretexts.org/Bookshelves/Precalculus/Elementary_Trigonometry_(Corral)/01%3A_Right_Triangle_Trigonometry_Angles/1.02%3A_Trigonometric_Functions_of_an_Acute_Angle#Example_1.6" },
       "week": 2
     },
     {
@@ -600,6 +612,7 @@
       ],
       "answerIndex": 0,
       "explanation": "De $sen^2 θ + cos^2 θ = 1$ sai $cos^2 θ = 1 − 0,36 = 0,64$. O cosseno é 0,8 ou −0,8. O ponto está à esquerda, então é **−0,8**. O 0,4 vem de fazer 1 − 0,6 sem os quadrados.",
+      "reference": { "title": "Seno² mais cosseno² é sempre 1", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle#fs-id1711970" },
       "explanationVisual": {
         "type": "plot",
         "x": [
@@ -922,6 +935,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O sol está no mesmo ângulo, então os triângulos têm a mesma forma. A sombra do poste é 6 vezes a da vara, e a altura também: **6 m**. Quem multiplica 9 por 1,5 inverte a conta, e o poste ficaria mais alto que a sombra.",
+      "reference": { "title": "Altura de uma árvore pela sombra", "by": "OpenStax", "url": "https://openstax.org/books/elementary-algebra-2e/pages/8-7-solve-proportion-and-similar-figure-applications#fs-id1169597509372" },
       "week": 2
     },
     {
@@ -939,6 +953,7 @@
       ],
       "answerIndex": 2,
       "explanation": "sen 30° = 0,5, então a força é **50 N**. Numa rampa quase plana, o ângulo está perto de 0° e o seno também, e a força some. Isso bate com a vida real: no plano, o carrinho não desce sozinho. Os 87 N saem com o cosseno.",
+      "reference": { "title": "Peso numa rampa: a parte que puxa ladeira abaixo", "by": "OpenStax", "url": "https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces#fs-id2658609" },
       "week": 2
     },
     {
@@ -956,6 +971,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A altura (seno) e a base (cosseno) formam um triângulo de canto reto, e o raio é a **hipotenusa**. É Pitágoras com hipotenusa 1. Sem os quadrados, a soma muda com o ângulo: em 45°, por exemplo, dá uns 1,41.",
+      "reference": { "title": "Seno² mais cosseno² é sempre 1", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-3-unit-circle#fs-id1711970" },
       "week": 2
     },
     {
@@ -973,6 +989,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Tangente é o que **sobe** dividido pelo que **anda** na horizontal: $\\frac{2}{10} = 0,2$. O 5 é a divisão ao contrário. Uma tangente de 5 seria um paredão, de quase 79°.",
+      "reference": { "title": "Seno, cosseno e tangente no triângulo retângulo", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/PreCalculo/livro/t1-trix00e2ngulo_retx00e2ngulo.html#x87-9700012.1" },
       "week": 3
     },
     {
@@ -995,6 +1012,7 @@
       ],
       "answerIndex": 0,
       "explanation": "$\\frac{−1}{−1}$ dá 1, o mesmo que $\\frac{1}{1}$. A função não tem como saber de que lado o alvo está. O `math.atan2(y, x)` recebe os dois números e dá −135°, o mesmo lugar que 225°. Trocar y com x daria 1 também: não resolve.",
+      "reference": { "title": "Função `atan2`: o ângulo no quadrante certo", "by": "Python", "url": "https://docs.python.org/pt-br/3/library/math.html#math.atan2" },
       "week": 3
     },
     {
@@ -1012,6 +1030,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O ponto está no alto e à esquerda, entre 90° e 180°. A meio caminho fica **135°**. A conta do arco tangente dá −45°, que aponta para o lado oposto: some 180° ou use `atan2`. Em Complexos, você vai fazer isso o tempo todo.",
+      "reference": { "title": "Números complexos e fórmula de Euler", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/rdnceft-nx00fameros_complexos_e_fx00f3rmula_de_euler.html#x9-90002.2" },
       "week": 3
     },
     {
@@ -1033,6 +1052,7 @@
         2
       ],
       "explanation": "Secante é $\\frac{1}{cos θ}$ e cotangente é $\\frac{cos θ}{sen θ}$. A **cossecante** é $\\frac{1}{sen θ}$: o nome engana. Quem devolve o ângulo é o arco cosseno, que é outra coisa: volta do número para o giro.",
+      "reference": { "title": "Tangente, cotangente, secante e cossecante", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/pre-calculo/cap_funcao_sec_funtri.html#SS2" },
       "week": 3
     },
     {
@@ -1050,6 +1070,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Deite um fio do tamanho do **raio** sobre a borda: o ângulo que ele cobre é 1 radiano, uns 57°. Meia volta tem π radianos, e não 1. E π graus é um ângulo fininho, quase nada.",
+      "reference": { "title": "O que é um radiano", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles#fs-id1494641" },
       "week": 3
     },
     {
@@ -1067,6 +1088,7 @@
       ],
       "answerIndex": 2,
       "explanation": "180° são π, então $150° = \\frac{150}{180} · π = \\frac{5π}{6}$, uns 2,62. Quem inverte a fração acha $\\frac{6π}{5}$, que é mais que meia volta. Conferir isso é rápido: 150° é menos que 180°, e a resposta tem de ser menor que π.",
+      "reference": { "title": "Converter entre graus e radianos", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/7-1-angles#fs-id2521380" },
       "week": 3
     },
     {
@@ -1089,6 +1111,7 @@
       ],
       "answerIndex": 3,
       "explanation": "As funções do `math` querem **radianos**. 90 radianos são pouco mais de 14 voltas, e o ponto para num lugar qualquer. Use `math.sin(math.radians(90))`. Quando um seno sair estranho, confira a unidade antes de tudo.",
+      "reference": { "title": "Função `sin`: o ângulo entra em radianos", "by": "Python", "url": "https://docs.python.org/pt-br/3/library/math.html#math.sin" },
       "week": 3
     },
     {
@@ -1403,6 +1426,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A reta passa por (0, 1) e (4, 3): sobe 2 enquanto anda 4, e $\\frac{2}{4} = 0,5$. É a **tangente** do ângulo da reta com a horizontal. O 0,75 vem de dividir 3 por 4, só com o ponto final: assim, a reta teria de sair do zero.",
+      "reference": { "title": "Derivada e reta tangente", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_derivpt.html#SS1" },
       "week": 3
     },
     {
@@ -1702,6 +1726,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A onda vai de 1 a 5, e o meio dela é 3. Do meio ao topo são **2**. De um topo ao outro, em 1 s e em 5 s, passam **4 s**. O 4 é a distância do fundo ao topo, o dobro da amplitude. O 5 só diz onde o topo está.",
+      "reference": { "title": "Ondas: amplitude e período", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/PreCalculo/livro/ft.html#x91-10100013" },
       "week": 4
     },
     {
@@ -1719,6 +1744,7 @@
       ],
       "answerIndex": 3,
       "explanation": "$ω = \\frac{2π}{T} = \\frac{6,28}{0,5}$, uns **12,6 rad/s**. O 2 é a frequência: duas voltas por segundo. Cada volta tem 2π radianos, e por isso ω é sempre 6,28 vezes a frequência.",
+      "reference": { "title": "Funções periódicas: período e frequência angular", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-af/sdf-funx00e7x00f5es_perix00f3dicas.html#x11-120003.1" },
       "week": 4
     },
     {
@@ -2261,6 +2287,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A onda A chega ao topo em 2 s, e a B, em 3 s: 1 s depois. Um período inteiro, 8 s, vale 360°. Então 1 s vale $\\frac{360°}{8} = 45°$. O atraso em graus é a **parte da volta**, e não o tempo.",
+      "reference": { "title": "Medir a fase entre duas ondas pelo tempo", "by": "LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_(Hallauer)/04%3A_Frequency_Response_of_First_Order_Systems_Transfer_Functions_and_General_Method_for_Derivation_of_Frequency_Response/4.04%3A_Period_Frequency_and_Phase_of_Periodic_Signals#title" },
       "week": 4
     },
     {
@@ -2278,6 +2305,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Com o −1, a onda precisa de **1 s a mais** para chegar ao mesmo valor: está atrasada. O sinal de menos engana, porque parece voltar no tempo. Teste com um número: sen(t) sai do zero em t = 0, e sen(t − 1), em t = 1.",
+      "reference": { "title": "Deslocar a onda para o lado", "by": "OpenStax", "url": "https://openstax.org/books/algebra-and-trigonometry-2e/pages/8-1-graphs-of-the-sine-and-cosine-functions#fs-id1165137834807" },
       "week": 4
     },
     {
@@ -2295,6 +2323,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Ao cruzar o zero **subindo**, a inclinação é 1, a maior de todas. No topo e no fundo, a onda para por um instante, e a inclinação é 0. Descendo, ela é −1: muda depressa, mas para baixo. Esses números são o cosseno.",
+      "reference": { "title": "Derivadas do seno e do cosseno", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_trigo.html#SS1" },
       "week": 4
     },
     {
@@ -2312,6 +2341,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A derivada do seno é o cosseno, e a **regra da cadeia** traz para fora o 3 que multiplica t. O 3 também continua dentro. O sinal de menos aparece na derivada do cosseno, e não na do seno.",
+      "reference": { "title": "Regra da cadeia e lista de derivadas", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_cadeia.html#SS1" },
       "week": 4
     },
     {
@@ -2329,6 +2359,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Metade da altura: de 4 para 2. Mesmo ritmo: o 2t não muda. Atraso: **menos** 60° dentro do seno. Em Controle, isso se chama resposta em frequência: para cada ritmo, mede-se quanto a onda encolhe e quanto ela atrasa.",
+      "reference": { "title": "Resposta em regime a uma entrada senoidal", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=31" },
       "week": 4
     },
     {
@@ -2353,6 +2384,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. A velocidade é a **derivada** da posição. Se a posição é um seno, a velocidade segue o cosseno. No ponto mais alto, o seno está no topo e o cosseno vale 0: o peso para por um instante antes de voltar.",
+      "reference": { "title": "Peso na mola: posição e velocidade", "by": "OpenStax", "url": "https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion#fs-id2681584" },
       "week": 4
     }
   ],

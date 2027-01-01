@@ -16,6 +16,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A inclinação no começo é $−2 \\cdot 1 = −2$. Um passo: $1 + (−2) \\cdot 0,1 = 0,8$. O valor exato é uns 0,82: o método simples erra um pouco a cada passo. Quem responde −0,2 deu só a variação. Quem responde 1,2 perdeu o sinal.",
+      "reference": { "title": "Método de Euler: simular passo a passo", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/pdvi-metodo_de_euler.html#x105-19100010.2" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 2,
       "explanation": "$ẋ_2$ é $ẍ$. Isole: $ẍ = f − 5ẋ − 4x$, e troque $ẋ$ por $x_2$ e $x$ por $x_1$. Os dois tropeços são esquecer que os termos mudam de sinal ao passar para o outro lado e trocar o 5 com o 4.",
+      "reference": { "title": "Massa-mola-atrito em variáveis de estado", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=164" },
       "week": 1
     },
     {
@@ -56,6 +58,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A função devolve **derivadas**, na ordem de `y`. A derivada da posição $x_1$ é a velocidade $x_2$, e o código devolve a própria posição. O certo é `return [x2, (u - b*x2 - k*x1)/m]`. A segunda linha já estava certa.",
+      "reference": { "title": "Massa-mola-atrito em variáveis de estado", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=164" },
       "week": 1
     },
     {
@@ -360,6 +363,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A planta tem uma parte que cai como $e^{−4t}$, quase toda em meio segundo. Um passo de 0,55 s passa do ponto, volta demais no seguinte, e o vaivém cresce. A instabilidade é da **conta**, não da planta: com passo de 0,05 s, as curvas quase coincidem.",
+      "reference": { "title": "Limites do método de Euler", "by": "Woolf / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/02%3A_Modeling_Basics/2.06%3A_Numerical_ODE_solving_in_Excel-_Eulers_method_Runge_Kutta_Dead_time_in_ODE_solving#Drawbacks_of_Euler's_Method" },
       "week": 1
     },
     {
@@ -377,6 +381,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Parada, a massa tem velocidade e aceleração zero. Sobra $4x = 1$, e $x = 0,25$ m: é onde a mola empata com a força. O 5 do amortecedor não entra, porque ele só age com movimento. Quem responde 4 inverteu a divisão.",
+      "reference": { "title": "Valor final e sistema de primeira ordem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=15" },
       "week": 1
     },
     {
@@ -401,6 +406,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: passo menor, inclinação mais atual, erro menor. Há um limite, porque passos demais custam tempo e arredondamento. A II é falsa: o Runge-Kutta clássico calcula **quatro** inclinações por passo, uma no começo, duas no meio e uma no fim.",
+      "reference": { "title": "Runge-Kutta com quatro estágios", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/pdvi-metodos_de_runge-kutta_explicitos.html#x110-20900010.7.3", "partial": true },
       "week": 1
     },
     {
@@ -418,6 +424,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Com `y0 = [1, 0]`, a massa começa 1 m para fora. Sem outro aviso, o `forced_response` começa em zero, porque $G(s)$ supõe condições iniciais nulas. Como a planta é estável, o efeito do começo some, e as duas chegam ao mesmo lugar.",
+      "reference": { "title": "python-control: simular com forced_response", "by": "python-control", "url": "https://python-control.readthedocs.io/en/latest/generated/control.forced_response.html#control-forced-response" },
       "week": 1
     },
     {
@@ -435,6 +442,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As velocidades no começo dos passos são 0, 2 e 4, e a soma é 6 m. A **área** exata sob a reta é $t^2$, que dá 9 m: são coisas diferentes. A soma de degraus fica para trás porque a velocidade cresce durante o passo. Com a do fim, daria 12.",
+      "reference": { "title": "Método de Euler: simular passo a passo", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/CalculoNumerico/livro-py/pdvi-metodo_de_euler.html#x105-19100010.2" },
       "week": 1
     },
     {
@@ -452,6 +460,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Polo é raiz do **denominador**: $s^2 + 5s + 6 = (s+2)(s+3)$, que zera em −2 e em −3. Quem responde 2 e 3 leu os números dos parênteses e esqueceu o sinal. O −1 é o **zero**, raiz do numerador.",
+      "reference": { "title": "Definição de polo", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/02%3A_Transfer_Function_Models/2.01%3A_System_Poles_and_Zeros#Definition:_Transfer_Function_Poles" },
       "week": 2
     },
     {
@@ -469,6 +478,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A parte real é zero, então o balanço nem cresce nem some: é o caso **marginalmente estável**. Para ele parar, os polos precisariam de parte real negativa. Para crescer, positiva.",
+      "reference": { "title": "Resposta ao degrau conforme o amortecimento", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=19" },
       "week": 2
     },
     {
@@ -746,6 +756,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A curva balança, e por isso há um par com parte imaginária: saem os polos −3 e −1. O balanço **diminui**, então a parte real é negativa. Com $1 ± 3j$ ele cresceria, e com $±3j$ ficaria do mesmo tamanho para sempre.",
+      "reference": { "title": "Resposta ao degrau conforme o amortecimento", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=19" },
       "week": 2
     },
     {
@@ -767,6 +778,7 @@
         1
       ],
       "explanation": "Só os **polos** decidem. O primeiro tem polo em −5. O segundo, em −1 e −2: o zero em +2 muda o jeito da resposta, mas não a torna instável. O terceiro tem um polo em +1. O quarto tem polos em $±2j$ e fica no limite, marginalmente estável.",
+      "reference": { "title": "Critério de estabilidade pelos polos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=59" },
       "week": 2
     },
     {
@@ -833,6 +845,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O polo em 0,5 traz um pedaço que cresce como $e^{0,5t}$. Os outros dois somem com o tempo, mas não seguram esse. Não há votação: para ser estável, **todos** os polos precisam ter parte real negativa.",
+      "reference": { "title": "Critério de estabilidade pelos polos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=59" },
       "week": 2
     },
     {
@@ -856,6 +869,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A lista guarda os números do polinômio: `[1, -5]` é $s − 5$, que zera em **+5**. Para o polo em −5, o denominador é $s + 5$. É o mesmo cuidado que a professora tem na aula com `[1, delta]`. Trocar a entrada não muda o polo.",
+      "reference": { "title": "python-control: criar sistema com tf", "by": "python-control", "url": "https://python-control.readthedocs.io/en/latest/generated/control.tf.html#control-tf" },
       "week": 2
     },
     {
@@ -873,6 +887,7 @@
       ],
       "answerIndex": 2,
       "explanation": "$ω_n = √(k/m) = 2$ rad/s, e $ζ = \\frac{b}{2mω_n} = b/4$. Para dar 1, $b = 4$. Quem responde 2 esqueceu o 2 da fórmula. Com $b$ menor que 4, a porta passa do ponto e volta.",
+      "reference": { "title": "Forma padrão de um sistema de 2ª ordem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=18" },
       "week": 2
     },
     {
@@ -890,6 +905,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A distância vem de Pitágoras: $√(3^2 + 4^2) = 5$. E $ζ = 3/5 = 0,6$. Quem acha 0,8 dividiu a parte imaginária, e quem acha 7 somou em vez de usar Pitágoras. Se a distância no plano é novidade, veja o módulo Números complexos.",
+      "reference": { "title": "Polos no plano: frequência natural e amortecimento", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=22" },
       "week": 2
     },
     {
@@ -907,6 +923,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em cima vai $CH = \\frac{2}{s+3}$, e embaixo vai $1 + CH$. Multiplicando os dois por $s+3$: $\\frac{2}{s+3+2}$. O primeiro é a malha **aberta**. Quem acha $s+1$ usou menos no lugar de mais.",
+      "reference": { "title": "Malha fechada e equação característica", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=56" },
       "week": 3
     },
     {
@@ -924,6 +941,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Os polos vêm de $1 + K \\cdot G = 0$. Multiplicando por $s^2 + 5s + 4$, sobra $s^2 + 5s + 4 + K = 0$. A primeira equação é a da malha aberta: ela só vale com $K = 0$. O sinal de menos vem de esquecer que o 1 é **somado**.",
+      "reference": { "title": "Malha fechada e equação característica", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=56" },
       "week": 3
     },
     {
@@ -941,6 +959,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Do meio: $2 \\cdot 0,5 \\cdot ω_n = 5$, então $ω_n = 5$. Do último termo: $K = ω_n^2 = 25$. Parar em 5 é o erro comum: $K$ é o **quadrado** de $ω_n$. Com 6,25, $ζ$ seria 1, sem balanço nenhum.",
+      "reference": { "title": "Forma padrão de um sistema de 2ª ordem", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=18" },
       "week": 3
     },
     {
@@ -1235,6 +1254,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A curva para em uns 0,67, ou 2/3. Então $\\frac{K}{K+4} = \\frac{2}{3}$, e $3K = 2K + 8$: $K = 8$. Com 4, ela pararia em 0,5. Repare que a saída não chega a 1: só com ganho, sobra um erro.",
+      "reference": { "title": "Erro em regime com controle só proporcional", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=68" },
       "week": 3
     },
     {
@@ -1256,6 +1276,7 @@
         2
       ],
       "explanation": "Em fila, os blocos se **multiplicam**: a saída de um é a entrada do outro. Lado a lado, eles recebem o mesmo sinal, e as saídas somam. Na volta, em cima vai só o que está entre a entrada e a saída, $G$. O $H$ só entra na volta inteira, embaixo.",
+      "reference": { "title": "Blocos em série, em paralelo e com volta", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-xferfcns_24Jul2020.pdf#page=18" },
       "week": 3
     },
     {
@@ -1273,6 +1294,7 @@
       ],
       "answerIndex": 3,
       "explanation": "É uma malha fechada que corrige demais com base em medida velha: quando a informação chega, a correção já passou do ponto. Reagir com menos força, isto é, com **ganho menor**, acalma o balanço. Por isso o Kubernetes tem uma janela de espera antes de diminuir as cópias.",
+      "reference": { "title": "Janela de estabilização do HPA", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#stabilization-window", "partial": true },
       "week": 3
     },
     {
@@ -1297,6 +1319,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. A malha fechada tem $1 + CH$ embaixo, e o ganho do controlador está dentro do $C$. Mudou o ganho, mudaram as raízes. É assim que o projeto da aula consegue o amortecimento pedido.",
+      "reference": { "title": "O controlador muda os polos da malha fechada", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=60" },
       "week": 3
     },
     {
@@ -1314,6 +1337,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O primeiro valor é o caminho de cima, da referência à saída: $CH$. O segundo é o caminho da volta, que aqui é 1. O `feedback(C, H)` põe a planta na volta, e a saída seria a do controlador. O `series` só dá a malha aberta.",
+      "reference": { "title": "python-control: fechar a malha com feedback", "by": "python-control", "url": "https://python-control.readthedocs.io/en/latest/generated/control.feedback.html#control-feedback" },
       "week": 3
     },
     {
@@ -1331,6 +1355,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cada polo da malha aberta solta um ramo, e são dois: 0 e −2. Um deles termina no zero, em −3. Falta um zero, e o outro ramo vai para o infinito. A conta é polos menos zeros: $2 − 1 = 1$.",
+      "reference": { "title": "Lugar das raízes: zeros no infinito e assíntotas", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=110" },
       "week": 4
     },
     {
@@ -1724,6 +1749,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em $K = 60$, dois ramos cruzam o eixo vertical, onde a parte real é zero: é o **ganho crítico**. Daí em diante, eles ficam do lado direito. O terceiro ramo segue para a esquerda, mas não salva a malha: basta um polo do lado errado.",
+      "reference": { "title": "Estabilidade lida no lugar das raízes", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/05%3A_Control_System_Design_with_Root_Locus/5.02%3A_Static_Controller_Design#Stability_Determination_from_Root_Locus_Plot" },
       "week": 4
     },
     {
@@ -1741,6 +1767,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A coluna não pode trocar de sinal. Os dois primeiros números são positivos, então $\\frac{20−K}{4} > 0$ pede $K < 20$, e o último pede $K > 0$. Quem marca só $K > 0$ olhou os coeficientes e esqueceu a terceira linha.",
+      "reference": { "title": "Critério de Routh-Hurwitz", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=88" },
       "week": 4
     },
     {
@@ -1758,6 +1785,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Conte as **trocas** de sinal, e não os números negativos: de 4 para −3 é uma, de −3 para 8 é outra. Duas trocas, dois polos do lado direito. Quem responde 1 contou só o −3.",
+      "reference": { "title": "Critério de Routh-Hurwitz", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=88" },
       "week": 4
     },
     {
@@ -1775,6 +1803,7 @@
       ],
       "answerIndex": 1,
       "explanation": "No segundo grau, a primeira coluna de Routh são os próprios coeficientes. Com $K$ positivo, só $8 − 2K$ pode mudar de sinal, e ele zera em $K = 4$. Nesse ponto, a parte real dos polos é zero. O método é o mesmo que dá 1,5 no exemplo da aula.",
+      "reference": { "title": "Estabilidade de polinômios de 2º e 3º grau", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/04%3A_Control_System_Design_Objectives/4.01%3A_Stability_of_the_Closed-Loop_System#Stability_Determination_for_Low-Order_Polynomials" },
       "week": 4
     },
     {
@@ -1796,6 +1825,7 @@
         2
       ],
       "explanation": "Para ser estável, todos os coeficientes precisam ter o mesmo sinal, e nenhum pode faltar. A primeira tem um negativo, e na terceira falta o $s^2$. A do 1030 passa nesse teste e é **instável**, como a aula mostra: do terceiro grau em diante, sinais iguais não bastam.",
+      "reference": { "title": "Coeficientes do polinômio e estabilidade", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=86" },
       "week": 4
     },
     {
@@ -1813,6 +1843,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O microfone ouve a caixa, e a caixa toca o que ele ouve: é uma malha fechada, e o volume é o ganho. Até certo ponto, o som que volta some. Passando do **ganho crítico**, cada volta sai mais forte que a anterior. Baixar o volume ou afastar o microfone resolve.",
+      "reference": { "title": "Realimentação positiva e o apito do microfone", "by": "Fiore / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_(Fiore)/09%3A_Oscillators_and_Frequency_Generators/9.02%3A_Op_Amp_Oscillators#9.2.1:_Positive_Feedback_and_the_Barkhausen_Criterion" },
       "week": 4
     },
     {
@@ -1836,6 +1867,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As raízes da equação característica são os polos. O par $1,7 ± 8,6j$ tem a parte **real** positiva, e a resposta cresce. A parte imaginária sozinha não condena: ela só diz que há balanço. E coeficientes positivos não garantem nada no terceiro grau.",
+      "reference": { "title": "Critério de estabilidade pelos polos", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=59" },
       "week": 4
     }
   ],

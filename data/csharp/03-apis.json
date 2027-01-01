@@ -21,6 +21,7 @@
       ],
       "answerIndex": 1,
       "explanation": "`Scoped` cria **um por requisição**, e quem pedir recebe o mesmo. `Transient` cria um novo a cada vez que alguém pede, mesmo dentro da mesma requisição. Numa segunda requisição, `s1` e `s2` já seriam outro objeto.",
+      "reference": { "title": "Quanto tempo vive cada serviço: transient e scoped", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/service-lifetimes" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O que é obrigatório se confere **na subida**. Assim o erro aparece na hora de publicar, com alguém olhando, e a versão antiga continua no ar. Um valor de reserva é pior: o programa parece bem e grava resultado errado.",
+      "reference": { "title": "Conferir a configuração antes de o programa subir", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/options#options-validation" },
       "week": 1
     },
     {
@@ -60,6 +62,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O singleton é criado uma vez e **segura** para sempre o contexto que recebeu. A loja da primeira requisição passa a valer para todas. Em desenvolvimento o programa nem sobe, porque a validação de escopos vem ligada. Em produção ela vem desligada.",
+      "reference": { "title": "Serviço scoped preso dentro de um singleton", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/overview#scope-validation" },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
         3
       ],
       "explanation": "As fontes são lidas em ordem, e **a última vence**: arquivo, arquivo do ambiente, variável de ambiente, linha de comando. O `:` não é aceito em nome de variável em todo sistema, e por isso se usa `__` no lugar dele.",
+      "reference": { "title": "Qual fonte de configuração vence", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/configuration/?view=aspnetcore-11.0#default-app-configuration-sources" },
       "week": 1
     },
     {
@@ -98,6 +102,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A imagem é construída uma vez e não muda. O que muda entre os ambientes entra **de fora**, na hora de ligar o contêiner. Se cada ambiente tivesse a sua imagem, a que você testou não seria a que foi ao ar.",
+      "reference": { "title": "Configuração fica em variáveis de ambiente", "by": "The Twelve-Factor App", "url": "https://12factor.net/pt_br/config#armazene_as_configuraes_no_ambiente" },
       "week": 1
     },
     {
@@ -122,6 +127,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: o pedido de uma pessoa apareceria para outra. A II é verdadeira, e é por causa dela que o dado de uma requisição fica em um serviço `Scoped`. Um singleton guarda só o que serve para todos.",
+      "reference": { "title": "O singleton atende várias requisições ao mesmo tempo", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/service-lifetimes#thread-safety-considerations" },
       "week": 1
     },
     {
@@ -144,6 +150,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A tela devolve o que recebeu. Como a leitura não trouxe o telefone, ele volta vazio, e o `PUT` grava o vazio por cima. Um campo que pode ser editado precisa estar nos **três**: na leitura, no pedido de alteração e na entidade.",
+      "reference": { "title": "O PUT exige o objeto inteiro", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/tutorials/first-web-api?view=aspnetcore-11.0#the-puttodoitem-method", "partial": true },
       "week": 2
     },
     {
@@ -161,6 +168,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **201** diz que algo nasceu, e o cabeçalho `Location` diz onde está. Quem chamou não precisa adivinhar o endereço. O 204 serve bem para uma exclusão, quando não há nada para mostrar.",
+      "reference": { "title": "201: criado, com o endereço do recurso novo", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-201-created" },
       "week": 2
     },
     {
@@ -182,6 +190,7 @@
         2
       ],
       "explanation": "**4xx** é para o que quem chamou pode resolver: mandar o nome, recarregar o pedido. O **409** avisa de um conflito com o estado atual. Pedido que não existe é 404. Conta errada é defeito do programa.",
+      "reference": { "title": "Os status 4xx: erro de quem chamou", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-client-error-4xx" },
       "week": 2
     },
     {
@@ -204,6 +213,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Sem um conversor, o enum sai como **número**. Quem lê precisa decorar a tabela, e a tela quebra se alguém puser um status novo no meio. Com o `JsonStringEnumConverter`, sai `\"Confirmado\"`.",
+      "reference": { "title": "Enum como texto no JSON", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/serialization/system-text-json/customize-properties#enums-as-strings" },
       "week": 2
     },
     {
@@ -221,6 +231,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A pessoa conserta mais rápido quando vê **onde** errou, e a tela só consegue mostrar se a API disser qual foi o campo. No .NET 10, `AddValidation()` já responde assim. Um 200 com erro dentro faz o programa que chama achar que deu certo.",
+      "reference": { "title": "O que a resposta de erro deve dizer a quem chamou", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html#decide-what-callers-see", "partial": true },
       "week": 2
     },
     {
@@ -243,6 +254,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `:guid` faz parte da rota. Como `abc` não é um guid, o endereço **não combina** com rota nenhuma, e a resposta é 404. O banco nem é consultado.",
+      "reference": { "title": "Rota com restrição que não combina dá 404", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/routing?view=aspnetcore-11.0#route-constraints" },
       "week": 2
     },
     {
@@ -265,6 +277,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cada middleware abraça o próximo. A requisição entra por A, depois B, chega ao endpoint, e a resposta **volta pelo mesmo caminho**: B e depois A. Por isso quem trata erros fica no começo: ele abraça todos.",
+      "reference": { "title": "A ordem dos middlewares na ida e na volta", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/middleware/?view=aspnetcore-11.0#middleware-order" },
       "week": 3
     },
     {
@@ -287,6 +300,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Quem lê o token e preenche o usuário é o `UseAuthentication`. Antes dele, o usuário existe, mas está **vazio**. O programa compila e sobe sem aviso nenhum: só o comportamento sai errado.",
+      "reference": { "title": "UseAuthentication vem antes de quem lê o usuário", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/?view=aspnetcore-11.0#multiple-calls-to-addauthentication" },
       "week": 3
     },
     {
@@ -308,6 +322,7 @@
         2
       ],
       "explanation": "O CORS é uma regra que **o navegador** cumpre. Ele não deixa a página de outro site ler a resposta. O `curl` não é navegador e não se importa. Um `POST` simples de outra origem chega até a rodar no servidor, e por isso o CORS não protege nada sozinho.",
+      "reference": { "title": "O CORS não protege a API: quem bloqueia é o navegador", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/cors?view=aspnetcore-11.0#how-cors-works" },
       "week": 3
     },
     {
@@ -325,6 +340,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O próprio .NET usa essa exceção para defeitos. Com o mapa largo, o alerta de erro 500 nunca toca, e o cliente fica tentando arrumar um dado que está certo. Crie **uma exceção sua** para regra de negócio e trate só ela como erro do cliente.",
+      "reference": { "title": "O que a resposta de erro deve dizer a quem chamou", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html#decide-what-callers-see", "partial": true },
       "week": 3
     },
     {
@@ -347,6 +363,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O padrão do `AddRateLimiter` é **503**, que quer dizer servidor fora do ar. O certo para excesso é o 429, e você precisa pedir: `RejectionStatusCode = 429`. Sem isso, o seu monitor acusa queda quando alguém só errou a senha demais.",
+      "reference": { "title": "Status padrão do limite de requisições: 503", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/microsoft.aspnetcore.ratelimiting.ratelimiteroptions.rejectionstatuscode?view=aspnetcore-11.0#definition" },
       "week": 3
     },
     {
@@ -371,6 +388,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: o filtro fica preso a uma rota ou a um grupo, e lê até os argumentos dela. A II é falsa: ele roda **depois** da fila de middlewares, logo antes do método. Por isso a permissão de uma rota vai no filtro, e o que vale para tudo vai no middleware.",
+      "reference": { "title": "Filtros de endpoint rodam junto da rota", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/minimal-apis/min-api-filters?view=aspnetcore-11.0#work-with-filters", "partial": true },
       "week": 3
     },
     {
@@ -388,6 +406,7 @@
       ],
       "answerIndex": 3,
       "explanation": "**401** é \"não sei quem você é\": entre de novo. **403** é \"sei quem você é, e você não pode\". Mandar a Ana para a tela de login não resolveria nada.",
+      "reference": { "title": "401 ou 403: quando usar cada um", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html#http-return-code" },
       "week": 4
     },
     {
@@ -405,6 +424,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O miolo do JWT é só texto em base64: qualquer um lê. A **assinatura** impede a troca, porque mudar uma letra faz ela não bater mais. Então não ponha segredo no token. E cuidado: quem copiou pode usar o token como está até ele vencer.",
+      "reference": { "title": "O JWT assinado pode ser lido por qualquer um", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#signed-jwts-are-not-confidential" },
       "week": 4
     },
     {
@@ -427,6 +447,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O corpo é escrito por quem chama. Com o login da loja A, basta mandar o código da loja B. A loja vem **do token**, que o servidor assinou. O mesmo vale para o usuário e para qualquer permissão.",
+      "reference": { "title": "A loja vem da identidade, e não do que o cliente manda", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html#1-tenant-identification-context-management" },
       "week": 4
     },
     {
@@ -448,6 +469,7 @@
         2
       ],
       "explanation": "O `HttpOnly` esconde o cookie do JavaScript. Mas o navegador ainda o **envia sozinho**, até quando outro site dispara a requisição. Esse golpe é o CSRF, e quem cuida dele é o `SameSite` ou um token a mais.",
+      "reference": { "title": "Cookie HttpOnly: o script não lê, o navegador envia", "by": "MDN", "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Guides/Cookies" },
       "week": 4
     },
     {
@@ -465,6 +487,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O token não sabe que foi cancelado. Guarde no usuário uma **versão da sessão**, copie no token e compare a cada requisição. Ao desligar alguém, some 1 no banco. O preço é uma consulta a mais por requisição, que um cache curto diminui.",
+      "reference": { "title": "Cortar o acesso de quem já está conectado", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/cookie?view=aspnetcore-11.0#react-to-back-end-changes", "partial": true },
       "week": 4
     },
     {
@@ -482,6 +505,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Quem tem a chave **assina** o token que quiser, de qualquer usuário e loja, e a API aceita. Apagar o commit não basta: ele já pode ter sido copiado. Troque a chave, o que derruba todas as sessões, e guarde a nova no cofre.",
+      "reference": { "title": "Segredo enviado ao GitHub: troque primeiro", "by": "GitHub", "url": "https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository#about-removing-sensitive-data-from-a-repository", "partial": true },
       "week": 4
     },
     {
@@ -506,6 +530,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Os relógios de duas máquinas nunca batem certinho, e a biblioteca dá essa folga (`ClockSkew`). Em um teste de vencimento, use mais de cinco minutos, ou o token vencido passa.",
+      "reference": { "title": "A folga de cinco minutos na validação do JWT", "by": "Microsoft", "url": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/dev/src/Microsoft.IdentityModel.Tokens/TokenValidationParameters.cs" },
       "week": 4
     },
     {
@@ -523,6 +548,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O 403 nasceu na **fila**: um middleware exige a loja no token, e o da transportadora não tem loja. Chamar o método pula a fila inteira. Um teste com `WebApplicationFactory` entra pelo endereço, como a transportadora faz.",
+      "reference": { "title": "Teste de integração passa pela API inteira", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/test/integration-tests?view=aspnetcore-11.0#introduction-to-integration-tests" },
       "week": 5
     },
     {
@@ -545,6 +571,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O dublê responde sempre 20. O teste mostra o que **o seu código** faz com essa resposta, e nada sobre a transportadora de verdade. Se ela mudar o formato, este teste continua verde. Para isso existe outro teste, que confere a conversa real.",
+      "reference": { "title": "O que é um dublê de teste", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/TestDouble.html", "partial": true },
       "week": 5
     },
     {
@@ -566,6 +593,7 @@
         2
       ],
       "explanation": "`vivo` é a pergunta \"travou?\", e se responde sem depender de ninguém. `pronto` é \"posso mandar pedidos?\", e confere o banco. Quem pergunta é um programa, sem login, então a resposta não pode contar detalhes.",
+      "reference": { "title": "Duas rotas de saúde: vivo e pronto", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/health-checks?view=aspnetcore-11.0#separate-readiness-and-liveness-probes" },
       "week": 5
     },
     {
@@ -583,6 +611,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A API estava boa. Reiniciar não conserta o banco, e na volta todas as cópias ligam ao mesmo tempo e pesam sobre ele. O reinício olha só o `vivo`. A falta do banco faz a API sair da fila de pedidos, pelo `pronto`, e voltar sozinha.",
+      "reference": { "title": "Quando o Kubernetes reinicia o contêiner", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#liveness-probe", "partial": true },
       "week": 5
     },
     {
@@ -600,6 +629,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O vazamento só aparece com **duas lojas** no mesmo teste. Ler o próprio pedido passa com ou sem o defeito. Um código inventado dá 404 dos dois jeitos. E a visita sem login para antes, no 401.",
+      "reference": { "title": "Testar se uma loja enxerga os dados da outra", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html#verify-tenant-isolation" },
       "week": 5
     },
     {
@@ -624,6 +654,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, e uma não explica a outra. O teste maior demora por ligar mais peças, e por isso você tem poucos deles. O nome claro serve para outra coisa: quando o teste fica vermelho, você já sabe **o que quebrou**.",
+      "reference": { "title": "O nome do teste diz a situação e o resultado", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-best-practices#follow-test-naming-standards", "partial": true },
       "week": 5
     }
   ],

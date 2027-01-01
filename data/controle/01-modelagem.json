@@ -16,6 +16,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **erro** é a referência menos a medida: $100 − 94 = 6$ km/h. O **distúrbio** é o que mexe na saída sem você pedir, como a subida. O motor faz parte da planta: é por ele que o controlador age.",
+      "reference": { "title": "Distúrbio de carga e ruído de medição", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-loopsyn_24Jul2020.pdf#page=3" },
       "week": 1
     },
     {
@@ -33,6 +34,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Lei dos nós: o que chega é igual ao que sai. Chegam $3 + 2 = 5$ A, e 1 A já saiu, então faltam 4 A. Quem responde 6 A contou a corrente que sai como se entrasse.",
+      "reference": { "title": "Lei dos nós de Kirchhoff", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.04%3A_Regras_de_Kirchhoff#Regras_de_Kirchhoff" },
       "week": 1
     },
     {
@@ -54,6 +56,7 @@
         2
       ],
       "explanation": "A geladeira mede a temperatura, e a rega mede a umidade da terra: as duas mudam o que fazem conforme a medida. A torradeira e o semáforo só contam o tempo. Se o pão queimar, a torradeira nem fica sabendo: isso é **malha aberta**.",
+      "reference": { "title": "Malha aberta, malha fechada e o sinal de erro", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=5" },
       "week": 1
     },
     {
@@ -71,6 +74,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Newton: $mẍ = f − bẋ − kx$. Fica $2ẍ = 20 − 6 − 4 = 10$, e $ẍ = 5$. Quem responde 10 esqueceu de dividir pela massa. Quem responde 15 somou a mola e o amortecedor à força, mas aqui os dois puxam para trás.",
+      "reference": { "title": "Massa-mola-atrito em variáveis de estado", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=164" },
       "week": 1
     },
     {
@@ -329,6 +333,7 @@
       ],
       "answerIndex": 2,
       "explanation": "63% de 10 V são 6,3 V, e a curva passa por aí em $t = 2$ s. Então $RC = 2$, e $R = 2 / 0,001 = 2000$ Ω. O erro comum é usar o valor da tensão, 6,3, no lugar do tempo.",
+      "reference": { "title": "Carga de um capacitor no circuito RC", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/10%3A_Circuitos_de_corrente_continua/10.06%3A_Circuitos_RC#Carregando_um_capacitor" },
       "week": 1
     },
     {
@@ -353,6 +358,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Cada derivada que você desfaz deixa uma incógnita. São duas, então é preciso dizer onde a massa estava e a que velocidade ia no começo. No circuito RC, só há a primeira derivada, e basta um valor.",
+      "reference": { "title": "Massa-mola-atrito em variáveis de estado", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=164" },
       "week": 1
     },
     {
@@ -370,6 +376,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A mola olha só a **posição**: esticada, ela puxa de volta, para a esquerda. O amortecedor olha só a **velocidade** e freia: a massa vai para a esquerda, ele segura para a direita. Na conta, $−kx$ é negativo e $−bẋ$ é positivo, porque $ẋ < 0$.",
+      "reference": { "title": "Oscilações amortecidas", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/15%3A_Oscilacoes/15.06%3A_Oscila%C3%A7%C3%B5es_amortecidas#Objetivos_de" },
       "week": 1
     },
     {
@@ -387,6 +394,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O pedido é a **referência**: 3. O cluster conta 2, e o **erro** é $3 − 2 = 1$. A **ação de controle** é criar o Pod que falta. É a mesma ideia da injeção eletrônica: medir, comparar e corrigir, sem parar.",
+      "reference": { "title": "Como um ReplicaSet funciona", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/workloads/controllers/replicaset/#como-um-replicaset-funciona", "partial": true },
       "week": 1
     },
     {
@@ -404,6 +412,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Girando, o motor gera $0,1 \\cdot 80 = 8$ V contra a fonte. Sobram $12 − 8 = 4$ V para o resistor, e $4 / 2 = 2$ A. Com a corrente constante, o indutor não entra. Quem responde 6 A esqueceu a tensão contrária.",
+      "reference": { "title": "A tensão contrária que o motor gera ao girar", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/13%3A_Inducao_eletromagnetica/13.07%3A_Geradores_el%C3%A9tricos_e_Back_Emf#Emf_preto" },
       "week": 2
     },
     {
@@ -421,6 +430,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O torque é a constante vezes a corrente (Lorentz). A tensão contrária é a mesma constante vezes a velocidade de giro (Faraday). Corrente em tensão é o que faz o resistor, e não depende do ímã.",
+      "reference": { "title": "Modelo do motor DC", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=44" },
       "week": 2
     },
     {
@@ -442,6 +452,7 @@
         1
       ],
       "explanation": "A carga freia o eixo e a **velocidade cai**. Com menos giro, a tensão contrária também cai, sobra mais tensão no resistor e a **corrente sobe**. Mais corrente é mais torque, até empatar com a carga. O motor se ajusta sozinho.",
+      "reference": { "title": "A tensão contrária que o motor gera ao girar", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/13%3A_Inducao_eletromagnetica/13.07%3A_Geradores_el%C3%A9tricos_e_Back_Emf#Emf_preto" },
       "week": 2
     },
     {
@@ -459,6 +470,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Parado, o motor não gera tensão contrária: ela é proporcional ao giro. Toda a tensão da fonte cai no resistor, a corrente vai ao máximo e a bobina esquenta. Por isso drivers de motor cortam a corrente quando o eixo trava.",
+      "reference": { "title": "A tensão contrária que o motor gera ao girar", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/13%3A_Inducao_eletromagnetica/13.07%3A_Geradores_el%C3%A9tricos_e_Back_Emf#Emf_preto" },
       "week": 2
     },
     {
@@ -836,6 +848,7 @@
       ],
       "answerIndex": 1,
       "explanation": "No começo não há giro, nada se opõe à fonte e a corrente dispara. Conforme o eixo ganha velocidade, a tensão contrária cresce e a corrente cai até o que a carga pede. O indutor atrasa a subida, mas só por centésimos de segundo.",
+      "reference": { "title": "A tensão contrária que o motor gera ao girar", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_II_-_Termodinamica_Eletricidade_e_Magnetismo_(OpenStax)/13%3A_Inducao_eletromagnetica/13.07%3A_Geradores_el%C3%A9tricos_e_Back_Emf#Emf_preto" },
       "week": 2
     },
     {
@@ -853,6 +866,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O torque do motor é $0,05 \\cdot 3 = 0,15$. Tirando a carga, sobra $0,10$, e $0,10 / 0,01 = 10$ rad/s². Quem responde 15 esqueceu a carga. Quem responde 20 somou a carga em vez de descontar.",
+      "reference": { "title": "Segunda lei de Newton para a rotação", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/10%3A_Introducao_a_rotacao_de_eixo_fixo/10.08%3A_Segunda_Lei_de_Rota%C3%A7%C3%A3o_de_Newton#Segunda_Lei_de_Rota.C3.A7.C3.A3o_de_Newton_2" },
       "week": 2
     },
     {
@@ -870,6 +884,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A inércia diz quanto o eixo resiste a mudar de velocidade, como a massa no carrinho. A equação é a mesma, com torque no lugar de força: $J \\cdot$ aceleração do giro = soma dos torques. A resistência gasta energia, e lembra mais o amortecedor.",
+      "reference": { "title": "Momento de inércia", "by": "OpenStax / LibreTexts", "url": "https://query.libretexts.org/Idioma_Portugues/Fisica_Universitaria_I_-_Mecanica_Som_Oscilacoes_e_Ondas_(OpenStax)/10%3A_Introducao_a_rotacao_de_eixo_fixo/10.05%3A_Momento_de_in%C3%A9rcia_e_energia_cin%C3%A9tica_rotacional#Momento_de_in.C3.A9rcia" },
       "week": 2
     },
     {
@@ -887,6 +902,7 @@
       ],
       "answerIndex": 1,
       "explanation": "É o **controle pela armadura**: muda a tensão, muda a corrente, muda o torque. Mudar o campo só dá em motores em que ele também é feito por uma bobina, e é menos comum. A constante e a resistência já vêm de fábrica.",
+      "reference": { "title": "Modelo do motor DC", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=44" },
       "week": 2
     },
     {
@@ -904,6 +920,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A derivada de $e^{at}$ é $a \\cdot e^{at}$: o número do expoente desce, **com o sinal**. Então $ẋ = −3e^{−3t}$, e em zero $e^0 = 1$: a velocidade é −3. Faz sentido: a curva está caindo. Quem responde 1 deu a posição.",
+      "reference": { "title": "Regra da cadeia e lista de derivadas", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_cadeia.html#SS1" },
       "week": 3
     },
     {
@@ -921,6 +938,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada derivada vira um $s$: $(s^2 + 3s + 2)X = F$, e $X/F$ é um sobre isso. O primeiro erro é inverter os coeficientes. O segundo é parar em $F/X$, que é entrada sobre saída. Com $s$ em cima, a saída seria a velocidade.",
+      "reference": { "title": "O que é a função de transferência", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=13" },
       "week": 3
     },
     {
@@ -938,6 +956,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Junte de novo: $A(s+3) + B(s+1) = 4$. Com $s = −1$, fica $2A = 4$ e $A = 2$. Com $s = −3$, fica $−2B = 4$ e $B = −2$. Confira: os termos com $s$ somam zero, como na aula. Com $B = 2$, sobraria $4s$ em cima.",
+      "reference": { "title": "Frações parciais: achar A e B", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_int_sec_frapar.html#Thmex1" },
       "week": 3
     },
     {
@@ -1196,6 +1215,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A tabela diz que $\\frac{A}{s + a}$ é $A e^{−at}$. A curva começa em 2, então $A = 2$. Ela cai para 37% do começo, uns 0,74, em $t = 0,5$: esse tempo é $1/a$, e $a = 2$. Com $s − 2$ embaixo, a curva cresceria.",
+      "reference": { "title": "Tabela de transformadas de Laplace", "by": "REAMAT, UFRGS", "url": "https://www.ufrgs.br/reamat/TransformadasIntegrais/livro-tl/tdptes-tabelas_de_transformadas_de_laplace.html#x46-73000A.1" },
       "week": 3
     },
     {
@@ -1220,6 +1240,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: a função de transferência é definida com as condições iniciais nulas. A II é falsa: Laplace aceita valores iniciais, e a aula mostra os termos extras que aparecem com $x_0$ e $ẋ_0$. O que deixa de caber é a relação simples de saída sobre entrada.",
+      "reference": { "title": "Modelos de primeira ordem e Laplace", "by": "Iqbal / LibreTexts", "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_(Iqbal)/01%3A_Mathematical_Models_of_Physical_Systems/1.02%3A_First-Order_ODE_Models" },
       "week": 3
     },
     {
@@ -1241,6 +1262,7 @@
         1
       ],
       "explanation": "Multiplicar por $s$ é derivar, e a derivada da posição é a velocidade. A massa está no denominador, então mudá-la muda o sistema. Já a força é a **entrada**: ela muda a resposta, e $G(s)$ continua a mesma. A posição no tempo só aparece depois de $X = GF$ e da volta para $t$.",
+      "reference": { "title": "Do que a função de transferência depende", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=14", "partial": true },
       "week": 3
     },
     {
@@ -1258,6 +1280,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A derivada vira $s$: $(0,5s + 1)V_o = V_i$. Dividindo, sai $\\frac{1}{0,5s + 1}$, que também se escreve $\\frac{2}{s + 2}$. Quem marca $\\frac{1}{s + 0,5}$ pôs o RC no lugar errado: ele multiplica o $s$.",
+      "reference": { "title": "O que é a função de transferência", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=13" },
       "week": 3
     },
     {
@@ -1275,6 +1298,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Em $t = 0$ toda exponencial vale 1, e basta somar os números da frente: $1 + 2/3 + 1/3 = 2$. O certo é $−1 + 2/3 + 1/3 = 0$: o colega perdeu um sinal. A terceira exponencial é normal, ela vem da entrada.",
+      "reference": { "title": "Achar as constantes com as condições iniciais", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/equacoes_diferenciais_ordinarias/cap_edolin_sec_edo2I.html#Thmex3" },
       "week": 3
     }
   ],

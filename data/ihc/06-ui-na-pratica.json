@@ -25,6 +25,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Nome, preço e descrição estão quase do mesmo tamanho. **Dobrar um**, dar **peso** a outro e deixar o resto quieto cria três níveis. Aumentar tudo junto mantém o empate.",
+      "reference": { "title": "Tamanho cria a ordem do olhar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/#toc-2-scale-2" },
       "week": 1
     },
     {
@@ -48,6 +49,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Para recuar, **tire peso** ou clareie a cor. Maiúsculas e cor viva fazem o contrário: chamam. E o cinza tem limite: precisa passar no contraste.",
+      "reference": { "title": "Cor e contraste criam a ordem do olhar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/#toc-1-color-and-contrast-1", "partial": true },
       "week": 1
     },
     {
@@ -71,6 +73,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O rótulo vem **antes** do campo dele. Com 8 entre os dois e 24 até o próximo rótulo, cada par vira um grupo. Com a mesma medida em tudo, seja 8 ou 40, a dúvida continua.",
+      "reference": { "title": "O rótulo perto do campo dele", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/form-design-white-space/#toc-tip-1-place-the-label-closer-to-the-associated-text-field-than-to-other-text-fields-1" },
       "week": 1
     },
     {
@@ -94,6 +97,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada medida vai para o **múltiplo de 4 mais perto**: 17 vira 16, 23 vira 24 e 9 vira 8. Número redondo não basta: 10, 18 e 22 estão fora da escala.",
+      "reference": { "title": "Uma escala de medidas para o espaço", "by": "IBM Carbon", "url": "https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview#spacing", "partial": true },
       "week": 1
     },
     {
@@ -117,6 +121,7 @@
         3
       ],
       "explanation": "Espaço, cor e peso também destacam. Os três funcionam por **diferença**: se todos os botões têm a mesma cor, ou se tudo encosta no botão, a diferença some.",
+      "reference": { "title": "Cor e contraste criam a ordem do olhar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/#toc-1-color-and-contrast-1", "partial": true },
       "week": 1
     },
     {
@@ -141,6 +146,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a segunda **explica** a primeira. O destaque depende do que está quieto em volta.",
+      "reference": { "title": "Cor e contraste criam a ordem do olhar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/#toc-1-color-and-contrast-1" },
       "week": 1
     },
     {
@@ -164,6 +170,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O espaço **dentro** do grupo tem de ser menor que o espaço **entre** os grupos. Invertido, o olho junta os cartões errados. Igual em tudo, ele não junta nada.",
+      "reference": { "title": "Espaço menor dentro, maior entre os grupos", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/gestalt-proximity/#toc-place-related-elements-near-each-other-1" },
       "week": 1
     },
     {
@@ -181,6 +188,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Os dois são um **combinado escrito**: a receita fica num arquivo, e ninguém precisa lembrar nem adivinhar. Copiar no olho traz de volta o 15 numa tela e o 20 na outra.",
+      "reference": { "title": "Variáveis de CSS guardam valores num só lugar", "by": "MDN", "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties" },
       "week": 1
     },
     {
@@ -198,6 +206,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O saldo é a **resposta** que a pessoa veio buscar. Ele vem primeiro e maior, e o histórico apoia. É a voz principal e a voz de apoio, agora na tela.",
+      "reference": { "title": "Tamanho cria a ordem do olhar", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/#toc-2-scale-2" },
       "week": 1
     },
     {
@@ -221,6 +230,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A faixa boa vai de **45 a 75** letras, e `65ch` fica no meio dela. Justificar só ajeita a borda da direita: a linha continua longa.",
+      "reference": { "title": "O comprimento de linha que facilita a leitura", "by": "web.dev", "url": "https://web.dev/learn/design/typography?hl=pt-br#line_length" },
       "week": 2
     },
     {
@@ -244,6 +254,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A palavra sozinha quebra o ritmo do título. **Duas linhas parecidas** ou uma linha só resolvem. No CSS, `text-wrap: balance` divide as linhas por você.",
+      "reference": { "title": "A palavra sozinha na última linha", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/typography-terms-ux/#orphan" },
       "week": 2
     },
     {
@@ -267,6 +278,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A altura é um **multiplicador** do tamanho. No texto pequeno, 1,5 separa as linhas. No título grande, o mesmo número vira um buraco, então ele pede menos.",
+      "reference": { "title": "Altura de linha para títulos e para textos", "by": "U.S. Web Design System", "url": "https://designsystem.digital.gov/design-tokens/typesetting/line-height/#line-height-tokens" },
       "week": 2
     },
     {
@@ -290,6 +302,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A escala é uma lista **curta**, com **uso definido**. Dar nome aos oito não ajuda a escolher. E tamanhos vizinhos, como 18 e 20, quase não se distinguem.",
+      "reference": { "title": "Por que limitar os estilos de uma interface", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/design-systems-101/#toc-foundations-styles-tokens-and-guidelines-3", "partial": true },
       "week": 2
     },
     {
@@ -313,6 +326,7 @@
         4
       ],
       "explanation": "Com uma fonte só, dá para variar **tamanho, peso, espaçamento e maiúsculas**. A fonte com serifa seria a segunda fonte do projeto.",
+      "reference": { "title": "Hierarquia com uma fonte só", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/good-visual-design/#toc-visual-principle-use-of-a-typographic-system-2", "partial": true },
       "week": 2
     },
     {
@@ -337,6 +351,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A primeira é **falsa**: linha curta não é erro, e no celular ela é comum. A segunda é verdadeira: a faixa importa mais quando a leitura é longa.",
+      "reference": { "title": "O comprimento de linha que facilita a leitura", "by": "web.dev", "url": "https://web.dev/learn/design/typography?hl=pt-br#line_length" },
       "week": 2
     },
     {
@@ -360,6 +375,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O tamanho em pixels não diz a **altura do x**. Numa letra pequena, o x alto deixa o miolo do \"e\" e do \"a\" mais aberto. Se a legenda está difícil, trocar de fonte pode bastar.",
+      "reference": { "title": "A altura do x numa fonte", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/typography-terms-ux/#x-height" },
       "week": 2
     },
     {
@@ -383,6 +399,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O terminal usa fonte **monoespaçada**: toda letra, número e espaço ocupa a mesma largura. Por isso as colunas batem. Afastar as letras não muda a largura de cada uma.",
+      "reference": { "title": "Fonte de largura fixa", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/typography-terms-ux/#monospaced" },
       "week": 2
     },
     {
@@ -400,6 +417,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **espaço entre parágrafos** é a pausa da leitura: avisa que uma ideia terminou e outra vai começar. Sem ele, o olho não tem onde parar.",
+      "reference": { "title": "Como dividir um texto em blocos", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/chunking/#toc-chunking-text-content-2" },
       "week": 2
     },
     {
@@ -423,6 +441,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Com cinco cores de destaque, **nenhuma destaca**. Os cartões são informação e podem ficar neutros. A cor forte vai para a ação.",
+      "reference": { "title": "Como aplicar cores: a divisão 60, 30 e 10", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/color-enhance-design/#toc-applying-color-to-designs-4" },
       "week": 3
     },
     {
@@ -446,6 +465,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O destaque funciona porque é **raro**: uns 10% da tela. Se o menu, o nome e o preço usam a mesma cor do botão, ele vira só mais um.",
+      "reference": { "title": "Como aplicar cores: a divisão 60, 30 e 10", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/color-enhance-design/#toc-applying-color-to-designs-4" },
       "week": 3
     },
     {
@@ -469,6 +489,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Modo escuro **não é o inverso** do claro. Com variáveis, você escolhe de novo cada papel: fundo cinza bem escuro, texto cinza-claro, borda mais visível. As fotos ficam como estão.",
+      "reference": { "title": "Modo claro e escuro com variáveis de CSS", "by": "web.dev", "url": "https://web.dev/learn/design/theming?hl=pt-br#theming_with_custom_properties" },
       "week": 3
     },
     {
@@ -492,6 +513,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O mínimo depende do **tamanho**. Texto grande passa com 3 para 1. Texto normal precisa de 4,5. O mesmo cinza serve para um e não serve para o outro.",
+      "reference": { "title": "O contraste mínimo do texto", "by": "W3C", "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html#success-criterion" },
       "week": 3
     },
     {
@@ -515,6 +537,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **rótulo direto** funciona sem cor nenhuma. As outras três ainda pedem que a pessoa compare o vermelho com o verde.",
+      "reference": { "title": "Não depender só da cor", "by": "W3C", "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html#intent" },
       "week": 3
     },
     {
@@ -538,6 +561,7 @@
         4
       ],
       "explanation": "O destaque marca a **ação** e o **estado**. Ícone se reconhece pela forma, sem cor. E o fundo precisa ficar quieto, para o resto aparecer.",
+      "reference": { "title": "Como aplicar cores: a divisão 60, 30 e 10", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/color-enhance-design/#toc-applying-color-to-designs-4", "partial": true },
       "week": 3
     },
     {
@@ -562,6 +586,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A primeira é verdadeira. A segunda é **falsa**: os números são uma média, e ninguém mede. O que importa é o papel de cada cor.",
+      "reference": { "title": "Como aplicar cores: a divisão 60, 30 e 10", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/color-enhance-design/#toc-applying-color-to-designs-4", "partial": true },
       "week": 3
     },
     {
@@ -585,6 +610,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A barra é um **segundo sinal**, que não depende da cor. É a mesma regra do xis e do visto nos botões da tela.",
+      "reference": { "title": "O sinal que o ls -F põe no fim do nome", "by": "GNU", "url": "https://www.gnu.org/software/coreutils/manual/html_node/General-output-formatting.html#General-output-formatting-1" },
       "week": 3
     },
     {
@@ -602,6 +628,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A mesma cor precisa querer dizer a **mesma coisa** no site todo. Aqui, azul já significa \"dá para clicar\". Explicar no rodapé só empurra o problema para a pessoa.",
+      "reference": { "title": "A cor do link só para o que se clica", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/clickable-elements/#toc-text-links-2" },
       "week": 3
     },
     {
@@ -625,6 +652,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Um **principal**, um **secundário** e um **link**: três pesos para três importâncias. Trocar as cores ou igualar tudo mantém a disputa, e o Descartar em destaque chama para a ação errada.",
+      "reference": { "title": "Estilos de botão: primário, secundário e terciário", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/button-states-communicate-interaction/#toc-button-states-vs-button-styles-3" },
       "week": 4
     },
     {
@@ -648,6 +676,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O contorno é o sinal do **foco**. Apagar com `outline: none` deixa a pessoa perdida. O `:focus-visible` mostra o contorno para quem usa o teclado, sem aparecer a cada clique do mouse.",
+      "reference": { "title": "O contorno de foco para quem usa o teclado", "by": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible#focus_vs_focus-visible" },
       "week": 4
     },
     {
@@ -665,6 +694,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **carregando** responde ao clique: avisa que o pedido está a caminho e segura o segundo. Os outros três acontecem antes ou durante o clique, e não depois.",
+      "reference": { "title": "Os estados carregando e selecionado do botão", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/button-states-communicate-interaction/#toc-other-states-loading-and-selected-2", "partial": true },
       "week": 4
     },
     {
@@ -688,6 +718,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O placeholder **some** quando a pessoa digita. O rótulo de fora fica. Escurecer piora: o exemplo passa a parecer um campo já preenchido.",
+      "reference": { "title": "O rótulo fica fora do campo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/form-design-placeholders/#toc-placeholder-text-in-addition-to-labels-3" },
       "week": 4
     },
     {
@@ -711,6 +742,7 @@
         4
       ],
       "explanation": "Para mandar um e-mail, bastam o **e-mail** e a frequência. O resto faz a pessoa desistir, e você ainda passa a guardar dados que não usa.",
+      "reference": { "title": "Só perguntar o que o serviço precisa", "by": "GOV.UK", "url": "https://www.gov.uk/service-manual/design/form-structure#know-why-youre-asking-every-question" },
       "week": 4
     },
     {
@@ -735,6 +767,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas uma **não explica** a outra. Desenham-se os estados para não deixar a decisão com quem programa. O tamanho do botão de link é outro assunto.",
+      "reference": { "title": "Os estados carregando e selecionado do botão", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/button-states-communicate-interaction/#toc-other-states-loading-and-selected-2", "partial": true },
       "week": 4
     },
     {
@@ -758,6 +791,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Cinza-claro já é a cara do **desligado**. O secundário se resolve com **contorno e texto escuro**: parece ligado e não disputa com o principal. No celular, nem existe mouse para passar.",
+      "reference": { "title": "Estilos de botão: primário, secundário e terciário", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/button-states-communicate-interaction/#toc-button-states-vs-button-styles-3", "partial": true },
       "week": 4
     },
     {
@@ -775,6 +809,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Nos dois casos, falta **mostrar o estado**. O container pode estar de pé e não responder. O botão pode estar esperando o servidor e parecer parado.",
+      "reference": { "title": "O HEALTHCHECK mostra a saúde do contêiner", "by": "Docker", "url": "https://docs.docker.com/reference/dockerfile/#healthcheck", "partial": true },
       "week": 4
     },
     {
@@ -792,6 +827,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A ação existe, mas **nada avisa** que ela existe. A forma de botão e a mudança ao passar o mouse são esse aviso, o significante.",
+      "reference": { "title": "O que são significantes", "by": "Interaction Design Foundation", "url": "https://ixdf.org/literature/topics/signifiers" },
       "week": 4
     },
     {
@@ -815,6 +851,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A boa mensagem tem duas partes: **o que houve**, na língua da pessoa, e **o que fazer** agora. \"Algo deu errado\" não diz nem uma coisa nem outra.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 5
     },
     {
@@ -838,6 +875,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada botão diz **o resultado do clique**, e um não se confunde com o outro. Quem lê só os botões já sabe o que vai acontecer.",
+      "reference": { "title": "Botões que dizem o resultado do clique", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/confirmation-dialog/" },
       "week": 5
     },
     {
@@ -861,6 +899,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Numa redação, você evita repetir. Na tela, **repetir ajuda**: a mesma palavra confirma que é a mesma ação.",
+      "reference": { "title": "A mesma ação com a mesma palavra", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ui-copy/#toc-guidelines-for-effective-ui-copy-2" },
       "week": 5
     },
     {
@@ -884,6 +923,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Diz **o que está acontecendo** e abre o caminho para a **ação**. \"Nenhum registro\" parece defeito, e a frase bonita não diz o que fazer.",
+      "reference": { "title": "A tela vazia leva à primeira tarefa", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/empty-state-interface-design/#toc-use-empty-states-to-provide-direct-pathways-for-key-tasks-3" },
       "week": 5
     },
     {
@@ -907,6 +947,7 @@
         3
       ],
       "explanation": "**O que houve**, **por quê** e **como resolver**. O nome interno serve para a equipe, e a piada irrita quem está com pressa.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 5
     },
     {
@@ -931,6 +972,7 @@
       ],
       "answerIndex": 4,
       "explanation": "As duas são **falsas**. No login, dizer qual dos dois errou ajuda quem tenta invadir. E o código só ajuda quem programou.",
+      "reference": { "title": "O que responder quando o login falha", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-responses", "partial": true },
       "week": 5
     },
     {
@@ -948,6 +990,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Na hora do problema, o tom é **direto**: o que aconteceu e as saídas. A piada, a culpa e o código deixam a pessoa sem resposta a dez minutos do prazo.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 5
     },
     {
@@ -971,6 +1014,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Ela traz a **primeira parte** (sem permissão), mas não a segunda: **como sair dali**. O nome do programa, `cp`, já aparece no começo da linha.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 5
     },
     {
@@ -988,6 +1032,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A frase já é **simples e neutra**, e serve em qualquer região e idade. A gíria não cabe na hora do erro, e a palavra rara obriga a adivinhar. Falta só a saída.",
+      "reference": { "title": "Como escrever uma boa mensagem de erro", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/error-message-guidelines/#toc-communication-guidelines-2" },
       "week": 5
     },
     {
@@ -1017,6 +1062,7 @@
         4
       ],
       "explanation": "Hierarquia, espaço, contraste, botão e texto: cada conserto vem de uma semana. A cor em cada campo e a segunda fonte só criam **mais disputa**.",
+      "reference": { "title": "Um só botão principal por página", "by": "GOV.UK", "url": "https://design-system.service.gov.uk/components/button/#default-buttons", "partial": true },
       "week": 6
     },
     {
@@ -1034,6 +1080,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Com quatro mudanças juntas, o resultado é das quatro. Se você precisa saber **o que** ajudou, mude uma coisa por vez, ou pergunte e observe onde a pessoa travava.",
+      "reference": { "title": "Os limites de um teste A/B", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ab-testing/#toc-limitations-and-common-mistakes-in-ab-testing-4" },
       "week": 6
     },
     {
@@ -1051,6 +1098,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Ela dá uma **situação** e um fim claro, e deixa o caminho com a pessoa. As que começam com Clique e Entre ensinam o caminho. A do filtro pede opinião e já conta que ele existe.",
+      "reference": { "title": "Como escrever uma boa tarefa de teste", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/task-scenarios-usability-testing/#toc-engage-users-with-task-scenarios-2" },
       "week": 6
     },
     {
@@ -1074,6 +1122,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O \"né?\" pede um **sim**, e a pessoa concorda por educação. A pergunta aberta traz uma história, com o ponto em que ela travou.",
+      "reference": { "title": "O que torna uma pergunta tendenciosa", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/leading-questions/#toc-what-makes-a-question-leading-1" },
       "week": 6
     },
     {
@@ -1097,6 +1146,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O mesmo tropeço em **duas de três** já é um padrão. No pagamento, a falha foi da internet, e não da tela. Conserte o carrinho e teste de novo.",
+      "reference": { "title": "Como dar nota à gravidade de um problema", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/", "partial": true },
       "week": 6
     },
     {
@@ -1121,6 +1171,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A primeira é **falsa**: nos testes pequenos, você conserta e confere a cada volta. A segunda é verdadeira, e é por isso que se testa de novo depois do conserto.",
+      "reference": { "title": "Por que fazer várias rodadas de teste", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/#toc-iterative-design-2" },
       "week": 6
     },
     {
@@ -1138,6 +1189,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O silêncio dá tempo para ela **pensar e falar**. Se não vier nada, pergunte o que ela procura. Explicar a tela apaga o problema que você veio ver: em casa, você não vai estar ao lado.",
+      "reference": { "title": "O que fazer quando a pessoa fica em silêncio", "by": "GOV.UK", "url": "https://userresearch.blog.gov.uk/2019/08/05/advice-for-better-moderated-usability-testing/" },
       "week": 6
     },
     {
@@ -1161,6 +1213,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A cópia serve para duas coisas: **voltar**, se a mudança piorar, e **comparar** o antes com o depois. Sem o antes, sobra a impressão de que melhorou.",
+      "reference": { "title": "Guardar o antes para comparar com o depois", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/establishing-baselines/#toc-what-is-a-baseline-1", "partial": true },
       "week": 6
     },
     {
@@ -1178,6 +1231,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Para achar problemas cedo, basta o protótipo **barato** que deixa a pessoa fazer as tarefas. A lista colhe opinião, e não uso. E o protótipo completo gasta a tarde antes do teste.",
+      "reference": { "title": "Por que testar um protótipo", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/#toc-why-test-a-prototype-2" },
       "week": 6
     }
   ],

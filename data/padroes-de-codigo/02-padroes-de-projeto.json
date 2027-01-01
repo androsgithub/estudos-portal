@@ -21,6 +21,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O total é 150, abaixo de 200. Então a peça de fora repassa para a de dentro: 4 kg vezes 3. Uma regra dentro da outra evitou um `if` novo.",
+      "reference": { "title": "Chain of Responsibility: tratar ou passar adiante", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/chain-of-responsibility#solution" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um valor padrão esconde o engano: todos ganham frete grátis e ninguém percebe. O erro claro, no início, é barato de consertar.",
+      "reference": { "title": "Falhar cedo e à vista", "by": "Jim Shore", "url": "https://martinfowler.com/ieeeSoftware/failFast.pdf#page=1" },
       "week": 1
     },
     {
@@ -59,6 +61,7 @@
         3
       ],
       "explanation": "O Builder compensa quando montar é complicado, ou quando o teste precisa dizer só o que importa. Para três campos, o construtor já é claro.",
+      "reference": { "title": "Quando usar um Builder", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/builder#applicability", "partial": true },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O jeito de ordenar é fixo. O **critério** é a peça que você troca. Em C#, uma função já é uma estratégia, sem precisar de interface.",
+      "reference": { "title": "Strategy: vantagens e custos", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/strategy#pros-cons" },
       "week": 1
     },
     {
@@ -98,6 +102,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Uma conta pura já é fácil de testar direto. A segunda regra, quando vier, mostra onde o corte deve ficar.",
+      "reference": { "title": "Strategy: vantagens e custos", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/strategy#pros-cons" },
       "week": 1
     },
     {
@@ -115,6 +120,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O objetivo e a forma são os mesmos: pôr esta versão no ar. O que se troca é **como**. É a mesma divisão entre quem usa e a peça.",
+      "reference": { "title": "Strategy: trocar o jeito de fazer", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/strategy#solution", "partial": true },
       "week": 1
     },
     {
@@ -132,6 +138,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O Adapter é o único que conhece a forma deles. Dali para dentro, só circula a sua: um valor, ou \"sem entrega\". As telas não precisam saber.",
+      "reference": { "title": "Traduzir a resposta de fora em um lugar só", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/gateway-pattern.html#how" },
       "week": 2
     },
     {
@@ -154,6 +161,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A chamada entra pela camada de fora. A primeira passa e é guardada. A segunda para na memória, e o contador, que está dentro, nem fica sabendo.",
+      "reference": { "title": "Quando usar um Proxy", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/proxy#applicability" },
       "week": 2
     },
     {
@@ -175,6 +183,7 @@
         2
       ],
       "explanation": "Os dois têm a mesma forma e guardam outra peça. O Decorator **acrescenta** algo. O Proxy **decide** se e quando a chamada passa. Traduzir é Adapter, e juntar é Facade.",
+      "reference": { "title": "Proxy, Decorator e Adapter lado a lado", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/proxy#relations" },
       "week": 2
     },
     {
@@ -192,6 +201,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Null Object serve quando ninguém sente falta do que não aconteceu. Nos outros três, quem chama toma uma decisão com base numa resposta inventada.",
+      "reference": { "title": "Null Object: a peça que não faz nada", "by": "Robert Nystrom", "url": "https://gameprogrammingpatterns.com/service-locator.html#a-null-service", "partial": true },
       "week": 2
     },
     {
@@ -214,6 +224,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Há um semáforo por requisição, e cada um só vê a si mesmo. O porteiro precisa ser **o mesmo** para todos, por exemplo com `AddSingleton`.",
+      "reference": { "title": "Um singleton é o mesmo objeto para todos", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/service-lifetimes#singleton", "partial": true },
       "week": 2
     },
     {
@@ -231,6 +242,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Quem chama fala HTTP com ele como falaria com o site. No meio, ele decide: repassa, barra, responde do cache ou manda para outra cópia.",
+      "reference": { "title": "Proxy: a mesma interface do serviço real", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/proxy#solution", "partial": true },
       "week": 2
     },
     {
@@ -253,6 +265,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Um status sem saída, que não é um fim de verdade, é defeito. Com o mapa em dados, um teste de uma linha acha todos.",
+      "reference": { "title": "Todo estado que não é final precisa de saída", "by": "Amazon Web Services", "url": "https://states-language.net/spec.html#transition", "partial": true },
       "week": 3
     },
     {
@@ -270,6 +283,7 @@
       ],
       "answerIndex": 2,
       "explanation": "No Strategy, alguém de fora escolhe a peça. No State, a ação feita num estado devolve o estado seguinte, e quem usa nem percebe.",
+      "reference": { "title": "State: o estado indica o próximo", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/state#solution" },
       "week": 3
     },
     {
@@ -291,6 +305,7 @@
         3
       ],
       "explanation": "Três campos de sim ou não dão 2 × 2 × 2 = 8 combinações, como \"cancelado e expedido\". Um campo de status só permite os casos que existem.",
+      "reference": { "title": "Um campo de estado no lugar de vários bool", "by": "Robert Nystrom", "url": "https://gameprogrammingpatterns.com/state.html#enums-and-switches" },
       "week": 3
     },
     {
@@ -313,6 +328,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O roteiro é o que não pode mudar. As filhas preenchem os passos `abstract` e `virtual`, mas não mexem na ordem nem na segurança.",
+      "reference": { "title": "Template Method: proteger o roteiro", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/template-method#checklist" },
       "week": 3
     },
     {
@@ -337,6 +353,7 @@
       "keepOptionOrder": true,
       "answerIndex": 0,
       "explanation": "Classe serve para comportamento diferente. Quando só os valores mudam, uma linha de tabela diz a mesma coisa com menos código. A filha com conta própria continua como classe.",
+      "reference": { "title": "Tipos novos como dados, e não como classes", "by": "Robert Nystrom", "url": "https://gameprogrammingpatterns.com/type-object.html#a-class-for-a-class" },
       "week": 3
     },
     {
@@ -354,6 +371,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Com uma regra só, no servidor, a tela mostra ou desativa o botão conforme as saídas daquele status. A pessoa não clica para descobrir que não podia.",
+      "reference": { "title": "A resposta diz o que dá para fazer agora", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/best-practices/api-design#implement-hateoas" },
       "week": 3
     },
     {
@@ -376,6 +394,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `event` do C# chama os ouvintes em ordem. Se um lança um erro, os seguintes não são chamados. Quem anuncia precisa isolar cada ouvinte.",
+      "reference": { "title": "Um erro para a lista de ouvintes", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/language-specification/delegates#216-delegate-invocation" },
       "week": 4
     },
     {
@@ -393,6 +412,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O e-mail só quer **saber** que o pedido foi confirmado. Ele não faz parte da ação, então a falha dele não pode desfazer a venda.",
+      "reference": { "title": "Avisar os outros só depois de gravar", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation#domain-events-versus-integration-events" },
       "week": 4
     },
     {
@@ -414,6 +434,7 @@
         2
       ],
       "explanation": "Status e estoque precisam mudar juntos, ou nenhum dos dois. Pontos e e-mail podem esperar alguns segundos, e podem ser repetidos.",
+      "reference": { "title": "Como escolher o que entra no agregado", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model#the-aggregate-pattern", "partial": true },
       "week": 4
     },
     {
@@ -436,6 +457,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A chamada passa pelo registro e só depois é barrada. Se os dois trocassem de lugar, as tentativas recusadas sumiriam do log.",
+      "reference": { "title": "A ordem dos middlewares", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/middleware/?view=aspnetcore-11.0#middleware-order" },
       "week": 4
     },
     {
@@ -453,6 +475,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O dublê só diz que a mensagem **saiu**. Ele não sabe se alguém a recebe. Um teste com o mediador de verdade teria falhado.",
+      "reference": { "title": "Dublês que não agem como a peça real", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch14.html#unfaithful_doubles", "partial": true },
       "week": 4
     },
     {
@@ -470,6 +493,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `grep` não sabe quem vem antes nem depois, e o elo também não. Por isso, dá para tirar, pôr ou trocar uma peça. E, nos dois, a ordem importa.",
+      "reference": { "title": "Pipes e filtros: peças que não se conhecem", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/pipes-and-filters#solution" },
       "week": 4
     },
     {
@@ -492,6 +516,7 @@
       ],
       "answerIndex": 1,
       "explanation": "`AddSingleton` cria um objeto para o programa inteiro. O que muda por requisição, como a loja atual, precisa de `AddScoped`.",
+      "reference": { "title": "Um singleton é o mesmo objeto para todos", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/service-lifetimes#singleton" },
       "week": 5
     },
     {
@@ -514,6 +539,7 @@
       ],
       "answerIndex": 3,
       "explanation": "`All` numa lista vazia devolve `true`: não há nenhuma que falhe. Um grupo vazio por engano aceitaria tudo. Recuse-o na criação.",
+      "reference": { "title": "O All do LINQ em uma lista vazia", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.linq.enumerable.all?view=net-11.0" },
       "week": 5
     },
     {
@@ -535,6 +561,7 @@
         2
       ],
       "explanation": "Campo errado que vira \"falso\" cria uma regra que nunca dispara. Executar texto digitado abre a porta para qualquer coisa. E, sem a regra que decidiu, ninguém explica o resultado.",
+      "reference": { "title": "Recusar dados fora do formato combinado", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#validate-structured-data", "partial": true },
       "week": 5
     },
     {
@@ -552,6 +579,7 @@
       ],
       "answerIndex": 0,
       "explanation": "É o **Composite**: o grupo se comporta como uma peça só. Quem chama `Vale` não sabe se fala com uma folha ou com uma árvore inteira.",
+      "reference": { "title": "Composite: um grupo que age como uma peça", "by": "Refactoring.Guru", "url": "https://refactoring.guru/pt-br/design-patterns/composite#solution" },
       "week": 5
     },
     {
@@ -576,6 +604,7 @@
       "keepOptionOrder": true,
       "answerIndex": 2,
       "explanation": "A segunda é falsa, e é por isso que o caso é perigoso: muitos programas tratam o campo ausente como \"não vale\". A regra fica na tela, parece ativa e nunca dispara.",
+      "reference": { "title": "Recusar dados fora do formato combinado", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#validate-structured-data", "partial": true },
       "week": 5
     },
     {
@@ -593,6 +622,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O singleton é único **por processo**. Três Pods são três processos, com três porteiros. Para valer entre eles, o controle precisa ficar fora, como no banco ou numa fila.",
+      "reference": { "title": "O SemaphoreSlim vale só dentro do programa", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.semaphoreslim?view=net-11.0#remarks", "partial": true },
       "week": 5
     }
   ],

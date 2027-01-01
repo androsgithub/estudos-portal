@@ -16,6 +16,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Quem espera é a **rede**, e não a thread. O resto do método fica guardado, e uma thread qualquer continua de onde parou quando a resposta chega. Assim, poucas threads atendem muita gente.",
+      "reference": { "title": "O await espera sem prender a thread", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/#dont-block-await-instead" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O `await` em cada linha só começa a próxima cotação quando a anterior termina. Para começar **juntas**, chame as três sem `await`, guarde as tarefas e espere todas com `await Task.WhenAll(...)`. O tempo passa a ser o da mais lenta.",
+      "reference": { "title": "Iniciar várias tarefas juntas e esperar depois", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/#start-tasks-concurrently" },
       "week": 1
     },
     {
@@ -59,6 +61,7 @@
         2
       ],
       "explanation": "Sem `await`, ninguém está esperando a tarefa. O erro fica guardado dentro dela, e o programa pode terminar no meio. Se o envio pode ficar para depois, use uma **fila** que grava o trabalho, o assunto da semana 4.",
+      "reference": { "title": "O que se perde ao chamar um método sem await", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/compiler-messages/async-await-errors#async-practices", "partial": true },
       "week": 1
     },
     {
@@ -76,6 +79,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O `.Result` **prende** a thread até a resposta chegar. Com muita gente, todas ficam presas esperando a rede, e não sobra nenhuma para atender. O processador fica folgado porque ninguém está fazendo conta.",
+      "reference": { "title": "Não bloqueie chamadas assíncronas com .Result", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/best-practices?view=aspnetcore-11.0#avoid-blocking-calls" },
       "week": 1
     },
     {
@@ -100,6 +104,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `async` só permite usar `await` dentro do método. Por isso uma conta pesada, ou um `Thread.Sleep`, continua prendendo quem chamou. Para levar uma conta pesada para outra thread existe o `Task.Run`.",
+      "reference": { "title": "async e await não criam outra thread", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model#threads" },
       "week": 1
     },
     {
@@ -117,6 +122,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `await` libera o servidor, mas a pessoa continua esperando. O **estado de carregando** diz que o clique funcionou, e o botão desligado evita o segundo pedido. São os estados do botão, vistos em IHC.",
+      "reference": { "title": "Mostrar que o clique funcionou evita pedidos repetidos", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/progress-indicators/#toc-the-power-of-feedback-make-users-feel-youre-listening-1", "partial": true },
       "week": 1
     },
     {
@@ -134,6 +140,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O cancelamento é um **pedido**, e não uma ordem. Os métodos que recebem o token, como os do `HttpClient` e do EF Core, param sozinhos. Em um laço seu, chame `ct.ThrowIfCancellationRequested()`.",
+      "reference": { "title": "O cancelamento é um pedido, e o código decide parar", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/threading/cancellation-in-managed-threads" },
       "week": 2
     },
     {
@@ -156,6 +163,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Receber o token não basta: é preciso **passar adiante**, `ListarAsync(ct)`. Sem isso, o banco trabalha para ninguém. Um token esquecido no meio do caminho quebra a corrente toda.",
+      "reference": { "title": "O cancelamento é um pedido, e o código decide parar", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/threading/cancellation-in-managed-threads", "partial": true },
       "week": 2
     },
     {
@@ -177,6 +185,7 @@
         1
       ],
       "explanation": "Depois de fechada, a conexão ainda segura a porta por um tempo. Com muitas chamadas, as **portas acabam**. O `IHttpClientFactory` reaproveita as conexões e também as renova, para o programa notar quando o endereço muda.",
+      "reference": { "title": "Por que não criar um HttpClient a cada chamada", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/networking/http/httpclient-guidelines#pooled-connections" },
       "week": 2
     },
     {
@@ -199,6 +208,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `GetStringAsync` lança o erro e **descarta o corpo**, que é onde a transportadora explica: \"limite de 10 consultas por hora\". Com `GetAsync`, você olha o status, lê o corpo e coloca a explicação no erro.",
+      "reference": { "title": "O GetStringAsync lança erro se o status não for 2xx", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.net.http.httpclient.getstringasync?view=net-11.0", "partial": true },
       "week": 2
     },
     {
@@ -216,6 +226,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Para o HTTP, deu tudo certo, e o `EnsureSuccessStatusCode` não reclama. Só o **conteúdo** mostra o problema. Exija o campo do preço com `required`, reconheça a mensagem de recusa e mostre o texto que ela traz.",
+      "reference": { "title": "O EnsureSuccessStatusCode só olha o status", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.net.http.httpresponsemessage.ensuresuccessstatuscode?view=net-11.0", "partial": true },
       "week": 2
     },
     {
@@ -233,6 +244,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Prazo vencido quer dizer **\"não sei\"**, e não \"falhou\". A etiqueta pode existir. Mande uma chave única com o pedido, e a API devolve a mesma etiqueta na segunda vez. Isso se chama idempotência, e volta em Padrões de código.",
+      "reference": { "title": "Quando é seguro repetir uma requisição", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-idempotent-methods" },
       "week": 2
     },
     {
@@ -250,6 +262,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `using` vira um `try` com `finally`: o `Dispose` roda **de qualquer jeito**, com erro ou sem. Ele não trata o erro, só garante a limpeza. Sem isso, o arquivo fica preso, e a próxima leitura falha.",
+      "reference": { "title": "O using fecha o recurso mesmo com erro", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/statements/using" },
       "week": 3
     },
     {
@@ -272,6 +285,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O erro pulou o `Release`, e ninguém devolveu a trava. Coloque o trecho em um `try` e o `Release` no `finally`. O `WaitAsync` fica **antes** do `try`: se a espera for cancelada, não há trava para devolver.",
+      "reference": { "title": "O SemaphoreSlim e a obrigação de devolver a trava", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.semaphoreslim?view=net-11.0#remarks" },
       "week": 3
     },
     {
@@ -293,6 +307,7 @@
         3
       ],
       "explanation": "O `lock` não deixa usar `await` dentro, e o `SemaphoreSlim` deixa. Em troca, ele **não sabe quem entrou**: um método que segura a trava e chama outro que também pede fica esperando por si mesmo.",
+      "reference": { "title": "O SemaphoreSlim e a obrigação de devolver a trava", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.semaphoreslim?view=net-11.0#remarks", "partial": true },
       "week": 3
     },
     {
@@ -310,6 +325,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O `++` são três passos: ler, somar e gravar. Se duas tarefas leem 10, as duas gravam 11, e uma venda some. Para um contador, use `Interlocked.Increment`. Para um trecho maior, use uma **trava**.",
+      "reference": { "title": "Por que somar em paralelo perde valores", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.interlocked?view=net-11.0#remarks" },
       "week": 3
     },
     {
@@ -334,6 +350,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Com uma variável `static` comum, o pedido da loja Norte trocaria o valor no meio do pedido da loja Centro. O `AsyncLocal` separa os dois. Cuidado: o valor **desce** para quem você chama, e não sobe de volta.",
+      "reference": { "title": "O AsyncLocal guarda um valor por fluxo assíncrono", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.asynclocal-1?view=net-11.0#definition" },
       "week": 3
     },
     {
@@ -351,6 +368,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A trava mora na **memória de um processo**. Cada container tem a sua, e nenhum sabe dos outros. Se a regra vale para todos, a trava precisa ficar em um lugar comum, como o banco de dados.",
+      "reference": { "title": "O SemaphoreSlim e a obrigação de devolver a trava", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.threading.semaphoreslim?view=net-11.0#remarks" },
       "week": 3
     },
     {
@@ -368,6 +386,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O serviço vive enquanto o programa vive, e o contexto do banco foi feito para durar **pouco**. O escopo cria um contexto, usa e joga fora. Pedir o contexto direto no construtor dá erro já na partida, no ambiente de desenvolvimento.",
+      "reference": { "title": "Criar um escopo para usar o banco em segundo plano", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-11.0#hosted-services-in-a-web-app", "partial": true },
       "week": 4
     },
     {
@@ -390,6 +409,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um erro que escapa do `ExecuteAsync` **encerra o host**, com a API junto. Coloque um `try` dentro do laço, registre o erro no log e siga para a próxima volta. Só o cancelamento deve sair do laço.",
+      "reference": { "title": "Um erro no BackgroundService para o programa", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/compatibility/core-libraries/6.0/hosting-exception-handling" },
       "week": 4
     },
     {
@@ -408,6 +428,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Para a fila, terminar sem erro é **sucesso**, então ela não tenta de novo. O atraso foi calculado depois de gravar, e encolheu um pouco. Um trabalho que desiste precisa dizer isso: falhar, ou se agendar outra vez.",
+      "reference": { "title": "Quando a fila marca um job como sucesso", "by": "Hangfire", "url": "https://api.hangfire.io/html/T_Hangfire_States_SucceededState.htm", "partial": true },
       "week": 4
     },
     {
@@ -429,6 +450,7 @@
         1
       ],
       "explanation": "Com o **instante**, a fila e o banco falam da mesma hora. A folga cobre a diferença entre relógios. Mais tentativas não ajudam: para a fila, o job terminou bem, e não há o que repetir.",
+      "reference": { "title": "Agendar um job para um instante exato", "by": "Hangfire", "url": "https://api.hangfire.io/html/M_Hangfire_BackgroundJob_Schedule.htm", "partial": true },
       "week": 4
     },
     {
@@ -446,6 +468,7 @@
       ],
       "answerIndex": 1,
       "explanation": "UTC está três horas à frente: 4h em UTC é 1h em Brasília. Muitas filas de jobs usam UTC por padrão. Converta antes de escolher a hora, ou informe o fuso ao criar o agendamento.",
+      "reference": { "title": "Diferença de cada estado em relação ao UTC", "by": "Observatório Nacional", "url": "https://www.gov.br/observatorio/pt-br/assuntos/areas-de-atuacao/tempo-e-frequencia/brasil#page-document" },
       "week": 4
     },
     {
@@ -463,6 +486,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O aviso é o sinal SIGTERM. O host cancela o token que o `ExecuteAsync` recebeu, e o laço tem alguns segundos para **fechar com calma**. Se você não passa o token para o `Task.Delay`, o tempo acaba, e o trabalho é cortado.",
+      "reference": { "title": "O BackgroundService é avisado quando o programa para", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-11.0#backgroundservice-base-class", "partial": true },
       "week": 4
     }
   ],

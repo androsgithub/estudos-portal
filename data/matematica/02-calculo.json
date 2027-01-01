@@ -317,6 +317,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Derivada negativa quer dizer que a altura está **diminuindo**: só em D a curva desce. No ponto C, o topo, a derivada é zero. O erro comum é olhar a altura: em D ela ainda é positiva, mas o ritmo não é.",
+      "reference": { "title": "Sinal da derivada: função que cresce ou decresce", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_apderiv_sec_valormedio.html#corol:mono_deriv" },
       "week": 1
     },
     {
@@ -334,6 +335,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O expoente desce multiplicando e perde 1: 3t² vira 6t. O −5t vira −5. O 7 é constante, não muda com t, e some. Quem deixa o 7 soma −5 + 7 e acha o +2.",
+      "reference": { "title": "Lista de regras de derivada", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_regrasderiv.html#SS3" },
       "week": 1
     },
     {
@@ -351,6 +353,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O −4 que multiplica o t desce **com o sinal**: 20 × (−4) = −80. O expoente fica igual. Tirar 1 do expoente é a regra de tⁿ, e aqui o t está em cima, não embaixo. Perder o menos é o erro mais comum.",
+      "reference": { "title": "Regra da cadeia e lista de derivadas", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_cadeia.html#SS1" },
       "week": 1
     },
     {
@@ -368,6 +371,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Se a função só **cai**, o ritmo tem de ser negativo o tempo todo. $180e^{−3t}$ é sempre positivo: seria o ritmo de algo que sobe. Faltou o menos do expoente, e o certo é $−180e^{−3t}$. Vale conferir assim toda derivada de coisa que some.",
+      "reference": { "title": "Sinal da derivada: função que cresce ou decresce", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_apderiv_sec_valormedio.html#corol:mono_deriv" },
       "week": 1
     },
     {
@@ -385,6 +389,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Regra da cadeia: derive por fora e multiplique pela derivada de dentro. Por fora, $3(2t + 1)^2$. Por dentro, 2t + 1 tem derivada 2. Então 3 × 2 = **6**. Parar no 3 é esquecer o lado de dentro.",
+      "reference": { "title": "Regra da cadeia na função potência", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_cadeia.html#Thmobs2" },
       "week": 1
     },
     {
@@ -406,6 +411,7 @@
         3
       ],
       "explanation": "O sinal da derivada diz se a grandeza **cresce** ou **diminui**. A velocidade de quem freia e o calor do café diminuem. A distância do carro que se afasta e o nível do tanque crescem, mesmo que devagar.",
+      "reference": { "title": "Sinal da derivada: função que cresce ou decresce", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_apderiv_sec_valormedio.html#corol:mono_deriv" },
       "week": 1
     },
     {
@@ -423,6 +429,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A derivada é $−10e^{−2t}$. Em t = 0, a exponencial vale 1 e sobra −10. Vezes 0,3, dá **−3**. O sinal faz sentido: o erro está caindo, e o D segura o empurrão. O 1,5 usa o erro no lugar da derivada dele.",
+      "reference": { "title": "Fórmula do controlador PID", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=225" },
       "week": 1
     },
     {
@@ -440,6 +447,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Final menos começo, dividido pelo tempo: (90 − 120) ÷ 20 = **−1,5** litro por minuto. O sinal conta que o volume diminui. O −30 é a variação total, ainda sem dividir pelo tempo.",
+      "reference": { "title": "Taxa de variação média e instantânea", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_deriv_sec_derivpt.html#SS2" },
       "week": 1
     },
     {
@@ -457,6 +465,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A área embaixo da reta é um triângulo de base 4 e altura 8: 4 × 8 ÷ 2 = **16** litros. O 12 soma barras de 1 minuto, 0 + 2 + 4 + 6, e fica devendo. O 20 soma 2 + 4 + 6 + 8 e passa. O 8 é só a vazão no fim.",
+      "reference": { "title": "A integral da taxa dá a variação total", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem#fs-id1170572627233" },
       "week": 2
     },
     {
@@ -560,6 +569,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Dentro de cada minuto a vazão sobe, mas a barra fica parada no valor do começo. Sobra um **triângulo** de área 1 em cima de cada uma: 4 triângulos, 4 litros, e 12 + 4 = 16. Com barras mais finas, os triângulos encolhem.",
+      "reference": { "title": "Aproximar a área com retângulos", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/5-1-approximating-areas#fs-id1170572452136", "partial": true },
       "week": 2
     },
     {
@@ -577,6 +587,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Primitiva no fim menos primitiva no começo: 3² − 1² = 9 − 1 = **8**. O 9 esquece de tirar o valor em t = 1. O 4 troca as funções: usa 2t nas pontas, 6 − 2, em vez de t².",
+      "reference": { "title": "Teorema fundamental do cálculo: usar a primitiva", "by": "Pedro Konzen, UFRGS", "url": "https://notaspedrok.com.br/calculo_i/cap_int_sec_propint.html#teo:int_tfc2" },
       "week": 2
     },
     {
@@ -643,6 +654,7 @@
       ],
       "answerIndex": 3,
       "explanation": "De 0 a 3 s, a área é 2 × 3 = 6. De 3 a 4 s, a velocidade é negativa, ele volta, e a área conta como −2. Dá 6 − 2 = **4 m**. O 8 é o total andado, ida mais volta, e não a posição final.",
+      "reference": { "title": "Área com sinal e área total", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral#fs-id1170572420092" },
       "week": 2
     },
     {
@@ -667,6 +679,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: se o carro vai e volta, a integral da velocidade dá a **posição final** contada do começo, que pode até ser zero. A II é verdadeira, e é ela que derruba a I. Para o total andado, some os pedaços sem o sinal.",
+      "reference": { "title": "Área com sinal e área total", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral#fs-id1170572420092" },
       "week": 2
     },
     {
@@ -684,6 +697,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A integral do erro é a área: 0,5 × 4 = 2. Vezes o ganho 3, dá **6**. O 2 esquece o ganho. O 1,5 multiplica o erro pelo ganho sem contar o tempo: isso seria uma ação proporcional.",
+      "reference": { "title": "Fórmula do controlador PID", "by": "Unicamp", "url": "https://rlopes.fee.unicamp.br/EA721/notas.pdf#page=225" },
       "week": 2
     },
     {
@@ -701,6 +715,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A integral é o **acumulado**. Com erro zero, nada mais entra na conta, mas o que já entrou fica. É esse valor guardado que segura o forno quente sem erro nenhum. Quem cai para zero junto com o erro é a parte P.",
+      "reference": { "title": "O que a ação integral guarda num PID", "by": "Åström e Murray, Caltech", "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_28Sep12.pdf#page=4" },
       "week": 2
     },
     {
@@ -722,6 +737,7 @@
         3
       ],
       "explanation": "A integral junta um ritmo ao longo do tempo: vazão vira litros, potência vira energia. Os outros dois vão no sentido contrário: velocidade e inclinação são **ritmos**, e saem da derivada.",
+      "reference": { "title": "A integral da taxa dá a variação total", "by": "OpenStax", "url": "https://openstax.org/books/calculus-volume-1/pages/5-4-integration-formulas-and-the-net-change-theorem#fs-id1170572627233" },
       "week": 2
     }
   ],

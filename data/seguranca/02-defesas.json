@@ -21,6 +21,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A tela e os cabeçalhos são escritos por quem chama. A transportadora é parceira, mas também está **do lado de fora**: pode errar, mudar ou ser invadida. O token foi assinado pela API, e a assinatura acabou de ser conferida.",
+      "reference": { "title": "JWT: a assinatura impede alterar o token", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#introduction" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Não dá para defender o que ninguém lembra que existe. É o item 9 da lista da OWASP para APIs. Esconder o endereço só adia: um link, um log ou um aplicativo antigo o revela.",
+      "reference": { "title": "API9: inventário das versões no ar", "by": "OWASP", "url": "https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management/#is-the-api-vulnerable" },
       "week": 1
     },
     {
@@ -59,6 +61,7 @@
         3
       ],
       "explanation": "**R** é negar o que fez (repúdio), e **I** é informação que escapa. Os outros dois estão trocados: derrubar com volume é **D**, de negar o serviço, e alterar um dado é **T**, de adulterar.",
+      "reference": { "title": "Modelo STRIDE: as seis categorias", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/security/develop/threat-modeling-tool-threats#stride-model" },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O invasor herda o que a API pode, e **só** isso. O `DELETE` é recusado com `permission denied`, e a auditoria não pode ser reescrita. A falha continua sendo grave, mas o estrago tem limite.",
+      "reference": { "title": "Privilégios: só vale o que foi concedido", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/ddl-priv.html#DDL-PRIV" },
       "week": 1
     },
     {
@@ -105,6 +109,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A II é verdadeira, e é ela que derruba a I. A conferência da tela serve para avisar cedo quem errou sem querer. Quem protege é a conferência do lado de dentro da fronteira.",
+      "reference": { "title": "Validação: conferir de novo no servidor", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#common-pitfalls" },
       "week": 1
     },
     {
@@ -122,6 +127,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A API só precisa ler os próprios arquivos e gravar em uma pasta. Com root e o disco do servidor à mão, uma falha na API vira uma falha no **servidor inteiro**. A regra é a mesma do usuário do banco.",
+      "reference": { "title": "O que é menor privilégio", "by": "NIST", "url": "https://csrc.nist.gov/glossary/term/least_privilege#term-text" },
       "week": 1
     },
     {
@@ -144,6 +150,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O aviso EF1002 aparece quando o texto é montado **dentro** da chamada. Guardado antes em uma variável, o compilador não vê. Ler também é grave: a busca pode trazer linhas que ninguém devia ver. O conserto é `FromSql` ou uma consulta LINQ.",
+      "reference": { "title": "FromSqlRaw e a injeção de SQL", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/querying/sql-queries#dynamic-sql-and-parameters", "partial": true },
       "week": 2
     },
     {
@@ -166,6 +173,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `FromSql` manda `ordem` como **valor**. O banco ordena pelo texto \"preco\", que é igual em todas as linhas, e a ordem não muda. Nome de coluna não vai por parâmetro: escolha de uma lista sua, com um `switch`.",
+      "reference": { "title": "Nome de coluna não vai por parâmetro", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/querying/sql-queries#dynamic-sql-and-parameters", "partial": true },
       "week": 2
     },
     {
@@ -188,6 +196,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O caminho final é `/dados/manuais-internos/custos.txt`, que **também começa** com `/dados/manuais`. Falta o separador no fim da pasta: compare com `/dados/manuais/`. Os outros três saem da pasta e são recusados.",
+      "reference": { "title": "Caminho: conferir a pasta com o separador", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.html#validate-the-resolved-path" },
       "week": 2
     },
     {
@@ -209,6 +218,7 @@
         3
       ],
       "explanation": "O nome e o `Content-Type` são escritos por quem envia. Uma lista de proibidos sempre esquece alguém: um `.svg` ou um `.html` leva script. Aceite só o que precisa, olhando o **conteúdo**, e escolha você o nome.",
+      "reference": { "title": "Envio de arquivo: princípios de defesa", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html#introduction" },
       "week": 2
     },
     {
@@ -226,6 +236,7 @@
       ],
       "answerIndex": 3,
       "explanation": "`https://fotos.exemplo@outro.exemplo` começa certo, contém o nome certo e vai para `outro.exemplo`. Peça ao `Uri` o `Host` e compare inteiro. E desligue o redirecionamento: o site aceito pode mandar a API para a rede interna.",
+      "reference": { "title": "SSRF: comparar o host com uma lista", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html#url", "partial": true },
       "week": 2
     },
     {
@@ -248,6 +259,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Você quis dizer **um** nome, e o terminal leu **dois** argumentos. No SQL, um apóstrofo faz o mesmo. A saída também é igual: separar dado e instrução. No terminal, com `\"$nome\"`. No SQL, com um parâmetro.",
+      "reference": { "title": "Bash: variável sem aspas vira várias palavras", "by": "GNU", "url": "https://www.gnu.org/software/bash/manual/bash.html#Word-Splitting-1", "partial": true },
       "week": 2
     },
     {
@@ -270,6 +282,7 @@
       ],
       "answerIndex": 0,
       "explanation": "De fato, `<script>` posto por `innerHTML` não roda. Mas outras marcas têm eventos, e esses rodam. **Um caso testado não prova a defesa.** Com `textContent`, tudo vira texto, e não há caso a lembrar.",
+      "reference": { "title": "innerHTML: imagem com onerror roda script", "by": "MDN", "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Element/innerHTML#considera%C3%A7%C3%B5es_de_seguran%C3%A7a" },
       "week": 3
     },
     {
@@ -292,6 +305,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A API devolve no cabeçalho a origem de quem chamou, seja qual for, e ainda libera o cookie. O ASP.NET Core recusa `AllowAnyOrigin` com `AllowCredentials`, mas **não percebe** este desvio. Use `WithOrigins`, com a lista.",
+      "reference": { "title": "CORS: não devolver qualquer origem", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html#allowing-origins" },
       "week": 3
     },
     {
@@ -318,6 +332,7 @@
         2
       ],
       "explanation": "A CSP é uma lista que o **navegador** cumpre. Ela não limpa o que chega à API nem barra quem não usa navegador. É a segunda camada: a primeira é mostrar texto como texto.",
+      "reference": { "title": "CSP básica: sem script na página e sem moldura", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html#basic-non-strict-csp-policy" },
       "week": 3
     },
     {
@@ -335,6 +350,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Uma lista do que **pode** recusa o que você nem imaginou. Uma lista do que não pode sempre esquece algo. Use uma biblioteca mantida, como a DOMPurify, e não mexa no texto depois de limpar.",
+      "reference": { "title": "Limpar HTML com uma biblioteca", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#html-sanitization" },
       "week": 3
     },
     {
@@ -359,6 +375,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Na primeira visita, o navegador ainda não conhece a regra. Da segunda em diante, ele nem tenta HTTP, até o prazo acabar. No ASP.NET Core, o prazo padrão é de 30 dias.",
+      "reference": { "title": "HSTS: a primeira visita e as seguintes", "by": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security#strict_transport_security_example_scenario" },
       "week": 3
     },
     {
@@ -376,6 +393,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A etapa rodou na ida. Quando veio o erro, o `UseExceptionHandler` **zerou** a resposta para escrever a dele, e o cabeçalho foi junto. Com `Response.OnStarting`, ele é posto no último instante, nos dois casos.",
+      "reference": { "title": "Código do tratador de erros do ASP.NET Core", "by": ".NET", "url": "https://github.com/dotnet/aspnetcore/blob/main/src/Middleware/Diagnostics/src/ExceptionHandler/ExceptionHandlerMiddlewareImpl.cs", "partial": true },
       "week": 3
     },
     {
@@ -393,6 +411,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A API precisa **ler o token de volta**, e hash não volta. Base64 qualquer um desfaz. A assinatura prova quem escreveu, mas não esconde nada. E a chave ao lado do dado não protege: quem leva o banco leva as duas.",
+      "reference": { "title": "Guardar a chave longe do dado cifrado", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html#separation-of-keys-and-data" },
       "week": 4
     },
     {
@@ -415,6 +434,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Trocar impede o **próximo** uso. Falta saber o que foi feito enquanto ela valia: pedidos, leituras, contas criadas. Limpar o histórico vem depois, e não alcança quem já copiou o repositório.",
+      "reference": { "title": "Segredo vazado: ver se alguém o usou", "by": "GitHub", "url": "https://docs.github.com/pt/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret#step-6-check-for-unauthorized-access" },
       "week": 4
     },
     {
@@ -437,6 +457,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O chaveiro do Data Protection estava **dentro** do contêiner, e sumiu com ele. O cookie de login usa essas chaves. Com `PersistKeysToFileSystem` em um volume, a versão nova encontra o chaveiro da antiga.",
+      "reference": { "title": "Data Protection: guardar as chaves no Docker", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/data-protection/configuration/overview?view=aspnetcore-11.0#persisting-keys-when-hosting-in-a-docker-container" },
       "week": 4
     },
     {
@@ -458,6 +479,7 @@
         2
       ],
       "explanation": "O GCM cifra **e confere**: um bit mudado gera exceção. O número de 12 bytes pode ficar junto do texto cifrado, mas tem de ser novo a cada vez. É ele que faz o mesmo texto sair diferente.",
+      "reference": { "title": "RFC 5116: nonce único e recusa do alterado", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-2" },
       "week": 4
     },
     {
@@ -480,6 +502,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **propósito** entra na conta da chave. O que foi protegido para convite não abre como redefinição de senha, mesmo no mesmo programa. Assim, um link de um tipo não serve para outro.",
+      "reference": { "title": "Data Protection: o propósito isola as chaves", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/data-protection/consumer-apis/purpose-strings?view=aspnetcore-11.0#ms--in-this-article" },
       "week": 4
     },
     {
@@ -504,6 +527,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a II não explica a I. O motivo da I é outro: o código delas roda **dentro** do seu programa, com o mesmo poder. Os códigos da II só dizem a gravidade, de baixa a crítica.",
+      "reference": { "title": "Auditoria do NuGet: diretas e transitivas", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/nuget/concepts/auditing-packages#actions-when-packages-with-known-vulnerabilities-are-reported", "partial": true },
       "week": 4
     },
     {
@@ -526,6 +550,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O limitador roda antes de alguém descobrir o IP de verdade, e só enxerga o do **proxy**. Com 10 por janela, a 11ª pessoa é recusada. O `UseForwardedHeaders` precisa vir primeiro.",
+      "reference": { "title": "Cabeçalhos do proxy: a ordem na fila", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-11.0#forwarded-headers-middleware-order" },
       "week": 5
     },
     {
@@ -548,6 +573,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O cabeçalho só vale quando quem **entrega** é um proxy da lista. Como não é, ele é ignorado. Se a lista fosse esvaziada, a API acreditaria em `1.2.3.4`, e bastaria inventar um IP por tentativa.",
+      "reference": { "title": "KnownProxies: de quem aceitar o cabeçalho", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-11.0#troubleshoot" },
       "week": 5
     },
     {
@@ -569,6 +595,7 @@
         2
       ],
       "explanation": "O corpo do login leva a **senha** junto, e o texto de conexão leva a do banco. O número do cliente acha o caso tão bem quanto o nome e o CPF, e não identifica ninguém para quem só tem o log.",
+      "reference": { "title": "Log: o que registrar em cada evento", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html#event-attributes" },
       "week": 5
     },
     {
@@ -591,6 +618,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Desde o .NET 10, devolver `true` diz \"já cuidei\", e o ASP.NET Core **não registra** mais por conta própria. Sem um `log.LogError(erro, ...)`, o cliente liga, e não há nada para procurar.",
+      "reference": { "title": ".NET 10: TryHandleAsync true não registra mais", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/breaking-changes/10/exception-handler-diagnostics-suppressed?view=aspnetcore-11.0#new-behavior" },
       "week": 5
     },
     {
@@ -608,6 +636,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Primeiro se **corta** o acesso, mesmo sem entender tudo. Formatar apaga a prova de que você vai precisar para saber quem foi atingido e desde quando. O aviso às pessoas vem logo depois, e a busca por culpado não vem.",
+      "reference": { "title": "Resposta a incidente: conter primeiro", "by": "CISA", "url": "https://www.cisa.gov/sites/default/files/2024-08/Federal_Government_Cybersecurity_Incident_and_Vulnerability_Response_Playbooks_508C.pdf#page=14" },
       "week": 5
     },
     {
@@ -632,6 +661,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: quem invade a API não consegue reescrever o que fez. A II é falsa. O **log** ajuda o time a consertar e dura pouco. A **auditoria** prova quem fez o quê e fica guardada.",
+      "reference": { "title": "Trilha de auditoria que só aceita inserção", "by": "OWASP", "url": "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/#how-to-prevent", "partial": true },
       "week": 5
     },
     {
@@ -649,6 +679,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A contagem fica na **memória** de cada cópia, e uma não sabe da outra. Para um teto exato, conte em um lugar comum, como o banco ou o próprio proxy. Lembre disso quando alguém aumentar as réplicas.",
+      "reference": { "title": "Limite de tentativas com várias cópias da API", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/performance/rate-limit?view=aspnetcore-11.0#rate-limiting-with-multiple-app-instances" },
       "week": 5
     }
   ],

@@ -16,6 +16,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A regra da loja fica no meio e não sabe que existe banco, HTTP ou tela. Os detalhes, na borda, conhecem a regra. Assim, trocar um detalhe não mexe na regra.",
+      "reference": { "title": "A regra das dependências", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html#the-dependency-rule" },
       "week": 1
     },
     {
@@ -39,6 +40,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O formato do JSON é detalhe do **adaptador**. A porta fala a língua da loja: recebe um pedido e devolve um código. Enquanto isso não mudar, `AgendarColeta` nem fica sabendo.",
+      "reference": { "title": "Quando isolar um sistema de fora", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/gateway-pattern.html#when" },
       "week": 1
     },
     {
@@ -62,6 +64,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Quem usar a porta vai ter de olhar código de status e ler o corpo da resposta. O HTTP **vazou** para dentro. A porta deve devolver o que a loja quer saber, como o código da coleta.",
+      "reference": { "title": "Que dados cruzam a fronteira", "by": "Robert C. Martin", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html#what-data-crosses-the-boundaries" },
       "week": 1
     },
     {
@@ -83,6 +86,7 @@
         2
       ],
       "explanation": "Porta vale onde existe motivo: um sistema externo, uma peça que pode ser trocada, algo que o teste não consegue usar. O cálculo e os textos rodam em qualquer teste, sem ajuda.",
+      "reference": { "title": "Quando isolar um sistema de fora", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/gateway-pattern.html#when" },
       "week": 1
     },
     {
@@ -107,6 +111,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: pasta é só organização, e qualquer arquivo pode usar qualquer classe pública do mesmo projeto. A II é verdadeira: sem a referência no `.csproj`, o nome da biblioteca nem existe para o compilador.",
+      "reference": { "title": "Sem a referência, o tipo não existe para o compilador", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/compiler-messages/assembly-references#missing-references", "partial": true },
       "week": 1
     },
     {
@@ -124,6 +129,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Endereço é detalhe da borda. O início do programa lê a configuração do ambiente e monta o adaptador. Assim a regra não muda, e a imagem também não: ela é construída uma vez e recebe o valor ao rodar.",
+      "reference": { "title": "Guardar a configuração no ambiente", "by": "The Twelve-Factor App", "url": "https://12factor.net/pt_br/config#armazene_as_configuraes_no_ambiente", "partial": true },
       "week": 1
     },
     {
@@ -141,6 +147,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Na fatia, o endpoint, a regra e a consulta de Pedidos moram juntos. O que muda junto fica junto. Isso não obriga a ter vários programas: pode ser tudo um só.",
+      "reference": { "title": "Arquitetura em fatias verticais", "by": "Jimmy Bogard", "url": "https://www.jimmybogard.com/vertical-slice-architecture/" },
       "week": 2
     },
     {
@@ -164,6 +171,7 @@
       ],
       "answerIndex": 0,
       "explanation": "`Reserva` só conhece a pergunta \"qual o saldo?\", que continua valendo. `Listagem` conhece o **formato da tabela**, que é assunto interno do estoque.",
+      "reference": { "title": "Cada módulo é dono dos seus dados", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/architect-microservice-container-applications/data-sovereignty-per-microservice" },
       "week": 2
     },
     {
@@ -187,6 +195,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O teste olha o projeto **onde `LojaDb` mora**. Lá não há nenhum tipo de Pedidos, então não há violação para achar. Use como âncora uma classe do próprio módulo e confira que a lista de tipos não está vazia.",
+      "reference": { "title": "Regra que não confere nenhuma classe", "by": "ArchUnit", "url": "https://www.archunit.org/userguide/html/000_Index.html#_fail_rules_on_empty_should", "partial": true },
       "week": 2
     },
     {
@@ -204,6 +213,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Pergunta com resposta pede uma chamada, com um contrato que o dono publica. Evento é para **avisar**: quem publica não espera nada de volta.",
+      "reference": { "title": "Pergunta com resposta ou aviso assíncrono", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/architect-microservice-container-applications/communication-in-microservice-architecture#communication-types", "partial": true },
       "week": 2
     },
     {
@@ -225,6 +235,7 @@
         3
       ],
       "explanation": "A rede entra no meio de cada conversa, e cada serviço grava no seu banco. Pasta bagunçada e classe grande não se resolvem com a separação: elas só mudam de endereço.",
+      "reference": { "title": "O que os microsserviços custam", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/microservice-trade-offs.html" },
       "week": 2
     },
     {
@@ -242,6 +253,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Teste que só avisa pode ser ignorado. Com a branch protegida, a mudança que quebra a fronteira **não entra**. É a mesma diferença entre aviso e trava das aulas de CI/CD.",
+      "reference": { "title": "Exigir a verificação antes de juntar", "by": "GitHub", "url": "https://docs.github.com/pt/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging" },
       "week": 2
     },
     {
@@ -259,6 +271,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O cliente que troca de telefone continua sendo o mesmo cliente: tem identidade. Já dois `Dinheiro(10, \"BRL\")` são a mesma coisa. Os dois podem ter regras, e os dois podem ser gravados.",
+      "reference": { "title": "Entidade e objeto de valor", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/EvansClassification.html" },
       "week": 3
     },
     {
@@ -282,6 +295,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `private set` impede trocar a lista, mas não impede **mexer nela**. `pedido.Itens.Add(...)` funciona de fora e não passa pelo `if`. Guarde a lista em um campo privado e mostre uma coleção só de leitura.",
+      "reference": { "title": "Não entregar a lista de dentro do objeto", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/EncapsulatedCollection.html" },
       "week": 3
     },
     {
@@ -305,6 +319,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Se o único jeito de cancelar é o método do agregado, todo caminho libera, inclusive o que ninguém escreveu ainda. Copiar conserta os três de hoje. O job esconde o defeito por algumas horas.",
+      "reference": { "title": "O que é um agregado", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/DDD_Aggregate.html" },
       "week": 3
     },
     {
@@ -326,6 +341,7 @@
         2
       ],
       "explanation": "Itens e reservas precisam estar certos no mesmo instante que o pedido. O cliente muda por conta própria: o pedido guarda só o `ClienteId`. E um agregado com todos os pedidos faria todo mundo esperar por todo mundo.",
+      "reference": { "title": "Como escolher o que entra no agregado", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model#the-aggregate-pattern", "partial": true },
       "week": 3
     },
     {
@@ -343,6 +359,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A categoria não tem estado nem regra entre campos. Validar o nome e salvar resolve. Um agregado sem comportamento é só mais uma classe para abrir.",
+      "reference": { "title": "Quando um cadastro simples não precisa de DDD", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model#rich-domain-model-versus-anemic-domain-model" },
       "week": 3
     },
     {
@@ -360,6 +377,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada tabela de preços é um agregado e **não enxerga as outras**. As duas pessoas passariam pelo `if`. O índice único parcial, assunto do módulo de PostgreSQL, faz o banco recusar a segunda.",
+      "reference": { "title": "Índice único parcial", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/indexes-partial.html#INDEXES-PARTIAL" },
       "week": 3
     },
     {
@@ -377,6 +395,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Comando muda e passa pelas regras. Consulta lê e não muda nada. Usar dois bancos é um passo a mais, que a maioria dos sistemas não precisa dar.",
+      "reference": { "title": "Comandos e consultas no CQRS", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/cqrs#solution" },
       "week": 4
     },
     {
@@ -400,6 +419,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Um comando traz os 50 pedidos. Depois, cada volta do laço busca os itens de **um** pedido: 1 + 50. É o problema N+1. Uma projeção com `Select` faria tudo em um comando só.",
+      "reference": { "title": "O problema N+1", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/performance/efficient-querying#beware-of-lazy-loading" },
       "week": 4
     },
     {
@@ -423,6 +443,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A consulta não trouxe a observação, então a tela mostrou vazio e devolveu vazio. O comando gravou o que recebeu. O defeito está na **leitura**. Um comando só para corrigir o cliente também evitaria o problema.",
+      "reference": { "title": "Editar sem apagar o que a tela não trouxe", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/previous-versions/aspnet/core/data/ef-mvc/crud?view=aspnetcore-9.0#use-recommended-httppost-edit-code-read-and-update", "partial": true },
       "week": 4
     },
     {
@@ -447,6 +468,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. No CQRS leve, a separação está nas classes, e o banco é um só. Sem cópia para atualizar, não existe atraso. Ele aparece quando a leitura ganha tabelas ou banco próprios.",
+      "reference": { "title": "CQRS com o mesmo banco", "by": "Martin Fowler", "url": "https://martinfowler.com/bliki/CQRS.html" },
       "week": 4
     },
     {
@@ -464,6 +486,7 @@
       ],
       "answerIndex": 3,
       "explanation": "CQRS é separar quem muda de quem lê. O mediador é um jeito de **entregar** o pedido ao handler, útil para pôr registro e validação no caminho de todos. Sem ele, a separação continua.",
+      "reference": { "title": "O que o CQRS exige e o que é opcional", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/cqrs#problems-and-considerations", "partial": true },
       "week": 4
     },
     {
@@ -481,6 +504,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O banco falso executa o C# direto, então aceita expressões que o PostgreSQL não sabe receber. Teste consultas no **mesmo banco** da produção, em um contêiner. O módulo de EF Core mostra como.",
+      "reference": { "title": "O banco em memória não age como o real", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/testing/choosing-a-testing-strategy#in-memory-as-a-database-fake" },
       "week": 4
     },
     {
@@ -498,6 +522,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O pedido e a **anotação do aviso** são gravados juntos, ou nenhum dos dois. Outro programa lê as anotações e entrega depois, quantas vezes precisar.",
+      "reference": { "title": "Outbox: gravar a mensagem na mesma transação", "by": "Chris Richardson", "url": "https://microservices.io/patterns/data/transactional-outbox.html#solution" },
       "week": 5
     },
     {
@@ -521,6 +546,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A primeira linha já gravou a confirmação. O aviso só existia na memória, e a memória se foi. Com o outbox, o aviso estaria **escrito no banco**, na mesma transação.",
+      "reference": { "title": "Por que avisar depois de gravar pode falhar", "by": "Chris Richardson", "url": "https://microservices.io/patterns/data/transactional-outbox.html#context" },
       "week": 5
     },
     {
@@ -544,6 +570,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O id da mensagem já está em `Recebidas`, então o método sai sem fazer nada. O registro e a coleta são gravados **juntos**: se a gravação falhar, nenhum fica, e a repetição faz o trabalho.",
+      "reference": { "title": "Como o receptor ignora a mensagem repetida", "by": "Chris Richardson", "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html#solution" },
       "week": 5
     },
     {
@@ -565,6 +592,7 @@
         2
       ],
       "explanation": "Sem resposta, não há como saber. Repetir evita perder, e a **idempotência** de quem recebe evita duplicar. Essa dupla é o que se chama de entrega ao menos uma vez.",
+      "reference": { "title": "Repetir só o que é seguro repetir", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/retry#idempotency" },
       "week": 5
     },
     {
@@ -582,6 +610,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A espera que cresce dá fôlego a quem está voltando, e o atraso aleatório evita que as mil cheguem juntas. Repetir sem parar, ou todas de uma vez, pode derrubar o serviço de novo.",
+      "reference": { "title": "Esperar cada vez mais, com um atraso aleatório", "by": "Amazon Web Services", "url": "https://aws.amazon.com/pt/builders-library/timeouts-retries-and-backoff-with-jitter/" },
       "week": 5
     },
     {
@@ -599,6 +628,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O sistema precisa contar em que pé está, como pede a primeira heurística de Nielsen, das aulas de IHC. Prometer a coleta antes da hora é falso, e o silêncio faz a pessoa clicar de novo.",
+      "reference": { "title": "Mostrar em que pé o sistema está", "by": "Nielsen Norman Group", "url": "https://www.nngroup.com/articles/visibility-system-status/#toc-appropriate-feedback-2" },
       "week": 5
     }
   ],

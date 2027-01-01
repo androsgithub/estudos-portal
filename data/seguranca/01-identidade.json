@@ -21,6 +21,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Sem **sal**, a mesma senha dá sempre o mesmo hash. Quem descobre a da Bia já tem a do Caio. Com um sal sorteado por pessoa, os dois hashes seriam diferentes, e cada palpite serviria para uma conta só.",
+      "reference": { "title": "O que o sal faz no hash da senha", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#salting" },
       "week": 1
     },
     {
@@ -43,6 +44,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Quando não há ninguém, o método volta na hora. Quando há, faz a conta lenta: aqui foram 0,02 ms contra 68 ms. A saída é conferir a senha contra um **hash de mentira**, com o mesmo número de voltas.",
+      "reference": { "title": "Respostas do login: mensagem e tempo iguais", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#authentication-responses" },
       "week": 1
     },
     {
@@ -64,6 +66,7 @@
         1
       ],
       "explanation": "Regras de símbolo e troca marcada produzem `Senha@2026` e depois `Senha@2027`. Tamanho e a lista de senhas **já vazadas** protegem mais. A troca é obrigatória quando há sinal de que a senha foi descoberta.",
+      "reference": { "title": "O que a NIST SP 800-63B-4 pede das senhas", "by": "NIST", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html#passwordver" },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Basta saber o e-mail e errar de propósito. O bloqueio vira arma **contra o dono**. Conte por conta e IP juntos, com espera crescente e curta, e no total da conta peça mais uma prova em vez de fechar.",
+      "reference": { "title": "Bloqueio de conta e o risco de negar o acesso", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html#account-lockout" },
       "week": 1
     },
     {
@@ -105,6 +109,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. Com a tabela na mão, o **limite de tentativas** do login não existe mais. O que sobra é o preço de cada palpite, e quem decide esse preço é o hash.",
+      "reference": { "title": "Por que o hash de senha precisa ser lento", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#introduction" },
       "week": 1
     },
     {
@@ -122,6 +127,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Cada cópia só vê as tentativas que caíram nela. E reiniciar a cópia zera a conta. O contador precisa morar **fora** da API, em um lugar que todas consultem, como o banco ou um Redis.",
+      "reference": { "title": "Limite de tentativas com várias cópias da API", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/performance/rate-limit?view=aspnetcore-11.0#rate-limiting-with-multiple-app-instances" },
       "week": 1
     },
     {
@@ -139,6 +145,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Um token usado que volta diz que **duas pessoas** o têm. O servidor não sabe qual delas é a dona, e a cópia pode ser justamente a que está com o R2. Caindo a família, só quem tem a senha volta.",
+      "reference": { "title": "Troca do token de renovação e detecção de cópia", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc9700.html#name-recommendations" },
       "week": 2
     },
     {
@@ -156,6 +163,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Hash lento protege o que dá para **adivinhar**, como uma senha escolhida por gente. Um valor sorteado de 32 bytes não se acha por tentativa, em velocidade nenhuma. O prazo e o cookie ajudam em outras coisas.",
+      "reference": { "title": "Como guardar segredos sorteados", "by": "NIST", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html#lookupver", "partial": true },
       "week": 2
     },
     {
@@ -178,6 +186,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A segunda **espera** a primeira confirmar, reconfere o `where` e vê que `usado_em` já tem valor. Conferir e gravar no mesmo comando é o que garante um só vencedor. Com um `select` antes do `update`, as duas passariam.",
+      "reference": { "title": "Dois updates na mesma linha ao mesmo tempo", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED" },
       "week": 2
     },
     {
@@ -199,6 +208,7 @@
         3
       ],
       "explanation": "O `Lax` abre uma exceção para **navegar**: clicar em um link. Por isso um `GET` nunca deve mudar dados. E `promo.loja.exemplo` é o mesmo site que `api.loja.exemplo`, então nem o `Strict` separa os dois.",
+      "reference": { "title": "SameSite: quando o cookie vai junto", "by": "MDN", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies#controlling_third-party_cookies_with_samesite" },
       "week": 2
     },
     {
@@ -216,6 +226,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O navegador manda o cookie sozinho, mas **não** inventa o cabeçalho. Só a sua página recebeu o token e pode devolvê-lo. Um `POST` de outro site chega ao servidor sem o cabeçalho e recebe 400.",
+      "reference": { "title": "Cabeçalho próprio contra CSRF", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#employing-custom-request-headers-for-ajaxapi" },
       "week": 2
     },
     {
@@ -240,6 +251,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: apagar o cookie limpa só **aquele** navegador. A II é verdadeira, e mostra o que falta: gravar a revogação no banco. Para \"sair de todos\", revogue todas as famílias do usuário.",
+      "reference": { "title": "Sair precisa invalidar a sessão no servidor", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#expire-and-max-age-attributes" },
       "week": 2
     },
     {
@@ -257,6 +269,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O código fica na janela por uns 90 segundos, e por isso o servidor precisa **lembrar** do último bloco aceito. A RFC 6238 proíbe aceitar o mesmo código duas vezes. O conferidor do ASP.NET Core Identity não faz isso sozinho.",
+      "reference": { "title": "RFC 6238: o mesmo código não vale duas vezes", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc6238.html#section-5.2" },
       "week": 3
     },
     {
@@ -274,6 +287,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O código muda, mas a cada tentativa **três** em 1 milhão estão valendo. Mudar não zera a sorte acumulada. O que segura é o limite: com 5 tentativas, a chance é de 0,0015%.",
+      "reference": { "title": "RFC 4226: a chance de acertar o código", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc4226.html#section-6" },
       "week": 3
     },
     {
@@ -295,6 +309,7 @@
         3
       ],
       "explanation": "O link **vale como a senha** enquanto está vivo. Por isso o banco guarda só o hash, e ele morre depressa. O id do usuário se adivinha. E a mensagem diferente conta a um estranho quem tem conta.",
+      "reference": { "title": "Regras para o código de redefinir a senha", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#general-security-practices", "partial": true },
       "week": 3
     },
     {
@@ -317,6 +332,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Há filtros que abrem todo link para examinar. A sua rota gastava o link no `GET`. Deixe o `GET` só **mostrar** a tela, e gaste no `POST` que grava a senha nova.",
+      "reference": { "title": "Link de senha: gastar só no POST", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#url-tokens" },
       "week": 3
     },
     {
@@ -341,6 +357,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, mas a II não explica a I. O segredo fica cifrado porque o servidor precisa **lê-lo de volta** para fazer a conta, e de um hash nada volta. A chave da cifra mora fora do banco.",
+      "reference": { "title": "Como guardar o segredo do segundo fator", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html#totp-seeds-and-validation-window" },
       "week": 3
     },
     {
@@ -358,6 +375,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A diferença é a **espera pelo envio**. Com o pedido em uma fila, a resposta sai antes, e um serviço de segundo plano manda depois. O `await` libera a thread, mas a pessoa continua esperando. E de quebra a tela não falha se o e-mail cair.",
+      "reference": { "title": "Esqueci a senha: resposta com tempo igual", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html#forgot-password-request" },
       "week": 3
     },
     {
@@ -380,6 +398,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A consulta filtra a loja, e **não** filtra o dono. Dois clientes da mesma loja têm o mesmo `loja_id`. Falta comparar o `ClienteId`, ou a permissão de ver todos. É a falha número 1 da lista da OWASP para APIs.",
+      "reference": { "title": "API1: conferir o acesso a cada objeto", "by": "OWASP", "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/#is-the-api-vulnerable" },
       "week": 4
     },
     {
@@ -402,6 +421,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A política de reserva vale para toda rota que **não diz nada**. Ela exige o login, mas não a permissão certa: um cliente que entrou ainda passa. Por isso ela é o piso, e cada rota pede a sua permissão.",
+      "reference": { "title": "Política de reserva: exigir login em toda rota", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/policies?view=aspnetcore-11.0#require-global-user-authentication" },
       "week": 4
     },
     {
@@ -423,6 +443,7 @@
         3
       ],
       "explanation": "Tudo o que decide **poder** vem do servidor. Se o corpo preenche a entidade inteira, basta acrescentar um campo ao JSON para virar dona. Um tipo só com o que se pode mudar resolve sem nenhum `if`.",
+      "reference": { "title": "Aceitar só os campos que a pessoa pode mudar", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html#general-solutions" },
       "week": 4
     },
     {
@@ -440,6 +461,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Adivinhar um `Guid` sorteado é inviável. Mas ele aparece no histórico, no log e no print que alguém manda. Saber o endereço **não prova** que o pedido é seu. Use o `Guid` e confira o dono.",
+      "reference": { "title": "Um GUID no endereço não substitui a conferência", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html#identifier-complexity" },
       "week": 4
     },
     {
@@ -457,6 +479,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Com um nome só, a história fica errada. Sem o Carlos, a Bia parece culpada. Sem a Bia, ninguém sabe **em que conta** foi. O token leva os dois, com prazo curto, e as ações mais sensíveis ficam proibidas.",
+      "reference": { "title": "RFC 8693: agir em nome de outra pessoa", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc8693.html#name-delegation-vs-impersonation", "partial": true },
       "week": 4
     },
     {
@@ -474,6 +497,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A **RLS** faz o próprio banco esconder as linhas das outras lojas, mesmo quando a consulta esquece. Índice e chave estrangeira não limitam quem lê. É uma segunda camada: a primeira continua no código.",
+      "reference": { "title": "Segurança por linha (RLS)", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html#DDL-ROWSECURITY" },
       "week": 4
     },
     {
@@ -496,6 +520,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Ler o JSON e escrever de novo muda espaços e ordem, e **um byte** diferente muda a assinatura inteira. Leia os bytes que chegaram, confira, e só depois transforme em objeto.",
+      "reference": { "title": "Webhook: conferir a assinatura do corpo bruto", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html#signature-verification" },
       "week": 5
     },
     {
@@ -513,6 +538,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A assinatura continua certa, porque nada mudou. Com a **hora** dentro da conta, um aviso de mais de cinco minutos é recusado, e trocar a hora quebra a assinatura. Para repetição rápida, guarde o número do evento.",
+      "reference": { "title": "Webhook: recusar aviso antigo repetido", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html#replay-attack-protection" },
       "week": 5
     },
     {
@@ -534,6 +560,7 @@
         3
       ],
       "explanation": "O app manda antes só o **desafio**. O verificador aparece no fim, na conversa direta para trocar o código por tokens. Quem viu o código passar pelo navegador não tem o verificador. O HTTPS continua obrigatório.",
+      "reference": { "title": "RFC 7636: o servidor confere o verificador", "by": "IETF", "url": "https://www.rfc-editor.org/rfc/rfc7636.html#section-4.6" },
       "week": 5
     },
     {
@@ -551,6 +578,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Primeiro quem **confere** aprende a nova. Depois quem assina muda. Por fim, com a antiga sem uso, ela sai. Se a transportadora mudar antes, os avisos são recusados até você acompanhar.",
+      "reference": { "title": "Webhook: trocar a chave sem perder avisos", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html#secret-rotation", "partial": true },
       "week": 5
     },
     {
@@ -568,6 +596,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O **ID token** é um recado para o app. Quem vai para a API é o access token, com o escopo. Mandar o ID token para a API funciona em alguns testes, e deixa a API aceitar um token que não foi feito para ela.",
+      "reference": { "title": "OpenID Connect: o que é o ID Token", "by": "OpenID Foundation", "url": "https://openid.net/specs/openid-connect-core-1_0.html#IDToken" },
       "week": 5
     },
     {
@@ -592,6 +621,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: o e-mail muda, pode passar a ser de outra pessoa, e nem sempre foi confirmado. A II é verdadeira: `iss` diz **qual serviço** respondeu, e `sub` é o código da pessoa lá dentro. Guarde os dois.",
+      "reference": { "title": "OpenID Connect: iss e sub identificam a pessoa", "by": "OpenID Foundation", "url": "https://openid.net/specs/openid-connect-core-1_0.html#ClaimStability" },
       "week": 5
     },
     {
@@ -609,6 +639,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O aviso é legítimo: a assinatura e a hora estão certas. Quem repete assim é todo mundo que usa **outbox** ou nova tentativa. O índice único faz o segundo não gravar nada, e a resposta continua sendo 202.",
+      "reference": { "title": "Webhook: não processar o mesmo evento duas vezes", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html#idempotency-and-duplicate-events", "partial": true },
       "week": 5
     }
   ],

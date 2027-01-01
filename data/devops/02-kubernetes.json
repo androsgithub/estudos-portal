@@ -16,6 +16,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **API server** recebe e confere o pedido, e o guarda no **etcd**. O **scheduler** vê um Pod sem máquina e escolhe uma. O **kubelet** dessa máquina percebe e manda ligar o container. Entre um passo e outro, todos falam com o API server.",
+      "reference": { "title": "O caminho de um Pod, do pedido até rodar", "by": "CNCF", "url": "https://www.cncf.io/blog/2017/11/07/joe-beda-explains-inner-workings-kubernetes/#fe2a" },
       "week": 1
     },
     {
@@ -38,6 +39,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A coluna `NODE` está vazia: o **scheduler** ainda não achou um nó que sirva, talvez por falta de memória. O `kubectl describe pod` conta o motivo no fim da saída. Nos outros casos, o Pod já teria um nó ou nem estaria na lista.",
+      "reference": { "title": "Pod parado em Pending", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/debug/debug-application/debug-pods/#meu-pod-fica-em-estado-pending" },
       "week": 1
     },
     {
@@ -56,6 +58,7 @@
       ],
       "answerIndices": [0, 2],
       "explanation": "Cada nó precisa de quem receba as ordens, o **kubelet**, e do **runtime**, o programa que liga os containers, como o containerd. Muitas vezes há ainda o kube-proxy, que cuida da rede. O etcd e o scheduler ficam no plano de controle.",
+      "reference": { "title": "O que roda em cada nó", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/architecture/#node-components" },
       "week": 1
     },
     {
@@ -73,6 +76,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O kind usa containers do Docker no lugar de máquinas. Dentro desse container rodam o kubelet e o plano de controle, e os Pods ficam lá dentro também. Por isso o seu programa não aparece no `docker ps`.",
+      "reference": { "title": "Como o kind monta o cluster", "by": "kind", "url": "https://kind.sigs.k8s.io/docs/design/initial/#cluster-creation" },
       "week": 1
     },
     {
@@ -90,6 +94,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O Compose cuida de **uma** máquina. Se ela some, some tudo. O cluster percebe que faltam Pods e cria outros nos nós que sobraram, desde que caibam. Isso leva alguns minutos e não salva o que estava só dentro do Pod.",
+      "reference": { "title": "Pods soltos ou com ReplicaSet", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/workloads/controllers/replicaset/#bare-pods", "partial": true },
       "week": 1
     },
     {
@@ -114,6 +119,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. O etcd é a memória do cluster: que Pods existem, quantas cópias você pediu, em que nó está cada um. As outras peças leem e gravam lá, sempre por meio do API server.",
+      "reference": { "title": "Cópia de segurança do etcd", "by": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#backing-up-an-etcd-cluster" },
       "week": 1
     },
     {
@@ -131,6 +137,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O **controller manager** roda laços que comparam o desejado com o real: pedidas três, há duas, crie uma. Só então o scheduler escolhe o nó. O etcd só guarda, e o kubectl nem precisa estar aberto.",
+      "reference": { "title": "Como um controlador trabalha", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/architecture/controller/" },
       "week": 1
     },
     {
@@ -148,6 +155,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `kubectl` é só um cliente, como o navegador para um site. Ele entrega o pedido ao API server, e quem cuida do programa é o cluster. O arquivo de configuração no seu PC diz a que cluster ele se conecta.",
+      "reference": { "title": "O que é um objeto do Kubernetes", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/overview/working-with-objects/kubernetes-objects/#kubernetes-objects" },
       "week": 1
     },
     {
@@ -166,6 +174,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "O Pod dá aos dois o **mesmo IP**, e por isso eles conversam por `localhost`. Os **volumes** são do Pod, e os dois podem ligar o mesmo. A imagem e o comando são de cada container.",
+      "reference": { "title": "O que os contêineres de um Pod dividem", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/workloads/pods/#compartilhamento-de-recursos-e-comunicação" },
       "week": 2
     },
     {
@@ -183,6 +192,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Quem repõe um Pod é um controlador, como o ReplicaSet. Um Pod solto não tem nenhum, então some de vez. Por isso, no dia a dia, você cria um **Deployment**, e ele cuida dos Pods.",
+      "reference": { "title": "Pods soltos ou com ReplicaSet", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/workloads/controllers/replicaset/#bare-pods" },
       "week": 2
     },
     {
@@ -200,6 +210,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O ReplicaSet só conta: pediram 3, há 3, está bom. O molde novo vale para os **próximos** Pods. Trocar os que já existem, aos poucos, é trabalho do **Deployment**.",
+      "reference": { "title": "O que o ReplicaSet não atualiza", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/workloads/controllers/replicaset/#deletando-apenas-o-replicaset" },
       "week": 2
     },
     {
@@ -218,6 +229,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "A troca começa quando muda o **molde do Pod**, a parte `template` do arquivo: imagem, variáveis, etiquetas. Pedir mais cópias só aumenta a conta, sem mexer nas que existem.",
+      "reference": { "title": "O que dispara a atualização de um Deployment", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment" },
       "week": 2
     },
     {
@@ -240,6 +252,7 @@
       ],
       "answerIndex": 3,
       "explanation": "É o ReplicaSet da versão **anterior**, com zero cópias. Se a nova der problema, `kubectl rollout undo` só aumenta a conta dele e zera a do outro. Ele guarda o molde do Pod, e não os dados.",
+      "reference": { "title": "Quantas versões antigas o Deployment guarda", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#revision-history-limit" },
       "week": 2
     },
     {
@@ -257,6 +270,7 @@
       ],
       "answerIndex": 1,
       "explanation": "25% de 10 é 2,5. O `maxUnavailable` arredonda **para baixo**: no máximo 2 fora, então 8 prontos. O `maxSurge` arredonda **para cima**: até 3 a mais, então 13 no total.",
+      "reference": { "title": "Quantos Pods podem faltar na atualização", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#max-unavailable" },
       "week": 2
     },
     {
@@ -274,6 +288,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O Deployment não liga o Pod antigo: ele cria **outro**, com outro nome, a partir da imagem. É como `docker rm` seguido de `docker run`. O que precisa ficar vai para um volume, assunto da semana 6.",
+      "reference": { "title": "Para que servem os volumes", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/storage/volumes/" },
       "week": 2
     },
     {
@@ -291,6 +306,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O cluster compara o pedido com o que já tem, e o texto é o mesmo. Com uma versão nova escrita, como `loja:1.4.1`, o molde muda e a troca começa. É mais um motivo para fugir da `latest`.",
+      "reference": { "title": "O que dispara a atualização de um Deployment", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment" },
       "week": 2
     },
     {
@@ -308,6 +324,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Pods nascem e somem o tempo todo, e cada um ganha um IP novo. O **Service** fica na frente, com um nome e um IP que não mudam, e sabe quais Pods existem agora.",
+      "reference": { "title": "O que é um Service", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/" },
       "week": 3
     },
     {
@@ -330,6 +347,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O Service procura Pods com `app=loja`, e os Pods têm `app=lojinha`. Ele não acha nenhum. Não aparece erro nenhum: só a lista de destinos dele fica vazia.",
+      "reference": { "title": "Service sem nenhum Pod por trás", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/debug/debug-application/debug-service/#o-service-tem-algum-endpoint" },
       "week": 3
     },
     {
@@ -347,6 +365,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **ClusterIP** só atende quem está dentro do cluster, e é o tipo padrão. Os outros abrem o banco para fora ou apontam para outro endereço. É a mesma ideia de não abrir a porta do banco no Docker.",
+      "reference": { "title": "Os tipos de Service", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/#publishing-services-service-types" },
       "week": 3
     },
     {
@@ -369,6 +388,7 @@
       ],
       "answerIndex": 2,
       "explanation": "`port` é a porta do **Service**, a que os outros usam. `targetPort` é a do **container**, e só o Service precisa saber dela. No `localhost`, o Pod falaria consigo mesmo.",
+      "reference": { "title": "Como definir um Service e suas portas", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/#definindo-um-service" },
       "week": 3
     },
     {
@@ -386,6 +406,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O Ingress é só o papel com as regras. Quem lê e encaminha os pedidos é o **controlador**, um programa que você instala. Com a Gateway API é igual: ela também precisa de um.",
+      "reference": { "title": "O que o Ingress precisa para funcionar", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/ingress/#pré-requisitos" },
       "week": 3
     },
     {
@@ -404,6 +425,7 @@
       ],
       "answerIndices": [1, 3],
       "explanation": "O **Ingress** continua funcionando, mas está congelado: o que é novo vai para a **Gateway API**. Já o **Ingress NGINX**, um controlador muito usado, foi aposentado em março de 2026 e não recebe mais correções.",
+      "reference": { "title": "O fim do controlador ingress-nginx", "by": "Kubernetes", "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/", "partial": true },
       "week": 3
     },
     {
@@ -421,6 +443,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O cluster tem um DNS próprio: todo Service vira um nome, como `banco`. O nome do Pod não serve, porque muda a cada troca. No Docker o nome era do container; aqui ele é de quem fica **na frente** deles.",
+      "reference": { "title": "O nome de um Service no DNS do cluster", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/#dns" },
       "week": 3
     },
     {
@@ -438,6 +461,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Service não conhece Pods pelo nome nem pelo IP: ele procura a **etiqueta**. Conforme os novos ficam prontos, entram na lista, e os antigos saem. No meio da troca, as duas versões podem responder.",
+      "reference": { "title": "Como o Service encontra os Pods", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/services-networking/service/#services-no-kubernetes" },
       "week": 3
     },
     {
@@ -455,6 +479,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A imagem que passou nos testes é a mesma que vai para produção. Só mudam os valores de fora, como o endereço do banco. Com tudo dentro, você teria uma imagem para cada ambiente.",
+      "reference": { "title": "Para que serve o ConfigMap", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/configmap/#motivação" },
       "week": 4
     },
     {
@@ -472,6 +497,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A variável é lida **uma vez**, quando o container liga. O `kubectl rollout restart deployment/loja` cria Pods novos, já com o valor novo, sem tirar o programa do ar.",
+      "reference": { "title": "Variável de ambiente que vem do ConfigMap", "by": "Kubernetes", "url": "https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/#rollout-configmap-env" },
       "week": 4
     },
     {
@@ -489,6 +515,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O kubelet confere de tempos em tempos e atualiza o arquivo. Isso não reinicia nada: o programa só vê a mudança se **ler o arquivo de novo**. Ligado com `subPath`, nem o arquivo muda.",
+      "reference": { "title": "ConfigMap montado como arquivo", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/configure-pod-container/configure-pod-configmap/#configmaps-montados-são-atualizados-automaticamente" },
       "week": 4
     },
     {
@@ -511,6 +538,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Base64 não tem chave: qualquer um desfaz com um comando, e aqui sai `segredo`. O Secret ajuda porque dá para controlar **quem pode ler** e ligar a criptografia no etcd, mas isso não vem pronto.",
+      "reference": { "title": "Cuidados com o Secret", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/" },
       "week": 4
     },
     {
@@ -529,6 +557,7 @@
       ],
       "answerIndices": [1, 2],
       "explanation": "A pergunta é: se isso vazar, dá problema? Senha e chave, sim. O nível do log e o endereço do site podem ficar num ConfigMap, que qualquer pessoa com acesso consegue ler.",
+      "reference": { "title": "O que é um Secret", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/secret/" },
       "week": 4
     },
     {
@@ -553,6 +582,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa: senha não vai para ConfigMap, mesmo que hoje só a equipe entre. A II é verdadeira, e é ela que mostra o problema: o valor fica escrito como está, e quem alcança a API lê.",
+      "reference": { "title": "O que é um ConfigMap", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/configmap/" },
       "week": 4
     },
     {
@@ -570,6 +600,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Vale a mesma regra do `.env`: o segredo não entra no repositório. Dá para criar o Secret com um comando, ou guardar no Git só uma versão **criptografada**, com ferramentas como o Sealed Secrets.",
+      "reference": { "title": "Não dividir o arquivo do Secret", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/security/secrets-good-practices/#avoid-sharing-secret-manifests" },
       "week": 4
     },
     {
@@ -587,6 +618,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Mudou o conteúdo, mudou o nome. O Deployment aponta para esse nome, então o **molde** dele muda, e isso é o que começa uma troca, como você viu na semana 2.",
+      "reference": { "title": "ConfigMap gerado pelo Kustomize", "by": "Kustomize", "url": "https://kubectl.docs.kubernetes.io/guides/config_management/secrets_configmaps/#rollouts" },
       "week": 4
     },
     {
@@ -604,6 +636,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A **readiness** pergunta se ele está pronto para atender. Se não, o Pod sai da lista do Service e fica ligado, esperando melhorar. Quem reinicia o container é a **liveness**.",
+      "reference": { "title": "A sonda de prontidão (readiness)", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#readiness-probe" },
       "week": 5
     },
     {
@@ -621,6 +654,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Falha aos 10, 20 e 30 segundos, e o container é reiniciado antes dos 60. Isso se repete para sempre. A **startup** resolve: enquanto ela não passa, as outras duas esperam.",
+      "reference": { "title": "Quando usar a sonda de partida (startup)", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#when-should-you-use-a-startup-probe" },
       "week": 5
     },
     {
@@ -638,6 +672,7 @@
       ],
       "answerIndex": 0,
       "explanation": "CPU dá para esperar: o container recebe menos tempo e fica lento. Memória não: se passou do limite, o sistema mata o processo, e o motivo aparece como `OOMKilled`.",
+      "reference": { "title": "O que acontece ao passar do limite", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/manage-resources-containers/#how-pods-with-resource-limits-are-run" },
       "week": 5
     },
     {
@@ -655,6 +690,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O scheduler soma o que foi **pedido**, e não o que está em uso. Sem um nó com 2 GB livres nessa conta, o Pod fica em `Pending`. Pedir demais deixa máquina parada; pedir de menos aperta os vizinhos.",
+      "reference": { "title": "Como o pedido de recursos escolhe o nó", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/manage-resources-containers/#como-pods-com-requerimentos-de-recursos-são-agendados" },
       "week": 5
     },
     {
@@ -677,6 +713,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O log mostra o programa ligado e atendendo. A sonda pede `/saudee`, recebe 404 e conclui que ele está doente. Sonda mal escrita derruba programa saudável: teste o endereço antes.",
+      "reference": { "title": "Sonda de vida por pedido HTTP", "by": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-liveness-http-request" },
       "week": 5
     },
     {
@@ -694,6 +731,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Reiniciar a API não conserta o banco, e quando ele voltar as cinco ainda estarão ligando. A liveness deve olhar só o **próprio** programa. A dependência fica para a readiness, se fizer sentido.",
+      "reference": { "title": "A sonda de vida (liveness)", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#liveness-probe" },
       "week": 5
     },
     {
@@ -711,6 +749,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Nos dois casos a ideia é que **ligado não é pronto**. A diferença: o Compose segura a partida de quem depende, e o cluster liga tudo e só segura os **pedidos**. Por isso o programa deve tentar o banco de novo.",
+      "reference": { "title": "Quando usar a sonda de prontidão (readiness)", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#when-should-you-use-a-readiness-probe", "partial": true },
       "week": 5
     },
     {
@@ -728,6 +767,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Sem sonda, o kubelet só sabe se o processo principal **existe**. Se ele terminasse, haveria um reinício. Travado, ele parece bem. A liveness serve para fazer a pergunta que o `ps` não faz.",
+      "reference": { "title": "O que as sondas descobrem e o que vale sem elas", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/" },
       "week": 5
     },
     {
@@ -745,6 +785,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O que foi escrito no container some com ele. O Pod novo nasce da imagem, que não tem os seus dados. Para eles ficarem, o banco precisa gravar num **volume** que vive fora do Pod.",
+      "reference": { "title": "Para que servem os volumes", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/storage/volumes/" },
       "week": 6
     },
     {
@@ -762,6 +803,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O **PV** é o espaço de verdade. O **PVC** é o pedido: quero 1 GB, com leitura e escrita. O cluster junta os dois, e o Pod só cita o **pedido**, sem saber onde está o disco.",
+      "reference": { "title": "O que são PersistentVolume e a requisição (PVC)", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/storage/persistent-volumes/#introdução" },
       "week": 6
     },
     {
@@ -784,6 +826,7 @@
       ],
       "answerIndex": 0,
       "explanation": "`Pending` é um pedido sem resposta. O PVC cita a classe `rapido`, e ela não existe neste cluster. Sem um PV pronto que sirva, ele espera para sempre, e o Pod espera por ele.",
+      "reference": { "title": "Como a requisição acha um volume", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#binding" },
       "week": 6
     },
     {
@@ -802,6 +845,7 @@
       ],
       "answerIndices": [0, 2],
       "explanation": "O `emptyDir` nasce e some **com o Pod**. Enquanto o Pod existe, ele aguenta o reinício de um container e serve para dois containers trocarem arquivos. Serve para rascunho, não para banco.",
+      "reference": { "title": "O volume emptyDir", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/storage/volumes/#emptydir" },
       "week": 6
     },
     {
@@ -819,6 +863,7 @@
       ],
       "answerIndex": 2,
       "explanation": "`ReadWriteOnce` quer dizer um **nó** por vez. As cópias dos outros nós ficam esperando. E dividir a mesma pasta entre bancos estraga os dados: para isso existe o **StatefulSet**.",
+      "reference": { "title": "Os modos de acesso a um volume", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes" },
       "week": 6
     },
     {
@@ -836,6 +881,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cada Pod tem um número fixo e um PVC só dele. O substituto volta como `banco-1` e reencontra os seus dados. No Deployment, as cópias são iguais e o nome é sorteado.",
+      "reference": { "title": "A identidade fixa dos Pods no StatefulSet", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#pod-identity" },
       "week": 6
     },
     {
@@ -853,6 +899,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Pod, o Deployment e o número de cópias mexem no programa, e o disco fica. O **PVC** é o dono do disco: em muitos clusters, apagar o pedido apaga os dados junto. A coluna `RECLAIM POLICY` do disco diz o que vai acontecer.",
+      "reference": { "title": "O que acontece com o volume ao apagar a requisição", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/storage/persistent-volumes/#recuperação" },
       "week": 6
     },
     {
@@ -870,6 +917,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O volume guarda os dados, e só isso. Quem diz \"já posso atender\" é a **readiness**, da semana 5. Uma liveness apressada faria o contrário: reiniciaria o banco no meio da conferência.",
+      "reference": { "title": "Quando usar a sonda de prontidão (readiness)", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/#when-should-you-use-a-readiness-probe" },
       "week": 6
     },
     {
@@ -887,6 +935,7 @@
       ],
       "answerIndex": 1,
       "explanation": "No `CrashLoopBackOff`, a imagem foi baixada, o container ligou e o processo terminou logo depois, várias vezes. Nos outros, ainda não havia container, então não há log do programa para ler.",
+      "reference": { "title": "Reinício de contêineres e CrashLoopBackOff", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restarts" },
       "week": 7
     },
     {
@@ -904,6 +953,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O programa não ligou, então o log está vazio. Os **eventos**, no fim do `describe`, trazem a mensagem do registro: versão que não existe, nome errado ou falta de permissão.",
+      "reference": { "title": "Pod parado em Waiting", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/debug/debug-application/debug-pods/#meu-pod-fica-em-estado-waiting" },
       "week": 7
     },
     {
@@ -921,6 +971,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Sem opção, o `logs` mostra o container **de agora**, que acabou de ligar. O `--previous` mostra o que morreu, com a última mensagem. Apagar o Pod jogaria essa pista fora.",
+      "reference": { "title": "Ver os logs de um Pod", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/debug/debug-application/debug-running-pod/#examine-pod-logs" },
       "week": 7
     },
     {
@@ -943,6 +994,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Os dois nós de trabalho não têm os 8 GB pedidos, e o terceiro é o do plano de controle, que não aceita Pods comuns. O scheduler segue tentando. A saída é pedir menos ou ter um nó maior.",
+      "reference": { "title": "Pod pendente por falta de recursos no nó", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/configuration/manage-resources-containers/#meus-pods-estão-pendentes-com-um-evento-failedscheduling" },
       "week": 7
     },
     {
@@ -960,6 +1012,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Ele espera 10 segundos, depois 20, depois 40, até o máximo de 5 minutos. Assim não gasta a máquina à toa. Por isso, depois do conserto, o Pod velho pode demorar a tentar de novo.",
+      "reference": { "title": "Reinício de contêineres e CrashLoopBackOff", "by": "Kubernetes", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#container-restarts" },
       "week": 7
     },
     {
@@ -977,6 +1030,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O Pod está bem, então o problema está **no caminho**. Se `kubectl get endpointslices` não mostra endereço para o Service, o seletor não bate com a etiqueta. Se mostra, confira a `targetPort`.",
+      "reference": { "title": "Service sem nenhum Pod por trás", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/debug/debug-application/debug-service/#o-service-tem-algum-endpoint" },
       "week": 7
     },
     {
@@ -994,6 +1048,7 @@
       ],
       "answerIndex": 2,
       "explanation": "É a mesma regra do shell: **zero é sucesso**, o resto é erro. O 1 costuma ser um erro do próprio programa, então o próximo passo é o log. O 137 é outro caso: o processo foi morto à força.",
+      "reference": { "title": "O código de saída de um comando", "by": "GNU Bash", "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html" },
       "week": 7
     },
     {
@@ -1011,6 +1066,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O container nem foi criado, porque falta uma peça da **configuração**: um ConfigMap, um Secret ou uma chave com o nome errado. O `describe` diz qual. Criou a peça, o Pod liga sozinho.",
+      "reference": { "title": "O que o ConfigMap precisa para o Pod iniciar", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/tasks/configure-pod-container/configure-pod-configmap/#restrições", "partial": true },
       "week": 7
     },
     {
@@ -1028,6 +1084,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A base tem os arquivos comuns, uma vez só. Cada overlay aponta para ela e traz apenas a **diferença**: o namespace, o número de cópias, um valor. Corrigiu a base, corrigiu todos os ambientes.",
+      "reference": { "title": "Base e camadas no Kustomize", "by": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/#bases-and-overlays" },
       "week": 8
     },
     {
@@ -1050,6 +1107,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O overlay parte da base e **troca** só o que cita. O resto da base continua valendo. Para ver o resultado antes de aplicar, use `kubectl kustomize overlays/producao`.",
+      "reference": { "title": "Mudar o número de réplicas no Kustomize", "by": "Kustomize", "url": "https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/replicas/" },
       "week": 8
     },
     {
@@ -1067,6 +1125,7 @@
       ],
       "answerIndex": 3,
       "explanation": "O **chart** traz arquivos com buracos, como o número de cópias. O `values.yaml` diz o que vai em cada buraco. Bases com remendos são o jeito do Kustomize, que não usa buracos.",
+      "reference": { "title": "Modelos e valores no Helm", "by": "Helm", "url": "https://helm.sh/docs/topics/charts/#templates-and-values" },
       "week": 8
     },
     {
@@ -1084,6 +1143,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O Helm guarda cada instalação como uma **revisão** numerada. O `helm history` mostra a lista, e o `rollback` volta tudo de uma vez: Deployment, Service e configuração.",
+      "reference": { "title": "Atualizar e voltar uma versão com o Helm", "by": "Helm", "url": "https://helm.sh/docs/intro/using_helm/#helm-upgrade-and-helm-rollback-upgrading-a-release-and-recovering-on-failure" },
       "week": 8
     },
     {
@@ -1101,6 +1161,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Hoje são iguais. No mês que vem, alguém conserta uma sonda só no teste, e a produção fica com o defeito. Com uma base comum, a parte igual existe **uma vez**, e a diferença fica à vista.",
+      "reference": { "title": "Base e camadas no Kustomize", "by": "Kubernetes", "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/#bases-and-overlays", "partial": true },
       "week": 8
     },
     {
@@ -1119,6 +1180,7 @@
       ],
       "answerIndices": [0, 2],
       "explanation": "O Helm é um **gerenciador de pacotes**: bom para instalar e distribuir. Para ajustes pequenos nos seus arquivos, o Kustomize é mais simples e já vem no `kubectl`. Dá para usar os dois.",
+      "reference": { "title": "O que o Helm faz", "by": "Helm", "url": "https://helm.sh/docs/intro/introduction/#what-can-helm-do" },
       "week": 8
     },
     {
@@ -1136,6 +1198,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O **chart** é o pacote, e o repositório de charts é a loja. A diferença: do `apt` sai um programa instalado na máquina; do chart saem objetos do cluster, e dá para instalar o mesmo várias vezes.",
+      "reference": { "title": "O que é um chart do Helm", "by": "Helm", "url": "https://helm.sh/docs/intro/introduction/#chart" },
       "week": 8
     },
     {
@@ -1153,6 +1216,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A `latest` muda a cada envio, então a imagem que passou no teste pode não ser a que chega à produção. Escreva a versão, como `loja:1.4.1`, e leve **a mesma** de um ambiente ao outro.",
+      "reference": { "title": "Nomes, tags e digests das imagens", "by": "Kubernetes", "url": "https://kubernetes.io/pt-br/docs/concepts/containers/images/#nomes-das-imagens" },
       "week": 8
     }
   ],

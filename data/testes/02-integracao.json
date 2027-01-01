@@ -21,6 +21,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Sem a confirmação, o banco **desfaz** a gravação no fim do método. O InMemory não tem transação: guarda a linha e o teste passa. O número volta certo dos dois jeitos, e o dublê só repete o que você mandou. É preciso um banco com transação e uma leitura de fora.",
+      "reference": { "title": "Sem confirmar, a transação é desfeita", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/saving/transactions#controlling-transactions" },
       "week": 1
     },
     {
@@ -42,6 +43,7 @@
         3
       ],
       "explanation": "Como nunca há `COMMIT`, o que é conferido nele nunca é conferido, e as outras conexões não veem nada. Já o tamanho da coluna e o índice único comum são conferidos **no comando**, e o erro aparece mesmo dentro da transação.",
+      "reference": { "title": "Quando o banco confere cada regra", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/sql-set-constraints.html#id-1.9.3.176.5", "partial": true },
       "week": 1
     },
     {
@@ -64,6 +66,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O contexto **lembra** do objeto que você acabou de adicionar e o devolve. O teste compara o objeto com ele mesmo. Abra outro `DbContext` para ler: aí a resposta vem do banco.",
+      "reference": { "title": "O Find procura primeiro na memória", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/ef/core/change-tracking/entity-entries#find-and-findasync" },
       "week": 1
     },
     {
@@ -81,6 +84,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Ele olha só o modelo do EF Core. O que existe apenas na migration, como um índice escrito em SQL, não vai para esse banco. Com `MigrateAsync`, o teste usa **o mesmo caminho da produção**, e de quebra testa as próprias migrations.",
+      "reference": { "title": "EnsureCreated não usa as migrations", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/microsoft.entityframeworkcore.infrastructure.databasefacade.ensurecreated?view=efcore-10.0" },
       "week": 1
     },
     {
@@ -98,6 +102,7 @@
       ],
       "answerIndex": 2,
       "explanation": "No Docker, `latest` é só um nome que muda de dono. Quando sair a próxima versão, o teste muda de banco sozinho, e pode passar com algo que a produção recusa. Escreva `postgres:17` e troque as duas juntas.",
+      "reference": { "title": "Fixar a versão da imagem de base", "by": "Docker", "url": "https://docs.docker.com/build/building/best-practices/#pin-base-image-versions" },
       "week": 1
     },
     {
@@ -122,6 +127,7 @@
       ],
       "answerIndex": 1,
       "explanation": "As duas são verdadeiras, e uma não explica a outra. Eles não se atrapalham porque **não dividem dados**. A cópia do molde explica outra coisa: por que isso sai barato, já que ninguém roda as migrations de novo a cada teste.",
+      "reference": { "title": "O PostgreSQL cria um banco copiando outro", "by": "PostgreSQL", "url": "https://www.postgresql.org/docs/current/manage-ag-templatedbs.html", "partial": true },
       "week": 1
     },
     {
@@ -139,6 +145,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Um teste escrito à mão só cobre o que alguém lembrou. A API ligada **sabe** as rotas que tem, e a varredura chama até a que nasceu hoje. Quem quiser abrir uma rota escreve o nome dela em uma lista, e isso aparece na revisão.",
+      "reference": { "title": "A API sabe listar os próprios endpoints", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/routing?view=aspnetcore-11.0#aspnet-core-endpoint-definition", "partial": true },
       "week": 2
     },
     {
@@ -156,6 +163,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O login falso entrega a pessoa pronta e **pula a leitura** do token. O defeito mora justamente ali. Um token de verdade, assinado com uma chave só de teste, passa por todo o caminho e mostra o vazio.",
+      "reference": { "title": "O ASP.NET Core troca nomes de campos do login", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/claims?view=aspnetcore-11.0#claims-namespaces-default-namespaces", "partial": true },
       "week": 2
     },
     {
@@ -178,6 +186,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A pergunta é \"a API confere **de quem** é o pedido?\". Se a loja B for barrada antes, por falta de permissão, o teste passa sem chegar a essa pergunta. Com tudo liberado, só a loja errada explica o 404.",
+      "reference": { "title": "Permissão na rota e dono do objeto são coisas diferentes", "by": "OWASP", "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/#is-the-api-vulnerable", "partial": true },
       "week": 2
     },
     {
@@ -199,6 +208,7 @@
         3
       ],
       "explanation": "Ele lê a marca, e não o comportamento. Se o **filtro** estiver quebrado, as marcas continuam certas. Por isso mantenha um teste que chama a rota sem a permissão e recebe 403. O vazamento entre lojas é outra pergunta, com outro teste.",
+      "reference": { "title": "Testar a tabela de permissões", "by": "OWASP", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.html#preparing-to-automate-the-authorization-matrix", "partial": true },
       "week": 2
     },
     {
@@ -216,6 +226,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Na injeção de dependência, quem pede **um** recebe o último. Quem pede a **lista** recebe todos, e o serviço de verdade continua sendo chamado no teste. Use `RemoveAll<IFrete>()` antes de registrar o dublê.",
+      "reference": { "title": "Vários registros do mesmo serviço", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/service-registration#registration-methods" },
       "week": 2
     },
     {
@@ -240,6 +251,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A I é verdadeira: a política vale para toda rota que não diz nada. A II é falsa. O teste avisa se um dia alguém **tirar** a política, ou abrir uma rota com `AllowAnonymous` sem combinar com ninguém.",
+      "reference": { "title": "Exigir login em toda rota por padrão", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/policies?view=aspnetcore-11.0#require-global-user-authentication", "partial": true },
       "week": 2
     },
     {
@@ -262,6 +274,7 @@
       ],
       "answerIndex": 0,
       "explanation": "O leitor de JSON não acha o campo e deixa o **valor padrão** do `int`, que é 0. Um teste escrito com `prazoDias` passa, porque imagina o mesmo formato do código. Uma resposta real guardada em arquivo mostra o zero na hora.",
+      "reference": { "title": "Campo que falta no JSON fica com o valor padrão", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/standard/serialization/system-text-json/required-properties#non-optional-constructor-parameters" },
       "week": 3
     },
     {
@@ -283,6 +296,7 @@
         2
       ],
       "explanation": "O dublê ocupa o lugar da peça que cuida da rede, e então **o trabalho dela não acontece**: descompactar, seguir o redirecionamento, perceber a conexão cortada. Endereço, corpo e status o dublê também vê, e muito mais rápido.",
+      "reference": { "title": "O que o HttpClientHandler faz sozinho", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.net.http.httpclienthandler?view=net-11.0#properties", "partial": true },
       "week": 3
     },
     {
@@ -300,6 +314,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Um 503 não garante que nada foi feito do outro lado. Repetir um `POST` pode contratar **duas vezes**. Conferir só o erro deixaria passar três tentativas. Por isso o dublê anota cada pedido que recebe, e o teste conta.",
+      "reference": { "title": "Repetir só o que é seguro repetir", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/azure/architecture/patterns/retry#idempotency" },
       "week": 3
     },
     {
@@ -322,6 +337,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Para o xUnit, um método que termina sem exceção **passou**. Um relatório cheio de verdes assim engana todo mundo. Preencha o `Skip` com o motivo, e garanta um horário na CI em que a variável existe.",
+      "reference": { "title": "Como pular um teste com motivo no xUnit", "by": "xUnit.net", "url": "https://xunit.net/docs/getting-started/v3/whats-new#new-assertions-for-everybody", "partial": true },
       "week": 3
     },
     {
@@ -339,6 +355,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Se ele travasse a esteira, a queda **do outro** pararia a sua publicação. Se rodasse só na máquina de alguém, ninguém veria. Um horário fixo na CI, com aviso para a equipe, mostra a mudança de formato sem parar o trabalho.",
+      "reference": { "title": "Testes que dependem de serviços de fora", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/nonDeterminism.html#RemoteServices" },
       "week": 3
     },
     {
@@ -356,6 +373,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A espera fixa gasta três segundos **sempre** e ainda falha no dia em que a máquina está lenta. Perguntar \"já foi?\" a cada 20 ms termina logo que dá certo, e o limite impede que o teste fique preso.",
+      "reference": { "title": "Esperar a condição, e não um tempo fixo", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/nonDeterminism.html#AsynchronousBehavior" },
       "week": 3
     },
     {
@@ -373,6 +391,7 @@
       ],
       "answerIndex": 0,
       "explanation": "A pessoa procura um **botão escrito Aprovar**, e isso não mudou. As outras três dependem da classe, que é um detalhe de quem escreveu a tela. O teste deve quebrar quando a tela muda para a pessoa, e só então.",
+      "reference": { "title": "Buscar o elemento pelo que a pessoa vê", "by": "Playwright", "url": "https://playwright.dev/docs/best-practices#prefer-user-facing-attributes-to-xpath-or-css-selectors" },
       "week": 4
     },
     {
@@ -394,6 +413,7 @@
         2
       ],
       "explanation": "Ele espera o elemento estar visível, parado, aceso e **descoberto**, até o limite de tempo. O que acontece depois do clique é outra pergunta: confira com um `expect`, que também espera a tela mudar.",
+      "reference": { "title": "O que o Playwright espera antes de clicar", "by": "Playwright", "url": "https://playwright.dev/docs/actionability#introduction" },
       "week": 4
     },
     {
@@ -416,6 +436,7 @@
       ],
       "answerIndex": 1,
       "explanation": "O `textContent()` lê **uma vez**, no instante em que passa. O `expect` com o elemento repete a conferência até dar certo ou acabar o prazo. A espera fixa é lenta sempre, e ainda falha no dia em que a API demora mais.",
+      "reference": { "title": "Conferências que esperam a tela mudar", "by": "Playwright", "url": "https://playwright.dev/docs/best-practices#use-web-first-assertions" },
       "week": 4
     },
     {
@@ -433,6 +454,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Um erro 500 é difícil de provocar de propósito, e simulado sai em uma linha. As outras três perguntas são sobre a **API de verdade**. Uma resposta inventada passa até com um status que a API nunca manda.",
+      "reference": { "title": "Responder no lugar da API", "by": "Playwright", "url": "https://playwright.dev/docs/api/class-route#route-fulfill", "partial": true },
       "week": 4
     },
     {
@@ -450,6 +472,7 @@
       ],
       "answerIndex": 3,
       "explanation": "É uma `div` com clique. O `getByRole` usa a mesma informação que o **leitor de tela**, e para ele ali só há um texto. Quem navega pelo teclado também não chega nela. O conserto é usar `<button>`, e o teste passa junto.",
+      "reference": { "title": "Uma div com clique não é um botão", "by": "W3C", "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F59#description" },
       "week": 4
     },
     {
@@ -474,6 +497,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas são verdadeiras, e a II explica a I. O comando não sabe o que é certo: ele **aceita** a tela de agora. Atualize só o que você quis mudar, e abra cada imagem na revisão do código.",
+      "reference": { "title": "Atualizar as imagens de referência", "by": "Playwright", "url": "https://playwright.dev/docs/test-snapshots#updating-screenshots", "partial": true },
       "week": 4
     },
     {
@@ -491,6 +515,7 @@
       ],
       "answerIndex": 2,
       "explanation": "O relatório só lista o que algum teste **carregou**. O projeto sem teste não puxa a média para baixo: ele some. Uma lista escrita, com um mínimo para cada um, transforma a ausência em falha.",
+      "reference": { "title": "A cobertura só vê o que o teste carregou", "by": "Microsoft", "url": "https://learn.microsoft.com/pt-br/troubleshoot/developer/visualstudio/ide/troubleshooting-code-coverage#no-tests-were-executed", "partial": true },
       "week": 5
     },
     {
@@ -513,6 +538,7 @@
       ],
       "answerIndex": 0,
       "explanation": "As duas versões só discordam **no limite**. Em 100, 250 e 1.000 elas dão a mesma resposta. É para isso que serve quebrar o código de propósito: a troca que ninguém percebe aponta o caso que falta.",
+      "reference": { "title": "Análise de valor de limite", "by": "ISTQB", "url": "https://bstqb.qa/files/syllabus_ctfl_4.0br.pdf#page=36" },
       "week": 5
     },
     {
@@ -534,6 +560,7 @@
         2
       ],
       "explanation": "As duas primeiras têm **de onde tirar a lista**: as constantes do código e o modelo do banco. O teste compara e diz quem ficou de fora. Clareza de nome e de tela pede o julgamento de uma pessoa.",
+      "reference": { "title": "Testes que guardam as regras da equipe", "by": "ArchUnit", "url": "https://www.archunit.org/userguide/html/000_Index.html#_introduction", "partial": true },
       "week": 5
     },
     {
@@ -551,6 +578,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A data transforma o esquecimento em um **vermelho** no dia marcado. Comentário e pasta ninguém lê. Repetir até passar esconde a falha, que às vezes é do programa, e não do teste.",
+      "reference": { "title": "Teste em quarentena precisa de prazo", "by": "Martin Fowler", "url": "https://martinfowler.com/articles/nonDeterminism.html#Quarantine" },
       "week": 5
     },
     {
@@ -568,6 +596,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Contêiner **ligado** não é banco **pronto**: ele ainda leva alguns segundos para aceitar conexões. No GitHub Actions, as opções de saúde do serviço seguram os passos até ele responder. É a mesma ideia de vivo e pronto.",
+      "reference": { "title": "PostgreSQL na CI com verificação de saúde", "by": "GitHub", "url": "https://docs.github.com/pt/actions/tutorials/use-containerized-services/create-postgresql-service-containers#configuring-the-runner-job-for-jobs-in-containers" },
       "week": 5
     },
     {
@@ -592,6 +621,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A I é falsa por causa da II. Dois pedidos ao mesmo tempo, uma ordem que ninguém garantiu: o programa também falha **às vezes**. Se você ignorar o teste, o cliente encontra o defeito. Tire do caminho com prazo e descubra de quem é a culpa.",
+      "reference": { "title": "Por que um teste falha só às vezes", "by": "Software Engineering at Google", "url": "https://abseil.io/resources/swe-book/html/ch12.html#tlsemicolondrs-id00114" },
       "week": 5
     }
   ],
