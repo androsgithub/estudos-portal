@@ -162,7 +162,9 @@
           "cover": "./capas/ci-cd.svg",
           "color": "#f6cfdc",
           "coverAlt": "caixas numa esteira passam por um portal de teste, com uma pessoa ao lado",
-          "videos": []
+          "videos": [
+            { "title": "Construir a imagem uma vez só", "duration": "0:43", "youtube": "qc1NgVxs2eM", "week": 3, "cover": "./capas/video-imagem-uma-vez-so.webp" }
+          ]
         }
       ]
     },
