@@ -20,17 +20,23 @@ const fresh = <T extends { unit: Module }>(list: T[], p: Progress) => {
 /** A semana da vez no módulo. Nenhuma, com todas feitas. */
 export const currentWeek = (m: Module, p: Progress) => fresh(m.weeks.map((unit) => ({ unit })), p)?.unit
 
-/** O destaque no início: onde você parou, a primeira semana (ou módulo) sem nota ou, com tudo feito, a de nota mais baixa. */
-export function nextModule(mods: Module[], p: Progress, quizzes: Record<string, QuizSession | undefined>, part: (key: string) => number): Next {
-  const stopped = mods
+/** As questões paradas no meio mais recentes. `mode` deixa de fora as que não valem nota, como refazer as erradas. */
+export function stoppedQuiz(mods: Module[], quizzes: Record<string, QuizSession | undefined>, mode?: QuizSession['mode']) {
+  const last = mods
     .flatMap((module) =>
       [module, ...module.weeks].flatMap((unit) => {
         const quiz = quizzes[unit.key]
-        return quiz && stillValid(quiz, unit.questions) ? [{ module, unit, quiz }] : []
+        return quiz && (!mode || quiz.mode === mode) && stillValid(quiz, unit.questions) ? [{ module, unit, quiz }] : []
       }),
     )
     .sort((a, b) => b.quiz.startedAt - a.quiz.startedAt)[0]
-  if (stopped) return { module: stopped.module, detail: `Você parou na questão ${stopped.quiz.at + 1} de ${stopped.quiz.ids.length}`, resume: true, to: `/${stopped.unit.key}/questoes` }
+  return last && { ...last, detail: `Você parou na questão ${last.quiz.at + 1} de ${last.quiz.ids.length}`, to: `/${last.unit.key}/questoes` }
+}
+
+/** O destaque no início: onde você parou, a primeira semana (ou módulo) sem nota ou, com tudo feito, a de nota mais baixa. */
+export function nextModule(mods: Module[], p: Progress, quizzes: Record<string, QuizSession | undefined>, part: (key: string) => number): Next {
+  const stopped = stoppedQuiz(mods, quizzes)
+  if (stopped) return { module: stopped.module, detail: stopped.detail, resume: true, to: stopped.to }
 
   // No treino em voz alta, quem diz a semana da vez são as contagens, e não a nota.
   const units = mods.flatMap((module) => (module.weeks.length && !module.training ? module.weeks : [module]).map((unit) => ({ module, unit })))

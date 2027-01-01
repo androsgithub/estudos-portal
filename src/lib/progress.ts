@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { baseKey, type Module, type Question } from './content'
+import { baseKey, moduleOf, type Module, type Question } from './content'
 import { isDue, newCard, review, type CardState, type Grade } from './fsrs'
 import { isRight, type QuizSession } from './quiz'
 
@@ -122,10 +122,10 @@ export function toggleStar(key: string) {
 }
 
 /** Já respondeu às questões da semana ou viu algum cartão dela. */
-const started = (week: Module, p: Progress) => p.modules[week.key]?.last_score_pct != null || week.cards.some((c) => p.flashcards[c.id])
+export const hasStarted = (week: Module, p: Progress) => p.modules[week.key]?.last_score_pct != null || week.cards.some((c) => p.flashcards[c.id])
 
 /** Cartão nunca visto só entra na revisão do módulo depois que a semana dele começou. */
-const inPlay = (m: Module, p: Progress) => (m.weeks.length ? m.weeks.filter((w) => started(w, p)).flatMap((w) => w.cards) : m.cards)
+const inPlay = (m: Module, p: Progress) => (m.weeks.length ? m.weeks.filter((w) => hasStarted(w, p)).flatMap((w) => w.cards) : m.cards)
 
 /** Vencidos primeiro, do mais atrasado ao mais recente; depois os que nunca foram vistos. */
 export function dueCards(mods: Module[], p: Progress, now = Date.now()) {
@@ -139,14 +139,14 @@ export function gradeCard(cardId: string, moduleKey: string, grade: Grade) {
   saveProgress({ ...progress, flashcards: { ...progress.flashcards, [cardId]: card } })
 }
 
-/** `key` é o módulo ou uma semana dele: a nota fica em cada um; o acerto de cada questão, sempre no módulo. */
+/** `key` é o módulo ou uma semana dele: a nota fica em cada um; o acerto de cada questão, sempre no módulo de onde ela veio. */
 export function finishQuiz(key: string, questions: Question[], session: QuizSession, now = new Date()) {
   const iso = now.toISOString()
   const answers = questions.map((q): Answer => {
     const chosen = session.answers[q.id] ?? []
     return {
       question_id: q.id,
-      module_key: baseKey(key),
+      module_key: moduleOf(q.id)?.key ?? baseKey(key),
       chosen_index: q.answerIndices ? chosen.join(',') : (chosen[0] ?? -1),
       correct_index: q.answerIndices ? q.answerIndices.join(',') : q.answerIndex!,
       is_correct: isRight(q, chosen),

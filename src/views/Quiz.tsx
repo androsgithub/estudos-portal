@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import type { Module } from '@/lib/content'
+import { mixed, moduleOf, subjectOf, type Module } from '@/lib/content'
 import { finishQuiz, getQuiz, saveQuiz } from '@/lib/progress'
 import { startQuiz, stillValid, toggle, type QuizSession } from '@/lib/quiz'
 import { Assertions } from '@/ui/Assertions'
@@ -18,6 +18,8 @@ export function Quiz({ module: m }: { module: Module }) {
   const questions = s.ids.map((id) => m.questions.find((q) => q.id === id)!)
   const q = questions[s.at]
   const chosen = s.answers[q.id] ?? []
+  // No sorteio, a cor e o nome da matéria são os da questão.
+  const own = m === mixed ? moduleOf(q.id)! : m
   const last = s.at === questions.length - 1
   const blank = questions.filter((x) => !s.answers[x.id]?.length).length
 
@@ -60,9 +62,10 @@ export function Quiz({ module: m }: { module: Module }) {
     <div className="flex min-h-dvh flex-col">
       <title>{`Questão ${s.at + 1} · ${m.title}`}</title>
       <main className="flex flex-1 flex-col md:flex-none">
-        <Steps color={m.color} exit={`/${m.key}`} label="Sair das questões" n={s.at + 1} of={questions.length} />
-        <div className="tint" style={{ backgroundColor: m.color }}>
+        <Steps color={own.color} exit={`/${m.key}`} label="Sair das questões" n={s.at + 1} of={questions.length} />
+        <div className="tint" style={{ backgroundColor: own.color }}>
           <div key={q.id} className={`mx-auto flex flex-col gap-3 px-5 pt-1 pb-6 md:px-6 md:pt-5 md:pb-11 big:gap-4 big:pt-9 big:pb-15 ${width}`}>
+            {own !== m && <p className="text-mute big:text-xl">{subjectOf(own).title}</p>}
             {q.scenario && <Rich text={q.scenario} className="text-[0.9375rem] text-ink2 md:text-[1.0625rem] big:text-xl" />}
             <h1 className={`font-serif text-[1.25rem] leading-[1.35] font-bold text-pretty ${q.scenario || q.assertions || q.visual ? 'md:text-[1.625rem] big:text-[2.125rem]' : 'md:text-[1.875rem] big:text-[2.625rem]'}`}><Line text={q.question} /></h1>
             <Assertions q={q} className="text-[0.9375rem] md:text-[1.0625rem] big:gap-3 big:text-xl" />

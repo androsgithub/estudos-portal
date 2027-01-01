@@ -26,12 +26,15 @@ export function Home({ subject }: { subject: Subject }) {
   const due = dueCards(subject.modules, progress).length
   return (
     <Shell>
-      <title>Estudos</title>
+      <title>{`${subject.title} · Estudos`}</title>
       {/* Ocupa a largura toda, até o destaque e as capas caberem na altura; o que sobrar fica dos dois lados. */}
       <main className="@container mx-auto flex w-full max-w-[max(100rem,calc((100dvh-9rem)*2.3))] flex-col gap-4.5 px-5 pt-1 pb-24 md:gap-6 md:px-10 md:pt-7">
         <div className="flex flex-col gap-4 md:min-h-11 md:flex-row md:items-center md:justify-between">
           <Title className="text-[1.625rem] md:text-[1.75rem]">{subject.title}</Title>
+          <div className="flex flex-wrap items-center gap-2.5">
+          {subject.id === 'eloquencia' && <ButtonLink to="/fala" state={{ from: '/eloquencia' }}>Exercícios de fala</ButtonLink>}
           {due > 0 ? <ButtonLink to={`/${subject.id}/cartoes`}>Revisar {plural(due, 'cartão', 'cartões')}</ButtonLink> : hasCards && <p className="text-mute">Nenhum cartão para revisar hoje</p>}
+          </div>
         </div>
         <div className={`flex flex-col gap-4.5 md:gap-5 ${others.length ? '@min-[93.75rem]:grid @min-[93.75rem]:grid-cols-[5fr_4fr]' : ''}`}>
           {/* O destaque inteiro leva ao módulo: a área do botão cobre tudo. */}

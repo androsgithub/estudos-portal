@@ -16,11 +16,12 @@ O código fica no branch `codigo`. O `main` guarda só o site pronto, que o GitH
 
 ## Conteúdo
 
-- `data/catalog.json`: matérias, módulos, capas, cor de cada módulo (o fundo da capa) e vídeos, com a `week` de cada um.
+- `data/catalog.json`: matérias, módulos, capas, cor de cada módulo (o fundo da capa) e vídeos, com a `week` de cada um. `after`, no módulo, diz o que estudar antes dele (`"matematica/02-calculo"`, ou até uma semana: `"matematica/02-calculo/semana/2"`): a tela Hoje espera isso.
 - `data/<materia>/<modulo>.json`: questões e cartões. Sem este arquivo e sem treino, o módulo mostra só a trilha (os `topics`) e os materiais. **Não mude os `id`:** o progresso salvo depende deles.
 - `data/<materia>/aulas.json`: aulas da matéria e os trechos usados (minuto e nome). Em matéria com `shelf`, só as aulas citadas em `sources` ou nos exemplos, sem `lessons` no catálogo.
 - `data/<materia>/estudo/<modulo>.json`: `weeks` (`title` e `detail` de cada semana; em módulo de treino, os títulos são os das partes, sem o diagnóstico), `topics` (resumo, exemplos e o `icon` do assunto, que precisa estar em `src/ui/topicIcons.ts`), `readings` (leitura indicada nas aulas), `shelf` (vídeos e leituras de outras pessoas, com `week` e, nas leituras, `kind`: livro, pdf, artigo ou documentação; página de livro só entra se a licença permitir; `open` troca o texto do link quando a leitura não é um PDF) e `sources` (de qual trecho saiu cada questão e cartão).
 - `data/<materia>/treino/<modulo>.json`: treino em voz alta. `kinds` são os tipos de desvio: **não mude a ordem,** as contagens salvas dependem dela. Cada parte tem os `minutes` da gravação, as frases `[o que dizer, o que conferir]` do seu `kind`, a instrução delas em `say` e, se precisar, o `limit` de desvios por minuto para passar (sem ele, 1); o diagnóstico tem `talks`, as falas para gravar. Matéria sem aulas não tem `aulas.json`, e os módulos dela não têm `lessons` no catálogo.
+- `data/eloquencia/fala/exercicios.json`: os exercícios de fala, por tipo. Cada um tem `say` (a instrução) e `sounds` (o site põe as cinco vogais) ou `text`; `seconds` liga a contagem. **Não mude os `id`.**
 - `public/assets/<materia>/`: imagens das questões, citadas como `./assets/<materia>/arquivo.webp`.
 - `public/capas/`: capas em voxel (SVG, 360 × 640) e quadros dos vídeos.
 - `src/drawings/<materia>/<modulo>.tsx`: o desenho de cada exemplo. A chave é o título do exemplo, igual ao do JSON. As peças ficam em `src/drawings/kit.tsx`.

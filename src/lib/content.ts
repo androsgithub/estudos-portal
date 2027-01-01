@@ -118,6 +118,8 @@ export interface Module {
   sources: Record<string, Ref[]>
   /** O que a questão ou o cartão diz além da aula citada. */
   extras?: Record<string, string>
+  /** O que precisa estar feito antes de o módulo entrar em Hoje: outro módulo ou uma semana dele. */
+  after?: string[]
   title: string
   cover: string
   /** Cor de fundo da capa. Acompanha o módulo na faixa, nas perguntas e nos cartões. */
@@ -172,6 +174,11 @@ export const subjects: Subject[] = catalog.subjects.map((s) => ({
 }))
 
 export const modules = subjects.flatMap((s) => s.modules)
+const owners = new Map(modules.flatMap((m) => [...m.questions, ...m.cards].map((x) => [x.id, m] as const)))
+/** O módulo de uma questão ou de um cartão. */
+export const moduleOf = (id: string) => owners.get(id)
+/** As questões de todas as matérias, para o sorteio de Praticar. Usa as mesmas telas de um módulo. */
+export const mixed: Module = { key: 'praticar', title: 'Questões aleatórias', color: '#dfe3ea', cover: '', coverAlt: '', weeks: [], lessons: [], topics: [], readings: [], sources: {}, videos: [], cards: [], questions: modules.flatMap((m) => m.questions) }
 export const findSubject = (id?: string) => subjects.find((s) => s.id === id)
 export const findModule = (key: string) => modules.find((m) => m.key === key)
 /** Os assuntos na ordem das semanas, com a posição que cada um tem no arquivo. */

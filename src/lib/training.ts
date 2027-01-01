@@ -1,3 +1,4 @@
+import { dayOf } from './day'
 import { shuffle } from './quiz'
 
 /** Uma tarefa em voz alta. A resposta, quando há, só aparece depois de um toque. */
@@ -81,11 +82,6 @@ export interface Day {
   rate: number
 }
 
-/** O dia no aparelho da pessoa: "2026-12-26". */
-const dayOf = (iso: string) => {
-  const d = new Date(iso)
-  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
-}
 /** Junta as contagens de cada dia, do mais antigo ao mais recente. Sem `kind`, soma todos os tipos. */
 export function days(tallies: Tally[], kind?: number): Day[] {
   const all = new Map<string, { count: number; seconds: number }>()

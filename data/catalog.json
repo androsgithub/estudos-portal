@@ -212,6 +212,7 @@
       "modules": [
         {
           "key": "fisica/01-mecanicos",
+          "after": ["matematica/02-calculo/semana/2"],
           "title": "Sistemas mecânicos",
           "cover": "./capas/fisica-mecanicos.svg",
           "color": "#bfe0f0",
@@ -220,6 +221,7 @@
         },
         {
           "key": "fisica/02-circuitos",
+          "after": ["matematica/02-calculo"],
           "title": "Circuitos e motor",
           "cover": "./capas/fisica-circuitos.svg",
           "color": "#cfe8d8",
@@ -234,6 +236,7 @@
       "modules": [
         {
           "key": "controle/01-modelagem",
+          "after": ["fisica/01-mecanicos", "fisica/02-circuitos", "matematica/03-edo-laplace"],
           "lessons": [1, 2, 3, 4],
           "title": "Modelagem e função de transferência",
           "cover": "./capas/controle-modelagem.svg",
@@ -309,6 +312,7 @@
         },
         {
           "key": "csharp/04-ef-core",
+          "after": ["banco-de-dados/01-sql-e-modelagem/semana/2"],
           "title": "EF Core",
           "cover": "./capas/csharp-ef-core.svg",
           "color": "#d0e8c9",
@@ -345,6 +349,7 @@
       "modules": [
         {
           "key": "padroes-de-codigo/01-solid",
+          "after": ["csharp/01-linguagem"],
           "title": "SOLID e design",
           "cover": "./capas/padroes-solid.svg",
           "color": "#f3cdd5",
@@ -375,6 +380,7 @@
       "modules": [
         {
           "key": "testes/01-unidade",
+          "after": ["csharp/01-linguagem", "csharp/02-assincrono/semana/1"],
           "title": "Testes de unidade",
           "cover": "./capas/testes-unidade.svg",
           "color": "#c9e6dc",
@@ -383,6 +389,7 @@
         },
         {
           "key": "testes/02-integracao",
+          "after": ["csharp/03-apis", "csharp/04-ef-core"],
           "title": "Integração e ponta a ponta",
           "cover": "./capas/testes-integracao.svg",
           "color": "#c5ddf2",
@@ -397,6 +404,7 @@
       "modules": [
         {
           "key": "seguranca/01-identidade",
+          "after": ["csharp/03-apis"],
           "title": "Identidade e acesso",
           "cover": "./capas/seguranca-identidade.svg",
           "color": "#eccfe0",

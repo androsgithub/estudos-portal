@@ -3,7 +3,7 @@ import { DropdownMenu } from 'radix-ui'
 import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
-import { findModule, findSubject, subjects } from '@/lib/content'
+import { findModule, findSubject, modules } from '@/lib/content'
 import { useNotes } from '@/lib/notes'
 import { dueCards, useProgress } from '@/lib/progress'
 import { plural } from './bits'
@@ -16,8 +16,11 @@ export function Tools() {
   const { pathname } = useLocation()
   const [subjectId, moduleId] = pathname.slice(1).split('/')
   const m = findModule(`${subjectId}/${moduleId}`)
-  const mods = m ? [m] : (findSubject(subjectId) ?? subjects[0]).modules
-  const due = dueCards(mods, useProgress()).length
+  const subject = findSubject(subjectId)
+  const mods = m ? [m] : (subject?.modules ?? modules)
+  const all = dueCards(mods, useProgress()).length
+  // Hoje e Praticar já têm a própria revisão.
+  const due = pathname === '/' || pathname === '/praticar' ? 0 : all
   const [note, setNote] = useState('')
   const writing = useRef(false)
   return (
@@ -36,7 +39,7 @@ export function Tools() {
             className="z-50 min-w-56 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-2"
           >
             <DropdownMenu.Item className={item} onSelect={() => { writing.current = true; setNote(crypto.randomUUID()) }}><NotebookPen size={18} strokeWidth={1.75} className="text-mute" />Nova nota</DropdownMenu.Item>
-            {due > 0 && <DropdownMenu.Item asChild className={item}><Link to={`/${m ? m.key : mods[0].key.split('/')[0]}/cartoes`}><Layers size={18} strokeWidth={1.75} className="text-mute" />Revisar {plural(due, 'cartão', 'cartões')}</Link></DropdownMenu.Item>}
+            {due > 0 && <DropdownMenu.Item asChild className={item}><Link to={`/${m ? m.key : (subject?.id ?? 'praticar')}/cartoes`}><Layers size={18} strokeWidth={1.75} className="text-mute" />Revisar {plural(due, 'cartão', 'cartões')}</Link></DropdownMenu.Item>}
             {pathname !== '/busca' && <DropdownMenu.Item asChild className={item}><Link to="/busca"><Search size={18} strokeWidth={1.75} className="text-mute" />Buscar</Link></DropdownMenu.Item>}
           </DropdownMenu.Content>
         </DropdownMenu.Portal>

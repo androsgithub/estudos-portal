@@ -1,7 +1,8 @@
 import type { Question } from './content'
 
 export interface QuizSession {
-  mode: 'module' | 'errors_only'
+  /** `mixed`: questões sorteadas de várias matérias, sem nota de módulo. */
+  mode: 'module' | 'errors_only' | 'mixed'
   ids: string[]
   /** Ordem em que as alternativas aparecem, por questão. */
   order: Record<string, number[]>

@@ -1,0 +1,79 @@
+{
+  "steps": [
+    {
+      "name": "sílabas",
+      "items": [
+        { "id": "fala-silabas-01", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["vr", "zr", "jr"] },
+        { "id": "fala-silabas-02", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["pr", "tr", "cr"] },
+        { "id": "fala-silabas-03", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["br", "dr", "gr"] },
+        { "id": "fala-silabas-04", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["fr", "vr", "br"] },
+        { "id": "fala-silabas-05", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["pl", "cl", "fl"] },
+        { "id": "fala-silabas-06", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["bl", "gl", "pl"] },
+        { "id": "fala-silabas-07", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["p", "t", "l"] },
+        { "id": "fala-silabas-08", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["lh", "nh", "ch"] },
+        { "id": "fala-silabas-09", "say": "Repita 5 vezes: devagar, depois rápido", "sounds": ["tr", "dr", "pr"] },
+        { "id": "fala-silabas-10", "say": "Repita 5 vezes, abrindo bem a boca", "sounds": ["m", "n", "nh"] }
+      ]
+    },
+    {
+      "name": "pares",
+      "items": [
+        { "id": "fala-pares-01", "say": "Repita 3 vezes, sem trocar o L pelo R", "sounds": ["pl", "pr"] },
+        { "id": "fala-pares-02", "say": "Repita 3 vezes, sem trocar o L pelo R", "sounds": ["cl", "cr"] },
+        { "id": "fala-pares-03", "say": "Repita 3 vezes, sem trocar o L pelo R", "sounds": ["bl", "br"] },
+        { "id": "fala-pares-04", "say": "Repita 3 vezes, sem trocar o L pelo R", "sounds": ["fl", "fr"] },
+        { "id": "fala-pares-05", "say": "Repita 3 vezes, sem trocar o L pelo R", "sounds": ["gl", "gr"] },
+        { "id": "fala-pares-06", "say": "Repita 3 vezes, marcando a diferença", "sounds": ["s", "ch"] },
+        { "id": "fala-pares-07", "say": "Repita 3 vezes, marcando a diferença", "sounds": ["z", "j"] },
+        { "id": "fala-pares-08", "say": "Repita 3 vezes, marcando a diferença", "sounds": ["f", "v"] },
+        { "id": "fala-pares-09", "say": "Repita 3 vezes, marcando a diferença", "sounds": ["l", "lh"] },
+        { "id": "fala-pares-10", "say": "Repita 3 vezes, sem perder o R", "sounds": ["t", "tr"] }
+      ]
+    },
+    {
+      "name": "palavras",
+      "items": [
+        { "id": "fala-palavras-01", "say": "Diga 5 vezes, com todas as sílabas", "text": "problema, próprio, proposta" },
+        { "id": "fala-palavras-02", "say": "Diga 5 vezes, com todas as sílabas", "text": "livro, palavra, livraria" },
+        { "id": "fala-palavras-03", "say": "Diga 5 vezes, com todas as sílabas", "text": "bicicleta, biblioteca, explicação" },
+        { "id": "fala-palavras-04", "say": "Diga 5 vezes, com todas as sílabas", "text": "probabilidade, responsabilidade, disponibilidade" },
+        { "id": "fala-palavras-05", "say": "Diga 5 vezes, com todas as sílabas", "text": "estatística, estratégia, administração" },
+        { "id": "fala-palavras-06", "say": "Diga 5 vezes, até a última sílaba", "text": "estávamos, fizemos, conversamos" },
+        { "id": "fala-palavras-07", "say": "Diga 5 vezes, sem engolir o meio", "text": "temperatura, necessidade, particularmente" },
+        { "id": "fala-palavras-08", "say": "Diga 5 vezes, sem trocar o L pelo R", "text": "planta, claro, problema, reclamação" },
+        { "id": "fala-palavras-09", "say": "Diga os 12 meses só com as vogais", "text": "janeiro vira a-ei-o" },
+        { "id": "fala-palavras-10", "say": "Diga os dias da semana só com as vogais", "text": "segunda vira e-u-a" }
+      ]
+    },
+    {
+      "name": "frases",
+      "items": [
+        { "id": "fala-frases-01", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "O problema do projeto apareceu na própria proposta." },
+        { "id": "fala-frases-02", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "A Clara explicou claramente o plano da empresa." },
+        { "id": "fala-frases-03", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "O eletricista trocou o quadro de energia do prédio." },
+        { "id": "fala-frases-04", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "O livreiro abriu o livro novo na livraria do centro." },
+        { "id": "fala-frases-05", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "Três professores trouxeram trinta e três provas." },
+        { "id": "fala-frases-06", "say": "Diga 3 vezes: devagar, normal e rápido", "text": "O Flávio comprou flores frescas na feira de Floripa." },
+        { "id": "fala-frases-07", "say": "Diga 3 vezes, até a última sílaba", "text": "Nós fizemos o que combinamos e entregamos no prazo." },
+        { "id": "fala-frases-08", "say": "Diga 3 vezes, parando em cada vírgula", "text": "Hoje, antes do almoço, vamos rever a lista, item por item." },
+        { "id": "fala-frases-09", "say": "Diga 3 vezes, com uma palavra forte de cada vez", "text": "Eu não disse que ele perdeu o prazo." },
+        { "id": "fala-frases-10", "say": "Diga como notícia, como pergunta e como surpresa", "text": "A reunião começa em dez minutos." }
+      ]
+    },
+    {
+      "name": "fala livre",
+      "items": [
+        { "id": "fala-livre-01", "say": "Fale sem dizer “tipo” nem “né”", "text": "O que você fez ontem?", "seconds": 30 },
+        { "id": "fala-livre-02", "say": "Fale com pausa no lugar do “é…”", "text": "Como se prepara a comida de que você mais gosta?", "seconds": 30 },
+        { "id": "fala-livre-03", "say": "Comece pela resposta, depois explique", "text": "Praia ou montanha?", "seconds": 30 },
+        { "id": "fala-livre-04", "say": "Fale sem dizer “coisa” nem “negócio”", "text": "Descreva o lugar onde você está agora.", "seconds": 30 },
+        { "id": "fala-livre-05", "say": "Uma ideia por frase, sem emendar com “e aí”", "text": "Conte o último filme ou jogo de que você gostou.", "seconds": 30 },
+        { "id": "fala-livre-06", "say": "Explique para quem nunca viu", "text": "Para que serve um aplicativo que você usa todo dia?", "seconds": 30 },
+        { "id": "fala-livre-07", "say": "Dê sua opinião e dois motivos", "text": "É melhor estudar de manhã ou à noite?", "seconds": 30 },
+        { "id": "fala-livre-08", "say": "Fale como numa entrevista de emprego", "text": "Quem é você e o que você faz?", "seconds": 30 },
+        { "id": "fala-livre-09", "say": "Dê as instruções em ordem, com frases curtas", "text": "Como chegar da sua casa até o mercado?", "seconds": 30 },
+        { "id": "fala-livre-10", "say": "Explique sem usar palavra técnica", "text": "O que você estudou por último?", "seconds": 30 }
+      ]
+    }
+  ]
+}

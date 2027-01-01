@@ -1,6 +1,6 @@
 # Estudos: design do site
 
-Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.ai/artifact/PW2WKkQK55MNieXs9ir99x), páginas "Protótipo", "Materiais, resumo e notas" e "Exemplos e notas"; as semanas, em 30/12/2026, página "Semanas", opção A. Segue a base visual do Fila.
+Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.ai/artifact/PW2WKkQK55MNieXs9ir99x), páginas "Protótipo", "Materiais, resumo e notas" e "Exemplos e notas"; as semanas, em 30/12/2026, página "Semanas", opção A; Hoje, Praticar e Fala, em 01/01/2027, no quadro [Hoje, Praticar e Fala](https://claude.ai/artifact/YSmqwi88TyvarNJPtnK9zE). Segue a base visual do Fila.
 
 ## Princípios
 
@@ -13,7 +13,10 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 
 | Tela | Endereço | O que tem |
 |---|---|---|
-| Início | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
+| Hoje | `#/` | O que estudar no dia: revisão, uma semana de uma matéria e a fala. A primeira por fazer em destaque; as feitas viram uma linha com ✓ |
+| Praticar | `#/praticar` | Questões aleatórias, cartões e fala, com filtro de matéria (`?materia=linux`). As questões, o resultado, a revisão e os cartões para folhear ficam em `/questoes`, `/resultado`, `/cartoes` e `/folhear` |
+| Fala | `#/fala` | Um exercício por vez, para dizer em voz alta: "Embolou" ou "Saiu limpo" |
+| Início da matéria | `#/ihc` | O módulo da vez em destaque, com "Continuar" ou "Estudar", as capas dos outros e "Revisar N cartões", se houver algum |
 | Módulo: Estudar | `#/ihc/01-fundamentos` | Um bloco por semana; antes delas, o que ficou no meio, o diagnóstico (em módulo de fala) e os cartões de hoje. Em módulo de fala, embaixo, os desvios por minuto. Sem semanas, vídeos, questões e cartões; ainda sem questões, a trilha e os materiais |
 | Semana | `…/semana/2` | O que é só dela: vídeo, treino, resumo, materiais, questões e cartões. As questões, o resultado e os cartões dela ficam em `…/semana/2/questoes`, `/resultado` e `/cartoes` |
 | Módulo: Resumo | `…/resumo` | Sumário e o essencial de cada assunto, com o trecho da aula e os exemplos |
@@ -31,10 +34,16 @@ Aprovado em 25/12/2026 no quadro [Wireframes do site de estudos](https://claude.
 
 Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam funcionando.
 
-**Ficou de fora, por decisão:** painel com gráficos (a exceção são os desvios por minuto do treino de fala), status estilo Jira, mapa de questões, simulado misto e caderno de erros como telas.
+**Ficou de fora, por decisão:** painel com gráficos (a exceção são os desvios por minuto do treino de fala), status estilo Jira, mapa de questões e caderno de erros como tela. O simulado misto voltou em 01/01/2027, como as questões aleatórias de Praticar.
 
 ## Regras
 
+- **Hoje, revisão:** até 20 cartões por dia, de todas as matérias, os mais atrasados primeiro. Ficam de fora os que não couberem; em Praticar e na matéria, a revisão não tem limite.
+- **Hoje, estudo:** uma semana de um módulo por dia. Alterna até 3 módulos começados, e só abre outro quando sobra vaga. Questões paradas no meio vêm antes. Módulo com `after` no catálogo espera o que ele pede. "Trocar" mostra a opção seguinte, e vale só naquele dia e aparelho. Com tudo feito, a semana de nota mais baixa.
+- **Hoje, feito:** sai do próprio progresso, pela data: cartão revisado, questões da semana entregues, exercício respondido. Dia pulado não acumula nada.
+- **Questões aleatórias:** 10, só das semanas com nota, as erradas primeiro. Dá para incluir o que não foi estudado; sem nada estudado, entram todas. O acerto conta para cada questão, mas não muda a nota da semana. Cor e nome da matéria são os da questão. Sair no meio guarda o ponto.
+- **Folhear:** todos os cartões, misturados, sem nota e sem mudar os prazos. Setas do teclado vão e voltam.
+- **Fala:** 5 exercícios, um de cada tipo: sílabas, pares, palavras, frases e fala livre com tempo. Quem julga é a pessoa. O que embolou vem antes no próximo sorteio. Cada exercício é guardado como um cartão, por isso vai junto para a conta. Nada é gravado: para isso há o treino. Teclas 1 e 2.
 - **Semanas:** o botão azul fica na primeira semana sem nota; em módulo de fala, na parte da vez. Semana com nota mostra "Rever" e a nota; com algo no meio, "Continuar". Nada é trancado: dá para abrir qualquer uma. Cada semana tem a sua nota; o acerto de cada questão e o prazo de cada cartão são do módulo. A nota do módulo inteiro, de antes das semanas, fica guardada, mas não aparece.
 - **Resumo e Exemplos** seguem a ordem das semanas. O endereço de um assunto é a posição dele no arquivo, que não muda.
 - **Questões:** as alternativas são embaralhadas, menos nas de asserção. Clicar de novo desmarca. Em branco conta como errada, e a última tela avisa quantas ficaram sem resposta; um toque no aviso leva à primeira delas. Sair no meio guarda o ponto.
@@ -47,7 +56,7 @@ Os endereços do portal antigo (`#module=ihc/01-fundamentos&tab=quiz`) continuam
 - **Desvios por minuto:** um quadro por tipo, na mesma escala, uma barra por dia, só os últimos 14 dias de treino. As contagens ficam só no aparelho.
 - **De onde veio:** todo resultado errado e toda resposta de cartão mostram a aula e o minuto. Nunca durante as questões. O que não está nas aulas diz isso.
 - **Trecho da aula:** o botão "Aula 8 3:16" abre o vídeo numa janela, já no minuto. Ctrl e clique, ou "Abrir no YouTube", levam para lá. É o player do próprio YouTube, sem biblioteca.
-- **Botão flutuante:** fica no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. "Nova nota" abre numa janela, já no módulo em que você está.
+- **Botão flutuante:** fica em Hoje, em Praticar, no Início, no módulo e na busca, com "Nova nota", "Revisar N cartões" e "Buscar". Não aparece nas questões, nos cartões, no treino nem em Minhas notas. Em Hoje e Praticar não repete a revisão, que já está na tela. "Nova nota" abre numa janela, já no módulo em que você está.
 - **Exemplos:** todos têm desenho, que se entende sem ler o texto. Quando dá, compara o errado (✗ vermelho) com o certo (✓ verde). Com minuto, vieram da aula; sem minuto, foram criados para o site.
 - **Código no exemplo:** em matéria de programação, o exemplo traz também o código inteiro e em uso: cria o objeto, chama e mostra a saída real, copiada de quando ele rodou. Até 34 linhas e 62 colunas. O uso vem primeiro, os tipos embaixo. Só fica sem código o exemplo que não tem código natural.
 - **Notas:** salvas sozinhas enquanto se escreve. A nota nova só existe depois da primeira letra. `[[` liga a outra nota ou a um assunto do resumo, e cria a nota se ela não existir. Embaixo, "Citada em" mostra quem liga para ela. Se dois aparelhos mudaram a mesma nota sem sincronizar, ficam as duas: a outra ganha "(outro aparelho)" no título.
@@ -71,6 +80,8 @@ Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que 
 
 | Tela | A partir de | O que muda |
 |---|---|---|
+| Hoje | janela de 1024px | As tarefas menores lado a lado; em 1600 × 900px, tudo cresce e vai para o centro |
+| Praticar | janela de 768px | Os três blocos lado a lado, quando cabem |
 | Início | 1500px | Destaque e capas lado a lado, até caberem na altura; daí em diante, no centro |
 | Estudar | janela de 768px | As semanas viram blocos de uns 320px ou mais, lado a lado; dentro da semana, cada passo é um bloco, ou uma linha ao lado do vídeo |
 | Resumo | 1500, 2016 e 2720px | Assuntos em duas, três e quatro colunas |
@@ -81,8 +92,8 @@ Toda tela usa a largura que tem: o que é lista vira colunas ou blocos, e o que 
 | Nota aberta | 1600px | Resumo do módulo ao lado |
 | Busca | 900px | Cada tipo de resultado numa coluna |
 | Resultado | janela de 1280px | Pergunta e respostas de um lado, explicação do outro |
-| Questões, cartões e treino | janela de 1600 × 900px | Letra, alternativas e cartão maiores (variante `big:`) |
-| Essas três, Estudar, resultado e Entrar | janela de 2560 × 1280px | Tudo 35% maior (variante `huge:`) |
+| Questões, cartões, fala e treino | janela de 1600 × 900px | Letra, alternativas e cartão maiores (variante `big:`) |
+| Essas, Hoje, Praticar, Estudar, resultado e Entrar | janela de 2560 × 1280px | Tudo 35% maior (variante `huge:`) |
 
 Ao mexer no visual, fotografe todas as telas em 1852 × 1230, 1440 × 900, 2560 × 1300, 3440 × 1440, 3505 × 2336, 820 × 1180 e 375 × 812, e não só a que mudou.
 
@@ -92,10 +103,10 @@ Em toda tela que rola, o caminho de volta e os controles continuam à vista.
 
 | Tela | O que fica preso |
 |---|---|
-| Início (celular) | Menu e busca |
+| Hoje, Praticar e Início (celular) | Menu e busca |
 | Módulo | As abas. No celular, também uma barra na cor do módulo, com Voltar, estrela e o título, que aparece quando a faixa sai da tela |
 | Resumo e Exemplos | O sumário ao lado, abaixo das abas |
-| Questões, cartões e treino | Sair, andamento e contagem |
+| Questões, cartões, fala e treino | Sair, andamento e contagem |
 | Resultado | Voltar, com o nome do módulo |
 | Busca | O campo de busca |
 | Minhas notas | O título e "Nova"; na nota aberta, as ferramentas e "Publicar" (no celular, as ferramentas ficam embaixo) |
@@ -115,7 +126,7 @@ O elemento preso precisa ficar fora da faixa colorida: dentro dela, sai da tela 
 
 - **Cor do módulo:** é o fundo da capa (`color` em `data/catalog.json`; um teste confere que são iguais). Aparece no destaque do Início, na faixa do módulo, na área da pergunta, na frente do cartão e do treino e no resultado. Fica igual nos dois temas, com texto e botão escuros (classe `.tint`).
 - **Faixa do módulo:** mesma altura em todas as partes, para as abas não mudarem de lugar. Mais baixa em tela de até 820px de altura.
-- **Cena da capa:** só no Início, na faixa e no resultado. Nas questões entra só a cor, para a imagem não dar pista.
+- **Cena da capa:** só em Hoje, no Início, na faixa e no resultado. Nas questões entra só a cor, para a imagem não dar pista.
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|

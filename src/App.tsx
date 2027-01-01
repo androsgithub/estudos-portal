@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router'
-import { findModule, findSubject, hasExamples, hasMaterials, subjects } from './lib/content'
+import { findModule, findSubject, hasExamples, hasMaterials, mixed, modules } from './lib/content'
 import { getQuiz } from './lib/progress'
 import { stillValid } from './lib/quiz'
 import { Broken } from './ui/Broken'
+import { Browse } from './views/Browse'
 import { Cards } from './views/Cards'
+import { Draw } from './views/Draw'
 import { Home } from './views/Home'
 import { Examples } from './views/Examples'
 import { Materials } from './views/Materials'
@@ -18,7 +20,9 @@ import { Quiz } from './views/Quiz'
 import { Result } from './views/Result'
 import { Search } from './views/Search'
 import { SignIn } from './views/SignIn'
+import { Speech } from './views/Speech'
 import { Summary } from './views/Summary'
+import { Today } from './views/Today'
 
 const useModule = () => {
   const { subject, module } = useParams()
@@ -30,6 +34,18 @@ function SubjectRoute({ cards }: { cards?: boolean }) {
   const s = findSubject(useParams().subject)
   if (!s) return <Lost />
   return cards ? <Cards mods={s.modules} exit={`/${s.id}`} /> : <Home subject={s} />
+}
+/** O sorteio é feito em Praticar; aqui só se responde ao que já foi sorteado. */
+function MixedRoute() {
+  const saved = getQuiz(mixed.key)
+  return saved && stillValid(saved, mixed.questions) ? <Quiz module={mixed} /> : <Navigate to="/praticar" replace />
+}
+/** `?materia=linux`: só os cartões dela. */
+function PickedCards({ browse }: { browse?: boolean }) {
+  const id = new URLSearchParams(useLocation().search).get('materia')
+  const mods = findSubject(id ?? '')?.modules ?? modules
+  const exit = id ? `/praticar?materia=${id}` : '/praticar'
+  return browse ? <Browse mods={mods} exit={exit} /> : <Cards mods={mods} exit={exit} />
 }
 /** A semana usa as mesmas telas do módulo, só com o que é dela. */
 function WeekRoute({ view }: { view?: 'quiz' | 'result' | 'cards' }) {
@@ -85,7 +101,14 @@ export function App() {
   return (
     <Broken path={pathname}>
     <Routes>
-      <Route index element={<Home subject={subjects[0]} />} />
+      <Route index element={<Today />} />
+      <Route path="hoje/cartoes" element={<Cards day mods={modules} exit="/" />} />
+      <Route path="fala" element={<Speech />} />
+      <Route path="praticar" element={<Draw />} />
+      <Route path="praticar/questoes" element={<MixedRoute />} />
+      <Route path="praticar/resultado" element={<Result module={mixed} />} />
+      <Route path="praticar/cartoes" element={<PickedCards />} />
+      <Route path="praticar/folhear" element={<PickedCards browse />} />
       <Route path="busca" element={<Search />} />
       <Route path="entrar" element={<SignIn />} />
       <Route path="notas" element={<Notes />} />

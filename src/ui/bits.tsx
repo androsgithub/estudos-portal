@@ -19,10 +19,10 @@ export const Scene = ({ module: m, className = '' }: { module: Module; className
   <img src={m.cover} alt="" className={`aspect-[360/376] flex-none object-cover object-[50%_47.7%] ${className}`} />
 )
 
-/** Pergunta na cor do módulo; embaixo, o que vier com ela. Usado nos cartões e no treino. */
-export const Flashcard = ({ color, label, front, children }: { color: string; label?: string; front: ReactNode; children?: ReactNode }) => (
+/** Pergunta na cor do módulo; embaixo, o que vier com ela. Usado nos cartões, no treino e na fala. `tall`: a pergunta já é alta, e a folga diminui. */
+export const Flashcard = ({ color, label, front, tall, children }: { color: string; label?: string; front: ReactNode; tall?: boolean; children?: ReactNode }) => (
   <article className="overflow-hidden rounded-[16px]">
-    <div className={`tint px-6 md:px-14 big:px-18 ${children ? 'py-10 md:py-14 big:py-18' : 'py-20 md:py-28 big:py-40'}`} style={{ backgroundColor: color }}>
+    <div className={`tint px-6 md:px-14 big:px-18 ${children || tall ? 'py-10 md:py-14 big:py-18' : 'py-20 md:py-28 big:py-40'}`} style={{ backgroundColor: color }}>
       {label && <p className="mb-2 text-mute big:mb-3 big:text-xl">{label}</p>}
       <h1 className="font-serif text-[1.5rem] leading-[1.3] font-bold text-balance md:text-[2.125rem] big:text-[2.875rem]">{front}</h1>
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Module } from '@/lib/content'
 import { intervalText, newCard, review, type Grade } from '@/lib/fsrs'
 import { dueCards, getProgress, gradeCard, useProgress } from '@/lib/progress'
+import { dayCards } from '@/lib/today'
 import { Button, ButtonLink, CardStage, Flashcard, plural, Steps, Title } from '@/ui/bits'
 import { Line, Rich } from '@/ui/Rich'
 import { Origin } from '@/ui/Source'
@@ -9,11 +10,12 @@ import { Visual } from '@/ui/Visual'
 
 const GRADES: [Grade, string][] = [[1, 'Errei'], [2, 'Difícil'], [3, 'Bom'], [4, 'Fácil']]
 
-export function Cards({ mods, exit }: { mods: Module[]; exit: string }) {
+/** `day`: só os de hoje, com o limite do dia. */
+export function Cards({ mods, exit, day }: { mods: Module[]; exit: string; day?: boolean }) {
   const progress = useProgress()
   // A fila é montada ao entrar. O que você erra volta no fim dela.
   const [{ queue, total }, setQueue] = useState(() => {
-    const due = dueCards(mods, getProgress())
+    const due = (day ? dayCards : dueCards)(mods, getProgress())
     return { queue: due, total: due.length }
   })
   const [open, setOpen] = useState(false)
